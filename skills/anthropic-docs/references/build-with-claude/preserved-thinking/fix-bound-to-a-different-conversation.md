@@ -515,6 +515,63 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaContentBlock, BetaInputTransformation, BetaMessageParam,
+              BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let user_turns = [
+      "How many positive integers below 500 have exactly 6 positive divisors?",
+      "How many have exactly 8?",
+      "How many have exactly 10?",
+  ];
+
+  let binding = BetaThinkingBlockBinding::new()
+      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 16_000)
+      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+
+  for (turn, user_turn) in (1..).zip(user_turns) {
+      params = params.add_message(BetaMessageParam::user(user_turn));
+      // Only the last request adds a system prompt, which changes the prefix on purpose
+      if turn == user_turns.len() {
+          params = params.system("Answer briefly.");
+      }
+      let response = client.beta().messages().create(&params).await?;
+
+      let thinking_blocks = response
+          .content
+          .iter()
+          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+          .count();
+      let entries = response
+          .input_transformations
+          .as_deref()
+          .unwrap_or_default();
+      println!(
+          "thinking blocks: {thinking_blocks}, entries: {}",
+          entries.len()
+      );
+      for entry in entries {
+          if let BetaInputTransformation::ThinkingDropped(dropped) = entry {
+              println!("{} {} {}", entry.kind(), dropped.path, dropped.reason);
+          }
+      }
+      params = params.add_message(response);
+  }
+  ```
 </CodeGroup>
 
 ```text Output wrap

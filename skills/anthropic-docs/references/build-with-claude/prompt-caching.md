@@ -214,6 +214,19 @@ One way to start is with automatic caching:
   )
   puts response.usage
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let system = "You are an AI assistant tasked with analyzing literary works. Your goal is to \
+      provide insightful commentary on themes, characters, and writing style.";
+  let question = MessageParam::user("Analyze the major themes in 'Pride and Prejudice'.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .cache_control(CacheControl::ephemeral())
+      .system(system);
+  let response = client.messages().create(params).await?;
+  println!("{}", serde_json::to_string(&response.usage)?);
+  ```
 </CodeGroup>
 
 With automatic caching, the system caches all content up to and including the last cacheable block. On subsequent requests with the same prefix, cached content is reused automatically.
@@ -480,6 +493,21 @@ Automatic caching enables prompt caching with one field. Instead of placing `cac
     ]
   )
   puts response.usage
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let messages = [
+      MessageParam::user("My name is Alex. I work on machine learning."),
+      MessageParam::assistant("Nice to meet you, Alex! How can I help with your ML work today?"),
+      MessageParam::user("What did I say I work on?"),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      .cache_control(CacheControl::ephemeral())
+      .system("You are a helpful assistant that remembers our conversation.");
+  let response = client.messages().create(params).await?;
+  println!("{}", serde_json::to_string(&response.usage)?);
   ```
 </CodeGroup>
 
@@ -1152,6 +1180,26 @@ Place the `cache_control` breakpoint on the last block that is shared with the f
   puts prewarm.content # []
   puts prewarm.usage
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let instructions =
+      "You are an expert software engineer with deep knowledge of distributed systems...";
+  let system = TextBlockParam::new(instructions).cache_control(CacheControl::ephemeral());
+
+  // Fire this before users arrive to warm the shared system-prompt cache.
+  let params = MessageCreateParams::new(
+      Model::ClaudeOpus5_5,
+      [MessageParam::user("warmup")],
+      0, // max_tokens
+  )
+  .system([system]);
+  let prewarm = client.messages().create(params).await?;
+  println!("{:?}", prewarm.stop_reason); // Some(MaxTokens)
+  println!("{:?}", prewarm.content); // []
+  println!("{:?}", prewarm.usage);
+  ```
 </CodeGroup>
 
 The API returns an empty `content` array:
@@ -1575,6 +1623,40 @@ Make a pre-warm request when your application starts (or on a scheduled interval
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  fn system_prompt() -> TextBlockParam {
+      let instructions =
+          "You are an expert software engineer with deep knowledge of distributed systems...";
+      TextBlockParam::new(instructions).cache_control(CacheControl::ephemeral())
+  }
+
+  /// Call this at application startup or on a scheduled interval.
+  async fn prewarm_cache(client: &Client) -> anthropic::Result<()> {
+      let warmup = MessageParam::user("warmup");
+      let params =
+          MessageCreateParams::new(Model::ClaudeOpus5_5, [warmup], 0).system([system_prompt()]);
+      client.messages().create(params).await?;
+      Ok(())
+  }
+
+  /// The real user request; benefits from a warm cache.
+  async fn respond(client: &Client, user_message: &str) -> anthropic::Result<Message> {
+      let question = MessageParam::user(user_message);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .system([system_prompt()]);
+      Ok(client.messages().create(params).await?)
+  }
+
+  let client = Client::from_env()?;
+
+  // Warm the cache before any user traffic arrives.
+  prewarm_cache(&client).await?;
+
+  // Later, when the user submits a message, the system-prompt prefix is already cached.
+  let response = respond(&client, "How do I implement a binary search tree?").await?;
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 Keep in mind that the cache TTL still applies. For the default 5-minute cache, send a new pre-warm request at least every 5 minutes to keep the cache warm. For longer gaps between user requests, use the [1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration) instead.
@@ -1846,6 +1928,21 @@ The following code snippets showcase various prompt caching patterns. These exam
         ]
       )
       puts message.usage
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let agreement = "Here is the full text of a complex legal agreement: \
+          [Insert full text of a 50-page legal agreement here]";
+      let system = [
+          TextBlockParam::new("You are an AI assistant tasked with analyzing legal documents."),
+          TextBlockParam::new(agreement).cache_control(CacheControl::ephemeral()),
+      ];
+      let question = MessageParam::user("What are the key terms and conditions in this agreement?");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).system(system);
+      let response = client.messages().create(params).await?;
+      println!("{}", serde_json::to_string(&response.usage)?);
       ```
     </CodeGroup>
 
@@ -2282,6 +2379,32 @@ The following code snippets showcase various prompt caching patterns. These exam
         ]
       )
       puts message.usage
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let system =
+          TextBlockParam::new("...long system prompt").cache_control(CacheControl::ephemeral());
+      let answer = "Certainly! The solar system is the collection of celestial bodies that orbit \
+          our Sun. It consists of eight planets, numerous moons, asteroids, comets, and other \
+          objects. The planets, in order from closest to farthest from the Sun, are: Mercury, \
+          Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Each planet has its own \
+          unique characteristics and features. Is there a specific aspect of the solar system \
+          you'd like to know more about?";
+      let messages = [
+          // ...long conversation so far
+          MessageParam::user("Hello, can you tell me more about the solar system?"),
+          MessageParam::assistant(answer),
+          MessageParam::user([
+              TextBlockParam::new("Good to know."),
+              TextBlockParam::new("Tell me more about Mars.")
+                  .cache_control(CacheControl::ephemeral()),
+          ]),
+      ];
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).system([system]);
+      let response = client.messages().create(params).await?;
+      println!("{}", serde_json::to_string(&response.usage)?);
       ```
     </CodeGroup>
 
@@ -3320,6 +3443,95 @@ The following code snippets showcase various prompt caching patterns. These exam
         ]
       )
       puts message.usage
+      ```
+
+      ```rust Rust
+      // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+      const INSTRUCTIONS: &str = "\
+      You are a helpful research assistant with access to a document knowledge base.
+
+      # Instructions
+      - Always search for relevant documents before answering
+      - Provide citations for your sources
+      - Be objective and accurate in your responses
+      - If multiple documents contain relevant information, synthesize them
+      - Acknowledge when information is not available in the knowledge base";
+
+      const KNOWLEDGE_BASE: &str = "\
+      # Knowledge Base Context
+
+      Here are the relevant documents for this conversation:
+
+      ## Document 1: Solar System Overview
+      The solar system consists of the Sun and all objects that orbit it...
+
+      ## Document 2: Planetary Characteristics
+      Each planet has unique features. Mercury is the smallest planet...
+
+      ## Document 3: Mars Exploration
+      Mars has been a target of exploration for decades...
+
+      [Additional documents...]";
+
+      #[derive(Serialize, JsonSchema)]
+      struct SearchDocuments {
+          /// Search query
+          query: String,
+      }
+
+      #[derive(JsonSchema)]
+      struct GetDocument {
+          /// Document ID
+          doc_id: String,
+      }
+
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
+
+          let tools = [
+              Tool::for_type::<SearchDocuments>("search_documents")
+                  .description("Search through the knowledge base"),
+              Tool::for_type::<GetDocument>("get_document")
+                  .description("Retrieve a specific document by ID")
+                  .cache_control(CacheControl::ephemeral()),
+          ];
+
+          let system = [
+              TextBlockParam::new(INSTRUCTIONS).cache_control(CacheControl::ephemeral()),
+              TextBlockParam::new(KNOWLEDGE_BASE).cache_control(CacheControl::ephemeral()),
+          ];
+
+          let input = SearchDocuments {
+              query: "Mars rovers".into(),
+          };
+          let call = ToolUseBlockParam::builder()
+              .id("tool_1")
+              .name("search_documents")
+              .input(serde_json::to_value(input)?)
+              .build();
+          let result = "Found 3 relevant documents: Document 3 (Mars Exploration), \
+              Document 7 (Rover Technology), Document 9 (Mission History)";
+          let answer = "I found 3 relevant documents about Mars rovers. \
+              Let me get more details from the Mars Exploration document.";
+          let follow_up =
+              TextBlockParam::new("Yes, please tell me about the Perseverance rover specifically.")
+                  .cache_control(CacheControl::ephemeral());
+          let messages = [
+              MessageParam::user("Can you search for information about Mars rovers?"),
+              MessageParam::assistant([call]),
+              MessageParam::user([ContentBlockParam::tool_result("tool_1", result)]),
+              MessageParam::assistant(answer),
+              MessageParam::user([follow_up]),
+          ];
+
+          let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+              .tools(tools)
+              .system(system);
+          let response = client.messages().create(params).await?;
+          println!("{}", serde_json::to_string(&response.usage)?);
+          Ok(())
+      }
       ```
     </CodeGroup>
 

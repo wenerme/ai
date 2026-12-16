@@ -5,7 +5,7 @@ description: "Browse Tinfoil model IDs, capabilities, context windows, and prici
 
 # [Tinfoil logo]Tinfoil
 
-Access 9 Tinfoil models through Mastra's model router. Authentication is handled automatically using the `TINFOIL_API_KEY` environment variable.
+Access 10 Tinfoil models through Mastra's model router. Authentication is handled automatically using the `TINFOIL_API_KEY` environment variable.
 
 Learn more in the [Tinfoil documentation](https://docs.tinfoil.sh).
 
@@ -41,6 +41,18 @@ for await (const chunk of stream.textStream) {
   models={[
   {
     "model": "tinfoil/deepseek-v4-1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 384000,
+    "inputCost": 0.6,
+    "outputCost": 1.45
+  },
+  {
+    "model": "tinfoil/deepseek-v4-1-flash-1214",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,

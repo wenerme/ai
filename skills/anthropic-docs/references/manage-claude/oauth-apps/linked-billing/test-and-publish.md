@@ -111,6 +111,10 @@ When you publish, a dialog box might ask you to accept the [Linked Billing Beta 
     If the dialog box displays **Prove your domain**, add the TXT record that it gives you where you manage your domain’s DNS. Then, click **Check**. When the domain reads **Proven**, click **Continue**.
   </Step>
 
+  <Step title="Choose whether to include connectors">
+    If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#include-connectors) before you select any.
+  </Step>
+
   <Step title="Submit the app">
     If the dialog box displays a checkbox to accept terms, select it. Then, click **Submit for review**.
   </Step>

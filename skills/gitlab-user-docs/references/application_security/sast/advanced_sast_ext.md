@@ -166,9 +166,7 @@ For the complete list of weakness types the analyzer detects in each language, s
 
 ## FIPS pipelines
 
-A FIPS-enabled image is not available for these languages during the beta. As with the other
-analyzers, a FIPS-compliant image is available only for GitLab Advanced SAST and the Semgrep-based
-analyzer.
+A FIPS-enabled image is not available for these languages during the beta.
 
 In pipelines that use [FIPS-enabled images](_index.md#fips-enabled-images), the
 `gitlab-advanced-sast-ext` job still runs, and fails because it cannot pull a FIPS-enabled image.

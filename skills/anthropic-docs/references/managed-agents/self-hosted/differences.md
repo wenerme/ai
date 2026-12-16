@@ -38,7 +38,7 @@ These features are off after you install your server. Set up the ones that your 
 | ----- | ----- |
 | [MCP servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers) | You can’t save an agent that names an MCP server. |
 | [Git repositories](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories) | You can’t create a session with a `github_repository` resource. |
-| [Web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools) | Agents with the default toolset run without web tools and report no error. You can’t save an agent that turns one on explicitly. |
+| [Web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools) | Agents with the default toolset run without web tools, and you get no error. You can’t save an agent that names a web tool and leaves that tool on. |
 | [Environment variable credentials](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#environment-variable-credentials) | You can’t create an `environment_variable` credential. |
 
 ## Features that behave differently

@@ -303,8 +303,9 @@ Example response:
 
 Use `member_role_id` to allow a [custom role](../user/custom_roles/_index.md) to merge to a group protected branch.
 On GitLab.com, the custom role must belong to the same top-level group as the protected branch.
-On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role
+On GitLab Self-Managed and GitLab Dedicated, the custom role must be instance-wide
 or belong to the same top-level group.
+You cannot use a custom admin role.
 
 ```shell
 curl --request POST \
@@ -420,8 +421,9 @@ Elements in the `allowed_to_push`, `allowed_to_merge`, and `allowed_to_unprotect
 Each access level must be a valid value from the [valid access levels](#valid-access-levels).
 On GitLab.com, the custom role referenced by `member_role_id` must belong to the same top-level group
 as the protected branch.
-On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role
+On GitLab Self-Managed and GitLab Dedicated, the custom role must be instance-wide
 or belong to the same top-level group.
+You cannot use a custom admin role.
 
 - To update access levels, you must also pass the `id` of the `access_level` in the respective hash.
 - To delete access levels, you must pass `_destroy` set to `true`. See the following examples.

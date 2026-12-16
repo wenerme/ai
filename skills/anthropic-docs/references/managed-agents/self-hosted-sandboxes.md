@@ -195,6 +195,19 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       puts environment.id
       ```
 
+      ```rust Rust
+      use anthropic::types::beta::environments::{
+          BetaSelfHostedConfigParams, EnvironmentCreateParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let config = BetaSelfHostedConfigParams::new();
+      let params = EnvironmentCreateParams::new("self-hosted").config(config);
+      let environment = client.beta().environments().create(params).await?;
+      println!("{}", environment.id);
+      ```
+
       ```hcl Terraform
       resource "anthropic_beta_environment" "self_hosted" {
         name = "self-hosted"
@@ -231,7 +244,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.16.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -245,7 +258,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -295,7 +308,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
   </Step>
 
   <Step title="Verify the worker is connected">
-    On your own machine, set `ANTHROPIC_API_KEY` to your Claude API key (not the environment key) and `ANTHROPIC_ENVIRONMENT_ID` (python, ruby: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) to the environment ID. Confirm that `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) is at least 1:
+    On your own machine, set `ANTHROPIC_API_KEY` to your Claude API key (not the environment key) and `ANTHROPIC_ENVIRONMENT_ID` (python, ruby, rust: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) to the environment ID. Confirm that `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) is at least 1:
 
     <CodeGroup>
       ```bash cURL
@@ -370,13 +383,22 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
 
       puts "workers_polling=#{stats.workers_polling}"
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let work = client.beta().environments().work();
+      let stats = work.stats(environment_id).await?;
+
+      println!("workers_polling={}", stats.workers_polling.unwrap_or(0));
+      ```
     </CodeGroup>
 
     If `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) stays at 0, see [Troubleshooting](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations#troubleshooting).
   </Step>
 
   <Step title="Start a session">
-    Set `AGENT_ID` (python, ruby: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) to your agent’s ID. Create a session that targets the environment, then send it a task:
+    Set `AGENT_ID` (python, ruby, rust: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) to your agent’s ID. Create a session that targets the environment, then send it a task:
 
     <CodeGroup>
       ```bash cURL
@@ -568,6 +590,21 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
           }
         ]
       )
+      ```
+
+      ```rust Rust
+      let params = SessionCreateParams::builder()
+          .agent(agent_id)
+          .environment_id(environment_id)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      let task = r#"Write the output of "uname -a" to hello.txt in your working directory."#;
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .add_event(BetaManagedAgentsEventParams::user_message(task))
+          .build();
+      client.beta().sessions().events().send(params).await?;
       ```
     </CodeGroup>
 

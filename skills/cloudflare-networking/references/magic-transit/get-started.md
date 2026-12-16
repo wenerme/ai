@@ -25,13 +25,15 @@ To start, [contact the Cloudflare team ↗︎](https://www.cloudflare.com/networ
 
 Self-serve prefix onboarding
 
-You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account. Turning on the flow can take up to 10 business days. The self-serve flow does not support IPv6 prefixes, because they need extra provisioning from Cloudflare. For IPv6 prefixes, contact your account team, and refer to [Configure IPv6 (beta)](https://developers.cloudflare.com/magic-transit/how-to/ipv6/).
 
-The self-serve flow replaces the [Draft Letter of Agency](#draft-letter-of-agency) and [Verify IRR entries](#verify-irr-entries) steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Cloudflare unlocks your prefix after specific conditions are met. For the conditions, refer to [Unlock a prefix onboarded with self-serve BYOIP](#unlock-a-prefix-onboarded-with-self-serve-byoip). The other steps on this page still apply.
+The self-serve flow replaces the [Draft Letter of Agency](#draft-letter-of-agency) and [Verify IRR entries](#verify-irr-entries) steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Your prefix unlocks automatically after specific conditions are met. For the conditions, refer to [Unlock a prefix onboarded with self-serve BYOIP](#unlock-a-prefix-onboarded-with-self-serve-byoip). The other steps on this page still apply.
 
 ## IPs
 
-To use Magic Transit, you need to own a publicly routable IP address block with a minimum size of `/24`. If you do not own a `/24` address block, you can use Magic Transit with a Cloudflare-owned IP address. This option is helpful if you do not meet the `/24` prefix length requirements or want to protect a smaller network.
+To use Magic Transit, you need to own a publicly routable IPv4 address block with a minimum size of `/24`. If you do not own a `/24` address block, you can use Magic Transit with a Cloudflare-owned IP address. This option is helpful if you do not meet the `/24` prefix length requirements or want to protect a smaller network.
+
+[IPv6 support for Magic Transit](https://developers.cloudflare.com/magic-transit/how-to/ipv6/) is in beta. IPv6 prefixes must be between `/48` and `/32`. To use IPv6, contact your account team.
 
 To protect your network with a Cloudflare IP address, contact your account manager. After you receive your IP address:
 
@@ -182,19 +184,23 @@ Configure [static routes](https://developers.cloudflare.com/magic-transit/how-to
 
 ## Run pre-flight checks
 
-After setting up your tunnels and routes, Cloudflare validates:
+Before you advertise your prefixes, check the following items:
 
 - Tunnel connectivity
 - Tunnel and endpoint [health checks](https://developers.cloudflare.com/magic-transit/reference/tunnel-health-checks/#tunnel-health-checks)
+- Maximum segment size (MSS) configurations
 - Letter of Agency (LOA)
 - Internet Routing Registry (IRR)
-- Maximum segment size (MSS) configurations
 
-Cloudflare applies configurations to the global network, which takes around one day to roll out.
+Who runs these checks depends on how you onboard.
+
+**Self-serve BYOIP flow:** You run the checks. During prefix validation, Cloudflare generates the LOA and checks your IRR records. You must confirm that your tunnels are connected, your health checks pass, and your MSS values are correct.
+
+**Onboarding with Cloudflare Professional Services:** The Professional Services team runs the checks with you. For Professional Services timelines, refer to the Layer 3 DDoS Prevention services in the [Professional Services service-specific terms ↗︎](https://www.cloudflare.com/service-specific-terms-professional-services/).
 
 ## Advertise prefixes
 
-Once pre-flight checks are completed, Cloudflare unlocks your prefixes for you to [advertise via the dashboard, API or BGP](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/) at a time of your choosing. Refer to [Dynamic advertisement best practices](https://developers.cloudflare.com/byoip/concepts/dynamic-advertisement/best-practices/) to learn more about advertising prefixes.
+If you onboard with Professional Services, the Professional Services team unlocks your prefixes after the pre-flight checks are complete. If you onboard with the self-serve BYOIP flow, your prefixes unlock automatically after specific conditions are met. Refer to [Unlock a prefix onboarded with self-serve BYOIP](#unlock-a-prefix-onboarded-with-self-serve-byoip). In both cases, you then [advertise the prefixes via the dashboard, API, or BGP](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/) at a time of your choosing. Refer to [Dynamic advertisement best practices](https://developers.cloudflare.com/byoip/concepts/dynamic-advertisement/best-practices/) to learn more about advertising prefixes.
 
 If you are using a Cloudflare IP, you do not need to advertise your prefixes.
 
@@ -223,7 +229,11 @@ Cloudflare does not advertise the prefix for you. After Cloudflare unlocks the p
 
 Caution
 
-After Cloudflare unlocks the prefix, you must still complete the [pre-flight checks](#run-pre-flight-checks) with Cloudflare before you advertise the prefix. If you advertise the prefix before all checks pass, traffic to the prefix can be dropped or disrupted, and Magic Transit might not protect your network as expected.
+After the prefix unlocks, you must run the [pre-flight checks](#run-pre-flight-checks) yourself before you advertise the prefix. Cloudflare does not run these checks for the self-serve flow. If you advertise the prefix before you complete the checks and fix any problems that they show, Cloudflare cannot deliver some or all traffic to your network. You see this as packet loss. For example, packet loss occurs in these cases:
+
+- No route exists for the traffic.
+- Health checks show that your tunnels are down or degraded.
+- MSS clamping is not configured.
 
 ## Next steps
 
@@ -241,5 +251,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/magic-transit/get-started/#page","headline":"Get started","description":"Set up Magic Transit to protect your network infrastructure.","url":"https://developers.cloudflare.com/magic-transit/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/magic-transit/get-started/og.png?v=3c5999d1a75ecd1d","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPsec"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/magic-transit/get-started/#page","headline":"Get started","description":"Set up Magic Transit to protect your network infrastructure.","url":"https://developers.cloudflare.com/magic-transit/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/magic-transit/get-started/og.png?v=3c5999d1a75ecd1d","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPsec"]}
 ```

@@ -21,7 +21,7 @@ Use MCP servers when you:
 
 To give an agent an MCP server’s tools, allow the host before you save the agent:
 
-1. In your [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go), add the MCP server’s exact hostname. A hostname doesn’t cover its subdomains.
+1. In your [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go), add the MCP server’s exact hostname. A hostname doesn’t cover its subdomains. If the file already has an `mcp` section, edit that one.
 
    ```yaml
    mcp:

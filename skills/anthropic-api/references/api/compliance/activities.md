@@ -634,7 +634,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_file_exported"`
 
-    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of a chat, their own or one shared with them. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
   - `"claude_file_text_extracted"`
 
@@ -3480,7 +3480,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_file_exported"`
 
-    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of a chat, their own or one shared with them. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
   - `"claude_file_text_extracted"`
 
@@ -42594,7 +42594,7 @@ so keep paging until `has_more` is `false`.
 
   - `ClaudeFileExported object`
 
-    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of a chat, their own or one shared with them. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
     - `type: optional "claude_file_exported"`
 
@@ -119018,7 +119018,7 @@ so keep paging until `has_more` is `false`.
 
         - `user_agent: optional string or null`
 
-    - `updates: array of Name or Capabilities or RedactContent or 163 more`
+    - `updates: array of Name or Capabilities or RedactContent or 166 more`
 
       - `Name object`
 
@@ -119782,6 +119782,22 @@ so keep paging until `has_more` is `false`.
         - `previous_value: optional boolean or null`
 
           Setting value immediately before this change. Null means the setting had not been set for the organization, so the plan default applied.
+
+      - `BrowserCaptchaAttemptsEnabled object`
+
+        The setting that lets members have Claude try to get through websites' CAPTCHAs and other human checks in its browsers was changed for the organization.
+
+        - `type: optional "browser_captcha_attempts_enabled"`
+
+          default: browser_captcha_attempts_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
 
       - `CodeExecutionNetworkEgressEnabled object`
 
@@ -121819,6 +121835,22 @@ so keep paging until `has_more` is `false`.
 
           Setting value immediately before this change
 
+      - `ClaudeScienceAutoReviewEnabled object`
+
+        The setting that lets members turn on Claude Science auto-review was changed for the organization.
+
+        - `type: optional "claude_science_auto_review_enabled"`
+
+          default: claude_science_auto_review_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
+
       - `ClaudeScienceSavedWorkImportEnabled object`
 
         The setting that lets members add Claude Science app work saved on their computer to Claude was changed for the organization.
@@ -121866,6 +121898,22 @@ so keep paging until `has_more` is `false`.
         - `previous_value: optional boolean or null`
 
           Setting value immediately before this change. Null or absent means the setting had not been set for the organization, so the default (off) applied.
+
+      - `ClaudeCodeMcpEventsEnabled object`
+
+        The setting that lets members have Claude Code watch MCP servers for events and act on them was changed for the organization.
+
+        - `type: optional "claude_code_mcp_events_enabled"`
+
+          default: claude_code_mcp_events_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
 
       - `ArtifactConnectorsEnabled object`
 
@@ -218692,7 +218740,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
   - `ClaudeFileExported object`
 
-    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of a chat, their own or one shared with them. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
     - `type: optional "claude_file_exported"`
 
@@ -295116,7 +295164,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
         - `user_agent: optional string or null`
 
-    - `updates: array of Name or Capabilities or RedactContent or 163 more`
+    - `updates: array of Name or Capabilities or RedactContent or 166 more`
 
       - `Name object`
 
@@ -295880,6 +295928,22 @@ curl https://api.anthropic.com/v1/compliance/activities \
         - `previous_value: optional boolean or null`
 
           Setting value immediately before this change. Null means the setting had not been set for the organization, so the plan default applied.
+
+      - `BrowserCaptchaAttemptsEnabled object`
+
+        The setting that lets members have Claude try to get through websites' CAPTCHAs and other human checks in its browsers was changed for the organization.
+
+        - `type: optional "browser_captcha_attempts_enabled"`
+
+          default: browser_captcha_attempts_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
 
       - `CodeExecutionNetworkEgressEnabled object`
 
@@ -297917,6 +297981,22 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
           Setting value immediately before this change
 
+      - `ClaudeScienceAutoReviewEnabled object`
+
+        The setting that lets members turn on Claude Science auto-review was changed for the organization.
+
+        - `type: optional "claude_science_auto_review_enabled"`
+
+          default: claude_science_auto_review_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
+
       - `ClaudeScienceSavedWorkImportEnabled object`
 
         The setting that lets members add Claude Science app work saved on their computer to Claude was changed for the organization.
@@ -297964,6 +298044,22 @@ curl https://api.anthropic.com/v1/compliance/activities \
         - `previous_value: optional boolean or null`
 
           Setting value immediately before this change. Null or absent means the setting had not been set for the organization, so the default (off) applied.
+
+      - `ClaudeCodeMcpEventsEnabled object`
+
+        The setting that lets members have Claude Code watch MCP servers for events and act on them was changed for the organization.
+
+        - `type: optional "claude_code_mcp_events_enabled"`
+
+          default: claude_code_mcp_events_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
 
       - `ArtifactConnectorsEnabled object`
 

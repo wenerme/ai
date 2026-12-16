@@ -143,6 +143,15 @@ Once your agent works as expected:
     title: "My first session"
   )
   ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent("agent_01J8XkN5uT3vHpLqRfWdY2")
+      .environment_id("env_01K2mPsT7hNwR4jXuLvCqD8")
+      .title("My first session")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 ## Availability

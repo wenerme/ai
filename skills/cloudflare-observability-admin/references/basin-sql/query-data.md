@@ -95,6 +95,50 @@ The API requires an API token with the appropriate permissions in the Authorizat
 
 For a full list of supported SQL commands, refer to the [Basin SQL reference](https://developers.cloudflare.com/basin-sql/sql-reference/).
 
+## Query a FedRAMP Moderate catalog
+
+FedRAMP Moderate beta
+
+Basin SQL support for the FedRAMP Moderate jurisdiction is in beta and is awaiting FedRAMP Moderate certification.
+
+If your catalog is in the FedRAMP Moderate jurisdiction, send queries to the FedRAMP Basin SQL endpoint at `api.fedramp.sql.cloudflarestorage.com`. For access and catalog setup, refer to [Basin Catalog jurisdictional restrictions](https://developers.cloudflare.com/basin-catalog/platform/data-location/#jurisdictional-restrictions).
+
+Bucket-scoped API tokens
+
+If your API token is scoped to specific R2 buckets, include the FedRAMP bucket in its [access policy](https://developers.cloudflare.com/r2/api/tokens/#resources). Use `com.cloudflare.edge.r2.bucket.<ACCOUNT_ID>_fedramp_<BUCKET_NAME>` as the resource ID. A token scoped only to a same-named bucket in the default jurisdiction cannot query the FedRAMP catalog.
+
+### Wrangler
+
+With Wrangler 4.174.0 or later, pass `--jurisdiction fedramp` when you query the warehouse. Set `WRANGLER_BASIN_SQL_AUTH_TOKEN` as described in [Query via Wrangler](#query-via-wrangler).
+
+npmyarnpnpm
+
+```
+npx wrangler basin sql query --jurisdiction fedramp <WAREHOUSE_NAME> "SELECT * FROM namespace.table_name LIMIT 10"
+```
+
+```
+yarn wrangler basin sql query --jurisdiction fedramp <WAREHOUSE_NAME> "SELECT * FROM namespace.table_name LIMIT 10"
+```
+
+```
+pnpm wrangler basin sql query --jurisdiction fedramp <WAREHOUSE_NAME> "SELECT * FROM namespace.table_name LIMIT 10"
+```
+
+### REST API
+
+Send a `POST` request to the FedRAMP endpoint using your R2 bucket name and an [API token with the required permissions](#authentication).
+
+```bash
+curl -X POST \
+  "https://api.fedramp.sql.cloudflarestorage.com/api/v1/accounts/${ACCOUNT_ID}/basin-sql/query/${BUCKET_NAME}" \
+  -H "Authorization: Bearer ${WRANGLER_BASIN_SQL_AUTH_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "SELECT * FROM namespace.table_name LIMIT 10"
+  }'
+```
+
 ## Authentication
 
 To query data with Basin SQL, you must provide a Cloudflare API token with Basin SQL, Basin Catalog, and R2 storage permissions. Basin SQL requires these permissions to access catalog metadata and read the underlying data files stored in R2.
@@ -163,5 +207,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/query-data/#page","headline":"Query data","description":"Understand how to query data with Basin SQL","url":"https://developers.cloudflare.com/basin-sql/query-data/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/query-data/og.png?v=babebcf967cb2a0a","dateModified":"2026-10-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/query-data/#page","headline":"Query data","description":"Understand how to query data with Basin SQL","url":"https://developers.cloudflare.com/basin-sql/query-data/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/query-data/og.png?v=babebcf967cb2a0a","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

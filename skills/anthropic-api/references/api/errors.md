@@ -54,7 +54,7 @@ The SDK doesn’t retry an error in a stream. To catch one, see [Handle an error
 
 ### Retries
 
-By default, the SDK retries a failed request up to two times (three attempts in all). To change the number of retries, set `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) on the client. A value of `0` turns retries off.
+By default, the SDK retries a failed request up to two times (three attempts in all). To change the number of retries, set `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) on the client. A value of `0` turns retries off.
 
 For each failed attempt, the SDK determines two things:
 
@@ -314,6 +314,25 @@ This section lists what to catch or check in the SDK for each kind of error. To 
 
     To reach the underlying exception, see [Handling errors in Ruby](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby#handling-errors).
   </Tab>
+
+  <Tab title="Rust">
+    A failed call returns a `CallError`, and a stream that fails after it starts returns a `StreamError`. These types are in the `anthropic` crate’s root, and `ErrorCode` is in `anthropic::error`. The first arm that matches wins, so put the narrower pattern first.
+
+    | To handle | Match |
+    | ----- | ----- |
+    | One [error code](https://platform.claude.com/docs/en/api/errors#error-codes) | `CallError::Api(error) if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached)` (see [Handle a specific error code](https://platform.claude.com/docs/en/api/handle-errors#handle-a-specific-error-code)) |
+    | One HTTP status, such as 429 | `CallError::Api(error) if error.kind() == ApiErrorKind::RateLimit` |
+    | Every 4xx | `CallError::Api(error) if error.is_client_error()` |
+    | Every 5xx, such as 500, 504, and 529 | `CallError::Api(error) if error.is_server_error()` |
+    | Every error response | `CallError::Api(error)` |
+    | An error event in a stream | `StreamError::Event(error)` |
+    | A client timeout (the SDK stopped waiting) | `CallError::Timeout(error)`, or `StreamError::Timeout(error)` in mid-stream |
+    | A connection failure | `CallError::Connection(error)`, or `StreamError::Connection(error)` in mid-stream |
+
+    For a status that has no `ApiErrorKind` variant, compare `error.status()`.
+
+    For more, see [Handling errors in Rust](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust#handling-errors).
+  </Tab>
 </Tabs>
 
 The table goes by HTTP status and error code, not by `error.type`:
@@ -321,7 +340,7 @@ The table goes by HTTP status and error code, not by `error.type`:
 * A 503 with `overloaded_error` counts as a 5xx, not as a 529.
 * An error event in a stream never matches a status row or a code’s class. Its HTTP status is the stream’s 200 or is missing.
 
-To go by `error.type` instead, check the error’s `type` (csharp: `Type`; go: `Type()`; java: `type()`; php: `getType()`) as in [Handle an error in a stream](https://platform.claude.com/docs/en/api/handle-errors#handle-an-error-in-a-stream).
+To go by `error.type` instead, check the error’s `type` (csharp: `Type`; go: `Type()`; java: `type()`; php: `getType()`; rust: `error_type()`) as in [Handle an error in a stream](https://platform.claude.com/docs/en/api/handle-errors#handle-an-error-in-a-stream).
 
 ## Request ID
 
@@ -329,9 +348,9 @@ Every API response includes a unique `request-id` header. This header contains a
 
 On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), responses include two request IDs: the AWS request ID (`x-amzn-requestid`, primary, indexed in CloudTrail) and the Anthropic request ID (`request-id`, secondary). Use the AWS request ID for CloudTrail lookups and the Anthropic request ID for Anthropic support tickets.
 
-When the API returns an error response, read the ID from the SDK error in `request_id` (typescript: `requestID`; csharp, go: `RequestID`; java: `requestId()`; php: `getRequestID()`). For a sample, see [Catch errors by kind](https://platform.claude.com/docs/en/api/handle-errors#catch-errors-by-kind). When a request succeeds, read the ID from the response.
+When the API returns an error response, read the ID from the SDK error in `request_id` (typescript: `requestID`; csharp, go: `RequestID`; java: `requestId()`; php: `getRequestID()`; rust: `request_id()`). For a sample, see [Catch errors by kind](https://platform.claude.com/docs/en/api/handle-errors#catch-errors-by-kind). When a request succeeds, read the ID from the response.
 
-The Python and TypeScript SDKs expose the request ID on top-level response objects, as `_request_id`. The C#, Go, Java, and PHP SDKs expose it through their raw-response accessors, and the Ruby SDK through [middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware). In every SDK except Ruby, use `with_raw_response` (typescript: `.withResponse()`; java: `.withRawResponse()`; csharp: `WithRawResponse`; go: `option.WithResponseInto()`; php: `->raw`) to read any other [response header](https://platform.claude.com/docs/en/api/overview#response-headers), such as `anthropic-organization-id` and [`anthropic-workspace-id`](https://platform.claude.com/docs/en/manage-claude/workspaces#identify-the-workspace-behind-an-api-response). In Ruby, use the same middleware. On Claude Platform on AWS, use the raw-response accessor to read the AWS request ID (`x-amzn-requestid`) as well:
+The Python, TypeScript, and Rust SDKs expose the request ID on top-level response objects, as `_request_id` (rust: `request_id()`). The C#, Go, Java, and PHP SDKs expose it through their raw-response accessors, and the Ruby SDK through [middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware). In every SDK except Ruby, use `with_raw_response` (typescript: `.withResponse()`; java: `.withRawResponse()`; csharp: `WithRawResponse`; go: `option.WithResponseInto()`; php: `->raw`; rust: `.with_response()`) to read any other [response header](https://platform.claude.com/docs/en/api/overview#response-headers), such as `anthropic-organization-id` and [`anthropic-workspace-id`](https://platform.claude.com/docs/en/manage-claude/workspaces#identify-the-workspace-behind-an-api-response). In Ruby, use the same middleware. On Claude Platform on AWS, use the raw-response accessor to read the AWS request ID (`x-amzn-requestid`) as well:
 
 <CodeGroup>
   ```bash cURL
@@ -496,6 +515,15 @@ The Python and TypeScript SDKs expose the request ID on top-level response objec
     .withResponse();
   console.log("AWS request ID:", raw.headers.get("x-amzn-requestid"));
   console.log("Anthropic request ID:", request_id);
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("Request ID: {}", message.request_id().unwrap_or_default());
   ```
 </CodeGroup>
 
@@ -668,6 +696,17 @@ If you don’t need to process events incrementally, the SDK can consume the str
   ).accumulated_message
 
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Write a detailed analysis...");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 128_000);
+  let stream = client.messages().create_stream(params).accumulate().await?;
+  let message = stream.final_message().await?;
+
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

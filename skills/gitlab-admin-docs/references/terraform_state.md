@@ -286,3 +286,62 @@ The encryption key is derived from both the `db_key_base` and the project ID. If
 To learn how to manually decrypt files, see the documentation from [Lockbox](https://github.com/ankane/lockbox).
 
 To view the encryption key generation process, see the [state uploader code](https://gitlab.com/gitlab-org/gitlab/-/blob/e0137111fbbd28316f38da30075aba641e702b98/app/uploaders/terraform/state_uploader.rb#L43).
+
+#### Decrypt a state file in the Rails console
+
+The Rails console has access to the `db_key_base` secrets of your instance,
+so you can decrypt a state file without copying `db_key_base` off the instance.
+The key for each state file is derived from `db_key_base` and the project ID.
+If you rotated `db_key_base`, the script tries each known key.
+
+Prerequisites:
+
+- You must have shell access to a node that runs GitLab Rails.
+- You must have the numeric ID of the project that owns the state.
+- You must have a copy of the encrypted state file on the node where you run the Rails console.
+- The instance must use the same `db_key_base` that encrypted the file.
+  If you restore to a new instance, restore the GitLab secrets file first
+  (`/etc/gitlab/gitlab-secrets.json` for Linux package installations).
+
+> [!warning]
+> Terraform state files can contain secrets.
+> Write the decrypted file to a directory that only you can read, and delete it when you finish.
+
+To decrypt a state file:
+
+1. Check whether the file is encrypted. If the file is readable JSON, it's not encrypted and you can use it as is.
+1. Start a [Rails console session](operations/rails_console.md).
+1. Set `project_id` and `path`, then run the script:
+
+   ```ruby
+   project_id = 12345
+   path       = '/tmp/1.tfstate'
+   out_path   = "#{path}.decrypted"
+
+   ciphertext = File.binread(path); nil
+
+   secrets = Gitlab::Encryption::KeyProvider[:db_key_base]
+     .decryption_keys.map(&:secret); nil
+
+   plaintext = nil
+   secrets.each do |secret|
+     key = OpenSSL::HMAC.digest('SHA256', secret, project_id.to_s)
+     plaintext = Lockbox.new(key: key).decrypt(ciphertext)
+     break
+   rescue Lockbox::DecryptionError
+     next
+   end; nil # Prevents the console from printing the keys
+
+   raise 'Decryption failed with all known keys' unless plaintext
+
+   File.binwrite(out_path, plaintext, perm: 0o600)
+   puts "Wrote #{out_path}"
+   ```
+
+   In the script, `project_id` is the ID of the project that owns the state,
+   and `path` is the full path to the encrypted state file.
+
+The script writes the decrypted state to the path of the input file with a `.decrypted` suffix.
+The original file is not changed.
+
+If decryption fails, verify that the project ID is correct and that the file was encrypted by this instance.

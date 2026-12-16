@@ -20,6 +20,8 @@ These steps restore your backup and pause the agents again before any sandbox st
 
 <Steps>
   <Step title="Stop what starts work, and list the paused agents">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     Before the restore, stop your own workers, the applications that call the server, and what starts sandboxes. On Docker Compose, stop the `sandbox` service. On Kubernetes, scale each `cma-dispatcher` Deployment to 0. Pods keep running, so [stop each sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox) that you suspect.
 
     Last, read every page of [`GET /v1/agents?include_archived=true`](https://platform.claude.com/docs/en/api/beta/agents/list) on your server as an administrator, and note each agent whose `status.type` is `pausing` or `paused`. If no server runs, first start the new release’s servers as in step 4. If they can’t start, wait until step 5 to read the list.

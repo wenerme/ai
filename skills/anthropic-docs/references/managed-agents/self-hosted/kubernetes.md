@@ -354,6 +354,8 @@ Run the commands in the second terminal from [Run a session](https://platform.cl
 
 ## Uninstall the stack
 
+If a tool such as Argo CD manages your deployment, turn off its automated sync permanently.
+
 Delete the sandboxes first. `helm uninstall` deletes the network policies that confine sandboxes, but the sandboxes that the dispatcher made for sessions keep running.
 
 These steps don’t touch your database, but they delete the Secrets. To use the database again, you need your copy of the encryption key.

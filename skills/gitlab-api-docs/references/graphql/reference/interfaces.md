@@ -532,6 +532,7 @@ Returns either a "Group" type for users with :read_group permission, or a "Group
 | `id` | [`ID`](scalars.md#id) | ID of the group. |
 | `name` | [`String`](scalars.md#string) | Name of the group. |
 | `userPermissions` | [`GroupPermissions`](objects.md#grouppermissions) | Permissions for the current user on the group. |
+| `webPath` | [`String`](scalars.md#string) | Web path of the group. |
 | `webUrl` | [`String`](scalars.md#string) | Web URL of the group. |
 
 ## `LabelInterface`
@@ -778,6 +779,7 @@ Represents metadata associated with a Package file.
 | `name` | [`String`](scalars.md#string) | Name of the project without the namespace. |
 | `nameWithNamespace` | [`String`](scalars.md#string) | Name of the project including the namespace. |
 | `userPermissions` | [`ProjectPermissions`](objects.md#projectpermissions) | Permissions for the current user on the project. |
+| `webPath` | [`String`](scalars.md#string) | Web path of the project. |
 | `webUrl` | [`String`](scalars.md#string) | Web URL of the project. |
 
 ## `RegistryInterface`

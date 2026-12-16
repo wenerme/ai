@@ -1743,7 +1743,7 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
 
     `format: unixtime`
 
-  - `data: object { session_id, type }`
+  - `data: object { session_id, type, app }`
 
     - `session_id: string`
 
@@ -1754,6 +1754,10 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
       The session transport.
 
       - `"webrtc"`
+
+    - `app: optional map[unknown]`
+
+      Opaque application data supplied on the activated Instant Connect ticket.
 
   - `object: "event"`
 
@@ -3086,7 +3090,7 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
 
       `format: unixtime`
 
-    - `data: object { session_id, type }`
+    - `data: object { session_id, type, app }`
 
       - `session_id: string`
 
@@ -3097,6 +3101,10 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
         The session transport.
 
         - `"webrtc"`
+
+      - `app: optional map[unknown]`
+
+        Opaque application data supplied on the activated Instant Connect ticket.
 
     - `object: "event"`
 

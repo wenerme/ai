@@ -327,6 +327,22 @@ The following example shows how to enable citations on a plain text document wit
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let document = DocumentBlockParam::from_text("The grass is green. The sky is blue.")
+      .title("My Document")
+      .context("This is a trustworthy document.")
+      .citations(CitationsConfigParam::new().enabled(true));
+  let question = MessageParam::user([
+      document.into(),
+      ContentBlockParam::text("What color is the grass and sky?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 <Tip>
@@ -777,6 +793,25 @@ The citation blocks generated in responses cannot be cached directly, but the so
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Long document content (for example, technical documentation)
+  let padding = " ... ".repeat(1000); // Minimum cacheable length
+  let long_document = format!("This is a very long document with thousands of words...{padding}");
+
+  let document = DocumentBlockParam::from_text(long_document)
+      .citations(CitationsConfigParam::new().enabled(true))
+      .cache_control(CacheControl::ephemeral()); // Cache the document content
+  let question = MessageParam::user([
+      document.into(),
+      ContentBlockParam::text("What does this document say about API features?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 In this example:
@@ -1054,6 +1089,20 @@ Plain text documents are automatically chunked into sentences. You can provide t
       )
 
       puts cited_response
+      ```
+
+      ```rust Rust
+      let document = DocumentBlockParam::from_file_id(&file_id)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let cited_response = client.messages().create(params).await?;
+      println!("{cited_response:#?}");
       ```
     </CodeGroup>
   </Tab>
@@ -1381,6 +1430,24 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
 
       puts response
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let pdf = tokio::fs::read("/path/to/document.pdf").await?;
+
+      let document = DocumentBlockParam::from_pdf_bytes(pdf)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      ```
     </CodeGroup>
   </Tab>
 
@@ -1656,6 +1723,23 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
 
       puts response
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+      let document = DocumentBlockParam::from_pdf_url(url)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      ```
     </CodeGroup>
   </Tab>
 
@@ -1888,6 +1972,20 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
       )
 
       puts cited_response
+      ```
+
+      ```rust Rust
+      let document = DocumentBlockParam::from_file_id(&file_id)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let cited_response = client.messages().create(params).await?;
+      println!("{cited_response:#?}");
       ```
     </CodeGroup>
   </Tab>
@@ -2217,6 +2315,23 @@ Custom content documents give you control over citation granularity. In the docu
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let source = ContentBlockSource::new(["First chunk", "Second chunk"]);
+  let document = DocumentBlockParam::new(source)
+      .title("Document Title")
+      .context("Context about the document that will not be cited from")
+      .citations(CitationsConfigParam::new().enabled(true));
+  let question = MessageParam::user([
+      document.into(),
+      ContentBlockParam::text("Summarize this document."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

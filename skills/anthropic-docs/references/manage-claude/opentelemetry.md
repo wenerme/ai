@@ -6,7 +6,7 @@ featureMetadata:
   topic:
     title: OpenTelemetry
     url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-  status: beta
+  status: stable
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -27,18 +27,14 @@ featureMetadata:
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
   supportedPlatforms:
-    Claude API: beta
-    Amazon Bedrock: beta
-    Amazon Bedrock (bedrock-runtime): beta
-    Claude Platform on AWS: beta
-    Claude Models on Google Cloud (Anthropic managed): beta
-    Claude Models on Google Cloud (Google managed): beta
-    Microsoft Foundry: beta
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
-
-<Note>
-  OpenTelemetry export is in beta. It’s provided under your agreement with Anthropic, including the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
-</Note>
 
 <video aria-label="Trace agents with OpenTelemetry on the Claude Platform">
   <source src="https://media.platform.claude.com/docs/opentelemetry/tracing/overview-1080p.mp4" type="video/mp4" media="(min-width: 1280px)" />
@@ -280,7 +276,7 @@ Don’t rely on spans for a complete record of your API usage. Their delivery is
 
 ## Availability
 
-OpenTelemetry is in beta on every model.
+OpenTelemetry is available on every model.
 
 ### API support
 
@@ -290,7 +286,7 @@ OpenTelemetry is in beta on every model.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Available | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
@@ -298,4 +294,4 @@ OpenTelemetry is in beta on every model.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |

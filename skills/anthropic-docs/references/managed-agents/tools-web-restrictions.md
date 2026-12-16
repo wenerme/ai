@@ -396,6 +396,42 @@ The following example creates an agent that limits `web_search` to two sites and
   end
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentTool, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsModel, BetaManagedAgentsUserLocation,
+      BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let location = BetaManagedAgentsUserLocation::new()
+      .country("US")
+      .timezone("America/Los_Angeles");
+  let web_search = BetaManagedAgentsWebSearchToolConfigParams::new()
+      .allowed_domains(["docs.example.com", "arxiv.org"])
+      .user_location(location);
+  let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+      .blocked_domains(["ads.example.com"])
+      .max_content_tokens(50_000);
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(web_search)
+      .add_config(web_fetch);
+
+  let params = AgentCreateParams::builder()
+      .name("Research Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  for tool in &agent.tools {
+      if let BetaManagedAgentsAgentTool::AgentToolset20260401(toolset) = tool {
+          println!("{}", serde_json::to_string_pretty(&toolset.configs)?);
+      }
+  }
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "research_agent" {
     name  = "Research Agent"

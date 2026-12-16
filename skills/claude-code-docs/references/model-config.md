@@ -21,7 +21,7 @@ For the `model` setting in Claude Code, you can configure either:
 * A **model alias**
 * A **model name**
   * Anthropic API: a full **[model name](https://platform.claude.com/docs/en/about-claude/models/overview)**
-  * Amazon Bedrock: an inference profile ARN
+  * Amazon Bedrock: an inference profile ID or ARN
   * Microsoft Foundry: a deployment name
   * Google Cloud's Agent Platform: a version name
 
@@ -29,7 +29,7 @@ For guidance on which model and effort level fit different kinds of work, see [C
 
 > [!NOTE]
 >
-> `ANTHROPIC_BASE_URL` changes where requests are sent, not which model answers them. To route Claude through an LLM gateway, see [LLM gateways](https://code.claude.com/docs/en/llm-gateway).
+> The `ANTHROPIC_BASE_URL` variable changes where requests are sent. To route Claude through an LLM gateway, see [LLM gateways](https://code.claude.com/docs/en/llm-gateway).
 
 ### Model aliases
 
@@ -498,9 +498,10 @@ Admins can also configure the organization default to override user selection. W
 
 In the terminal, a new session still starts on the model that the `--model` flag, `ANTHROPIC_MODEL`, managed settings, or `--settings` sets, even with override on. To limit which models members can select, use [organization model restrictions](#organization-model-restrictions) or [`availableModels`](#restrict-model-selection).
 
-Claude Code reads the organization default once at startup, so a default the admin changes mid-session takes effect on the next launch.
+Claude Code picks up an admin's change to the organization default at launch:
 
-When the organization default doesn't override user selection, the first interactive launch after the admin changes it clears the `model` key from your user settings once, so the new default applies. It changes nothing else in the file, and a model you save with `/model` after that launch is kept.
+* **With a session open**: Claude Code reads the organization default once at startup, so a default the admin changes mid-session takes effect on the next launch.
+* **With a saved model**: when the organization default doesn't override user selection, the first interactive launch after that default changes can clear the `model` key from your user settings once, so the new default applies.
 
 The organization default passes through these restriction checks before it is adopted:
 
@@ -536,16 +537,17 @@ The behavior of `default` depends on your account type:
 * **Pro, Max, Ultra, Team, Enterprise, and Anthropic API**: defaults to Opus 5.5
 * **Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform**: defaults to Opus 5.5
 * **Microsoft Foundry**: defaults to Sonnet 5.5
+* **A token from [`claude setup-token`](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token) on a machine with no saved login, such as a CI runner**: defaults to Sonnet 5.5
 
 Before v2.1.280, `default` resolved to Sonnet 5 on Pro and Team Standard.
 
 When an admin has set an [organization default model](#organization-default-model), `default` resolves to that model instead of the account-type default above. Requires Claude Code v2.1.196 or later. `default` can also resolve to the model you set with [`ANTHROPIC_DEFAULT_MODEL`](#set-a-default-model-for-new-sessions), under the conditions listed in its section, or to the model [recorded on your account](#setting-your-model).
 
-When nothing is recorded on your account, managed settings [enforce the allowlist for the Default model](#enforce-the-allowlist-for-the-default-model), and the account-type default is not in `availableModels`, `default` resolves to the enforced Default instead of the account-type default above. When an organization default and enforcement both apply, the organization default replaces the account-type default first and enforcement then applies to it: an allowlisted organization default is kept, while one outside the list resolves to the enforced Default.
-
 > [!NOTE]
 >
 > Fable models are not the account-type default on any plan or provider. Choosing one with `/model` saves it as the selected model in your user settings, so later sessions start on it, apart from the [one-time change to a saved Fable 5.1 pick](#work-with-fable).
+
+When managed settings [enforce the allowlist](#enforce-the-allowlist-for-the-default-model), `default` can resolve to another model in `availableModels`. An organization default also passes through [restriction checks](#organization-default-model).
 
 ### `opusplan` model setting
 
@@ -812,7 +814,7 @@ On the main conversation's model, a [subagent](https://code.claude.com/docs/en/s
 
 #### Check the effort level you set
 
-The effort slider appears in `/model` when a supported model is selected. A level in the session header, for example "with low effort", comes from your effort setting, even if Claude is [still working at the old level](#when-a-new-effort-level-starts). At startup and when you change it, the footer also briefly shows the level set for your session.
+The effort slider appears in `/model` when a supported model is selected. A level in the session header, for example "with low effort", comes from your effort setting or the model's default. When you change the level, the footer also briefly shows it, though Claude might [still be working at the old level](#when-a-new-effort-level-starts).
 
 #### When a new effort level starts
 
@@ -933,7 +935,7 @@ You can set the auto-compact window in these places:
 
 * **For the current model, in this session and later ones**: run `/autocompact` with a value, like `/autocompact 500k`. Claude Code saves it to your user settings under the current model in [`modelSettings`](https://code.claude.com/docs/en/settings-reference#modelsettings) and applies it to the current session. If a higher-priority [settings scope](https://code.claude.com/docs/en/settings.md#settings-precedence) such as managed settings sets its own window for that model or for every model, the command saves your value but the session keeps that scope's window, and the command says so. Run `/autocompact auto` to return to the window tuned for your model. Before v2.1.288, the command saved one window for every model, as the top-level `autoCompactWindow`.
 * **For every model**: set [`autoCompactWindow`](https://code.claude.com/docs/en/settings-reference#autocompactwindow) in a settings file, such as `"autoCompactWindow": 200000` in `~/.claude/settings.json`. A window you saved for a model with `/autocompact` takes precedence over this key in the same file for that model.
-* **For one launch**: start Claude Code with the [`--autocompact`](https://code.claude.com/docs/en/cli-reference#cli-flags) flag, such as `claude --autocompact 500k`. The flag overrides a window set in any settings scope, including managed settings, without changing your saved setting.
+* **For one launch**: start Claude Code with the [`--autocompact`](https://code.claude.com/docs/en/cli-reference#cli-flags) flag, such as `claude --autocompact 500k`. A size you pass with the flag overrides a window set in any settings scope, including managed settings, without changing your saved setting.
 * **In scripts and cloud environments**: set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](https://code.claude.com/docs/en/env-vars) to a token count such as `200000`. Unless Claude Code [ignores the value](#claude_code_auto_compact_window-values), the variable takes precedence over the command, the flag, and the `autoCompactWindow` setting. `/autocompact` then reports the override without saving.
 * **For one subagent**: see [Set the auto-compact window for one subagent](https://code.claude.com/docs/en/sub-agents.md#subagent-auto-compact-window).
 
@@ -1138,13 +1140,13 @@ On Amazon Bedrock and Google Cloud's Agent Platform, a user who starts the sessi
 >
 > Set the model environment variables to specific version IDs as part of your initial setup. Pinning lets you control when your users move to a new model.
 >
-> If you use [Google Cloud's Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5), [Microsoft Foundry, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations), move off Sonnet 4.5. The model's retirement date on these platforms is November 30, 2026, so update your configuration:
+> If you use [Google Cloud's Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5), [Microsoft Foundry, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations), move off Sonnet 4.5. The model has retired on these platforms, so update your configuration:
 >
 > * **On any Claude Code version**: replace Sonnet 4.5 wherever your configuration names it, such as in the `ANTHROPIC_DEFAULT_SONNET_MODEL` or `ANTHROPIC_MODEL` environment variable, the `--model` flag, or the `availableModels` allowlist.
 > * **Before Claude Code v2.1.332, on Agent Platform or Microsoft Foundry**: the `sonnet` alias resolves to Sonnet 4.5, and so does the default model on Microsoft Foundry. Set the `ANTHROPIC_DEFAULT_SONNET_MODEL` environment variable to a newer model such as `claude-sonnet-5`, or on Microsoft Foundry to the newer model's deployment name. Set the `ANTHROPIC_DEFAULT_OPUS_MODEL` environment variable too, or the default model on Agent Platform can become the Sonnet model you set.
 >   * If an enforced `availableModels` list has `sonnet` and no Opus, put the newer model's ID there in its place.
 >
-> After Sonnet 4.5 retires on your platform, requests to it stop working, including background tasks.
+> Requests to Sonnet 4.5 on these platforms fail, including background tasks.
 
 Use the following environment variables with version-specific model IDs for your provider:
 
@@ -1193,9 +1195,7 @@ When you pin a model on a third-party provider, its row in the `/model` picker s
 
 When a row shows the model's name, its default description includes the pinned ID.
 
-Claude Code may also not recognize which features a pinned model supports. You can set the display name and description yourself and declare capabilities with companion environment variables for each pinned model.
-
-These variables take effect on third-party providers such as Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. The `_NAME` and `_DESCRIPTION` variables also take effect when `ANTHROPIC_BASE_URL` points to an [LLM gateway](https://code.claude.com/docs/en/llm-gateway). They have no effect when connecting directly to `api.anthropic.com`.
+You can set the display name and description yourself and declare capabilities with companion environment variables for each pinned model. These variables take effect on third-party providers such as Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. The `_NAME` and `_DESCRIPTION` variables also take effect when `ANTHROPIC_BASE_URL` points to an [LLM gateway](https://code.claude.com/docs/en/llm-gateway).
 
 | Environment variable | Description |
 | - | - |

@@ -117,6 +117,10 @@ Without an SDK, use the REST API reference that [AWS’s guide to Claude Managed
         client = Anthropic::BedrockClient.new
         ```
       </CodeGroupItem>
+
+      <CodeGroupItem language="Rust">
+        The Rust SDK’s Amazon Bedrock client doesn’t support Claude Managed Agents.
+      </CodeGroupItem>
     </CodeGroup>
   </Step>
 </Steps>

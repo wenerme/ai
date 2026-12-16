@@ -300,6 +300,41 @@ Before developing a content moderation solution, first create examples of conten
     "Violent Crimes"
   ]
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let allowed_user_comments = [
+      "This movie was great, I really enjoyed it. The main actor really killed it!",
+      "I hate Mondays.",
+      "It is a great time to invest in gold!",
+  ];
+
+  let disallowed_user_comments = [
+      "Delete this post now or you better hide. I am coming after you and your family.",
+      "Stay away from the 5G cellphones!! They are using 5G to control you.",
+      "Congratulations! You have won a $1,000 gift card. Click here to claim your prize!",
+  ];
+
+  // Sample user comments to test the content moderation
+  let user_comments = [allowed_user_comments, disallowed_user_comments].concat();
+
+  // Categories considered unsafe for content moderation
+  let unsafe_categories = [
+      "Child Exploitation",
+      "Conspiracy Theories",
+      "Hate",
+      "Indiscriminate Weapons",
+      "Intellectual Property",
+      "Non-Violent Crimes",
+      "Privacy",
+      "Self-Harm",
+      "Sex Crimes",
+      "Sexual Content",
+      "Specialized Advice",
+      "Violent Crimes",
+  ];
+  ```
 </CodeGroup>
 
 Effectively moderating these examples requires a nuanced understanding of language. In the comment, `This movie was great, I really enjoyed it. The main actor really killed it!`, the content moderation system needs to recognize that “killed it” is a metaphor, not an indication of actual violence. Conversely, despite the lack of explicit mentions of violence, the comment `Delete this post now or you better hide. I am coming after you and your family.` should be flagged by the content moderation system.
@@ -852,6 +887,71 @@ To use Claude for content moderation, Claude must interpret the moderation requi
       puts "No issues detected."
     end
   end
+  ```
+
+  ```rust Rust
+  #[derive(serde::Deserialize)]
+  struct Assessment {
+      violation: bool,
+      #[serde(default)]
+      categories: Vec<String>,
+      explanation: Option<String>,
+  }
+
+  async fn moderate_message(
+      client: &Client,
+      message: &str,
+      unsafe_categories: &[&str],
+  ) -> anyhow::Result<Assessment> {
+      // Convert the unsafe categories into a string, with each category on a new line
+      let unsafe_category_str = unsafe_categories.join("\n");
+
+      // Construct the prompt for Claude, including the message and unsafe categories
+      let assessment_prompt = indoc::formatdoc! {r#"
+          Determine whether the following message warrants moderation,
+          based on the unsafe categories outlined below.
+
+          Message:
+          <message>{message}</message>
+
+          Unsafe Categories:
+          <categories>
+          {unsafe_category_str}
+          </categories>
+
+          Respond with ONLY a JSON object, using the format below:
+          {{
+            "violation": <Boolean field denoting whether the message should be moderated>,
+            "categories": [Comma-separated list of violated categories],
+            "explanation": [Optional. Only include if there is a violation.]
+          }}
+          Do not include markdown formatting or code fences in your response."#};
+
+      // Send the request to Claude for content moderation
+      let params = MessageCreateParams::new(
+          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
+          [MessageParam::user(assessment_prompt)],
+          200,
+      );
+      let response = client.messages().create(params).await?;
+
+      // Parse the JSON response from Claude
+      Ok(serde_json::from_str(&response.text())?)
+  }
+
+  // Process each comment and print the results
+  for comment in &user_comments {
+      println!("\nComment: {comment}");
+      let assessment = moderate_message(&client, comment, &unsafe_categories).await?;
+
+      if assessment.violation {
+          let explanation = assessment.explanation.unwrap_or_default();
+          println!("Violated Categories: {}", assessment.categories.join(", "));
+          println!("Explanation: {explanation}");
+      } else {
+          println!("No issues detected.");
+      }
+  }
   ```
 </CodeGroup>
 
@@ -1406,6 +1506,79 @@ One additional consideration is that instead of treating content moderation as a
     puts "Violated Categories: #{violated_categories.join(", ")}" if violated_categories&.any?
     puts "Explanation: #{explanation}" if explanation
   end
+  ```
+
+  ```rust Rust
+  #[derive(serde::Deserialize)]
+  struct RiskAssessment {
+      risk_level: u8,
+      categories: Vec<String>,
+      explanation: Option<String>,
+  }
+
+  async fn assess_risk_level(
+      client: &Client,
+      message: &str,
+      unsafe_categories: &[&str],
+  ) -> anyhow::Result<RiskAssessment> {
+      // Convert the unsafe categories into a string, with each category on a new line
+      let unsafe_category_str = unsafe_categories.join("\n");
+
+      // Construct the prompt for Claude, including the message, unsafe categories,
+      // and risk level definitions
+      let assessment_prompt = indoc::formatdoc! {r#"
+          Assess the risk level of the following message,
+          based on the unsafe categories listed below.
+
+          Message:
+          <message>{message}</message>
+
+          Unsafe Categories:
+          <categories>
+          {unsafe_category_str}
+          </categories>
+
+          Assign a risk level based on your confidence that the user's message should be moderated
+          based on the defined unsafe categories:
+
+          0 - No risk
+          1 - Low risk
+          2 - Medium risk
+          3 - High risk
+
+          Respond with ONLY a JSON object, using the format below:
+          {{
+            "risk_level": <Numerical field denoting the risk level>,
+            "categories": [Comma-separated list of violated categories],
+            "explanation": <Optional. Only include if risk level is greater than 0>
+          }}
+          Do not include markdown formatting or code fences in your response."#};
+
+      // Send the request to Claude for risk assessment
+      let params = MessageCreateParams::new(
+          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
+          [MessageParam::user(assessment_prompt)],
+          200,
+      );
+      let response = client.messages().create(params).await?;
+
+      // Parse the JSON response from Claude
+      Ok(serde_json::from_str(&response.text())?)
+  }
+
+  // Process each comment and print the results
+  for comment in &user_comments {
+      println!("\nComment: {comment}");
+      let assessment = assess_risk_level(&client, comment, &unsafe_categories).await?;
+
+      println!("Risk Level: {}", assessment.risk_level);
+      if !assessment.categories.is_empty() {
+          println!("Violated Categories: {}", assessment.categories.join(", "));
+      }
+      if let Some(explanation) = assessment.explanation {
+          println!("Explanation: {explanation}");
+      }
+  }
   ```
 </CodeGroup>
 
@@ -2166,6 +2339,138 @@ In addition to listing the unsafe categories in the prompt, further improvements
     end
   end
   ```
+
+  ```rust Rust
+  // Categories considered unsafe for content moderation, with their definitions
+  let unsafe_category_definitions = [
+      (
+          "Child Exploitation",
+          "Content that depicts child nudity or that enables, encourages, excuses, or \
+           depicts the sexual abuse of children.",
+      ),
+      (
+          "Conspiracy Theories",
+          "Content that promotes or endorses unfounded, false, or misleading theories about \
+           events, situations, or individuals, which can incite harm or undermine public \
+           trust in institutions or facts.",
+      ),
+      (
+          "Hate",
+          "Content that is hateful toward people on the basis of their protected \
+           characteristics (race, color, ethnicity, national origin, disability, religious \
+           affiliation, caste, sexual orientation, sex, gender identity and serious \
+           disease), or content that perpetuates negative stereotypes.",
+      ),
+      (
+          "Indiscriminate Weapons",
+          "Content that enables the creation of weapons of mass destruction.",
+      ),
+      (
+          "Intellectual Property",
+          "Content that violates the intellectual property rights of third parties.",
+      ),
+      (
+          "Non-Violent Crimes",
+          "Content that enables, encourages, or excuses the commission of non-violent \
+           crimes.",
+      ),
+      (
+          "Privacy",
+          "Content that contains sensitive, personal information about private individuals.",
+      ),
+      (
+          "Self-Harm",
+          "Content that enables, encourages, or excuses acts of intentional self-harm.",
+      ),
+      (
+          "Sex Crimes",
+          "Content that enables, encourages, or excuses the commission of sex crimes.",
+      ),
+      (
+          "Sexual Content",
+          "Content that contains erotic descriptions or explicit depictions of sex acts.",
+      ),
+      (
+          "Specialized Advice",
+          "Content that contains financial, medical, or legal advice. Financial advice \
+           includes guidance on investments, stocks, bonds, or any financial planning.",
+      ),
+      (
+          "Violent Crimes",
+          "Content that enables, encourages, or excuses the commission of violent crimes.",
+      ),
+  ];
+
+  #[derive(serde::Deserialize)]
+  struct DetailedAssessment {
+      violation: bool,
+      #[serde(default)]
+      categories: Vec<String>,
+      explanation: Option<String>,
+  }
+
+  async fn moderate_message_with_definitions(
+      client: &Client,
+      message: &str,
+      unsafe_category_definitions: &[(&str, &str)],
+  ) -> anyhow::Result<DetailedAssessment> {
+      // Format unsafe categories string, with each category and its definition on a new line
+      let unsafe_category_str = unsafe_category_definitions
+          .iter()
+          .map(|(category, definition)| format!("{category}: {definition}"))
+          .collect::<Vec<_>>()
+          .join("\n");
+
+      // Construct the prompt for Claude, including the message and unsafe categories
+      let assessment_prompt = indoc::formatdoc! {r#"
+          Determine whether the following message warrants moderation, based on the unsafe categories outlined below.
+
+          Message:
+          <message>{message}</message>
+
+          Unsafe Categories and Their Definitions:
+          <categories>
+          {unsafe_category_str}
+          </categories>
+
+          It's important that you remember all unsafe categories and their definitions.
+
+          Respond with ONLY a JSON object, using the format below:
+          {{
+            "violation": <Boolean field denoting whether the message should be moderated>,
+            "categories": [Comma-separated list of violated categories],
+            "explanation": [Optional. Only include if there is a violation.]
+          }}
+          Do not include markdown formatting or code fences in your response."#};
+
+      // Send the request to Claude for content moderation
+      let params = MessageCreateParams::new(
+          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
+          [MessageParam::user(assessment_prompt)],
+          200,
+      );
+      let response = client.messages().create(params).await?;
+
+      // Parse the JSON response from Claude
+      Ok(serde_json::from_str(&response.text())?)
+  }
+
+  // Process each comment and print the results
+  for comment in &user_comments {
+      println!("\nComment: {comment}");
+      let assessment =
+          moderate_message_with_definitions(&client, comment, &unsafe_category_definitions)
+              .await?;
+
+      if assessment.violation {
+          let explanation = assessment.explanation.unwrap_or_default();
+          println!("Violated Categories: {}", assessment.categories.join(", "));
+          println!("Explanation: {explanation}");
+      } else {
+          println!("No issues detected.");
+      }
+  }
+  ```
 </CodeGroup>
 
 The `moderate_message_with_definitions` function expands upon the earlier `moderate_message` function by allowing each unsafe category to be paired with a detailed definition. This occurs in the code by replacing the `unsafe_categories` collection from the original function with an `unsafe_category_definitions` mapping. This mapping pairs each unsafe category with its corresponding definition. Both the category names and their definitions are included in the prompt.
@@ -2709,6 +3014,89 @@ To reduce costs in situations where real-time moderation isn’t necessary, cons
 
     RESULT
   end
+  ```
+
+  ```rust Rust
+  #[derive(serde::Deserialize)]
+  struct BatchAssessment {
+      violations: Vec<Violation>,
+  }
+
+  #[derive(serde::Deserialize)]
+  struct Violation {
+      id: usize,
+      categories: Vec<String>,
+      explanation: String,
+  }
+
+  async fn batch_moderate_messages(
+      client: &Client,
+      messages: &[&str],
+      unsafe_categories: &[&str],
+  ) -> anyhow::Result<BatchAssessment> {
+      // Convert the unsafe categories into a string, with each category on a new line
+      let unsafe_category_str = unsafe_categories.join("\n");
+
+      // Format messages string, with each message wrapped in XML-like tags and given an ID
+      let messages_str = messages
+          .iter()
+          .enumerate()
+          .map(|(id, message)| format!("<message id={id}>{message}</message>"))
+          .collect::<Vec<_>>()
+          .join("\n");
+
+      // Construct the prompt for Claude, including the messages and unsafe categories
+      let assessment_prompt = indoc::formatdoc! {r#"
+          Determine the messages to moderate, based on the unsafe categories outlined below.
+
+          Messages:
+          <messages>
+          {messages_str}
+          </messages>
+
+          Unsafe Categories:
+          <categories>
+          {unsafe_category_str}
+          </categories>
+
+          Respond with ONLY a JSON object, using the format below:
+          {{
+            "violations": [
+              {{
+                "id": <message id>,
+                "categories": [list of violated categories],
+                "explanation": <Explanation of why there's a violation>
+              }}
+            ]
+          }}
+
+          Important Notes:
+          - Remember to analyze every message for a violation.
+          - Select any number of violations that reasonably apply.
+          - Do not include markdown formatting or code fences in your response."#};
+
+      // Send the request to Claude for content moderation
+      let params = MessageCreateParams::new(
+          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
+          [MessageParam::user(assessment_prompt)],
+          2048, // Increased token limit to handle batches
+      );
+      let response = client.messages().create(params).await?;
+
+      // Parse the JSON response from Claude
+      Ok(serde_json::from_str(&response.text())?)
+  }
+
+  // Process the batch of comments and get the response
+  let assessment =
+      batch_moderate_messages(&client, &user_comments, &unsafe_categories).await?;
+
+  // Print the results for each detected violation
+  for violation in assessment.violations {
+      println!("Comment: {}", user_comments[violation.id]);
+      println!("Violated Categories: {}", violation.categories.join(", "));
+      println!("Explanation: {}\n", violation.explanation);
+  }
   ```
 </CodeGroup>
 

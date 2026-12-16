@@ -161,7 +161,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.22.0")
+  implementation("com.anthropic:anthropic-java:3.23.0")
   ```
 
   ```java Java
@@ -225,6 +225,36 @@ description: Build with Claude models through the Messages API or Claude Managed
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
   puts(message.content)
+  ```
+
+  ### Rust (beta)
+
+  * [Rust SDK docs](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust)
+  * [crates.io](https://crates.io/crates/anthropic)
+
+  ```bash
+  cargo add anthropic
+  cargo add tokio --features macros,rt-multi-thread
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let params = MessageCreateParams::new(
+          Model::ClaudeOpus5_5,
+          [MessageParam::user("Hello, Claude")],
+          1024, // max_tokens
+      );
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 
   ### CLI
@@ -312,11 +342,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 16, 2026: [OpenTelemetry export is out of beta](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-out-of-beta) — OpenTelemetry export is out of beta, and the telemetry destinations API no longer requires the telemetry-destinations-2026-08-11 beta header.
+  * December 16, 2026: [Activity Feed records only the origin of telemetry destination URLs](https://platform.claude.com/docs/en/release-notes/overview#activity-feed-telemetry-destination-urls) — In the Compliance API Activity Feed, platform\_telemetry\_destination\_created and platform\_telemetry\_destination\_updated activities now record only the scheme, host, and any port of each destination URL, such as https\://collector.example.com.
+  * December 16, 2026: [Signing in with Claude](https://platform.claude.com/docs/en/release-notes/overview#sign-in-with-claude) — We’ve launched support for signing in with Claude in beta.
+  * December 16, 2026: [Self-serve apps for signing in with Claude](https://platform.claude.com/docs/en/release-notes/overview#sign-in-with-claude-self-serve) — You can now create an app for signing in with Claude in the Claude Console without requesting access.
   * December 16, 2026: [OpenTelemetry spans for advisor calls](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-advisor-call-spans) — API tracing now covers the advisor tool’s calls to its model.
-  * December 16, 2026: [OpenTelemetry spans for compactions](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-compaction-spans) — API tracing now covers compactions in Managed Agents sessions.
-  * December 15, 2026: [Claude API calls from limited sandboxes](https://platform.claude.com/docs/en/release-notes/overview#managed-agents-limited-sandbox-api-calls) — The Claude API has started to reject more calls from Claude Managed Agents cloud sandboxes with limited network access, such as calls with another organization’s API key or token.
-  * December 15, 2026: [OpenTelemetry API tracing on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-api-tracing-google-cloud) — API tracing is now available on Claude Models on Google Cloud (Anthropic managed).
-  * December 15, 2026: [OpenTelemetry spans for the OpenAI-compatible endpoint](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-chat-completions-spans) — API tracing now covers requests to the OpenAI-compatible endpoint, POST /v1/chat/completions, with an anthropic.chat.completions.create span.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

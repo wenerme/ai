@@ -200,6 +200,17 @@ Claude infers the response language from the conversation, but for production ap
 
   puts message.content
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("How do I reset my password?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .system("Always respond in French, regardless of the language the user writes in.");
+  let message = client.messages().create(params).await?;
+
+  println!("{:#?}", message.content);
+  ```
 </CodeGroup>
 
 If your application lets users pick a language at runtime, interpolate that choice into the system prompt rather than relying on Claude to infer it from the user’s message. To translate between two specific languages, name both: `Translate the user's message from German to Korean. Respond with only the translation.`

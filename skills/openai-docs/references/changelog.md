@@ -8,6 +8,24 @@ Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecatio
 
 ## December, 2026
 
+### Dec 15
+
+Feature · API: v1/organization/webhook_endpoints · API: v1/organization/webhook_event_types
+
+Use an Admin API key to [list the webhook event types available to your organization](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/webhooks/subresources/event_types/methods/list), [create an endpoint](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/webhooks/methods/create), and [send a test event](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/webhooks/methods/test). Check `status_code` to see how your server responded. The test can return `success: true` even if your server returned HTTP 500.
+
+### Dec 15
+
+Update · API: v1/fine_tuning
+
+The [self-serve fine-tuning API](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning) shut down. You can no longer create jobs or retrieve job history. Use [`GET /v1/models`](https://developers.openai.com/api/reference/resources/models/methods/list) to find fine-tuned models your project can access. You can still use each one for inference until its base model shuts down.
+
+### Dec 14
+
+Feature · API: v1/agents/sessions/{session_id}/events
+
+In the Agents API public beta, you can [set an outcome](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/create) to have a separate evaluator check the agent’s work. Send `agent.session.input.set_outcome` with your criteria in `outcome.input`. With `outcome.max_iterations` set to `2`, the agent gets one revision and a second check if the first verdict is [`needs_revision`](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/stream).
+
 ### Dec 11
 
 Feature · Model: gpt-6.3-astra · API: v1/responses · API: v1/chat/completions

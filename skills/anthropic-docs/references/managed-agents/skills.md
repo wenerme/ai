@@ -226,6 +226,18 @@ These examples omit the optional `display_name` (java, php: `displayName`; cshar
   puts "Latest version: #{skill.latest_version_id}"
   ```
 
+  ```rust Rust
+  use anthropic::Upload;
+
+  let client = anthropic::Client::from_env()?;
+
+  let files = Upload::from_dir("example_skill").await?;
+  let skill = client.skills().create(files).await?;
+
+  println!("Created skill: {}", skill.id);
+  println!("Latest version: {}", skill.latest_version_id);
+  ```
+
   ```hcl Terraform
   # Publishes skills/pr-summary/ (SKILL.md at its root) as one skill.
   # Paths are relative to skills/, so the skill's top-level directory
@@ -424,6 +436,24 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
       {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
     ]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
+      BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+  };
+
+  let custom_skill =
+      BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+  let params = AgentCreateParams::builder()
+      .name("Financial Analyst")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a financial analysis agent.")
+      .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
+      .add_skill(custom_skill)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -632,6 +662,18 @@ To load skills from a repository, create a session that mounts it. This is the s
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+      .mount_path("/workspace/repo")
+      .authorization_token("ghp_your_github_token");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(repo)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 

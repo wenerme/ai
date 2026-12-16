@@ -144,7 +144,7 @@ This table shows what each permission mode does with both requests, in both [san
 | Permission mode | Host you haven't allowed | Unsandboxed command needing approval |
 | :- | :- | :- |
 | Manual, `acceptEdits` | You're asked | You're asked |
-| `auto` | Claude can name the host in the command's `allowed_domains` parameter for the [classifier](https://code.claude.com/docs/en/permission-modes.md#how-the-classifier-evaluates-actions) to review with the command. Hosts Claude didn't name can be blocked | The classifier decides |
+| `auto` | Claude can name the host in the command's `allowed_domains` parameter for the [classifier](https://code.claude.com/docs/en/permission-modes.md#how-the-classifier-evaluates-actions) to review with the command. Hosts Claude didn't name can be blocked | The classifier decides, apart from [actions no mode auto-approves](https://code.claude.com/docs/en/permission-modes.md#actions-no-mode-auto-approves) |
 | `plan` | The command can connect if `bypassPermissions` mode is available. Otherwise, you're asked | See [how plan mode handles commands](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode) |
 | `dontAsk` | Blocked | Denied |
 | `bypassPermissions` | The command connects with no prompt | The command can run with no prompt, apart from [actions no mode auto-approves](https://code.claude.com/docs/en/permission-modes.md#actions-no-mode-auto-approves) |
@@ -162,7 +162,7 @@ With [auto-allow](https://code.claude.com/docs/en/sandbox-setup.md#auto-allow-mo
 * Commands that match a [Bash deny rule](https://code.claude.com/docs/en/permissions.md#bash-rule-limits), or an [ask rule](https://code.claude.com/docs/en/permissions.md#how-permissions-interact-with-sandboxing) such as `Bash(git push *)`
 * Some commands that name a path under a [`Read` or `Edit` deny rule](https://code.claude.com/docs/en/permissions#read-and-edit), even one in the [`allowRead` list](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread). Requires Claude Code v2.1.345 or later
 * A top-level `rm` or `rmdir` command on a recognized [critical path](https://code.claude.com/docs/en/permission-modes.md#which-paths-are-critical)
-* Monitor and PowerShell commands, because auto-allow covers only the Bash tool
+* PowerShell commands and some Monitor commands
 * Commands in [plan mode](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode) or [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode)
 * Commands that set a variable first, such as `FOO=bar npm test`
 

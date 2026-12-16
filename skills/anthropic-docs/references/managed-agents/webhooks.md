@@ -138,7 +138,7 @@ A webhook endpoint consists of:
 
 ## Verify the signature
 
-Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` (go: `Unwrap()`) helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
+Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` (go: `Unwrap()`; rust: `verify()`) helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
 
 Set `ANTHROPIC_WEBHOOK_SIGNING_KEY` to the `whsec_`-prefixed secret shown at endpoint creation.
 
@@ -335,6 +335,48 @@ Set `ANTHROPIC_WEBHOOK_SIGNING_KEY` to the `whsec_`-prefixed secret shown at end
     status 200
   end
   ```
+
+  ```rust Rust
+  use anthropic::{Client, types::beta::webhooks::BetaWebhookEventData};
+  use axum::{
+      Router,
+      body::Bytes,
+      extract::State,
+      http::{HeaderMap, StatusCode},
+      routing::post,
+  };
+
+  async fn webhook(
+      State(client): State<Client>,
+      headers: HeaderMap,
+      body: Bytes,
+  ) -> (StatusCode, &'static str) {
+      // verify() fails if the signature is invalid or the payload is stale
+      let Ok(event) = client.beta().webhooks().verify(body, &headers) else {
+          return (StatusCode::BAD_REQUEST, "invalid signature");
+      };
+
+      if let BetaWebhookEventData::SessionStatusIdled(data) = event.data
+          && let Some(session_id) = data.session_id
+      {
+          println!("session idled: {session_id}");
+      }
+      // handle other event types
+
+      (StatusCode::OK, "")
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?; // reads ANTHROPIC_WEBHOOK_SIGNING_KEY from env
+      let app = Router::new()
+          .route("/webhook", post(webhook))
+          .with_state(client);
+      let listener = tokio::net::TcpListener::bind("127.0.0.1:8000").await?;
+      axum::serve(listener, app).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Handle an event
@@ -415,6 +457,18 @@ Every event payload has the same structure, including the event type, the identi
     notify_user(session)
   end
   status 204
+  ```
+
+  ```rust Rust
+  if let BetaWebhookEventData::SessionStatusIdled(data) = event.data
+      && let Some(session_id) = data.session_id
+  {
+      let Ok(session) = client.beta().sessions().retrieve(session_id).await else {
+          return (StatusCode::INTERNAL_SERVER_ERROR, "session lookup failed");
+      };
+      notify_user(&session);
+  }
+  (StatusCode::NO_CONTENT, "")
   ```
 </CodeGroup>
 

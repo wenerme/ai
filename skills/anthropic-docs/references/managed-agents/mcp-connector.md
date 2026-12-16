@@ -238,6 +238,21 @@ Each declared server also needs a matching `mcp_toolset` entry in the `tools` (c
   )
   ```
 
+  ```rust Rust
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://api.githubcopilot.com/mcp/")
+      .build();
+  let params = AgentCreateParams::builder()
+      .name("GitHub Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_mcp_server(server)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("github"))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "github_assistant" {
     name  = "GitHub Assistant"
@@ -433,6 +448,15 @@ With `limited` networking, session creation fails with a 400 error when the agen
     environment_id: environment.id,
     vault_ids: [vault.id]
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_vault_id(&vault.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 

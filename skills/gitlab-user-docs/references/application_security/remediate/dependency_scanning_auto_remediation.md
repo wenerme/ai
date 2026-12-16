@@ -123,19 +123,18 @@ Administrators can [change this limit](#configure-the-scheduler-rate-limit).
 - Hold for changes the service account did not write [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633724)
   in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named
   `dependency_management_refresh_guard`. Disabled by default.
-
-> [!flag]
-> The availability of the hold for changes the service account did not write is controlled by a feature flag.
-> For more information, see the history.
+- Hold for changes the service account did not write [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/642092)
+  in GitLab 19.8. Feature flag `dependency_management_refresh_guard` removed.
 
 GitLab updates open auto-remediation merge requests so they pick up newer fix versions.
 An update replaces the merge request branch with a single commit by the service account.
 
 GitLab does not update the branch of an open merge request when the service account
-cannot force push to the branch. With the feature flag turned on, GitLab also does not
-update the branch when it has changes that the service account did not write, or when
-GitLab cannot check the branch history. A rebase that leaves the change as it was does
-not stop updates. For each cause and how to resolve it, see
+cannot force push to the branch.
+GitLab also does not update the branch when it has changes that the service account did not write,
+or when GitLab cannot check the branch history.
+A rebase that leaves the change as it was does not stop updates.
+For each cause and how to resolve it, see
 [auto-remediation stops updating a merge request](#auto-remediation-stops-updating-a-merge-request).
 
 When updates stop because of changes the service account did not write, or a history
@@ -483,10 +482,7 @@ On GitLab Self-Managed, an administrator can also find the cause in the `skip_re
 | The branch has changes that the service account did not write. | `human_owned` | Merge the merge request, or revert the commits that GitLab did not write. |
 | GitLab cannot check the branch history. For example, the branch is 100 or more commits ahead of the merge request's target branch, has no common ancestor with it, or the target branch no longer exists. | `history_unchecked` | GitLab tries again on the next run. If the branch is too far ahead or has no common ancestor, merge the merge request. If the target branch no longer exists, change the target branch. A revert adds commits, so it does not end this pause. |
 
-The `human_owned` and `history_unchecked` causes apply only with the feature flag turned on.
-For more information, see [updates to open merge requests](#updates-to-open-merge-requests).
-
-With the feature flag turned on, GitLab checks the branch again just before it commits an update.
+GitLab checks the branch again just before it commits an update.
 If someone pushes to the branch while the update runs, GitLab keeps the push, adds the comment
 to the merge request, and logs a
 `DependencyManagement: leaving the remediation branch as it is, skipping commit` entry

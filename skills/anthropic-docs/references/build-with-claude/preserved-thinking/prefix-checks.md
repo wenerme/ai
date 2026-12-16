@@ -442,6 +442,33 @@ The following request sets `prefix_mismatch_behavior` to `"drop_block"`. On a fi
 
   puts "Input transformations: #{response.input_transformations&.length || 0}"
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let binding = BetaThinkingBlockBinding::new()
+      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+  let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.text());
+
+  let transformations = response.input_transformations.unwrap_or_default();
+  println!("Input transformations: {}", transformations.len());
+  ```
 </CodeGroup>
 
 ### Watch production traffic

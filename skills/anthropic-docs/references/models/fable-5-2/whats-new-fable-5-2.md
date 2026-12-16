@@ -196,6 +196,11 @@ To migrate from Claude Fable 5.1, update your model ID:
   model = Anthropic::Model::CLAUDE_FABLE_5_1 # Before
   model = Anthropic::Model::CLAUDE_FABLE_5_2 # After
   ```
+
+  ```rust Rust
+  let model = Model::ClaudeFable5_1; // Before
+  let model = Model::ClaudeFable5_2; // After
+  ```
 </CodeGroup>
 
 Then review these items:

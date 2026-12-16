@@ -18,6 +18,10 @@ keywords: Ultralytics, YOLO, WandB, callbacks, logging, metrics, visualizations,
 
 <hr>
 
+## ::: ultralytics.utils.callbacks.wb.on_plot_figure
+
+<hr>
+
 ## ::: ultralytics.utils.callbacks.wb._log_plots
 
 <hr>

@@ -343,7 +343,20 @@ If the returned value is `null`, the account was created by a user who registere
 
 ## Retrieve a single user
 
+- `local_time_iso8601` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275628) in GitLab 19.8.
+
 Retrieves a single user.
+
+The response includes two local time fields:
+
+- `local_time`: The user's local time as a display string in 12-hour format.
+  For example, `3:38 PM`.
+- `local_time_iso8601`: The user's local time as an ISO 8601 date-time without
+  a time zone offset. For example, `2021-07-20T15:38:00`.
+  Use this field to format the time in a client, for example to follow the
+  viewer's 12-hour or 24-hour preference.
+
+Both fields are `null` if the user has no time zone set.
 
 ### Retrieve a single user as a regular user
 
@@ -392,6 +405,7 @@ Example response:
   "followers": 1,
   "following": 1,
   "local_time": "3:38 PM",
+  "local_time_iso8601": "2021-07-20T15:38:00",
   "is_followed": false
 }
 ```
@@ -445,6 +459,7 @@ Example response:
   "followers": 1,
   "following": 1,
   "local_time": "3:38 PM",
+  "local_time_iso8601": "2021-07-20T15:38:00",
   "last_sign_in_at": "2012-06-01T11:41:01Z",
   "confirmed_at": "2012-05-23T09:05:22Z",
   "theme_id": 1,

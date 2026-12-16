@@ -1162,11 +1162,12 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
               - `BetaCompactionBlock object`
 
-                A compaction block returned when autocompact is triggered.
+                A summary that stands in for the messages it summarizes.
 
-                When content is None, it indicates the compaction failed to produce a valid
-                summary (e.g., malformed output from the model). Clients may round-trip
-                compaction blocks with null content; the server treats them as no-ops.
+                A block that carries a `signature` (the compact-2026-09-04 beta) never has
+                null content. A block without a `signature` has null content when no
+                summary was produced. A block with null content can be sent back as
+                returned, and the server ignores it.
 
                 - `type: "compaction"`
 
@@ -1174,7 +1175,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                 - `content: string or null`
 
-                  Summary of compacted content, or null if compaction failed
+                  The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
                 - `encrypted_content: string or null`
 
@@ -1186,7 +1187,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                 - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-                  The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+                  Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
                   - `BetaResponseToolAdditionBlock object`
 
@@ -1657,7 +1658,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                                   Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                              - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                              - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                                 `javascript_exec`'s config overrides.
 
@@ -3140,7 +3141,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                               When true, guarantees schema validation on tool names and inputs
 
-                          - `BetaToolSearchToolBm25_20251119 object`
+                          - `BetaToolSearchToolBM25_20251119 object`
 
                             - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -5315,11 +5316,12 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
       - `BetaCompactionBlock object`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
         - `type: "compaction"`
 
@@ -5327,7 +5329,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
         - `content: string or null`
 
-          Summary of compacted content, or null if compaction failed
+          The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
         - `encrypted_content: string or null`
 
@@ -5339,7 +5341,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
         - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-          The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+          Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
           - `BetaResponseToolAdditionBlock object`
 
@@ -5810,7 +5812,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                         `javascript_exec`'s config overrides.
 
@@ -7293,7 +7295,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                       When true, guarantees schema validation on tool names and inputs
 
-                  - `BetaToolSearchToolBm25_20251119 object`
+                  - `BetaToolSearchToolBM25_20251119 object`
 
                     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -9302,11 +9304,12 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
               - `BetaCompactionBlock object`
 
-                A compaction block returned when autocompact is triggered.
+                A summary that stands in for the messages it summarizes.
 
-                When content is None, it indicates the compaction failed to produce a valid
-                summary (e.g., malformed output from the model). Clients may round-trip
-                compaction blocks with null content; the server treats them as no-ops.
+                A block that carries a `signature` (the compact-2026-09-04 beta) never has
+                null content. A block without a `signature` has null content when no
+                summary was produced. A block with null content can be sent back as
+                returned, and the server ignores it.
 
                 - `type: "compaction"`
 
@@ -9314,7 +9317,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                 - `content: string or null`
 
-                  Summary of compacted content, or null if compaction failed
+                  The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
                 - `encrypted_content: string or null`
 
@@ -9326,7 +9329,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                 - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-                  The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+                  Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
                   - `BetaResponseToolAdditionBlock object`
 
@@ -9797,7 +9800,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                                   Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                              - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                              - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                                 `javascript_exec`'s config overrides.
 
@@ -11280,7 +11283,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                               When true, guarantees schema validation on tool names and inputs
 
-                          - `BetaToolSearchToolBm25_20251119 object`
+                          - `BetaToolSearchToolBM25_20251119 object`
 
                             - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -13269,11 +13272,12 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
             - `BetaCompactionBlock object`
 
-              A compaction block returned when autocompact is triggered.
+              A summary that stands in for the messages it summarizes.
 
-              When content is None, it indicates the compaction failed to produce a valid
-              summary (e.g., malformed output from the model). Clients may round-trip
-              compaction blocks with null content; the server treats them as no-ops.
+              A block that carries a `signature` (the compact-2026-09-04 beta) never has
+              null content. A block without a `signature` has null content when no
+              summary was produced. A block with null content can be sent back as
+              returned, and the server ignores it.
 
               - `type: "compaction"`
 
@@ -13281,7 +13285,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
               - `content: string or null`
 
-                Summary of compacted content, or null if compaction failed
+                The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
               - `encrypted_content: string or null`
 
@@ -13293,7 +13297,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
               - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-                The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+                Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
                 - `BetaResponseToolAdditionBlock object`
 
@@ -13764,7 +13768,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                               `javascript_exec`'s config overrides.
 
@@ -15247,7 +15251,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                             When true, guarantees schema validation on tool names and inputs
 
-                        - `BetaToolSearchToolBm25_20251119 object`
+                        - `BetaToolSearchToolBM25_20251119 object`
 
                           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -17204,11 +17208,12 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
         - `BetaCompactionBlock object`
 
-          A compaction block returned when autocompact is triggered.
+          A summary that stands in for the messages it summarizes.
 
-          When content is None, it indicates the compaction failed to produce a valid
-          summary (e.g., malformed output from the model). Clients may round-trip
-          compaction blocks with null content; the server treats them as no-ops.
+          A block that carries a `signature` (the compact-2026-09-04 beta) never has
+          null content. A block without a `signature` has null content when no
+          summary was produced. A block with null content can be sent back as
+          returned, and the server ignores it.
 
           - `type: "compaction"`
 
@@ -17216,7 +17221,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
           - `content: string or null`
 
-            Summary of compacted content, or null if compaction failed
+            The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
           - `encrypted_content: string or null`
 
@@ -17228,7 +17233,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
           - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-            The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+            Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
             - `BetaResponseToolAdditionBlock object`
 
@@ -17699,7 +17704,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -19182,7 +19187,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -21125,11 +21130,12 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
           - `BetaCompactionBlock object`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `type: "compaction"`
 
@@ -21137,7 +21143,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
             - `content: string or null`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `encrypted_content: string or null`
 
@@ -21149,7 +21155,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
             - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `BetaResponseToolAdditionBlock object`
 
@@ -21620,7 +21626,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                          - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                          - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                             `javascript_exec`'s config overrides.
 
@@ -23103,7 +23109,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                           When true, guarantees schema validation on tool names and inputs
 
-                      - `BetaToolSearchToolBm25_20251119 object`
+                      - `BetaToolSearchToolBM25_20251119 object`
 
                         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

@@ -19,6 +19,25 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-16
+
+[Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Gateway adds WebSocket upgrade filtering and logging**
+
+Gateway now supports the [`ws.upgrade` Boolean selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#websocket-upgrade) in HTTP Allow and Block policies. The selector matches WebSocket upgrade requests, even when the upgrade fails. Use it to control WebSocket connections before they are established. Blocked upgrade requests receive `403 Forbidden` instead of a `302 Found` redirect to the block page.
+
+For example, use this traffic expression in an HTTP Block policy:
+
+```txt
+ws.upgrade
+```
+
+WebSocket upgrade information is also available in the Gateway HTTP Logpush dataset as [`IsWebSocketUpgrade`](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/gateway_http/#iswebsocketupgrade) and through the [GraphQL Analytics API](https://developers.cloudflare.com/cloudflare-one/insights/analytics/gateway/#graphql-queries) as `isWebsocketUpgrade` on `gatewayL7RequestsAdaptiveGroups`. Gateway does not inspect WebSocket message content.
+
+For more information, refer to [Filter WebSocket traffic](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#filter-websocket-traffic).
+
 ## 2026-12-15
 
 [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
@@ -47,6 +66,19 @@ https://<your-portal-hostname>/servers-callback
 ```
 
 For more information, refer to [Upstream OAuth callback URLs](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#upstream-oauth-callback-urls).
+
+## 2026-12-15
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
+
+
+**MCP server portals support OAuth Client ID Metadata Documents**
+
+[MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) can connect to upstream MCP servers whose OAuth providers support Client ID Metadata Documents (CIMD). The provider reads Cloudflare's client information from an HTTPS URL, so you do not need to register an OAuth application or enter a client secret.
+
+When you add an upstream OAuth server, select **Automatic (recommended)** under **OAuth credentials**. Cloudflare uses CIMD when the provider advertises support and CIMD is available for your account. If CIMD is unavailable, Cloudflare uses Dynamic Client Registration (DCR) when the provider supports it.
+
+For provider requirements and callback URLs, refer to [Automatic OAuth registration](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#automatic-oauth-registration).
 
 ## 2026-12-14
 

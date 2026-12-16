@@ -1280,7 +1280,7 @@ read about [Helm LDAP secrets](https://docs.gitlab.com/charts/installation/secre
 1. Edit the encrypted secret:
 
    ```shell
-   bundle exec rake gitlab:ldap:secret:edit EDITOR=vim RAILS_ENVIRONMENT=production
+   bundle exec rake gitlab:ldap:secret:edit EDITOR=vim RAILS_ENV=production
    ```
 
 1. Enter the unencrypted contents of the LDAP secret:

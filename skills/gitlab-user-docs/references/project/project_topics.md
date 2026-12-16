@@ -18,6 +18,10 @@ Topics assigned to a project are displayed in the **Project overview** and [**Pr
 > Only users with access to the project can see the topics assigned to that project,
 > but everyone (including unauthenticated users) can see the topics available on the GitLab instance.
 > Do not include sensitive information in the name of a topic.
+>
+> On GitLab Self-Managed and GitLab Dedicated, administrators can
+> [require authentication to view project topics](../../administration/settings/visibility_and_access_controls.md#require-authentication-to-view-project-topics).
+> This setting hides all topics from unauthenticated users, including topics on public projects.
 
 ## Explore topics
 

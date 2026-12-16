@@ -276,6 +276,18 @@ Add the computer use toolset to the `tools` array of a [Messages API](https://pl
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Save a picture of a cat to my desktop.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(ComputerToolset20260801::new())
+      .add_tool(ToolTextEditor20250728::new())
+      .add_tool(ToolBash20250124::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 When Claude acts on the desktop, the response has a `stop_reason` of `tool_use` and contains one or more member `tool_use` blocks, each naming a member tool and carrying `"toolset_name": "computer"`. Partway through this task, after Claude has received a screenshot of the desktop, a response might look like this:
@@ -701,6 +713,38 @@ The core of computer use is the “agent loop”: a cycle where Claude requests 
 
     messages
   end
+  ```
+
+  ```rust Rust
+  /// Runs the computer-use agent loop until Claude stops requesting tools
+  /// or the iteration limit is reached.
+  async fn sampling_loop(
+      client: &anthropic::Client,
+      model: Model,
+      messages: Vec<MessageParam>,
+      max_iterations: usize,
+  ) -> anthropic::Result<Vec<MessageParam>> {
+      let mut params =
+          MessageCreateParams::new(model, messages, 4096).add_tool(ComputerToolset20260801::new());
+
+      for _ in 0..max_iterations {
+          let response = client.messages().create(&params).await?;
+
+          // Run the actions Claude requested, in order, and collect the results
+          let tool_results = process_tool_calls(&response);
+
+          // Add Claude's response to the conversation history
+          params = params.add_message(response);
+          if tool_results.is_empty() {
+              break; // No more tool use; task complete
+          }
+
+          // Send every result back to Claude in a single user message
+          params = params.add_message(MessageParam::user(tool_results));
+      }
+
+      Ok(params.messages)
+  }
   ```
 </CodeGroup>
 
@@ -1249,6 +1293,39 @@ The computer use tool is implemented as a schema-less tool. When using this tool
         end
       end
       ```
+
+      ```rust Rust
+      // Placeholder image data; a real executor captures the screen and returns the PNG bytes
+      const PLACEHOLDER_PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+      fn capture_screenshot() -> Vec<ImageBlockParam> {
+          // screenshot answers with an image block rather than text: return the result content list
+          let image = ImageBlockParam::from_base64(PLACEHOLDER_PNG, Base64ImageSourceMediaType::Png);
+          vec![image]
+      }
+
+      fn click(input: ComputerLeftClickInput) -> String {
+          // coordinate is optional; without it, click where the cursor already is
+          match input.coordinate.as_deref() {
+              Some([x, y]) => format!("clicked at ({x}, {y})"),
+              _ => "clicked at current cursor".to_string(),
+          }
+      }
+
+      fn type_text(input: ComputerTypeInput) -> String {
+          format!("typed: {}", input.text)
+      }
+
+      fn handle_computer_action(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParamContent> {
+          match call.name.as_str() {
+              "screenshot" => Ok(capture_screenshot().into()),
+              "left_click" => Ok(click(call.parse_input()?).into()),
+              "type" => Ok(type_text(call.parse_input()?).into()),
+              // Handle other actions as needed
+              name => anyhow::bail!("Unknown or unimplemented member: {name}"),
+          }
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1568,6 +1645,39 @@ The computer use tool is implemented as a schema-less tool. When using this tool
         tool_results
       end
       ```
+
+      ```rust Rust
+      const NOT_EXECUTED: &str = "Not executed: an earlier computer action in this turn failed.";
+
+      /// Runs the computer actions in Claude's response in order and answers each
+      /// one. After the first failure, the rest are skipped, because Claude planned
+      /// them assuming the earlier actions succeeded.
+      fn process_tool_calls(response: &Message) -> Vec<ToolResultBlockParam> {
+          let mut tool_results = Vec::new();
+          let mut failed = false;
+          for call in response.tool_uses() {
+              // Only the computer toolset is declared; route other tools here if you add them
+              if call.toolset_name.as_deref() != Some("computer") {
+                  continue;
+              }
+              // result() and error_result() echo the call's toolset_name
+              let result = if failed {
+                  call.error_result(NOT_EXECUTED)
+              } else {
+                  match handle_computer_action(call) {
+                      // A string, or a list of content blocks such as the screenshot image
+                      Ok(content) => call.result(content),
+                      Err(error) => {
+                          failed = true;
+                          call.error_result(format!("Error: {error}"))
+                      }
+                  }
+              };
+              tool_results.push(result);
+          }
+          tool_results
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1803,6 +1913,29 @@ If your screen is larger than the limit, resize each screenshot before returning
   # When handling Claude's coordinates, scale them back up
   execute_click = ->(x, y) { perform_click(x / scale, y / scale) }
   ```
+
+  ```rust Rust
+  let (screen_width, screen_height) = (1512.0, 982.0);
+
+  /// Calculates the scale factor to meet API constraints.
+  fn scale_factor(width: f64, height: f64) -> f64 {
+      let long_edge_scale = 1568.0 / width.max(height);
+      let total_pixels_scale = (1_150_000.0 / (width * height)).sqrt();
+
+      long_edge_scale.min(total_pixels_scale).min(1.0)
+  }
+
+  // When capturing screenshot
+  let scale = scale_factor(screen_width, screen_height);
+  let scaled_width = (screen_width * scale) as u32;
+  let scaled_height = (screen_height * scale) as u32;
+
+  // Resize image to scaled dimensions before sending to Claude
+  let screenshot = capture_and_resize(scaled_width, scaled_height);
+
+  // When handling Claude's coordinates, scale them back up
+  let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+  ```
 </CodeGroup>
 
 <Note>
@@ -1913,6 +2046,13 @@ If clicks miss their targets, the cause is usually one of the following:
         click_at(x, y)
         sleep(wait_time) # Allow UI to update
       end
+      ```
+
+      ```rust Rust
+      async fn click_and_wait(x: i64, y: i64, wait: Duration) {
+          click_at(x, y);
+          tokio::time::sleep(wait).await; // Allow UI to update
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -2043,6 +2183,22 @@ If clicks miss their targets, the cause is usually one of the following:
         [true, nil]
       end
       ```
+
+      ```rust Rust
+      const DISPLAY_WIDTH: i64 = 1024;
+      const DISPLAY_HEIGHT: i64 = 768;
+
+      fn validate_action(call: &ToolUseBlock) -> anyhow::Result<()> {
+          if call.name == "left_click" {
+              let input: ComputerLeftClickInput = call.parse_input()?;
+              if let Some([x, y]) = input.coordinate.as_deref() {
+                  let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
+                  anyhow::ensure!(in_bounds, "Coordinates out of bounds");
+              }
+          }
+          Ok(())
+      }
+      ```
     </CodeGroup>
   </Accordion>
 
@@ -2112,6 +2268,12 @@ If clicks miss their targets, the cause is usually one of the following:
         LOGGER.info("Action: #{action_type}, Params: #{params}, Result: #{result}")
       end
       ```
+
+      ```rust Rust
+      fn log_action(action_type: &str, params: &serde_json::Value, result: &str) {
+          eprintln!("Action: {action_type}, Params: {params}, Result: {result}");
+      }
+      ```
     </CodeGroup>
   </Accordion>
 </AccordionGroup>
@@ -2124,7 +2286,7 @@ A `computer_20251124` integration works without changes on the models listed for
 
 To upgrade, make the following changes together:
 
-1. **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` from your requests. With the SDK, remove `betas` (csharp, go: `Betas`; java: `.addBeta()`) and call the Messages API through the standard client rather than the beta namespace.
+1. **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` from your requests. With the SDK, remove `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) and call the Messages API through the standard client rather than the beta namespace.
 2. **Change the `tools` entry.** Set `type` to `computer_toolset_20260801` and delete `name`, `display_width_px`, `display_height_px`, `display_number`, and `enable_zoom`. The toolset rejects each of these fields.
 3. **Choose whether to keep zoom enabled.** Zoom is enabled by default on the toolset, whereas `enable_zoom` defaults to `false`. If your environment doesn’t implement zoom, add `"configs": {"zoom": {"enabled": false}}` to keep the previous behavior; otherwise implement it (see [Available actions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#available-actions)).
 4. **Handle every block in a turn.** Update your agent loop to iterate over every `tool_use` block in a response rather than reading only the first, and to dispatch on the block’s `name` together with `toolset_name` instead of on `input.action`. Member inputs no longer contain an `action` field; the remaining fields are unchanged.
@@ -2181,7 +2343,7 @@ The following pair shows a `tool_use` block before and after the change. The act
 
 ## Earlier tool versions
 
-Two earlier versions of the computer use tool are available in beta. Each requires its [beta header](https://platform.claude.com/docs/en/api/beta-headers) on every request, and their parameters are documented in the [beta Messages API reference](https://platform.claude.com/docs/en/api/beta/messages/create). With the SDK, pass the header through `betas` (csharp, go: `Betas`; java: `.addBeta()`) and use the beta namespace; only the computer use tool needs the header, not the bash or text editor tools in the same request.
+Two earlier versions of the computer use tool are available in beta. Each requires its [beta header](https://platform.claude.com/docs/en/api/beta-headers) on every request, and their parameters are documented in the [beta Messages API reference](https://platform.claude.com/docs/en/api/beta/messages/create). With the SDK, pass the header through `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) and use the beta namespace; only the computer use tool needs the header, not the bash or text editor tools in the same request.
 
 | Tool version | Beta header | Use with | Parameters |
 | ----- | ----- | ----- | ----- |

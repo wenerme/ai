@@ -133,7 +133,7 @@ The Verification Portal can ask how your company uses your organization and othe
   You can’t switch from **Customer use** back to **Internal use** yourself, and you can’t remove a record that an organization doesn’t process PHI. [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 </Warning>
 
-If one organization has both uses, choose **Customer use**. Then, move internal traffic to a separate **Internal use** organization, which the portal can create or link for you.
+If one organization has both uses, choose **Customer use**. The portal can create or link a separate **Internal use** organization for you. Either way, it links the two organizations, and that link can’t be undone. Then, move internal traffic to the **Internal use** organization.
 
 To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, sign in to the [Verification Portal](https://portal.anthropic.com), select your organization, and click **Accept terms**.
 

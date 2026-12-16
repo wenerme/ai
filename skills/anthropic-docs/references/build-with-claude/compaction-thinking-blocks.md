@@ -710,6 +710,75 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 4. A 200 with no dropped blocks means the kept thinking held.
   puts "Dropped thinking blocks: #{(third.input_transformations || []).length}"
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaCompactionConfig, BetaContentBlock, BetaMessageParam, BetaStopReason,
+                  BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      // With Error, a thinking block that fails the prefix check makes the request fail with a 400.
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::Error);
+      // Claude Fable 5.1 is the first model that checks sent-back thinking against the conversation.
+      let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [], 8192)
+          .system("You help plan a recipe app's release. Keep answers short.")
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding));
+
+      // 1. Have a short conversation with thinking on.
+      let question = BetaMessageParam::user("What are the main entities in the app's data model?");
+      params = params.add_message(question);
+      let first = client.beta().messages().create(&params).await?;
+      let question = BetaMessageParam::user(
+          "Testing starts on Tuesday, March 3, 2026, takes 10 weekdays, and pauses on March 9 and \
+           March 16. On which date does it end?",
+      );
+      params = params.add_message(first).add_message(question);
+      let second = client.beta().messages().create(&params).await?;
+      let thinking_blocks = second
+          .content
+          .iter()
+          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+          .count();
+      println!("Thinking blocks in the kept turn: {thinking_blocks}");
+      params = params.add_message(second);
+
+      // 2. Summarize the first turn. The second turn stays out of the request.
+      let summary_params = params
+          .clone()
+          .max_tokens(4096)
+          .messages(params.messages[..2].to_vec())
+          .compaction(BetaCompactionConfig::summarize());
+      let summary = client.beta().messages().create(summary_params).await?;
+      if summary.stop_reason != Some(BetaStopReason::Compaction) {
+          anyhow::bail!("No summary: {:?}", summary.stop_reason);
+      }
+
+      // 3. Put the block in front of the kept turn and ask the next question.
+      params.messages.splice(..2, [summary.into()]);
+      let question = BetaMessageParam::user("Which day should the release go out?");
+      params = params.add_message(question);
+      let third = client.beta().messages().create(params).await?;
+
+      // 4. A 200 with no dropped blocks means the kept thinking held.
+      let dropped = third.input_transformations.unwrap_or_default();
+      println!("Dropped thinking blocks: {}", dropped.len());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```text Output wrap

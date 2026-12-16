@@ -188,6 +188,10 @@ Start a worker that polls the queue continuously. It authenticates with the [env
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead: `ant beta:worker poll --workdir /workspace`.
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead: `ant beta:worker poll --workdir /workspace`.
+  </CodeGroupItem>
 </CodeGroup>
 
 ## Trigger workers from webhooks
@@ -465,6 +469,10 @@ Start a worker that polls the queue continuously. It authenticates with the [env
 
       <CodeGroupItem language="Ruby">
         The Ruby SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers#choose-a-deployment-pattern) describes.
+      </CodeGroupItem>
+
+      <CodeGroupItem language="Rust">
+        The Rust SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers#choose-a-deployment-pattern) describes.
       </CodeGroupItem>
     </CodeGroup>
 

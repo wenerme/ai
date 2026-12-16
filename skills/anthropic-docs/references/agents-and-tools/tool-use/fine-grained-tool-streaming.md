@@ -493,6 +493,43 @@ The following example turns on fine-grained streaming for a `make_file` tool and
     puts "Complete tool input: #{block.input}" if block.type == :tool_use
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct MakeFile {
+      /// The filename to write text to
+      filename: String,
+      /// An array of lines of text to write to the file
+      lines_of_text: Vec<String>,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let make_file = Tool::for_type::<MakeFile>("make_file")
+      .description("Write text to a file")
+      .eager_input_streaming(true);
+
+  let question = MessageParam::user("Can you write a long poem and make a file called poem.txt?");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 65536).add_tool(make_file);
+
+  let mut stream = client.messages().create_stream(params).accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      if let MessageStreamEvent::ContentBlockDelta(event) = event
+          && let ContentBlockDelta::InputJson(delta) = event.delta
+      {
+          print!("{}", delta.partial_json);
+          std::io::stdout().flush()?;
+      }
+  }
+  let final_message = stream.final_message().await?;
+
+  println!();
+  for call in final_message.tool_uses() {
+      println!("Complete tool input: {}", call.input);
+  }
+  ```
 </CodeGroup>
 
 Each input fragment arrives the moment Claude writes it, and the fragments join into the full tool input, so the poem arrives piece by piece:
@@ -913,6 +950,55 @@ The type mismatch between the initial `input: {}` (object) and `partial_json` (s
       end
     end
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      city: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get current weather for a city")
+      .eager_input_streaming(true);
+
+  let question = MessageParam::user("Weather in Paris?");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(get_weather);
+
+  let mut tool_inputs = HashMap::new(); // index -> accumulated JSON string
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          MessageStreamEvent::ContentBlockStart(event) => {
+              if let ContentBlockStartEventContentBlock::ToolUse(_) = event.content_block {
+                  tool_inputs.insert(event.index, String::new());
+              }
+          }
+          MessageStreamEvent::ContentBlockDelta(event) => {
+              if let ContentBlockDelta::InputJson(delta) = event.delta
+                  && let Some(raw_input) = tool_inputs.get_mut(&event.index)
+              {
+                  raw_input.push_str(&delta.partial_json);
+              }
+          }
+          MessageStreamEvent::ContentBlockStop(event) => {
+              if let Some(raw_input) = tool_inputs.get(&event.index) {
+                  match serde_json::from_str::<Value>(raw_input) {
+                      Ok(parsed) => println!("Tool input: {parsed}"),
+                      // The accumulated string is not guaranteed to be valid JSON.
+                      // See "Handling invalid JSON in tool responses" on this page.
+                      Err(_) => println!("Invalid tool input: {raw_input}"),
+                  }
+              }
+          }
+          _ => {}
+      }
+  }
   ```
 </CodeGroup>
 

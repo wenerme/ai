@@ -31,7 +31,7 @@ The [`compatibility_date`](https://developers.cloudflare.com/workers/configurati
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 }
 ```
@@ -41,7 +41,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 ```
 
@@ -57,7 +57,7 @@ The [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nod
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 }
 ```
@@ -67,7 +67,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 ```
 
@@ -152,7 +152,7 @@ Secrets (API keys, tokens, database credentials) must never appear in your Wrang
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 
 	// ✅ Good: non-secret configuration lives in version control
@@ -170,7 +170,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 
 [vars]
@@ -202,6 +202,8 @@ npx <some-cli-tool> --get-secret | npx wrangler secret put API_KEY
 echo "$API_KEY" | npx wrangler secret put API_KEY
 ```
 
+For providers that support OpenID Connect (OIDC) workload identity federation — such as AWS, Google Cloud, Anthropic, and OpenAI — prefer [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) so you do not store static API keys at all.
+
 For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
 
 ### Configure environments deliberately
@@ -216,7 +218,7 @@ Each environment is treated separately. Bindings and vars need to be declared pe
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 
 	// This binding only applies to the root Worker
@@ -246,7 +248,7 @@ name = "my-api"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[kv_namespaces]]
@@ -303,7 +305,7 @@ The most common mistake with routes is missing the DNS record. Without a proxied
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 
 	// Option 1: Custom domain — Worker is the origin, DNS is managed automatically
@@ -322,7 +324,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[routes]]
@@ -768,7 +770,7 @@ Create a new `Client` on each request. Hyperdrive manages the underlying pool, s
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 
 	"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<YOUR_HYPERDRIVE_ID>" }],
@@ -780,7 +782,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[hyperdrive]]
@@ -996,7 +998,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
 	// Static site — no Worker script needed
 	"name": "my-static-site",
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 
 	"assets": {
@@ -1008,7 +1010,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
 ```toml
 name = "my-static-site"
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 
 [assets]
@@ -1033,7 +1035,7 @@ Use structured JSON logging with `console.log` so logs are searchable and filter
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat"],
 
 	"observability": {
@@ -1055,7 +1057,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-16"
 compatibility_flags = [ "nodejs_compat" ]
 
 [observability]
@@ -1321,6 +1323,64 @@ export default {
 
 ## Security
 
+### Prefer federated credentials over static API keys
+
+When calling external cloud or AI providers that support OpenID Connect (OIDC) federation — such as AWS, Google Cloud, Anthropic, and OpenAI — avoid storing long-lived API keys or IAM access keys in Worker secrets. Use [federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`federated_credentials`) instead.
+
+With a federated credential binding, Cloudflare signs a short-lived OIDC JWT, exchanges it for temporary provider credentials, and authenticates outbound requests outside your Worker's memory. Neither the OIDC JWT nor the provider credential is accessible to Worker code, dependencies, or logs.
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "federated_credentials": [
+    {
+      "binding": "ORDERS_AWS",
+      "provider": "aws",
+      "role_arn": "arn:aws:iam::123456789012:role/orders-worker",
+      "region": "eu-west-1"
+    }
+  ]
+}
+```
+
+```toml
+[[federated_credentials]]
+binding = "ORDERS_AWS"
+provider = "aws"
+role_arn = "arn:aws:iam::123456789012:role/orders-worker"
+region = "eu-west-1"
+```
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(_request, env) {
+		// ✅ Good: Cloudflare handles STS exchange and SigV4 signing outside Worker memory
+		return env.ORDERS_AWS.fetch(
+			"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json",
+		);
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(_request: Request, env: Env): Promise<Response> {
+		// ✅ Good: Cloudflare handles STS exchange and SigV4 signing outside Worker memory
+		return env.ORDERS_AWS.fetch(
+			"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json",
+		);
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+For custom APIs, Azure, HashiCorp Vault, or other OIDC verifiers without a built-in provider adapter, isolate an [`oidc_tokens` binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) inside a [dedicated gateway Worker](https://developers.cloudflare.com/workers/configuration/federated-credentials/custom-provider-gateways/) and expose narrow RPC methods or a host-allowlisted `fetch()` handler over a [Service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/).
+
+For more information, refer to [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/).
+
 ### Use Web Crypto for secure token generation
 
 The Workers runtime provides the [Web Crypto API](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/) for cryptographic operations. Use `crypto.randomUUID()` for unique identifiers and `crypto.getRandomValues()` for random bytes. Never use `Math.random()` for anything security-sensitive. It is not cryptographically secure.
@@ -1580,5 +1640,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/best-practices/#page","headline":"Workers Best Practices","description":"Code patterns and configuration guidance for building fast, reliable, observable, and secure Workers.","url":"https://developers.cloudflare.com/workers/best-practices/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/best-practices/og.png?v=d435c8b7aebe8dd9","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/best-practices/#page","headline":"Workers Best Practices","description":"Code patterns and configuration guidance for building fast, reliable, observable, and secure Workers.","url":"https://developers.cloudflare.com/workers/best-practices/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/best-practices/og.png?v=d435c8b7aebe8dd9","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

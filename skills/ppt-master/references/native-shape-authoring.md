@@ -2,11 +2,28 @@
 
 # Native Shape Authoring Reference
 
-Author natively editable DrawingML presets and PowerPoint-style Boolean contours via two deterministic fragment helpers. Neither helper writes slide files or shape text (`p:txBody`) — insert returned fragments via normal page edits and keep text in editable `<text>` frames outside atomic presets.
+Author natively editable DrawingML presets and PowerPoint-style Boolean contours without hand-writing registry paths. Neither tool generates slide layouts or shape text (`p:txBody`) — keep text in editable `<text>` frames outside atomic presets.
 
-## 1. The Two Fragment Helpers
+## 1. Inline Preset Shorthand (Default) and Fragment Helpers
 
-Substitute the chosen preset, page-local IDs, paint, and target frame. Pass JSON to `--input -` on stdin.
+**Inline shorthand (zero-Bash default in Generate)** — Write any of the 187 presets, connectors, or single-contour `<clipPath>` silhouettes directly inside `svg_output/*.svg` as an empty shorthand element (Live Preview renders it immediately; expand once before each quality gate):
+
+```xml
+<!-- Drawn shape or connector (connector object_kind inferred automatically; omit id to auto-name) -->
+<rect id="<id>" data-pptx-preset="<preset>" x="..." y="..." width="..." height="..." fill="<paint>" data-pptx-adj="<guide>=<val>; ..."/>
+<!-- Single-contour image clip in <defs> (unique id required; geometry only, no paint/filter) -->
+<clipPath id="<clip-id>" data-pptx-preset="<preset>" data-pptx-frame="X Y W H" data-pptx-adj="<guide>=<val>; ..."/>
+```
+
+Materialize every shorthand across Generate's `svg_output/` in place into canonical `<g data-pptx-authoring="preset">` and `<clipPath><path/></clipPath>` fragments before the early and final gates (idempotent — safe to re-run; for `Create Template` / `Edit Native PPTX` pass explicit `.svg` or directory paths, or insert `render` / `render-batch` fragments directly):
+
+```bash
+python3 "${SKILL_DIR}/scripts/preset_shape_svg.py" expand <project_path>
+```
+
+Shorthand accepts `x`/`y`/`width`/`height` or `data-pptx-frame="X Y W H"` (not both), `data-pptx-adj="NAME=VAL; ..."` or `data-pptx-av-<guide>`, `data-pptx-rotate="<deg>"`, `data-pptx-shape-name`, `filter="url(#id)"`, template atom attrs (`data-pptx-layer`/`editable`/`carrier`/`role`), and direct SVG paint/stroke/marker presentation attributes (no `rx`/`ry`, `opacity`, `style`, or child nodes). **Ordering & reuse boundaries**: expand before any geometry-reading tool (`shape_boolean_svg.py` rejects unexpanded SVG operands — pass `"type": "preset"` to `render-spec` or expand first) and **before** `stamp_native_fallbacks.py --write` inside SVG-first chart/table fallbacks (or use `render` directly; expanding after stamping invalidates the fallback hash). Never place `data-pptx-preset` inside `icons/` or `<symbol>`/`<g>` subtrees referenced by local `<use>`. Unexpanded shorthands are rejected by `svg_quality_checker.py`, `finalize_svg.py`, and `svg_to_pptx.py`.
+
+**Direct fragment helpers** — Use `describe --compact` to inspect guides or the evaluated text rectangle, `render` / `render-batch` when you need immediate expanded `<path>` markup, and `shape_boolean_svg.py` for Booleans (pass JSON to `--input -` on stdin):
 
 ```bash
 python3 "${SKILL_DIR}/scripts/preset_shape_svg.py" describe <preset> --frame X Y W H --compact
@@ -36,7 +53,7 @@ python3 "${SKILL_DIR}/scripts/shape_boolean_svg.py" render - --operation subtrac
 
 **Image clips** — `--as-clip-path` or `"as_clip_path": true` emits a geometry-only `<clipPath id="…"><path d="…"/></clipPath>` for `<defs>`. Each result needs one simple closed contour without holes or disconnected parts. For presets omit `name`, paint, and filters. Connectors and multi-layer presets are ineligible. Rotation bakes into the path before the in-frame bounds check.
 
-**Hard rule — atomic presets** — Never hand-write preset metadata or registry paths. Insert the compact `<g data-pptx-authoring="preset">` unchanged, including duplicate registry vertices. Rerun the helper for any geometry, paint, or filter change. Standalone top-level presets use `data-pptx-frame` without `data-pptx-bounds`. Group labels and sibling objects beside the atom in a bounded parent `<g>`. Avoid ancestor paint or opacity overrides.
+**Hard rule — atomic presets** — Author presets via inline `data-pptx-preset` + `expand` or `render` / `render-batch`; never hand-write `data-pptx-authoring="preset"` / `data-pptx-prst` metadata or registry paths directly. Keep expanded `<g data-pptx-authoring="preset">` unchanged, including duplicate registry vertices, and re-expand or rerun the helper for any geometry, paint, or filter change. Standalone top-level presets use `data-pptx-frame` without `data-pptx-bounds`. Group labels and sibling objects beside the atom in a bounded parent `<g>`. Avoid ancestor paint or opacity overrides.
 
 **Boolean input** — `render-spec` takes one JSON object, an array, or a `shared`/`items` wrapper (§2). Each item requires `operation` (`union`, `combine`, `fragment`, `intersect`, `subtract`, or `partition`), `id`, and at least two `operands`. Supply visible `fill`, `fills`, or `stroke` unless emitting clips.
 
@@ -58,7 +75,7 @@ Choose contours from the full 187-shape vocabulary by communication job, not syn
 
 ### 2.1 Shared Cutter
 
-**Independent results** — Keep separate siblings when units must remain editable. Use compound geometry only when it clarifies the relationship. Open typography can carry the page on its own.
+**Independent results** — Keep separate siblings when units must remain editable. Use compound geometry when shared seams, cuts, or unified contours clarify the relationship.
 
 **`render-spec`** — Define the cutter once in `shared` so every subtraction uses the same boundary. Write one item per semantic unit. A `$ref` may override individual operand fields. Shared definitions cannot nest references.
 

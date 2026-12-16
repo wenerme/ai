@@ -203,7 +203,7 @@ secrets:
 ```
 
 1. Create a `pydo.aio.Client` using `DIGITALOCEAN_TOKEN` and call `client.agents.create_session`. Set `params.openai_session_id` to the OpenAI session ID, `body.manifest` to the contents of `sandbox.yaml`, and `body.variables` to a mapping of `ENV_ID` and `OPENAI_EXECUTOR_API_KEY` to their values. Save the returned DigitalOcean `session_id`.
-2. [Open the event stream and send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input), asking the agent to write and read `/workspace/hello.txt`. Input waits for the executor to connect. Confirm the connection event and a completed turn, and inspect the agent's output for tool failures.
+2. [Open the event stream and send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work), asking the agent to write and read `/workspace/hello.txt`. Input waits for the executor to connect. Confirm the connection event and a completed turn, and inspect the agent's output for tool failures.
 3. Retrieve the file with `workspace_download`, using the relative path `hello.txt`. Keep both resources for follow-up turns, or [clean up](#cleanup).
 
 Use bounded setup and execution timeouts and handle connection failures in your application. Do not attach a provisioning webhook handler to sessions your application or CLI manages directly.

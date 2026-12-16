@@ -787,7 +787,7 @@ The builder API includes these methods:
 | AI and media | `ai`, `aiSearch`, `aiSearchNamespace`, `agentMemory`, `browser`, `images`, `media`, `stream`, `vectorize` |
 | Messaging | `queue`, `sendEmail` |
 | Worker composition | `assets`, `dispatchNamespace`, `durableObject`, `worker`, `workerLoader`, `workflow` |
-| Network and security | `mtlsCertificate`, `rateLimit`, `secretsStoreSecret`, `vpcNetwork`, `vpcService` |
+| Network and security | `federatedCredential`, `mtlsCertificate`, `oidcToken`, `rateLimit`, `secretsStoreSecret`, `vpcNetwork`, `vpcService` |
 | Platform metadata | `flagship`, `logfwdr`, `versionMetadata` |
 
 Required options differ by binding. TypeScript completion shows the options for each builder.

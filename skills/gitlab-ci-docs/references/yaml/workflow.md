@@ -169,9 +169,10 @@ If a merge request displays `Checking pipeline status.`, but the message never g
 away (the "spinner" never stops spinning), it might be due to `workflow:rules`.
 This issue can happen if a project has [](../../user/project/merge_requests/auto_merge.md#require-a-successful-pipeline-for-merge)
 enabled, but the `workflow:rules` prevent a pipeline from running for the merge request.
+For more information, see [`No pipeline ran for the latest commit` message](../debugging.md#no-pipeline-ran-for-the-latest-commit-message).
 
-For example, with this workflow, merge requests cannot be merged, because no
-pipeline can run:
+For example, with this workflow, no pipeline can run, because the only rule uses
+`when: never` and no other rule allows a pipeline:
 
 ```yaml
 workflow:

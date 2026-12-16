@@ -123,6 +123,18 @@ Get one bucket to see its status:
 
   puts "status: #{storage.status.type}"
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
+  ```
 </CodeGroup>
 
 To list all your buckets, call `GET /v1/organizations/external_storage`. Results come newest first, 20 per page, or up to 1,000 per page if you pass `?limit=`. To get the next page, pass the response’s `next_page` as `?page=`.
@@ -452,6 +464,35 @@ To detach your bucket from a workspace, set each storage field that names your b
 
   puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      organization::workspaces::{
+          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let storage = BetaStorageMemberParam::internal();
+  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+      .safeguards_storage(storage)
+      .human_review(review);
+  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .inference_data_privacy(privacy)
+      .add_beta(AnthropicBeta::Efs2026_10_01);
+  let workspaces = client.beta().organization().workspaces();
+  let workspace = workspaces.update(params).await?;
+
+  if let Some(privacy) = workspace.inference_data_privacy
+      && let Some(storage) = privacy.safeguards_storage
+  {
+      println!("safeguards_storage: {}", storage.kind());
+  }
+  ```
 </CodeGroup>
 
 If [your organization’s policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) requires customer-owned storage or requires Anthropic Human Review to be off, Anthropic refuses this request with `workspace_policy_violation` for a workspace that keeps Sealed Safety Data. Change the policy first, then send the request.
@@ -551,6 +592,17 @@ If [your organization’s policy](https://platform.claude.com/docs/en/manage-cla
   deleted = client.beta.organization.external_storage.delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "id: #{deleted.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let deleted = external_storage
+      .delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("id: {}", deleted.external_storage_id);
   ```
 </CodeGroup>
 

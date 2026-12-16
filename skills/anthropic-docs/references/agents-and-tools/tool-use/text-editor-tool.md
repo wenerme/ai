@@ -247,6 +247,17 @@ You can optionally specify a `max_characters` parameter to control truncation wh
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question =
+      MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(ToolTextEditor20250728::new().max_characters(10000));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Use the text editor tool in the following way:
@@ -583,6 +594,17 @@ First, your application provides Claude with the text editor tool and a prompt t
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question =
+      MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(ToolTextEditor20250728::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -1041,6 +1063,67 @@ Your application should then read the file and return its contents to Claude:
 
   puts response
   ```
+
+  ```rust Rust
+  const PRIMES_PY: &str = r#"1: def is_prime(n):
+  2:     """Check if a number is prime."""
+  3:     if n <= 1:
+  4:         return False
+  5:     if n <= 3:
+  6:         return True
+  7:     if n % 2 == 0 or n % 3 == 0:
+  8:         return False
+  9:     i = 5
+  10:     while i * i <= n:
+  11:         if n % i == 0 or n % (i + 2) == 0:
+  12:             return False
+  13:         i += 6
+  14:     return True
+  15:
+  16: def get_primes(limit):
+  17:     """Generate a list of prime numbers up to the given limit."""
+  18:     primes = []
+  19:     for num in range(2, limit + 1)
+  20:         if is_prime(num):
+  21:             primes.append(num)
+  22:     return primes
+  23:
+  24: def main():
+  25:     """Main function to demonstrate prime number generation."""
+  26:     limit = 100
+  27:     prime_list = get_primes(limit)
+  28:     print(f"Prime numbers up to {limit}:")
+  29:     print(prime_list)
+  30:     print(f"Found {len(prime_list)} prime numbers.")
+  31:
+  32: if __name__ == "__main__":
+  33:     main()"#;
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      let reply = "I'll help you fix the syntax error in your primes.py file. First, let me take \
+          a look at the file to identify the issue.";
+      let call = ToolUseBlockParam::builder()
+          .id("toolu_01AbCdEfGhIjKlMnOpQrStU")
+          .name("str_replace_based_edit_tool")
+          .input(json!({ "command": "view", "path": "primes.py" }))
+          .build();
+      let result = ContentBlockParam::tool_result(&call.id, PRIMES_PY);
+      let messages = [
+          MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?"),
+          MessageParam::assistant([ContentBlockParam::text(reply), call.into()]),
+          MessageParam::user([result]),
+      ];
+
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+          .add_tool(ToolTextEditor20250728::new());
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 <Tip>
@@ -1491,6 +1574,38 @@ Your application should then make the edit and return the result:
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let reply = "I found the syntax error in your primes.py file. In the `get_primes` function, \
+      there is a missing colon (:) at the end of the for loop line. Let me fix that for you.";
+  let input = json!({
+      "command": "str_replace",
+      "path": "primes.py",
+      "old_str": "    for num in range(2, limit + 1)",
+      "new_str": "    for num in range(2, limit + 1):",
+  });
+  let call = ToolUseBlockParam::builder()
+      .id("toolu_01PqRsTuVwXyZAbCdEfGh")
+      .name("str_replace_based_edit_tool")
+      .input(input)
+      .build();
+  let result = ContentBlockParam::tool_result(
+      &call.id,
+      "Successfully replaced text at exactly one location.",
+  );
+  let messages = [
+      // Previous messages...
+      MessageParam::assistant([ContentBlockParam::text(reply), call.into()]),
+      MessageParam::user([result]),
+  ];
+
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      .add_tool(ToolTextEditor20250728::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Finally, Claude provides a complete explanation of the fix:
@@ -1670,6 +1785,21 @@ The tool type is `type: "text_editor_20250728"` for Claude 4 and later models.
         end
       end
       ```
+
+      ```rust Rust
+      fn handle_editor_tool(call: &ToolUseBlock) -> Result<String, String> {
+          let command = call.input["command"].as_str().unwrap_or_default();
+          let file_path = call.input["path"].as_str().unwrap_or_default();
+
+          match command {
+              "view" => todo!("Read and return file contents"),
+              "str_replace" => todo!("Replace text in file"),
+              "create" => todo!("Create new file"),
+              "insert" => todo!("Insert text at location"),
+              _ => Err(format!("Error: Unknown command {command}")),
+          }
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1791,6 +1921,21 @@ The tool type is `type: "text_editor_20250728"` for Claude 4 and later models.
 
         {type: "tool_result", tool_use_id: block.id, content: handle_editor_tool(block.input)}
       end
+      ```
+
+      ```rust Rust
+      // Process tool use in Claude's response
+      let mut tool_results = Vec::new();
+      for call in response.tool_uses() {
+          // Run the tool based on command
+          let result = handle_editor_tool(call);
+
+          // One tool_result for each tool_use block, all returned in the next user message
+          tool_results.push(match result {
+              Ok(output) => call.result(output),
+              Err(error) => call.error_result(error),
+          });
+      }
       ```
     </CodeGroup>
   </Step>
@@ -1996,6 +2141,21 @@ When using the text editor tool, various errors might occur. Here is guidance on
         backup_path
       end
       ```
+
+      ```rust Rust
+      /// Creates a backup of a file before editing.
+      fn backup_file(file_path: &Path, backup_dir: &Path) -> io::Result<Option<PathBuf>> {
+          if !file_path.exists() {
+              return Ok(None);
+          }
+
+          // Keep backup_dir outside the directories that Claude can edit
+          let file_name = file_path.file_name().unwrap_or_default().display();
+          let backup_path = backup_dir.join(format!("{}-{file_name}", Uuid::new_v4()));
+          fs::copy(file_path, &backup_path)?;
+          Ok(Some(backup_path))
+      }
+      ```
     </CodeGroup>
   </Accordion>
 
@@ -2143,6 +2303,22 @@ When using the text editor tool, various errors might occur. Here is guidance on
         end
       end
       ```
+
+      ```rust Rust
+      /// Replaces text only if there's exactly one match.
+      fn safe_replace(file_path: &Path, old_text: &str, new_text: &str) -> io::Result<String> {
+          let content = fs::read_to_string(file_path)?;
+
+          match content.matches(old_text).count() {
+              0 => Ok("Error: No match found".to_string()),
+              1 => {
+                  fs::write(file_path, content.replace(old_text, new_text))?;
+                  Ok("Successfully replaced text".to_string())
+              }
+              count => Ok(format!("Error: Found {count} matches")),
+          }
+      }
+      ```
     </CodeGroup>
   </Accordion>
 
@@ -2281,6 +2457,29 @@ When using the text editor tool, various errors might occur. Here is guidance on
       rescue SystemCallError => e
         "Verification failed: #{e.message}"
       end
+      ```
+
+      ```rust Rust
+      /// Runs tests or checks after making changes.
+      fn verify_changes(file_path: &str) -> String {
+          if !file_path.ends_with(".py") {
+              return "No checks defined for this file type".to_string();
+          }
+
+          // For Python files, check for syntax errors
+          // -I stops Python from importing files in the working directory
+          let check = Command::new("python3")
+              .args(["-I", "-m", "py_compile", file_path])
+              .output();
+          match check {
+              Ok(output) if output.status.success() => "Syntax check passed".to_string(),
+              Ok(output) => format!(
+                  "Verification failed: {}",
+                  String::from_utf8_lossy(&output.stderr)
+              ),
+              Err(error) => format!("Verification failed: {error}"),
+          }
+      }
       ```
     </CodeGroup>
   </Accordion>

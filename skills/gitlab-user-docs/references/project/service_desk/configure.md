@@ -691,6 +691,7 @@ service_desk_email:
   password: "[REDACTED]"
   host: "imap.gmail.com"
   delivery_method: webhook
+  gitlab_url: "https://gitlab.example.com"
   secret_file: .gitlab-mailroom-secret
   port: 993
   ssl: true
@@ -805,7 +806,7 @@ see [Helm IMAP secrets](https://docs.gitlab.com/charts/installation/secrets/#ima
 1. Edit the encrypted secret:
 
    ```shell
-   bundle exec rake gitlab:service_desk_email:secret:edit EDITOR=vim RAILS_ENVIRONMENT=production
+   bundle exec rake gitlab:service_desk_email:secret:edit EDITOR=vim RAILS_ENV=production
    ```
 
 1. Enter the unencrypted contents of the Service Desk secret:
@@ -1004,6 +1005,7 @@ configure the `azure_ad_endpoint` and `graph_endpoint` settings:
        user: "project_contact@example.onmicrosoft.com"
        mailbox: "inbox"
        delivery_method: webhook
+       gitlab_url: "https://gitlab.example.com"
        log_path: "log/mailroom.log"
        secret_file: .gitlab-mailroom-secret
        inbox_method: "microsoft_graph"
@@ -1024,6 +1026,7 @@ configure the `azure_ad_endpoint` and `graph_endpoint` settings:
        user: "project_contact@example.onmicrosoft.com"
        mailbox: "inbox"
        delivery_method: webhook
+       gitlab_url: "https://gitlab.example.com"
        log_path: "log/mailroom.log"
        secret_file: .gitlab-mailroom-secret
        inbox_method: "microsoft_graph"

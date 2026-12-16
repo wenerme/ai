@@ -224,6 +224,7 @@ Supported attributes:
 | `id`      | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `branch`  | string            | Yes      | Name of the branch. Cannot contain spaces or special characters except hyphens and underscores. |
 | `ref`     | string            | Yes      | Branch name or commit SHA to create the branch from. |
+| `skip_ci` | boolean           | No       | If `true`, applies the [`ci.skip` push option](../topics/git/commit.md#push-options-for-gitlab-cicd) when creating this branch. Pipeline execution policies and scan execution policies can prevent skipping. For more information, see [skip a pipeline](../ci/pipelines/_index.md#skip-a-pipeline). Defaults to `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272004) in GitLab 19.7. |
 
 If successful, returns [`201 Created`](rest/troubleshooting.md#status-codes) and the following
 response attributes:

@@ -137,6 +137,7 @@ Use this table to determine where each setting belongs.
 | [D1 migrations](https://developers.cloudflare.com/workers/previews/resources/#d1-migrations) | Configure a shared staging database on the base branch. To isolate one branch, update both its Preview binding and migration configuration to use a different database. Apply migrations to the database used by the branch before deploying its Preview. |
 | [Workflows](https://developers.cloudflare.com/workers/previews/resources/#workflows) | Add a binding to an existing Workflow. Previews do not create a Workflow when you change the Workflow name. |
 | [Service bindings](https://developers.cloudflare.com/workers/previews/resources/#service-bindings) | Add `previews.services`, pointed at a dedicated non-production Worker such as `api-staging`. Service bindings always call a deployed Worker and cannot target another Worker's Preview. |
+| [Federated credentials and OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/#previews) | Add `previews.federated_credentials` or `previews.oidc_tokens` pointed at a non-production role, service account, federation rule, or verifier audience that trusts the Preview subject (`worker:<WORKER_ID>:preview:<PREVIEW_ID>`). |
 | Queue producers | Add `previews.queues.producers`, pointed at a Preview-safe queue. |
 | `define` | Add `previews.define`. Top-level values are not inherited. |
 | `tail_consumers` | Add `previews.tail_consumers`. Top-level Tail Worker destinations are not inherited. |
@@ -149,7 +150,7 @@ If your Worker uses only top-level settings, include an empty `previews` block:
 ```jsonc
 {
   // Set this to today's date
-  "compatibility_date": "2026-11-30",
+  "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./public"
   },
@@ -159,7 +160,7 @@ If your Worker uses only top-level settings, include an empty `previews` block:
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-16"
 previews = { }
 
 [assets]
@@ -189,5 +190,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/configuration/#page","headline":"Configuration","description":"Configure variables, secrets, and bindings for Previews — as a Base configuration for new Previews or scoped to one branch.","url":"https://developers.cloudflare.com/workers/previews/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/configuration/#page","headline":"Configuration","description":"Configure variables, secrets, and bindings for Previews — as a Base configuration for new Previews or scoped to one branch.","url":"https://developers.cloudflare.com/workers/previews/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

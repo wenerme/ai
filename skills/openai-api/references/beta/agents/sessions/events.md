@@ -439,7 +439,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
   - `AgentSessionOutcomeEvaluationStarted object { evaluation, event_id, session_id, 3 more }`
 
-    - `evaluation: object { id, error, feedback, 7 more }`
+    - `evaluation: OutcomeEvaluation`
 
       - `id: string`
 
@@ -561,63 +561,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
   - `AgentSessionOutcomeEvaluationHeartbeat object { evaluation, event_id, session_id, 3 more }`
 
-    - `evaluation: object { id, error, feedback, 7 more }`
-
-      - `id: string`
-
-        `minLength: 0`
-
-      - `error: object { code, message }  or null`
-
-        - `code: string`
-
-          `minLength: 0`
-
-        - `message: string`
-
-          `minLength: 0`
-
-      - `feedback: string or null`
-
-        `minLength: 0`
-
-      - `iteration: integer`
-
-        `format: int64`, `minimum: 0`, `maximum: 4294967295`
-
-      - `outcome_id: string`
-
-        `minLength: 0`
-
-      - `session_id: string`
-
-        `minLength: 0`
-
-      - `status: "queued" or "in_progress" or "completed" or 2 more`
-
-        - `"queued"`
-
-        - `"in_progress"`
-
-        - `"completed"`
-
-        - `"interrupted"`
-
-        - `"failed"`
-
-      - `turn_id: string`
-
-        `minLength: 0`
-
-      - `usage: TokenUsage or null`
-
-        Tokens used by this evaluation alone, or null when unavailable.
-
-      - `verdict: "pass" or "needs_revision" or null`
-
-        - `"pass"`
-
-        - `"needs_revision"`
+    - `evaluation: OutcomeEvaluation`
 
     - `event_id: string`
 
@@ -645,63 +589,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
   - `AgentSessionOutcomeEvaluationCompleted object { evaluation, event_id, session_id, 3 more }`
 
-    - `evaluation: object { id, error, feedback, 7 more }`
-
-      - `id: string`
-
-        `minLength: 0`
-
-      - `error: object { code, message }  or null`
-
-        - `code: string`
-
-          `minLength: 0`
-
-        - `message: string`
-
-          `minLength: 0`
-
-      - `feedback: string or null`
-
-        `minLength: 0`
-
-      - `iteration: integer`
-
-        `format: int64`, `minimum: 0`, `maximum: 4294967295`
-
-      - `outcome_id: string`
-
-        `minLength: 0`
-
-      - `session_id: string`
-
-        `minLength: 0`
-
-      - `status: "queued" or "in_progress" or "completed" or 2 more`
-
-        - `"queued"`
-
-        - `"in_progress"`
-
-        - `"completed"`
-
-        - `"interrupted"`
-
-        - `"failed"`
-
-      - `turn_id: string`
-
-        `minLength: 0`
-
-      - `usage: TokenUsage or null`
-
-        Tokens used by this evaluation alone, or null when unavailable.
-
-      - `verdict: "pass" or "needs_revision" or null`
-
-        - `"pass"`
-
-        - `"needs_revision"`
+    - `evaluation: OutcomeEvaluation`
 
     - `event_id: string`
 
@@ -729,63 +617,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
   - `AgentSessionOutcomeEvaluationFailed object { evaluation, event_id, session_id, 3 more }`
 
-    - `evaluation: object { id, error, feedback, 7 more }`
-
-      - `id: string`
-
-        `minLength: 0`
-
-      - `error: object { code, message }  or null`
-
-        - `code: string`
-
-          `minLength: 0`
-
-        - `message: string`
-
-          `minLength: 0`
-
-      - `feedback: string or null`
-
-        `minLength: 0`
-
-      - `iteration: integer`
-
-        `format: int64`, `minimum: 0`, `maximum: 4294967295`
-
-      - `outcome_id: string`
-
-        `minLength: 0`
-
-      - `session_id: string`
-
-        `minLength: 0`
-
-      - `status: "queued" or "in_progress" or "completed" or 2 more`
-
-        - `"queued"`
-
-        - `"in_progress"`
-
-        - `"completed"`
-
-        - `"interrupted"`
-
-        - `"failed"`
-
-      - `turn_id: string`
-
-        `minLength: 0`
-
-      - `usage: TokenUsage or null`
-
-        Tokens used by this evaluation alone, or null when unavailable.
-
-      - `verdict: "pass" or "needs_revision" or null`
-
-        - `"pass"`
-
-        - `"needs_revision"`
+    - `evaluation: OutcomeEvaluation`
 
     - `event_id: string`
 
@@ -813,63 +645,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
   - `AgentSessionOutcomeEvaluationInterrupted object { evaluation, event_id, session_id, 3 more }`
 
-    - `evaluation: object { id, error, feedback, 7 more }`
-
-      - `id: string`
-
-        `minLength: 0`
-
-      - `error: object { code, message }  or null`
-
-        - `code: string`
-
-          `minLength: 0`
-
-        - `message: string`
-
-          `minLength: 0`
-
-      - `feedback: string or null`
-
-        `minLength: 0`
-
-      - `iteration: integer`
-
-        `format: int64`, `minimum: 0`, `maximum: 4294967295`
-
-      - `outcome_id: string`
-
-        `minLength: 0`
-
-      - `session_id: string`
-
-        `minLength: 0`
-
-      - `status: "queued" or "in_progress" or "completed" or 2 more`
-
-        - `"queued"`
-
-        - `"in_progress"`
-
-        - `"completed"`
-
-        - `"interrupted"`
-
-        - `"failed"`
-
-      - `turn_id: string`
-
-        `minLength: 0`
-
-      - `usage: TokenUsage or null`
-
-        Tokens used by this evaluation alone, or null when unavailable.
-
-      - `verdict: "pass" or "needs_revision" or null`
-
-        - `"pass"`
-
-        - `"needs_revision"`
+    - `evaluation: OutcomeEvaluation`
 
     - `event_id: string`
 

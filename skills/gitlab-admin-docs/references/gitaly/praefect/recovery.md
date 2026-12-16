@@ -1,7 +1,11 @@
 # Gitaly Cluster (Praefect) recovery options and tools
 
-Gitaly Cluster (Praefect) can recover from primary-node failure and unavailable repositories. Gitaly Cluster (Praefect)
-can perform data recovery and has Praefect tracking database tools.
+Gitaly Cluster (Praefect) automatically promotes a healthy secondary when a primary node fails
+and reconciles outdated repositories. You can also:
+
+- Manage Gitaly nodes.
+- Check for data loss and decide whether to accept data loss when a repository cannot be recovered.
+- Maintain the Praefect tracking database.
 
 ## Manage Gitaly nodes on a Gitaly Cluster (Praefect)
 

@@ -40,7 +40,7 @@ For a full list of reference architectures, see
 [^external-database]: Can be optionally run on reputable third-party external PaaS PostgreSQL solutions. See [Provide your own PostgreSQL instance](#provide-your-own-postgresql-instance) for more information.
 [^external-cache]: Can be optionally run on reputable third-party external PaaS Redis solutions.
 
-    Redis is primarily single threaded and doesn't significantly benefit from an increase in CPU cores. For this size of architecture it's strongly recommended having separate Cache and Persistent instances as specified to achieve optimum performance.
+    Redis is primarily single threaded and doesn't significantly benefit from an increase in CPU cores. For this size of architecture it's strongly recommended having separate Cache and Persistent instances as specified to achieve optimum performance. The Cache instance stores cached data and rate limiting state. The Persistent instance stores most other data, such as Sidekiq jobs and session data.
 
     For more information, see [provide your own Redis instances](#provide-your-own-redis-instances).
 [^external-load-balancer]: Recommended to be run with a reputable third-party load balancer or service (LB PaaS) which can provide HA capabilities.
@@ -2312,7 +2312,7 @@ services where applicable):
 [^cluster-topology-external-database]: Can be optionally run on reputable third-party external PaaS PostgreSQL solutions. See [Provide your own PostgreSQL instance](#provide-your-own-postgresql-instance) for more information.
 [^cluster-topology-external-cache]: Can be optionally run on reputable third-party external PaaS Redis solutions.
 
-    Redis is primarily single threaded and doesn't significantly benefit from an increase in CPU cores. For this size of architecture it's strongly recommended having separate Cache and Persistent instances as specified to achieve optimum performance.
+    Redis is primarily single threaded and doesn't significantly benefit from an increase in CPU cores. For this size of architecture it's strongly recommended having separate Cache and Persistent instances as specified to achieve optimum performance. The Cache instance stores cached data and rate limiting state. The Persistent instance stores most other data, such as Sidekiq jobs and session data.
 
     For more information, see [provide your own Redis instances](#provide-your-own-redis-instances).
 [^cluster-topology-external-load-balancer]: Can be optionally run on reputable third-party load balancing services (LB PaaS). See [Infrastructure and services](_index.md#infrastructure-and-services) for more information.

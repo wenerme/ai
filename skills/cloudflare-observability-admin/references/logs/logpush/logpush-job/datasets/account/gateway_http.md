@@ -19,6 +19,12 @@ image: https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/accou
 
 The descriptions below detail the fields available for `gateway_http`.
 
+## AVScans
+
+Type: `array[object]`
+
+Antivirus scans of files in the request, one object per scan. direction is *unknown* | *upload* | *download*. scan\_status is *notPerformed* | *completed* | *partial* | *failed*. verdict is *unknown* | *clean* | *malicious* | *suspicious*. findings lists category (*unknown* | *malware* | *phishing* | *potentiallyUnwanted*) and malware\_type. scan\_conditions lists *scanError* | *encrypted* | *malformed* | *archiveBomb* | *extractionLimit* | *unsupportedContent*. sha256 is the file's lowercase hex hash. A value newer than this schema is *unknown*. Empty (\[]) if no scan ran.
+
 ## AccountID
 
 Type: `string`

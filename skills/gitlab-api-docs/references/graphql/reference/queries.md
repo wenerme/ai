@@ -2362,7 +2362,7 @@ Retrieve a single to-do item.
 
 ## `topics`
 
-Find project topics. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
+Find project topics. Returns no topics for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
 
 **Returns:** [`TopicConnection`](objects.md#topicconnection)
 

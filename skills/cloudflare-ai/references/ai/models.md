@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 335 modelsClear filters
+We found 338 modelsClear filters
 
 ## Compare models
 
@@ -1373,6 +1373,18 @@ Compare
 
 Compare
 
+[q<h3>arrow-2</h3>quiveraiText-to-Image Arrow 2 is QuiverAI's vector model. It writes clean, editable SVG code from a text prompt, optionally guided by up to 14 reference images, for icons, logos and illustrations.](https://developers.cloudflare.com/ai/models/quiverai/arrow-2/)
+
+- Third-party
+
+Compare
+
+[q<h3>arrow-2-telos</h3>quiveraiText-to-Image Arrow 2 Telos is QuiverAI's highest-quality vector model. It reasons longer to produce detailed, editable SVG from a text prompt and up to 14 reference images. It does not accept sampling controls.](https://developers.cloudflare.com/ai/models/quiverai/arrow-2-telos/)
+
+- Third-party
+
+Compare
+
 [![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-1b3d47c3b3ee6b3e.svg)![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-dark-2a4a6096466e4efb.svg)<h3>recraft-20b-svg</h3>RecraftText-to-Image Recraft 20B SVG (Recraft V2) is Recraft's lowest-cost text-to-vector model. It generates SVG icons, pictograms and minimal flat illustrations in 21 curated vector and icon styles. It does not render text reliably; use Recraft V3 SVG for images with words.](https://developers.cloudflare.com/ai/models/recraft-ai/recraft-20b-svg/)
 
 - Third-party
@@ -1714,6 +1726,13 @@ Compare
 [![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-5533ed0d5a03da2f.svg)![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-dark-b41ede8a7408e5c4.svg)<h3>glm-5.3</h3>Z.aiText Generation GLM-5.3 from Z.ai, available through Cloudflare Workers AI and Subconscious.](https://developers.cloudflare.com/ai/models/z-ai/glm-5.3/)
 
 - Third-party
+
+Compare
+
+[![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-5533ed0d5a03da2f.svg)![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-dark-b41ede8a7408e5c4.svg)<h3>glm-5.3-flash</h3>Z.aiText Generation GLM-5.3 Flash from Z.ai, a fast multimodal reasoning and coding model served via Blackbox AI.](https://developers.cloudflare.com/ai/models/z-ai/glm-5.3-flash/)
+
+- Third-party
+- +1
 
 Compare
 

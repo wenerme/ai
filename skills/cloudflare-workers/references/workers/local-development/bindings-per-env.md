@@ -33,17 +33,19 @@ image: https://developers.cloudflare.com/workers/local-development/bindings-per-
 | **Durable Objects** | ✅ | ❌ <sup>[2](#user-content-fn-2)</sup> |
 | **Containers** | ✅ | ❌ |
 | **Email Bindings** | ✅ <sup>[3](#user-content-fn-3)</sup> | ✅ |
+| **Federated credentials** | ❌ <sup>[4](#user-content-fn-8)</sup> | Version-dependent <sup>[4](#user-content-fn-8)</sup> |
 | **Flagship** | ✅ | ✅ |
-| **Hyperdrive** | ✅ <sup>[4](#user-content-fn-5)</sup> | ✅ |
-| **Images** | ✅ <sup>[5](#user-content-fn-4)</sup> | ✅ |
+| **Hyperdrive** | ✅ <sup>[5](#user-content-fn-5)</sup> | ✅ |
+| **Images** | ✅ <sup>[6](#user-content-fn-4)</sup> | ✅ |
 | **KV** | ✅ | ✅ |
 | **Media Transformations** | ❌ | ✅ |
 | **mTLS** | ❌ | ✅ |
-| **Queues** | ✅ | ❌ <sup>[6](#user-content-fn-6)</sup> |
+| **OIDC tokens** | ❌ <sup>[4](#user-content-fn-8)</sup> | Version-dependent <sup>[4](#user-content-fn-8)</sup> |
+| **Queues** | ✅ | ❌ <sup>[7](#user-content-fn-6)</sup> |
 | **R2** | ✅ | ✅ |
 | **Rate Limiting** | ✅ | ❌ |
 | **Service Bindings (multiple Workers)** | ✅ | ✅ |
-| **Stream** | ✅ <sup>[7](#user-content-fn-7)</sup> | ✅ |
+| **Stream** | ✅ <sup>[8](#user-content-fn-7)</sup> | ✅ |
 | **Vectorize** | ❌ | ✅ |
 | **Workflows** | ✅ | ❌ <sup>[2](#user-content-fn-2)</sup> |
 
@@ -65,12 +67,14 @@ Supported only in [`wrangler dev --remote`](https://developers.cloudflare.com/wo
 | **Durable Objects** | ✅ |
 | **Containers** | ❌ |
 | **Email Bindings** | ✅ |
+| **Federated credentials** | ❌ |
 | **Flagship** | ✅ |
 | **Hyperdrive** | ✅ |
 | **Images** | ✅ |
 | **KV** | ✅ |
 | **Media Transformations** | ✅ |
 | **mTLS** | ✅ |
+| **OIDC tokens** | ❌ |
 | **Queues** | ❌ |
 | **R2** | ✅ |
 | **Rate Limiting** | ✅ |
@@ -84,10 +88,11 @@ Supported only in [`wrangler dev --remote`](https://developers.cloudflare.com/wo
 1. Local development runs Puppeteer, Playwright, Chrome DevTools Protocol (CDP), and `.quickAction()` calls against local Chrome with [limited feature support](https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features). Wrangler downloads Chrome on first use if it is not already cached. Set `remote: true` to use Cloudflare's managed Browser Run service. [↩](#user-content-fnref-1)
 2. Refer to [Using remote resources with Durable Objects and Workflows](https://developers.cloudflare.com/workers/local-development/#using-remote-resources-with-durable-objects-and-workflows) for recommended workarounds. [↩](#user-content-fnref-2) [↩<sup>2</sup>](#user-content-fnref-2-2)
 3. Local simulation logs outgoing emails and saves message content and attachments to local files without delivering them. Refer to [Test email sending locally](https://developers.cloudflare.com/email-service/observability/local-development/sending/). [↩](#user-content-fnref-3)
-4. Set `localConnectionString` to connect directly to a database without Hyperdrive. Set `remote: true` to use your deployed configuration. Refer to [Hyperdrive local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/). [↩](#user-content-fnref-5)
-5. Local simulation supports [image metadata and a subset of transformations](https://developers.cloudflare.com/images/optimization/binding/#interact-with-your-images-binding-locally). Set `remote: true` for the full Images API. [↩](#user-content-fnref-4)
-6. `remote: true` does not make Queue producer bindings send to deployed queues in local development. Messages stay in the [local Queues environment](https://developers.cloudflare.com/queues/configuration/local-development/). [↩](#user-content-fnref-6)
-7. Local simulation stores videos without transcoding them and does not support `createDirectUpload()`. Refer to [Stream binding local development](https://developers.cloudflare.com/stream/manage-video-library/bindings/#local-development) for other limitations. [↩](#user-content-fnref-7)
+4. [Federated credentials](https://developers.cloudflare.com/workers/configuration/federated-credentials/) and [OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) have no local signer. Wrangler 4.173.1 and the Cloudflare Vite plugin 2.0.3 do not support remote connections for these bindings. Full remote development ( `wrangler dev --remote`) is separate and does not provide a deployed Worker identity. Refer to [Local development and testing](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/#local-development-and-testing) for offline tests and Previews. [↩](#user-content-fnref-8) [↩<sup>2</sup>](#user-content-fnref-8-2) [↩<sup>3</sup>](#user-content-fnref-8-3) [↩<sup>4</sup>](#user-content-fnref-8-4)
+5. Set `localConnectionString` to connect directly to a database without Hyperdrive. Set `remote: true` to use your deployed configuration. Refer to [Hyperdrive local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/). [↩](#user-content-fnref-5)
+6. Local simulation supports [image metadata and a subset of transformations](https://developers.cloudflare.com/images/optimization/binding/#interact-with-your-images-binding-locally). Set `remote: true` for the full Images API. [↩](#user-content-fnref-4)
+7. `remote: true` does not make Queue producer bindings send to deployed queues in local development. Messages stay in the [local Queues environment](https://developers.cloudflare.com/queues/configuration/local-development/). [↩](#user-content-fnref-6)
+8. Local simulation stores videos without transcoding them and does not support `createDirectUpload()`. Refer to [Stream binding local development](https://developers.cloudflare.com/stream/manage-video-library/bindings/#local-development) for other limitations. [↩](#user-content-fnref-7)
 
 Was this helpful?
 

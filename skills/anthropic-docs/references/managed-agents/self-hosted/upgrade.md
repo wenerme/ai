@@ -33,7 +33,7 @@ Before the maintenance window, extract the new release and give it a copy of you
 <Tabs>
   <Tab title="Kubernetes">
     1. Extract the new archive.
-    2. [Build and push the images](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#build-and-push-the-images) from the new archive. Tag them with its release number.
+    2. [Build and push the images](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#build-and-push-the-images) from the new archive. Tag them with its release number. Leave the old sandbox image in your registry, because some existing sessions keep using it.
     3. Copy your server values file (`cma-server-values.yaml`) and each sandbox values file (such as `cma-values.yaml`) to the new archive’s top directory.
     4. If a copy sets `image.tag`, `image.reference`, or `image.references`, point it to the new images. Otherwise, the old images keep running even if Helm reports success.
     5. If you use the egress gateway, your own sandbox image, or a separate database role for migrations, follow [Customized deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
@@ -83,7 +83,7 @@ For less common changes, read each later release’s entry in the new archive’
 ### From 0.17.0
 
 <Warning>
-  On Kubernetes, 0.17.0 and earlier can delete files that a session still needs if `dispatcher.retentionDays` is more than `0`. Before you upgrade, set it to `0` and apply the change to the old release.
+  On Kubernetes, 0.17.0 and earlier can delete files that a session still needs if `dispatcher.retentionDays` is more than `0`. Before you upgrade, set it to `0` and apply the change to the old release, through Argo CD or a similar tool if you use one.
 </Warning>
 
 If you’ve paused an agent on Kubernetes, keep `dispatcher.retentionDays` at `0` until that agent’s sessions have run again.
@@ -164,7 +164,7 @@ Other changes depend on your setup:
 If you run 0.14.0 or earlier, these changes also apply:
 
 * **Your server needs an encryption key to start:** Set `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`, one of the [database settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#database). If you had no encryption key, stored credentials don’t work until you run `cma-server reseal` after the upgrade.
-* **Web tools are off by default:** If agents use `web_search` or `web_fetch`, [turn on web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#turn-on-web-tools). Otherwise, agents that turn one on explicitly can’t start sessions, and the rest lose them with no error.
+* **Web tools are off by default:** If agents use `web_search` or `web_fetch`, [turn on web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#turn-on-web-tools). Otherwise, an agent that names either tool and leaves that tool on can’t start sessions. Other agents lose the tools with no error.
 * **Sessions paused individually in 0.14.0 can run again:** To keep one stopped, [pause its agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent) before you upgrade. That stops all of the agent’s sessions.
 * **On Kubernetes, `helm upgrade` requires `egress.mode`:** Set it in every sandbox values file. To keep the old default, use `publicInternet` with `egress.clusterCIDRs` and `egress.cmaServer`, as in [Deploy on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#install-the-stack).
 * **On Docker Compose, port 8400 listens only on `127.0.0.1`:** To serve remote clients, put a TLS proxy on the Docker host.
@@ -177,6 +177,8 @@ Your maintenance window starts here. Stop sandboxes while your server is still r
 
 <Tabs>
   <Tab title="Kubernetes">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     If you run 0.17.0, you can skip this step and [upgrade without an outage](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#no-outage).
 
     Set `$server` to the name of your server’s Deployment:
@@ -194,7 +196,7 @@ Your maintenance window starts here. Stop sandboxes while your server is still r
 
     2. If you run workers outside the sandbox chart, [stop each of their sessions gracefully](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations#stop-a-session-gracefully). Send those requests to your server, not to `api.anthropic.com`. Wait until no work item is `stopping`.
 
-    3. In your first terminal, stop the dispatcher, which starts sandboxes, and end the sandbox pods. Repeat for each environment, changing only the namespace after `-n`:
+    3. In your first terminal, stop the dispatcher, which manages sandboxes, and end the sandbox pods. Repeat for each environment, changing only the namespace after `-n`:
 
        ```bash
        kubectl -n cma scale deployment cma-dispatcher --replicas=0
@@ -224,7 +226,7 @@ Your maintenance window starts here. Stop sandboxes while your server is still r
 
     2. If you run workers outside the stack, [stop each of their sessions gracefully](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations#stop-a-session-gracefully). Send those requests to your server, not to `api.anthropic.com`. Wait until no work item is `stopping`.
 
-    3. Let idle sandboxes save their memory store files. Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in `.env`. By default, the wait is 2 minutes.
+    3. Let idle sandboxes save their memory store files. Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the old `.env`. By default, the wait is 2 minutes.
 
     4. In your first terminal, go to the old Compose directory and run `docker compose stop sandbox`. If you use the egress gateway, add `cma-egress` to that command.
 

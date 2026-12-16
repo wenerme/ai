@@ -715,6 +715,13 @@ curl --request POST \
 
 Updates a specified member of a group.
 
+You can update only direct members of the group.
+If a user is a member only through an ancestor group or an invited group, the API returns `404 Not Found`.
+
+To assign a custom role to a member without a direct membership, [add them as a direct member](#add-a-group-member) with `member_role_id`.
+Set `access_level` to the base role of the custom role.
+In a subgroup, this role must be at least as high as the user's [role in any ancestor group](../user/group/subgroups/_index.md#override-ancestor-group-membership).
+
 ```plaintext
 PUT /groups/:id/members/:user_id
 ```

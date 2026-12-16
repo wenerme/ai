@@ -456,21 +456,57 @@ message that does not disappear after a few minutes, you can try one of these wo
 ### `Checking pipeline status` message
 
 This message displays with a spinning status icon () when the merge request
-does not yet have a pipeline associated with the latest commit. This might be because:
+cannot show a pipeline for the latest commit yet. This might be because:
 
 - GitLab hasn't finished creating the pipeline yet.
-- You are using an external CI service and GitLab hasn't heard back from the service yet.
-- You are not using CI/CD pipelines in your project.
-- You are using CI/CD pipelines in your project, but your configuration prevented a pipeline from running on the source branch for your merge request.
-- The latest pipeline was deleted (this is a [known issue](https://gitlab.com/gitlab-org/gitlab/-/issues/214323)).
-- The source branch of the merge request is on a private fork.
+- Your project uses an active CI integration, like Jenkins, and GitLab hasn't heard back from the service yet.
+- The latest commit has a pipeline, but you do not have permission to view it.
+  For example, the source branch is in a private fork.
 
 After the pipeline is created, the message updates with the pipeline status.
 
-In some of these cases, the message might get stuck with the icon spinning endlessly
-if the [](../user/project/merge_requests/auto_merge.md#require-a-successful-pipeline-for-merge)
-setting is enabled. See [issue 334281](https://gitlab.com/gitlab-org/gitlab/-/issues/334281)
-for more details.
+If the message doesn't go away, and none of these causes apply, see
+[`No pipeline ran for the latest commit` message](#no-pipeline-ran-for-the-latest-commit-message).
+
+### `No pipeline ran for the latest commit` message
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263632) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `show_missing_mr_pipeline_state`. Disabled by default.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282140) in GitLab 19.8. Feature flag `show_missing_mr_pipeline_state` removed.
+
+This message displays in the merge request when the latest commit has no pipeline,
+and GitLab is not creating one. It displays only if the merge request had a pipeline before,
+or if the [](../user/project/merge_requests/auto_merge.md#require-a-successful-pipeline-for-merge)
+setting is enabled. Previously, the merge request showed
+[`Checking pipeline status`](#checking-pipeline-status-message) in these cases.
+If your project uses an active CI integration, like Jenkins, the merge request
+still shows `Checking pipeline status`.
+
+This might be because:
+
+- You are using CI/CD pipelines in your project, but your configuration prevented a pipeline from running
+  for the latest commit. For example, [`workflow:rules`](yaml/workflow.md) or [`rules`](yaml/_index.md#rules)
+  filtered out the pipeline.
+- Pipelines in the project only run manually.
+- The latest commit has no CI/CD configuration. A `[ci skip]` commit message or push option
+  doesn't change this, unless [skipped pipelines are considered successful](../user/project/merge_requests/auto_merge.md#allow-merge-after-skipped-pipelines).
+  In that case, with `[ci skip]`, GitLab creates a skipped pipeline instead.
+- The latest pipeline was deleted.
+- The project [skips branch pipelines for merge requests](pipelines/settings.md#skip-branch-pipelines-for-merge-requests),
+  and only a branch pipeline ran.
+  Branch pipelines do not count as an earlier pipeline for the merge request.
+  If no merge request pipeline ran for an earlier commit, this message displays
+  only if  is enabled.
+- Your project does not use CI/CD pipelines, but the
+  [](../user/project/merge_requests/auto_merge.md#require-a-successful-pipeline-for-merge)
+  setting is enabled.
+
+To resolve this:
+
+1. Check your CI/CD configuration, including `workflow:rules` and job `rules`,
+   to confirm that a pipeline can run for the source branch and the latest commit.
+1. If pipelines only run manually, [run a pipeline](pipelines/_index.md#run-a-pipeline-manually) for the merge request.
+   After the pipeline is created, the message updates with the pipeline status.
+1. If your project does not use CI/CD pipelines, clear the  checkbox.
 
 ### `Project <group/project> not found or access denied` message
 

@@ -269,7 +269,7 @@ Add a button that downloads this table as a CSV file.
 
 Claude declares the downloads capability as part of publishing.
 
-To let someone in your Team or Enterprise organization save the file, give them a role above **Viewer**, such as **Commenter**, in the [share dialog](#share-an-artifact). People outside your organization whose only access is a public link can't save it.
+People in your Team or Enterprise organization can save files from most artifacts you share with them, even with the **Viewer** role. If someone with that role can't save a file, try giving them a higher role, such as **Commenter**, in the [share dialog](#share-an-artifact). People outside your organization whose only access is a public link can't use the download control on your page.
 
 ## What you can build
 
@@ -387,7 +387,7 @@ If your repository synced to standalone Claude Design at claude.ai/design, which
 
 **1. Find the artifact's link**
 
-Open [**Settings > Design systems**](https://claude.ai/settings/design-systems) on claude.ai, select the design system, and copy the artifact's link. If the design system is missing or tagged **Standalone**, your next step depends on who owns it:
+Open [**Design systems** settings](https://claude.ai/settings/design-systems) on claude.ai, select the design system, and copy the artifact's link. If the design system is missing or tagged **Standalone**, your next step depends on who owns it:
 
 * **You own it**: check [whether and how you can move it](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude), then repeat this step.
 * **Someone else owns it**: ask for the link. If it hasn't moved, send them the [move guide](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude).
@@ -398,11 +398,11 @@ If someone else owns the artifact, ask them to make you an [editor](#let-someone
 
 **3. Start the sync**
 
-Run `/design-sync`. Claude looks up the old design system first, so complete any sign-in or consent step it asks for, such as typing `/design-login`.
+Run `/design-sync`.
 
 **4. Give Claude the artifact's link**
 
-When Claude reports that it can't reach standalone projects and asks where to sync, answer with the artifact's link. If the sync stops without asking, check the [`/design-sync` requirements](#design-sync-requirements).
+When Claude asks where to sync, answer with the artifact's link. If the sync stops without asking, check the [`/design-sync` requirements](#design-sync-requirements).
 
 **5. Check the files and confirm**
 

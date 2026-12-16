@@ -2,9 +2,11 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-While your agents work, it's useful for them to store and recall discoveries from past sessions (memory) and reference the messages in previous sessions (history). The Agents API provides first-class support for both memory and history. This guide will demonstrate how to use both to improve your agents' performance and accuracy.
+To answer a follow-up in the same chat, [send the new message to the existing session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#handle-a-chat-message). The session already manages the conversation history.
 
-You can enable memory and history by configuring one or both of the `memory` and `history` tools for an agent. You can do this either when you [create an agent](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create), or when you [create session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create) (by overriding agent configuration settings for its tools).
+Use a store when a **different session** needs earlier context. For example, use `memory` to recall a traveler's preferred units or `history` to find the original message with a booking code. To look up the current booking status, [query your application](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md).
+
+Add either or both tools to the configuration when you [create an agent](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create) or [create a session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create).
 
 | Tool      | What the store contains                               | What the agent can do                                     |
 | --------- | ----------------------------------------------------- | --------------------------------------------------------- |
@@ -15,7 +17,7 @@ Your application can [manage notes directly](#manage-memory-notes), [list sessio
 
 If you’re new to the OpenAI API, start with the [Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md).
 
-## Quickstart
+## Get started with memory and history
 
 To use memory and history in your application, create a [memory](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/methods/create) and [history](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/create) store using the REST API. You'll need the generated UUIDs to attach these stores to agents and individual sessions.
 
@@ -54,7 +56,7 @@ curl -fsS https://api.openai.com/v1/agents \
   -H 'OpenAI-Beta: agents=v1' \
   --json @- <<JSON
 {
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "tools": [
     { "type": "history", "store_id": "$history_store_id" },
     { "type": "memory", "store_id": "$memory_store_id" }
@@ -65,6 +67,20 @@ JSON
 
 
 Pass the returned agent `id` as `agent_id` when you [create a session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create). The session inherits both stores by default.
+
+## Consider memory patterns
+
+When using these APIs, it's helpful to consider which model of memory or history you are attempting to implement. Your desired behavior will guide both how you use the APIs, and how you write your agent instructions to guide behavior. Below we have different patterns for long- and short-term memory, and how to realize them in the Agents API.
+
+| Memory pattern                                                    | How to configure or instruct the agent                                                                                                                                                                                | Usage example (travel agent)                                                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Short-term memory** keeps context for the current task.         | Send follow-up messages to the [same session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) using its `session_id`.                                                                                | When the traveler asks which seat to pick on this flight, suggest a window seat.         |
+| **Long-term memory** makes information available across sessions. | [Reuse the relevant store](#attach-stores-to-a-session) in later sessions. Set `store_id` on `memory` to the store that holds the notes, or on `history` to the store that holds the conversations.                   | On the next trip, recall the traveler’s saved seat preference or look up a past booking. |
+| **Episodic memory** recalls a specific past event.                | Attach the same `history` store to the original and later sessions. Tell the agent to search past conversations for the original message.                                                                             | Find the message where the traveler shared the Paris booking code.                       |
+| **Semantic memory** captures facts and preferences.               | Enable `memory` and [set the tool’s instructions](#set-memory-instructions) to specify which facts to save and when to update a note.                                                                                 | Remember that the traveler prefers an aisle seat and update the note if that changes.    |
+| **Procedural memory** records how to do a task.                   | Save a reusable checklist in a `memory` note and tell the agent when to consult it. Put steps it should always follow in [agent instructions](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#set-instructions-and-output). | Consult a fare-comparison checklist when comparing flights.                              |
+
+A travel agent saving a seat preference across trips is an example of both semantic and long-term memory. See [how the agent uses both tools in one turn](#inspect-what-each-tool-retrieved) on this page.
 
 ## Attach stores to a session
 
@@ -80,7 +96,7 @@ curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions 
   --data-binary @- <<JSON
 {
   "agent": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "tools": [
       { "type": "history", "store_id": "$history_store_id" },
       { "type": "programmatic_tool_calling", "enabled": false }
@@ -114,7 +130,7 @@ curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions 
   --data-binary @- <<JSON
 {
   "agent": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "tools": [
       { "type": "memory", "store_id": "$memory_store_id" },
       { "type": "history" },
@@ -298,7 +314,7 @@ curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions 
   --data-binary @- <<JSON
 {
   "agent": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "tools": [
       {
         "type": "memory",

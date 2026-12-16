@@ -164,11 +164,26 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
 
   stream.text.each { |text| print(text) }
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
+          stdout().flush()?;
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Get the final message without handling events
 
-If you don’t need to process text as it arrives, the SDK provides a way to use streaming internally while returning the complete `Message` object, identical to what `client.messages.create()` (go: `client.Messages.New()`; java: `client.messages().create()`; csharp: `client.Messages.Create()`; php: `$client->messages->create()`) returns. This is especially useful for requests with large `max_tokens` values, where the SDK requires streaming to avoid HTTP timeouts.
+If you don’t need to process text as it arrives, the SDK provides a way to use streaming internally while returning the complete `Message` object, identical to what `client.messages.create()` (go: `client.Messages.New()`; java, rust: `client.messages().create()`; csharp: `client.Messages.Create()`; php: `$client->messages->create()`) returns. This is especially useful for requests with large `max_tokens` values, where the SDK requires streaming to avoid HTTP timeouts.
 
 <CodeGroup exclude="shell:cURL">
   ```bash CLI
@@ -314,9 +329,20 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
     puts block.text if block.type == :text
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Write a detailed analysis...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000);
+
+  let stream = client.messages().create_stream(params).accumulate().await?;
+  let message = stream.final_message().await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
-With the SDK, the `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`) call keeps the HTTP connection alive with server-sent events. The SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate()`; java, php: `MessageAccumulator`), then collects all events into the complete `Message` object.
+With the SDK, the `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`; rust: `.create_stream()`) call keeps the HTTP connection alive with server-sent events. The SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate()`; java, php: `MessageAccumulator`; rust: `.accumulate()`), then collects all events into the complete `Message` object.
 
 ## Event types
 
@@ -561,6 +587,21 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   )
 
   stream.text.each { |text| print(text) }
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 256);
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
+          stdout().flush()?;
+      }
+  }
   ```
 </CodeGroup>
 
@@ -904,6 +945,33 @@ This request asks Claude to use a tool to report the weather.
 
   stream.text.each { |text| print(text) }
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What is the weather like in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question], 1024)
+      .add_tool(tool)
+      .tool_choice(ToolChoice::any());
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
+          stdout().flush()?;
+      }
+  }
+  ```
 </CodeGroup>
 
 ```sse Response
@@ -1197,6 +1265,33 @@ This request enables thinking with streaming. The `display: "summarized"` settin
     end
   end
   ```
+
+  ```rust Rust
+  use std::io::{Write, stdout};
+
+  use anthropic::types::messages::{
+      ContentBlockDelta, MessageCreateParams, MessageParam, MessageStreamEvent, Model,
+      ThinkingConfigAdaptive, ThinkingDisplayMode,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000)
+      .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let MessageStreamEvent::ContentBlockDelta(event) = event {
+          match event.delta {
+              ContentBlockDelta::Thinking(delta) => print!("{}", delta.thinking),
+              ContentBlockDelta::Text(delta) => print!("{}", delta.text),
+              _ => {}
+          }
+          stdout().flush()?;
+      }
+  }
+  ```
 </CodeGroup>
 
 ```sse Response
@@ -1427,6 +1522,28 @@ This request asks Claude to search the web for current weather information.
   )
 
   stream.text.each { |text| print(text) }
+  ```
+
+  ```rust Rust
+  use std::io::{Write, stdout};
+
+  use anthropic::types::messages::{
+      MessageCreateParams, MessageParam, Model, WebSearchTool20250305,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What is the weather like in New York City today?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(WebSearchTool20250305::new().max_uses(5));
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
+          stdout().flush()?;
+      }
+  }
   ```
 </CodeGroup>
 

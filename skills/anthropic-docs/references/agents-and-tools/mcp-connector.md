@@ -328,6 +328,34 @@ This example enables all tools from an MCP server with default configuration:
 
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let server = BetaRequestMcpServerUrlDefinition::builder()
+      .name("example-mcp")
+      .url("https://example-server.modelcontextprotocol.io/sse")
+      .authorization_token("YOUR_TOKEN")
+      .build();
+  let question = BetaMessageParam::user("What tools do you have available?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
+      .add_mcp_server(server)
+      .add_tool(BetaMcpToolset::new("example-mcp"))
+      .add_beta(AnthropicBeta::McpClient2025_11_20);
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## MCP server configuration
@@ -1160,6 +1188,60 @@ The following example sends one request with an unpinned toolset, copies the ret
   # With a pinned toolset, the response has no mcp_tool_listing block.
   puts second.content.map(&:type).inspect
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlock, BetaMcpToolParam, BetaMcpToolset, BetaMessageParam,
+                  BetaRequestMcpServerUrlDefinition, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("What tools do you have available?");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .add_beta(AnthropicBeta::McpClient2026_09_15)
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"));
+
+      // First request: the toolset isn't pinned, so the API asks the server for
+      // its tools and the response starts with an mcp_tool_listing block.
+      let first = client.beta().messages().create(&params).await?;
+
+      let Some(BetaContentBlock::McpToolListing(listing)) = first.content.into_iter().next() else {
+          anyhow::bail!("The response has no mcp_tool_listing block");
+      };
+      let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
+      println!("{names:?}");
+
+      // Pin the list: copy the block's tools into the toolset. The API uses
+      // exactly these entries and doesn't ask the server again.
+      let tools: Vec<_> = listing
+          .tools
+          .into_iter()
+          .map(BetaMcpToolParam::from)
+          .collect();
+      let params = params.tools([BetaMcpToolset::new("example-mcp").tools(tools)]);
+      let second = client.beta().messages().create(params).await?;
+
+      // With a pinned toolset, the response has no mcp_tool_listing block.
+      let kinds: Vec<_> = second.content.iter().map(|block| block.kind()).collect();
+      println!("{kinds:?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 With the `inline-tools-2026-09-15` beta header as well, you can add an MCP server partway through a conversation. See [Add an MCP server mid-conversation](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
@@ -1307,8 +1389,8 @@ Install both the Anthropic SDK and the MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.23.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.23.0")
         ```
       </Tab>
 
@@ -1317,12 +1399,12 @@ Install both the Anthropic SDK and the MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.23.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.21.0</version>
+            <version>3.23.0</version>
         </dependency>
         ```
       </Tab>
@@ -1343,6 +1425,10 @@ Install both the Anthropic SDK and the MCP SDK:
     ```bash
     bundle add anthropic mcp
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers. To use a remote server’s tools, set the [`mcp_servers` API parameter](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#using-the-mcp-connector-in-the-messages-api).
   </Tab>
 </Tabs>
 
@@ -1394,6 +1480,10 @@ Import the helpers for your language:
 
   # The helpers are exposed on the Anthropic::Mcp module
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers.
+  </CodeGroupItem>
 </CodeGroup>
 
 | Helper | Description |
@@ -1648,6 +1738,10 @@ Convert MCP tools for use with the SDK’s [tool runner](https://platform.claude
   final_message = runner.run_until_finished.last
   puts final_message
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers. To use a remote server’s tools, set the [`mcp_servers` API parameter](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#using-the-mcp-connector-in-the-messages-api).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Use MCP prompts
@@ -1757,6 +1851,10 @@ Convert MCP prompt messages into Claude API message format:
 
   puts response
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers.
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Use MCP resources
@@ -2005,6 +2103,10 @@ Convert MCP resources into content blocks to include in messages, or into file o
   uploaded_file = anthropic.files.upload(file: file)
   puts uploaded_file.id
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers.
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Error handling
