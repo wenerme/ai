@@ -626,8 +626,8 @@
   "anthropic-docs/build-with-claude/claude-in-amazon-bedrock.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
     "skill": "anthropic-docs",
-    "size": 24027,
-    "updatedAt": "2026-12-16T04:47:43.235Z"
+    "size": 24506,
+    "updatedAt": "2026-12-16T07:04:23.896Z"
   },
   "anthropic-docs/build-with-claude/claude-on-amazon-bedrock-legacy.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy",
@@ -686,8 +686,8 @@
   "anthropic-docs/managed-agents/migration.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/migration",
     "skill": "anthropic-docs",
-    "size": 51692,
-    "updatedAt": "2026-12-04T00:53:47.099Z"
+    "size": 51915,
+    "updatedAt": "2026-12-16T07:04:27.807Z"
   },
   "anthropic-docs/managed-agents/agent-setup.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
@@ -710,26 +710,26 @@
   "anthropic-docs/managed-agents/mcp-connector.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/mcp-connector",
     "skill": "anthropic-docs",
-    "size": 18857,
-    "updatedAt": "2026-12-04T00:53:48.413Z"
+    "size": 18932,
+    "updatedAt": "2026-12-16T07:04:29.320Z"
   },
   "anthropic-docs/managed-agents/permission-policies.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies",
     "skill": "anthropic-docs",
-    "size": 64561,
-    "updatedAt": "2026-12-15T19:23:22.503Z"
+    "size": 64609,
+    "updatedAt": "2026-12-16T07:04:29.722Z"
   },
   "anthropic-docs/managed-agents/skills.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/skills",
     "skill": "anthropic-docs",
-    "size": 23980,
-    "updatedAt": "2026-12-04T00:53:49.062Z"
+    "size": 24237,
+    "updatedAt": "2026-12-16T07:04:31.319Z"
   },
   "anthropic-docs/managed-agents/choosing-an-environment.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment",
     "skill": "anthropic-docs",
-    "size": 10565,
-    "updatedAt": "2026-12-02T07:51:53.583Z"
+    "size": 10619,
+    "updatedAt": "2026-12-16T07:04:31.715Z"
   },
   "anthropic-docs/managed-agents/environments.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/environments",
@@ -818,8 +818,8 @@
   "anthropic-docs/managed-agents/sessions.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/sessions",
     "skill": "anthropic-docs",
-    "size": 43110,
-    "updatedAt": "2026-12-10T00:48:51.861Z"
+    "size": 43362,
+    "updatedAt": "2026-12-16T07:04:38.546Z"
   },
   "anthropic-docs/managed-agents/session-operations.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/session-operations",
@@ -878,8 +878,8 @@
   "anthropic-docs/managed-agents/files.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/files",
     "skill": "anthropic-docs",
-    "size": 23172,
-    "updatedAt": "2026-12-05T07:21:33.963Z"
+    "size": 23392,
+    "updatedAt": "2026-12-16T07:04:42.566Z"
   },
   "anthropic-docs/managed-agents/memory.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/memory",
@@ -920,80 +920,128 @@
   "anthropic-docs/managed-agents/self-hosted.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted",
     "skill": "anthropic-docs",
-    "size": 8417,
-    "updatedAt": "2026-11-21T06:51:53.328Z"
+    "size": 8418,
+    "updatedAt": "2026-12-16T07:04:45.254Z"
   },
   "anthropic-docs/managed-agents/self-hosted/quickstart.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart",
     "skill": "anthropic-docs",
-    "size": 15598,
-    "updatedAt": "2026-12-10T00:48:58.961Z"
+    "size": 15717,
+    "updatedAt": "2026-12-16T07:04:45.647Z"
   },
   "anthropic-docs/managed-agents/self-hosted/call-the-api.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api",
     "skill": "anthropic-docs",
-    "size": 37855,
-    "updatedAt": "2026-11-21T06:51:53.980Z"
+    "size": 35944,
+    "updatedAt": "2026-12-16T07:04:46.026Z"
   },
   "anthropic-docs/managed-agents/self-hosted/console.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/console",
     "skill": "anthropic-docs",
-    "size": 5937,
-    "updatedAt": "2026-12-10T00:48:59.638Z"
+    "size": 5926,
+    "updatedAt": "2026-12-16T07:04:46.342Z"
   },
   "anthropic-docs/managed-agents/self-hosted/kubernetes.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes",
     "skill": "anthropic-docs",
-    "size": 22477,
-    "updatedAt": "2026-11-21T06:51:54.666Z"
+    "size": 23147,
+    "updatedAt": "2026-12-16T07:04:46.676Z"
   },
   "anthropic-docs/managed-agents/self-hosted/differences.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/differences",
     "skill": "anthropic-docs",
-    "size": 22879,
-    "updatedAt": "2026-12-10T00:49:00.388Z"
-  },
-  "anthropic-docs/managed-agents/self-hosted/upgrade.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade",
-    "skill": "anthropic-docs",
-    "size": 39705,
-    "updatedAt": "2026-12-10T00:49:00.800Z"
+    "size": 12295,
+    "updatedAt": "2026-12-16T07:04:47.046Z"
   },
   "anthropic-docs/managed-agents/self-hosted-data-and-access.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access",
     "skill": "anthropic-docs",
-    "size": 16685,
-    "updatedAt": "2026-12-10T00:49:01.155Z"
+    "size": 16687,
+    "updatedAt": "2026-12-16T07:04:47.419Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/upgrade.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade",
+    "skill": "anthropic-docs",
+    "size": 24478,
+    "updatedAt": "2026-12-16T07:04:47.756Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/upgrade/special-cases.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases",
+    "skill": "anthropic-docs",
+    "size": 15773,
+    "updatedAt": "2026-12-16T07:04:48.112Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/roll-back.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back",
+    "skill": "anthropic-docs",
+    "size": 11651,
+    "updatedAt": "2026-12-16T07:04:48.453Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/restore-a-backup.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup",
+    "skill": "anthropic-docs",
+    "size": 21563,
+    "updatedAt": "2026-12-16T07:04:48.787Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/mcp-servers.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers",
+    "skill": "anthropic-docs",
+    "size": 5525,
+    "updatedAt": "2026-12-16T07:04:49.113Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/git-repositories.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories",
+    "skill": "anthropic-docs",
+    "size": 4173,
+    "updatedAt": "2026-12-16T07:04:49.442Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/web-tools.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools",
+    "skill": "anthropic-docs",
+    "size": 3898,
+    "updatedAt": "2026-12-16T07:04:49.764Z"
   },
   "anthropic-docs/managed-agents/self-hosted/configuration-reference.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference",
     "skill": "anthropic-docs",
-    "size": 42749,
-    "updatedAt": "2026-12-10T00:49:01.605Z"
+    "size": 42963,
+    "updatedAt": "2026-12-16T07:04:50.190Z"
   },
   "anthropic-docs/managed-agents/self-hosted/configure.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/configure",
     "skill": "anthropic-docs",
-    "size": 8904,
-    "updatedAt": "2026-12-15T07:35:10.449Z"
+    "size": 8982,
+    "updatedAt": "2026-12-16T07:04:50.533Z"
   },
   "anthropic-docs/managed-agents/self-hosted/agent-identity.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity",
     "skill": "anthropic-docs",
-    "size": 29755,
-    "updatedAt": "2026-12-10T00:49:02.356Z"
+    "size": 29731,
+    "updatedAt": "2026-12-16T07:04:50.931Z"
   },
   "anthropic-docs/managed-agents/self-hosted/inference-provider.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider",
     "skill": "anthropic-docs",
-    "size": 16860,
-    "updatedAt": "2026-12-10T00:49:02.778Z"
+    "size": 17026,
+    "updatedAt": "2026-12-16T07:04:51.289Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/inference-provider/feature-support.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support",
+    "skill": "anthropic-docs",
+    "size": 6506,
+    "updatedAt": "2026-12-16T07:04:51.607Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/troubleshooting.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting",
+    "skill": "anthropic-docs",
+    "size": 11993,
+    "updatedAt": "2026-12-16T07:04:51.932Z"
   },
   "anthropic-docs/managed-agents/secure-deployment.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
     "skill": "anthropic-docs",
-    "size": 64072,
-    "updatedAt": "2026-12-10T00:49:03.236Z"
+    "size": 64495,
+    "updatedAt": "2026-12-16T07:04:52.345Z"
   },
   "anthropic-docs/managed-agents/secure-deployment-monitoring.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring",
@@ -1016,8 +1064,8 @@
   "anthropic-docs/managed-agents/amazon-bedrock.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock",
     "skill": "anthropic-docs",
-    "size": 9446,
-    "updatedAt": "2026-12-16T04:48:05.924Z"
+    "size": 19854,
+    "updatedAt": "2026-12-16T07:04:53.870Z"
   },
   "anthropic-docs/manage-claude/administering-claude.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/administering-claude",
@@ -1196,8 +1244,8 @@
   "anthropic-docs/manage-claude/usage-cost-api.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api",
     "skill": "anthropic-docs",
-    "size": 19543,
-    "updatedAt": "2026-12-08T21:56:52.101Z"
+    "size": 19916,
+    "updatedAt": "2026-12-16T07:05:05.138Z"
   },
   "anthropic-docs/manage-claude/rate-limits-api.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/rate-limits-api",
@@ -1606,6 +1654,12 @@
     "skill": "anthropic-docs",
     "size": 22245,
     "updatedAt": "2026-11-21T06:52:21.822Z"
+  },
+  "anthropic-docs/manage-claude/compliance-security-posture/attestation-retention.md": {
+    "url": "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/attestation-retention",
+    "skill": "anthropic-docs",
+    "size": 5201,
+    "updatedAt": "2026-12-16T07:05:31.270Z"
   },
   "anthropic-docs/manage-claude/compliance-errors.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/compliance-errors",
@@ -2228,8 +2282,8 @@
   "anthropic-api/api/beta-headers.md": {
     "url": "https://platform.claude.com/docs/en/api/beta-headers",
     "skill": "anthropic-api",
-    "size": 9809,
-    "updatedAt": "2026-12-16T04:49:17.445Z"
+    "size": 10025,
+    "updatedAt": "2026-12-16T07:06:10.076Z"
   },
   "anthropic-api/api/errors.md": {
     "url": "https://platform.claude.com/docs/en/api/errors",

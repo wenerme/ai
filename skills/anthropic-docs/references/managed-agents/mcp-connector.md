@@ -46,7 +46,7 @@ MCP configuration is split across two steps:
 
 This separation keeps secrets out of reusable agent definitions while letting each session authenticate with its own credentials.
 
-On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
+On Amazon Bedrock, AgentCore Gateways replace server URLs and the default permission policy differs, so read [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) first.
 
 ## Declare MCP servers on the agent
 

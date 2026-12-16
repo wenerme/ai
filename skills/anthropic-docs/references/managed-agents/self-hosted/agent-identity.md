@@ -53,7 +53,7 @@ Repeating steps 2 and 3 can overwrite your key and publish another, and receiver
      </Tab>
    </Tabs>
 
-5. **Change the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go).** List the receiver’s hostname in [`mcp.allowed_hostnames`](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry), and add this section:
+5. **Change the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go).** List the receiver’s hostname in [`mcp.allowed_hostnames`](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#allow-an-mcp-server), and add this section:
 
    ```yaml
    agent_identity:
@@ -77,7 +77,7 @@ To change the key later, keep to these rules:
 * **A planned change:** Publish the new key, and wait until every receiver has it before your servers sign with it. Keep the old one published until its tokens expire (see [`published_key_files`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity)).
 * **A leak:** Right away, publish a key set that holds only a new key, clear your web host’s cache, and [restart every server](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file) with the new key. Keep the leaked key out of `published_key_files`, and check that each server logs the new key’s ID as `signing_key_id`.
 * **Receivers after a leak:** They accept the leaked key until they get the new set, so have each owner fetch or paste that set now. Have the owner confirm that every instance dropped the leaked key and then revoke each session or credential issued for your tokens.
-* **A rollback after a change or leak:** When you [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#roll-back), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
+* **A rollback after a change or leak:** When you [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
 
 With [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants), each authorization server counts as a receiver in a planned key change or leak. So does the client registration for each [`client_id` setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#workload-authorization-grant-settings). Send every authorization server’s administrator each key set that you publish. For a leak, see [If the signing key leaks](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-the-signing-key-leaks).
 

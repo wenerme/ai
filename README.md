@@ -1583,7 +1583,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 142 skills, 61939 files, 652 MiB total
+> 142 skills, 61948 files, 653 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1595,7 +1595,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
 | [anthropic-agent-sdk](./skills/anthropic-agent-sdk/SKILL.md) | 30 | 614 KiB |
 | [anthropic-api](./skills/anthropic-api/SKILL.md) | 910 | 58 MiB |
-| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 460 | 14 MiB |
+| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 469 | 14 MiB |
 | [anthropic-sdk-csharp](./skills/anthropic-sdk-csharp/SKILL.md) | 159 | 8.8 MiB |
 | [anthropic-sdk-go](./skills/anthropic-sdk-go/SKILL.md) | 159 | 11 MiB |
 | [anthropic-sdk-java](./skills/anthropic-sdk-java/SKILL.md) | 159 | 9.0 MiB |

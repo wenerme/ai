@@ -251,9 +251,11 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
 
 ### MCP toolset permissions
 
-MCP toolsets default to `always_ask`. If a person must approve the calls of tools an MCP server adds later, set the toolset’s `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) to `always_ask`. To auto-approve tools from a trusted MCP server, set `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) on the `mcp_toolset` entry.
+A policy that you set in `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) on the `mcp_toolset` entry covers the MCP server’s tools, including tools that it adds later.
 
 The `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) must match the `name` (csharp, go: `Name`) of a server in the `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) array.
+
+If a person must approve each call, use `always_ask`, not the [`auto` policy](https://platform.claude.com/docs/en/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto), which can run a call without approval. Use `always_allow` only for an MCP server that you trust.
 
 This example connects a GitHub MCP server and allows its tools to run without confirmation:
 
@@ -1131,7 +1133,7 @@ When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repea
 
 `evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
-On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults) and [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults) and [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#sessions-and-events), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
 
 Write your client to tolerate a `type` (csharp, go: `Type`) in `evaluation` (csharp, go: `Evaluation`) or a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) it does not recognize.
 

@@ -129,7 +129,7 @@ Developers can log in through your identity provider and then use the `ant` CLI 
 
     Don’t run Claude Code or `docker compose` in that terminal, because they read the same variable.
 
-    With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server` or run `ant profile activate cma-server` to make it the default.
+    With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server`. If you also use Claude Code, make sure that a different profile is the default. Otherwise, Claude Code can send your token to the Claude API.
   </Step>
 </Steps>
 

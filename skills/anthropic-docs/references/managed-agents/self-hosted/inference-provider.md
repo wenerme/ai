@@ -29,7 +29,7 @@ Under every value except `anthropic`, the server needs no Claude API key. It ign
 
 Agents name models by their Claude API IDs, such as `claude-opus-5-5`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model.
 
-Some tools and agent settings depend on the provider. See [Differences that depend on your inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#differences-that-depend-on-your-inference-provider).
+Some tools and agent settings depend on the provider. Before you choose one, check [Feature support by inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support).
 
 ## Give the server a cloud credential
 
@@ -88,7 +88,7 @@ inference:
 
 The credential comes from the server’s environment:
 
-* **A Foundry API key:** Set `ANTHROPIC_FOUNDRY_API_KEY`. In the Compose stack, [pass the variable to the server](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack). On Kubernetes, put it in the `cma-server-upstream` Secret. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Kubernetes: the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names).
+* **A Foundry API key:** Set `ANTHROPIC_FOUNDRY_API_KEY`. In the Compose stack, [pass the variable to the server](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack). On Kubernetes, put it in the `cma-server-upstream` Secret. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
 * **Microsoft Entra ID:** Leave `ANTHROPIC_FOUNDRY_API_KEY` unset. The server then gets a token for a service principal, a workload identity on Azure Kubernetes Service, or a managed identity. The identity needs an Azure role on the Foundry resource that allows calls to its model deployments. For a service principal, set `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, and `AZURE_CLIENT_SECRET`.
 
 A request to Foundry names a deployment, and the server sends the model ID as the deployment name. If a deployment has another name, map it with [`model_id_overrides`](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#map-a-model-id-that-differs).
@@ -132,10 +132,11 @@ inference:
 
 * In the Compose stack, [pass the variable](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack) to the server.
 
-* On Kubernetes, the server chart can’t pass a variable of your own. It does pass `ANTHROPIC_AUTH_TOKEN`, which it reads from the `cma-server-upstream` Secret, so use that name:
+* On Kubernetes, put the key in the `cma-server-upstream` Secret before you run `helm install` or `helm upgrade`, because a new server pod doesn’t start while the Secret lacks it:
 
-  1. Set `env: { var: ANTHROPIC_AUTH_TOKEN }`.
-  2. Put the gateway’s key in the `cma-server-upstream` Secret, under the name `ANTHROPIC_AUTH_TOKEN`. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Kubernetes: the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names).
+  * With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
+  * Store the key under the name that `env` gives. In this sample, that’s `LLM_GATEWAY_KEY`. The server chart then passes that variable to the servers.
+  * The name takes capital letters, digits, and underscores. The chart refuses a name that it or the server uses for something else, such as `HTTPS_PROXY`.
 
 For `format: anthropic-messages`, replace the `gateway` block with this one:
 

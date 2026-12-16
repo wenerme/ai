@@ -130,7 +130,7 @@ These settings apply only with `inference.provider: gateway`. See [Model gateway
 | `inference.gateway.url`<br />`CMA_INFERENCE__GATEWAY__URL` | None | Required. The URL that receives model calls. With `bedrock-invoke` and `vertex-raw-predict`, `{model}` marks where the model ID goes. With `vertex-raw-predict`, the URL must end in `/{model}:rawPredict`. |
 | `inference.gateway.format`<br />`CMA_INFERENCE__GATEWAY__FORMAT` | None | Required. The request format that the gateway accepts: `bedrock-invoke`, `anthropic-messages`, or `vertex-raw-predict`. |
 | `inference.gateway.model_map`<br />File only | None | Required. A map of each model ID that agents can name to the ID that the gateway expects. Quote every value, as for `inference.headers`. |
-| `inference.gateway.streaming`<br />`CMA_INFERENCE__GATEWAY__STREAMING` | `false` | Whether the server sends the format’s streamed call, so that replies arrive as the model produces them. With `bedrock-invoke`, that call goes to the same URL with `-with-response-stream` appended. With `vertex-raw-predict`, that call goes to the same URL with `:streamRawPredict` in place of `:rawPredict`. Leave `:rawPredict` in `inference.gateway.url`. |
+| `inference.gateway.streaming`<br />`CMA_INFERENCE__GATEWAY__STREAMING` | `true` with `anthropic-messages` and `false` with other formats | Whether the server sends the format’s streamed call, so that replies arrive as the model produces them. With `bedrock-invoke`, that call goes to the same URL with `-with-response-stream` appended. With `vertex-raw-predict`, that call goes to the same URL with `:streamRawPredict` in place of `:rawPredict`. Leave `:rawPredict` in `inference.gateway.url`. |
 | `inference.credentials.supplier`<br />`CMA_INFERENCE__CREDENTIALS__SUPPLIER` | None | Required. Where the gateway’s credential comes from. `env` means one long-lived key, `oauth_exchange` means short-lived tokens, and `azure` means Microsoft Entra ID tokens issued to the server’s own Azure identity. |
 | `inference.credentials.env.var`<br />`CMA_INFERENCE__CREDENTIALS__ENV__VAR` | None | Required with `env`. The name of the environment variable that holds the key. |
 | `inference.credentials.azure.scope`<br />`CMA_INFERENCE__CREDENTIALS__AZURE__SCOPE` | None | Required with `azure`. The scope that the server requests tokens for: the application ID URI or the application ID of your gateway’s app registration, followed by `/.default`. |
@@ -248,13 +248,13 @@ To set up the gateway, see [Environment variable credentials](https://platform.c
 
 ## MCP servers
 
-See [MCP servers need an allowlist entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry).
+To allow an MCP server, see [MCP servers for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers).
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
 | `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | None | The exact hostnames of the MCP servers that the server can connect to. Without it, the server connects to none. |
 | `mcp.private_hostnames`<br />File only | None | The hostnames from `mcp.allowed_hostnames` that can resolve to a private address. |
-| `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | The most bytes of one MCP tool result that the model sees. The minimum is `1024`. |
+| `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `8388608` (8 MiB) | The most bytes of one MCP tool result that a session keeps. The server drops the rest. The minimum is `1024`. Even with a higher value, the server refuses a response over 8 MiB. |
 
 ## Workload authorization grant settings
 
@@ -271,7 +271,7 @@ The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth
 
 ## Git repositories
 
-See [Git repositories need an allowlist entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#git-repositories-need-an-allowlist-entry).
+To allow a Git host, see [Git repositories for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories).
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
@@ -294,7 +294,7 @@ These limits apply to Git repositories:
 
 ## Web tools and skills
 
-See [Web tools need a server setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#web-tools-need-a-server-setting).
+To turn on the web tools, see [Web tools for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools).
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
@@ -331,9 +331,9 @@ Each entry of `models.settings` changes a model in the catalog or adds one. For 
 
 | Field | Description |
 | ----- | ----- |
-| `fast_supported` | Whether the model accepts `speed: "fast"`. Required for a model that you add. |
+| `fast_supported` | Whether the model accepts `speed: "fast"`. Required for a model that you add, unless its ID is a known model’s ID followed by a hyphen and more text. |
 | `inference_geo_supported` | Whether the model accepts `inference_geo`. |
-| `forced_tool_choice_supported` | Whether the model accepts a request that forces it to call one tool. The server sends such a request only to run a `web_search` or `web_fetch` call that was approved. With `false`, it never forces a tool on this model. |
+| `forced_tool_choice_supported` | Whether the model accepts a request that forces it to call one tool. The server sends such a request only to run a `web_search` or `web_fetch` call. With `false`, it never forces a tool on this model. |
 | `effort_supported` | Whether the model accepts an effort level. |
 | `effort_levels` | The effort levels that the model accepts, from `low`, `medium`, `high`, `xhigh`, and `max`. Required with `effort_supported: true` on a model with no built-in levels. |
 | `effort_default` | The effort level of a session whose agent names none. It must be one of `effort_levels`. Required with `effort_supported: true` on a model with no built-in default. |

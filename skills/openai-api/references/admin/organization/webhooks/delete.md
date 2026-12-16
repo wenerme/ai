@@ -35,17 +35,16 @@ Deletes a webhook endpoint for the authenticated organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
-    -X DELETE \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+curl -X DELETE "https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "deleted": true,
-  "object": "webhook_endpoint.deleted"
+  "id": "whe_123",
+  "object": "webhook_endpoint.deleted",
+  "deleted": true
 }
 ```

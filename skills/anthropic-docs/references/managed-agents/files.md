@@ -39,6 +39,8 @@ featureMetadata:
 
 You can provide files to your agent by uploading them through the Files API and mounting them in the session’s sandbox.
 
+On Amazon Bedrock, sessions get files without the Files API, as [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) explains.
+
 ## Uploading files
 
 First, upload a file using the [Files API](https://platform.claude.com/docs/en/build-with-claude/files):

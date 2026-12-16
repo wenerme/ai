@@ -76,31 +76,31 @@ Content type: `application/json`
 
 ```http
 curl https://api.openai.com/v1/organization/webhook_endpoints \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
-    -d '{
-          "event_types": [
-            "x"
-          ],
-          "name": "x",
-          "url": "url"
-        }'
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Safety warnings",
+    "url": "https://example.com/openai/webhooks",
+    "event_types": [
+      "safety.warning_issued"
+    ]
+  }'
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "created_at": 0,
-  "event_types": [
-    "string"
-  ],
-  "name": "name",
+  "id": "whe_123",
   "object": "webhook_endpoint",
-  "signing_secret": "signing_secret",
-  "signing_secret_hint": "signing_secret_hint",
-  "updated_at": 0,
-  "url": "url"
+  "created_at": 1797379200,
+  "name": "Safety warnings",
+  "url": "https://example.com/openai/webhooks",
+  "event_types": [
+    "safety.warning_issued"
+  ],
+  "signing_secret_hint": "whsec_...abcd",
+  "updated_at": null,
+  "signing_secret": "whsec_example_abcd"
 }
 ```
