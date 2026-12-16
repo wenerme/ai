@@ -1,13 +1,16 @@
 export interface ProviderSource {
   skill: string;
+  refreshInCI?: true;
   origin: string;
-  discovery: { kind: "llms" | "sitemap"; path: string };
+  discovery: { kind: "llms" | "sitemap" | "curated"; path: string };
   aliases?: readonly string[];
   prefixes: readonly string[];
   selected?: readonly string[];
   omit?: readonly string[];
   stripPrefix?: string;
-  specs?: readonly string[];
+  /** Curated pages whose canonical URL serves Markdown through Accept negotiation. */
+  markdownAccept?: boolean;
+  specs?: readonly (string | { url: string; path: string })[];
   defaultSpec?: string;
   required: readonly string[];
   minPages: number;
@@ -109,6 +112,115 @@ export const providerSources: readonly ProviderSource[] = [
       "responses-api-tool-calling.md", "create-model-responses-api.md", "list-model-responses-api.md", "delete-model-responses-api.md",
       "streaming-responses-tools.md", "messages-api.md", "messages-count-tokens-api.md", "error-codes.md",
     ]),
+  },
+  {
+    skill: "xai-grok-docs",
+    refreshInCI: true,
+    origin: "https://docs.grok.com",
+    discovery: { kind: "llms", path: "/llms.txt" },
+    ...curated("/developers/", [
+      "models.md", "pricing.md", "rate-limits.md", "release-notes.md", "rest-api-reference/inference/chat-completions.md",
+      "rest-api-reference/inference/responses.md", "rest-api-reference/inference/models.md",
+    ]),
+    specs: ["/openapi.json"],
+    apiKeyEnv: "XAI_API_KEY",
+  },
+  {
+    skill: "aws-bedrock-docs",
+    refreshInCI: true,
+    origin: "https://docs.aws.amazon.com",
+    discovery: { kind: "curated", path: "/bedrock/latest/userguide/llms.txt" },
+    ...curated("/", [
+      "bedrock/latest/APIReference/API_runtime_Converse.md", "bedrock/latest/userguide/inference-responses-api.md",
+      "bedrock/latest/userguide/models-api-compatibility.md", "bedrock/latest/userguide/model-cards.md",
+      "bedrock/latest/userguide/model-lifecycle.md", "bedrock/latest/userguide/model-lifecycle-legacy.md",
+      "bedrock/latest/userguide/bedrock-ug-doc-history.md", "general/latest/gr/bedrock.md",
+    ]),
+  },
+  {
+    skill: "azure-foundry-docs",
+    refreshInCI: true,
+    origin: "https://learn.microsoft.com",
+    discovery: { kind: "curated", path: "/en-us/azure/foundry/" },
+    markdownAccept: true,
+    ...curated("/en-us/azure/foundry/", [
+      "openai/how-to/responses.md", "foundry-models/concepts/models-sold-directly-by-azure.md",
+      "openai/concepts/model-retirement-schedule.md", "openai/quotas-limits.md", "foundry-models/quotas-limits.md",
+    ]),
+  },
+  {
+    skill: "vercel-ai-gateway-docs",
+    refreshInCI: true,
+    origin: "https://vercel.com",
+    discovery: { kind: "curated", path: "/docs/ai-gateway" },
+    ...curated("/", [
+      "docs/ai-gateway.md", "docs/ai-gateway/pricing.md", "docs/ai-gateway/rate-limits.md",
+      "docs/ai-gateway/sdks-and-apis/rest-api.md", "docs/ai-gateway/sdks-and-apis/openai-chat-completions/chat-completions.md",
+      "ai-gateway/models.md", "changelog/ai-gateway-is-now-generally-available.md",
+    ]),
+    apiKeyEnv: "AI_GATEWAY_API_KEY",
+  },
+  {
+    skill: "deepinfra-docs",
+    refreshInCI: true,
+    origin: "https://docs.deepinfra.com",
+    discovery: { kind: "llms", path: "/llms.txt" },
+    ...curated("/", [
+      "models.md", "account/rate-limits.md", "api-reference/chat-completions/openai-chat-completions.md",
+      "api-reference/responses/openai-responses.md", "api-reference/models/openai-models.md",
+    ]),
+    specs: [{ url: "https://api.deepinfra.com/openapi.json", path: "openapi.json" }],
+    apiKeyEnv: "DEEPINFRA_TOKEN",
+  },
+  {
+    skill: "together-ai-docs",
+    refreshInCI: true,
+    origin: "https://docs.together.ai",
+    discovery: { kind: "llms", path: "/llms.txt" },
+    ...curated("/", [
+      "docs/serverless/models.md", "docs/serverless/rate-limits.md", "docs/dedicated-endpoints/pricing.md", "docs/changelog.md",
+      "reference/chat-completions.md", "docs/inference/chat/parameters.md",
+    ]),
+    specs: ["/openapi.yaml"],
+    defaultSpec: "/openapi.yaml",
+    apiKeyEnv: "TOGETHER_API_KEY",
+  },
+  {
+    skill: "fireworks-ai-docs",
+    refreshInCI: true,
+    origin: "https://docs.fireworks.ai",
+    discovery: { kind: "llms", path: "/llms.txt" },
+    ...curated("/", [
+      "api-reference/post-chatcompletions.md", "api-reference/post-responses.md", "api-reference/list-models.md",
+      "serverless/pricing.md", "serverless/rate-limits.md", "updates/changelog.md",
+    ]),
+    specs: ["/merged.openapi.yaml"],
+    defaultSpec: "/merged.openapi.yaml",
+    apiKeyEnv: "FIREWORKS_API_KEY",
+  },
+  {
+    skill: "huawei-modelarts-maas-docs",
+    refreshInCI: true,
+    origin: "https://support.huaweicloud.com",
+    discovery: { kind: "llms", path: "/maas/llms.txt" },
+    ...curated("/", [
+      "model-call-maas/model-call-019.md", "model-call-maas/model-call-029.md", "api-maas/api-maas-0005.md",
+      "model-list-maas/model_list_0001.md", "bulletin-maas/bulletin-maas-0001.md", "bulletin-maas/bulletin-maas-0002.md",
+      "price-maas/price-maas-0002.md", "bestpractice-maas/bestpractice_maas_0022.md",
+    ]),
+  },
+  {
+    skill: "siliconflow-docs",
+    refreshInCI: true,
+    origin: "https://docs.siliconflow.com",
+    discovery: { kind: "curated", path: "/llms.txt" },
+    ...curated("/cn/", [
+      "userguide/quickstart.md", "api-reference/chat-completions/chat-completions.md", "api-reference/models/get-model-list.md",
+      "userguide/rate-limits/rate-limit-and-upgradation.md", "release-notes/overview.md",
+    ]),
+    specs: ["/cn/api-reference/openapi.yaml"],
+    defaultSpec: "/cn/api-reference/openapi.yaml",
+    apiKeyEnv: "SILICONFLOW_API_KEY",
   },
   {
     skill: "aliyun-bailian-docs",

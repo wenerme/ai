@@ -40,15 +40,50 @@ jobs:
         working-directory: source
         run: just update
 
+      - name: Install verified gitleaks for provider refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ARCH" = X64
+          version=8.30.0
+          archive="${RUNNER_TEMP}/gitleaks_${version}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --max-time 45 \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz" -o "$archive"
+          printf '%s  %s\n' '79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e' "$archive" | sha256sum --check
+          bin="${RUNNER_TEMP}/provider-tools"
+          mkdir -p "$bin"
+          tar -xzf "$archive" -C "$bin" gitleaks
+          "$bin/gitleaks" version
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+
+      - name: Refresh and verify curated provider docs
+        working-directory: source
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          just refresh-provider-docs-ci
+          just update-readme
+
       - name: Commit source updates
         working-directory: source
         run: |
           set -euo pipefail
+          ci_paths=$(bun scripts/fetch-provider-docs.ts --ci-paths)
+          test -n "$ci_paths"
+          mapfile -t provider_paths <<< "$ci_paths"
+          provider_paths+=(scripts/provider-doc-sources.ts)
+          check_verified_providers() {
+            if ! git diff --quiet "$verified_tree" "$1" -- "${provider_paths[@]}"; then
+              echo 'Provider sources changed after validation; rerun the workflow on the new source revision.' >&2
+              return 1
+            fi
+          }
           push_with_rebase() {
             local branch="$1"
             for attempt in 1 2 3; do
               git fetch origin "$branch"
               git rebase FETCH_HEAD
+              check_verified_providers HEAD
               if git push origin "HEAD:${branch}"; then
                 return 0
               fi
@@ -60,7 +95,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
+          verified_tree=$(git write-tree)
           if git diff --cached --quiet; then
+            git fetch origin "$SOURCE_BRANCH"
+            check_verified_providers FETCH_HEAD
             echo "No source changes"
           else
             git commit -m "chore: update skills source [skip ci]"
@@ -77,11 +115,21 @@ jobs:
       - name: Publish clean skills branch
         run: |
           set -euo pipefail
+          ci_paths=$(cd source && bun scripts/fetch-provider-docs.ts --ci-paths)
+          test -n "$ci_paths"
+          mapfile -t provider_paths <<< "$ci_paths"
+          check_verified_providers() {
+            if ! git diff --quiet "$verified_tree" "$1" -- "${provider_paths[@]}"; then
+              echo 'Provider content on the distribution branch changed after staging; rerun on the new revision.' >&2
+              return 1
+            fi
+          }
           push_with_rebase() {
             local branch="$1"
             for attempt in 1 2 3; do
               git fetch origin "$branch"
               git rebase FETCH_HEAD
+              check_verified_providers HEAD
               if git push origin "HEAD:${branch}"; then
                 return 0
               fi
@@ -108,7 +156,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
+          verified_tree=$(git write-tree)
           if git diff --cached --quiet; then
+            git fetch origin "$PUBLISH_BRANCH"
+            check_verified_providers FETCH_HEAD
             echo "No publish changes"
           else
             git commit -m "chore: publish skills dist [skip ci]"
