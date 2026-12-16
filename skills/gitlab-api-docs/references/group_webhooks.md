@@ -181,6 +181,10 @@ Supported attributes:
 | `per_page` | Integer              | No       | Number of records to return per page. Defaults to `20`. |
 | `status`   | Integer or string    | No       | The response status code of the events, for example: `200` or `500`. You can search by status category: `successful` (200-299), `client_failure` (400-499), and `server_failure` (500-599). |
 
+In each event, `request_data` is the request body sent to the webhook. It is usually a JSON object.
+With a [custom webhook template](../user/project/integrations/webhooks.md#custom-webhook-template),
+it can be any JSON value, such as an array.
+
 Example request:
 
 ```shell
@@ -445,6 +449,7 @@ Example response:
 - Configurable rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/587887) in GitLab 19.3. Feature flag `web_hook_event_resend_api_endpoint_rate_limit` removed.
 
 Resends a specific hook event from the past seven days.
+You can't resend an event whose `request_data` is not a JSON object.
 
 This endpoint has a rate limit of five requests per minute for each authenticated user for a given group.
 All webhooks in the same group share the limit. On GitLab Self-Managed and GitLab Dedicated,

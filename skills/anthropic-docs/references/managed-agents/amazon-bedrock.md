@@ -6,7 +6,11 @@ description: Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and
 
 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) is available in beta on Amazon Bedrock, where AWS operates and bills it. You send requests to Amazon Bedrock and sign them with your AWS credentials. The agent’s built-in tools run in your own AWS account or on your own machine.
 
-Claude Managed Agents on Amazon Bedrock works with other AWS services. When the agent’s built-in tools run on Amazon Bedrock AgentCore Runtime in your AWS account, each session gets its own container. Agents reach MCP tools through Amazon Bedrock AgentCore Gateway, which controls access with the IAM roles you define. You can use Amazon EventBridge to run agents on a schedule. For integration details, see AWS’s documentation.
+Claude Managed Agents on Amazon Bedrock works with other AWS services:
+
+* **Amazon Bedrock AgentCore Runtime** gives each session its own container when the agent’s built-in tools run on it in your AWS account.
+* **Amazon Bedrock AgentCore Gateway** connects agents to MCP tools and controls access with the IAM roles you define. These tools include AWS’s Web Search Tool, which AWS describes on its [Add tools and skills](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-tools.html) page.
+* **Amazon EventBridge** lets you run agents on a schedule.
 
 ## Set up your AWS account
 

@@ -5,7 +5,7 @@ description: "Browse Eden AI model IDs, capabilities, context windows, and prici
 
 # [Eden AI logo]Eden AI
 
-Access 266 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
+Access 270 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
 
 Learn more in the [Eden AI documentation](https://docs.edenai.co).
 
@@ -96,8 +96,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 384000,
-    "inputCost": 0.045,
-    "outputCost": 0.27
+    "inputCost": 0.098,
+    "outputCost": 0.294
   },
   {
     "model": "edenai/~deepseek-pro-latest",
@@ -124,6 +124,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.18
   },
   {
+    "model": "edenai/~gemini-carbon-latest",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 4,
+    "outputCost": 20
+  },
+  {
     "model": "edenai/~gemini-flash-latest",
     "imageInput": true,
     "audioInput": true,
@@ -134,6 +146,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 1.5,
     "outputCost": 7.5
+  },
+  {
+    "model": "edenai/~gemini-hydrogen-latest",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 1.5,
+    "outputCost": 7.5
+  },
+  {
+    "model": "edenai/~gemini-neon-latest",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 3,
+    "outputCost": 15
   },
   {
     "model": "edenai/~gemini-pro-latest",
@@ -161,27 +197,27 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "edenai/~glm-latest",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
-    "videoInput": false,
+    "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.2,
-    "outputCost": 0.64
+    "inputCost": 1.3,
+    "outputCost": 4
   },
   {
     "model": "edenai/~gpt-astra-latest",
     "imageInput": true,
-    "audioInput": false,
+    "audioInput": true,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 10,
-    "outputCost": 50
+    "inputCost": 8,
+    "outputCost": 40
   },
   {
     "model": "edenai/~gpt-luna-latest",
@@ -254,6 +290,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 2.85,
     "outputCost": 14.25
+  },
+  {
+    "model": "edenai/~kimi-pro-latest",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 1.837,
+    "outputCost": 9.611
   },
   {
     "model": "edenai/beam",
@@ -2352,8 +2400,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.135,
-    "outputCost": 0.54
+    "inputCost": 0.075,
+    "outputCost": 0.3
   },
   {
     "model": "edenai/minimax-m4",
@@ -3270,7 +3318,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "edenai/~kimi-latest"
+      ? "edenai/~kimi-pro-latest"
       : "edenai/beam";
   }
 });

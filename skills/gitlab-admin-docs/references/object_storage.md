@@ -931,11 +931,6 @@ The following example uses AWS S3 to enable object storage for all supported ser
      'aws_access_key_id' => '<AWS_ACCESS_KEY_ID>',
      'aws_secret_access_key' => '<AWS_SECRET_ACCESS_KEY>'
    }
-   # OPTIONAL: The following lines are only needed if server side encryption is required
-   gitlab_rails['object_store']['storage_options'] = {
-     'server_side_encryption' => '<AES256 or aws:kms>',
-     'server_side_encryption_kms_key_id' => '<arn:aws:kms:xxx>'
-   }
    gitlab_rails['object_store']['objects']['artifacts']['bucket'] = 'gitlab-artifacts'
    gitlab_rails['object_store']['objects']['external_diffs']['bucket'] = 'gitlab-mr-diffs'
    gitlab_rails['object_store']['objects']['lfs']['bucket'] = 'gitlab-lfs'
@@ -945,6 +940,11 @@ The following example uses AWS S3 to enable object storage for all supported ser
    gitlab_rails['object_store']['objects']['terraform_state']['bucket'] = 'gitlab-terraform-state'
    gitlab_rails['object_store']['objects']['ci_secure_files']['bucket'] = 'gitlab-ci-secure-files'
    gitlab_rails['object_store']['objects']['pages']['bucket'] = 'gitlab-pages'
+   # OPTIONAL: The following lines are only needed if server-side encryption is required
+   gitlab_rails['object_store']['storage_options'] = {
+     'server_side_encryption' => '<AES256 or aws:kms>',
+     'server_side_encryption_kms_key_id' => '<arn:aws:kms:xxx>'
+   }
    ```
 
    If you're using [AWS IAM profiles](#use-amazon-instance-profiles), omit
@@ -1054,11 +1054,6 @@ The following example uses AWS S3 to enable object storage for all supported ser
              'aws_access_key_id' => '<AWS_ACCESS_KEY_ID>',
              'aws_secret_access_key' => '<AWS_SECRET_ACCESS_KEY>'
            }
-           # OPTIONAL: The following lines are only needed if server side encryption is required
-           gitlab_rails['object_store']['storage_options'] = {
-             'server_side_encryption' => '<AES256 or aws:kms>',
-             'server_side_encryption_kms_key_id' => '<arn:aws:kms:xxx>'
-           }
            gitlab_rails['object_store']['objects']['artifacts']['bucket'] = 'gitlab-artifacts'
            gitlab_rails['object_store']['objects']['external_diffs']['bucket'] = 'gitlab-mr-diffs'
            gitlab_rails['object_store']['objects']['lfs']['bucket'] = 'gitlab-lfs'
@@ -1068,6 +1063,11 @@ The following example uses AWS S3 to enable object storage for all supported ser
            gitlab_rails['object_store']['objects']['terraform_state']['bucket'] = 'gitlab-terraform-state'
            gitlab_rails['object_store']['objects']['ci_secure_files']['bucket'] = 'gitlab-ci-secure-files'
            gitlab_rails['object_store']['objects']['pages']['bucket'] = 'gitlab-pages'
+           # OPTIONAL: The following lines are only needed if server-side encryption is required
+           gitlab_rails['object_store']['storage_options'] = {
+             'server_side_encryption' => '<AES256 or aws:kms>',
+             'server_side_encryption_kms_key_id' => '<arn:aws:kms:xxx>'
+           }
    ```
 
    If you're using [AWS IAM profiles](#use-amazon-instance-profiles), omit
@@ -1101,9 +1101,6 @@ The following example uses AWS S3 to enable object storage for all supported ser
          aws_access_key_id: <AWS_ACCESS_KEY_ID>
          aws_secret_access_key: <AWS_SECRET_ACCESS_KEY>
          region: eu-central-1
-       storage_options:
-         server_side_encryption: <AES256 or aws:kms>
-         server_side_encryption_key_kms_id: <arn:aws:kms:xxx>
        objects:
          artifacts:
            bucket: gitlab-artifacts
@@ -1123,6 +1120,10 @@ The following example uses AWS S3 to enable object storage for all supported ser
            bucket: gitlab-ci-secure-files
          pages:
            bucket: gitlab-pages
+       # OPTIONAL: The following lines are only needed if server-side encryption is required
+       storage_options:
+         server_side_encryption: <AES256 or aws:kms>
+         server_side_encryption_kms_key_id: <arn:aws:kms:xxx>
    ```
 
    If you're using [AWS IAM profiles](#use-amazon-instance-profiles), omit

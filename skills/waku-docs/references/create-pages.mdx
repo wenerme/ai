@@ -58,10 +58,11 @@ const pages = createPages(
 
     // Create API endpoint
     createApi({
-      render: 'static',
+      render: 'dynamic',
       path: '/health',
-      method: 'GET',
-      handler: async () => new Response('OK'),
+      handlers: {
+        GET: async () => new Response('OK'),
+      },
     }),
   ],
 );
@@ -362,7 +363,7 @@ export const getConfig = async () => {
 };
 ```
 
-Client route helpers read a path as a pattern, so pass `exactPath: true` to `unstable_createRouteHref`, `unstable_matchRouteParams`, `useParams_UNSTABLE`, `useSearch_UNSTABLE`, and `useSetSearch_UNSTABLE` for an exact path.
+Client route helpers read a path as a pattern, so pass `exactPath: true` to `unstable_createRouteHref`, `unstable_matchRouteParams` (from `waku/router/client-core`), `useParams_UNSTABLE`, `useSearch_UNSTABLE`, and `useSetSearch_UNSTABLE` for an exact path.
 
 ### Router paths type safety
 
@@ -578,21 +579,25 @@ Root component is a special component that is rendered at the root of html docum
 
 ```tsx
 // ./src/components/root.tsx
+import type { ReactNode } from 'react';
+import { ErrorBoundary } from 'waku/router/client';
 
-export const Root = ({ children }) => {
+export const Root = ({ children }: { children: ReactNode }) => {
   return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </head>
-      <body>{children}</body>
-    </html>
+    <ErrorBoundary>
+      <html lang="en">
+        <head>
+          <meta charSet="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+        </head>
+        <body>{children}</body>
+      </html>
+    </ErrorBoundary>
   );
 };
 ```
 
-Add this with `createRoot` function inside `createPages`.
+Add this with `createRoot` function inside `createPages`. It replaces Waku's default root, so keep its `ErrorBoundary`; without it, a render error leaves a blank page.
 
 #### Note About `<head>`
 
@@ -635,7 +640,7 @@ composition and integration migration examples.
 
 APIs are created with `createApi` inside `createPages`. Unlike file-system API routes, programmatic API paths are used as written.
 
-Static APIs support `GET` handlers and can be emitted at build time:
+Static APIs support `GET` handlers and can be emitted at build time. The build writes only the response body to a file, which is then served with status `200` and a content type inferred from the file extension, so give the path an extension such as `.xml` or `.json`. Use `render: 'dynamic'` when the response needs its own status or headers; the build warns when a static API returns a non-200 status or sets `Content-Type` on a path without an extension.
 
 ```tsx
 // ./src/waku.server.tsx
@@ -683,7 +688,7 @@ Static APIs with dynamic segments can use `staticPaths`, similar to static pages
 ```tsx
 createApi({
   render: 'static',
-  path: '/feeds/[category]',
+  path: '/feeds/[category].txt',
   method: 'GET',
   staticPaths: ['news', 'docs'],
   handler: async (_req, { params }) => {
@@ -847,7 +852,7 @@ This allows you to have a `dynamic` slice component while keeping the rest of th
 
 Slug slices support dynamic segments in their ID, similar to dynamic route paths. This lets you create a single slice definition that handles many concrete IDs by extracting parameters from the path and passing them in the `params` prop.
 
-Slug slices use `render: 'dynamic'` and are always loaded lazily, since concrete IDs are not known at build time.
+A dynamic slug slice is loaded lazily, since its concrete IDs are not known at build time. A static slug slice lists its IDs with `staticPaths` instead, like a static slug page, and its concrete slices are prerendered.
 
 ```tsx
 // ./src/components/tooltip-slice.tsx

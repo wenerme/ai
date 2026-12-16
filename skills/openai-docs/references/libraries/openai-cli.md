@@ -91,7 +91,7 @@ Use Responses for text generation, structured extraction, web search, file under
 
 ```bash
 openai responses create \
-  --model gpt-6.2-astra \
+  --model gpt-6.3-astra \
   --input "Say hello in one sentence."
 ```
 
@@ -138,7 +138,7 @@ For a local file, build the prompt inline with command substitution:
 
 ```bash
 openai responses create \
-  --model gpt-6.2-astra \
+  --model gpt-6.3-astra \
   --input "Summarize this note in one sentence.
 
 <note>
@@ -167,7 +167,7 @@ Command:
 openai responses create \
   --format yaml \
   --transform 'output.#(type=="message").content.0.text' <<'YAML'
-model: gpt-5.5
+model: gpt-6-luna
 instructions: Return exactly one sentence.
 max_output_tokens: 120
 input: |
@@ -196,7 +196,7 @@ When the prompt itself needs shell assembly, build a YAML body and pipe it into 
   sed 's/^/  /' ./note.md
   printf '  </note>\n'
 } | openai responses create \
-  --model gpt-6.2-astra \
+  --model gpt-6.3-astra \
   --format yaml \
   --transform 'output.#(type=="message").content.0.text'
 ```
@@ -229,7 +229,7 @@ Command:
 
 ```bash
 openai responses create \
-  --model gpt-6.2-astra \
+  --model gpt-6.3-astra \
   --instructions "Extract the person and topic from the input." \
   --input "Ada Lovelace wrote notes about the Analytical Engine." \
   --text.format "$(cat ./schema.json)" \
@@ -286,7 +286,7 @@ Command:
 for file in notes/*.md; do
   extracted="$(
     openai responses create \
-      --model gpt-5.5 \
+      --model gpt-6-luna \
       --text.format "$(cat ./records-schema.json)" \
       --raw-output \
       --transform 'output.#(type=="message").content.0.text' <<YAML
@@ -314,7 +314,7 @@ Command:
 
 ```bash
 openai responses create \
-  --model gpt-6.2-astra \
+  --model gpt-6.3-astra \
   --format yaml \
   --transform 'output.#(type=="message").content.0.text' <<'YAML'
 tools:
@@ -350,7 +350,7 @@ FILE_ID=$(
 )
 
 openai responses create \
-  --model gpt-5.5 \
+  --model gpt-6-luna \
   --format yaml \
   --transform 'output.#(type=="message").content.0.text' <<YAML
 input:
@@ -383,7 +383,7 @@ Command:
 
 ```bash
 openai images generate \
-  --model gpt-image-2 \
+  --model gpt-image-2.6-sunburst \
   --prompt "A simple product-style render of a translucent green cube on a neutral background." \
   --format yaml \
   --transform 'data.0.b64_json' | base64 --decode > hero.png
@@ -399,7 +399,7 @@ wrote hero.png
 
 Current limitation: image commands do not yet have native `--output` support, so image generation still requires extracting `b64_json` and decoding it yourself.
 
-For `gpt-image-2`, omit `--input-fidelity`; image inputs are always processed at high fidelity. Transparent backgrounds are available in preview; use `--background transparent` with `png` (the default) or `webp`. `jpeg` isn't supported with transparent backgrounds. The model also supports broader `--size` values than earlier GPT Image models, as long as the requested resolution satisfies the Image API size constraints.
+The examples use `gpt-image-2.6-sunburst`. See [Image generation](https://developers.openai.com/api/docs/guides/image-generation.md) for supported sizes, output formats, and transparency options.
 
 ### Edit an image
 
@@ -409,7 +409,7 @@ Command:
 
 ```bash
 openai images edit \
-  --model gpt-image-2 \
+  --model gpt-image-2.6-sunburst \
   --image ./hero.png \
   --prompt "Turn the cube bright green." \
   --format yaml \

@@ -141,6 +141,47 @@ irb(main):001:0> Feature.enable(:example_feature)
 When the feature is ready, GitLab removes the feature flag, and the option for
 enabling and disabling it no longer exists. The feature becomes available in all instances.
 
+### Enable or disable Gitaly feature flags
+
+Gitaly defines feature flags for some features.
+GitLab documentation lists some of these flags with the `gitaly_` prefix, for example `gitaly_bundle_uri`,
+and some without it, for example `log_git_traces`.
+
+To enable or disable a Gitaly feature flag from the Rails console,
+add the `gitaly_` prefix to the name, unless it already has the prefix:
+
+```ruby
+Feature.enable(:gitaly_praefect_serialized_write)
+```
+
+For Gitaly feature flags, the Rails console prints a warning that the flag has no YAML
+definition and might suggest an unrelated flag. For example:
+
+```plaintext
+WARNING: Feature flag 'gitaly_praefect_serialized_write' has no YAML definition.
+Did you mean: gitaly_enforce_requests_limits?
+...
+=> true
+```
+
+You can ignore this warning and the suggested flag name.
+GitLab saves the state of the flag and forwards it to Gitaly
+and Praefect with each request.
+You do not need to restart Gitaly or Praefect.
+
+To confirm that GitLab forwards the flag, list the Gitaly feature flags that GitLab sends.
+The flag appears with a `gitaly-feature-` prefix and dashes instead of underscores.
+For example:
+
+```ruby
+Feature::Gitaly.server_feature_flags
+=> {"gitaly-feature-praefect-serialized-write"=>"true"}
+```
+
+If the flag does not appear in this list, GitLab does not send it to Gitaly.
+Check that the flag name starts with `gitaly_` exactly once.
+If the list shows the flag as `gitaly-feature-gitaly-<name>`, the name has the prefix twice and Gitaly ignores the flag.
+
 ### Check if a feature flag is enabled
 
 To check if a flag is enabled or disabled, use `Feature.enabled?` or `Feature.disabled?`.

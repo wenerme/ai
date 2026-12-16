@@ -277,9 +277,9 @@ global:
     internal_url: http://gitlab-openbao-active:8200
 ```
 
-For a Linux package installation, GitLab uses the `gitlab_rails['openbao']['url']` setting in
-`/etc/gitlab/gitlab.rb` to connect to OpenBao. The bundled NGINX reverse proxy routes to OpenBao
-with the `oak['components']['openbao']` settings. For more information, see
+For a Linux package installation, GitLab connects to OpenBao with the
+`gitlab_rails['openbao']['internal_url']` setting in `/etc/gitlab/gitlab.rb`, or with
+`gitlab_rails['openbao']['url']` when `internal_url` is not set. For more information, see
 [Install OpenBao for a Linux package deployment](linux_package_integration.md).
 
 ## JWT authentication fails
@@ -342,9 +342,12 @@ you enable OpenBao without a dedicated database.
 Other database problems:
 
 - Connection pool exhaustion or high latency causes intermittent timeouts.
-- Incorrect `md5_auth_cidr_addresses`, `sslMode`, or password values in a Linux package PostgreSQL
-  configuration send the OpenBao pods into `CrashLoopBackOff`. For the correct settings, see
-  [Install OpenBao for a Linux package deployment](linux_package_integration.md).
+- The following problems send the OpenBao pods into `CrashLoopBackOff`:
+  - Incorrect host, `sslMode`, or password values in the OpenBao Helm values.
+  - PostgreSQL authentication rules that do not allow connections from the cluster.
+
+  For the requirements, see
+  [Install OpenBao for a Linux package deployment](linux_package_integration.md#postgresql-database).
 
 ## Audit events are missing
 

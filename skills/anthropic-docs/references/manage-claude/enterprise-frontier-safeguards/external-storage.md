@@ -5,7 +5,7 @@ description: Create a bucket in your own cloud account, connect it in the Claude
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 With Enterprise Frontier Safeguards (EFS), [customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) keeps a workspace’s Sealed Safety Data in a bucket in your own cloud account.
@@ -177,7 +177,7 @@ Tell Anthropic which bucket you plan to use:
         "type": "aws",
         "account_id": "111122223333",
         "bucket_name": "acme-claude-retention",
-        "region": "us-east-2"
+        "region": "us-east-1"
       }
     }'
   ```
@@ -185,7 +185,7 @@ Tell Anthropic which bucket you plan to use:
   ```bash CLI
   ant beta:organization:external-storage create \
     --display-name "Claude retention" \
-    --provider-config '{type: aws, account_id: "111122223333", bucket_name: acme-claude-retention, region: us-east-2}'
+    --provider-config '{type: aws, account_id: "111122223333", bucket_name: acme-claude-retention, region: us-east-1}'
   ```
 
   ```python Python
@@ -197,7 +197,7 @@ Tell Anthropic which bucket you plan to use:
           "type": "aws",
           "account_id": "111122223333",
           "bucket_name": "acme-claude-retention",
-          "region": "us-east-2",
+          "region": "us-east-1",
       },
   )
 
@@ -214,7 +214,7 @@ Tell Anthropic which bucket you plan to use:
       type: "aws",
       account_id: "111122223333",
       bucket_name: "acme-claude-retention",
-      region: "us-east-2"
+      region: "us-east-1"
     }
   });
 
@@ -234,7 +234,7 @@ Tell Anthropic which bucket you plan to use:
       {
           AccountID = "111122223333",
           BucketName = "acme-claude-retention",
-          Region = "us-east-2",
+          Region = "us-east-1",
       },
   });
 
@@ -253,7 +253,7 @@ Tell Anthropic which bucket you plan to use:
   			OfAWS: &anthropic.BetaAWSExternalStorageConfigParam{
   				AccountID:  "111122223333",
   				BucketName: "acme-claude-retention",
-  				Region:     "us-east-2",
+  				Region:     "us-east-1",
   			},
   		},
   	},
@@ -278,7 +278,7 @@ Tell Anthropic which bucket you plan to use:
           .providerConfig(BetaAwsExternalStorageConfigParam.builder()
               .accountId("111122223333")
               .bucketName("acme-claude-retention")
-              .region("us-east-2")
+              .region("us-east-1")
               .build())
           .build();
       var storage = client.beta().organization().externalStorage().create(params);
@@ -297,7 +297,7 @@ Tell Anthropic which bucket you plan to use:
           'type' => 'aws',
           'accountID' => '111122223333',
           'bucketName' => 'acme-claude-retention',
-          'region' => 'us-east-2',
+          'region' => 'us-east-1',
       ],
   );
 
@@ -314,7 +314,7 @@ Tell Anthropic which bucket you plan to use:
       type: :aws,
       account_id: "111122223333",
       bucket_name: "acme-claude-retention",
-      region: "us-east-2"
+      region: "us-east-1"
     }
   )
 
@@ -341,7 +341,7 @@ The response looks like this:
     "type": "aws",
     "account_id": "111122223333",
     "bucket_name": "acme-claude-retention",
-    "region": "us-east-2"
+    "region": "us-east-1"
   },
   "status": {
     "type": "pending_configuration"
@@ -420,9 +420,19 @@ To check the change, run **Test setup** in step 4. If a policy blocks Anthropic,
 
 ### 2. Create your bucket and its KMS key
 
-In this step, you create the bucket that holds your data, along with its KMS key. The KMS key is the bucket’s default encryption key, so it encrypts what Anthropic writes there. This key is separate from the [customer-managed key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) you attach to a workspace.
+In this step, you create the bucket that holds your data, along with its KMS key. Don’t use the same bucket for [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). The KMS key is the bucket’s default encryption key, so it encrypts what Anthropic writes there. This key is separate from the [customer-managed key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) you attach to a workspace.
 
-Create your bucket and its KMS key in one of these AWS regions: `us-east-2`, `us-east-1`, `us-west-2`, `eu-central-1`, `eu-west-1`, `ap-northeast-1`, or `ap-southeast-2`. You can’t change a bucket’s region later. Your bucket’s region determines where your cloud provider stores the bucket’s objects. It doesn’t change [where model inference runs](https://platform.claude.com/docs/en/manage-claude/data-residency#inference-geo) or where Anthropic processes your data. Anthropic recommends `us-east-2` because Anthropic reads and writes your bucket from `us-east-2`.
+Create your bucket and its KMS key in one of these AWS regions:
+
+* `us-east-1` (recommended)
+* `us-east-2`
+* `us-west-2`
+* `eu-central-1`
+* `eu-west-1`
+* `ap-northeast-1`
+* `ap-southeast-2`
+
+You can’t change a bucket’s region later. Your bucket’s region determines where your cloud provider stores the bucket’s objects. It doesn’t change [where model inference runs](https://platform.claude.com/docs/en/manage-claude/data-residency#inference-geo) or where Anthropic processes your data.
 
 The setup file creates the key and the bucket with these settings:
 
@@ -461,7 +471,7 @@ Get the setup file and its commands from the Claude Console, which fills in your
 
 </Where>
 
-Create everything in the region that you entered in the dialog, even if the file’s header names `us-east-2`. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting).
+Create everything in the region that you entered in the dialog, even if the file’s header names another region. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting for customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting).
 
 <Warning title="Don’t run a seven-role file over a setup with fixed role names">
   If you have a setup that passed **Test setup** and its roles have fixed names, such as `anthropic-efs-ingest`, leave that setup and its storage destination as they are. In that setup’s Terraform folder, don’t apply a file that creates seven roles, because the apply deletes the fixed-name roles and cuts off Anthropic’s access.

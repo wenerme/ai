@@ -360,11 +360,34 @@ When you [delete a project](../../../user/project/working_with_projects.md#delet
 
 ## Transfer of a project or group
 
-When you [transfer a project](../../../user/project/working_with_projects.md#transfer-a-project) or [transfer a group](../../../user/group/manage.md#transfer-a-group) with secrets:
+When you [transfer a project](../../../user/project/working_with_projects.md#transfer-a-project) or [transfer a group](../../../user/group/manage.md#transfer-a-group) with secrets,
+the result depends on the top-level group.
+
+If the project or group stays in the same top-level group, the secrets manager and all the secrets are kept.
+For a group, this includes the secrets managers of its subgroups and projects.
+
+A transfer in the same top-level group can still affect jobs that use `source: group/<full-path-to-group>`:
+
+- A group transfer changes the full path of the group and its subgroups.
+  Update `source` to the new path.
+- A job can read secrets only from the group of its project or one of its parent groups.
+  After a transfer, a job can no longer read secrets from a group that is no longer a parent group.
+
+Jobs that use an old path, or a group that is no longer a parent group, fail with the error
+[`secret source group is not accessible from this project`](#error-secret-source-group-is-not-accessible-from-this-project).
+
+The top-level group changes when you transfer:
+
+- A project or group to a different top-level group.
+- A project to a personal namespace, or from a personal namespace to a group.
+- A subgroup to the top level, so that it becomes a top-level group.
+
+When the top-level group changes:
 
 - The secrets defined for the project or group are not transferred to the project or group in its new namespace.
 - The secrets manager for the project or group is disabled and removed from the secrets storage engine.
 - All the secrets are permanently deleted.
+- For a group, the same applies to its subgroups and projects.
 
 ## Disable GitLab Secrets Manager
 

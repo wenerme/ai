@@ -615,7 +615,7 @@ func main() {
 	)
 
 	response, err := client.Responses.New(ctx, responses.ResponseNewParams{
-		Model: openai.ChatModelGPT4_1Mini,
+		Model: "gpt-6.1-terra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Say hello from AWS outbound workload identity federation."),
 		},
@@ -1353,7 +1353,7 @@ func main() {
 	)
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: openai.ChatModelGPT4_1Mini,
+		Model: "gpt-6.1-terra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Say hello from AWS workload identity federation."),
 		},

@@ -1,10 +1,11 @@
 # Cargo crates in the package registry
 
 - Tier: Free, Premium, Ultimate
-- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+- Offering: GitLab.com, GitLab Self-Managed
 - Status: Experiment
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254282) in GitLab 19.5 [with a feature flag](../../../administration/feature_flags/_index.md) named `package_registry_cargo_support`. Disabled by default.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254282) as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5 [with a feature flag](../../../administration/feature_flags/_index.md) named `package_registry_cargo_support`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/issues/525330) in GitLab 19.5 for a subset of projects.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -24,6 +25,9 @@ GitLab supports the sparse index protocol only.
 
 On GitLab Self-Managed, enable the Cargo registry before you publish or install crates.
 Until you enable it, requests to the project's Cargo registry return `404 Not Found`.
+
+On GitLab.com, you can't enable the Cargo registry yourself.
+To request access for a project, comment on [issue 525330](https://gitlab.com/gitlab-org/gitlab/-/issues/525330).
 
 Prerequisites:
 

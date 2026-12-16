@@ -10,6 +10,7 @@ Use this API to manage [Git repositories](../user/project/repository/_index.md).
 ## List all repository trees in a project
 
 - `with_last_commit` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/234455) in GitLab 19.3.
+- `422 Unprocessable Entity` response for an invalid `page_token` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281001) in GitLab 19.8.
 
 Lists all repository files and directories in a specified project. This endpoint can
 be accessed without authentication if the repository is publicly accessible.

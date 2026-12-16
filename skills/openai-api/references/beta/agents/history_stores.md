@@ -1459,6 +1459,70 @@ List sessions enrolled in a history store.
 
       `format: int64`, `minimum: 1`, `maximum: 43200`
 
+  - `outcome: optional object { id, input, max_iterations, 2 more }  or null`
+
+    The outcome configured by input events, if any.
+
+    - `id: string`
+
+      `minLength: 0`
+
+    - `input: string or array of InputContent`
+
+      The evaluation criteria, optionally accompanied by reference images.
+
+      - `string`
+
+        `minLength: 0`
+
+      - `array of InputContent`
+
+        `minItems: 0`, `maxItems: 2000`
+
+        - `InputText object { text, type }`
+
+          Text input recorded in a session item.
+
+          - `text: string`
+
+            The text supplied to the agent.
+
+            `minLength: 0`
+
+          - `type: "input_text" (default: "input_text")`
+
+            The type of the object. Always `input_text`.
+
+            - `"input_text"`
+
+        - `InputImage object { image_url, type }`
+
+          Image input recorded in a session item.
+
+          - `image_url: string`
+
+            The URL of the image supplied to the agent, which may be a base64-encoded data URL.
+
+            `minLength: 0`
+
+          - `type: "input_image" (default: "input_image")`
+
+            The type of the object. Always `input_image`.
+
+            - `"input_image"`
+
+    - `max_iterations: integer`
+
+      `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+    - `model: string`
+
+      `minLength: 0`
+
+    - `remaining_iterations: integer`
+
+      `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -1471,7 +1535,7 @@ List sessions enrolled in a history store.
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -1594,6 +1658,13 @@ curl https://api.openai.com/v1/agents/history_stores/$STORE_ID/sessions \
       "expires_after": {
         "anchor": "last_active_at",
         "minutes": 1
+      },
+      "outcome": {
+        "id": "id",
+        "input": "string",
+        "max_iterations": 0,
+        "model": "model",
+        "remaining_iterations": 0
       },
       "prompt_cache_options": {
         "ttl": "30m"

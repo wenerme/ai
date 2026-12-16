@@ -36,6 +36,9 @@ To host the GitLab product documentation, you can use:
 The following examples use GitLab 19.6, but make sure to use the version that
 corresponds to your GitLab instance.
 
+If your GitLab server is arm64, see
+[the Docker image is not available for arm64](#the-docker-image-is-not-available-for-arm64).
+
 ### Self-host the product documentation with Docker
 
 The documentation website is served under the port `4000` inside the container.
@@ -284,6 +287,30 @@ the GitLab documentation is using.
 
 If you get an error that the Docker image is not found, check if you're using
 the [correct registry URL](#container-registry-url).
+
+### The Docker image is not available for arm64
+
+On an arm64 server, the Docker examples fail with an error like:
+
+```plaintext
+docker: Error response from daemon: no matching manifest for linux/arm64/v8 in the manifest list entries: no match for platform in manifest: not found
+```
+
+The documentation Docker images are built for `linux/amd64` only.
+If your GitLab server is arm64, use one of these workarounds:
+
+- Run the documentation container on an amd64 server that your GitLab instance
+  can communicate with.
+- [Self-host the product documentation on your own web server](#self-host-the-product-documentation-on-your-own-web-server),
+  and add `--platform linux/amd64` to the `docker create` command,
+  both when you install and when you upgrade:
+
+  ```shell
+  docker create --platform linux/amd64 -it --name gitlab_docs registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
+  ```
+
+  The documentation site is static HTML, and `docker create` and `docker cp` don't
+  run the container, so these steps work on an arm64 server.
 
 ### Docker-hosted documentation site fails to redirect
 

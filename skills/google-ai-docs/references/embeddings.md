@@ -289,6 +289,21 @@ String content = "Paris is the capital and most populous city of France.";
 String formattedDocument = "title: " + (title != null ? title : "none") + " | text: " + content;
 ```
 
+Go
+
+```go
+func prepareQuery(query string) string {
+    return fmt.Sprintf("task: search result | query: %s", query)
+}
+
+func prepareDocument(content, title string) string {
+    if title == "" {
+        title = "none"
+    }
+    return fmt.Sprintf("title: %s | text: %s", title, content)
+}
+```
+
 **Single-input use cases (Symmetric format)**
 
 In symmetric use cases, for the same task, use the same formatting
@@ -367,6 +382,14 @@ Java
 // Generate embedding for query & document of your task.
 String content = "This movie was fantastic!";
 String formattedContent = "task: classification | query: " + content;
+```
+
+Go
+
+```go
+func prepareQueryAndDocument(content string) string {
+    return fmt.Sprintf("task: classification | query: %s", content)
+}
 ```
 
 It is important that the task is used consistently. E.g., if documents are
@@ -521,9 +544,9 @@ func cosineSimilarity(a, b []float32) (float64, error) {
 
     var dotProduct, aMagnitude, bMagnitude float64
     for i := 0; i < len(a); i++ {
-        dotProduct += float64(a[i] * b[i])
-        aMagnitude += float64(a[i] * a[i])
-        bMagnitude += float64(b[i] * b[i])
+        dotProduct += float64(a[i]) * float64(b[i])
+        aMagnitude += float64(a[i]) * float64(a[i])
+        bMagnitude += float64(b[i]) * float64(b[i])
     }
 
     if aMagnitude == 0 || bMagnitude == 0 {
@@ -535,8 +558,10 @@ func cosineSimilarity(a, b []float32) (float64, error) {
 
 func main() {
     ctx := context.Background()
-    client, _ := genai.NewClient(ctx, nil)
-    defer client.Close()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
     texts := []string{
         "What is the meaning of life?",
@@ -549,17 +574,23 @@ func main() {
         contents = append(contents, genai.NewContentFromText(text, genai.RoleUser))
     }
 
-    result, _ := client.Models.EmbedContent(ctx,
+    result, err := client.Models.EmbedContent(ctx,
         "gemini-embedding-001",
         contents,
-        &genai.EmbedContentRequest{TaskType: genai.TaskTypeSemanticSimilarity},
+        &genai.EmbedContentConfig{TaskType: "SEMANTIC_SIMILARITY"},
     )
+    if err != nil {
+        log.Fatal(err)
+    }
 
     embeddings := result.Embeddings
 
     for i := 0; i < len(texts); i++ {
         for j := i + 1; j < len(texts); j++ {
-            similarity, _ := cosineSimilarity(embeddings[i].Values, embeddings[j].Values)
+            similarity, err := cosineSimilarity(embeddings[i].Values, embeddings[j].Values)
+            if err != nil {
+                log.Fatal(err)
+            }
             fmt.Printf("Similarity between '%s' and '%s': %.4f\n", texts[i], texts[j], similarity)
         }
     }
@@ -847,13 +878,10 @@ import (
 
 func main() {
     ctx := context.Background()
-    // The client uses Application Default Credentials.
-    // Authenticate with 'gcloud auth application-default login'.
     client, err := genai.NewClient(ctx, nil)
     if err != nil {
         log.Fatal(err)
     }
-    defer client.Close()
 
     contents := []*genai.Content{
         genai.NewContentFromText("What is the meaning of life?", genai.RoleUser),
@@ -862,7 +890,7 @@ func main() {
     result, err := client.Models.EmbedContent(ctx,
         "gemini-embedding-2",
         contents,
-        &genai.EmbedContentRequest{OutputDimensionality: 768},
+        &genai.EmbedContentConfig{OutputDimensionality: genai.Ptr[int32](768)},
     )
     if err != nil {
         log.Fatal(err)
@@ -958,6 +986,58 @@ newNorm = Math.sqrt(newNorm);
 
 System.out.println("Normed embedding length: " + normedEmbedding.size());
 System.out.printf("Norm of normed embedding: %.6f%n", newNorm); // Should be very close to 1
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "math"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromText("What is the meaning of life?", genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-001",
+        contents,
+        &genai.EmbedContentConfig{OutputDimensionality: genai.Ptr[int32](768)},
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    values := result.Embeddings[0].Values
+    var sumSquares float64
+    for _, v := range values {
+        sumSquares += float64(v) * float64(v)
+    }
+    norm := math.Sqrt(sumSquares)
+
+    normedEmbedding := make([]float64, len(values))
+    var newNormSq float64
+    for i, v := range values {
+        normedEmbedding[i] = float64(v) / norm
+        newNormSq += normedEmbedding[i] * normedEmbedding[i]
+    }
+
+    fmt.Printf("Normed embedding length: %d\n", len(normedEmbedding))
+    fmt.Printf("Norm of normed embedding: %.6f\n", math.Sqrt(newNormSq)) // Should be very close to 1
+}
 ```
 
 Example output from this code snippet:
@@ -1212,6 +1292,48 @@ EmbedContentResponse response =
 System.out.println(response.embeddings().orElse(null));
 ```
 
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    imageBytes, err := os.ReadFile("example.png")
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromBytes(imageBytes, "image/png", genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-2",
+        contents,
+        nil,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(result.Embeddings[0].Values)
+}
+```
+
 REST
 
 ```sh
@@ -1339,6 +1461,54 @@ EmbedContentResponse response =
 // This produces one embedding
 for (ContentEmbedding embedding : response.embeddings().orElse(Collections.emptyList())) {
   System.out.println(embedding.values().orElse(Collections.emptyList()));
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    imageBytes, err := os.ReadFile("dog.png")
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromParts([]*genai.Part{
+            genai.NewPartFromText("An image of a dog"),
+            genai.NewPartFromBytes(imageBytes, "image/png"),
+        }, genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-2",
+        contents,
+        nil,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // This produces one embedding
+    for _, embedding := range result.Embeddings {
+        fmt.Println(embedding.Values)
+    }
 }
 ```
 
@@ -1473,6 +1643,52 @@ for (Content content : contents) {
 }
 ```
 
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    imageBytes, err := os.ReadFile("dog.png")
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromText("task: classification | query: An image of a dog", genai.RoleUser),
+        genai.NewContentFromBytes(imageBytes, "image/png", genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-2",
+        contents,
+        nil,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // This produces two embeddings
+    for _, embedding := range result.Embeddings {
+        fmt.Println(embedding.Values)
+    }
+}
+```
+
 REST
 
 ```sh
@@ -1577,6 +1793,48 @@ EmbedContentResponse response =
 System.out.println(response.embeddings().orElse(null));
 ```
 
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioBytes, err := os.ReadFile("example.mp3")
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromBytes(audioBytes, "audio/mpeg", genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-2",
+        contents,
+        nil,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(result.Embeddings[0].Values)
+}
+```
+
 REST
 
 ```sh
@@ -1679,6 +1937,48 @@ EmbedContentResponse response =
 
 System.out.println(
     response.embeddings().get().get(0).values().orElse(Collections.emptyList()));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    videoBytes, err := os.ReadFile("example.mp4")
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromBytes(videoBytes, "video/mp4", genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-2",
+        contents,
+        nil,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(result.Embeddings[0].Values)
+}
 ```
 
 REST
@@ -1814,6 +2114,48 @@ EmbedContentResponse response =
     client.models.embedContent("gemini-embedding-2", content, null);
 
 System.out.println(response.embeddings().orElse(null));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    pdfBytes, err := os.ReadFile("example.pdf")
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []*genai.Content{
+        genai.NewContentFromBytes(pdfBytes, "application/pdf", genai.RoleUser),
+    }
+    result, err := client.Models.EmbedContent(ctx,
+        "gemini-embedding-2",
+        contents,
+        nil,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(result.Embeddings[0].Values)
+}
 ```
 
 REST

@@ -23,9 +23,9 @@ allow defining schemas using
 
 > **Note:**
 > 
-> If you need yes/no probabilities, single-select choices, or rubric scores with
-> calibrated confidence and zero output tokens, use the
-> [Gemini Decision 1](/docs/models/gemini-decision-1) model with the
+>  If you need yes/no probabilities, single-select
+> choices, or rubric scores with calibrated confidence and zero output tokens, use
+> the [Gemini Decision 2](/docs/models/gemini-decision-2) model with the
 > [Decisions API](/docs/decisions-api).
 
 ## Structured output examples {#structured-output-examples}

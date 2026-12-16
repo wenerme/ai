@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 334 modelsClear filters
+We found 335 modelsClear filters
 
 ## Compare models
 
@@ -752,6 +752,12 @@ Compare
 Compare
 
 [![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-06da8bf1b29bd7cf.svg)![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-dark-431151f95a678afc.svg)<h3>kling-v4</h3>KlingText-to-Video Kling 4.0 is Kling AI's video generation model for text-to-video and multi-keyframe image-to-video, producing up to 30 seconds of 720p or 1080p video from prompts of up to 26,000 characters and up to 10 keyframes.](https://developers.cloudflare.com/ai/models/klingai/kling-v4/)
+
+- Third-party
+
+Compare
+
+[![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-06da8bf1b29bd7cf.svg)![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-dark-431151f95a678afc.svg)<h3>kling-v4-5-preview</h3>KlingText-to-Video Kling 4.5 Preview is Kling AI's next-generation video model, generating 3 to 45 seconds of 480p or 1080p video from text prompts up to 26,000 characters.](https://developers.cloudflare.com/ai/models/klingai/kling-v4-5-preview/)
 
 - Third-party
 

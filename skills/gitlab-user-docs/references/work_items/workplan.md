@@ -144,10 +144,15 @@ You can generate a workplan with GitLab Duo or write one manually.
 - Generating a workplan in GitLab Duo Chat [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260695) in GitLab 19.6. Feature flag `duo_workplan_async_flow` removed.
 - Running the flow without a CI/CD pipeline [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267832) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan_on_workhorse`. Disabled by default.
 - Session icon in the Implementation widget [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/631233) in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279033) to not read internal notes in GitLab 19.8.
 
 GitLab Duo generates the workplan with the  flow, which runs in the background.
 When you select  to [turn on planning](#turn-on-planning-for-a-work-item) for a work item,
 GitLab Duo starts to generate a workplan.
+
+GitLab Duo does not read [internal notes](../discussions/_index.md#add-an-internal-note) when it generates a workplan.
+An [automation](../duo_agent_platform/automations/_index.md#event-based-automations) can start the flow when you mention its service account.
+If you mention it in an internal note, the flow does not receive the content of that thread.
 
 Prerequisites:
 

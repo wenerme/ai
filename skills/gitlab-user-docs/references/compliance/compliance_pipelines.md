@@ -81,6 +81,10 @@ To ensure that the correct compliance pipeline is included in a project:
 1. Apply the compliance framework with the correct compliance pipeline to the project.
 1. Apply additional compliance frameworks to the project.
 
+To remove a compliance framework with a configured compliance pipeline from a project,
+you must have the Owner role for the project's top-level group or for the group that owns the framework.
+Users with the Security Manager role cannot remove these frameworks.
+
 ## Configure a compliance pipeline
 
 To configure a compliance pipeline:

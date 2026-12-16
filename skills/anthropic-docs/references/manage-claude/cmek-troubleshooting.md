@@ -133,7 +133,7 @@ CMEK keys can only be attached to workspaces in this organization that have infe
 
 ### The workspace has no Encryption key setting
 
-Only [a workspace that retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention) has this setting, so select **Standard data retention** for the workspace first. A Legacy ZDR organization’s default workspace can’t be switched, so use another.
+Only [a workspace that retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention) has this setting, so select **Standard data retention** for the workspace first.
 
 ### There is no Encryption keys section
 

@@ -259,8 +259,10 @@ Subscription restrictions:
 Secrets Manager restrictions:
 
 > [!warning]
-> All secrets in GitLab Secrets Manager for the group, its subgroups, and its projects are
+> If you transfer the group to a different top-level group, or convert it to a top-level group,
+> all secrets in GitLab Secrets Manager for the group, its subgroups, and its projects are
 > [permanently deleted during the transfer](../../ci/secrets/secrets_manager/_index.md#transfer-of-a-project-or-group).
+> A transfer inside the same top-level group keeps the secrets.
 
 ## Disable email notifications
 

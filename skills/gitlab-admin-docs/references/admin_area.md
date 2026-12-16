@@ -554,256 +554,45 @@ The list view displays verification status for a selected component.
 
 ### Database diagnostics
 
-- Collation health check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/555916) in GitLab 18.3.
-- Planner statistics check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266548) in GitLab 19.6.
-- Pending migrations check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/634029) in GitLab 19.7.
-- Batched background migrations check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/645803) in GitLab 19.8.
-- Unvalidated constraints check [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646316) in GitLab 19.8.
-- Schema health check, search path check, and loose foreign keys backlog check [moved](https://gitlab.com/gitlab-org/gitlab/-/work_items/634440) to the [database pre-upgrade checks](#database-pre-upgrade-checks) page in GitLab 19.6.
-- Loose foreign keys backlog check [moved back](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277696) to the database diagnostics page in GitLab 19.7.
-
-The database diagnostics page shows PostgreSQL information that loads with the page, including
-timeouts, running vacuums, and the autovacuum settings in effect. For more information, see
-[Monitor autovacuum](postgresql/vacuum.md#monitor-autovacuum).
-
-The page also has the [collation health check](#collation-health-check), the
-[planner statistics check](#planner-statistics-check), the
-[pending migrations check](#pending-migrations-check), and the loose foreign keys backlog check.
-The loose foreign keys backlog check finds a backlog of loose foreign key cleanup, which can break
-migrations that expect the cleanup to be complete. The check warns when the record that cleanup
-processes next for a table is more than a day old. The check does not read the age of records that
-cleanup rescheduled, which the  column counts, so a
-rescheduled record can be older than the age shown. To run the collation health check or the loose
-foreign keys backlog check, select the run button for the check. Selecting the run button schedules
-a background job that reports information from the check to the page.
-
-The checks and this information are on the  tab.
-If `pg_ash` is installed, the  tab
-shows the [active session history](monitoring/performance/_index.md#view-active-session-history)
-of the main database.
+The **Database diagnostics** page shows PostgreSQL information for the `main` database, such as
+timeouts, running vacuums, and the autovacuum settings in effect. The loose foreign keys backlog
+check reports on each database. For the checks on the page, and
+for the Rake tasks that report the same information, see
+[Database diagnostics](postgresql/diagnostics.md).
 
 #### Collation health check
 
-The collation health check attempts to detect PostgreSQL issues that
-result in corrupted indexes. This commonly happens if the previous
-operating system running PostgreSQL used a version of `glibc` earlier than
-version 2.28. For more information, see the documentation about
-[upgrading operating systems for PostgreSQL](postgresql/upgrading_os.md).
-
-Any issues are listed in a **Corrupted Indexes** section. If you have issues, you can
-[repair corrupted indexes](raketasks/maintenance.md#repair-corrupted-database-indexes).
-
-The collation health check also attempts to flag duplicates on commonly-affected tables:
-
-- `ci_refs`
-- `ci_resource_groups`
-- `environments`
-- `merge_request_diff_commit_users`
-- `sbom_components`
-- `tags`
-- `topics`
-
-For more information, see [issue 505982](https://gitlab.com/gitlab-org/gitlab/-/issues/505982).
-
-The dashboard lists the identical information shown in the
-[`gitlab:db:collation_checker` Rake task](raketasks/maintenance.md#detect-postgresql-collation-version-mismatches).
+See [Collation health check](postgresql/diagnostics.md#collation-health-check).
 
 #### Planner statistics check
 
-The planner statistics check runs when the page loads. For each database, the
- section lists large tables with no
-planner statistics on record, and large partitioned tables. Each row shows the heap size, the
-estimated row count, the time since the last `ANALYZE`, the interval GitLab expects between
-`ANALYZE` runs on a partitioned table, and a status. A table with a finding is marked
- or ,
-and a healthy table . A table has no statistics after
-a PostgreSQL major version upgrade before PostgreSQL 18 or after a restore from a backup, and
-autovacuum never analyzes a partitioned table.
-
-For the conditions behind each finding and how to fix them, see
-[Planner statistics findings](postgresql/vacuum.md#planner-statistics-findings).
-
-To run the check from the console:
-
-```shell
-sudo gitlab-rake gitlab:db:diagnostics:planner_statistics
-```
-
-The task exits with status `1` when it finds an error.
+See [Planner statistics check](postgresql/diagnostics.md#planner-statistics-check).
 
 #### Pending migrations check
 
-The pending migrations check runs when the page loads. For each database, the
- section lists the migrations that
-have not run, with the version, the name, and the type of each migration. Use the check to
-confirm that an upgrade is complete when you cannot run `gitlab-rake db:migrate:status` on
-the host.
-
-The check reports the two types of migration separately:
-
-- A regular migration that has not run is an error. The database schema is behind the code
-  that GitLab runs, which can cause errors. To fix the error, run the database migrations.
-- A post-deployment migration that has not run is a warning. The warning is expected for a
-  short time after an upgrade, for example during a
-  [zero-downtime upgrade](../update/zero_downtime.md). The upgrade is not complete until
-  all post-deployment migrations have run. Until then,
-  [batched background migrations](../update/background_migrations.md) that those migrations
-  queue are not listed on the background migrations page.
-
-The check also reports what prevents a complete answer:
-
-- A file in a migration directory that is not named like a migration is an error. Database
-  migrations cannot run until you rename or remove the file.
-- A process that has no post-deployment migration directory, for example because
-  `SKIP_POST_DEPLOYMENT_MIGRATIONS` is set, gets a warning that post-deployment migrations
-  were not checked.
-
-To run the check from the console:
-
-```shell
-sudo gitlab-rake gitlab:db:diagnostics:pending_migrations
-```
-
-The task exits with status `1` when it finds an error.
+See [Pending migrations check](postgresql/diagnostics.md#pending-migrations-check).
 
 #### Batched background migrations check
 
-The batched background migrations check reports batched background migrations
-that failed or are not finished, for each database. An upgrade can fail when a later migration
-finalizes a batched background migration that failed or never finished.
-The database diagnostics page does not show this check. Run it from the console.
-
-The check reports:
-
-- A failed batched background migration is an error. To fix the error, see the failed migration on the
-   >  page of the Admin area,
-  and fix it before the next upgrade.
-- A paused, active, or finalizing batched background migration is a warning. Wait for an active
-  migration to finish. A paused migration does not finish on its own, so resume it from the
-  same page before the next upgrade. A finalizing migration that stays in that state while no
-  upgrade is running was interrupted. Run it again with the
-  `gitlab:background_migrations:execute[<database>_<id>]` Rake task. The console output lists
-  this value in the `ID` column.
-- A database that should hold the `batched_background_migrations` table but does not gets a warning that
-  batched background migrations were not checked. Databases that never hold the table, such as Geo and
-  embedding, report nothing.
-
-The check lists the first 50 migrations, with failed migrations first. The findings count every
-failed and unfinished migration. For how to inspect and fix them, see
-[batched background migrations](../update/background_migrations.md).
-
-To run the check from the console:
-
-```shell
-sudo gitlab-rake gitlab:db:diagnostics:batched_background_migrations
-```
-
-The task exits with status `1` when it finds an error.
+See [Batched background migrations check](postgresql/diagnostics.md#batched-background-migrations-check).
 
 #### Unvalidated constraints check
 
-GitLab often adds a `CHECK` constraint in two steps. One release adds the constraint as
-`NOT VALID`, and a later release validates it. If rows that already exist break the
-constraint, the migration that validates it fails and the upgrade stops.
-
-The unvalidated constraints check reports, for each database, the `NOT VALID` `CHECK`
-constraints that have at least one row that breaks them. It also reports the constraints
-it could not check, because it ran out of time or the database user cannot read the table.
-The state of those constraints is unknown. Correct or remove the rows that break a
-constraint before the next upgrade.
-
-To find the rows that break a constraint, use the table and the definition from the report:
-
-```sql
-SELECT * FROM <table> WHERE NOT (<definition>);
-```
-
-If the query fails with an error, a row makes the expression of the constraint fail.
-The check reports that constraint as violated, because the validation fails on the same row.
-
-If a constraint is reported as not checked every time you run the check, its table is too
-large to read in the time the check allows, or the database user cannot read it. Run the same
-query for that constraint yourself, in a session with `statement_timeout` set to `0`, because
-the query can take several minutes on a large table.
-If the query returns no rows, the constraint is safe to validate.
-
-Both findings are warnings, so they do not change the exit status of the task.
-Some `NOT VALID` constraints are years old and are never validated, so the report does not
-show which constraint the next upgrade validates.
-
-The check runs only in the Rake task. It does not run on the Admin area page, because it
-reads the tables. A large instance can take up to two minutes for each database.
-
-The check reports a problem only after the `NOT VALID` constraint exists. It cannot report a
-constraint that one upgrade both adds and validates.
-
-To run the check from the console:
-
-```shell
-sudo gitlab-rake gitlab:db:diagnostics:unvalidated_constraints
-```
-
-The check also runs as part of `gitlab:db:diagnostics`. The task exits with status `1`
-when it finds an error.
+See [Unvalidated constraints check](postgresql/diagnostics.md#unvalidated-constraints-check).
 
 ### Database pre-upgrade checks
 
-- Schema health check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/199796) in GitLab 18.3 with missing indexes, tables, foreign keys, and sequences checks.
-- Wrong sequence owners check [added to schema health check](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/197521) in GitLab 18.4.
-- Search path check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239913) in GitLab 19.2.
-- Check for GitLab objects outside the search path [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249289) in GitLab 19.3.
-- Checks [moved](https://gitlab.com/gitlab-org/gitlab/-/work_items/634440) from the database diagnostics page to the database pre-upgrade checks page in GitLab 19.6.
-- Loose foreign keys backlog check [moved back](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277696) to the [database diagnostics](#database-diagnostics) page in GitLab 19.7.
-
-The database pre-upgrade checks page flags database problems that can cause an upgrade to fail:
-
-- [Schema discrepancies](https://gitlab.com/groups/gitlab-org/-/work_items/3928)
-- GitLab objects that the [search path](#search-path-check) cannot resolve as expected
-
-The search path check runs when the page loads. To run any other check, select the run button for
-the check. Selecting the run button schedules a background job that reports information from the
-check to the page.
+The **Database pre-upgrade checks** page flags database problems that can cause an upgrade to
+fail. For the checks on the page, see
+[Pre-upgrade checks](postgresql/diagnostics.md#pre-upgrade-checks).
 
 #### Schema health check
 
-The schema health check compares the state of the database against the target schema and lists detected
-discrepancies. No automated schema repair tool is available.
-
-If you notice any false positives or have any questions about the results of the check, see the
-[feedback issue](https://gitlab.com/gitlab-org/gitlab/-/issues/567561).
+See [Schema health check](postgresql/diagnostics.md#schema-health-check).
 
 #### Search path check
 
-The search path check runs when the page loads. For each database, the **Search path** section
-shows the current user, the PostgreSQL `search_path`, and the schemas in the database.
-
-GitLab uses three schemas:
-
-- One main schema that GitLab accesses through the search path. This schema is usually `public`,
-  but can have a different name.
-- `gitlab_partitions_dynamic` and `gitlab_partitions_static`, which contain partitions. GitLab
-  references these schemas by their full name, so they must not be in the search path.
-
-PostgreSQL resolves an unqualified name against the first schema in the search path that contains
-it. If more than one schema in the search path contains GitLab objects, GitLab can read or change
-the wrong object.
-
-The check reports these findings:
-
-| Severity | Finding | Description |
-|----------|---------|-------------|
-| Error    | More than one schema in the search path contains GitLab objects. | Only the main schema in the search path can contain GitLab objects. Fix this problem before you upgrade GitLab. |
-| Warning  | The search path contains a GitLab partition schema. | Remove `gitlab_partitions_dynamic` and `gitlab_partitions_static` from the search path. |
-| Warning  | More than one schema in the search path contains objects. | This can be intentional, for example for an extension or database administration tools. Unqualified names resolve against the first schema that matches. |
-| Warning  | Schemas outside the search path contain GitLab objects. | GitLab does not use these objects. They can remain from a restore or from an earlier misconfiguration. |
-
-To run the check from the console:
-
-```shell
-sudo gitlab-rake gitlab:db:diagnostics:search_path
-```
-
-The task exits with status `1` when it finds an error.
+See [Search path check](postgresql/diagnostics.md#search-path-check).
 
 ### Logs
 

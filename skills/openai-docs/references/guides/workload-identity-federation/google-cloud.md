@@ -607,7 +607,7 @@ func main() {
 	)
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: openai.ChatModelGPT4_1Mini,
+		Model: "gpt-6.1-terra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Say hello from Google Cloud workload identity federation."),
 		},
@@ -1378,7 +1378,7 @@ func main() {
 	)
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: openai.ChatModelGPT4_1Mini,
+		Model: "gpt-6.1-terra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Say hello from Google GKE workload identity federation."),
 		},

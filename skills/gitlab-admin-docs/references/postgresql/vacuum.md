@@ -125,118 +125,23 @@ Avoid these configurations:
 
 ## Monitor autovacuum
 
+To monitor autovacuum, use the database diagnostics page or the diagnostics Rake tasks.
+
 ### Database diagnostics page
 
-- Vacuum activity [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239928) in GitLab 19.2.
-- Autovacuum settings and findings [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/242428) in GitLab 19.4.
-- Per-table overrides and scale factor risk [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245561) in GitLab 19.5.
-- Low autovacuum memory and disabled autovacuum logging findings [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273896) in GitLab 19.7.
+The Database diagnostics page shows vacuum activity and autovacuum settings for the `main` database.
+For the panels, badges, and prerequisites, see
+[Database diagnostics](diagnostics.md#use-the-database-diagnostics-page).
 
-The Database diagnostics page shows vacuum activity and autovacuum settings for each database.
-
-Prerequisites:
-
-- You must have administrator access.
-
-To view the page:
-
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Monitoring** > **Database diagnostics**.
-
-Two sections of the page relate to autovacuum. Each section has one card for each database in the
-installation.
-
-The **Vacuum information** section contains the **Vacuum activity** panel. This panel has one row
-for each vacuum running right now. The columns are Table, Type, Running for, Phase, Heap scanned,
-Indexes processed, Dead tuples, Index passes, and Delay time. A row can carry these badges:
-
-- **Anti-wraparound**: the vacuum is preventing transaction ID wraparound. This vacuum does not
-  auto-cancel. Do not terminate it. If you do, the database can shut down to protect data.
-- **Long-running**: the vacuum has run for more than 6 hours. Large tables can take this long,
-  but a vacuum that never completes can be blocked or starved of resources.
-- **Memory pressure**: the vacuum needed more than one index pass. The dead-tuple store filled up
-  before the heap scan completed. Raise `maintenance_work_mem` or `autovacuum_work_mem`.
-
-The **Autovacuum configuration** section contains these panels:
-
-- **Effective settings**: the autovacuum settings the database actually uses, read from
-  `pg_settings`. A **Status** column marks each misconfiguration the checks find. When
-  `autovacuum_vacuum_cost_limit` is `-1`, the panel also shows the effective limit it inherits
-  from `vacuum_cost_limit`.
-- **Per-table overrides**: tables that set an autovacuum parameter in their storage parameters.
-  The panel shows the size, estimated row count, and overrides of each table. A table that
-  disables autovacuum carries an **Autovacuum disabled** badge. The panel lists up to 50 tables,
-  with the tables that disable autovacuum first. The panel is hidden when no table has overrides.
-- **Scale factor risk**: large tables where the scale factor in effect is still high. The panel
-  is hidden when the check finds no such table.
-
-Some findings concern a table, not a single setting. These findings appear as alerts above the
-panels. For the conditions behind each finding, see [Autovacuum findings](#autovacuum-findings).
-
-> [!note]
-> The **Vacuum activity** panel needs PostgreSQL 17 or later. On earlier versions, the panel is
-> empty. The Delay time column needs PostgreSQL 18 or later. The Type and Running for columns, and
-> the **Anti-wraparound** badge, need a database role that can read the activity of other
-> backends. Grant the role membership in `pg_monitor`. Without this membership, the progress
-> columns still work, but the Type, Running for, and Anti-wraparound fields show `Not available`.
-
-Both sections read from the primary database, because autovacuum runs only there.
+For the conditions behind each autovacuum finding that the page reports, see
+[Autovacuum findings](#autovacuum-findings).
 
 ### Report diagnostics on the console
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251254) in GitLab 19.4.
-- Tasks for a single check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251735) in GitLab 19.4.
-- Menu removed for a single check [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/257133) in GitLab 19.5.
-- Planner statistics check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265314) in GitLab 19.6.
-- Tables restored from a backup [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/636988) to the planner statistics check in GitLab 19.7.
-- Tables outside the GitLab schemas [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274702) from the planner statistics check in GitLab 19.7.
-- Autovacuum backlog check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277750) in GitLab 19.7.
-
-Use the Rake task when you have no access to the UI, or when you want the report from a script.
-
-For Linux package installations:
-
-```shell
-sudo gitlab-rake gitlab:db:diagnostics
-```
-
-By default, the task reports on every database. To select databases, pass their names:
-
-```shell
-sudo gitlab-rake "gitlab:db:diagnostics[main,ci]"
-```
-
-To run one check only, use its own task. The tasks accept the same database names:
-
-```shell
-sudo gitlab-rake "gitlab:db:diagnostics:autovacuum_settings[main,ci]"
-sudo gitlab-rake "gitlab:db:diagnostics:autovacuum_backlog[main,ci]"
-sudo gitlab-rake "gitlab:db:diagnostics:planner_statistics[main,ci]"
-```
-
-The report prints a summary first, then a section for each check. The **Autovacuum settings**
-section lists the findings, the effective settings, the per-table overrides, and the scale factor
-risks for each database.
-
-The **Autovacuum backlog** section lists tables whose dead tuples exceed their autovacuum
-threshold. It also reports how many autovacuum workers are running. See
-[Autovacuum backlog](#autovacuum-backlog).
-
-The **Planner statistics** section lists tables of 10 MiB or more that PostgreSQL has never
-analyzed, and partitioned tables whose statistics are older than twice their expected interval.
-Statistics are missing after a PostgreSQL major version upgrade before PostgreSQL 18 and after a
-restore from a backup, and autovacuum never analyzes a partitioned table. After a restore, the
-section reports only tables the GitLab database role owns.
-See [Planner statistics findings](#planner-statistics-findings).
-
-The task exits with status `1` when it finds an error, so a monitoring job can use the exit code.
-
-In a terminal, the task shows a menu to open each section when it runs more than one check. When
-it runs one check, or when you pipe or redirect the output, the task prints the whole report.
-
-> [!note]
-> The Rake task does not show vacuum activity. Vacuum activity is available only on the
-> [Database diagnostics page](#database-diagnostics-page).
+Use the `gitlab:db:diagnostics` Rake tasks to report autovacuum settings, the autovacuum backlog,
+and planner statistics when you have no access to the UI, or when you want the report from a
+script. For the commands, see
+[Run diagnostics with Rake tasks](diagnostics.md#run-diagnostics-with-rake-tasks).
 
 ### Autovacuum findings
 
@@ -267,8 +172,6 @@ autovacuum disabled.
 > passes the check, but is low for a host with many vCPUs.
 
 ### Autovacuum backlog
-
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277750) in GitLab 19.7.
 
 The autovacuum backlog check lists the tables that have more dead tuples than the threshold at
 which PostgreSQL vacuums them, and warns when a table is far past that threshold. It reports only
@@ -374,7 +277,7 @@ the tables the report lists.
 
 ### Planner statistics findings
 
-The [Database diagnostics page](../admin_area.md#planner-statistics-check) and the Rake task
+The [Database diagnostics page](diagnostics.md#planner-statistics-check) and the Rake task
 report the same two findings. Both concern tables of 10 MiB or more, measured by heap size
 without indexes. The checks cover only the schemas in the `search_path` of the GitLab database
 role and the GitLab partition schemas. Tables that other tools create in the same database, such

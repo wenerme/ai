@@ -70,7 +70,7 @@ Apply your application's authorization and routing rules. To [accept the call](h
 {
   "session": {
     "type": "live",
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "instructions": "You are answering an inbound support call.",
     "audio": { "output": { "voice": "marin" } },
     "delegation": { "type": "client" }
@@ -128,7 +128,7 @@ jq -n \
   --arg password "$SIP_PASSWORD" \
   '{
     "session": {
-      "model": "gpt-live-1",
+      "model": "gpt-live-1.1",
       "instructions": "Help the user schedule an appointment.",
       "audio": { "output": { "voice": "marin" } },
       "delegation": { "type": "client" }

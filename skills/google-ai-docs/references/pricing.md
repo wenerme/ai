@@ -526,6 +526,112 @@ more queries to Google Search. You will be charged for each individual search
 query performed.
 
 
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$2.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
+
+
 ## Gemini 4 Neon {#gemini-4-neon}
 
 *[`gemini-4-neon`](/docs/models/gemini-4-neon)*
@@ -1002,6 +1108,112 @@ more queries to Google Search. You will be charged for each individual search
 query performed.
 
 
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$1.50
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$7.50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.075   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
+
+
 ## Gemini 4 Hydrogen {#gemini-4-hydrogen}
 
 *[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)*
@@ -1476,111 +1688,6 @@ Used to improve our products
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
-
-
-Contributor
-
-> **Note:**
-> 
-> The Gemini API Contributor Tier is offered as a private preview on an
-> invite-only basis. Speed and reliability are equivalent to
-> [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-> email and see a callout in AI Studio.
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD*
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Free of charge
-
-</th>
-<th>
-
-$0.75
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Free of charge
-
-</td>
-<td>
-
-$3.75
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Free of charge
-
-</td>
-<td>
-
-$0.0375   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-[Yes](/docs/terms)
-
-</td>
-<td>
-
-[Yes](/docs/logs-policy#contributor-tier)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* Discounts and model availability are subject to change.
 
 
 ## Gemini 4 Live {#gemini-4-live}
@@ -2450,111 +2557,6 @@ Not available
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
-
-
-Contributor
-
-> **Note:**
-> 
-> The Gemini API Contributor Tier is offered as a private preview on an
-> invite-only basis. Speed and reliability are equivalent to
-> [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-> email and see a callout in AI Studio.
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD*
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$2.00
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$10.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.10   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[Yes](/docs/logs-policy#contributor-tier)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* Discounts and model availability are subject to change.
 
 
 ## Gemini 3.8 Flash {#gemini-3.8-flash}
@@ -9578,6 +9580,114 @@ Not available
 <td>
 
 $0.08 per song
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Decision 2 {#gemini-decision-2}
+
+*[`gemini-decision-2`](/docs/models/gemini-decision-2)*
+
+[Try the API](/docs/decisions-api)
+
+Our latest multimodal decision model for yes/no, choice, and score
+evaluations across text, images, video, audio, and PDFs using the
+[Decisions API](/docs/decisions-api).
+
+Each request bills shared input tokens once, regardless of question count. Each
+question adds tokens for its own instructions, criteria, and formatting, and
+generates zero output tokens. [Batch API](/docs/batch-api) isn't supported.
+
+Standard
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price (text, image, video, audio, PDF)
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.10
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not applicable (0 output tokens)
+
+</td>
+<td>
+
+Not applicable (0 output tokens)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Not available
 
 </td>
 </tr>

@@ -45551,6 +45551,8 @@ paths:
           description: Bad Request
         '404':
           description: 404 Project Not Found
+        '422':
+          description: Unprocessable entity
       parameters:
       - name: id
         required: true
@@ -76865,7 +76867,13 @@ paths:
       summary: Create a group application
       description: Creates an OAuth application owned by the specified group. The
         `secret` value is returned only when the application is created. This feature
-        was introduced in GitLab 19.6
+        was introduced in GitLab 19.6. Declaring granular scopes records the fine-grained
+        permissions of the application. GitLab creates the application and stores
+        this set in one step. If GitLab rejects the set, it does not create the application.
+        Groups and projects in the set must belong to the group. While an application
+        has granular scopes, GitLab adds the `granular` scope to its `scopes`. The
+        `granular_scopes` parameter requires the `granular_oauth_tokens` feature flag
+        and was introduced in GitLab 19.7.
       tags:
       - Group applications
       responses:
@@ -76985,7 +76993,13 @@ paths:
       summary: Update a group application
       description: Updates a specified OAuth application owned by a group. You cannot
         update the `redirect_uri` and `confidential` attributes of an existing application.
-        To change them, delete the application and create it again.
+        To change them, delete the application and create it again. Sending `granular_scopes`
+        replaces the declared set, and an empty array removes it. GitLab updates the
+        attributes and the set in one step. If GitLab rejects the set, it changes
+        nothing. When the set changes, GitLab revokes each user's authorization of
+        the application and the tokens issued with that authorization. Each user must
+        authorize the application again. The `granular_scopes` parameter requires
+        the `granular_oauth_tokens` feature flag.
       tags:
       - Group applications
       responses:
@@ -77982,6 +77996,8 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesBlameRange"
+        '422':
+          description: Unprocessable entity
         '429':
           description: Too many requests
         '404':
@@ -103555,6 +103571,8 @@ components:
             Content-Type: application/json
         request_data:
           type: object
+          description: Request body. With a custom webhook template, it can be any
+            JSON value.
           example:
             user_id: 72
             event_name: push
@@ -115231,7 +115249,9 @@ components:
           example: 10
         todos:
           type: integer
-          description: Number of pending to-do items for the current user.
+          description: Number of pending to-do items for the current user. When the
+            `todos_pending_count_bounded` feature flag is enabled, counts at most
+            10,000 and returns 10,001 above that.
           example: 10
     APIEntitiesUnleashFeature:
       type: object
@@ -161770,6 +161790,47 @@ components:
             defaults to `true`.
           nullable: true
           default: true
+        granular_scopes:
+          type: array
+          description: List of granular scopes to assign, one object for each scope.
+            Each scope pairs an access level with a list of permissions.
+          items:
+            type: object
+            properties:
+              access:
+                type: string
+                enum:
+                - personal_projects
+                - all_memberships
+                - selected_memberships
+                - user
+                - instance
+                description: Access to configure for the granular scope.
+                minLength: 1
+              permissions:
+                type: array
+                items:
+                  type: string
+                description: List of permissions for the granular scope.
+                nullable: true
+              project_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of projects to associate with the granular scope,
+                  when access is `selected_memberships`.
+                nullable: true
+              group_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of groups to associate with the granular scope, when
+                  access is `selected_memberships`.
+                nullable: true
+            required:
+            - access
+            - permissions
+          nullable: true
       required:
       - name
       - redirect_uri
@@ -161786,6 +161847,47 @@ components:
           description: Scopes available to the application. Separate multiple scopes
             with a space.
           minLength: 1
+        granular_scopes:
+          type: array
+          description: List of granular scopes to assign, one object for each scope.
+            Each scope pairs an access level with a list of permissions.
+          items:
+            type: object
+            properties:
+              access:
+                type: string
+                enum:
+                - personal_projects
+                - all_memberships
+                - selected_memberships
+                - user
+                - instance
+                description: Access to configure for the granular scope.
+                minLength: 1
+              permissions:
+                type: array
+                items:
+                  type: string
+                description: List of permissions for the granular scope.
+                nullable: true
+              project_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of projects to associate with the granular scope,
+                  when access is `selected_memberships`.
+                nullable: true
+              group_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of groups to associate with the granular scope, when
+                  access is `selected_memberships`.
+                nullable: true
+            required:
+            - access
+            - permissions
+          nullable: true
     postApiV4GeoStatusRequest:
       type: object
       properties:

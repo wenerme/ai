@@ -5,7 +5,7 @@ description: "Browse Kilo Gateway model IDs, capabilities, context windows, and 
 
 # [Kilo Gateway logo]Kilo Gateway
 
-Access 459 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
+Access 461 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
 
 Learn more in the [Kilo Gateway documentation](https://kilo.ai).
 
@@ -299,7 +299,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 943718,
+    "maxOutput": 131072,
     "inputCost": 0.15,
     "outputCost": 0.5
   },
@@ -1056,8 +1056,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.888188,
-    "outputCost": 1.5075
+    "inputCost": 0.77585,
+    "outputCost": 1.5652
   },
   {
     "model": "kilo/deepseek/deepseek-v4-pro-0813",
@@ -1714,10 +1714,10 @@ for await (const chunk of stream.textStream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 32768,
-    "inputCost": 0.06,
-    "outputCost": 0.18
+    "contextWindow": 256000,
+    "maxOutput": 32000,
+    "inputCost": 0.075,
+    "outputCost": 0.22
   },
   {
     "model": "kilo/inclusionai/ling-3.1-flash",
@@ -2208,8 +2208,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.09,
-    "outputCost": 0.45
+    "inputCost": 0.15,
+    "outputCost": 0.6
   },
   {
     "model": "kilo/minimax/minimax-m4",
@@ -3924,6 +3924,30 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 131072,
+    "inputCost": 6,
+    "outputCost": 30
+  },
+  {
+    "model": "kilo/quiverai/arrow-2.5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 65536,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "kilo/quiverai/arrow-2.5-telos",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 125000,
     "inputCost": 6,
     "outputCost": 30
   },

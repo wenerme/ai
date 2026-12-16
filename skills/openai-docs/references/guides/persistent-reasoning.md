@@ -448,7 +448,7 @@ require "openai"
 
 client = OpenAI::Client.new
 Sync do
-  client.responses.connect do |ws|
+  client.responses.connect(request_options: { timeout: 10 }) do |ws|
     ws.response.create(
       model: "gpt-6.3-astra",
       store: false,

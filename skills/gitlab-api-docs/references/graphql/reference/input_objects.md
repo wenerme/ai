@@ -1998,6 +1998,14 @@ Date relative to today, in the instance time zone.
 | `linkType` | [`MergeRequestWorkItemLinkType`](enums.md#mergerequestworkitemlinktype) | Type of link. Defaults to `RELATED`. |
 | `mergeRequestIds` | [`[MergeRequestID!]!`](scalars.md#mergerequestid) | Global IDs of the merge requests to link. Maximum number of IDs you can provide: 100. |
 
+## `WorkItemWidgetEscalationPolicyInput`
+
+### `WorkItemWidgetEscalationPolicyInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `escalationPolicyId` | [`IncidentManagementEscalationPolicyID`](scalars.md#incidentmanagementescalationpolicyid) | Global ID of the escalation policy to assign to the work item. Policy will be removed if set to null. |
+
 ## `WorkItemWidgetEscalationStatusInput`
 
 ### `WorkItemWidgetEscalationStatusInput` arguments {.no_toc}

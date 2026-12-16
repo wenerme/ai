@@ -8,7 +8,7 @@ Creates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
+- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
 
   The event types that trigger deliveries to this endpoint.
 
@@ -59,6 +59,8 @@ Content type: `application/json`
   - `"agent.environment.suspended"`
 
   - `"agent.environment.expired"`
+
+  - `"agent.fleet.finished"`
 
   - `"agent.session.created"`
 

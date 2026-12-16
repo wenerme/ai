@@ -28,6 +28,84 @@ Content type: `application/json`
 
   `minItems: 0`, `maxItems: 16384`
 
+  - `AgentSessionInputSetOutcome object { outcome, type }`
+
+    Install an outcome for the current and subsequent turns, replacing any previous outcome.
+
+    - `outcome: object { input, max_iterations, model }`
+
+      An outcome is evaluated after successful root turns until its iteration limit is reached.
+
+      - `input: string or array of InputContentParam`
+
+        The evaluation criteria, optionally accompanied by reference images.
+
+        - `string`
+
+          `minLength: 0`, `maxLength: 1048576`
+
+        - `array of InputContentParam`
+
+          `minItems: 0`, `maxItems: 16384`
+
+          - `InputText object { text, type }`
+
+            Text input to the model.
+
+            - `text: string`
+
+              The text sent to the model.
+
+              `minLength: 0`, `maxLength: 1048576`
+
+            - `type: "input_text" (default: "input_text")`
+
+              The type of the object. Always `input_text`.
+
+              - `"input_text"`
+
+          - `InputImage object { image_url, type }`
+
+            Image input to the model.
+
+            - `image_url: string`
+
+              The URL of the image sent to the model.
+
+              `minLength: 0`, `maxLength: 1048576`
+
+            - `type: "input_image" (default: "input_image")`
+
+              The type of the object. Always `input_image`.
+
+              - `"input_image"`
+
+      - `max_iterations: integer`
+
+        Maximum number of evaluations, from 1 to 10.
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `model: string`
+
+        `minLength: 0`, `maxLength: 1048576`
+
+    - `type: "agent.session.input.set_outcome" (default: "agent.session.input.set_outcome")`
+
+      The type of the object. Always `agent.session.input.set_outcome`.
+
+      - `"agent.session.input.set_outcome"`
+
+  - `AgentSessionInputClearOutcome object { type }`
+
+    Stop pending evaluations and leave the writer running.
+
+    - `type: "agent.session.input.clear_outcome" (default: "agent.session.input.clear_outcome")`
+
+      The type of the object. Always `agent.session.input.clear_outcome`.
+
+      - `"agent.session.input.clear_outcome"`
+
   - `AgentSessionInputMcpApprovalRequestResult object { request_id, response, type }`
 
     Responds to a pending MCP tool-call approval request.
@@ -170,33 +248,9 @@ Content type: `application/json`
 
           Text input to the model.
 
-          - `text: string`
-
-            The text sent to the model.
-
-            `minLength: 0`, `maxLength: 1048576`
-
-          - `type: "input_text" (default: "input_text")`
-
-            The type of the object. Always `input_text`.
-
-            - `"input_text"`
-
         - `InputImage object { image_url, type }`
 
           Image input to the model.
-
-          - `image_url: string`
-
-            The URL of the image sent to the model.
-
-            `minLength: 0`, `maxLength: 1048576`
-
-          - `type: "input_image" (default: "input_image")`
-
-            The type of the object. Always `input_image`.
-
-            - `"input_image"`
 
       - `role: "user" (default: "user")`
 
@@ -288,12 +342,12 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID/events \
     -d '{
           "events": [
             {
-              "request_id": "request_id",
-              "response": {
-                "decision": "approve",
-                "type": "mcp_tool_call"
+              "outcome": {
+                "input": "string",
+                "max_iterations": 0,
+                "model": "model"
               },
-              "type": "agent.session.input.mcp_approval_request_result"
+              "type": "agent.session.input.set_outcome"
             }
           ]
         }'

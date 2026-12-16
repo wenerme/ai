@@ -194,7 +194,7 @@ import com.openai.models.responses.ResponseCreateParams;
 import com.openai.models.responses.ResponseStreamEvent;
 
 ResponseCreateParams params =
-    ResponseCreateParams.builder().model("gpt-5.5").input("Say hello.").build();
+    ResponseCreateParams.builder().model("gpt-6.3-astra").input("Say hello.").build();
 
 try (StreamResponse<ResponseStreamEvent> stream = client.responses().createStreaming(params)) {
   stream.stream().forEach(System.out::println);
@@ -206,13 +206,26 @@ using System.ClientModel.Primitives;
 using OpenAI.Responses;
 using StreamingEvent = OpenAI.Responses.StreamingResponseUpdate;
 #pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+ResponsesClient client = new(key);
+
+await using var responses = await client.CreateResponseStreamingAsync(
+    "gpt-6.3-astra",
+    "Say hello in one sentence."
+);
+
+await foreach (StreamingEvent response in responses)
+{
+    Console.WriteLine(ModelReaderWriter.Write(response));
+}
 ```
 
 ```ruby
 require "openai"
 
 client = OpenAI::Client.new
-stream = client.responses.stream(model: "gpt-5.5", input: "Say hello.")
+stream = client.responses.stream(model: "gpt-6.3-astra", input: "Say hello.")
 stream.each { |event| puts(event) }
 ```
 

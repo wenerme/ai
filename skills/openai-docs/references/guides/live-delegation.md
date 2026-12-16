@@ -48,7 +48,7 @@ Add this delegation configuration when [creating your Live session](https://deve
 
 ```typescript
 export const session = {
-  model: "gpt-live-1",
+  model: "gpt-live-1.1",
   delegation: {
     type: "responses",
     responses: {
@@ -63,7 +63,7 @@ export const session = {
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "delegation": {
         "type": "responses",
         "responses": {
@@ -80,7 +80,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1", Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{Model: "gpt-6-luna", Instructions: openai.String("[Your backend prompt]")}}}}
+var session = live.SessionConfigParam{Model: "gpt-live-1.1", Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{Model: "gpt-6-luna", Instructions: openai.String("[Your backend prompt]")}}}}
 ```
 
 ```java
@@ -88,7 +88,7 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1")
+        .model("gpt-live-1.1")
         .responsesDelegation(
             ResponsesDelegationConfig.builder()
                 .model("gpt-6-luna")
@@ -100,7 +100,7 @@ var session =
 ```ruby
 require "openai"
 session = OpenAI::Models::Live::SessionConfig.new(
-  model: "gpt-live-1", delegation: {
+  model: "gpt-live-1.1", delegation: {
     type: :responses,
     responses: {
       model: "gpt-6-luna",
@@ -372,7 +372,7 @@ Set `delegation` when [creating your Live session](https://developers.openai.com
 
 ```typescript
 export const session = {
-  model: "gpt-live-1",
+  model: "gpt-live-1.1",
   delegation: {
     type: "client",
   },
@@ -382,7 +382,10 @@ export const session = {
 ```python
 from openai.types.live.session_config_param import SessionConfigParam
 
-session: SessionConfigParam = {"model": "gpt-live-1", "delegation": {"type": "client"}}
+session: SessionConfigParam = {
+    "model": "gpt-live-1.1",
+    "delegation": {"type": "client"},
+}
 ```
 
 ```go
@@ -390,7 +393,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1", Delegation: live.SessionConfigDelegationUnionParam{OfClient: &live.ClientDelegationParam{}}}
+var session = live.SessionConfigParam{Model: "gpt-live-1.1", Delegation: live.SessionConfigDelegationUnionParam{OfClient: &live.ClientDelegationParam{}}}
 ```
 
 ```java
@@ -398,14 +401,14 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1")
+        .model("gpt-live-1.1")
         .delegation(ClientDelegation.builder().build())
         .build();
 ```
 
 ```ruby
 require "openai"
-session = OpenAI::Models::Live::SessionConfig.new(model: "gpt-live-1", delegation: { type: :client })
+session = OpenAI::Models::Live::SessionConfig.new(model: "gpt-live-1.1", delegation: { type: :client })
 ```
 
 

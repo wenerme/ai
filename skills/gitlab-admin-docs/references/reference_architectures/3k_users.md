@@ -363,7 +363,7 @@ what to configure for your load balancer of choice.
 
 The following IP will be used as an example:
 
-- `10.6.0.40`: Internal Load Balancer
+- `10.6.0.20`: Internal Load Balancer
 
 Here's how you could do it with [HAProxy](https://www.haproxy.org/):
 
@@ -1654,7 +1654,7 @@ To configure the Sidekiq nodes, on each one:
    ## TCP load balancer (recommended for most setups):
    gitlab_rails['repositories_storages'] = {
      "default" => {
-       "gitaly_address" => "tcp://10.6.0.40:2305", # internal load balancer IP
+       "gitaly_address" => "tcp://10.6.0.20:2305", # internal load balancer IP
        "gitaly_token" => '<praefect_external_token>'
      }
    }
@@ -1668,7 +1668,7 @@ To configure the Sidekiq nodes, on each one:
    # }
 
    # PostgreSQL
-   gitlab_rails['db_host'] = '10.6.0.40' # internal load balancer IP
+   gitlab_rails['db_host'] = '10.6.0.20' # internal load balancer IP
    gitlab_rails['db_port'] = 6432
    gitlab_rails['db_password'] = '<postgresql_user_password>'
    gitlab_rails['db_load_balancing'] = { 'hosts' => ['10.6.0.21', '10.6.0.22', '10.6.0.23'] } # PostgreSQL IPs
@@ -1793,7 +1793,7 @@ On each node perform the following:
    # TCP load balancer (recommended for most setups):
    gitlab_rails['repositories_storages'] = {
      "default" => {
-       "gitaly_address" => "tcp://10.6.0.40:2305", # internal load balancer IP
+       "gitaly_address" => "tcp://10.6.0.20:2305", # internal load balancer IP
        "gitaly_token" => '<praefect_external_token>'
      }
    }
@@ -1913,7 +1913,7 @@ On each node perform the following:
    # TCP load balancer with TLS (recommended for most setups):
    gitlab_rails['repositories_storages'] = {
      "default" => {
-       "gitaly_address" => "tls://10.6.0.40:3305", # internal load balancer IP
+       "gitaly_address" => "tls://10.6.0.20:3305", # internal load balancer IP
        "gitaly_token" => '<praefect_external_token>'
      }
    }

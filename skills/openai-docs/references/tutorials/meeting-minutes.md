@@ -178,7 +178,7 @@ internal static class MeetingMinutes
 {
     private static readonly string Key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
     private static readonly AudioClient Audio = new("gpt-transcribe", Key);
-    private static readonly ChatClient Chat = new("gpt-5.5", Key);
+    private static readonly ChatClient Chat = new("gpt-6-luna", Key);
 
 private static async Task<string> TranscribeAudioAsync(string path)
 {
@@ -208,7 +208,7 @@ The helper accepts a local audio path, opens the file with the language's standa
 
 ## Summarizing and analyzing the transcript with a GPT model
 
-Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
+Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
 
 This tutorial uses a separate model call for each task. You can combine the instructions into one request to reduce calls, but separate prompts make each result easier to tune.
 
@@ -217,7 +217,7 @@ Define the shared helper that sends the transcript and task-specific instruction
 ```typescript
 async function complete(transcription: string, instructions: string) {
   const response = await openai.chat.completions.create({
-    model: "gpt-5.5",
+    model: "gpt-6-luna",
     messages: [
       { role: "system", content: instructions },
       { role: "user", content: transcription },
@@ -230,7 +230,7 @@ async function complete(transcription: string, instructions: string) {
 ```python
 def complete(transcription: str, instructions: str) -> str:
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": instructions},
             {"role": "user", "content": transcription},
@@ -242,7 +242,7 @@ def complete(transcription: str, instructions: str) -> str:
 ```go
 func complete(ctx context.Context, transcription, instructions string) (string, error) {
 	response, err := client.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
-		Model: "gpt-5.5",
+		Model: "gpt-6-luna",
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.SystemMessage(instructions),
 			openai.UserMessage(transcription),
@@ -263,7 +263,7 @@ private static String complete(String transcription, String instructions) {
           .completions()
           .create(
               ChatCompletionCreateParams.builder()
-                  .model("gpt-5.5")
+                  .model("gpt-6-luna")
                   .addSystemMessage(instructions)
                   .addUserMessage(transcription)
                   .build());
@@ -282,7 +282,7 @@ private static async Task<string> CompleteAsync(string transcription, string ins
 ```ruby
 def complete(client, transcription, instructions)
   response = client.chat.completions.create(
-    model: "gpt-5.5",
+    model: "gpt-6-luna",
     messages: [
       {
         role: :system,
@@ -541,7 +541,7 @@ end
 
 ### Sentiment analysis
 
-The sentiment helper classifies the discussion as positive, negative, or neutral and explains the assessment. For simpler tasks, try [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra) to see whether it meets your quality target with lower cost and latency.
+The sentiment helper classifies the discussion as positive, negative, or neutral and explains the assessment.
 
 ```typescript
 async function analyzeSentiment(transcription: string) {

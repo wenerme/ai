@@ -127,7 +127,7 @@ This list shrinks as estimate coverage grows. It is generated from Router's own 
 
 - **viggle**: `viggle/jst-2-scene` (priced from usage the provider reports after the run), `viggle/jst-2-scene-view` (priced from usage the provider reports after the run), `viggle/motion-capture` (priced from the length or size of your input media as measured during the run), `viggle/remake` (priced from the length or size of your input media as measured during the run), `viggle/text-to-motion` (priced from usage the provider reports after the run), `viggle/video-remix` (priced from the length or size of your input media as measured during the run)
 
-Edits on `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare`, and `openai/gpt-image-2.6-sunburst` also have no pre-flight estimate. An edit call to one of these models, or a generation call that carries an input image, answers `source: unknown`. A text-only generation call to them is estimated, which is why they are not in the list above.
+Edits on `openai/gpt-image-2`, `openai/gpt-image-2.5-flare`, `openai/gpt-image-2.5-sunburst`, `openai/gpt-image-2.6-flare`, and `openai/gpt-image-2.6-sunburst` also have no pre-flight estimate. An edit call to one of these models, or a generation call that carries an input image, answers `source: unknown`. A text-only generation call to them is estimated, which is why they are not in the list above. An SVG generation (`output_format: "svg"`) on `openai/gpt-image-2.6-flare` and `openai/gpt-image-2.6-sunburst` also answers `source: unknown`, because the tokens of the model that writes the SVG are not known before the call.
 
 ## Router does not cover every partner operation
 

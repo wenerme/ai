@@ -14,6 +14,14 @@ Get completions usage details for the organization.
 
   Return only usage for these API keys.
 
+- `api_source: optional "agents_api" or "unlabeled"`
+
+  Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include all eligible sources.
+
+  - `"agents_api"`
+
+  - `"unlabeled"`
+
 - `batch: optional boolean`
 
   If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.

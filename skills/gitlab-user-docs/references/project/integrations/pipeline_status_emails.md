@@ -10,6 +10,11 @@ project to a list of email addresses.
 
 Pipeline notifications triggered by blocked users are not delivered.
 
+GitLab does not send pipeline status emails while email notifications are turned off
+for the project or one of its parent groups.
+For more information, see [turn off project email notifications](../settings/_index.md#turn-off-project-email-notifications)
+and [disable email notifications for a group](../../group/manage.md#disable-email-notifications).
+
 ## Enable pipeline status email notifications
 
 Prerequisites:
