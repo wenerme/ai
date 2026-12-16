@@ -351,8 +351,8 @@ Example response:
   "file_name": "test.txt",
   "files": [
     {
-      "path": "text.txt",
-      "raw_url": "https://gitlab.example.com/-/snippets/1/raw/main/renamed.md"
+      "path": "test.txt",
+      "raw_url": "https://gitlab.example.com/-/snippets/1/raw/main/test.txt?ref_type=heads"
     }
   ]
 }
@@ -465,7 +465,7 @@ Example response:
   "files": [
     {
       "path": "renamed.md",
-      "raw_url": "https://gitlab.example.com/-/snippets/1/raw/main/renamed.md"
+      "raw_url": "https://gitlab.example.com/-/snippets/1/raw/main/renamed.md?ref_type=heads"
     }
   ]
 }

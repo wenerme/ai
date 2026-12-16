@@ -8,6 +8,8 @@ Context can be available in these ways:
 - Always
 - Based on your location, so the context changes when you go to another page.
 - When referenced explicitly, for example when you mention the information by URL, ID, or file path.
+- When you attach images to a message in the GitLab UI.
+  Attached images are context only for the message you attach them to.
 
 You can also [manage context exclusions](#manage-context-exclusions) to keep project content out of that context.
 
@@ -29,13 +31,15 @@ The following table shows when each type of context is available:
 | Files open in your IDE[^open] | Based on location | Based on location |
 | Files, including images[^ide] (PNG, JPEG, WebP) | When referenced | When referenced |
 | Images attached to issues, merge requests, and epics[^ide] | When referenced | When referenced |
+| Images [attached to a message](../gitlab_duo_chat/agentic_chat.md#attach-images) in the GitLab UI | When attached | Not available |
 | Epics, issues, and merge requests | When referenced | When referenced |
 | Pipelines | When referenced, including job logs | When referenced, for the merge request pipeline status only |
 | Commits | When referenced | Not available |
 | Work items | When referenced | When referenced |
 | Wiki pages | When referenced | Not available |
 
-[^ide]: Images are available only in your IDE. For attached images, give the upload reference
+[^ide]: You can reference images only in your IDE.
+    For images attached to issues, merge requests, and epics, give the upload reference
     as it appears in the Markdown.
     For an attachment outside the current project, give its full URL.
     For more information, see

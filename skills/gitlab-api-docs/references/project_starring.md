@@ -6,8 +6,18 @@ Use this API to interact with starred projects. For more information, see [proje
 
 ## List projects starred by a user
 
+- `X-Total` and `X-Total-Pages` headers [omitted for searches](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280159) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `projects_api_skip_search_count`. Disabled by default.
+
 Lists all visible projects starred by a specified user. When accessed without
 authentication, only public projects are returned.
+
+> [!flag]
+> The availability of this change to the pagination headers is controlled by a feature flag.
+> For more information, see the history.
+
+When the feature flag is enabled and you use the `search` attribute with offset-based pagination, the
+response omits the `X-Total` and `X-Total-Pages` headers and the `rel="last"` link. For more information,
+see [List all projects](projects.md#list-all-projects).
 
 ```plaintext
 GET /users/:user_id/starred_projects

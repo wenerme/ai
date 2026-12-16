@@ -205,7 +205,8 @@ curl --request POST \
 `[{ 'key': 'UPLOAD_TO_S3', 'value': 'true' }]`:
 
 ```shell
-curl --globoff --request POST \
+curl --request POST \
+  --globoff \
   --header "PRIVATE-TOKEN: <your_access_token>" \
   --url "https://gitlab.example.com/api/v4/projects/169/pipeline?ref=master&variables[0][key]=VAR1&variables[0][value]=hello&variables[1][key]=VAR2&variables[1][value]=world"
 

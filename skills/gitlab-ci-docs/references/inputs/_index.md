@@ -157,6 +157,69 @@ In this example:
 - `version` is a mandatory string input that must match the specified regular expression.
 - `export_results` is an optional boolean input. When not specified, it defaults to `true`.
 
+### Reference another input in a default value
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/606703) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_inputs_default_interpolation`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+> This feature is available for testing, but not ready for production use.
+
+Use the `$[[ inputs.input-id ]]` interpolation format in a `spec:inputs:default` value to derive
+one input's default from the value of another input.
+
+For example:
+
+```yaml
+spec:
+  inputs:
+    stage:
+      default: test
+    job:
+      default: $[[ inputs.stage ]]-job
+---
+
+my-job:
+  stage: $[[ inputs.stage ]]
+  script:
+    - echo "Running $[[ inputs.job ]]"
+```
+
+In this example, the `job` input defaults to `test-job`, derived from the `stage` input default.
+If you set `stage` to `deploy` when the configuration is used, `job` defaults to `deploy-job` instead.
+
+Inputs are resolved in dependency order, not declaration order, so a default value can reference
+an input that is declared after it. The pipeline fails with a validation error when a default
+references its own input, or when two or more defaults reference each other in a loop.
+This error occurs even if you set values for those inputs.
+A default value that references an input that does not exist causes a validation error only
+when the default is used. If you set a value for the input, GitLab does not check the reference.
+
+An interpolated default value can be at most 10 KB, and the combined size of all interpolated default
+values in a `spec:inputs` section can be at most 200 KB. The pipeline fails with a validation error if
+either limit is exceeded. The 10 KB limit counts the full size of each referenced input, even when a
+function such as [`truncate`](#truncate) shortens the result.
+
+You cannot combine an `inputs` reference with another context in a default value, for example
+`$[[ inputs.registry ]]/tool:$[[ component.version ]]`. This example fails with a validation error when the
+default is used. To avoid the error, set a value for the input.
+
+You can reference another input only in a string default value.
+If an `array` default contains `$[[ inputs.input-id ]]`, the input uses the text as written.
+
+On the  page, a dependent input's field displays the
+interpolation expression, for example `$[[ inputs.source_code_path ]]/pom.xml`, instead of its
+resolved value. If you leave the field unchanged, the pipeline still resolves a top-level `default`
+against the other input's value. If the default comes from
+[`rules`](#define-conditional-input-options-with-specinputsrules), the input uses the expression as
+written instead. Enter a value only when you want to override the default.
+
+You can only use `$[[ inputs.input-id ]]` with `spec:inputs`,
+not [job inputs](../jobs/job_inputs.md).
+
 ### Input types
 
 You can specify that an input must use a specific type with the optional `spec:inputs:type` keyword.
@@ -399,6 +462,10 @@ Each rule in the `rules` list can have:
 
 Rules are evaluated in order. The first rule with a matching `if` condition is used.
 The last rule without an `if` condition acts as a fallback when no other rules match.
+
+A rule's `default` value can [reference another input](#reference-another-input-in-a-default-value),
+with the same `$[[ inputs.input-id ]]` syntax as a top-level default. A rule that defines `options`
+cannot reference another input in its `default`, because the `default` must be one of the listed `options`.
 
 For example, to define instance types that vary based on cloud provider and environment:
 
@@ -840,6 +907,10 @@ test-job:
 
 In this example, if `$MY_VAR` is unmasked (exposed in job logs) with a value of `my value`, then the input
 would expand to `test my value`.
+
+`expand_vars` has no effect in a [default value that references another input](#reference-another-input-in-a-default-value),
+for example `default: $[[ inputs.path | expand_vars ]]`. Use `expand_vars` where you use the input instead,
+as in the previous example.
 
 #### `truncate`
 

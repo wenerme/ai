@@ -142,6 +142,11 @@ Example of response
 
 - Support for returning child pipelines with `source` set to `parent_pipeline` [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/39503) in GitLab 17.0.
 - `iids` and `ids` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/637864) in GitLab 19.6.
+- `x-total` and `x-total-pages` headers [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646586) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `disable_pagination_counts_on_pipelines_api`. Disabled by default.
+
+> [!flag]
+> The availability of the pagination headers is controlled by a feature flag.
+> For more information, see the history.
 
 Lists pipelines in a project.
 
@@ -155,6 +160,8 @@ GET /projects/:id/pipelines
 
 Use the `page` and `per_page` [pagination](rest/_index.md#offset-based-pagination) parameters to
 control the pagination of results.
+When the feature flag is enabled, the response does not include the `x-total` and `x-total-pages` headers or the `rel="last"` link.
+To retrieve the next page, use the `x-next-page` header or the `rel="next"` link.
 
 | Attribute        | Type              | Required | Description |
 |------------------|-------------------|----------|-------------|

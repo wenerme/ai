@@ -1,12 +1,12 @@
 ---
 title: "Image Edit Restore mit Comfy Router verwenden"
 description: "bria/image-edit-restore über Comfy Router aufrufen: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt."
-translationSourceHash: dd679ada
+translationSourceHash: a3d5c06f
 translationFrom: development/comfy-router/models/bria/image-edit-restore/code.mdx
 translationBlockHashes:
   "_intro": a1622802
   "Quick start": 3b2a4170
-  "Schema": c66448cf
+  "Schema": 43d1e8cf
   "Examples": d700a89e
 ---
 
@@ -191,7 +191,7 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/bria/image-edit-resto
 </ResponseField>
 
 <ResponseField name="result.structured_prompt" type="string">
-  Der detaillierte strukturierte JSON-Prompt.
+  Der detaillierte strukturierte JSON-Prompt oder null bei einem COMPLETED-Ergebnis, das keinen enthält. Nullable, weil der Schlüssel PRESENT ist und null enthält, anstatt ausgelassen zu werden; live bei bria/image-upscale-exact beobachtet.
 </ResponseField>
 
 <ResponseField name="result.video_url" type="string">

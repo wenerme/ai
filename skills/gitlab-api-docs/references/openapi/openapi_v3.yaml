@@ -134847,8 +134847,10 @@ components:
         password:
           type: string
           description: The password of the new user. If `force_random_password` or
-            `reset_password` is `true`, it takes priority over `password`. At least
-            one of `password`, `reset_password`, `force_random_password` must be provided.
+            `reset_password` is `true`, it takes priority over `password`. Must meet
+            the [password requirements](https://docs.gitlab.com/user/profile/user_passwords/#password-requirements).
+            At least one of `password`, `reset_password`, `force_random_password`
+            must be provided.
           nullable: true
         reset_password:
           type: boolean
@@ -135013,7 +135015,7 @@ components:
           nullable: true
         password:
           type: string
-          description: The password of the user
+          description: The password of the user. Must meet the [password requirements](https://docs.gitlab.com/user/profile/user_passwords/#password-requirements).
           nullable: true
         skip_reconfirmation:
           type: boolean
@@ -138088,8 +138090,8 @@ components:
           nullable: true
         minimum_password_length:
           type: integer
-          description: Indicates whether passwords require a minimum length. Premium
-            and Ultimate only.
+          description: 'Minimum number of characters in a user password. Must be between
+            `8` and `128`. Default: `8`.'
           nullable: true
         mirror_available:
           type: boolean

@@ -282,6 +282,17 @@ For compatibility dates before `2026-12-22`, add `fetch_redirect_error` to opt i
 
 When disabled, constructing a `Request` with `redirect: "error"` throws a `TypeError` immediately, and `fetch(url, { redirect: "error" })` rejects with a `TypeError` before sending any request. Passing a `Request` with `redirect: "error"` over RPC to a Worker that does not have `fetch_redirect_error` enabled also throws a `TypeError` during deserialization.
 
+### UDP ingress
+
+| **Default as of** | 2026-12-16 |
+| --- | --- |
+| **Flag to enable** | `udp_ingress` |
+| **Flag to disable** | `no_udp_ingress` |
+
+This flag lets your Worker receive User Datagram Protocol (UDP) flows in its `connect()` handler. Spectrum groups datagrams from the same client IP address and source port into one flow per `connect()` invocation. Use `socket.protocol` to distinguish UDP sockets (`"udp"`) from TCP sockets (`"tcp"`).
+
+Each chunk on a UDP socket corresponds to one UDP datagram (including empty datagrams). `socket.readable` yields `Uint8Array` chunks, and `socket.writable` accepts `ArrayBuffer` or `ArrayBufferView` values (such as `Uint8Array`).
+
 ### Keep import caches in Python dedicated snapshots
 
 | **Default as of** | 2026-12-10 |
@@ -346,19 +357,6 @@ at wasm://wasm/0543fef2:wasm-function[42]:0x1a2b
 If you parse stack traces, for example in a [Tail Worker](https://developers.cloudflare.com/workers/observability/logs/tail-workers/) or an error-tracking integration, update any patterns that match `wasm://wasm/`.
 
 WebAssembly that your code compiles from bytes, for example with `new WebAssembly.Module(bytes)`, keeps the hash name, as do WebAssembly bindings in Workers that use the service worker syntax.
-
-### UDP ingress
-
-| **Default as of** | 2026-11-26 |
-| --- | --- |
-| **Flag to enable** | `udp_ingress` |
-| **Flag to disable** | `no_udp_ingress` |
-
-This flag lets your Worker receive User Datagram Protocol (UDP) flows in its `connect()` handler. Use `socket.protocol` to distinguish UDP sockets (`"udp"`) from TCP sockets (`"tcp"`).
-
-Each chunk on a UDP socket corresponds to one UDP datagram. `socket.readable` yields `Uint8Array` chunks, and `socket.writable` accepts `ArrayBuffer` or `ArrayBufferView` values (such as `Uint8Array`).
-
-If your Worker uses `experimental` for UDP ingress on an earlier compatibility date, add `udp_ingress` to keep receiving flows.
 
 ### Report Node.js 24 as `process.version`
 

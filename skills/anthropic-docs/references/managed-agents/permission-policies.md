@@ -34,7 +34,7 @@ featureMetadata:
     Claude API: beta
     Amazon Bedrock:
       availability: beta
-      note: On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn't available. See [Permission policy defaults](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
+      note: On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn't available. See [Permission policy defaults](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults).
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -1734,7 +1734,7 @@ Permission policies are in beta on every model.
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 | Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
 
-1. On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
+1. On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults).
 
 ### Required beta headers
 

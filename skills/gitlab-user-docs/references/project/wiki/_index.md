@@ -241,6 +241,7 @@ might not be able to check out the wiki locally afterward.
 - Immersive editor:
   - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231662) in GitLab 19.1 [with a feature flag](../../../administration/feature_flags/_index.md) named `wiki_immersive_editor`. Enabled by default.
   - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/238053) in GitLab 19.2. Feature flags `wiki_immersive_editor` removed.
+- Viewing the other version or discarding your draft after an edit conflict [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/632887) in GitLab 19.7.
 
 Prerequisites:
 
@@ -268,12 +269,26 @@ When you preview a page and scroll, a sticky bar at the top of the page keeps
 Unsaved changes to a wiki page are preserved in local browser storage to prevent accidental data loss.
 If you try to leave the editor with unsaved changes, you must confirm that you want to leave.
 
+If someone else saves the page while you edit it, GitLab does not save your changes, but keeps your draft.
+The editor shows an alert with these options:
+
+- To view their saved page as read-only, select .
+  To return to your draft, select .
+- To delete your draft, select , then confirm.
+
 ### Create a table of contents
 
 - Table of contents in the wiki sidebar [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/281570) in GitLab 17.2.
+- Table of contents toggle [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277380) in GitLab 19.7.
+- Table of contents [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277380) from pages with a single heading in GitLab 19.7.
 
-Wiki pages with headings in their contents automatically display a table of contents
+Wiki pages with two or more headings automatically display a table of contents
 section in the sidebar.
+
+To hide or show the table of contents, in the upper-right corner of the page, select
+ or  ().
+GitLab saves this choice in your browser and applies it to every wiki page.
+On narrow screens, the table of contents is a collapsed  section above the page content, and you cannot hide it.
 
 You can also choose to optionally display a separate table of contents section on the page
 itself. To generate a table of contents from a wiki page's subheadings, use the

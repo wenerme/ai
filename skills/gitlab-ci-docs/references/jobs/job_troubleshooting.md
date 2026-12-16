@@ -209,12 +209,16 @@ If the error persists, inspect the job in the
 
 ## Error: `You are not authorized to run this manual job`
 
-You might get this message with  disabled when trying to run a manual job if:
+You might see this message, with  disabled, when:
 
+- Your account cannot merge to the job's branch, which you need to
+  [run a manual job](job_control.md#run-a-manual-job).
 - The target environment is a [protected environment](../environments/protected_environments.md)
-  and your account is not included in the  list.
-- The setting to [prevent outdated deployment jobs](../environments/deployment_safety.md#prevent-outdated-deployment-jobs)
-  is enabled and running the job would overwrite the latest deployment.
+  and your account is not in the  list.
+
+In GitLab 19.7 and earlier, you also see this message when the
+[prevent outdated deployment jobs](../environments/deployment_safety.md#prevent-outdated-deployment-jobs)
+setting blocks the job. In GitLab 19.8 and later, `A newer deployment has already run.` appears.
 
 ## Job dropped after being stuck or exceeding its timeout
 

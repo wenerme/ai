@@ -35,7 +35,7 @@ console.log(text);
 
 #### cURL
 
-```bash filename="terminal"
+```bash filename="Terminal"
 curl https://ai-gateway.vercel.sh/v1/chat/completions \
   -H "Authorization: Bearer $AI_GATEWAY_API_KEY" \
   -H "Content-Type: application/json" \
@@ -97,6 +97,8 @@ If you're evaluating AI gateways, each of these guides compares Vercel AI Gatewa
 
 ## Choose how to start
 
+Browse [AI Gateway examples](https://vercel.com/docs/ai-gateway/examples) to add semantic search to a Next.js app, compare ad copy with a landing page, or draft release notes from Linear issues.
+
 **Make your first request**: Start with a coding agent, cURL, TypeScript, or Python. [Learn more →](https://vercel.com/docs/ai-gateway/getting-started)
 
 **Build an AI agent with AI SDK**: Follow a step-by-step guide to add streaming, tools, and model fallbacks. [Learn more →](https://vercel.com/kb/guide/ai-gateway-and-ai-sdk)
@@ -129,12 +131,44 @@ Explore [coding agents and chat platforms](https://vercel.com/docs/ai-gateway/co
 
 Use [`vercel docs`](https://vercel.com/docs/cli/docs) to look up AI Gateway provider routing and fallbacks. With [`vercel kb`](https://vercel.com/docs/cli/kb), you can learn how to build an agent with AI Gateway and AI SDK:
 
-```bash filename="terminal"
+**Terminal**
+
+```bash filename="Terminal" language=bash package-manager="pnpm"
+pnpm dlx vercel@latest docs search "AI Gateway routing"
+pnpm dlx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
+
+pnpm dlx vercel@latest kb search "AI Gateway"
+pnpm dlx vercel@latest kb inspect ai-gateway-and-ai-sdk
+```
+
+**Terminal**
+
+```bash filename="Terminal" language=bash package-manager="npm"
 npx vercel@latest docs search "AI Gateway routing"
 npx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
 
 npx vercel@latest kb search "AI Gateway"
 npx vercel@latest kb inspect ai-gateway-and-ai-sdk
+```
+
+**Terminal**
+
+```bash filename="Terminal" language=bash package-manager="yarn"
+yarn dlx vercel@latest docs search "AI Gateway routing"
+yarn dlx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
+
+yarn dlx vercel@latest kb search "AI Gateway"
+yarn dlx vercel@latest kb inspect ai-gateway-and-ai-sdk
+```
+
+**Terminal**
+
+```bash filename="Terminal" language=bash package-manager="bun"
+bunx vercel@latest docs search "AI Gateway routing"
+bunx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
+
+bunx vercel@latest kb search "AI Gateway"
+bunx vercel@latest kb inspect ai-gateway-and-ai-sdk
 ```
 
 You and your coding agent can run these Vercel CLI commands without logging in or linking a project. To read another result as Markdown, pass its URL to the corresponding `inspect` command.

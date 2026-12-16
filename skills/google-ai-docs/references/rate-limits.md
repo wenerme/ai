@@ -1305,7 +1305,8 @@ Unlimited
 </tbody>
 </table>
 
-Gemini Decision 1 doesn't support the [Batch API](/docs/batch-api).
+Gemini Decision 1 doesn't support the [Batch API](/docs/batch-api) or Flex or
+Priority inference.
 
 ## Priority inference rate limits {#priority}
 
@@ -1354,18 +1355,6 @@ Gemini 4 Carbon
 5,000,000
 
 </th>
-</tr>
-<tr>
-<td>
-
-Gemini 4 Argon
-
-</td>
-<td>
-
-5,000,000
-
-</td>
 </tr>
 <tr>
 <td>
@@ -1655,18 +1644,6 @@ Gemini 4 Carbon
 <tr>
 <td>
 
-Gemini 4 Argon
-
-</td>
-<td>
-
-500,000,000
-
-</td>
-</tr>
-<tr>
-<td>
-
 Gemini 4 Neon
 
 </td>
@@ -1948,18 +1925,6 @@ Gemini 4 Carbon
 1,000,000,000
 
 </th>
-</tr>
-<tr>
-<td>
-
-Gemini 4 Argon
-
-</td>
-<td>
-
-1,000,000,000
-
-</td>
 </tr>
 <tr>
 <td>

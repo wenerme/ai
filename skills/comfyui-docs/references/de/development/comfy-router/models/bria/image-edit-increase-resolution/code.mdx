@@ -1,12 +1,12 @@
 ---
 title: "Image Edit Increase Resolution mit Comfy Router verwenden"
 description: "bria/image-edit-increase-resolution über Comfy Router aufrufen: Endpunkt, Aufbau der Anfrage und die Antwort, die Router liefert."
-translationSourceHash: 6dd97417
+translationSourceHash: 54a57989
 translationFrom: development/comfy-router/models/bria/image-edit-increase-resolution/code.mdx
 translationBlockHashes:
   "_intro": b518f657
   "Quick start": d306514f
-  "Schema": 277caf1e
+  "Schema": df951363
   "Examples": af129535
 ---
 
@@ -215,7 +215,7 @@ Generiert aus dem Schema, das Router unter `GET /v2/models/bria/image-edit-incre
 </ResponseField>
 
 <ResponseField name="result.structured_prompt" type="string">
-  Der detaillierte strukturierte JSON-Prompt.
+  Der detaillierte strukturierte JSON-Prompt oder null bei einem Ergebnis mit Status COMPLETED, das keinen enthält. Nullable, weil der Schlüssel vorhanden ist und null trägt, statt weggelassen zu werden; live beobachtet bei bria/image-upscale-exact.
 </ResponseField>
 
 <ResponseField name="result.video_url" type="string">

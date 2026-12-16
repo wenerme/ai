@@ -1269,7 +1269,7 @@ func main() {
 > **Note:**
 > 
 > Preview: This feature is available only to Gemini 4 and Gemini 3 series models,
-> such as `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, `gemini-4-hydrogen`, and `gemini-3.8-flash`.
+> such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, and `gemini-3.8-flash`.
 
 Gemini 4 and Gemini 3 let you combine Structured Outputs with built-in tools, including
 [Grounding with Google Search](/docs/google-search),
@@ -1573,6 +1573,24 @@ These descriptive properties help guide the model:
   by the server. Deduplicate items or check array contents in your application
   code if needed.
 
+### Combining schemas {#combining-schemas}
+
+* **`anyOf`**: Matches at least one subschema in the array (see
+  [Content Moderation](/docs/structured-output#feedback)). Define `anyOf`
+  without a sibling `type` so constrained decoding enforces the union. Make
+  each branch a self-contained schema (for example, `"type": "object"` with
+  its own `properties` and `required`).
+* **`oneOf`**: Behaves like `anyOf`. The API does not enforce mutual
+  exclusivity between branches.
+* **Conditional branches alongside `type` (not enforced)**: The API ignores
+  `anyOf` and `oneOf` on any node that also sets a sibling `type` (such as
+  `"type": "object"` with `properties`). Conditional `required` lists that
+  reference parent `properties` are not enforced during generation. Use a
+  standalone `anyOf` with self-contained object branches, or validate the
+  combination in your application code.
+* **`allOf` (not enforced)**: The API ignores `allOf` during schema
+  compilation and does not enforce it during generation.
+
 ## Structured outputs versus function calling {#vs-function-calling}
 
 | Feature | Primary Use Case |
@@ -1593,6 +1611,11 @@ These descriptive properties help guide the model:
 ## Limitations {#limitations}
 
 * **Schema subset:** Not all JSON Schema features are supported.
+* **Conditional and combining keywords:** The API ignores `allOf` and treats
+  `oneOf` like `anyOf`. It also ignores `anyOf` or `oneOf` placed alongside a
+  sibling `type` (such as `"type": "object"` with `properties`). See
+  [Combining schemas](/docs/structured-output#combining-schemas) for supported
+  union patterns.
 * **Schema complexity:** Very large or deeply nested schemas may be rejected.
 * **Unenforced constraints:** `minLength`, `maxLength`, `minProperties`,
   `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains`

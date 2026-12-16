@@ -505,7 +505,6 @@ overview](/docs/models) page.
 | Model | Grounding with Google Search |
 | --- | :---: |
 | Gemini 4 Carbon | ✔️ |
-| Gemini 4 Argon | ✔️ |
 | Gemini 4 Neon | ✔️ |
 | Gemini 4 Hydrogen | ✔️ |
 | Gemini 3.8 Flash | ✔️ |

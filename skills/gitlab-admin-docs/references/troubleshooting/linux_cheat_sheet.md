@@ -103,9 +103,6 @@ grep -2 search_term <filename>
 # Search on all files in directory (recursively)
 grep -r search_term <directory>
 
-# Grep namespace/project/name of a GitLab repository
-grep 'fullpath' /var/opt/gitlab/git-data/repositories/@hashed/<repo hash>/.git/config
-
 # search through *.gz files is the same except with zgrep
 zgrep search_term <filename>
 
@@ -119,7 +116,7 @@ fgrep -R string_pattern <filename or directory>
 # View command history
 history
 
-# Run last command that started with 'his' (3 letters min)
+# Run last command that started with 'his'
 !his
 
 # Search through command history
@@ -334,7 +331,7 @@ ip address
 # Check local DNS settings
 cat /etc/hosts
 cat /etc/resolv.conf
-systemd-resolve --status
+resolvectl status
 
 # Capture traffic to/from a host
 sudo tcpdump host www.example.com
@@ -373,7 +370,6 @@ rpm -qa | grep <package>
 ## Logs
 
 ```shell
-# Print last lines in log file where 'n'
-# is the number of lines to print
-tail -n /path/to/log/file
+# Print the last <number> lines of a log file
+tail -n <number> /path/to/log/file
 ```

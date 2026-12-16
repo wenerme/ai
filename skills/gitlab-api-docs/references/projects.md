@@ -563,6 +563,7 @@ List projects and project attributes.
 - `automatic_rebase_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/623568) in GitLab 19.4.
 - `dap_powered` value for `reviewer_assignment_strategy` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607677) in GitLab 19.4.
 - `duo_scheduled_automations_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634139) in GitLab 19.6.
+- `X-Total` and `X-Total-Pages` headers [omitted for searches](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280159) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `projects_api_skip_search_count`. Disabled by default.
 
 Lists all projects on the instance accessible to the authenticated user. Unauthenticated requests return only public projects with a limited subset of attributes.
 
@@ -572,6 +573,15 @@ This endpoint supports pagination:
 - Use keyset-based pagination to list more than 50,000 projects.
 
 For more information, see [Pagination](rest/_index.md#pagination).
+
+> [!flag]
+> The availability of this change to the pagination headers is controlled by a feature flag.
+> For more information, see the history.
+
+When the feature flag is enabled and you use the `search` attribute with offset-based pagination, the
+response omits the `X-Total` and `X-Total-Pages` headers, and the `Link` header omits the `rel="last"` link.
+To page through the results, use the `X-Next-Page` and `X-Prev-Page` headers, or the `rel="next"` and
+`rel="prev"` links. These values do not depend on the total count, so the response still returns them.
 
 ```plaintext
 GET /projects
@@ -948,6 +958,7 @@ Example response:
 - `automatic_rebase_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/623568) in GitLab 19.4.
 - `dap_powered` value for `reviewer_assignment_strategy` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607677) in GitLab 19.4.
 - `duo_scheduled_automations_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634139) in GitLab 19.6.
+- `X-Total` and `X-Total-Pages` headers [omitted for searches](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280159) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `projects_api_skip_search_count`. Disabled by default.
 
 Lists all personal projects for a specified user. The following restrictions apply:
 
@@ -961,6 +972,14 @@ This endpoint supports pagination:
 - Use keyset-based pagination to list more than 50,000 projects.
 
 For more information, see [Pagination](rest/_index.md#pagination).
+
+> [!flag]
+> The availability of this change to the pagination headers is controlled by a feature flag.
+> For more information, see the history.
+
+When the feature flag is enabled and you use the `search` attribute with offset-based pagination, the
+response omits the `X-Total` and `X-Total-Pages` headers and the `rel="last"` link. For more information,
+see [List all projects](#list-all-projects).
 
 ```plaintext
 GET /users/:user_id/projects

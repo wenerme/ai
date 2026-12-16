@@ -241,7 +241,7 @@ The following table provides an overview of the DORA metrics' availability in pr
 | `deployment_frequency`    | Group             | Unit in deployment count. Aggregation method is average.  |
 | `lead_time_for_changes`   | Project           | Unit in seconds. Aggregation method is median. |
 | `lead_time_for_changes`   | Group             | Unit in seconds. Aggregation method is median. |
-| `time_to_restore_service` | Project and group | Unit in days. Aggregation method is median. |
+| `time_to_restore_service` | Project and group | Unit in seconds. Aggregation method is median. |
 | `change_failure_rate`     | Project and group | Percentage of deployments. |
 
 ## Data aggregation

@@ -189,10 +189,12 @@ required. For details, see
 
 For Kotlin, Objective-C, Scala, and Swift, `semgrep-sast` also runs, and `gitlab-advanced-sast-ext`
 defers to it for the weaknesses Semgrep already reports, so the same weakness class is not reported
-twice. For Kotlin these are CWE-89, CWE-78, CWE-22, CWE-79, CWE-327, and CWE-295. For Swift
-it is the Keychain accessibility check (CWE-922). Use `GITLAB_ADVANCED_SAST_EXT_DEDUP_LANGUAGES` to
-change or turn off this behavior. For Dart and Rust, `semgrep-sast` does not run, because the SAST
-template does not route `.dart` or `.rs` files to it.
+twice. For Kotlin these are CWE-89, CWE-78, CWE-22, CWE-79, CWE-327, and CWE-295. For Scala these
+are CWE-89, CWE-78, CWE-79, CWE-918, and CWE-601. For Swift these are the Keychain accessibility and
+file protection checks (CWE-922). Except for Swift, Semgrep does not detect every vulnerable call
+for these weaknesses, so neither analyzer reports some of them. Use
+`GITLAB_ADVANCED_SAST_EXT_DEDUP_LANGUAGES` to change or turn off this behavior. For Dart and Rust,
+`semgrep-sast` does not run, because the SAST template does not route `.dart` or `.rs` files to it.
 
 For the other languages on this list, except C/C++, `semgrep-sast` stops scanning their files when
 GitLab Advanced SAST is enabled.
@@ -769,7 +771,7 @@ You can adjust GitLab Advanced SAST behavior using the following variables:
 | `GITLAB_ADVANCED_SAST_CPP_ENABLED`          | `false`                | Enable GitLab Advanced SAST scanning specifically for C and C++ projects.                                                                                                                       |
 | `GITLAB_ADV_SAST_INCR_SCAN`                 | `false`                | Enable [incremental scanning](#incremental-scanning) to cache taint signatures between pipeline runs. |
 | `GITLAB_ADVANCED_SAST_EXT_INCREMENTAL_ENABLED` | `true` | Applies only to the `gitlab-advanced-sast-ext` analyzer (Dart, Kotlin, Objective-C, Rust, Scala, and Swift), which has [incremental scanning](advanced_sast_ext.md#incremental-scanning) enabled by default. Set to `false` to turn it off. Has no effect on repositories without files for those languages. For other languages, use `GITLAB_ADV_SAST_INCR_SCAN` instead. |
-| `GITLAB_ADVANCED_SAST_EXT_DEDUP_LANGUAGES` | `kotlin,scala,swift` | Applies only to the `gitlab-advanced-sast-ext` analyzer. Comma-separated list of beta languages for which the analyzer defers to `semgrep-sast` for the weaknesses Semgrep already reports, so they are not reported twice. For Kotlin: CWE-89, CWE-78, CWE-22, CWE-79, CWE-327, and CWE-295. For Scala: CWE-89, CWE-78, CWE-79, CWE-918, and CWE-601. For Swift: the Keychain accessibility check (CWE-922). Set to an empty value to turn the de-duplication off, for example when benchmarking. |
+| `GITLAB_ADVANCED_SAST_EXT_DEDUP_LANGUAGES` | `go,java,kotlin,python,ruby,scala,swift` | Applies only to the `gitlab-advanced-sast-ext` analyzer. Comma-separated list of languages for which the analyzer defers to `semgrep-sast` for the weaknesses Semgrep already reports, so they are not reported twice. For Kotlin: CWE-89, CWE-78, CWE-22, CWE-79, CWE-327, and CWE-295. For Scala: CWE-89, CWE-78, CWE-79, CWE-918, and CWE-601. For Swift: the Keychain accessibility and file protection checks (CWE-922). For Go, Java, Ruby, and Python: the weaknesses Semgrep already reports, only when `gitlab-advanced-sast` is in `SAST_EXCLUDED_ANALYZERS`. Except for Swift, Semgrep does not detect every vulnerable call for these weaknesses, so neither analyzer reports some of them. Set to an empty value to turn the de-duplication off, for example when benchmarking. |
 | `ADVANCED_SAST_PARTIAL_SCAN`                | `false`                | Enable GitLab Advanced SAST diff-scanning mode by setting to `differential`. For the `gitlab-advanced-sast-ext` analyzer, `differential` turns on incremental scanning instead. For more information, see [diff-based scanning for additional languages](advanced_sast_ext.md#diff-based-scanning). |
 | `GITLAB_ADVANCED_SAST_RULE_TIMEOUT`         | `30`                   | Timeout in seconds per rule per file. When exceeded, that analysis is skipped.                                                                                                                  |
 | `REPORT_UNVERIFIED_VULNS`                   | `false`                | Include unverified findings in scan results. Set to `true`, `1`, or `True` to enable. Applies only to the `gitlab-advanced-sast` job. The `gitlab-advanced-sast-cpp` and `gitlab-advanced-sast-ext` jobs ignore it. |
