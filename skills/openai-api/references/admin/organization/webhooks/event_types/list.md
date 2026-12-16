@@ -24,16 +24,17 @@ Returns webhook event types visible to the authenticated organization.
 
 ```http
 curl https://api.openai.com/v1/organization/webhook_event_types \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
+  "object": "list",
   "data": [
-    "string"
-  ],
-  "object": "list"
+    "safety.warning_issued",
+    "safety.deactivation_issued"
+  ]
 }
 ```

@@ -78,32 +78,32 @@ Content type: `application/json`
 
 ```http
 curl https://api.openai.com/v1/organization/webhook_endpoints \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
-    -d '{
-          "event_types": [
-            "x"
-          ],
-          "name": "x",
-          "url": "url"
-        }'
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Safety warnings",
+    "url": "https://example.com/openai/webhooks",
+    "event_types": [
+      "safety.warning_issued"
+    ]
+  }'
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "created_at": 0,
-  "event_types": [
-    "string"
-  ],
-  "name": "name",
+  "id": "whe_123",
   "object": "webhook_endpoint",
-  "signing_secret": "signing_secret",
-  "signing_secret_hint": "signing_secret_hint",
-  "updated_at": 0,
-  "url": "url"
+  "created_at": 1797379200,
+  "name": "Safety warnings",
+  "url": "https://example.com/openai/webhooks",
+  "event_types": [
+    "safety.warning_issued"
+  ],
+  "signing_secret_hint": "whsec_...abcd",
+  "updated_at": null,
+  "signing_secret": "whsec_example_abcd"
 }
 ```
 
@@ -144,18 +144,17 @@ Deletes a webhook endpoint for the authenticated organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
-    -X DELETE \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+curl -X DELETE "https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "deleted": true,
-  "object": "webhook_endpoint.deleted"
+  "id": "whe_123",
+  "object": "webhook_endpoint.deleted",
+  "deleted": true
 }
 ```
 
@@ -251,31 +250,31 @@ Returns webhook endpoints for the authenticated organization in creation order.
 
 ```http
 curl https://api.openai.com/v1/organization/webhook_endpoints \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
+  "object": "list",
   "data": [
     {
-      "id": "id",
-      "created_at": 0,
-      "event_types": [
-        "string"
-      ],
-      "name": "name",
+      "id": "whe_123",
       "object": "webhook_endpoint",
-      "signing_secret_hint": "signing_secret_hint",
-      "updated_at": 0,
-      "url": "url"
+      "created_at": 1797379200,
+      "name": "Safety warnings",
+      "url": "https://example.com/openai/webhooks",
+      "event_types": [
+        "safety.warning_issued"
+      ],
+      "signing_secret_hint": "whsec_...abcd",
+      "updated_at": null
     }
   ],
-  "first_id": "first_id",
-  "has_more": true,
-  "last_id": "last_id",
-  "object": "list"
+  "first_id": "whe_123",
+  "last_id": "whe_123",
+  "has_more": false
 }
 ```
 
@@ -336,24 +335,24 @@ Retrieves a webhook endpoint for the authenticated organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+curl "https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "created_at": 0,
-  "event_types": [
-    "string"
-  ],
-  "name": "name",
+  "id": "whe_123",
   "object": "webhook_endpoint",
-  "signing_secret_hint": "signing_secret_hint",
-  "updated_at": 0,
-  "url": "url"
+  "created_at": 1797379200,
+  "name": "Safety warnings",
+  "url": "https://example.com/openai/webhooks",
+  "event_types": [
+    "safety.warning_issued"
+  ],
+  "signing_secret_hint": "whsec_...abcd",
+  "updated_at": null
 }
 ```
 
@@ -426,26 +425,27 @@ Content type: `application/json`
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/rotate_secret \
-    -X POST \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+curl "https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/rotate_secret" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"keep_old_secret_active_for_24_hours": true}'
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "created_at": 0,
-  "event_types": [
-    "string"
-  ],
-  "name": "name",
+  "id": "whe_123",
   "object": "webhook_endpoint",
-  "signing_secret": "signing_secret",
-  "signing_secret_hint": "signing_secret_hint",
-  "updated_at": 0,
-  "url": "url"
+  "created_at": 1797379200,
+  "name": "Operations warnings",
+  "url": "https://example.com/openai/webhooks",
+  "event_types": [
+    "safety.warning_issued"
+  ],
+  "signing_secret_hint": "whsec_...wxyz",
+  "updated_at": 1797380100,
+  "signing_secret": "whsec_example_wxyz"
 }
 ```
 
@@ -504,23 +504,21 @@ Content type: `application/json`
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
-    -d '{
-          "event_type": "x"
-        }'
+curl "https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"event_type": "safety.warning_issued"}'
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "event_type": "event_type",
   "object": "webhook_endpoint.test",
-  "status_code": 0,
-  "success": true,
-  "webhook_endpoint_id": "webhook_endpoint_id"
+  "webhook_endpoint_id": "whe_123",
+  "event_type": "safety.warning_issued",
+  "status_code": 204,
+  "success": true
 }
 ```
 
@@ -603,25 +601,26 @@ Content type: `application/json`
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
-    -X POST \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+curl "https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Operations warnings"}'
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "created_at": 0,
-  "event_types": [
-    "string"
-  ],
-  "name": "name",
+  "id": "whe_123",
   "object": "webhook_endpoint",
-  "signing_secret_hint": "signing_secret_hint",
-  "updated_at": 0,
-  "url": "url"
+  "created_at": 1797379200,
+  "name": "Operations warnings",
+  "url": "https://example.com/openai/webhooks",
+  "event_types": [
+    "safety.warning_issued"
+  ],
+  "signing_secret_hint": "whsec_...abcd",
+  "updated_at": 1797379800
 }
 ```
 
@@ -811,16 +810,17 @@ Returns webhook event types visible to the authenticated organization.
 
 ```http
 curl https://api.openai.com/v1/organization/webhook_event_types \
-    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
+  "object": "list",
   "data": [
-    "string"
-  ],
-  "object": "list"
+    "safety.warning_issued",
+    "safety.deactivation_issued"
+  ]
 }
 ```

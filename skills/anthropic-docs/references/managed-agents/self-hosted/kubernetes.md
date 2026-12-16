@@ -84,13 +84,16 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     ENCRYPTION_KEY=$(openssl rand -base64 32)
     kubectl create namespace cma-server
     kubectl label namespace cma-server pod-security.kubernetes.io/enforce=restricted pod-security.kubernetes.io/enforce-version=latest
-    kubectl -n cma-server create secret generic cma-server-db \
-      --from-literal=PGPASSWORD="$PG_PASSWORD"
-    kubectl -n cma-server create secret generic cma-server-keys \
-      --from-literal=CMA_SERVER__API_KEY="$(openssl rand -hex 32)" \
-      --from-literal=CMA_STORE__CREDENTIALS_ENCRYPTION_KEY="$ENCRYPTION_KEY"
-    kubectl -n cma-server create secret generic cma-server-upstream \
-      --from-literal=ANTHROPIC_API_KEY="$UPSTREAM_KEY"
+    kubectl -n cma-server create secret generic cma-server-db --from-env-file=/dev/stdin <<EOF
+    PGPASSWORD=$PG_PASSWORD
+    EOF
+    kubectl -n cma-server create secret generic cma-server-keys --from-env-file=/dev/stdin <<EOF
+    CMA_SERVER__API_KEY=$(openssl rand -hex 32)
+    CMA_STORE__CREDENTIALS_ENCRYPTION_KEY=$ENCRYPTION_KEY
+    EOF
+    kubectl -n cma-server create secret generic cma-server-upstream --from-env-file=/dev/stdin <<EOF
+    ANTHROPIC_API_KEY=$UPSTREAM_KEY
+    EOF
     ```
 
     Print the encryption key with `echo "$ENCRYPTION_KEY"`, and keep a copy outside the cluster. The server uses this key to encrypt the credentials that it stores, and a restored database needs it. Then delete `secrets.env`. The `cma-server-db` Secret keeps the database password.
@@ -119,13 +122,14 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     image:
       registry: us-docker.pkg.dev/my-project/cma   # REGISTRY in the build commands
     database:
-      url: host=10.20.0.5 port=5432 user=cma_server dbname=cma_server sslmode=require   # your database's address
+      # If the database doesn't store passwords as SCRAM, leave out require_auth.
+      url: host=10.20.0.5 port=5432 user=cma_server dbname=cma_server sslmode=require require_auth=scram-sha-256   # your database's address
     environments:
       - name: default
         namespace: cma
     ```
 
-    Then install the chart:
+    Then, install the chart:
 
     ```bash
     helm install cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
@@ -169,7 +173,7 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     * **Cloud DNS for GKE, which Autopilot clusters use:** `gke: {dns: cloudDns}`
     * **NodeLocal DNSCache:** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. To print the address, run `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`.
 
-    Then install the chart:
+    Then, install the chart:
 
     ```bash
     helm install cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
@@ -179,7 +183,7 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
 
 ## Run a session
 
-These steps use a new install’s names. If your server values file has `earlierNames: true`, find the names to use instead in [Kubernetes: the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names).
+These steps use a new install’s names. If your server values file has `earlierNames: true`, find the names to use instead in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
 <Steps>
   <Step title="Forward the server’s port">
@@ -214,7 +218,7 @@ These steps use a new install’s names. If your server values file has `earlier
 
 The server speaks plain HTTP on port 8400, and requests from your applications carry the server API key. Before clients outside the cluster connect, put a load balancer or ingress that terminates TLS in front of the `cma-server` Service. It must:
 
-* Pass request paths through unchanged.
+* Pass request paths and headers through unchanged.
 * Accept request bodies up to 32 MiB.
 * Pass responses through unbuffered.
 * Set a default read timeout of 2 minutes. For Git requests, set a read timeout of 10 minutes for paths matching `^/cma-[a-z]+/git/`.
@@ -258,16 +262,20 @@ The folder `kubernetes/chart/examples/` in the archive has a complete values fil
 
 ## Free a session’s volume
 
-By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files.
+By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files. If an error ends a session, the dispatcher usually deletes that session’s volume within about 5 minutes.
+
+With `dispatcher.retentionDays` set, the dispatcher can delete a volume once its session’s sandbox has been stopped for that many days. The session’s next sandbox then starts without the session’s files in `/workspace`, apart from new clones of its repositories. The dispatcher can keep a volume longer, so archive a session whose files must go.
 
 | To free | Do this |
 | ----- | ----- |
 | One session’s volume | Archive the session after its turn ends. The dispatcher usually deletes the volume within about 5 minutes. |
-| The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. The dispatcher then deletes a volume once its session has been idle for that many days, and the session’s next message starts with an empty `/workspace`. The chart’s default, `0`, keeps every volume. |
+| The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. Days that a sandbox was stopped before you set the value also count, so deletion can start within about 5 minutes after you apply it. The chart’s default, `0`, turns this off. |
+
+Deleting a session also frees its volume, usually within 20 minutes. The dispatcher frees no volumes while it can’t reach your server or while the server refuses its environment key.
+
+Some earlier releases keep the [volumes of deleted sessions](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes). Upgrading from one of them permanently deletes those volumes, so first copy out any files that you need.
 
 The commands in this section are for GKE. On another cluster, use `sandboxclaims` in place of `sandboxes`.
-
-Deleting a session might not free its volume, so archive the session first. Delete it only after `kubectl -n cma get sandboxes -l anthropic.com/session-id=<session-id>` lists nothing. An upgrade can delete the volumes of deleted sessions, as [Kubernetes: the volumes of deleted sessions](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deleted-sessions-volumes) says.
 
 If you deleted a session without archiving it and its volume stays, free the volume yourself:
 

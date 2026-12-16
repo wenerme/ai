@@ -37,13 +37,13 @@ curl https://api.openai.com/v1/chatkit/threads/$THREAD_ID \
     -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "deleted": true,
-  "object": "chatkit.thread.deleted"
+  "id": "cthr_123",
+  "object": "chatkit.thread.deleted",
+  "deleted": true
 }
 ```
 
