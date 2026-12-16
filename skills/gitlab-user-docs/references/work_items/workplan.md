@@ -165,6 +165,9 @@ To generate a workplan with GitLab Duo:
 
 1. On the work item, in the Implementation widget, select .
 1. If GitLab Duo asks questions, answer them in the comment threads on the work item.
+   If the decision log is available, GitLab Duo updates the work item
+   description with your first answer to each question, unless the thread is internal.
+   To see what an answer changed, on the question, select .
    Then, in the Implementation widget, select .
 
 GitLab Duo writes the workplan to the Implementation widget, and the status changes to
@@ -241,6 +244,9 @@ To regenerate a workplan:
      Then, in the panel, select  () > .
 1. In the confirmation dialog, select .
 1. If GitLab Duo asks questions, answer them in the comment threads on the work item.
+   If the decision log is available, GitLab Duo updates the work item
+   description with your first answer to each question, unless the thread is internal.
+   To see what an answer changed, on the question, select .
    Then, in the Implementation widget, select .
 
 GitLab Duo replaces the existing workplan, including any edits, with the new version.

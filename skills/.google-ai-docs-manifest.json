@@ -74,8 +74,8 @@
   "google-ai-docs/thinking.md": {
     "url": "https://ai.google.dev/gemini-api/docs/thinking",
     "skill": "google-ai-docs",
-    "size": 37397,
-    "updatedAt": "2026-12-15T07:44:23.924Z"
+    "size": 37268,
+    "updatedAt": "2026-12-16T11:49:07.661Z"
   },
   "google-ai-docs/text-generation.md": {
     "url": "https://ai.google.dev/gemini-api/docs/text-generation",
@@ -110,14 +110,14 @@
   "google-ai-docs/structured-output.md": {
     "url": "https://ai.google.dev/gemini-api/docs/structured-output",
     "skill": "google-ai-docs",
-    "size": 57857,
-    "updatedAt": "2026-12-16T04:57:24.866Z"
+    "size": 59175,
+    "updatedAt": "2026-12-16T11:49:11.721Z"
   },
   "google-ai-docs/function-calling.md": {
     "url": "https://ai.google.dev/gemini-api/docs/function-calling",
     "skill": "google-ai-docs",
-    "size": 131061,
-    "updatedAt": "2026-12-15T07:44:30.175Z"
+    "size": 131717,
+    "updatedAt": "2026-12-16T11:49:12.362Z"
   },
   "google-ai-docs/code-execution.md": {
     "url": "https://ai.google.dev/gemini-api/docs/code-execution",
@@ -128,20 +128,20 @@
   "google-ai-docs/grounding.md": {
     "url": "https://ai.google.dev/gemini-api/docs/grounding",
     "skill": "google-ai-docs",
-    "size": 19282,
-    "updatedAt": "2026-12-15T07:44:32.892Z"
+    "size": 19258,
+    "updatedAt": "2026-12-16T11:49:14.092Z"
   },
   "google-ai-docs/caching.md": {
     "url": "https://ai.google.dev/gemini-api/docs/caching",
     "skill": "google-ai-docs",
-    "size": 47786,
-    "updatedAt": "2026-12-15T07:44:33.593Z"
+    "size": 47715,
+    "updatedAt": "2026-12-16T11:49:14.671Z"
   },
   "google-ai-docs/long-context.md": {
     "url": "https://ai.google.dev/gemini-api/docs/long-context",
     "skill": "google-ai-docs",
-    "size": 16354,
-    "updatedAt": "2026-12-15T07:44:34.966Z"
+    "size": 16336,
+    "updatedAt": "2026-12-16T11:49:16.131Z"
   },
   "google-ai-docs/prompting-strategies.md": {
     "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
@@ -158,14 +158,14 @@
   "google-ai-docs/pricing.md": {
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
     "skill": "google-ai-docs",
-    "size": 118000,
-    "updatedAt": "2026-12-16T04:57:32.909Z"
+    "size": 113034,
+    "updatedAt": "2026-12-16T11:49:21.304Z"
   },
   "google-ai-docs/rate-limits.md": {
     "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
     "skill": "google-ai-docs",
-    "size": 21570,
-    "updatedAt": "2026-12-16T04:57:35.551Z"
+    "size": 21408,
+    "updatedAt": "2026-12-16T11:49:23.834Z"
   },
   "google-ai-docs/openai.md": {
     "url": "https://ai.google.dev/gemini-api/docs/openai",

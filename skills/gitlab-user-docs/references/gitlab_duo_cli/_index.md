@@ -12,7 +12,9 @@ Command-line interface tool that brings the GitLab Duo Agent Platform to your te
 
 - Introduced as [experiment](../../policy/development_stages_support.md#experiment) in GitLab 18.9.
 - [Added](https://gitlab.com/gitlab-org/cli/-/merge_requests/2838) to the GitLab CLI as an experiment in `glab` 1.87.0, during the GitLab 18.9 release.
+- [Moved](https://gitlab.com/groups/gitlab-org/-/work_items/20165) from GitLab Premium to GitLab Free with GitLab Credits in GitLab 18.10 for GitLab.com.
 - [Changed](https://gitlab.com/groups/gitlab-org/-/work_items/19716) from experiment to beta in GitLab 18.11.
+- [Moved](https://gitlab.com/groups/gitlab-org/-/work_items/20165) from GitLab Premium to GitLab Free with GitLab Credits in GitLab 19.0 for GitLab Self-Managed.
 - [Generally available](https://gitlab.com/groups/gitlab-org/-/work_items/19717) as GitLab Duo CLI 9.0.0 in GitLab 19.2.
 
 The GitLab Duo CLI is a command-line interface tool that brings the GitLab Duo Agent Platform

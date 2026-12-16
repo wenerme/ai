@@ -83,7 +83,8 @@ When an older deployment job starts, it fails and is labeled:
   when viewing the completed job.
 
 When an older deployment job is manual, the  () button is disabled with a message
-`This deployment job does not run automatically and must be started manually, but it's older than the latest deployment, and therefore can't run.`.
+`A newer deployment has already run.`. The job page shows
+`This deployment job must be started manually, but it cannot run because it is older than the latest deployment.`.
 
 Job age is determined by the job start time, not the commit time, so a newer commit might be prevented in some circumstances.
 For example, pipeline A (older commit) and pipeline B (newer commit) both have manual deployment jobs. If you start pipeline A's

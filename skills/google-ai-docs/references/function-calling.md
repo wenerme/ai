@@ -4083,6 +4083,15 @@ Then the model will make two calls in the same step: the `update()` call that re
 ## Notes and limitations {#limitations}
 
 * Only a [subset of the OpenAPI schema](/api-reference/generate-content#Resource:Tool) is supported.
+* **Conditional `anyOf` and `oneOf` parameter schemas:** Top-level function
+  `parameters` must use `"type": "object"` and cannot be a top-level `anyOf`
+  union. When you combine `"type": "object"` and `properties` with a sibling
+  `anyOf` or `oneOf`, the API ignores the union branches during generation. To
+  enforce conditional object schemas, place a standalone `anyOf` with
+  self-contained object branches inside a nested parameter property. You can
+  also split mutually exclusive actions into separate functions or validate the
+  arguments in your application code. See
+  [Combining schemas](/docs/structured-output#combining-schemas) for details.
 * For `any` mode, very large or deeply nested schemas may be rejected.
 * Supported parameter types in Python are limited.
 

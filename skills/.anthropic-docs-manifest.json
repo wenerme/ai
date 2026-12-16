@@ -716,8 +716,8 @@
   "anthropic-docs/managed-agents/permission-policies.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies",
     "skill": "anthropic-docs",
-    "size": 64609,
-    "updatedAt": "2026-12-16T07:04:29.722Z"
+    "size": 64583,
+    "updatedAt": "2026-12-16T11:40:51.112Z"
   },
   "anthropic-docs/managed-agents/skills.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/skills",
@@ -952,6 +952,12 @@
     "skill": "anthropic-docs",
     "size": 12295,
     "updatedAt": "2026-12-16T07:04:47.046Z"
+  },
+  "anthropic-docs/managed-agents/self-hosted/sandbox-files.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files",
+    "skill": "anthropic-docs",
+    "size": 3595,
+    "updatedAt": "2026-12-16T11:41:04.049Z"
   },
   "anthropic-docs/managed-agents/self-hosted-data-and-access.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access",

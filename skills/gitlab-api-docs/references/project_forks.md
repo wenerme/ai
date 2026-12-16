@@ -41,7 +41,17 @@ POST /projects/:id/fork
 
 ## List all forks of a project
 
+- `X-Total` and `X-Total-Pages` headers [omitted for searches](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280159) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `projects_api_skip_search_count`. Disabled by default.
+
 List all forks of the specified project. Only returns forks that are accessible to you.
+
+> [!flag]
+> The availability of this change to the pagination headers is controlled by a feature flag.
+> For more information, see the history.
+
+When the feature flag is enabled and you use the `search` attribute with offset-based pagination, the
+response omits the `X-Total` and `X-Total-Pages` headers and the `rel="last"` link. For more information,
+see [List all projects](projects.md#list-all-projects).
 
 ```plaintext
 GET /projects/:id/forks

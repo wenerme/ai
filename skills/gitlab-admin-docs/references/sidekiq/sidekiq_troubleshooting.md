@@ -71,7 +71,7 @@ Gather data on the state of the Sidekiq workers with the following Ruby script.
 1. Create the script:
 
    ```shell
-   cat > /var/opt/gitlab/sidekiqcheck.rb <<EOF
+   sudo tee /var/opt/gitlab/sidekiqcheck.rb > /dev/null <<EOF
    require 'sidekiq/monitor'
    Sidekiq::Monitor::Status.new.display('overview')
    Sidekiq::Monitor::Status.new.display('processes'); nil
@@ -102,7 +102,7 @@ Gather data on the state of the Sidekiq workers with the following Ruby script.
    - Run this in a cron job every five minutes. Write the files to a location with enough space: allow for at least 500 KB per file.
 
      ```shell
-     cat > /etc/cron.d/sidekiqcheck <<EOF
+     sudo tee /etc/cron.d/sidekiqcheck > /dev/null <<'EOF'
      */5 * * * *  root  /opt/gitlab/bin/gitlab-rails runner /var/opt/gitlab/sidekiqcheck.rb > /tmp/sidekiqcheck_$(date '+\%Y\%m\%d-\%H:\%M').out 2>&1
      EOF
      ```

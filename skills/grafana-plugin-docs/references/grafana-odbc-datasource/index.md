@@ -1,6 +1,6 @@
 ---
 title: "Sqlyze data source for Grafana | Grafana Plugins documentation"
-description: "Grafana Sqlyze Data source This plugin is not yet supported in Grafana Cloud. The Grafana Sqlyze Data Source plugin is a versatile plugin that allows you to connect to hundreds of data sources using a single query language: SQL. Whether your data resides in traditional SQL databases, NoSQL databases, or other non-SQL data sources, this plugin enables you to query them all with SQL."
+description: "Grafana Sqlyze Data source This plugin is not yet supported in Grafana Cloud."
 ---
 
 > For a curated documentation index, see [llms.txt](/llms.txt). For the complete documentation index, see [llms-full.txt](/llms-full.txt).

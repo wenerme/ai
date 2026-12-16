@@ -230,7 +230,7 @@ To stop `systemd` from cleaning the Pages related content:
 1. Tell `tmpfiles.d` to not remove the Pages `/tmp` directory:
 
    ```shell
-   echo 'x /tmp/gitlab-pages-*' >> /etc/tmpfiles.d/gitlab-pages-jail.conf
+   echo 'x /tmp/gitlab-pages-*' | sudo tee -a /etc/tmpfiles.d/gitlab-pages-jail.conf
    ```
 
 1. Restart GitLab Pages:

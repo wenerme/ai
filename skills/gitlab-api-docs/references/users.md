@@ -707,7 +707,7 @@ Supported attributes:
 | `username`                           | Yes      | The username of the user    |
 | `name`                               | Yes      | The name of the user        |
 | `email`                              | Yes      | The email of the user       |
-| `password`                           | Conditionally | The password for the user. Required if `force_random_password` or `reset_password` are not defined. If either `force_random_password` or `reset_password` are defined, those settings take priority. |
+| `password`                           | Conditionally | The password for the user. Required if `force_random_password` or `reset_password` are not defined. If either `force_random_password` or `reset_password` are defined, those settings take priority. Must meet the [password requirements](../user/profile/user_passwords.md#password-requirements). |
 | `admin`                              | No       | User is an administrator. Valid values are `true` or `false`. Defaults to false. |
 | `auditor`                            | No       | User is an auditor. Valid values are `true` or `false`. Defaults to false. Premium and Ultimate only. |
 | `avatar`                             | No       | Image file for user's avatar |
@@ -779,7 +779,7 @@ Supported attributes:
 | `name`                               | No       | The name of the user |
 | `note`                               | No       | Administration notes for this user |
 | `organization`                       | No       | Organization name |
-| `password`                           | No       | The password for the user |
+| `password`                           | No       | The password for the user. Must meet the [password requirements](../user/profile/user_passwords.md#password-requirements). |
 | `private_profile`                    | No       | User's profile is private - true or false. |
 | `projects_limit`                     | No       | Limit projects each user can create |
 | `pronouns`                           | No       | Pronouns    |

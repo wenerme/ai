@@ -710,3 +710,51 @@ To enable the use of runner registration token in project and groups:
 1. In the left sidebar, select  > .
 1. Expand .
 1. Turn on the  toggle.
+
+## Runner data in the GraphQL API
+
+Your access determines which runners and fields the [GraphQL API](../../api/graphql/reference/objects.md#cirunner)
+returns.
+
+To view a runner, you must be an authenticated user with the following access:
+
+| Runner type | Required access |
+|-------------|-----------------|
+| Instance    | None. Any authenticated user can view an instance runner, for example, by its ID or from a job. |
+| Group       | The Security Manager, Maintainer, or Owner role for the group, or the Maintainer or Owner role for one of its projects that uses group runners. |
+| Project     | The Security Manager, Maintainer, or Owner role for a project the runner is assigned to. |
+
+Administrators, [auditors](../../administration/auditor_users.md), and users with a
+[custom admin role](../../user/custom_roles/_index.md) that includes `read_admin_cicd`
+can view all runners.
+Users with a custom member role that includes `read_runners` can view group and project runners,
+and the jobs of group runners.
+
+To list runners, you must have access to the field you query:
+
+| Field | Requirement |
+|-------|-------------|
+| `CurrentUser.runners` | None. Includes project runners for projects where you have the Maintainer or Owner role. Includes group runners for groups where you are a direct member with the Owner role, and for their subgroups. This field is an [experiment](../../policy/development_stages_support.md#experiment). |
+| `Query.runners` | Administrator access, or a custom admin role that includes `read_admin_cicd`. Other users get an error. |
+| `Group.runners` | The Security Manager, Maintainer, or Owner role for the group. With the `ALL_AVAILABLE` membership filter, the list includes instance runners when they are enabled for the group. |
+| `Project.runners` | The Security Manager, Maintainer, or Owner role for the project. The list includes instance runners when they are enabled for the project. |
+
+Administrators and auditors can also use `Group.runners` and `Project.runners` for any group or project.
+Users with a custom member role that includes `read_runners` can use these fields
+for the group or project the role applies to.
+
+Some `CiRunner` fields have additional requirements:
+
+| Field | Requirement |
+|-------|-------------|
+| `adminUrl` | Administrator access, or a custom admin role that includes `read_admin_cicd`. |
+| `editAdminUrl` | Administrator access. |
+| `registerAdminUrl` | Administrator access. Returned only before the runner is registered, and less than one hour after the runner is created. |
+| `ephemeralAuthenticationToken`, `ephemeralRegisterUrl` | Only the user who created the runner. Returned only before the runner is registered, and less than one hour after the runner is created. |
+| `jobs` | For a project runner, the Maintainer or Owner role for a project the runner is assigned to. For a group runner, the Security Manager, Maintainer, or Owner role for the group. Administrators, auditors, and users with a custom admin role that includes `read_admin_cicd` can view the jobs of all runners. |
+| `maintenanceNote`, `maintenanceNoteHtml` | For a project runner, the Maintainer or Owner role for a project the runner is assigned to. For a group runner, the Owner role for the group. Administrators can view the notes of all runners. |
+| `tokenExpiresAt`, `tokenRotationDeadline` | For an instance runner, administrator access. For a group or project runner, access to view the runner. |
+
+Users with a custom member role that includes `admin_runners` can also view the `jobs`,
+`maintenanceNote`, and `maintenanceNoteHtml` fields.
+For more information, see the [custom role permissions](../../user/custom_roles/abilities.md#runner).

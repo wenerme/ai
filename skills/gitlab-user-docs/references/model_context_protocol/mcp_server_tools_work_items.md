@@ -21,11 +21,15 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - [Removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/633053) the `mr_page_size` and `mr_pagination_cursor` parameters in favor of `related_merge_requests_first` and `related_merge_requests_after` in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547) to return work item details in a `features` object instead of a `widgets` list in GitLab 19.7.
 - Agent plan `content` [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/633796) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
+- `lockVersion` response field [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643901) in GitLab 19.8.
 
 Retrieves a single work item (issue, epic, task, incident, objective, or key result) with its
 type, dates, assignees, labels, milestone, and parent. Optionally includes its notes, its
 discussions, or the merge requests related to it. Features the work item type does not support
 are `null`.
+
+Pass the returned `lockVersion` as `lock_version` to [`save_work_item`](#save_work_item)
+to guard edits to the title or description.
 
 | Parameter                       | Type    | Required | Description |
 |---------------------------------|---------|----------|-------------|
@@ -219,6 +223,7 @@ Example:
 - `clear_weight` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279211) to return an error when used with `weight` in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/642455) to report success when a write
   succeeds but the result cannot be read in GitLab 19.7.
+- `lock_version` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643901) in GitLab 19.8.
 
 Creates or updates a GitLab work item, such as an issue, task, or epic. Omit `work_item_iid`
 to create a new work item. Provide `work_item_iid` or a work item URL to update an existing
@@ -229,12 +234,17 @@ If a fine-grained token can create or update a work item but cannot read the res
 the tool reports success and lists the missing read permissions.
 Do not repeat a successful create call because it creates another work item.
 
+If a guarded edit conflicts, read the work item again and reapply the edit using the new version.
+For guarded edits, send state and label changes in separate calls.
+Those changes can take effect even if the title or description edit returns a conflict.
+
 | Parameter          | Type              | Required | Description |
 |--------------------|-------------------|----------|-------------|
 | `url`              | string            | No       | GitLab URL for the project, group, or work item. Provide exactly one of `url`, `project_id`, or `group_id`. |
 | `group_id`         | string            | No       | ID or path of the group. Required if `url` and `project_id` are missing. |
 | `project_id`       | string            | No       | ID or path of the project. Required if `url` and `group_id` are missing. |
 | `work_item_iid`    | integer           | No       | Positive internal ID of the work item to update. Omit to create a new work item. |
+| `lock_version`     | integer           | No       | Update only. Version returned by `get_work_item`. Use a value from 0 to 2,147,483,647. |
 | `title`            | string            | No       | Title of the work item. Required when creating a work item. |
 | `type_name`        | string            | No       | Work item type name, for example `Issue`, `Task`, or `Epic`. Required when creating a work item. Valid types depend on the namespace and license. |
 | `description`      | string            | No       | Description in GitLab Flavored Markdown. Maximum 1,048,576 characters. |

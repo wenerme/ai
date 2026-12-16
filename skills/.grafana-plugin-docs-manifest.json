@@ -946,8 +946,8 @@
   },
   "grafana-helloworld-datasource/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-helloworld-datasource/latest.md",
-    "size": 880,
-    "updatedAt": "2026-10-28T00:53:41.452Z"
+    "size": 786,
+    "updatedAt": "2026-12-16T11:51:14.177Z"
   },
   "grafana-honeycomb-datasource/alerting.md": {
     "url": "https://grafana.com/docs/plugins/grafana-honeycomb-datasource/latest/alerting.md",
@@ -1466,8 +1466,8 @@
   },
   "grafana-odbc-datasource/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-odbc-datasource/latest.md",
-    "size": 12473,
-    "updatedAt": "2026-11-24T20:50:27.121Z"
+    "size": 12166,
+    "updatedAt": "2026-12-16T11:51:30.137Z"
   },
   "grafana-opcua-datasource/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-opcua-datasource.md",

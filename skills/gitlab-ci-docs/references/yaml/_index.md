@@ -1044,6 +1044,8 @@ In this example:
 
 **Additional details**:
 
+- A default value can [reference another input](../inputs/_index.md#reference-another-input-in-a-default-value)
+  with the `$[[ inputs.input-id ]]` interpolation format.
 - The pipeline fails with a validation error when the input:
   - Uses both `default` and [`options`](#specinputsoptions), but the default value
     is not one of the listed options.
@@ -1203,6 +1205,8 @@ are available.
 - Fallback rules must define `options` with at least one value.
 - All rules with `options` must also define a `default` value that exists in the `options` list.
 - You cannot use both `rules` and top-level `options` or `default` for the same input.
+- A rule's `default` value can [reference another input](../inputs/_index.md#reference-another-input-in-a-default-value),
+  unless the rule defines `options`.
 
 **Related topics**:
 
