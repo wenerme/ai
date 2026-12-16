@@ -5,7 +5,7 @@ description: "Browse TensorX model IDs, capabilities, context windows, and prici
 
 # [TensorX logo]TensorX
 
-Access 27 TensorX models through Mastra's model router. Authentication is handled automatically using the `TENSORX_API_KEY` environment variable.
+Access 28 TensorX models through Mastra's model router. Authentication is handled automatically using the `TENSORX_API_KEY` environment variable.
 
 Learn more in the [TensorX documentation](https://docs.tensorx.ai/).
 
@@ -86,6 +86,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 384000,
     "inputCost": 0.5,
     "outputCost": 1.5
+  },
+  {
+    "model": "tensorx/deepseek/deepseek-v4.1-flash-1214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 64000,
+    "inputCost": 0.33,
+    "outputCost": 1.32
   },
   {
     "model": "tensorx/minimax/minimax-m3",

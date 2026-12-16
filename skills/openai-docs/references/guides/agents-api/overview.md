@@ -20,9 +20,7 @@ Check [token usage and prompt caching](https://developers.openai.com/api/docs/gu
 
 ## Try an example
 
-Try these complete examples:
-
-- [Create and run a directory-tree script](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#1-run-a-task) in an OpenAI-hosted sandbox.
+- [Create and run a directory-tree script](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#run-a-script-in-a-sandbox) in an OpenAI-hosted sandbox.
 - [Compare release notes with subagents](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md#example-compare-release-notes) and combine their findings into one answer.
 
 Explore complete applications:
@@ -44,9 +42,9 @@ The Agents API is built around four main concepts:
 
 ### A session from start to finish
 
-Start with an OpenAI-hosted sandbox in the [quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md):
+[See an example of running a script in an OpenAI-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#run-a-script-in-a-sandbox).
 
-1. **Create a session.** Configure the agent; OpenAI provisions its environment.
+1. **Create a session.** Choose the model, instructions, tools, and environment.
 2. **Give it a task.** User input starts a turn of work once the environment is ready.
 3. **Follow progress.** Stream output or use webhooks to learn when the agent finishes or needs input.
 4. **Continue or steer.** Send another task to the same session, or guide the agent during its current turn.
@@ -354,14 +352,8 @@ For a runtime comparison, see the [Agents overview](https://developers.openai.co
 For the AWS service built on the Agents API, see
 [Bedrock Managed Agents](https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents.md).
 
-The Agents API retains session state so you can continue work across turns without
-  rebuilding the conversation context. You can delete sessions and published
-  artifacts when you no longer need them.
-  If data retention is a concern, use
-  [limited retention](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#limit-session-retention)
-  to automatically expire sessions after a period of inactivity.
-  The Agents API currently supports data residency only in the United States and
-  does not support Zero Data Retention (ZDR). Choosing a self-hosted sandbox does
-  not make the Agents API ZDR-eligible. See [Data controls
-  in the OpenAI platform](https://developers.openai.com/api/docs/guides/your-data.md#storage-requirements-and-retention-controls-per-endpoint)
-  for details on data residency and retention.
+## Data retention and residency
+
+You can delete sessions and published artifacts when you no longer need them. Use [limited retention](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#limit-session-retention) to expire sessions automatically after a period of inactivity.
+
+The Agents API currently supports data residency only in the United States and does not support Zero Data Retention (ZDR). Choosing a self-hosted sandbox does not make the Agents API ZDR-eligible. See [Data controls in the OpenAI platform](https://developers.openai.com/api/docs/guides/your-data.md#storage-requirements-and-retention-controls-per-endpoint) for details on data residency and retention.

@@ -1,16 +1,21 @@
 ---
 title: Claude Platform OAuth
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview
-description: Where to start with Claude Platform OAuth and Linked billing, and how a customer's approval reaches your back end.
+description: Let your users sign in or pay for usage with their Claude account.
 ---
 
 <Warning>
   Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 </Warning>
 
-Claude Platform OAuth is how a customer approves your product to use their Claude organization. It powers [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing), which lets your customers pay for the Claude usage in your product through their own Claude organization.
+If your users already use Claude, you might want them to sign up without a new password or to pay for usage through their own organization. With Claude Platform OAuth, people use their Claude account to approve what your product asks for. It powers features such as these:
+
+* [Signing in with Claude](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude) lets your users sign up for and log in to your product with their Claude account.
+* [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) lets your customers pay for the Claude usage in your product through their own Claude organization.
 
 To call Claude for your own product with your organization’s credentials, you don’t need an OAuth app: see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication).
+
+The rest of this page, up to [Choose your path](https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview#choose-your-path), uses Linked billing to explain OAuth apps. For the sign-in flow, see [How signing in with Claude works](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude#how-it-works).
 
 To offer Linked billing, you need an OAuth app and an [identity provider](https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview#no-client-secret) that issues tokens to your back end. Your customers need a Claude organization that pays Anthropic directly: see [Eligible customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#eligible-customers).
 
@@ -38,7 +43,9 @@ Your back end can authenticate its requests to `auth.claude.com` with a token fr
 
 ## Choose your path
 
-Start with the task you have now. To build an integration, [set up your app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app), [link and bill a test customer](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer), and then [test and publish your app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish). Until your app is live, only its test users can link it, so first [add your test customer’s approver](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#add-test-users).
+Start with the task you have now. To build a Linked billing integration, [set up your app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app), [link and bill a test customer](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer), and then [test and publish your app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish). Until your app is live, only its test users can link it, so first [add your test customer’s approver](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#add-test-users).
+
+To support signing in with Claude, [set up your app for sign-in](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup), and then let people [sign up from your connector](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector) or [sign in from your product](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-flow). To open the app to any Claude user, [publish it for review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup#publish-the-app).
 
 <CardGroup cols={2}>
   <Card title="Linked billing" icon="coins" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing">
@@ -63,5 +70,13 @@ Start with the task you have now. To build an integration, [set up your app](htt
 
   <Card title="OAuth endpoints and parameters" icon="book" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/endpoints-and-parameters">
     Look up an exact endpoint, parameter, scope, OAuth token field, or error
+  </Card>
+
+  <Card title="Let people sign in with Claude" icon="fingerprint" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude">
+    Decide whether sign-in with a Claude account fits your product
+  </Card>
+
+  <Card title="Add Claude as a sign-in option for your connector" icon="link" href="https://claude.com/docs/connectors/building/sign-in-with-claude">
+    For connector developers: the benefits, the requirements, and what your users see
   </Card>
 </CardGroup>

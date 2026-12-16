@@ -64,7 +64,7 @@ Middleware runs on each attempt to send a request, so each of the SDK’s automa
 
 You can write each middleware as a function. The function’s parameters include the outgoing request and the next handler. The next handler is the next middleware. For the last middleware, the next handler sends the request with the HTTP client.
 
-Call `call_next(request)` (typescript: `next(request)`; csharp: `next(request, cancellationToken)`; go: `next(req)`; java: `nextClient.execute(request, requestOptions)`; php: `$next($request)`; ruby: `call_next.call(request)`) to forward the request to the next handler. Return that call’s response or a replacement for it. Anything before that call runs on the way out; anything after that call runs on the way back.
+Call `call_next(request)` (typescript: `next(request)`; csharp: `next(request, cancellationToken)`; go: `next(req)`; java: `nextClient.execute(request, requestOptions)`; php: `$next($request)`; ruby: `call_next.call(request)`; rust: `next.run(request)`) to forward the request to the next handler. Return that call’s response or a replacement for it. Anything before that call runs on the way out; anything after that call runs on the way back.
 
 <CodeGroup exclude="shell">
   <CodeGroupItem language="cURL">
@@ -232,9 +232,28 @@ Call `call_next(request)` (typescript: `next(request)`; csharp: `next(request, c
 
   client = Anthropic::Client.new(middleware: [logging_middleware])
   ```
+
+  ```rust Rust
+  use anthropic::{ClientBuilder, middleware};
+
+  let logging = middleware::from_fn(|request, next| async move {
+      // Before the request
+      println!("-> {} {}", request.method(), request.uri());
+
+      // Forward the request to the next handler
+      let response = next.run(request).await?;
+
+      // After the request
+      println!("<- {}", response.status());
+
+      Ok(response)
+  });
+
+  let client = ClientBuilder::from_env().middleware(logging).build()?;
+  ```
 </CodeGroup>
 
-To register more than one middleware, pass all the middleware when you create the client (for example, `middleware=[first, second]` (typescript, ruby: `middleware: [first, second]`; csharp: `Handlers = [first, second]`; go: `option.WithMiddleware(first, second)`; java: `.addInterceptor(first).addInterceptor(second)`; php: `'middleware' => [$first, $second]`)).
+To register more than one middleware, pass all the middleware when you create the client (for example, `middleware=[first, second]` (typescript, ruby: `middleware: [first, second]`; csharp: `Handlers = [first, second]`; go: `option.WithMiddleware(first, second)`; java: `.addInterceptor(first).addInterceptor(second)`; php: `'middleware' => [$first, $second]`; rust: `.middleware(first).middleware(second)`)).
 
 ### Adding middleware for one request
 
@@ -373,6 +392,17 @@ You can add middleware to one request without changing the client. In this examp
     messages: [{ role: "user", content: "Hello, Claude" }],
     request_options: { middleware: [timing_middleware] }
   )
+  ```
+
+  ```rust Rust
+  let client = ClientBuilder::from_env().middleware(logging).build()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  // For this request, the SDK adds `timing` to the end of the client's middleware
+  // list. The SDK doesn't replace the client's middleware.
+  let message = client.messages().create(params).middleware(timing).await?;
   ```
 </CodeGroup>
 

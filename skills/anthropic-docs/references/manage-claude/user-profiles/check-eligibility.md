@@ -169,6 +169,19 @@ First, [find the newest version](https://platform.claude.com/docs/en/api/beta/us
     puts "#{version.id} #{version.file.size_bytes} #{version.file.sha256}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = EligibilityListListParams::new("efs_edc_20261119").limit(1);
+  let lists = client.beta().user_profiles().eligibility_lists();
+  let page = lists.list(params).await?;
+
+  for version in page.data {
+      let file = version.file;
+      println!("{} {} {}", version.id, file.size_bytes, file.sha256);
+  }
+  ```
 </CodeGroup>
 
 The response holds the newest version:
@@ -295,6 +308,15 @@ Then, [download that version’s file](https://platform.claude.com/docs/en/api/b
 
   IO.copy_stream(file, "eligibility_list.csv")
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let lists = client.beta().user_profiles().eligibility_lists();
+  let file = lists.download("elst_011CZkZEw1jJdr7oATSiWoB2").await?;
+
+  file.save_to("eligibility_list.csv").await?;
+  ```
 </CodeGroup>
 
 Before you use the file, check that its size and SHA-256 hash match `size_bytes` and `sha256`. If either value differs, download the whole file again.
@@ -329,60 +351,81 @@ For end customers who don’t match, [apply any criteria that Anthropic approved
 
 ## Separate eligible traffic
 
-For the models that your terms cover, send requests for eligible end customers through a [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces) with ZDR. Send requests for end customers who aren’t eligible through a separate workspace with [30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
+For the models that your terms cover, split traffic into two groups:
+
+* Send requests for **eligible end customers** through a [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces) with ZDR.
+* Send requests for **end customers who aren’t eligible** through a separate workspace with [30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
 
 If an eligible end customer serves Claude to their own customers, only their internal use can get ZDR. Send their other requests through the workspace with 30-day retention.
 
-Accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces. When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
-
-A workspace that you create for this doesn’t copy settings from your other workspaces. Before you send requests through it, check its [data residency settings](https://platform.claude.com/docs/en/manage-claude/data-residency#workspace-level-restrictions) if you use US-only inference. Also check its [spend and rate limits](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits).
-
-Where you separate these two groups depends on your platform:
+How you separate the groups depends on the platform:
 
 * **The Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):** Use a separate workspace for each group.
-* **Amazon Bedrock:** Ask your account team.
-* **Claude Models on Google Cloud (Google managed):** Ask your account team.
-* **Microsoft Foundry:** Ask your account team.
+* **Amazon Bedrock:** Use a separate AWS account for each group, and send your account team the account IDs.
+* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your account team the project IDs.
+* **Microsoft Foundry:** Ask your account team how to separate the two groups.
 
-On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, accepting the terms doesn’t turn on access with ZDR by itself. Before you move eligible traffic to any cloud platform, wait for your Anthropic account team to confirm that access with ZDR is on.
+If your own usage is in the same organization as end-customer traffic, send it through a third workspace. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a [separate organization](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) for your own usage instead, so you move your traffic only once. Plan that organization’s setup with your account team before you create it, because a new organization might start without [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
 
-If your own usage is in the same organization as end-customer traffic, send it through a third workspace. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a separate organization for your own usage instead. That way, you move your traffic only once.
+With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, accepting the terms doesn’t turn on access with ZDR by itself.
 
-To set up workspaces, follow these steps:
+<Warning>
+  When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
+</Warning>
+
+On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Wait for them to confirm that access with ZDR is on before you move eligible traffic to that platform.
+
+These steps set up workspaces on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):
 
 <Steps>
   <Step title="Create the workspaces">
-    Have an organization admin [create a workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#create-a-workspace) for each group of traffic. Don’t use the Default Workspace for either group, because it always follows the organization’s data retention setting.
+    Have an organization admin [create a workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#create-a-workspace) for each group of traffic. Don’t use the Default Workspace for either group. On the Claude API, every user whose organization role allows API access can use the Default Workspace.
+
+    A new workspace doesn’t copy other workspaces’ settings. Before you use it, check its [spend and rate limits](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits) and, if you use US-only inference, its [data residency settings](https://platform.claude.com/docs/en/manage-claude/data-residency#workspace-level-restrictions). If you signed ZDR terms outside the portal, ask your account team before you send traffic through a new workspace.
   </Step>
 
   <Step title="Turn on 30-day retention">
-    This step is only for organizations with a [Legacy ZDR arrangement](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). In other organizations, workspaces have standard data retention, and accepting the terms doesn’t change that. Contact your account team to get ZDR, and then return to this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console.
+    <Warning>
+      If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
+    </Warning>
 
-    Have an organization admin [turn on 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) for the workspace that serves end customers who aren’t eligible.
+    This step is only for organizations with Legacy ZDR. If you don’t have it or aren’t sure, see [If you don’t have Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#without-legacy-zdr).
+
+    Have an organization admin [turn on 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) for the workspace for end customers who aren’t eligible.
+
+    To use PHI with a model that [requires 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), ask your account team about a separate [HIPAA-ready organization](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness). Don’t send PHI until they confirm it’s ready.
   </Step>
 
-  <Step title="Set up your workloads">
-    On the Claude API, give your workloads a credential for each workspace they send requests through. Use a [service account’s federated token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#service-accounts) or a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys#scope). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, [each request names its workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms) instead.
+  <Step title="Set up workloads">
+    On the Claude API, give your workloads a credential for each workspace they use: a [service account’s federated token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#service-accounts) or a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys#scope). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, [each request names its workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms) instead.
 
-    If a workload serves more than one group, have it choose the workspace for each request from your eligibility results. A workload that moves to a new workspace can’t reach some resources from its old one, so check [which resources are scoped to a workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#api-keys-and-resource-scoping).
+    If a workload serves more than one group, have it choose each request’s workspace from your eligibility results. A workload that changes workspaces can’t reach some resources from its old one, so check [which resources are scoped to a workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#api-keys-and-resource-scoping).
   </Step>
 
   <Step title="Test each workspace">
-    On the Claude API, send one request through each workspace. Until access is on, use a model that doesn’t [require data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Check that the [`anthropic-workspace-id` response header](https://platform.claude.com/docs/en/manage-claude/workspaces#identify-the-workspace-behind-an-api-response) matches that workspace’s ID.
+    On the Claude API, send one request through each workspace. Until access is on, use a model that doesn’t [require data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Check that the [`anthropic-workspace-id` response header](https://platform.claude.com/docs/en/manage-claude/workspaces#identify-the-workspace-behind-an-api-response) matches the workspace’s ID.
   </Step>
 </Steps>
 
 ### Check that access is on
 
-Before you move eligible traffic, check your setup:
+Before you move eligible traffic, check your setup. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ask your account team how to check. On the other platforms, confirm the retention settings and send a test request:
 
-1. Have an organization admin open the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console. If the page has a dropdown menu at the top, select each workspace there.
-2. Confirm that the workspace for end customers who aren’t eligible has standard data retention, and that the one for eligible end customers doesn’t. A wrong setting doesn’t return an error.
-3. Send one request through the workspace for eligible end customers to a model that your terms cover. Until access is on, the request returns a `404` or `400` error. For the `400` error, see [Model-specific data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+<Steps>
+  <Step title="Confirm the retention settings">
+    Have an organization admin open the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console. If the page has a dropdown menu at the top, select each workspace there.
 
-Don’t turn on 30-day retention in that workspace to clear the error. If the error continues, or if that workspace has standard data retention, contact your account team. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ask your account team how to check.
+    Confirm that the workspace for end customers who aren’t eligible has standard (30-day) data retention and that the one for eligible end customers doesn’t. A wrong setting doesn’t return an error.
+  </Step>
 
-When access is on, move eligible traffic to the workspace for eligible end customers. Don’t tell an end customer that ZDR applies until access is on and you’ve recorded that they’re eligible, marked them, and moved their traffic.
+  <Step title="Send a test request">
+    Send one request through the workspace for eligible end customers to a model that your terms cover. Until access is on, the request returns a `404` or the `400` error in [Model-specific data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Don’t turn on 30-day retention in that workspace to clear the error.
+  </Step>
+</Steps>
+
+If the error continues or that workspace has standard data retention, contact your account team.
+
+When access is on, move eligible traffic to the workspace for eligible end customers. Don’t tell end customers that ZDR applies until access is on and you’ve recorded that they’re eligible, marked them, and moved their traffic.
 
 ## Mark each eligible end customer
 
@@ -557,6 +600,23 @@ Use your own user profile ID in place of the one in the sample. If you send the 
 
   puts profile.policy_attestations
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
+  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .policy_attestations([("efs_edc_20261119", attestation)])
+      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+  let profile = client.beta().user_profiles().update(params).await?;
+
+  println!("{:?}", profile.policy_attestations);
+  ```
 </CodeGroup>
 
 The response shows the mark in `policy_attestations`. To read it later, retrieve the user profile with the same beta header. If the update fails, check the status:
@@ -570,6 +630,10 @@ The response shows the mark in `policy_attestations`. To read it later, retrieve
 Then, [send the user profile’s ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#attribute-each-request) on each request for this end customer.
 
 ## Rules and special cases
+
+### If you don’t have Legacy ZDR
+
+To see whether you have Legacy ZDR, check a new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page. Without Legacy ZDR, your workspaces have standard data retention, which accepting the terms doesn’t change. Contact your account team to get ZDR and then return to the **Turn on 30-day retention** step in [Separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
 
 ### If your end users can’t prompt the model
 
@@ -718,6 +782,19 @@ First, stop sending that end customer’s requests with ZDR. Removing the mark d
   )
 
   puts profile.policy_attestations
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .policy_attestations([("efs_edc_20261119", None)])
+      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+  let profile = client.beta().user_profiles().update(params).await?;
+
+  println!("{:?}", profile.policy_attestations);
   ```
 </CodeGroup>
 

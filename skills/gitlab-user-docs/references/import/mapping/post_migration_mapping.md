@@ -86,17 +86,17 @@ This means you cannot accidentally reassign to users outside your organization.
 A group Owner can also allow reassignment to non-enterprise users who are already members of the group.
 To turn this on:
 
-1. In the top bar, select **Search or go to** and find your group.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **Permissions and group features**.
-1. Select the **Allow reassigning placeholder users to all group members** checkbox.
+1. In the top bar, select  and find your group.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Select the  checkbox.
 
 When you turn on this setting, you can reassign contributions to any active member of the top-level group,
 its subgroups, or its projects who has at least the Guest role.
 Members of groups invited to any of these groups or projects also qualify.
 Pending invitations, access requests, and Minimal Access members do not qualify.
 Members of a group invited with Minimal Access do not qualify either.
-In the **Reassign to** dropdown list, enterprise users have an **Enterprise** badge.
+In the  dropdown list, enterprise users have an  badge.
 This setting does not expose GitLab.com users outside your group's membership as reassignment targets.
 
 ## Deleted users
@@ -163,10 +163,10 @@ Prerequisites:
 Placeholder users are created on the destination instance while a group or project is imported.
 To view placeholder users created during imports to a top-level group and its subgroups:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
+1. In the left sidebar, select  > .
+1. Select the  tab.
 
 ### Filter for placeholder users
 
@@ -181,9 +181,9 @@ Prerequisites:
 Placeholder users are created on the destination instance while a group or project is imported.
 To filter for placeholder users created during imports for an entire instance:
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Instance overview** > **Users**.
-1. In the search box, filter users by **type**.
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. In the search box, filter users by .
 
 ### Creating placeholder users
 
@@ -243,9 +243,9 @@ A GitLab administrator can [set a placeholder limit](../../../administration/ins
 
 To view your current placeholder user usage and limits:
 
-1. In the top bar, select **Search or go to** and find your group. This group must be at the top level.
-1. Select **Settings** > **Usage quotas**.
-1. Select the **Import** tab.
+1. In the top bar, select  and find your group. This group must be at the top level.
+1. Select  > .
+1. Select the  tab.
 
 You cannot determine the number of placeholder users you need in advance.
 

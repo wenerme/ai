@@ -236,6 +236,18 @@ Set `output_config.effort` on the request. The following example runs one reques
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Analyze the trade-offs between microservices and monolithic architectures",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 ## How effort works

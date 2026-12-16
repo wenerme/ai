@@ -493,7 +493,7 @@ Possible results are: *password\_leaked* | *username\_and\_password\_leaked* | *
 
 Type: `array[object]`
 
-Array of matched Cloudflare Rules product rules grouped by product. Each object contains: *product* (string, for example snippets, transform, redirects), *rulesetId* (string), *rulesetVersion* (int), and *rules* (array of objects, each with *id* (string) and optional *metadata* (object with string key-value pairs)).
+Array of matched Cloudflare Rules product rules grouped by product and ruleset version. A product that runs rules from more than one ruleset, such as Transform Rules, has one object per ruleset. Each object contains: *product* (string, for example snippets, transform, redirects), *rulesetId* (string), *rulesetVersion* (int), and *rules* (array of objects, each with *id* (string) and optional *metadata* (object with string key-value pairs)).
 
 ## OriginDNSResponseTimeMs
 

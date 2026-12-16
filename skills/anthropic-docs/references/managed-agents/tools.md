@@ -226,6 +226,22 @@ The following example enables the toolset and disables `web_fetch`:
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+      BetaManagedAgentsWebFetchToolConfigParams,
+  };
+
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+  let params = AgentCreateParams::builder()
+      .name("Coding Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
@@ -536,6 +552,32 @@ The following example creates an agent with one custom tool, `get_weather`, and 
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+  };
+  use serde_json::json;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": { "location": { "type": "string", "description": "City name" } },
+      "required": ["location"],
+  }))?;
+  let tool = BetaManagedAgentsCustomToolParams::builder()
+      .name("get_weather")
+      .description("Get current weather for a location")
+      .input_schema(schema)
+      .build();
+
+  let params = AgentCreateParams::builder()
+      .name("Weather Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(tool)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform

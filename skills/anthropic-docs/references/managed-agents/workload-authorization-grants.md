@@ -136,6 +136,12 @@ You need the following:
       puts vault.id
       ```
 
+      ```rust Rust
+      let params = VaultCreateParams::new("Service accounts");
+      let vault = client.beta().vaults().create(params).await?;
+      println!("{}", vault.id);
+      ```
+
       ```hcl Terraform
       resource "anthropic_beta_vault" "service_accounts" {
         display_name = "Service accounts"

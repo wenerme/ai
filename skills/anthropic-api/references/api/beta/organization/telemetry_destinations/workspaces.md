@@ -43,7 +43,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -226,7 +226,6 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```bash
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINATION_ID/workspaces \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -278,7 +277,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -461,7 +460,6 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
     -X POST \
     -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -508,7 +506,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -682,7 +680,6 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINATION_ID/workspaces/$WORKSPACE_ID \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

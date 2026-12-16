@@ -82,6 +82,8 @@ If the old release is 0.16.x or earlier, [copy the files that you need](https://
 
 <Tabs>
   <Tab title="Kubernetes">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     Set `$server` to the name of your server’s Deployment:
 
     ```bash
@@ -145,7 +147,7 @@ If the old release is 0.16.x or earlier, [copy the files that you need](https://
 
     1. Run `unset CMA_SANDBOX_WORKSPACE_KEEP`, because a value in your terminal overrides the `0` in `.env`.
 
-    2. Wait 2 minutes for idle sandboxes to save their memory store files. If you set `CMA_SANDBOX_MAX_IDLE`, wait 1 minute longer than its value instead.
+    2. Let idle sandboxes save their memory store files. Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the new `.env`. By default, the wait is 2 minutes.
 
     3. In the new Compose directory, stop the sandboxes and then the rest of the stack:
 

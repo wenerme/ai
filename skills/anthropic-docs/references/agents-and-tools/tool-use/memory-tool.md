@@ -303,6 +303,16 @@ Using the memory tool takes two steps:
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Help me respond to this customer service ticket.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
+      .add_tool(MemoryTool20250818::new());
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ## Implement the memory handler
@@ -731,6 +741,136 @@ Four SDKs provide memory tool helpers that handle the tool interface and the loo
     end
     messages << {role: "assistant", content: message.content} << {role: "user", content: tool_results}
   end
+  ```
+
+  ```rust Rust
+  use std::collections::BTreeMap;
+
+  use anthropic::types::{
+      beta::messages::BetaMemoryTool20250818Command as Command,
+      messages::{MemoryTool20250818, MessageCreateParams, MessageParam, Model, StopReason},
+  };
+
+  /// An in-memory store that maps memory file paths to their contents.
+  /// Use your own storage in production.
+  type Store = BTreeMap<String, String>;
+
+  fn view(store: &Store, path: &str) -> Result<String, String> {
+      if let Some(text) = store.get(path) {
+          let mut output = format!("Here's the content of {path} with line numbers:");
+          for (index, line) in text.lines().enumerate() {
+              output += &format!("\n{:6}\t{line}", index + 1);
+          }
+          Ok(output)
+      } else if path == "/memories" {
+          let mut output = format!(
+              "Here're the files and directories up to 2 levels deep in {path}, \
+              excluding hidden items and node_modules:\n1.0K\t/memories"
+          );
+          for stored in store.keys() {
+              output += &format!("\n1.0K\t{stored}");
+          }
+          Ok(output)
+      } else {
+          Err(format!(
+              "The path {path} does not exist. Please provide a valid path."
+          ))
+      }
+  }
+
+  fn execute_memory(store: &mut Store, command: Command) -> Result<String, String> {
+      let path = command.path().unwrap_or_default().to_string();
+      match command {
+          Command::View(_) => view(store, &path),
+          Command::Create(input) => {
+              store.insert(input.path, input.file_text);
+              Ok(format!("File created successfully at: {path}"))
+          }
+          Command::StrReplace(input) => {
+              let old_str = input.old_str;
+              match store.get_mut(&path) {
+                  Some(text) if text.matches(&old_str).count() > 1 => Err(format!(
+                      "No replacement was performed. Multiple occurrences of \
+                      old_str `{old_str}` in {path}. Please ensure it is unique"
+                  )),
+                  Some(text) if text.contains(&old_str) => {
+                      *text = text.replace(&old_str, &input.new_str.unwrap_or_default());
+                      Ok("The memory file has been edited.".to_string())
+                  }
+                  _ => Err(format!(
+                      "No replacement was performed, \
+                      old_str `{old_str}` did not appear verbatim in {path}."
+                  )),
+              }
+          }
+          Command::Insert(input) => {
+              let Some(text) = store.get_mut(&path) else {
+                  return Err(format!("Error: The path {path} does not exist"));
+              };
+              let mut lines: Vec<_> = text.split('\n').collect();
+              match usize::try_from(input.insert_line) {
+                  Ok(index) if index <= lines.len() => {
+                      lines.splice(index..index, input.insert_text.lines());
+                      *text = lines.join("\n");
+                      Ok(format!("The file {path} has been edited."))
+                  }
+                  _ => Err(format!(
+                      "Error: Invalid `insert_line` parameter: {}. \
+                      It should be within the range of lines of the file: [0, {}]",
+                      input.insert_line,
+                      lines.len()
+                  )),
+              }
+          }
+          Command::Delete(_) => match store.remove(&path) {
+              Some(_) => Ok(format!("Successfully deleted {path}")),
+              None => Err(format!("Error: The path {path} does not exist")),
+          },
+          Command::Rename(input) => {
+              let (old_path, new_path) = (input.old_path, input.new_path);
+              if store.contains_key(&new_path) {
+                  return Err(format!("Error: The destination {new_path} already exists"));
+              }
+              let Some(text) = store.remove(&old_path) else {
+                  return Err(format!("Error: The path {old_path} does not exist"));
+              };
+              store.insert(new_path.clone(), text);
+              Ok(format!("Successfully renamed {old_path} to {new_path}"))
+          }
+          other => Err(format!("Error: unknown command {}", other.kind())),
+      }
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = anthropic::Client::from_env()?;
+      let mut store = Store::new();
+
+      let question = MessageParam::user("Remember that customer Acme Corp prefers email follow-ups.");
+      let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .add_tool(MemoryTool20250818::new());
+      let mut message = client.messages().create(&params).await?;
+
+      while message.stop_reason == Some(StopReason::ToolUse) {
+          let mut tool_results = Vec::new();
+          for call in message.tool_uses() {
+              let result = match call.parse_input() {
+                  Ok(command) => execute_memory(&mut store, command),
+                  Err(error) => Err(error.to_string()),
+              };
+              tool_results.push(match result {
+                  Ok(text) => call.result(text),
+                  Err(error) => call.error_result(error),
+              });
+          }
+          params = params
+              .add_message(message)
+              .add_message(MessageParam::user(tool_results));
+          message = client.messages().create(&params).await?;
+      }
+      println!("{:#?}", message.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

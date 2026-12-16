@@ -442,6 +442,19 @@ For planning guidance, see
 [GitLab Secrets Manager upgrades](../../../administration/dedicated/maintenance.md#gitlab-secrets-manager-upgrades)
 in the GitLab Dedicated maintenance docs.
 
+## Secrets Manager for GitLab Community Edition
+
+> [!disclaimer]
+
+GitLab is exploring ways to bring GitLab Secrets Manager to GitLab Community Edition.
+With GitLab Secrets Manager, you can do the following:
+
+- Encrypt, store, and retrieve credentials securely, instead of hardcoding them or relying on CI/CD variables.
+- Make each secret available only to the jobs that explicitly request it.
+- Store values with spaces and newlines, such as certificates or private keys.
+
+To get notified, sign up on the [GitLab documentation website](https://docs.gitlab.com/ci/secrets/secrets_manager/#secrets-manager-for-gitlab-community-edition).
+
 ## Related topics
 
 - [GitLab Secrets Manager credit usage](credit_usage.md)

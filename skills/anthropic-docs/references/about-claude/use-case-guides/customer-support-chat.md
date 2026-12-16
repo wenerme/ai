@@ -1059,6 +1059,70 @@ The class should have two main methods: one that calls the API to generate a mes
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{
+          Message, MessageCreateParams, MessageParam, StopReason, ToolResultBlockParam, ToolUseBlock,
+      },
+  };
+
+  // ChatBot wraps the Anthropic client and the conversation history. The
+  // IDENTITY, MODEL, tools, and get_quote items it uses mirror the config.py
+  // definitions earlier in this guide (shown in Python).
+  struct ChatBot {
+      client: Client,
+      messages: Vec<MessageParam>,
+  }
+
+  impl ChatBot {
+      fn new() -> anyhow::Result<Self> {
+          Ok(Self {
+              client: Client::from_env()?,
+              messages: Vec::new(),
+          })
+      }
+
+      async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
+          let params = MessageCreateParams::new(MODEL, self.messages.clone(), max_tokens)
+              .system(IDENTITY)
+              .tools(tools());
+          Ok(self.client.messages().create(params).await?)
+      }
+
+      async fn process_user_input(&mut self, user_input: &str) -> anyhow::Result<String> {
+          self.messages.push(MessageParam::user(user_input));
+          let mut response = self.generate_message(2048).await?;
+
+          if response.stop_reason == Some(StopReason::ToolUse) {
+              let results = response
+                  .tool_uses()
+                  .map(Self::handle_tool_use)
+                  .collect::<anyhow::Result<Vec<_>>>()?;
+              self.messages.push(response.into());
+              self.messages.push(MessageParam::user(results));
+              response = self.generate_message(2048).await?;
+          }
+
+          let response_text = response.text();
+          if response_text.is_empty() {
+              anyhow::bail!("An error occurred: Unexpected response type");
+          }
+          self.messages.push(MessageParam::assistant(&response_text));
+          Ok(response_text)
+      }
+
+      fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
+          if call.name != "get_quote" {
+              anyhow::bail!("An unexpected tool was used");
+          }
+
+          let premium = get_quote(call.parse_input()?);
+          Ok(call.result(format!("Quote generated: ${premium:.2} per month")))
+      }
+  }
+  ```
 </CodeGroup>
 
 ### Build your user interface

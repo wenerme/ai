@@ -45,7 +45,7 @@ Members and administrators can add plugins in claude.ai, so the inventory might 
 * Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). See [Create a key for a Claude Enterprise organization](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). The key needs the `read:plugins` scope, the `write:plugins` scope, or both. Two other scopes also allow reads: see [Scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
 * Without the SDK or the CLI, a request carries the `x-api-key` and `anthropic-version: 2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](https://platform.claude.com/docs/en/api/versioning).
 
-The SDK exposes these endpoints under `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant beta:organization`; they send the `anthropic-version` header for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
+The SDK exposes these endpoints under `client.beta.organization` (csharp, go: `client.Beta.Organization`; java, rust: `client.beta().organization()`; php: `$client->beta->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant beta:organization`; they send the `anthropic-version` header for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
 
 A request that sends the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` gets `content_scan.reason` values with hyphens in place of underscores, such as `credential-exposure` for `credential_exposure`. Some releases of the SDK and the `ant` CLI send this header for you. An upgrade to a release that does not send it changes the values you get.
 
@@ -166,6 +166,28 @@ List the plugins in your organization’s own marketplaces, newest first:
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginListParams::new()
+      .owner_type(BetaPluginOwnerType::Organization)
+      .limit(20);
+  let mut plugins = client
+      .beta()
+      .organization()
+      .plugins()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(plugin) = plugins.try_next().await? {
+      println!("{}: {}", plugin.id, plugin.name);
+  }
   ```
 </CodeGroup>
 
@@ -590,6 +612,33 @@ Serving a version does not make the plugin available to members. A plugin create
      puts "plugin_id: #{setting.plugin_id}"
      puts "installation_preference: #{setting.installation_preference}"
      ```
+
+     ```rust Rust
+     use anthropic::types::beta::organization::plugins::{
+         BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = InstallationSettingUpdateParams::builder()
+         .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+         .target("organization")
+         .installation_preference(BetaPluginInstallationPreference::Required)
+         .build();
+     let setting = client
+         .beta()
+         .organization()
+         .plugins()
+         .installation_settings()
+         .update(params)
+         .await?;
+
+     println!("plugin_id: {}", setting.plugin_id);
+     println!(
+         "installation_preference: {}",
+         setting.installation_preference
+     );
+     ```
    </CodeGroup>
 
    Then remove the group’s setting with `DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}`, where `{target}` is the group’s ID. A group’s setting replaces the organization-wide value for its members rather than adding to it, so a leftover group setting of `available` would keep those members on `available`.
@@ -814,6 +863,27 @@ To find plugins that are new since you last listed them, compare the `id` values
     puts "#{plugin.id}: #{plugin.name}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginListParams::new()
+      .owner_type(BetaPluginOwnerType::Organization)
+      .limit(20);
+  let mut plugins = client
+      .beta()
+      .organization()
+      .plugins()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(plugin) = plugins.try_next().await? {
+      println!("{}: {}", plugin.id, plugin.name);
+  }
+  ```
 </CodeGroup>
 
 ### Create a plugin
@@ -962,6 +1032,22 @@ Upload an archive:
 
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
+  let params = PluginCreateParams::new([archive]).release_notes("First release");
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .create(params)
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
   ```
 </CodeGroup>
 
@@ -1188,6 +1274,33 @@ To upload individual files, attach each file under its path within the plugin. E
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
   ```
+
+  ```rust Rust
+  use anthropic::{Upload, types::beta::organization::plugins::PluginCreateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  // filename() keeps each file's path within the plugin;
+  // without it, a file is sent under its base name only.
+  let mut files = Vec::new();
+  for path in [
+      ".claude-plugin/plugin.json",
+      "skills/account-research/SKILL.md",
+  ] {
+      files.push(Upload::from_path(path).await?.filename(path));
+  }
+  let params =
+      PluginCreateParams::new(files).marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .create(params)
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
+  ```
 </CodeGroup>
 
 Besides a `400` for an upload that breaks the [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements) (`413` for a request body over 200 MB) and the shared responses (a `403` when `marketplace_id` is a member’s personal marketplace; see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)), a create can fail with:
@@ -1293,6 +1406,20 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
 
   puts "id: #{plugin.id}"
   puts "name: #{plugin.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("name: {}", plugin.name);
   ```
 </CodeGroup>
 
@@ -1418,6 +1545,24 @@ If the plugin is already pinned and no version is waiting, passing the version a
 
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginUpdateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .served_version_id("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
+      .build();
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .update(params)
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
   ```
 </CodeGroup>
 
@@ -1559,6 +1704,19 @@ The inventory includes what members create in claude.ai, and a delete removes it
 
   puts "id: #{deleted_plugin.id}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .await?;
+
+  println!("id: {}", deleted_plugin.plugin_id);
+  ```
 </CodeGroup>
 
 ```json
@@ -1689,6 +1847,24 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   page.auto_paging_each do |version|
     puts "#{version.id}: #{version.manifest_version}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = VersionListParams::new("plugin_01Hq3vX8kZcN2mB7pR4tY9wL").limit(50);
+  let mut versions = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(version) = versions.try_next().await? {
+      println!("{}: {:?}", version.id, version.manifest_version);
+  }
   ```
 </CodeGroup>
 
@@ -1852,6 +2028,27 @@ Upload an archive as a new version:
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
+  let params = VersionCreateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .files([archive])
+      .release_notes("Adds the call-prep command.")
+      .build();
+  let version = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .create(params)
+      .await?;
+
+  println!("id: {}", version.id);
+  println!("manifest_version: {:?}", version.manifest_version);
+  ```
 </CodeGroup>
 
 ```json
@@ -2004,6 +2201,25 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = VersionRetrieveParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .version("latest")
+      .build();
+  let version = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .retrieve(params)
+      .await?;
+
+  println!("id: {}", version.id);
+  println!("manifest_version: {:?}", version.manifest_version);
+  ```
 </CodeGroup>
 
 ### Download a version’s files
@@ -2148,6 +2364,27 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   # The SDK returns the archive already read into memory, as a StringIO.
   File.binwrite("#{plugin_id}_#{version_id}.zip", archive.string)
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
+  let version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q";
+  let params = VersionDownloadParams::builder()
+      .plugin_id(plugin_id)
+      .version(version_id)
+      .build();
+  let archive = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .download(params)
+      .await?;
+
+  let path = format!("{plugin_id}_{version_id}.zip");
+  archive.save_to(path).await?;
+  ```
 </CodeGroup>
 
 The archive is returned whatever its content-scan result, so you can inspect versions withheld from members. It is served exactly as stored. For an organization-owned plugin in a `manual` marketplace, you can upload it unchanged as a new version, provided it meets the current upload requirements.
@@ -2269,6 +2506,23 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   page.auto_paging_each do |setting|
     puts "#{setting.plugin_id}: #{setting.installation_preference}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut settings = client
+      .beta()
+      .organization()
+      .plugins()
+      .installation_settings()
+      .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(setting) = settings.try_next().await? {
+      println!("{}: {}", setting.plugin_id, setting.installation_preference);
+  }
   ```
 </CodeGroup>
 
@@ -2409,6 +2663,33 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   puts "plugin_id: #{setting.plugin_id}"
   puts "installation_preference: #{setting.installation_preference}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::plugins::{
+      BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = InstallationSettingUpdateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
+      .installation_preference(BetaPluginInstallationPreference::Available)
+      .build();
+  let setting = client
+      .beta()
+      .organization()
+      .plugins()
+      .installation_settings()
+      .update(params)
+      .await?;
+
+  println!("plugin_id: {}", setting.plugin_id);
+  println!(
+      "installation_preference: {}",
+      setting.installation_preference
+  );
+  ```
 </CodeGroup>
 
 ```json
@@ -2529,6 +2810,24 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   puts "plugin_id: #{removed_setting.plugin_id}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = InstallationSettingRemoveParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
+      .build();
+  let removed_setting = client
+      .beta()
+      .organization()
+      .plugins()
+      .installation_settings()
+      .remove(params)
+      .await?;
+
+  println!("plugin_id: {}", removed_setting.plugin_id);
+  ```
 </CodeGroup>
 
 ```json
@@ -2646,6 +2945,23 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   page.auto_paging_each do |share|
     puts "plugin_id: #{share.plugin_id}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut shares = client
+      .beta()
+      .organization()
+      .plugins()
+      .shares()
+      .list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(share) = shares.try_next().await? {
+      println!("plugin_id: {}", share.plugin_id);
+  }
   ```
 </CodeGroup>
 
@@ -2811,6 +3127,27 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
     puts "#{marketplace.id}: #{marketplace.name}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::{
+      plugin_marketplaces::PluginMarketplaceListParams, plugins::BetaPluginOwnerType,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginMarketplaceListParams::new().owner_type(BetaPluginOwnerType::Organization);
+  let mut marketplaces = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(marketplace) = marketplaces.try_next().await? {
+      println!("{}: {}", marketplace.id, marketplace.name);
+  }
+  ```
 </CodeGroup>
 
 ### Get a marketplace
@@ -2908,6 +3245,20 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
 
   puts "id: #{marketplace.id}"
   puts "name: #{marketplace.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let marketplace = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
+      .await?;
+
+  println!("id: {}", marketplace.id);
+  println!("name: {}", marketplace.name);
   ```
 </CodeGroup>
 
@@ -3034,6 +3385,33 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
 
   puts "id: #{marketplace.id}"
   puts "default_installation_preference: #{marketplace.default_installation_preference}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::{
+      plugin_marketplaces::PluginMarketplaceUpdateParams,
+      plugins::BetaPluginInstallationPreference,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let preference = BetaPluginInstallationPreference::Available;
+  let params = PluginMarketplaceUpdateParams::builder()
+      .marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
+      .default_installation_preference(preference)
+      .build();
+  let marketplace = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .update(params)
+      .await?;
+
+  println!("id: {}", marketplace.id);
+  println!(
+      "default_installation_preference: {:?}",
+      marketplace.default_installation_preference
+  );
   ```
 </CodeGroup>
 
@@ -3175,6 +3553,22 @@ Validate a public repository at a branch:
 
   puts "valid: #{report.valid}"
   puts "total_plugin_count: #{report.total_plugin_count}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let url = "https://github.com/example-org/claude-plugins";
+  let params = PluginMarketplaceValidateRepositoryParams::new(url).git_ref("release-candidate");
+  let report = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .validate_repository(params)
+      .await?;
+
+  println!("valid: {}", report.valid);
+  println!("total_plugin_count: {}", report.total_plugin_count);
   ```
 </CodeGroup>
 
@@ -3332,6 +3726,22 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
 
   puts "valid: #{report.valid}"
   puts "total_plugin_count: #{report.total_plugin_count}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("marketplace.zip").await?;
+  let params = PluginMarketplaceValidateArchiveParams::new(archive);
+  let report = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .validate_archive(params)
+      .await?;
+
+  println!("valid: {}", report.valid);
+  println!("total_plugin_count: {}", report.total_plugin_count);
   ```
 </CodeGroup>
 

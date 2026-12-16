@@ -42,6 +42,8 @@ This table shows which resources are automatically provisioned and which require
 | `secrets_store_secrets` | Binds to a Secrets Store secret by `store_id` and `secret_name`. | Bind to a different store or secret name. |
 | `dispatch_namespaces` | Binds to a Workers for Platforms dispatch namespace by `namespace`. | Bind to a different namespace. |
 | `mtls_certificates` | Binds to an mTLS client certificate by `certificate_id`. | Bind to a different certificate. |
+| [`federated_credentials`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/#previews) | Exchanges a Preview-scoped OIDC token (`sub`: `worker:<WORKER_ID>:preview:<PREVIEW_ID>`, `execution: "preview"`) for provider credentials. | Configure a non-production role, service account, or federation rule that trusts the Preview subject, and point Previews at it. |
+| [`oidc_tokens`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) | Issues Preview-scoped OIDC JWTs (`sub`: `worker:<WORKER_ID>:preview:<PREVIEW_ID>`, `execution: "preview"`, `preview_id: "<PREVIEW_ID>"`) for the configured audience. | Point Previews at a staging verifier audience or trust policy scoped to the Preview subject. |
 | `vpc_services` | Binds to a VPC service by `service_id`. | Bind to a different service. |
 | `ratelimits` | Creates a Rate Limiting binding. The runtime binding name comes from `name`, not `binding`. | Use a different `namespace_id`. |
 | `send_email` | Creates a Send Email binding. The runtime binding name comes from `name`, not `binding`. Successful delivery requires valid Email Routing setup. | Not applicable. |
@@ -59,7 +61,7 @@ export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: "my-worker",
 		entrypoint: "./src/index.ts",
-		compatibilityDate: "2026-11-30",
+		compatibilityDate: "2026-12-16",
 		env: {
 			DB: bindings.d1({
 				id: isPreview ? "<PREVIEW_DATABASE_ID>" : "<PRODUCTION_DATABASE_ID>",
@@ -78,12 +80,10 @@ export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: "my-worker",
 		entrypoint: "./src/index.ts",
-		compatibilityDate: "2026-11-30",
+		compatibilityDate: "2026-12-16",
 		env: {
 			DB: bindings.d1({
-				id: isPreview
-					? "<PREVIEW_DATABASE_ID>"
-					: "<PRODUCTION_DATABASE_ID>",
+				id: isPreview ? "<PREVIEW_DATABASE_ID>" : "<PRODUCTION_DATABASE_ID>",
 			}),
 		},
 	},
@@ -113,7 +113,7 @@ With [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/cont
 ```jsonc
 {
 	// Set this to today's date
-	"compatibility_date": "2026-11-30",
+	"compatibility_date": "2026-12-16",
 	"migrations": [
 		{ "tag": "v1", "new_classes": ["Counter"] }
 	],
@@ -123,7 +123,7 @@ With [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/cont
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-16"
 previews = { }
 
 [[migrations]]
@@ -209,7 +209,7 @@ Declare the SQLite-backed Durable Object migration and the container configurati
 ```jsonc
 {
 	// Set this to today's date
-	"compatibility_date": "2026-11-30",
+	"compatibility_date": "2026-12-16",
 	"migrations": [
 		{ "tag": "v1", "new_sqlite_classes": ["MyContainer"] }
 	],
@@ -236,7 +236,7 @@ Declare the SQLite-backed Durable Object migration and the container configurati
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-16"
 
 [[migrations]]
 tag = "v1"
@@ -269,7 +269,7 @@ return container.fetch(request);
 ```jsonc
 {
 	// Set this to today's date
-	"compatibility_date": "2026-11-30",
+	"compatibility_date": "2026-12-16",
 	"migrations": [
 		{ "tag": "v1", "new_sqlite_classes": ["MyContainer"] }
 	],
@@ -306,7 +306,7 @@ return container.fetch(request);
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-16"
 
 [[migrations]]
 tag = "v1"
@@ -541,5 +541,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/resources/#page","headline":"Resources and isolation","description":"Understand which Preview resources are shared, which are isolated, and which invocation types have limitations.","url":"https://developers.cloudflare.com/workers/previews/resources/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/resources/og.png?v=a51699232e855b7d","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/resources/#page","headline":"Resources and isolation","description":"Understand which Preview resources are shared, which are isolated, and which invocation types have limitations.","url":"https://developers.cloudflare.com/workers/previews/resources/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/resources/og.png?v=a51699232e855b7d","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -181,6 +181,18 @@ First, [pause the session’s own agent](https://platform.claude.com/docs/en/man
       )
       puts work.state
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let params = WorkStopParams::builder()
+          .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")
+          .work_id("sesn_local_011CZkZAtmR3yMPDzynEDxu7")
+          .force(true)
+          .build();
+      let work = client.beta().environments().work().stop(params).await?;
+      println!("{}", work.state);
+      ```
     </CodeGroup>
   </Step>
 

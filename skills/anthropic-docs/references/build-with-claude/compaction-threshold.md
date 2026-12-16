@@ -302,6 +302,20 @@ Enable compaction by adding the `compact_20260112` strategy to `context_manageme
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(&params).await?;
+
+  // Append the response (including any compaction block) to continue the conversation
+  let params = params.add_message(response);
+  ```
 </CodeGroup>
 
 ## Parameters
@@ -529,6 +543,17 @@ Configure when compaction triggers using the `trigger` parameter:
   )
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(150_000));
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Custom summarization instructions
@@ -755,6 +780,19 @@ You can provide custom instructions through the `instructions` parameter. Custom
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new().instructions(
+      "Focus on preserving code snippets, variable names, and technical decisions.",
+  );
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1099,6 +1137,28 @@ When enabled, the API returns a message with the `compaction` stop reason after 
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new().pause_after_compaction(true);
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let mut response = client.beta().messages().create(&params).await?;
+
+  // Check if compaction triggered a pause
+  if response.stop_reason == Some(BetaStopReason::Compaction) {
+      // Response contains only the compaction block
+      let params = params.add_message(response);
+
+      // Continue the request
+      let edit = BetaCompact20260112Edit::new();
+      let params = params.context_management(BetaContextManagementConfig::new().add_edit(edit));
+      response = client.beta().messages().create(params).await?;
+  }
+  ```
 </CodeGroup>
 
 The API pauses even if no summary is generated. The `compaction` block’s `content` is then `null`, so keep the original messages when you continue. If safeguards block the summary, `content` is also `null` and the stop reason is `refusal` instead of `compaction`. [`stop_details`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal) gives the policy category, if there is one. Continue the same way in both cases: look for the `compaction` block instead of testing `stop_reason`, as the [example that preserves recent messages](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#examples) does.
@@ -1403,6 +1463,35 @@ The request combines the `trigger` from [Trigger configuration](https://platform
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  const TRIGGER_THRESHOLD: i64 = 100_000;
+  const TOTAL_TOKEN_BUDGET: i64 = 3_000_000;
+  let mut compactions = 0;
+
+  let edit = BetaCompact20260112Edit::new()
+      .trigger(BetaInputTokensTrigger::new(TRIGGER_THRESHOLD))
+      .pause_after_compaction(true);
+  let question = BetaMessageParam::user("Help me build a website");
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(&params).await?;
+
+  if response.stop_reason == Some(BetaStopReason::Compaction) {
+      compactions += 1;
+      params = params.add_message(response);
+
+      // Estimate total tokens consumed; prompt wrap-up if over budget
+      if compactions * TRIGGER_THRESHOLD >= TOTAL_TOKEN_BUDGET {
+          params = params.add_message(BetaMessageParam::user(
+              "Please wrap up your current work and summarize the final state.",
+          ));
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Working with compaction blocks
@@ -1693,6 +1782,24 @@ You must pass the `compaction` block back to the API on subsequent requests to c
   )
 
   puts next_response.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(&params).await?;
+
+  // After receiving a response with a compaction block
+  let params = params.add_message(response);
+
+  // Continue the conversation
+  let params = params.add_message(BetaMessageParam::user("Now add error handling"));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -2048,6 +2155,48 @@ The compaction block streams differently from text blocks. You receive a `conten
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+
+  let call = client.beta().messages().create_stream(&params);
+  let mut stream = call.accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          BetaMessageStreamEvent::ContentBlockStart(event) => match event.content_block {
+              BetaContentBlockStartEventContentBlock::Compaction(_) => {
+                  println!("Compaction started...")
+              }
+              BetaContentBlockStartEventContentBlock::Text(_) => {
+                  println!("Text response started...")
+              }
+              _ => {}
+          },
+          BetaMessageStreamEvent::ContentBlockDelta(event) => match event.delta {
+              BetaContentBlockDelta::Compaction(delta) => {
+                  let summary = delta.content.unwrap_or_default();
+                  println!("Compaction complete: {} chars", summary.chars().count());
+              }
+              BetaContentBlockDelta::Text(delta) => {
+                  print!("{}", delta.text);
+                  stdout().flush()?;
+              }
+              _ => {}
+          },
+          _ => {}
+      }
+  }
+
+  // Get the final accumulated message
+  let message = stream.final_message().await?;
+  let params = params.add_message(message);
+  ```
 </CodeGroup>
 
 ### Prompt caching
@@ -2310,6 +2459,22 @@ To maximize cache hit rates, add a `cache_control` breakpoint at the end of your
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Cache the system prompt separately
+  let system = BetaTextBlockParam::new("You are a helpful coding assistant...")
+      .cache_control(BetaCacheControl::ephemeral());
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .system([system])
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -2621,6 +2786,24 @@ The token counting endpoint (`/v1/messages/count_tokens`) applies existing `comp
   puts "Current tokens: #{count_response.input_tokens}"
   puts "Original tokens: #{count_response.context_management.original_input_tokens}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .messages([BetaMessageParam::user("Help me build a website")])
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit))
+      .build();
+  let count = client.beta().messages().count_tokens(params).await?;
+
+  println!("Current tokens: {}", count.input_tokens);
+  if let Some(context) = count.context_management {
+      println!("Original tokens: {}", context.original_input_tokens);
+  }
+  ```
 </CodeGroup>
 
 ## Examples
@@ -2919,6 +3102,40 @@ Here’s a complete example of a long-running conversation with compaction:
   puts chat(client, messages, "Briefly, help me build a Python web scraper")
   puts chat(client, messages, "Briefly, add support for JavaScript-rendered pages")
   puts chat(client, messages, "Briefly, add rate limiting and error handling")
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  async fn chat(
+      client: &anthropic::Client,
+      messages: &mut Vec<BetaMessageParam>,
+      user_message: &str,
+  ) -> anthropic::Result<String> {
+      messages.push(BetaMessageParam::user(user_message));
+
+      let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(100_000));
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 4096)
+          .add_beta(AnthropicBeta::Compact2026_01_12)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit));
+      let response = client.beta().messages().create(params).await?;
+      let text = response.text();
+
+      // Append response (compaction blocks are automatically included)
+      messages.push(response.into());
+      Ok(text)
+  }
+
+  // Run a long conversation
+  let mut messages = Vec::new();
+  for prompt in [
+      "Briefly, help me build a Python web scraper",
+      "Briefly, add support for JavaScript-rendered pages",
+      "Briefly, add rate limiting and error handling",
+  ] {
+      println!("{}", chat(&client, &mut messages, prompt).await?);
+  }
+  // Continue calling chat() for as long as the conversation needs
   ```
 </CodeGroup>
 
@@ -3573,6 +3790,85 @@ Here’s an example that uses `pause_after_compaction` to preserve the prior exc
   puts chat(client, messages, "Briefly, help me build a Python web scraper")
   puts chat(client, messages, "Briefly, add support for JavaScript-rendered pages")
   puts chat(client, messages, "Briefly, add rate limiting and error handling")
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  async fn chat(
+      client: &anthropic::Client,
+      messages: &mut Vec<BetaMessageParam>,
+      user_message: &str,
+  ) -> anthropic::Result<String> {
+      messages.push(BetaMessageParam::user(user_message));
+
+      let edit = BetaCompact20260112Edit::new()
+          .trigger(BetaInputTokensTrigger::new(100_000))
+          .pause_after_compaction(true);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 4096)
+          .add_beta(AnthropicBeta::Compact2026_01_12)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit));
+      let mut response = client.beta().messages().create(&params).await?;
+
+      // Look for the compaction block, not the stop reason:
+      // stop_reason is Refusal, not Compaction, if the summary was blocked
+      let compaction_block = response.content.iter().find_map(|block| match block {
+          BetaContentBlock::Compaction(block) => Some(block.clone()),
+          _ => None,
+      });
+
+      if let Some(block) = compaction_block {
+          // Replace the history only if a summary was generated
+          if block.content.is_some() {
+              // Preserve the prior exchange + current user message (3 messages)
+              // by including them after the compaction block, without thinking
+              // blocks; an assistant turn left with no content is dropped
+              let preserved = messages.split_off(messages.len().saturating_sub(3));
+              *messages = vec![BetaMessageParam::assistant([BetaContentBlock::from(block)])];
+              messages.extend(preserved.into_iter().filter_map(without_thinking));
+          }
+
+          // Continue the request, with the full history if there is no summary
+          let edit = BetaCompact20260112Edit::new();
+          let params = params
+              .messages(messages.clone())
+              .context_management(BetaContextManagementConfig::new().add_edit(edit));
+          response = client.beta().messages().create(params).await?;
+      }
+      let text = response.text();
+
+      // Append the final response
+      messages.push(response.into());
+      Ok(text)
+  }
+
+  fn without_thinking(mut message: BetaMessageParam) -> Option<BetaMessageParam> {
+      if let BetaMessageParam::Assistant(reply) = &mut message
+          && let BetaMessageContentParam::Blocks(blocks) = &mut reply.content
+      {
+          blocks.retain(|block| {
+              !matches!(
+                  block,
+                  BetaContentBlockParam::Thinking(_) | BetaContentBlockParam::RedactedThinking(_)
+              )
+          });
+          if blocks.is_empty() {
+              return None;
+          }
+      }
+      Some(message)
+  }
+
+  // Run a long conversation
+  let mut messages = Vec::new();
+  for prompt in [
+      "Briefly, help me build a Python web scraper",
+      "Briefly, add support for JavaScript-rendered pages",
+      "Briefly, add rate limiting and error handling",
+  ] {
+      println!("{}", chat(&client, &mut messages, prompt).await?);
+  }
+  // Continue calling chat() for as long as the conversation needs
   ```
 </CodeGroup>
 

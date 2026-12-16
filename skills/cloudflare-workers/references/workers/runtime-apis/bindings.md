@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Worker Bindings that allow for interaction with other Cloudflare Resources.
+description: Worker bindings that grant capability-based access to Cloudflare resources and external services.
 title: Bindings (env)
 image: https://developers.cloudflare.com/workers/runtime-apis/bindings/og.png?v=8ce2f2fc2792c44e
 ---
@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/workers/runtime-apis/bindings/og.png?v=
 
 # Bindings (env)
 
-Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform. Bindings provide better performance and less restrictions when accessing resources from Workers than the [REST APIs](https://developers.cloudflare.com/api/) which are intended for non-Workers applications.
+Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform as well as external cloud and AI services. For Cloudflare services, bindings provide better performance and fewer restrictions than the [REST APIs](https://developers.cloudflare.com/api/), which are intended for non-Workers applications. For external providers that support OpenID Connect (OIDC) or mutual TLS, [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) and [mTLS certificates](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls/) bring the same capability-binding model to outbound requests without storing static credentials in your Worker.
 
 During local development, bindings connect to locally simulated resources by default. You can also configure them to connect to real, production resources using [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
@@ -34,11 +34,13 @@ The following bindings are available today:
 - [Durable Objects](https://developers.cloudflare.com/durable-objects/api/)
 - [Dynamic Worker Loaders](https://developers.cloudflare.com/workers/runtime-apis/bindings/worker-loader/)
 - [Environment Variables](https://developers.cloudflare.com/workers/configuration/environment-variables/)
+- [Federated credentials](https://developers.cloudflare.com/workers/configuration/federated-credentials/)
 - [Hyperdrive](https://developers.cloudflare.com/hyperdrive/)
 - [Images](https://developers.cloudflare.com/images/optimization/binding/)
 - [KV](https://developers.cloudflare.com/kv/api/)
 - [Media Transformations](https://developers.cloudflare.com/stream/transform-videos/bindings/)
 - [mTLS](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls/)
+- [OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/)
 - [Queues](https://developers.cloudflare.com/queues/configuration/javascript-apis/)
 - [R2](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/)
 - [Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
@@ -99,7 +101,7 @@ class Default(WorkerEntrypoint):
 		return Response(f"Put {key} successfully!")
 ```
 
-You can think of a binding as a permission and an API in one piece. With bindings, you never have to add secret keys or tokens to your Worker in order to access resources on your Cloudflare account — the permission is embedded within the API itself. The underlying secret is never exposed to your Worker's code, and therefore can't be accidentally leaked.
+You can think of a binding as a permission and an API in one piece. With bindings, you never have to add secret keys or tokens to your Worker in order to access resources on your Cloudflare account — the permission is embedded within the API itself. The underlying secret is never exposed to your Worker's code, and therefore can't be accidentally leaked. [Federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) extend this same model to external providers such as AWS, Google Cloud, Anthropic, and OpenAI by signing short-lived OIDC tokens and authenticating outbound requests outside your Worker's memory.
 
 ## Making changes to bindings
 
@@ -343,5 +345,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/bindings/#page","headline":"Bindings (env)","description":"Worker Bindings that allow for interaction with other Cloudflare Resources.","url":"https://developers.cloudflare.com/workers/runtime-apis/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/bindings/og.png?v=8ce2f2fc2792c44e","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Bindings"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/bindings/#page","headline":"Bindings (env)","description":"Worker bindings that grant capability-based access to Cloudflare resources and external services.","url":"https://developers.cloudflare.com/workers/runtime-apis/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/bindings/og.png?v=8ce2f2fc2792c44e","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Bindings"]}
 ```

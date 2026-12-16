@@ -5,7 +5,7 @@ description: "Browse Cortecs model IDs, capabilities, context windows, and prici
 
 # [Cortecs logo]Cortecs
 
-Access 116 Cortecs models through Mastra's model router. Authentication is handled automatically using the `CORTECS_API_KEY` environment variable.
+Access 117 Cortecs models through Mastra's model router. Authentication is handled automatically using the `CORTECS_API_KEY` environment variable.
 
 Learn more in the [Cortecs documentation](https://cortecs.ai).
 
@@ -264,8 +264,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 64000,
-    "inputCost": 0.334,
-    "outputCost": 1.337
+    "inputCost": 0.306,
+    "outputCost": 1.225
   },
   {
     "model": "cortecs/devstral-2512",
@@ -526,10 +526,10 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1000000,
+    "contextWindow": 1048576,
     "maxOutput": 128000,
-    "inputCost": 1.61,
-    "outputCost": 5.06
+    "inputCost": 1.429,
+    "outputCost": 4.492
   },
   {
     "model": "cortecs/gpt-4.1",
@@ -772,6 +772,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 12.408
   },
   {
+    "model": "cortecs/gpt-6.3-astra",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1050000,
+    "maxOutput": 128000,
+    "inputCost": 9.3,
+    "outputCost": 46.496
+  },
+  {
     "model": "cortecs/gpt-oss-120b",
     "imageInput": false,
     "audioInput": false,
@@ -840,8 +852,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 256000,
-    "inputCost": 0.843,
-    "outputCost": 3.698
+    "inputCost": 0.844,
+    "outputCost": 3.705
   },
   {
     "model": "cortecs/kimi-k2.7-code",
@@ -852,8 +864,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 256000,
-    "inputCost": 0.666,
-    "outputCost": 3.698
+    "inputCost": 0.667,
+    "outputCost": 3.705
   },
   {
     "model": "cortecs/kimi-k3",
@@ -1201,7 +1213,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 32768,
     "inputCost": 0.107,
-    "outputCost": 0.634
+    "outputCost": 0.635
   },
   {
     "model": "cortecs/orion-pro",
@@ -1213,7 +1225,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 32768,
     "inputCost": 0.153,
-    "outputCost": 1.585
+    "outputCost": 1.589
   },
   {
     "model": "cortecs/pixtral-large-2502",
@@ -1357,7 +1369,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 64000,
     "inputCost": 0.107,
-    "outputCost": 0.634
+    "outputCost": 0.635
   },
   {
     "model": "cortecs/qwen3.8-2.4t-a95b",
@@ -1417,7 +1429,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 1048576,
     "maxOutput": 65536,
     "inputCost": 0.057,
-    "outputCost": 0.344
+    "outputCost": 0.345
   },
   {
     "model": "cortecs/voxtral-small-2507",

@@ -43,7 +43,7 @@ On Amazon Bedrock, parts of this page don’t apply as written, so read [Claude 
 
 ## From a Messages API agent loop
 
-If you built an agent by calling `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`; curl: `POST /v1/messages`) in a loop, running tool calls yourself, and appending results to the conversation history, Claude Managed Agents replaces most of that loop code.
+If you built an agent by calling `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`; curl: `POST /v1/messages`) in a loop, running tool calls yourself, and appending results to the conversation history, Claude Managed Agents replaces most of that loop code.
 
 ### What you stop managing
 
@@ -273,6 +273,25 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
       }
     end
   end
+  ```
+
+  ```rust Rust
+  let mut params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [MessageParam::user(task)], 1024)
+          .tools(tools);
+  loop {
+      let response = client.messages().create(&params).await?;
+      if response.stop_reason != Some(StopReason::ToolUse) {
+          break;
+      }
+      let results: Vec<_> = response
+          .tool_uses()
+          .map(|call| call.result(execute_tool(&call.name, &call.input)))
+          .collect();
+      params = params
+          .add_message(response)
+          .add_message(MessageParam::user(results));
+  }
   ```
 </CodeGroup>
 
@@ -530,6 +549,34 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
     break if it.type == :"session.status_idle"
   end
   ```
+
+  ```rust Rust
+  let params = AgentCreateParams::builder()
+      .name("Task Runner")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([BetaManagedAgentsEventParams::user_message(task)])
+      .build();
+  events.send(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Event::SessionStatusIdle(_) = event {
+          break;
+      }
+  }
+  ```
 </CodeGroup>
 
 ### What you control
@@ -547,8 +594,8 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
 | Agent SDK | Managed Agents |
 | ----- | ----- |
-| `ClaudeAgentOptions(...)` (typescript: `options`) constructed for each run | `client.beta.agents.create(...)` (csharp: `client.Beta.Agents.Create(...)`; go: `client.Beta.Agents.New(...)`; java: `client.beta().agents().create(...)`; php: `$client->beta->agents->create(...)`; cli: `ant beta:agents create`; curl: `POST /v1/agents`) once. The server persists and versions the agent. See [Define your agent](https://platform.claude.com/docs/en/managed-agents/agent-setup). |
-| `async with ClaudeSDKClient(...)` or `query(...)` | `client.beta.sessions.create(...)` (csharp: `client.Beta.Sessions.Create(...)`; go: `client.Beta.Sessions.New(...)`; java: `client.beta().sessions().create(...)`; php: `$client->beta->sessions->create(...)`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) then send and receive [events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming). |
+| `ClaudeAgentOptions(...)` (typescript: `options`) constructed for each run | `client.beta.agents.create(...)` (csharp: `client.Beta.Agents.Create(...)`; go: `client.Beta.Agents.New(...)`; java, rust: `client.beta().agents().create(...)`; php: `$client->beta->agents->create(...)`; cli: `ant beta:agents create`; curl: `POST /v1/agents`) once. The server persists and versions the agent. See [Define your agent](https://platform.claude.com/docs/en/managed-agents/agent-setup). |
+| `async with ClaudeSDKClient(...)` or `query(...)` | `client.beta.sessions.create(...)` (csharp: `client.Beta.Sessions.Create(...)`; go: `client.Beta.Sessions.New(...)`; java, rust: `client.beta().sessions().create(...)`; php: `$client->beta->sessions->create(...)`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) then send and receive [events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming). |
 | Functions defined with `@tool` (typescript: `tool()`), dispatched automatically by the SDK | Declare as `{"type": "custom", ...}` on the agent; your client handles `agent.custom_tool_use` events and replies with `user.custom_tool_result`. See [Tools](https://platform.claude.com/docs/en/managed-agents/tools). |
 | Built-in tools run in your process against your filesystem | `{"type": "agent_toolset_20260401"}` runs the same tools inside the session sandbox against `/workspace`. |
 | `cwd`, `add_dirs` (typescript: `additionalDirectories`) point at local paths | Upload or mount [files](https://platform.claude.com/docs/en/managed-agents/files) as session resources. |
@@ -1248,6 +1295,97 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      },
+      environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+      sessions::{
+          BetaManagedAgentsAgentParams, SessionCreateParams,
+          events::{
+              BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+              BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+              BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+          },
+      },
+  };
+  use serde_json::json;
+
+  let client = anthropic::Client::from_env()?;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": { "city": { "type": "string" } },
+      "required": ["city"],
+  }))?;
+  let tool = BetaManagedAgentsCustomToolParams::builder()
+      .name("get_weather")
+      .description("Get the current weather for a city.")
+      .input_schema(schema)
+      .build();
+  let params = AgentCreateParams::builder()
+      .name("weather-agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a concise weather assistant.")
+      .add_tool(tool)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+  let params = EnvironmentCreateParams::new("weather-env")
+      .config(BetaCloudConfigParams::new().networking(networking));
+  let environment = client.beta().environments().create(params).await?;
+
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  fn get_weather(city: &str) -> String {
+      format!("{city}: 18°C, clear")
+  }
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  let message = BetaManagedAgentsEventParams::user_message("What's the weather in Tokyo?");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  events.send(params).await?;
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::AgentMessage(event) => {
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+              println!();
+          }
+          Event::AgentCustomToolUse(call) => {
+              let output = get_weather(call.input["city"].as_str().unwrap_or_default());
+              let result = BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+              let params = EventSendParams::builder()
+                  .session_id(&session.id)
+                  .events([result])
+                  .build();
+              events.send(params).await?;
+          }
+          Event::SessionStatusIdle(idle) => {
+              if let StopReason::EndTurn(_) = idle.stop_reason {
+                  break;
+              }
+          }
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 You create the agent and environment once and reuse them across sessions. The tool function still runs in your process. The difference is that you read the `agent.custom_tool_use` event and send the result explicitly instead of the Agent SDK dispatching it for you.
@@ -1267,7 +1405,7 @@ The tradeoff for Anthropic running the agent loop is that a few things the SDK h
 
 1. [Create an environment](https://platform.claude.com/docs/en/managed-agents/environments) with the networking and runtimes your agent needs.
 2. Port your system prompt and tool selection to an [agent definition](https://platform.claude.com/docs/en/managed-agents/agent-setup).
-3. Replace your loop: [create a session](https://platform.claude.com/docs/en/managed-agents/sessions) with `client.beta.sessions.create()` (go: `client.Beta.Sessions.New()`; csharp: `client.Beta.Sessions.Create()`; java: `client.beta().sessions().create()`; php: `$client->beta->sessions->create()`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) and [stream its events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming) with `client.beta.sessions.events.stream()` (ruby: `client.beta.sessions.events.stream_events()`; go: `client.Beta.Sessions.Events.StreamEvents()`; csharp: `client.Beta.Sessions.Events.StreamStreaming()`; java: `client.beta().sessions().events().streamStreaming()`; php: `$client->beta->sessions->events->streamStream()`; cli: `ant beta:sessions:events stream`; curl: `GET /v1/sessions/{session_id}/events/stream`).
+3. Replace your loop: [create a session](https://platform.claude.com/docs/en/managed-agents/sessions) with `client.beta.sessions.create()` (go: `client.Beta.Sessions.New()`; csharp: `client.Beta.Sessions.Create()`; java, rust: `client.beta().sessions().create()`; php: `$client->beta->sessions->create()`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) and [stream its events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming) with `client.beta.sessions.events.stream()` (ruby: `client.beta.sessions.events.stream_events()`; go: `client.Beta.Sessions.Events.StreamEvents()`; csharp: `client.Beta.Sessions.Events.StreamStreaming()`; java: `client.beta().sessions().events().streamStreaming()`; php: `$client->beta->sessions->events->streamStream()`; cli: `ant beta:sessions:events stream`; curl: `GET /v1/sessions/{session_id}/events/stream`; rust: `client.beta().sessions().events().stream()`).
 4. For any local files the agent reads, upload them through the [Files API](https://platform.claude.com/docs/en/managed-agents/files) and mount them as `resources` (csharp, go: `Resources`).
 5. For any custom tool handlers, run them in your event loop as responses to `agent.custom_tool_use` events.
 6. Run a test session before you point production traffic at the migrated flow.
@@ -1367,6 +1505,13 @@ When a new Claude model is released, migrating a Claude Managed Agents integrati
     version: agent.version,
     model: "claude-opus-5-5"
   )
+  ```
+
+  ```rust Rust
+  let params = AgentUpdateParams::new(&agent.id)
+      .version(agent.version)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5);
+  client.beta().agents().update(params).await?;
   ```
 
   ```hcl Terraform

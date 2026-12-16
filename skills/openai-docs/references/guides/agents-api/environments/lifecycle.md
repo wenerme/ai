@@ -74,7 +74,7 @@ The session stream reports the same request as `agent.session.requires_action`. 
 
 
 
-After deploying the handler, [create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-a-session) and [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input). Match the working directory and any agent filter configured in your handler. The original submission continues if the executor connects before the deadline.
+After deploying the handler, [create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-a-session) and [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work). Match the working directory and any agent filter configured in your handler. The original submission continues if the executor connects before the deadline.
 
 
 

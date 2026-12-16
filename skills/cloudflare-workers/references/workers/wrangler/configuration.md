@@ -43,7 +43,7 @@ It is best practice to treat Wrangler's configuration file as the [source of tru
 	"main": "src/index.js",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-11",
+	"compatibility_date": "2026-12-16",
 	"workers_dev": false,
 	"route": {
 		"pattern": "example.org/*",
@@ -79,7 +79,7 @@ name = "my-worker"
 main = "src/index.js"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-11"
+compatibility_date = "2026-12-16"
 workers_dev = false
 
 [route]
@@ -275,6 +275,10 @@ Non-inheritable keys are configurable at the top-level, but cannot be inherited 
   - A list of Secrets Store bindings that your worker should be bound to. Refer to [Secrets Store](https://developers.cloudflare.com/secrets-store/).
 - `flagship` `object` optional
   - A list of Flagship apps that your Worker should be bound to. Refer to [Flagship](#flagship).
+- `federated_credentials` `object` optional
+  - A list of federated credential bindings that authenticate outbound requests to supported cloud and AI providers without exposing tokens to Worker code. Refer to [Federated credentials](#federated-credentials).
+- `oidc_tokens` `object` optional
+  - A list of OIDC token bindings that issue short-lived OpenID Connect JWTs for your Worker identity. Refer to [OIDC tokens](#oidc-tokens).
 
 ## Types of routes
 
@@ -1413,6 +1417,120 @@ certificate_id = "<CERTIFICATE_ID2>"
 
 mTLS certificate bindings can then be used at runtime to communicate with secured origins via their [`fetch` method](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls).
 
+### Federated credentials
+
+[Federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) authenticate outbound requests to AWS, Google Cloud, Anthropic, and OpenAI using short-lived OpenID Connect (OIDC) federation without exposing tokens or provider credentials to Worker code.
+
+Assign an array of provider objects to the `federated_credentials` key. Each entry requires `binding` and `provider`, plus provider-specific fields.
+
+- `binding` `string` required
+  - The binding name exposed on `env`.
+- `provider` `string` required
+  - Target provider: `"aws"`, `"gcp"`, `"anthropic"`, or `"openai"`.
+- `audience` `string` optional
+  - Overrides the JWT `aud` claim ( `1` to `2,048` printable ASCII characters, no whitespace).
+
+Provider-specific fields:
+
+- **AWS ( `provider = "aws"`):**
+  - `role_arn` `string` required — IAM role ARN ( `arn:aws:iam::<12-digit-account-id>:role/<role-name>`).
+  - `region` `string` required — AWS region for the STS exchange (for example, `"eu-west-1"`).
+- **Google Cloud ( `provider = "gcp"`):**
+  - `workload_identity_provider` `string` required — Resource name using the numeric project number ( `projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/<POOL_ID>/providers/<PROVIDER_ID>`). Pool and provider IDs must be 4 to 32 characters of `[a-z0-9-]` and cannot start with `gcp-`.
+  - `service_account` `string` optional — Service account email for impersonation, domain-wide delegation, or Cloud Run. Required with `subject` or `target_url`.
+  - `scopes` `string[]` optional — 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. For access tokens, defaults to `["https://www.googleapis.com/auth/cloud-platform"]`. Required with `subject`. Omit with `target_url`.
+  - `subject` `string` optional — Workspace user email for keyless domain-wide delegation (requires `service_account` and `scopes`). Omit with `target_url`.
+  - `target_url` `string` optional — HTTPS origin of a [private Cloud Run service](https://developers.cloudflare.com/workers/configuration/federated-credentials/google-cloud/#call-a-private-cloud-run-service) ( `targetUrl` in `cloudflare.config.ts`). Use the `run.app` service URL, not a tag URL or custom domain. Omit the port, path, trailing slash, query, and fragment. Requires `service_account` and cannot be combined with `scopes` or `subject`. The binding sends an ID token instead of an access token.
+- **Anthropic ( `provider = "anthropic"`):**
+  - `organization_id` `string` required — Lowercase Anthropic organization UUID.
+  - `federation_rule_id` `string` required — Federation rule ID ( `fdrl_...`).
+  - `workspace_id` `string` optional — Workspace ID ( `wrkspc_...`). Required when the rule applies to multiple workspaces or all workspaces.
+  - `service_account_id` `string` optional — Service account ID ( `svac_...`). Optional check that the rule targets that exact service account.
+- **OpenAI ( `provider = "openai"`):**
+  - `identity_provider_id` `string` required — [OpenAI Workload Identity Provider ID](https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/#1-configure-workload-identity-federation-in-openai). Copy the exact value from OpenAI.
+  - `service_account_id` `string` required — OpenAI service account ID from the provider mapping. Copy the exact value without changing its prefix.
+
+Example:
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "federated_credentials": [
+    {
+      "binding": "ORDERS_AWS",
+      "provider": "aws",
+      "role_arn": "arn:aws:iam::123456789012:role/orders-worker",
+      "region": "eu-west-1"
+    },
+    {
+      "binding": "ANALYTICS_GCP",
+      "provider": "gcp",
+      "workload_identity_provider": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+      "service_account": "analytics@my-project.iam.gserviceaccount.com"
+    }
+  ]
+}
+```
+
+```toml
+[[federated_credentials]]
+binding = "ORDERS_AWS"
+provider = "aws"
+role_arn = "arn:aws:iam::123456789012:role/orders-worker"
+region = "eu-west-1"
+
+[[federated_credentials]]
+binding = "ANALYTICS_GCP"
+provider = "gcp"
+workload_identity_provider = "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare"
+service_account = "analytics@my-project.iam.gserviceaccount.com"
+```
+
+To configure federated credential bindings for [Previews](https://developers.cloudflare.com/workers/previews/), declare them under `previews.federated_credentials`.
+
+### OIDC tokens
+
+[OIDC token bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) issue short-lived OpenID Connect JWTs (each with a unique `jti`) for your Worker identity through `env.<BINDING>.getToken()`. Each binding is scoped to one fixed audience.
+
+- `binding` `string` required
+  - The binding name exposed on `env`.
+- `audience` `string` required
+  - The `aud` claim of every issued JWT ( `1` to `2,048` printable ASCII characters, no whitespace).
+- `alg` `string` optional
+  - Signing algorithm: `"ES256"` (default) or `"RS256"`.
+
+Example:
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "oidc_tokens": [
+    {
+      "binding": "API_TOKEN",
+      "audience": "https://api.example.com"
+    },
+    {
+      "binding": "AZURE_OIDC",
+      "audience": "api://AzureADTokenExchange",
+      "alg": "RS256"
+    }
+  ]
+}
+```
+
+```toml
+[[oidc_tokens]]
+binding = "API_TOKEN"
+audience = "https://api.example.com"
+
+[[oidc_tokens]]
+binding = "AZURE_OIDC"
+audience = "api://AzureADTokenExchange"
+alg = "RS256"
+```
+
+To configure OIDC token bindings for [Previews](https://developers.cloudflare.com/workers/previews/), declare them under `previews.oidc_tokens`.
+
 ### Workers AI
 
 [Workers AI](https://developers.cloudflare.com/workers-ai/) allows you to run machine learning models, on the Cloudflare network, from your own code – whether that be from Workers, Pages, or anywhere via REST API.
@@ -2536,5 +2654,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/configuration/#page","headline":"Configuration","description":"Use a configuration file to customize the development and deployment setup for your Worker project and other Developer Platform products.","url":"https://developers.cloudflare.com/workers/wrangler/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/configuration/#page","headline":"Configuration","description":"Use a configuration file to customize the development and deployment setup for your Worker project and other Developer Platform products.","url":"https://developers.cloudflare.com/workers/wrangler/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -55,6 +55,7 @@ with a description of the values:
 | **ID**                | Audit event `id`.                                                                  |
 | **Author ID**         | ID of the author.                                                                  |
 | **Author Name**       | Full name of the author.                                                           |
+| **Author Email**      | Email address of the author.                                                       |
 | **Entity ID**         | ID of the scope.                                                                   |
 | **Entity Type**       | Type of the scope (`Project`, `Group`, `User`, or `Gitlab::Audit::InstanceScope`). |
 | **Entity Path**       | Path of the scope.                                                                 |
@@ -63,9 +64,9 @@ with a description of the values:
 | **Target Details**    | Details of the target.                                                             |
 | **Action**            | Description of the action.                                                         |
 | **IP Address**        | IP address of the author who performed the action.                                 |
-| **Created At (UTC)**  | Formatted as `YYYY-MM-DD HH:MM:SS`.                                                |
+| **Created At (UTC)**  | Formatted as ISO 8601, for example `2026-12-16T10:00:00Z`.                         |
 
-All items are sorted by `created_at` in ascending order.
+All items are sorted by `created_at` in descending order, newest first.
 
 ## User impersonation
 

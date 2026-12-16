@@ -210,6 +210,10 @@ the burst limit is also 2,000 requests each minute, so the two limits are the sa
 | Note creation on issues and merge requests                                                                    | 60 requests each minute         |
 | Advanced, project, or group search API for an IP address                                                      | 100 requests each minute        |
 | Advanced, project, or group search API for a user                                                             | 100 requests each minute        |
+| [GitLab Query Language (GLQL)](../../api/glql.md#database-time-limits) database time for a user               | 1,000 seconds every 15 minutes  |
+| GLQL database time for a user, in GitLab Duo Agent Platform flows                                             | 2,000 seconds every 15 minutes  |
+| GLQL database time for a query, across all users                                                              | 300 seconds every 15 minutes    |
+| GLQL database time for an unauthenticated IP address                                                          | 60 seconds every 15 minutes     |
 | GitLab Pages requests for an IP address                                                                       | 1,000 requests every 50 seconds |
 | GitLab Pages requests for a GitLab Pages domain                                                               | 5,000 requests every 10 seconds |
 | GitLab Pages TLS connections for an IP address                                                                | 1,000 requests every 50 seconds |

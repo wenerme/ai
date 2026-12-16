@@ -523,7 +523,8 @@ include:
   - template: Jobs/SAST.gitlab-ci.yml
 ```
 
-A FIPS-compliant image is only available for the GitLab Advanced SAST and Semgrep-based analyzer.
+A FIPS-enabled image is available only for GitLab Advanced SAST, GitLab Advanced SAST C/C++, and the Semgrep-based analyzer.
+For GitLab Advanced SAST C/C++ requirements, see [FIPS-enabled images for C/C++](advanced_sast_cpp.md#use-a-fips-enabled-image).
 
 > [!warning]
 > To use SAST in a FIPS-compliant manner, you must [exclude other analyzers from running](analyzers.md#customize-analyzers). If you use a FIPS-enabled image to run Advanced SAST or Semgrep in [a runner with a non-root user](https://docs.gitlab.com/runner/install/kubernetes_helm_chart_configuration/#run-with-non-root-user), you must update the `run_as_user` attribute under `runners.kubernetes.pod_security_context` to use the ID of the `gitlab` user [created by the image](https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/blob/a5d822401014f400b24450c92df93467d5bbc6fd/Dockerfile.fips#L58), which is `1000`.

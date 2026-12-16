@@ -164,6 +164,17 @@ The simplest setup is in beta on the Claude API and on [Claude Models on Google 
 
   puts response.model
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .fallbacks(BetaFallbacksParam::Default)
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.model);
+  ```
 </CodeGroup>
 
 The following sections cover what a refusal response contains, when to use server-side or client-side fallback, and how each is billed.
@@ -497,6 +508,28 @@ Default routing never draws the up-front [oversized-image rejection](https://pla
   model = response.model
   puts JSON.generate({stop_reason:, model:, served_by_fallback:})
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .fallbacks(BetaFallbacksParam::Default)
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+  let response = client.beta().messages().create(params).await?;
+
+  // A fallback_message entry in usage.iterations means a fallback model ran;
+  // pair it with stop_reason to confirm the fallback served the response.
+  let iterations = response.usage.iterations.unwrap_or_default();
+  let fallback_ran = iterations
+      .iter()
+      .any(|iteration| matches!(iteration, BetaIterationsUsageItem::FallbackMessage(_)));
+  let served_by_fallback = fallback_ran && response.stop_reason != Some(BetaStopReason::Refusal);
+
+  println!("stop_reason: {:?}", response.stop_reason);
+  println!("model: {}", response.model);
+  println!("served_by_fallback: {served_by_fallback}");
+  ```
 </CodeGroup>
 
 Anthropic sets safeguards for each model individually and for each policy category, in line with the model’s capability: depending on the category, a flagged request might fall back to a less capable model or be declined. The `"default"` mode encodes these per-model, per-category recommendations for you, so a refused request is retried on the model Anthropic recommends for that category. Fallbacks are visible either way: the response names the model that served it, and the `fallback` content block marks the handoff.
@@ -647,6 +680,17 @@ The highlighted lines are the only difference from the default-routing request.
   )
 
   puts response.model
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .fallbacks([BetaFallbackParam::new(Model::ClaudeOpus4_8)])
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.model);
   ```
 </CodeGroup>
 
@@ -1132,6 +1176,10 @@ Pass `BetaRefusalFallbackMiddleware` (typescript: `betaRefusalFallbackMiddleware
   )
   puts "served by: #{message.model}"
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have the refusal-fallback middleware. Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) or [a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
 </CodeGroup>
 
 For fast mode requests, use `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; ruby: `nil`) for `speed` on each fallback entry, as [Fallback for fast mode requests](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) shows.
@@ -1183,7 +1231,7 @@ When fast mode requests fall back, each attempt runs, and is billed, at fast spe
 
 A `speed` on the attempt’s `fallbacks` entry overrides this, so you know its speed in advance:
 
-* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`) runs that attempt at standard speed if the request sends the `server-side-fallback-2026-07-01` header.
+* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`; rust: `Nullable::Null`) runs that attempt at standard speed if the request sends the `server-side-fallback-2026-07-01` header.
 * `"fast"` runs that attempt at fast speed only. Where the model has no fast mode, the API rejects the whole request up front. If your fast mode limit on that model is 0, or you have reached it, you get the previous attempt’s refusal.
 
 With `fallbacks: "default"`, no entry can set `speed`, so name your models to control it.
@@ -1308,6 +1356,10 @@ With this client, a fast mode request on Claude Opus 5.5 that is refused goes to
     ]
   )
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have the refusal-fallback middleware. Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) or [a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### With a manual retry

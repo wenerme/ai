@@ -59,6 +59,45 @@ To turn on GitLab Advanced SAST C/C++ analysis in your project:
 1. Complete the fields according to your standard workflow, then select **Create merge request**.
 1. Review and edit the merge request according to your standard workflow, then select **Merge**.
 
+## Use a FIPS-enabled image
+
+To run GitLab Advanced SAST C/C++ on a FIPS-enabled host, use the `clangsa` FIPS-enabled image
+with analyzer version 1.9.1 or later. Earlier versions fail on FIPS-enabled hosts.
+The analyzer version is separate from your GitLab version.
+
+For general information about FIPS-enabled SAST images, see [FIPS-enabled images](_index.md#fips-enabled-images).
+
+Prerequisites:
+
+- Complete the [prerequisites to turn on C/C++ analysis](#turn-on-gitlab-advanced-sast-cc-analysis).
+
+To use the FIPS-enabled image, set the `-fips` image suffix in addition to your C/C++ configuration:
+
+- If you're using the CI/CD template, add the `SAST_IMAGE_SUFFIX` CI/CD variable:
+
+  ```yaml
+  include:
+    - template: Jobs/SAST.gitlab-ci.yml
+
+  variables:
+    GITLAB_ADVANCED_SAST_CPP_ENABLED: "true"
+    SAST_COMPILATION_DATABASE: "compile_commands.json"
+    SAST_IMAGE_SUFFIX: "-fips"
+  ```
+
+- If you're using the CI/CD component, add the `image_suffix` input parameter:
+
+  ```yaml
+  include:
+    - component: gitlab.com/components/sast/sast@main
+      inputs:
+        run_advanced_sast_cpp: "true"
+        image_suffix: "-fips"
+
+  variables:
+    SAST_COMPILATION_DATABASE: "compile_commands.json"
+  ```
+
 ## Compilation database
 
 The GitLab Advanced SAST CPP analyzer requires a compilation database (CDB) to correctly parse and analyze source files.
@@ -437,3 +476,54 @@ cdb_append . "-I'$PWD/include-cache'"
 
 For a full demonstration, see the
 [example](https://gitlab.com/gitlab-org/security-products/demos/experiments/advanced-sast-cpp/OpenSceneGraph/-/merge_requests/4).
+
+### Error: `[digital envelope routines] unsupported` on a FIPS-enabled host
+
+When you run the `gitlab-advanced-sast-cpp` job on a FIPS-enabled host, the job might fail
+at the start of analysis with an error like the following:
+
+```plaintext
+Traceback (most recent call last):
+  ...
+  File ".../multiprocess/connection.py", line ..., in ...
+ValueError: [digital envelope routines] unsupported
+```
+
+CodeChecker MD5 operations cause this error in analyzer versions earlier than 1.9.1.
+
+To resolve this issue, run analyzer version 1.9.1 or later:
+
+1. In the `gitlab-advanced-sast-cpp` job log, find the line that contains
+   `GitLab GitLab Advanced SAST CPP analyzer`. The analyzer version is at the end of the line.
+   For example:
+
+   ```plaintext
+   [INFO] [GitLab Advanced SAST CPP] [2026-12-07T10:00:00Z] ▶ GitLab GitLab Advanced SAST CPP analyzer v1.8.0
+   ```
+
+   In this example, the version is `1.8.0`, which is earlier than 1.9.1.
+1. If the version is earlier than 1.9.1, ensure the runner pulls the updated image.
+   The default image tag, `1` or `1-fips`, points to the latest 1.x release.
+   If you mirror analyzer images to a local registry, import the updated image into that registry again.
+   If your runner reuses cached images, the job might run an earlier image.
+   A runner administrator can pull the updated image, depending on the runner's pull policy.
+   For more information, see
+   [configure how runners pull images](https://docs.gitlab.com/runner/executors/docker/#configure-how-runners-pull-images).
+1. Run the job again, and confirm that the job log shows version 1.9.1 or later.
+
+Alternatively, to run an exact analyzer version, set `SAST_ANALYZER_IMAGE_TAG` in the
+`gitlab-advanced-sast-cpp` job:
+
+```yaml
+gitlab-advanced-sast-cpp:
+  variables:
+    SAST_ANALYZER_IMAGE_TAG: "1.9.1"
+```
+
+When you add this override to your full FIPS configuration, the job uses the `1.9.1-fips` image
+because of the `-fips` suffix. This setting pins the exact version, so you must update it to
+receive future fixes.
+
+Pinning a version does not force the runner to pull the image.
+The runner can fetch an image that is not present, according to the runner's pull policy,
+and can reuse an image that is already cached.

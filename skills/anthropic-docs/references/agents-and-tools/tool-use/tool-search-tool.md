@@ -552,6 +552,50 @@ The following example includes the tool search tool and two deferred tools:
 
   puts message
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      location: String,
+      unit: Option<Unit>,
+  }
+
+  #[derive(JsonSchema)]
+  #[serde(rename_all = "lowercase")]
+  enum Unit {
+      Celsius,
+      Fahrenheit,
+  }
+
+  #[derive(JsonSchema)]
+  struct SearchFiles {
+      query: String,
+      file_types: Option<Vec<String>>,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool_search = ToolSearchToolRegex20251119::new(
+      ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
+  );
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the weather at a specific location")
+      .defer_loading(true);
+
+  let search_files = Tool::for_type::<SearchFiles>("search_files")
+      .description("Search through files in the workspace")
+      .defer_loading(true);
+
+  let question = MessageParam::user("What is the weather in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
+      .add_tool(tool_search)
+      .add_tool(get_weather)
+      .add_tool(search_files);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Claude searches the catalog, discovers `get_weather`, and calls it. The response ends with `stop_reason: "tool_use"`. Run the discovered tool and return a `tool_result` as in [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls). [Response format](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#response-format) shows the blocks you get back and what to send next.

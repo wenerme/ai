@@ -335,6 +335,15 @@ Removing a certificate reference from a VPC Service, or deleting the VPC Service
 
 If a certificate does not match your origin, the connection fails instead of falling back to weaker verification, and `fetch()` throws an exception that includes the reason, for example `CERTIFICATE_VERIFY_FAILED`. Refer to [Troubleshooting](https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/) for TLS errors.
 
+## Authenticate Worker requests
+
+Workers VPC provides private network connectivity, while transport and application authentication serve different roles:
+
+- **Client certificates (mTLS)** are configured on the VPC Service. They prove the TLS connection came through that VPC Service, are shared by every Worker bound to it, and require uploading and rotating certificates.
+- **[OpenID Connect (OIDC) token bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) ( `oidc_tokens`)** are configured on the calling Worker. Each `getToken()` call mints a five-minute Cloudflare-signed JSON Web Token (JWT) carrying your Worker's permanent identity ( `sub: "worker:<WORKER_ID>"`) and environment ( `execution: "deployed"` versus Previews), with no static API keys to store or rotate.
+
+You can use both layers together: HTTPS with a custom CA or client certificate for transport security, and an `oidc_tokens` bearer token for per-Worker authorization on your private API. Refer to [Authenticate to a private API with OIDC tokens](https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/) for a complete walkthrough.
+
 ## Configuration examples
 
 These configurations represent the expected contract of the [REST API for creating a VPC Service](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/), a type of service within the broader connectivity directory.
@@ -504,7 +513,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-16",
   	env: {
   		PRIVATE_API: bindings.vpcService({
   			id: "e6a0817c-79c5-40ca-9776-a1c019defe70",
@@ -524,7 +533,7 @@ Wrangler
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-16",
 	"vpc_services": [
 		{
 			"binding": "PRIVATE_API",
@@ -541,7 +550,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-16"
 
 [[vpc_services]]
 binding = "PRIVATE_API"
@@ -566,7 +575,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-16",
   	env: {
   		PRIVATE_API: bindings.vpcService({
   			id: "daf43e8c-a81a-4242-9912-4a2ebe4fdd79",
@@ -674,5 +683,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#page","headline":"VPC Services","description":"Register private network resources as VPC Services that Workers can access through Cloudflare Tunnel.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/og.png?v=2c2633353a7f0d7f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#page","headline":"VPC Services","description":"Register private network resources as VPC Services that Workers can access through Cloudflare Tunnel.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/og.png?v=2c2633353a7f0d7f","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

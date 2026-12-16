@@ -116,7 +116,7 @@ Prerequisites:
 1. Create a `CODEOWNERS` file in your [preferred location](#codeowners-file).
 1. Define some rules in the file following the [`CODEOWNERS` syntax](reference.md).
    Some suggestions:
-   - Configure the [**All eligible users**](../merge_requests/approvals/rules.md#code-owners-as-approvers) approval rule.
+   - Configure the [**Minimum required approvals**](../merge_requests/approvals/rules.md#code-owners-as-approvers) approval rule.
    - [Require code owner approval](../repository/branches/protected.md#require-code-owner-approval) on a protected branch.
 1. Commit your changes, and push them up to GitLab.
 

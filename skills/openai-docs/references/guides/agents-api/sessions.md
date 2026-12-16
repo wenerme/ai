@@ -2,16 +2,28 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-A session keeps an agent's configuration, conversation, and saved work over time. Reuse the same session to send follow-up messages and continue the work.
+A session holds the agent's configuration, conversation, and saved work. Create one session per chat or thread. Different chats can use the same [saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions) and still have separate conversations.
+
+## Handle a chat message
+
+Look up the chat in your application after checking the user's access. Use the session ID stored with that chat to decide what to send.
+
+| Chat state              | What your application sends                                          | What happens                                                                                     |
+| ----------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| New chat                | Create a session with `input` set to “What plan is customer 123 on?” | The agent starts the first turn. Save `session.id` from `agent.session.created` with the chat.   |
+| Same chat, idle session | Send “How many seats does that include?” to the saved session ID.    | A new turn can use the previous question, tool result, and answer.                               |
+| Same chat, active turn  | Send “Only count paid seats” to the same session.                    | The message steers the current turn. Queue it in your app instead if it needs a separate answer. |
+
+For text chat, pass the new message as a string to the session helper in your SDK. The SDK builds the input event. If you build events yourself, put the user's words in `input_text.text`. Leave out the transcript, routing IDs, and serialized chat record. Use [content parts](#send-an-image) for messages that include images.
+
+The [quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md) shows both turns in one program. To look up notes or messages from other sessions, see [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md).
 
 
 
 
 ## Sessions and turns
 
-A turn is one cycle of work within a session. A message sent to an idle session starts a new turn. A message sent during an active turn steers that turn.
-
-Turns run asynchronously. Your application can follow progress through streaming or receive session state changes through [webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md).
+A turn is one cycle of work within a session. Turns run asynchronously. Your application can follow progress through streaming or receive session state changes through [webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md).
 
 Use [scheduled automations](https://developers.openai.com/api/docs/guides/agents-api/sessions/automations.md) to start work at a future time or on a recurring schedule. An automation can create a new session for each run or continue an existing conversation.
 

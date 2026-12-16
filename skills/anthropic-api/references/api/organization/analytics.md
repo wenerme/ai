@@ -998,13 +998,21 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
     Number of plugin invocations on the requested day
 
+  - `organization_plugin_id: string or null`
+
+    ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead.
+
   - `plugin_id: string or null`
 
-    Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+    Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
 
   - `plugin_name: string`
 
     Name of the plugin
+
+  - `qualified_plugin_name: string or null`
+
+    Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
 
   - `chat_cowork_unified_metrics: optional AnalyticsPluginChatCoworkUnifiedMetrics or null`
 
@@ -1401,7 +1409,7 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
   - `plugin_id: string or null`
 
-    ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+    ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins.
 
   - `share_status: "organization" or "private" or "public" or null`
 
@@ -3705,13 +3713,21 @@ range-rollup mode like `/skills`.
 
     Number of plugin invocations on the requested day
 
+  - `organization_plugin_id: string or null`
+
+    ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead.
+
   - `plugin_id: string or null`
 
-    Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+    Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
 
   - `plugin_name: string`
 
     Name of the plugin
+
+  - `qualified_plugin_name: string or null`
+
+    Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
 
   - `chat_cowork_unified_metrics: optional AnalyticsPluginChatCoworkUnifiedMetrics or null`
 
@@ -3764,8 +3780,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/plugins \
       "distinct_user_count": 0,
       "install_count": 0,
       "invocation_count": 0,
+      "organization_plugin_id": "organization_plugin_id",
       "plugin_id": "plugin_id",
       "plugin_name": "plugin_name",
+      "qualified_plugin_name": "qualified_plugin_name",
       "chat_cowork_unified_metrics": {
         "distinct_session_plugin_used_count": 0
       },
@@ -3940,7 +3958,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `plugin_id: string or null`
 
-    ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+    ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins.
 
   - `share_status: "organization" or "private" or "public" or null`
 

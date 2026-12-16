@@ -128,6 +128,15 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     The example in [List available models](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#list-available-models) also needs AWS’s Bedrock client. Add `gem "aws-sdk-bedrock"` to your `Gemfile`.
   </Tab>
 
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features bedrock
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+
+    The Rust SDK has no version from before API version `2026-10-21`. To call models numbered 4.6 or lower, set the client’s `anthropic-version` header to `bedrock-2023-05-31`.
+  </Tab>
+
   <Tab title="Boto3 (Python)">
     ```bash
     pip install "boto3>=1.28.59"
@@ -541,6 +550,29 @@ The following examples show how to generate text from Claude on Bedrock:
     ```
   </Tab>
 
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    // Uses the default AWS credential providers, such as ~/.aws/credentials or the
+    // AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.
+    let client = bedrock::ClientBuilder::from_env()
+        .region("us-west-2")
+        // Required for models numbered 4.6 or lower
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    let model = "global.anthropic.claude-opus-4-6-v1";
+    let question = MessageParam::user("Hello, world");
+    let params = MessageCreateParams::new(model, [question], 256);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    ```
+  </Tab>
+
   <Tab title="Boto3 (Python)">
     ```python
     import boto3
@@ -751,6 +783,28 @@ To provide a token programmatically:
       messages: [{role: "user", content: "Hello!"}]
     )
     puts message.content.first.text
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock::ClientBuilder::from_env()
+        .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
+        .region("us-west-2")
+        // Required for models numbered 4.6 or lower
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    let model = "us.anthropic.claude-opus-4-6-v1";
+    let question = MessageParam::user("Hello!");
+    let params = MessageCreateParams::new(model, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
     ```
   </Tab>
 </Tabs>
@@ -994,6 +1048,26 @@ To use global endpoints, add the `global.` prefix to the base model ID:
     )
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock::ClientBuilder::from_env()
+        .region("us-west-2")
+        // Required for models numbered 4.6 or lower
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    let model = "global.anthropic.claude-opus-4-6-v1";
+    let question = MessageParam::user("Hello, world");
+    let params = MessageCreateParams::new(model, [question], 256);
+    let message = client.messages().create(params).await?;
+    ```
+  </Tab>
 </Tabs>
 
 **Using regional endpoints (CRIS):**
@@ -1151,6 +1225,27 @@ To use regional endpoints, replace the `global.` prefix with a regional prefix s
       max_tokens: 256,
       messages: [{role: "user", content: "Hello, world"}]
     )
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock::ClientBuilder::from_env()
+        .region("us-west-2")
+        // Required for models numbered 4.6 or lower
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    // Using US regional endpoint (CRIS)
+    let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
+    let question = MessageParam::user("Hello, world");
+    let params = MessageCreateParams::new(model, [question], 256);
+    let message = client.messages().create(params).await?;
     ```
   </Tab>
 </Tabs>

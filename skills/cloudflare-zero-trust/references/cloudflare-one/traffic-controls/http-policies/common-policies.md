@@ -959,20 +959,24 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 
 ## Filter WebSocket traffic
 
-Gateway does not inspect or log [WebSocket ↗︎](https://datatracker.ietf.org/doc/html/rfc6455) traffic. Instead, Gateway will only log the HTTP details used to make the WebSocket connection, as well as [network session information](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_network_sessions/). To filter your WebSocket traffic, create a policy with the `101` HTTP response code.
+Use the [WebSocket Upgrade selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#websocket-upgrade) to allow or block [WebSocket ↗︎](https://datatracker.ietf.org/doc/html/rfc6455) upgrade requests. The selector matches the client request, regardless of whether the upgrade succeeds. Filtering on HTTP response code `101` only matches successful upgrades.
+
+Blocked WebSocket upgrade requests receive `403 Forbidden` instead of a `302 Found` redirect to the [block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/).
+
+The following policy blocks WebSocket upgrade requests:
 
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
-| HTTP Response | is | *101 SWITCHING\_PROTOCOLS* | Allow |
+| WebSocket Upgrade | is | *True* | Block |
 
 ```sh
 cf zero-trust gateway rules create \
-  --name "Filter WebSocket" \
-  --description "Filter WebSocket traffic with HTTP response code 101" \
+  --name "Block WebSocket upgrades" \
+  --description "Block WebSocket upgrade requests" \
   --enabled true \
-  --action allow \
+  --action block \
   --filters http \
-  --traffic 'http.response.status_code == 101'
+  --traffic 'ws.upgrade'
 ```
 
 <details>
@@ -996,18 +1000,22 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 	--request POST \
 	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 	--json '{
-		"name": "Filter WebSocket",
-		"description": "Filter WebSocket traffic with HTTP response code 101",
+		"name": "Block WebSocket upgrades",
+		"description": "Block WebSocket upgrade requests",
 		"enabled": true,
-		"action": "allow",
+		"action": "block",
 		"filters": [
 				"http"
 		],
-		"traffic": "http.response.status_code == 101",
+		"traffic": "ws.upgrade",
 		"identity": "",
 		"device_posture": ""
 	}'
 ```
+
+Gateway logs the HTTP request used to establish the connection. WebSocket upgrade information is available in the [Gateway HTTP Logpush dataset](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/gateway_http/#iswebsocketupgrade) as `IsWebSocketUpgrade` and through the [GraphQL Analytics API](https://developers.cloudflare.com/cloudflare-one/insights/analytics/gateway/#graphql-queries) as the `isWebsocketUpgrade` dimension on `gatewayL7RequestsAdaptiveGroups`. Both indicate whether the client requested an upgrade, even if it failed. The GraphQL dimension returns `1` for upgrade requests and `0` otherwise.
+
+Gateway also logs [network session information](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_network_sessions/). Gateway does not inspect or log WebSocket message content.
 
 Was this helpful?
 
@@ -1018,5 +1026,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","WebSockets","Google"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","WebSockets","Google"]}
 ```

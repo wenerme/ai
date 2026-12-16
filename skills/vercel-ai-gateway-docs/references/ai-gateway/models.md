@@ -223,6 +223,7 @@
 | inworld/inworld-stt-1 | transcription | 0 | $0.15/hr | — | inworld | transcription |
 | inworld/inworld-tts-2 | speech | 0 | $25.00/1M | $0.00/1M | inworld | speech |
 | inworld/inworld-tts-2-flash | speech | 0 | $15.00/1M | $0.00/1M | inworld | speech |
+| juice/juice-1 | chat | 32K | $4.00/1M | $22.00/1M | juice | reasoning, vision |
 | klingai/kling-4.0 | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, text-to-video, image-to-video, reference-to-video, audio-generation |
 | klingai/kling-4.0-flash | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, text-to-video, image-to-video, reference-to-video, audio-generation |
 | klingai/kling-image-4.0 | image | 0 | $0.00/1M | $0.00/1M | klingai | image-generation, file-input |
@@ -234,6 +235,7 @@
 | klingai/kling-v3.0-i2v | video | 0 | $0.00/1M | $0.00/1M | klingai | image-to-video, multi-shot, audio-generation |
 | klingai/kling-v3.0-motion-control | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, motion-control |
 | klingai/kling-v3.0-t2v | video | 0 | $0.00/1M | $0.00/1M | klingai | text-to-video, multi-shot, audio-generation |
+| langchain/raven-1 | decision | 5M | Free | Free | langchain | decision, free |
 | liquid/d1.2 | decision | 65.5K | $0.02/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.2-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.3-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
@@ -251,9 +253,7 @@
 | meta/muse-image-1.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
 | meta/muse-spark-1.1 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-1.2 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
-| meta/muse-spark-1.2-contributor | chat | 1.0M | $0.10/1M | $0.20/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-1.3 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
-| meta/muse-spark-1.3-contributor | chat | 1.0M | $0.10/1M | $0.20/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-open | chat | 1.0M | $1.25/1M | $4.25/1M | fireworks, baseten, togetherai, modal, nebius | implicit-caching, reasoning, structured-output, tool-use, vision |
 | meta/muse-wonder-1.0 | chat | 1.0M | $4.00/1M | $20.00/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | microsoft/decision-1.1 | decision | 0 | $0.04/1M | $0.00/1M | azure | decision |
@@ -408,7 +408,7 @@
 | perplexity/pplx-decider-flash-v1.3 | decision | 262.1K | $0.01/1M | $0.00/1M | perplexity | decision, vision, open-weights |
 | perplexity/pplx-decider-v1.2 | decision | 262.1K | $0.02/1M | $0.00/1M | perplexity | decision, vision |
 | perplexity/pplx-decider-v1.3 | decision | 262.1K | $0.02/1M | $0.00/1M | perplexity | decision, vision, open-weights |
-| perplexity/pplx-embed-v1-0.6b | embedding | 32K | $0.00/1M | $0.00/1M | perplexity | open-weights |
+| perplexity/pplx-embed-v1-0.6b | embedding | 32K | $0.004/1M | $0.00/1M | perplexity | open-weights |
 | perplexity/pplx-embed-v1-4b | embedding | 32K | $0.03/1M | $0.00/1M | perplexity | open-weights |
 | perplexity/search | tool | 0 | $0.00/1M | $0.00/1M | perplexity | tool, web-search |
 | perplexity/sonar | chat | 127K | $0.25/1M | $2.50/1M | perplexity | vision, structured-output, reasoning, web-search |
@@ -672,7 +672,7 @@ The Qwen3.6 native vision-language Plus series models demonstrate exceptional pe
 The Qwen3.7 native vision-language Flash model series delivers a comprehensive upgrade over 3.6-Flash in multimodal understanding and agent execution. This model particularly excels in enhanced multimodal foundations with stronger universal object recognition, further improved real-world perception and spatial intelligence, significantly upgraded multimodal agent capabilities for Search Agent and CI Agent scenarios with more stable end-to-end task execution, as well as optimized multimodal coding for a smoother vibe coding experience.
 
 - **Max output tokens:** 64K
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.006/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/alibaba/qwen3.7-flash>
 
@@ -762,7 +762,7 @@ Qwen3.8-Omni-Flash is Alibaba’s native multimodal model for understanding text
 Qwen 4 35B A3B is the first open-weight model in the Qwen 4 family: a natively multimodal mixture-of-experts model with 35 billion total and about 3 billion active parameters. It takes text, image, and video input with a 1M-token context window, and is built for agentic coding, professional knowledge work, long-document analysis, and high-volume serving.
 
 - **Max output tokens:** 262.1K
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.003/1M
 - **Details:** <https://vercel.com/ai-gateway/models/alibaba/qwen4-35b-a3b>
 
 ### alibaba/qwen4-max
@@ -886,7 +886,7 @@ A very low cost multimodal model that is lightning fast for processing image, vi
 A text-only model that delivers the lowest latency responses at very low cost.
 
 - **Max output tokens:** 8.2K
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.0088/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/amazon/nova-micro>
@@ -1207,7 +1207,7 @@ FLUX 3 Image is Black Forest Labs’ image generation and editing model. It supp
 
 FLUX 3 Image Klein is Black Forest Labs’ smaller, faster image generation and editing model, with 5.6 billion parameters and open weights. It supports text-to-image generation, image editing, multiple reference images, and layouts specified with bounding boxes. The hosted API produces images across five resolution classes from 768 × 768 to 4K.
 
-- **Image cost:** $0.01/1M
+- **Image cost:** $0.009/1M
 - **Details:** <https://vercel.com/ai-gateway/models/bfl/flux-3-image-klein>
 
 ### bfl/flux-3-video
@@ -1337,7 +1337,7 @@ A video generation model that supports multi-shot storytelling. It excels in sem
 
 Seedance 1.0 Pro Fast delivers top performance at an unbeatable price, balancing quality, speed, and cost. Built on Seedance 1.0 Pro’s core strengths, it’s faster and more cost-efficient for creators.
 
-- **Video cost:** $0.01/1M
+- **Video cost:** $0.0097/1M
 - **Details:** <https://vercel.com/ai-gateway/models/bytedance/seedance-v1.0-pro-fast>
 
 ### bytedance/seedream-4.0
@@ -1519,7 +1519,7 @@ and the Muon optimizer for faster convergence and greater training stability
 DeepSeek-V4-Flash-Vision-Exp is an experimental multimodal model that combines the agentic reasoning, coding, and world knowledge capabilities of DeepSeek-V4-Flash with advanced visual understanding. It delivers major gains on vision-dependent agent workflows while performing strongly across leading coding, repository, data science, automation, and multimodal benchmarks.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.0069/1M
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4-flash-vision-exp>
 
 ### deepseek/deepseek-v4-pro
@@ -1549,7 +1549,7 @@ This is the 8/13 updated weights version of DeepSeek V4 Pro.
 DeepSeek V4.1 Flash is an AI model from DeepSeek designed for fast, efficient multimodal interactions. It combines native multimodal capabilities with a new architecture focused on stronger performance, faster responses, and lower computational cost.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.0015/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash>
@@ -1559,7 +1559,7 @@ DeepSeek V4.1 Flash is an AI model from DeepSeek designed for fast, efficient mu
 DeepSeek-V4.1-Flash-1017 is a minor update to DeepSeek-V4.1-Flash, delivering substantial improvements across reasoning, coding, agentic tasks, and visual benchmarks. Alongside these gains, the model reduces task execution time and output length, enabling users to complete tasks faster and at lower cost and advancing the performance–cost Pareto frontier across multiple agent harnesses.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.0015/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1017>
@@ -1588,7 +1588,7 @@ DeepSeek V4.1 Flash 1017 Ultrafast serves the October 17, 2026 update of DeepSee
 12/14 snapshot of DeepSeek V4.1 Flash, with stronger long-horizon agent performance, parallel tool calls that shorten end-to-end task time, and improved computer use.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.0015/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214>
@@ -2209,7 +2209,7 @@ Mercury 3 is Inception’s most capable model for agentic workflows and real-tim
 Ling 3.0 Flash is designed with token efficiency and production-scale agentic inference as key priorities, enabling developers to complete more useful work within constrained token, latency, and serving-cost budgets.
 
 - **Max output tokens:** 32K
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.0042/1M
 - **Details:** <https://vercel.com/ai-gateway/models/inclusionai/ling-3.0-flash>
 
 ### inclusionai/ling-3.0-flash-fin
@@ -2294,6 +2294,13 @@ Inworld's fastest and most cost-efficient text-to-speech model.
 
 - **Details:** <https://vercel.com/ai-gateway/models/inworld/inworld-tts-2-flash>
 
+### juice/juice-1
+
+Juice 1 is Juice AI's web design and HTML generation model. Given a natural-language prompt and optional reference images, it designs a finished, self-contained HTML page with bespoke generated photography, illustrations, cutouts, and inline SVG. It supports streaming and single-response generation as well as multi-turn conversational edits, making it well suited to coding agents, developers, and product teams building landing pages, customer portals, and UI screens.
+
+- **Max output tokens:** 32K
+- **Details:** <https://vercel.com/ai-gateway/models/juice/juice-1>
+
 ### klingai/kling-4.0
 
 Kling 4.0 unified text-to-video, multi-keyframe image-to-video, and Omni multi-reference video model with native audio, supporting 720p, 1080p, and 4K resolutions and 3 to 30 second durations.
@@ -2371,6 +2378,12 @@ Build upon an All-in-One product framework, the Kling 3.0 model series supports 
 - **Video cost:** $0.17/1M
 - **Details:** <https://vercel.com/ai-gateway/models/klingai/kling-v3.0-t2v>
 
+### langchain/raven-1
+
+Raven 1 is LangChain's trajectory model for AI agent evaluation. It answers yes/no, multiple-choice, and score questions about entire agent trajectories of up to 5 million tokens, returning probabilities and evidence spans that point to the messages and tool calls behind each result. LangChain reports about 90% of Claude Opus 5.5's evaluation accuracy at roughly 450x lower cost, making it practical to evaluate every production trajectory instead of a sample.
+
+- **Details:** <https://vercel.com/ai-gateway/models/langchain/raven-1>
+
 ### liquid/d1.2
 
 Liquid d1.2 is a decision model for classification, routing, and scoring across text and images. It answers typed yes/no, multiple-choice, and scale questions about shared state in a single forward pass and returns structured answers with calibrated probabilities, without generating output tokens.
@@ -2402,7 +2415,7 @@ LFM2.5-24B-A2B is a text-generation model from Liquid AI with a 128,000-token co
 LongCat 2.5 is Meituan’s native multimodal model for coding and long-running agent workflows. It combines visual understanding with multi-step reasoning and tool use to work across complex codebases and full-project development. Its 1M-token context window supports tasks involving large documents, codebases, and text and image inputs.
 
 - **Max output tokens:** 131.1K
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.006/1M
 - **Details:** <https://vercel.com/ai-gateway/models/meituan/longcat-2.5>
 
 ### meta/llama-3.1-70b
@@ -2467,7 +2480,7 @@ Llama Guard 4 is Meta's 12-billion-parameter multimodal safety classifier, prune
 Muse Ember is Meta’s multimodal language model for conversational, reasoning, and agentic applications. It supports text and image understanding, tool calling, structured outputs, and document input, with a 1,048,576-token context window for working with large prompts and extended conversations. Implicit prompt caching supports reuse of shared input across requests.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.004/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-ember>
 
@@ -2476,7 +2489,7 @@ Muse Ember is Meta’s multimodal language model for conversational, reasoning, 
 Muse Ember 1.1 is Meta's multimodal language model for conversational, reasoning, and agentic applications, succeeding Muse Ember 1.0. It supports text and image understanding, tool calling, structured outputs, and document input, with a 1,048,576-token context window and six reasoning levels from minimal to max. Implicit prompt caching supports reuse of shared input across requests.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.002/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-ember-1.1>
 
@@ -2516,14 +2529,6 @@ A coding-optimized model purpose-built for agentic workflows. Improvements to co
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-spark-1.2>
 
-### meta/muse-spark-1.2-contributor
-
-A coding-optimized model with pricing designed for builders. Same model, same capabilities — up to 95% less than Standard. Your inputs and outputs are used to train and improve Meta's AI models.
-
-- **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
-- **Details:** <https://vercel.com/ai-gateway/models/meta/muse-spark-1.2-contributor>
-
 ### meta/muse-spark-1.3
 
 Muse Spark 1.3 is Meta’s multimodal reasoning model for long-horizon agentic and coding workflows. With a 1M-token context window, reliable tool calling, higher first-attempt accuracy, and native understanding of video, images, and documents, it helps developers build capable coding agents and AI development workflows with fewer unnecessary turns and cleaner output.
@@ -2532,14 +2537,6 @@ Muse Spark 1.3 is Meta’s multimodal reasoning model for long-horizon agentic a
 - **Cached input cost:** $0.15/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-spark-1.3>
-
-### meta/muse-spark-1.3-contributor
-
-Muse Spark 1.3 Contributor is Meta’s cost-optimized API option for agentic coding workflows. It offers a 1M-token context window, dependable tool calling, and multimodal perception at $0.10 per million input tokens and $0.20 per million output tokens, with usage permitted to improve Meta’s products.
-
-- **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
-- **Details:** <https://vercel.com/ai-gateway/models/meta/muse-spark-1.3-contributor>
 
 ### meta/muse-spark-open
 
@@ -2736,7 +2733,7 @@ MiniMax-M3 is a frontier-class foundation model that unites the three capabiliti
 MiniMax-M3.1-Flash is MiniMax's M-series language model for agent reasoning, tool use, coding, and long-context tasks, with a 1,000,000-token context window. Compared with MiniMax-M3, it adds always-on reasoning and adjustable reasoning effort, allowing developers to tune reasoning effort for different tasks.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.005/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m3.1-flash>
 
@@ -3988,14 +3985,14 @@ V4.1 is built on the same visual aesthetic and the same eye for what looks right
 
 Recraft V4.1 Flash is a fast, low-cost model with quality close to Recraft V4.1, built for high-volume generation and rapid iteration. Strong use cases include photography, portraits, atmosphere, complex scenes, mixed media, and logo concepts.
 
-- **Image cost:** $0.01/1M
+- **Image cost:** $0.007/1M
 - **Details:** <https://vercel.com/ai-gateway/models/recraft/recraft-v4.1-flash>
 
 ### recraft/recraft-v4.1-flash-v2
 
 Recraft V4.1 Flash V2 is the next version of Recraft's Flash line: a fast, low-cost raster image model with quality close to Recraft V4.1, built for high-volume generation and rapid iteration. It generates raster images only and does not support styles.
 
-- **Image cost:** $0.01/1M
+- **Image cost:** $0.007/1M
 - **Details:** <https://vercel.com/ai-gateway/models/recraft/recraft-v4.1-flash-v2>
 
 ### recraft/recraft-v4.1-pro
@@ -4359,7 +4356,7 @@ Tencent Hy4 is a text model for coding, reasoning, and agentic workflows. It sup
 Tencent Hy4 Flash is a multimodal Mixture-of-Experts model in the Hy4 family (220B total, ~12B active parameters) built for coding, reasoning, tool calling, structured outputs, and image understanding. Fireworks serves it serverlessly with a 262K context window and prompt caching.
 
 - **Max output tokens:** 64K
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.003/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4-flash>
 
@@ -4384,7 +4381,7 @@ Inkling is a multimodal MoE model (975B total, 41B active, 256k context) reasoni
 Inkling 2 Mini is Thinking Machines Lab's small multimodal Mixture-of-Experts model, with 26.4 billion total parameters and 3.4 billion active per token. Its looped architecture runs the middle layers three times per token for stronger reasoning at low cost, and it accepts text and image input with a 1M-token context window.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.0068/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/thinkingmachines/inkling-2-mini>
 
@@ -4540,7 +4537,7 @@ Voyage AI's embedding model optimized for legal retrieval and RAG.
 MiMo V2.6 Flash is Xiaomi's efficient multimodal reasoning model for coding, automation, and everyday agent workflows. It accepts text, images, audio, and video within a 1M-token context window, with up to 128K tokens of output. Deep thinking, tool calling, JSON mode, and prompt caching make it suitable for applications that need multimodal understanding at a lower token cost.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.0022/1M
 - **Details:** <https://vercel.com/ai-gateway/models/xiaomi/mimo-v2.6-flash>
 
 ### xiaomi/mimo-v2.6-pro
@@ -4548,7 +4545,7 @@ MiMo V2.6 Flash is Xiaomi's efficient multimodal reasoning model for coding, aut
 MiMo V2.6 Pro is Xiaomi's flagship multimodal reasoning model for complex software engineering, long-running agent tasks, and professional workflows. It supports text, image, audio, and video inputs with a 1M-token context window and up to 128K tokens of output. Deep thinking, tool calling, JSON mode, and prompt caching support applications that combine large inputs with multi-step reasoning.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.00/1M
+- **Cached input cost:** $0.0032/1M
 - **Details:** <https://vercel.com/ai-gateway/models/xiaomi/mimo-v2.6-pro>
 
 ### xiaomi/mimo-v2.6-pro-ultraspeed

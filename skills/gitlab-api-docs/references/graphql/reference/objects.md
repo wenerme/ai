@@ -4791,7 +4791,7 @@ This connection has additional fields beyond the [standard connection fields](#s
 | `projectComponentUsages` | [`CiCatalogResourceProjectUsageConnection`](#cicatalogresourceprojectusageconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.11.Projects using components from this catalog resource. Only available to maintainers of the catalog resource project. This field can only be resolved for one catalog resource in any single request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `projectComponentUsages`:</strong> <dl><dt>`componentName` ([`String`](scalars.md#string))</dt><dd>Filter to projects using a component with this name. Matches across all versions of the catalog resource.</dd><dt>`sort` ([`CiCatalogResourceProjectUsageSort`](enums.md#cicatalogresourceprojectusagesort))</dt><dd>Sort projects by given criteria.</dd><dt>`versionId` ([`CiCatalogResourcesVersionID`](scalars.md#cicatalogresourcesversionid))</dt><dd>Filter to projects using a specific version of the catalog resource.</dd><dt>`versionIds` ([`[CiCatalogResourcesVersionID!]`](scalars.md#cicatalogresourcesversionid))</dt><dd>Returns projects that used one or more specific versions of the catalog resource.</dd></dl> |
 | `starCount` | [`Int!`](scalars.md#int) | Number of times the catalog resource has been starred. |
 | `starrersPath` | [`String`](scalars.md#string) | Relative path to the starrers page for the catalog resource project. |
-| `topics` | [`[String!]`](scalars.md#string) | Topics for the catalog resource. |
+| `topics` | [`[String!]`](scalars.md#string) | Topics for the catalog resource. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. |
 | `verificationLevel` | [`CiCatalogResourceVerificationLevel`](enums.md#cicatalogresourceverificationlevel) | Verification level of the catalog resource. |
 | `versions` | [`CiCatalogResourceVersionConnection`](#cicatalogresourceversionconnection) | Versions of the catalog resource. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `versions`:</strong> <dl><dt>`name` ([`String`](scalars.md#string))</dt><dd>Name of the version.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Search term to filter versions by name.</dd></dl> |
 | `visibilityLevel` | [`VisibilityLevelsEnum`](enums.md#visibilitylevelsenum) | Visibility level of the catalog resource. |
@@ -5626,6 +5626,7 @@ This connection has additional fields beyond the [standard connection fields](#s
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `htmlSummary` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 15.11.HTML summary that contains the tail lines of the trace. Returns at most 16KB of raw bytes from the trace. The returned string might start with an unexpected invalid UTF-8 code point due to truncation.  <strong>Arguments for `htmlSummary`:</strong> <dl><dt>`lastLines` ([`Int`](scalars.md#int))</dt><dd>Number of tail lines to return, up to a maximum of 100 lines.</dd></dl> |
+| `size` | [`BigInt!`](scalars.md#bigint) | Size of the trace in bytes. For a running job, the size when the request is made. This field can only be resolved for one job in any single request. |
 
 ## `CiJobsStatistics`
 
@@ -8621,7 +8622,7 @@ Ancestor path partial of a given dependency.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `name` | [`String!`](scalars.md#string) | Name of the dependency. |
-| `version` | [`String!`](scalars.md#string) | Version of the dependency. |
+| `version` | [`String`](scalars.md#string) | Version of the dependency. Null when the SBOM component does not specify a version. |
 
 ## `DependencyProxyBlob`
 
@@ -9796,7 +9797,6 @@ GitLab Duo Agent Platform session.
 | `subagents` | [`[DuoWorkflowSubagent!]`](#duoworkflowsubagent) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Subagents provided to the session's latest run. Null when GitLab doesn't know the session's subagents, for example for a session that runs in the GitLab Duo CLI. This field can only be resolved for one session in any single request. |
 | `summary` | [`String`](scalars.md#string) | Summary of the session. |
 | `title` | [`String`](scalars.md#string) | Title of the session. |
-| `toolAccessPolicies` | [`JSON`](scalars.md#json) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Tool access policy the GitLab Duo Workflow Service enforces for the session when its token carries none. Use `toolAccessPolicy` instead. This field can only be resolved for one session in any single request.  <strong>Arguments for `toolAccessPolicies`:</strong> <dl><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project the session runs in. It can only make the policy stricter. Ignored if the project does not exist, the user cannot read it, or it is outside the session's top-level group.</dd></dl> |
 | `toolAccessPolicy` | [`DuoWorkflowToolAccessPolicy`](#duoworkflowtoolaccesspolicy) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Tool access policy the GitLab Duo Workflow Service enforces for the session when its token carries none. This field can only be resolved for one session in any single request.  <strong>Arguments for `toolAccessPolicy`:</strong> <dl><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project the session runs in. It can only make the policy stricter. Ignored if the project does not exist, the user cannot read it, or it is outside the session's top-level group.</dd></dl> |
 | `toolCallApprovalMatch` | [`DuoWorkflowToolCallApprovalMatch!`](#duoworkflowtoolcallapprovalmatch) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Approval match details for the specified tool call.  <strong>Arguments for `toolCallApprovalMatch`:</strong> <dl><dt>`toolCallArgs` ([`String!`](scalars.md#string))</dt><dd>JSON-serialized arguments for the tool call.</dd><dt>`toolName` ([`String!`](scalars.md#string))</dt><dd>Name of the tool to check.</dd></dl> |
 | `toolCallApprovals` | [`JSON`](scalars.md#json) | Tools approval per session policy. |
@@ -12200,6 +12200,7 @@ Limited group data accessible to users without full group read access (e.g. non-
 | `id` | [`ID!`](scalars.md#id) | ID of the group. |
 | `name` | [`String!`](scalars.md#string) | Name of the group. |
 | `userPermissions` | [`GroupPermissions!`](#grouppermissions) | Permissions for the current user on the resource. |
+| `webPath` | [`String`](scalars.md#string) | Web path of the group. |
 | `webUrl` | [`String`](scalars.md#string) | Web URL of the group. |
 
 ## `GroupNamespaceLinks`
@@ -17862,6 +17863,7 @@ Representation of who is provided access to. For eg: User/Role/MemberRole.
 | `board` | [`Board`](#board) | A single board of the project.  <strong>Arguments for `board`:</strong> <dl><dt>`id` ([`BoardID!`](scalars.md#boardid))</dt><dd>ID of the board.</dd></dl> |
 | `boards` | [`BoardConnection`](#boardconnection) | Boards of the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `boards`:</strong> <dl><dt>`id` ([`BoardID`](scalars.md#boardid))</dt><dd>Find a board by its ID.</dd></dl> |
 | `branchRules` | [`BranchRuleConnection`](#branchruleconnection) | Branch rules configured for the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `branchRules`:</strong> <dl><dt>`buildMissing` ([`Boolean`](scalars.md#boolean))</dt><dd>Return unpersisted custom branch rules.</dd></dl> |
+| `businessLogicScanEstimate` | [`SecurityScanEstimate`](#securityscanestimate) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Approximate credits for a whole-repository Business Logic scan. Null while the `security_scan_profile_run` feature flag is off. This field can be resolved for only one project in any single request. |
 | `ciAccessAuthorizedAgents` | [`ClusterAgentAuthorizationCiAccessConnection`](#clusteragentauthorizationciaccessconnection) | Authorized cluster agents for the project through ci_access keyword. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `ciCdSettings` | [`ProjectCiCdSetting`](#projectcicdsetting) | CI/CD settings for the project. |
 | `ciConfigPathOrDefault` | [`String!`](scalars.md#string) | Path of the CI configuration file. Returns an empty string if the user does not have permission to read the repository. |
@@ -18112,7 +18114,7 @@ Representation of who is provided access to. For eg: User/Role/MemberRole.
 | `terraformStates` | [`TerraformStateConnection`](#terraformstateconnection) | Terraform states associated with the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `timelogCategories` | [`TimeTrackingTimelogCategoryConnection`](#timetrackingtimelogcategoryconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 15.3.Timelog categories for the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `timelogs` | [`TimelogConnection`](#timelogconnection) | Time logged on issues and merge requests in the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `timelogs`:</strong> <dl><dt>`endDate` ([`Time`](scalars.md#time))</dt><dd>List timelogs within a date range where the logged date is equal to or before endDate.</dd><dt>`endTime` ([`Time`](scalars.md#time))</dt><dd>List timelogs within a time range where the logged time is equal to or before endTime.</dd><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>List timelogs for a group.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>List timelogs for a project.</dd><dt>`sort` ([`TimelogSort`](enums.md#timelogsort))</dt><dd>List timelogs in a particular order.</dd><dt>`startDate` ([`Time`](scalars.md#time))</dt><dd>List timelogs within a date range where the logged date is equal to or after startDate.</dd><dt>`startTime` ([`Time`](scalars.md#time))</dt><dd>List timelogs within a time range where the logged time is equal to or after startTime.</dd><dt>`username` ([`String`](scalars.md#string))</dt><dd>List timelogs for a user.</dd></dl> |
-| `topics` | [`[String!]`](scalars.md#string) | List of project topics. |
+| `topics` | [`[String!]`](scalars.md#string) | List of project topics. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. |
 | `trackingKey` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 16.0.Tracking key assigned to the project. |
 | `transferInProgress` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Indicates if the project is currently being transferred. |
 | `triageAndRemediationCoverage` | [`TriageAndRemediationCoverage`](#triageandremediationcoverage) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Triage and remediation capability coverage for the project. |
@@ -18405,6 +18407,7 @@ Paginated collection of [`ProjectMember`](#projectmember). See [Standard connect
 | `name` | [`String!`](scalars.md#string) | Name of the project without the namespace. |
 | `nameWithNamespace` | [`String!`](scalars.md#string) | Name of the project including the namespace. |
 | `userPermissions` | [`ProjectPermissions!`](#projectpermissions) | Permissions for the current user on the resource. |
+| `webPath` | [`String`](scalars.md#string) | Web path of the project. |
 | `webUrl` | [`String`](scalars.md#string) | Web URL of the project. |
 
 ## `ProjectNamespaceLinks`
@@ -20341,6 +20344,22 @@ Represents a section of a summary of a security report.
 | `scannedResourcesCsvPath` | [`String`](scalars.md#string) | Path to download all the scanned resources in CSV format. |
 | `scans` | [`ScanConnection!`](#scanconnection) | List of security scans ran for the type. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `vulnerabilitiesCount` | [`Int`](scalars.md#int) | Total number of vulnerabilities. |
+
+## `SecurityScanEstimate`
+
+Approximate credits for a whole-repository Business Logic scan.
+
+### `SecurityScanEstimate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `effort` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Scan effort the estimate is for. |
+| `label` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Display text for the estimate. |
+| `max` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Upper end of the observed credit range. Null when not measured. |
+| `min` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Lower end of the observed credit range. Null when not measured. |
+| `model` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Reference of the model used for the scan, or `self_hosted` for a self-hosted model. Null when the `bl_security` feature is disabled on a self-managed instance, or when the model definitions are unavailable. |
+| `state` | [`SecurityScanEstimateState!`](enums.md#securityscanestimatestate) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Whether the credits were measured for the model and effort. |
+| `typical` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Median credits observed. Null when not measured. |
 
 ## `SecurityScanFeature`
 

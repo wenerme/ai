@@ -261,6 +261,23 @@ build-image:
     - echo "Component reference: $[[ component.reference ]]"
 ```
 
+`version` has a value only when you include a CI/CD Catalog component with a released version.
+For unpublished components, or when you include a component by branch name or commit SHA,
+`version` is empty.
+Use the [`default` function](../inputs/_index.md#default) to fall back to `reference`,
+for example to log which component version ran:
+
+```yaml
+spec:
+  component: [name, version, reference]
+---
+
+scan-job:
+  script:
+    - echo "Running $[[ component.name ]] version $[[ component.version | default(component.reference) ]]"
+    - ./run-scan.sh
+```
+
 You can also use component context to [reference versioned resources](examples.md#use-component-context-to-reference-versioned-resources).
 
 ### Component `spec` section

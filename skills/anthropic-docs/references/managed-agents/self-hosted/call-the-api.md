@@ -236,6 +236,28 @@ The following example creates a session and sends its first message in the same 
   )
   puts session.id
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::sessions::{
+          BetaManagedAgentsSessionInitialEventParams, SessionCreateParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let task = "List the files in the working directory.";
+      let event = BetaManagedAgentsSessionInitialEventParams::user_message(task);
+      let params = SessionCreateParams::builder()
+          .agent(std::env::var("AGENT_ID")?)
+          .environment_id(std::env::var("ENVIRONMENT_ID")?)
+          .add_initial_event(event)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+      println!("{}", session.id);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The response holds the session’s ID, which starts with `sesn_`. The agent starts work at once. Its built-in tools, such as `bash`, run on a worker that serves the environment.
@@ -586,6 +608,55 @@ The following example sends a message and prints the agent’s reply. It opens t
       # ignore other event types
     end
   end
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::sessions::events::{
+          BetaManagedAgentsAgentMessageContentBlock, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason, BetaManagedAgentsStreamSessionEvents,
+          EventSendParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+      let session_id = std::env::var("SESSION_ID")?;
+
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session_id).await?;
+
+      let task = "Summarize what you did in one sentence.";
+      let params = EventSendParams::builder()
+          .session_id(&session_id)
+          .add_event(BetaManagedAgentsEventParams::user_message(task))
+          .build();
+      events.send(params).await?;
+
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              BetaManagedAgentsStreamSessionEvents::AgentMessage(event) => {
+                  for block in event.content {
+                      if let BetaManagedAgentsAgentMessageContentBlock::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionError(event) => {
+                  let message = event.error.message().unwrap_or("unknown");
+                  println!("\n[Error: {message}]");
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionStatusIdle(event) => {
+                  match event.stop_reason {
+                      BetaManagedAgentsSessionStatusIdleEventStopReason::RequiresAction(_) => {}
+                      _ => break,
+                  }
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionStatusTerminated(_) => break,
+              _ => {}
+          }
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 

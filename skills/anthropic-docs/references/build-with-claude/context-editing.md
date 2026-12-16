@@ -318,6 +318,29 @@ One way to enable tool result clearing is to specify only the strategy type. All
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMessageParam,
+              BetaWebSearchTool20250305, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new();
+  let question = BetaMessageParam::user("Search for recent developments in AI");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(BetaWebSearchTool20250305::new())
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Advanced configuration
@@ -721,6 +744,42 @@ You can customize the tool result clearing behavior with additional parameters:
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig,
+              BetaInputTokensClearAtLeast, BetaInputTokensTrigger, BetaMessageParam,
+              BetaToolTextEditor20250728, BetaToolUsesKeep, BetaWebSearchTool20250305,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new()
+      // Trigger clearing when threshold is exceeded
+      .trigger(BetaInputTokensTrigger::new(30_000))
+      // Number of tool uses to keep after clearing
+      .keep(BetaToolUsesKeep::new(3))
+      // Optional: Clear at least this many tokens
+      .clear_at_least(BetaInputTokensClearAtLeast::new(5000))
+      // Exclude these tools from being cleared
+      .exclude_tools(["web_search"]);
+
+  let question =
+      BetaMessageParam::user("Create a simple command line calculator app using Python");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(BetaToolTextEditor20250728::new().max_characters(10_000))
+      .add_tool(BetaWebSearchTool20250305::new().max_uses(3))
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ## Thinking block clearing usage
@@ -941,6 +1000,28 @@ Use thinking block clearing to manage context and prompt caching in conversation
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+              BetaThinkingTurns, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1168,6 +1249,28 @@ Keep thinking blocks from the last 3 assistant turns, counting the turn in progr
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+              BetaThinkingTurns, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(3));
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Keep all thinking blocks (maximizes cache hits):
@@ -1361,6 +1464,28 @@ Keep all thinking blocks (maximizes cache hits):
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaClearThinking20251015EditKeep,
+              BetaContextManagementConfig, BetaMessageParam, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearThinking20251015Edit::new().keep(BetaClearThinking20251015EditKeep::All);
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1754,6 +1879,42 @@ You can use both thinking block clearing and tool result clearing together:
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaClearToolUses20250919Edit,
+              BetaContextManagementConfig, BetaInputTokensTrigger, BetaMessageParam,
+              BetaThinkingTurns, BetaToolUsesKeep, BetaWebSearchTool20250305,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let clear_thinking = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+  let clear_tool_uses = BetaClearToolUses20250919Edit::new()
+      .trigger(BetaInputTokensTrigger::new(50_000))
+      .keep(BetaToolUsesKeep::new(5));
+  let context_management = BetaContextManagementConfig::new()
+      .add_edit(clear_thinking)
+      .add_edit(clear_tool_uses);
+
+  let question = BetaMessageParam::user(
+      "Search for the latest developments in quantum error correction and summarize the key \
+       breakthroughs.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_tool(BetaWebSearchTool20250305::new().max_uses(5))
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(context_management);
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## Configuration options for tool result clearing
@@ -2104,6 +2265,42 @@ The [token counting](https://platform.claude.com/docs/en/build-with-claude/token
   puts "After clearing: #{response.input_tokens}"
   puts "Savings: #{response.context_management.original_input_tokens - response.input_tokens} tokens"
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaInputTokensTrigger,
+              BetaMessageParam, BetaToolUsesKeep, MessageCountTokensParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new()
+      .trigger(BetaInputTokensTrigger::new(30_000))
+      .keep(BetaToolUsesKeep::new(5));
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .messages([BetaMessageParam::user("Continue our conversation...")])
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit))
+      .build();
+  let response = client.beta().messages().count_tokens(params).await?;
+
+  if let Some(context) = response.context_management {
+      let original_tokens = context.original_input_tokens;
+      println!("Original tokens: {original_tokens}");
+      println!("After clearing: {}", response.input_tokens);
+      println!(
+          "Savings: {} tokens",
+          original_tokens - response.input_tokens
+      );
+  }
+  ```
 </CodeGroup>
 
 ```json Output
@@ -2335,6 +2532,29 @@ To use both features together, enable them in your API request:
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMemoryTool20250818,
+              BetaMessageParam, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new();
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(BetaMemoryTool20250818::new())
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 For the full memory tool reference including commands and examples, see [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool).
@@ -2443,6 +2663,10 @@ Add `compaction_control` to your `tool_runner` call to enable automatic summariz
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
   </Tab>
 </Tabs>
 
@@ -2578,6 +2802,10 @@ The threshold determines when compaction occurs. A lower threshold means more fr
     end
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
+  </Tab>
 </Tabs>
 
 #### Using a different model for summaries
@@ -2669,6 +2897,10 @@ You can use a faster or cheaper model for generating summaries:
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
   </Tab>
 </Tabs>
 
@@ -2773,6 +3005,10 @@ You can provide a custom prompt for domain-specific needs. Your prompt should in
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
   </Tab>
 </Tabs>
 
@@ -2944,6 +3180,10 @@ Understanding when compaction triggers helps you tune thresholds and verify expe
       puts "Tokens: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support `compaction_control`. Use [server-side compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) instead.
   </Tab>
 </Tabs>
 

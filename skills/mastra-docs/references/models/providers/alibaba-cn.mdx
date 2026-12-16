@@ -5,7 +5,7 @@ description: "Browse Alibaba (China) model IDs, capabilities, context windows, a
 
 # [Alibaba (China) logo]Alibaba (China)
 
-Access 74 Alibaba (China) models through Mastra's model router. Authentication is handled automatically using the `DASHSCOPE_API_KEY` environment variable.
+Access 75 Alibaba (China) models through Mastra's model router. Authentication is handled automatically using the `DASHSCOPE_API_KEY` environment variable.
 
 Learn more in the [Alibaba (China) documentation](https://www.alibabacloud.com/help/en/model-studio/models).
 
@@ -359,7 +359,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": false,
     "reasoning": false,
     "contextWindow": 32768,
-    "maxOutput": 4096,
+    "maxOutput": 32768,
     "inputCost": 0.115,
     "outputCost": 0.287
   },
@@ -653,6 +653,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "alibaba-cn/vanchin/deepseek-v4.1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.299373,
+    "outputCost": 1.197492
+  },
+  {
+    "model": "alibaba-cn/vanchin/deepseek-v4.1-flash-1214",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,

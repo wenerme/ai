@@ -216,6 +216,19 @@ The following example marks the account as suspended and deletes a `trial_cohort
 
   puts profile
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let details = UserProfileExternalUserDetailsParams::new()
+      .account_status(UserProfileExternalUserAccountStatus::Suspended);
+  let params = UserProfileUpdateParams::new(&profile_id)
+      .external_user_details(details)
+      .metadata([("trial_cohort", "")]);
+  let profile = client.user_profiles().update(params).await?;
+
+  println!("{profile:#?}");
+  ```
 </CodeGroup>
 
 `enforcement_status` is separate from `external_user_details.account_status`, which records your own decision about the account. Anthropic sets `enforcement_status` and `enforcement_actions`, so if a create or update request includes either of these fields, the API returns a `400`.
@@ -314,6 +327,14 @@ The following example deletes a user profile:
 
   puts deleted.id
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted = client.user_profiles().delete(profile_id).await?;
+
+  println!("{}", deleted.id);
+  ```
 </CodeGroup>
 
 The response repeats the ID with `"type": "user_profile_deleted"`. If a delete returns a server error, retry it. If the retry returns a `404`, the first delete went through.
@@ -354,7 +375,7 @@ Don’t rely on `updated_at` to spot a change, because changes to `enforcement_s
 
 If a response has neither `enforcement_status` nor `enforcement_actions`, check the request’s `anthropic-beta` header. The `user-profiles-2026-09-04` beta and any earlier user profiles beta leave both fields out and make the `enforcement_status[]` list filter return a `400`. Remove that beta, but keep any other betas.
 
-With the SDK or the CLI, call `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) instead of `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`). Some releases of the beta namespace add a user profiles beta to the header on their own.
+With the SDK or the CLI, call `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`; rust: `client.user_profiles()`) instead of `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`; rust: `client.beta().user_profiles()`). Some releases of the beta namespace add a user profiles beta to the header on their own.
 
 ### If you use Claude Platform on AWS
 

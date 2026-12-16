@@ -144,6 +144,8 @@ Implicit caching is enabled by default on all Gemini 2.5 and newer models. When 
 | Gemini 4 Neon (`gemini-4-neon`) | 4,096 | 95% (all tiers) | None |
 | Gemini 4 Carbon (`gemini-4-carbon`) | 4,096 | 95% (all tiers) | None |
 | Gemini 4 Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95% (all tiers) | None |
+| Gemini Live 1 (`gemini-live-1`) | Automatic (session prefix) | 95% (Standard; implicit only) | None |
+| Gemini Live Duplex 1 (`gemini-live-duplex-1`) | Automatic (thinking tokens) | 95% (Standard; implicit only) | None |
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90% (all tiers) | None |
 | Gemini 3.6 Flash (`gemini-3.6-flash`) | 4,096 | 90% (all tiers) | None |
 | Gemini 3.1 Pro Preview (`gemini-3.1-pro-preview`) | 4,096 | 90% (Standard, Priority), 80% (Flex, Batch) | None |

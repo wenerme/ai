@@ -5872,6 +5872,15 @@ Template type for predefined security categories.
 | `SECRET_DETECTION` | SECRET DETECTION scan report. |
 | `SKILLGUARD` | SKILLGUARD scan report. |
 
+## `SecurityScanEstimateState`
+
+Whether credits were measured for a Business Logic scan estimate.
+
+| Value | Description |
+| ----- | ----------- |
+| `NOT_MEASURED` | Credits were not measured for the model or effort. |
+| `RANGE` | Credits were measured for the model and effort. |
+
 ## `SecurityScanProfileAdvancedSastPartialScan`
 
 Controls GitLab Advanced SAST diff-based scanning.

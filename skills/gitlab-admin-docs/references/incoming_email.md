@@ -183,6 +183,17 @@ This applies even if you have [enforced two-factor authentication](../security/t
    sudo gitlab-rake gitlab:incoming_email:check
    ```
 
+   On the Linux package, this check tests only IMAP credentials.
+   It does not test Microsoft Graph credentials or whether MailRoom is running.
+   To check that MailRoom is running:
+
+   ```shell
+   sudo gitlab-ctl status mailroom
+   ```
+
+   To test the whole setup, reply to an issue or merge request notification email
+   that GitLab sent after you turned on incoming email. Check that your reply appears as a comment.
+
 ### Helm chart (Kubernetes)
 
 To configure incoming email for the Helm chart, see [incoming email](https://docs.gitlab.com/charts/charts/gitlab/mailroom/#incoming-email).
@@ -1010,7 +1021,7 @@ Use a Kubernetes secret to store the incoming email password. For more informati
 1. Edit the encrypted secret:
 
    ```shell
-   bundle exec rake gitlab:incoming_email:secret:edit EDITOR=vim RAILS_ENVIRONMENT=production
+   bundle exec rake gitlab:incoming_email:secret:edit EDITOR=vim RAILS_ENV=production
    ```
 
 1. Enter the unencrypted contents of the incoming email secret:

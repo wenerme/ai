@@ -195,6 +195,11 @@ Update your model ID:
   model = Anthropic::Model::CLAUDE_SONNET_5 # Before
   model = Anthropic::Model::CLAUDE_SONNET_5_5 # After
   ```
+
+  ```rust Rust
+  let model = Model::ClaudeSonnet5; // Before
+  let model = Model::ClaudeSonnet5_5; // After
+  ```
 </CodeGroup>
 
 Then, make the changes under [Every starting model](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migration-checklist-from-claude-sonnet-5) in the migration guide’s checklist.

@@ -292,6 +292,10 @@ For example, to sync at most once every 10 seconds and only log the deletions th
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `EnvironmentWorker`.
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `EnvironmentWorker`.
+  </CodeGroupItem>
 </CodeGroup>
 
 ## Read-only stores and conflicts

@@ -77,8 +77,8 @@ The OpenID Connect provider provides you with a client's details and secret for 
        'client_auth_method' => 'query',
        'uid_field' => '...',
        'client_options' => {
-         `identifier`: "<your_oidc_client_id>",
-         `secret`: "<your_oidc_client_secret>",
+         'identifier' => "<your_oidc_client_id>",
+         'secret' => "<your_oidc_client_secret>",
          'redirect_uri' => 'https://.../users/auth/openid_connect/callback'
       }
     }

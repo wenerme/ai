@@ -93,7 +93,7 @@ Install the adapter for the framework of your choice.
 Initialize your app as usual, then create a `MastraServer` by passing in the `app` and your main `mastra` instance from `src/mastra/index.ts`. Calling `init()` automatically registers Mastra middleware and all available endpoints. Continue adding your own routes either before or after `init()`. They run alongside Mastra’s endpoints.
 
   
-    ```typescript {7} title="src/elysia-server.ts"
+    ```typescript {6} title="src/elysia-server.ts"
     import { Elysia } from 'elysia'
     import { MastraServer } from '@mastra/elysia'
     import { mastra } from './mastra'

@@ -117,6 +117,17 @@ For instance, when summarizing a sublease agreement, you might want to extract t
     "Special provisions (furniture, parking, and subletting restrictions)"
   ]
   ```
+
+  ```rust Rust
+  let details_to_extract = [
+      "Parties involved (sublessor, sublessee, and original lessor)",
+      "Property details (address, description, and permitted use)",
+      "Term and rent (start date, end date, monthly rent, and security deposit)",
+      "Responsibilities (utilities, maintenance, and repairs)",
+      "Consent and notices (landlord's consent, and notice requirements)",
+      "Special provisions (furniture, parking, and subletting restrictions)",
+  ];
+  ```
 </CodeGroup>
 
 ### Establish success criteria
@@ -443,11 +454,34 @@ Here is a demonstration of this process on a sample PDF:
   document_text = get_llm_text(pdf_data)
   puts document_text[0, 50_000]
   ```
+
+  ```rust Rust
+  use regex::Regex;
+
+  fn get_llm_text(pdf_data: &[u8]) -> anyhow::Result<String> {
+      let text = pdf_extract::extract_text_from_mem(pdf_data)?;
+
+      // Remove page numbers
+      let text = Regex::new(r"\n\s*\d+\s*\n")?.replace_all(&text, "\n");
+
+      // Remove extra whitespace
+      let text = Regex::new(r"\s+")?.replace_all(&text, " ");
+
+      Ok(text.into_owned())
+  }
+
+  // Download the PDF file into memory
+  let url = "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/data/Sample%20Sublease%20Agreement.pdf";
+  let pdf_data = reqwest::get(url).await?.bytes().await?;
+
+  let document_text = get_llm_text(&pdf_data)?;
+  println!("{document_text:.50000}");
+  ```
 </CodeGroup>
 
 In this example, you first download a PDF of a sample sublease agreement used in the Claude Cookbook’s [summarization recipe](https://platform.claude.com/cookbook/capabilities-summarization-guide). This agreement was sourced from a publicly available sublease agreement from the [sec.gov website](https://www.sec.gov/Archives/edgar/data/1045425/000119312507044370/dex1032.htm).
 
-The example uses the `pypdf` (typescript: `pdf-parse`; csharp: `PdfPig`; go: `github.com/ledongthuc/pdf`; java: `org.apache.pdfbox:pdfbox`; php: `smalot/pdfparser`; ruby: `pdf-reader`) library to extract the contents of the PDF and convert it to text. The example then cleans the text by removing page numbers and extra whitespace.
+The example uses the `pypdf` (typescript: `pdf-parse`; csharp: `PdfPig`; go: `github.com/ledongthuc/pdf`; java: `org.apache.pdfbox:pdfbox`; php: `smalot/pdfparser`; ruby: `pdf-reader`; rust: `pdf-extract`) library to extract the contents of the PDF and convert it to text. The example then cleans the text by removing page numbers and extra whitespace.
 
 ### Build a strong prompt
 
@@ -808,6 +842,48 @@ Here’s an example of how to create a prompt that ensures the generated summari
 
   sublease_summary = summarize_document(document_text, details_to_extract)
   puts sublease_summary
+  ```
+
+  ```rust Rust
+  // Initialize the Anthropic client
+  let client = Client::from_env()?;
+
+  async fn summarize_document(
+      client: &Client,
+      text: &str,
+      details_to_extract: &[&str],
+  ) -> anthropic::Result<String> {
+      // Format the details to extract to be placed within the prompt's context
+      let details_to_extract_str = details_to_extract.join("\n");
+
+      // Prompt the model to summarize the sublease agreement
+      let prompt = indoc::formatdoc! {r#"
+          Summarize the following sublease agreement. Focus on these key aspects:
+
+          {details_to_extract_str}
+
+          Provide the summary in bullet points nested within the XML header for each section. For example:
+
+          <parties involved>
+          - Sublessor: [Name]
+          // Add more details as needed
+          </parties involved>
+
+          If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble.
+
+          Sublease agreement text:
+          {text}"#};
+
+      let system = "You are a legal analyst specializing in real estate law, known for highly \
+                    accurate and detailed summaries of sublease agreements.";
+      let question = MessageParam::user(prompt);
+      let params =
+          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000).system(system);
+      Ok(client.messages().create(params).await?.text())
+  }
+
+  let sublease_summary = summarize_document(&client, &document_text, &details_to_extract).await?;
+  println!("{sublease_summary}");
   ```
 </CodeGroup>
 
@@ -1296,6 +1372,57 @@ Here’s an example of how to perform meta-summarization:
 
   long_summary = summarize_long_document(document_text, details_to_extract)
   puts long_summary
+  ```
+
+  ```rust Rust
+  fn chunk_text(text: &str, chunk_size: usize) -> Vec<String> {
+      let chars: Vec<_> = text.chars().collect();
+      chars.chunks(chunk_size).map(String::from_iter).collect()
+  }
+
+  async fn summarize_long_document(
+      client: &Client,
+      text: &str,
+      details_to_extract: &[&str],
+  ) -> anthropic::Result<String> {
+      // Format the details to extract to be placed within the prompt's context
+      let details_to_extract_str = details_to_extract.join("\n");
+
+      // Iterate over chunks and summarize each one
+      let mut chunk_summaries = String::new();
+      for chunk in chunk_text(text, 20_000) {
+          chunk_summaries += &summarize_document(client, &chunk, details_to_extract).await?;
+      }
+
+      let final_summary_prompt = indoc::formatdoc! {r#"
+          You are looking at the chunked summaries of multiple documents that are all related.
+          Combine the following summaries of the document from different truthful sources into a coherent overall summary:
+
+          <chunked_summaries>
+          {chunk_summaries}
+          </chunked_summaries>
+
+          Focus on these key aspects:
+          {details_to_extract_str}
+
+          Provide the summary in bullet points nested within the XML header for each section. For example:
+
+          <parties involved>
+          - Sublessor: [Name]
+          // Add more details as needed
+          </parties involved>
+
+          If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble."#};
+
+      let question = MessageParam::user(final_summary_prompt);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+          .system("You are a legal expert that summarizes notes on one document.");
+      Ok(client.messages().create(params).await?.text())
+  }
+
+  let long_summary =
+      summarize_long_document(&client, &document_text, &details_to_extract).await?;
+  println!("{long_summary}");
   ```
 </CodeGroup>
 

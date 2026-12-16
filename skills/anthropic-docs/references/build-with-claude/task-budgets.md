@@ -248,6 +248,22 @@ Add `task_budget` to `output_config` and include the beta header:
 
   puts response.usage
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let output_config = BetaOutputConfig::new()
+      .effort(BetaEffortLevel::High)
+      .task_budget(BetaTokenTaskBudget::new(64_000));
+  let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000)
+      .output_config(output_config)
+      .add_beta(AnthropicBeta::TaskBudgets2026_03_13);
+
+  let call = client.beta().messages().create_stream(params);
+  let response = call.accumulate().await?.final_message().await?;
+  println!("{:#?}", response.usage);
+  ```
 </CodeGroup>
 
 The `task_budget` object has three fields:
@@ -489,6 +505,16 @@ If your own code compacts or rewrites the message history between requests (for 
     }
   }
   ```
+
+  ```rust Rust
+  // Tokens spent before compaction, tracked client-side
+  let tokens_spent_so_far = 45_000;
+
+  let task_budget = BetaTokenTaskBudget::new(128_000).remaining(128_000 - tokens_spent_so_far);
+  let output_config = BetaOutputConfig::new()
+      .effort(BetaEffortLevel::High)
+      .task_budget(task_budget);
+  ```
 </CodeGroup>
 
 In this example, the tokens spent before compaction are the usage of all the messages you have removed from the history so far, measured as in [Measure your current usage](https://platform.claude.com/docs/en/build-with-claude/task-budgets#measure-your-current-usage). Leave out anything still present in the messages you send, including any summary you added, because the server counts those tokens itself. Update this figure only when you replace the history this way; don’t decrement it on each request. Pass the resulting `remaining` on every request, not only the one that compacts.
@@ -651,6 +677,17 @@ Run a representative sample of tasks **without** `task_budget` set and record th
 
   # Sum output_tokens (text + thinking + tool calls) across every request in your loop.
   puts response.usage.output_tokens
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Review the codebase and propose a refactor plan.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+  let response = client.messages().create(params).await?;
+
+  // Sum output_tokens (text + thinking + tool calls) across every request in your loop.
+  println!("{}", response.usage.output_tokens);
   ```
 </CodeGroup>
 

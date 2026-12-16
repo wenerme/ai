@@ -2065,8 +2065,9 @@ tags:
     > [valid access levels](https://docs.gitlab.com/api/group_protected_branches/#valid-access-levels)
     > and, on GitLab Ultimate, custom roles (`member_role_id`). They cannot name individual users or groups.
     > On GitLab.com, the custom role must belong to the same top-level group as the protected branch.
-    > On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role
+    > On GitLab Self-Managed and GitLab Dedicated, the custom role must be instance-wide
     > or belong to the same top-level group.
+    > You cannot use a custom admin role.
 
     Valid access levels are:
 
@@ -4075,6 +4076,8 @@ paths:
           description: Not found
         '422':
           description: Unprocessable entity
+        '429':
+          description: Too many requests
       requestBody:
         required: false
         content:
@@ -4863,6 +4866,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '429':
+          description: Too many requests
         '400':
           description: Bad Request
       parameters:
@@ -5832,9 +5837,9 @@ paths:
         level must be a valid access level. On GitLab.com, the custom role referenced
         by `member_role_id` must belong to the same top-level group as the protected
         branch. On GitLab Self-Managed and GitLab Dedicated, the custom role must
-        be an instance-wide custom role or belong to the same top-level group. To
-        update an access level, include its `id` in the hash. To delete an access
-        level, include its `id` and set `_destroy` to `true`.'
+        be instance-wide or belong to the same top-level group. You cannot use a custom
+        admin role. To update an access level, include its `id` in the hash. To delete
+        an access level, include its `id` and set `_destroy` to `true`.'
       tags:
       - Protected branches
       responses:
@@ -41184,6 +41189,8 @@ paths:
       operationId: getApiV4Topics
       summary: List all topics
       description: Lists all project topics sorted by the number of associated projects.
+        If the `project_topics_require_authentication` setting is enabled, this endpoint
+        requires authentication.
       tags:
       - Project topics
       responses:
@@ -41278,7 +41285,8 @@ paths:
     get:
       operationId: getApiV4TopicsId
       summary: Retrieve a topic
-      description: Retrieves a specified project topic.
+      description: Retrieves a specified project topic. If the `project_topics_require_authentication`
+        setting is enabled, this endpoint requires authentication.
       tags:
       - Project topics
       responses:
@@ -43735,10 +43743,16 @@ paths:
         in: query
       - name: label_name
         required: false
-        description: Filter by label name. A result must carry every name that resolves
-          to an existing label; names that match no label are ignored. Maximum 30
-          names. Available with advanced search and the issues, merge_requests and
-          work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214)
+        description: Filter by label name. Maximum 30 names. For the `issues` and
+          `work_items` scopes, a result must carry every name, and a name that matches
+          no label returns no results. Use `None` to return results with no labels,
+          or `Any` to return results with at least one label. Other names are ignored
+          when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*`
+          to match any label in that scope. For the `merge_requests` scope, a result
+          must carry every name that resolves to an existing label, names that match
+          no label are ignored, and `None`, `Any`, and `::*` wildcards are treated
+          as literal label names. Available with advanced search and the issues, merge_requests
+          and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214)
           in GitLab 19.5.
         schema:
           type: array
@@ -44018,10 +44032,16 @@ paths:
         in: query
       - name: label_name
         required: false
-        description: Filter by label name. A result must carry every name that resolves
-          to an existing label; names that match no label are ignored. Maximum 30
-          names. Available with advanced search and the issues, merge_requests and
-          work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214)
+        description: Filter by label name. Maximum 30 names. For the `issues` and
+          `work_items` scopes, a result must carry every name, and a name that matches
+          no label returns no results. Use `None` to return results with no labels,
+          or `Any` to return results with at least one label. Other names are ignored
+          when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*`
+          to match any label in that scope. For the `merge_requests` scope, a result
+          must carry every name that resolves to an existing label, names that match
+          no label are ignored, and `None`, `Any`, and `::*` wildcards are treated
+          as literal label names. Available with advanced search and the issues, merge_requests
+          and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214)
           in GitLab 19.5.
         schema:
           type: array
@@ -44289,10 +44309,16 @@ paths:
         in: query
       - name: label_name
         required: false
-        description: Filter by label name. A result must carry every name that resolves
-          to an existing label; names that match no label are ignored. Maximum 30
-          names. Available with advanced search and the issues, merge_requests and
-          work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214)
+        description: Filter by label name. Maximum 30 names. For the `issues` and
+          `work_items` scopes, a result must carry every name, and a name that matches
+          no label returns no results. Use `None` to return results with no labels,
+          or `Any` to return results with at least one label. Other names are ignored
+          when you use `None` or `Any`. Use a scoped label prefix such as `workflow::*`
+          to match any label in that scope. For the `merge_requests` scope, a result
+          must carry every name that resolves to an existing label, names that match
+          no label are ignored, and `None`, `Any`, and `::*` wildcards are treated
+          as literal label names. Available with advanced search and the issues, merge_requests
+          and work_items scopes. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/493214)
           in GitLab 19.5.
         schema:
           type: array
@@ -109936,13 +109962,17 @@ components:
         tag_list:
           type: array
           description: Deprecated. Use `topics` instead. List of tags for the project.
+            Empty for unauthenticated users when the `project_topics_require_authentication`
+            application setting is enabled.
           example:
           - tag
           items:
             type: string
         topics:
           type: array
-          description: List of topics for the project.
+          description: List of topics for the project. Empty for unauthenticated users
+            when the `project_topics_require_authentication` application setting is
+            enabled.
           example:
           - topic
           items:
@@ -110528,6 +110558,12 @@ components:
         bio_html:
           type: string
           example: My <em>bio</em>.
+        local_time_iso8601:
+          type: string
+          description: The user's local time in ISO 8601 format, without a time zone
+            offset. For example, `2021-07-20T15:30:00`. The value is `null` if the
+            user has no time zone set.
+          nullable: true
     APIEntitiesUserStatus:
       type: object
       properties:
@@ -112069,6 +112105,8 @@ components:
         polling_interval_multiplier:
           type: string
         project_export_enabled:
+          type: string
+        project_topics_require_authentication:
           type: string
         prometheus_metrics_enabled:
           type: string
@@ -117038,13 +117076,17 @@ components:
         tag_list:
           type: array
           description: Deprecated. Use `topics` instead. List of tags for the project.
+            Empty for unauthenticated users when the `project_topics_require_authentication`
+            application setting is enabled.
           example:
           - tag
           items:
             type: string
         topics:
           type: array
-          description: List of topics for the project.
+          description: List of topics for the project. Empty for unauthenticated users
+            when the `project_topics_require_authentication` application setting is
+            enabled.
           example:
           - topic
           items:
@@ -117803,13 +117845,17 @@ components:
         tag_list:
           type: array
           description: Deprecated. Use `topics` instead. List of tags for the project.
+            Empty for unauthenticated users when the `project_topics_require_authentication`
+            application setting is enabled.
           example:
           - tag
           items:
             type: string
         topics:
           type: array
-          description: List of topics for the project.
+          description: List of topics for the project. Empty for unauthenticated users
+            when the `project_topics_require_authentication` application setting is
+            enabled.
           example:
           - topic
           items:
@@ -118585,13 +118631,17 @@ components:
         tag_list:
           type: array
           description: Deprecated. Use `topics` instead. List of tags for the project.
+            Empty for unauthenticated users when the `project_topics_require_authentication`
+            application setting is enabled.
           example:
           - tag
           items:
             type: string
         topics:
           type: array
-          description: List of topics for the project.
+          description: List of topics for the project. Empty for unauthenticated users
+            when the `project_topics_require_authentication` application setting is
+            enabled.
           example:
           - topic
           items:
@@ -119360,13 +119410,17 @@ components:
         tag_list:
           type: array
           description: Deprecated. Use `topics` instead. List of tags for the project.
+            Empty for unauthenticated users when the `project_topics_require_authentication`
+            application setting is enabled.
           example:
           - tag
           items:
             type: string
         topics:
           type: array
-          description: List of topics for the project.
+          description: List of topics for the project. Empty for unauthenticated users
+            when the `project_topics_require_authentication` application setting is
+            enabled.
           example:
           - topic
           items:
@@ -126386,6 +126440,34 @@ components:
           type: string
           description: URL of the Job Router.
           example: wss://kas.example.com
+    APIEntitiesCiJobRequestRetry:
+      type: object
+      properties:
+        count:
+          type: integer
+          description: Number of times the job has been retried in the pipeline, automatically
+            or by a user. Same value as `CI_JOB_RETRY_COUNT`.
+          example: 1
+        max:
+          type: integer
+          description: Value of `retry:max`, or `0` if it is not set.
+          example: 2
+        when:
+          type: array
+          description: Failure reasons of `retry:when`, including legacy aliases.
+            `always` matches every failure reason that GitLab can retry. Applies only
+            when `max` is greater than `0`.
+          example:
+          - runner_system_failure
+          items:
+            type: string
+        exit_codes:
+          type: array
+          description: Exit codes of `retry:exit_codes`.
+          example:
+          - 137
+          items:
+            type: integer
     APIEntitiesCiJobRequestJobInfo:
       type: object
       properties:
@@ -126403,6 +126485,14 @@ components:
           - ruby
           items:
             type: string
+        retry:
+          "$ref": "#/components/schemas/APIEntitiesCiJobRequestRetry"
+        interruptible:
+          type: boolean
+        allow_failure:
+          type: boolean
+          description: Value of `allow_failure`. `false` when the job uses `allow_failure:exit_codes`,
+            unless it is a retry of a job that failed with one of those exit codes.
         pipeline_id:
           type: integer
           format: int64
@@ -126644,8 +126734,7 @@ components:
         job_scoped_runner_token:
           type: string
           description: Token the runner sends in the `Job-Scoped-Runner-Token` header
-            to update the job and its trace. Absent unless the runner supports `job_scoped_runner_token`
-            and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.
+            to update the job and its trace. Absent unless the runner supports `job_scoped_runner_token`.
         allow_git_fetch:
           type: boolean
         job_info:
@@ -128366,6 +128455,7 @@ components:
           - gitlab-autoflow
           - gitlab-repositories
           - gitlab-gitregister
+          - gitlab-bench-dev
           description: Target service audience. Required unless a CI/CD ID token names
             it in its target_audience claim. When both are sent, they must match.
           nullable: true
@@ -128382,7 +128472,8 @@ components:
         organization_id:
           type: integer
           description: ID of the organization to mint the token for. Required for
-            Artifact Central when the caller belongs to more than one.
+            Artifact Central when the caller belongs to more than one, except from
+            a CI/CD job, which uses its project's organization.
           nullable: true
         resource:
           type: string
@@ -136668,6 +136759,11 @@ components:
         project_export_enabled:
           type: boolean
           description: If `true`, enables project export.
+          nullable: true
+        project_topics_require_authentication:
+          type: boolean
+          description: If `true`, project topics are visible only to authenticated
+            users, including topics on public projects. Default is `false`.
           nullable: true
         prometheus_metrics_enabled:
           type: boolean
@@ -166357,6 +166453,11 @@ components:
           type: string
           description: Branch name or commit SHA to create the branch from.
           minLength: 1
+        skip_ci:
+          type: boolean
+          description: Skip CI for the new branch, subject to CI/CD policies.
+          nullable: true
+          default: false
       required:
       - branch
       - ref

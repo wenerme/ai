@@ -10,6 +10,10 @@ keywords: Ultralytics, utils, TQDM, Python, ML, Machine Learning utilities, YOLO
 
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/\_\_init\_\_.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/__init__.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
+## ::: ultralytics.utils.__init__.Polars
+
+<hr>
+
 ## ::: ultralytics.utils.__init__.DataExportMixin
 
 <hr>
@@ -50,7 +54,7 @@ keywords: Ultralytics, utils, TQDM, Python, ML, Machine Learning utilities, YOLO
 
 <hr>
 
-## ::: ultralytics.utils.__init__.plt_settings
+## ::: ultralytics.utils.__init__._sanitize_json_value
 
 <hr>
 

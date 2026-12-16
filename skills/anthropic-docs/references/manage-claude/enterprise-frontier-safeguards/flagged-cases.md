@@ -22,11 +22,14 @@ Automated safety monitoring checks your prompts and responses for signs of serio
 
 Safety Cases can reach you in two ways: as files in your own storage and through the API.
 
-On Claude Platform, keep the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) on. A request that you send while it’s off has no Transcript in your [Case bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) or through the Safety Cases API. Without a Case bucket, you also get no Safety Cases while it’s off.
+On [platforms that have the Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#feature-availability), keep the Compliance API on, even if you use only files (see [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api)). The effects of turning it off include these:
+
+* **Safety Cases:** While the Compliance API is off, you get no Safety Cases for a workspace that has no [Case bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary).
+* **Transcripts:** On Claude Platform, a request that you send while the Compliance API is off has no [Transcript](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) in your Case bucket or through the Safety Cases API.
 
 ### In your own storage
 
-Anthropic writes readable Safety Cases and Transcripts to a [bucket in your own cloud account](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored). To select one:
+Anthropic writes readable Safety Cases and Transcripts to a [bucket in your own cloud account](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored), called a Case bucket. To select one:
 
 1. Read [Transcripts and Safety Cases in your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket) before you select a bucket. Not every Amazon S3 bucket can receive Safety Cases.
 2. For each workspace, select the bucket under **Safety Case and Transcript storage** in the Claude Console.
@@ -40,12 +43,15 @@ Two limits apply:
 
 ### Through the API
 
-The [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api) serves the same Safety Cases over HTTP. It lets you read and respond to Safety Cases. It’s available only on Claude Platform. It is in beta.
+The [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api) serves the same Safety Cases over HTTP, so that you can read and respond to them. The API is in beta and is available on [select platforms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#feature-availability).
 
-Whether you also need a Case bucket depends on your platform:
+### Which Safety Cases you get
 
-* **Claude Platform:** You can also select a Case bucket for each workspace under **Safety Case and Transcript storage**. Without one, you get no Safety Cases for messages with a user profile.
-* **Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS:** Safety Cases can reach your team only through a Case bucket. Monitor that bucket, because the 7 days to respond start when Anthropic sends a Safety Case.
+You get Safety Cases only for workspaces without Anthropic Human Review.
+
+If you send messages with a [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles), the workspace needs a [Case bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary). Without one, you get no Safety Cases for those messages.
+
+On Claude Platform, a Case bucket is otherwise optional. For other platforms, see “Case bucket” in the [Enterprise Frontier Safeguards glossary](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary).
 
 ### How you know when a Safety Case is created
 
@@ -64,7 +70,7 @@ Each Safety Case includes:
 
 In your bucket, a Safety Case is a JSON file. [Safety Case file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#safety-case-file) describes its fields.
 
-Through the API, [list your Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll), then [read each message](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). The API also returns the user or API key that Anthropic recorded for a message.
+Through the API, [list your Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll), then [read each message](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). The API returns each message’s sender, if Anthropic recorded one.
 
 ### Investigate a Safety Case
 

@@ -433,6 +433,31 @@ You can [create a batch](https://platform.claude.com/docs/en/api/messages/batche
 
   puts batch
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      MessageParam, Model,
+      batches::{BatchCreateRequest, BatchCreateRequestParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let prompts = [
+      ("my-first-request", "Hello, world"),
+      ("my-second-request", "Hi again, friend"),
+  ];
+  let requests = prompts.map(|(custom_id, prompt)| {
+      let question = MessageParam::user(prompt);
+      let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      BatchCreateRequest::builder()
+          .custom_id(custom_id)
+          .params(params)
+          .build()
+  });
+
+  let message_batch = client.messages().batches().create(requests).await?;
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
 
 In this example, two separate requests are batched together for asynchronous processing. Each request has a unique `custom_id` and contains the standard parameters you’d use for a Messages API call.
@@ -616,6 +641,23 @@ To poll a Message Batch, you’ll need its `id`, which is provided in the respon
   end
   puts message_batch
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  let message_batch = loop {
+      let batch = client.messages().batches().retrieve(batch_id).await?;
+      if batch.processing_status == MessageBatchProcessingStatus::Ended {
+          break batch;
+      }
+
+      println!("Batch {batch_id} is still processing...");
+      tokio::time::sleep(Duration::from_secs(60)).await;
+  };
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
 
 ### Listing all Message Batches
@@ -721,6 +763,17 @@ You can list all Message Batches in your Workspace using the [list endpoint](htt
   client.messages.batches.list(limit: 20).auto_paging_each do |message_batch|
     puts message_batch
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Automatically fetches more pages as needed.
+  let params = BatchListParams::new().limit(20);
+  let mut batches = client.messages().batches().list(params).auto_pager();
+  while let Some(message_batch) = batches.try_next().await? {
+      println!("{message_batch:#?}");
+  }
   ```
 </CodeGroup>
 
@@ -942,6 +995,29 @@ Results of the batch are available for download at the [`results_url`](https://p
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  // Stream results file in memory-efficient chunks, processing one at a time
+  let mut results = client.messages().batches().results(batch_id).await?;
+  while let Some(entry) = results.try_next().await? {
+      let custom_id = entry.custom_id;
+      match entry.result {
+          MessageBatchResult::Succeeded(_) => println!("Success! {custom_id}"),
+          MessageBatchResult::Errored(result) => match result.error.error {
+              // Request body must be fixed before re-sending request
+              ErrorObject::InvalidRequest(_) => println!("Validation error {custom_id}"),
+              // Request can be retried directly
+              _ => println!("Server error {custom_id}"),
+          },
+          MessageBatchResult::Expired(_) => println!("Request expired {custom_id}"),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 The results are in `.jsonl` format, where each line is a valid JSON object representing the result of a single request in the Message Batch. For each streamed result, you can do something different depending on its `custom_id` and result type. Here is an example set of results:
@@ -1040,6 +1116,15 @@ You can cancel a Message Batch that is currently processing using the [cancel en
   message_batch_id = ENV.fetch("MESSAGE_BATCH_ID")
   message_batch = client.messages.batches.cancel(message_batch_id)
   puts message_batch
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  let message_batch = client.messages().batches().cancel(batch_id).await?;
+  println!("{message_batch:#?}");
   ```
 </CodeGroup>
 
@@ -1560,6 +1645,45 @@ Example of implementing prompt caching in a batch:
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      CacheControl, MessageParam, Model, TextBlockParam,
+      batches::{BatchCreateRequest, BatchCreateRequestParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let instructions = "You are an AI assistant tasked with analyzing literary works. Your goal \
+      is to provide insightful commentary on themes, characters, and writing style.\n";
+  let system = [
+      TextBlockParam::new(instructions),
+      TextBlockParam::new("<the entire contents of Pride and Prejudice>")
+          .cache_control(CacheControl::ephemeral()),
+  ];
+
+  let prompts = [
+      (
+          "my-first-request",
+          "Analyze the major themes in Pride and Prejudice.",
+      ),
+      (
+          "my-second-request",
+          "Write a summary of Pride and Prejudice.",
+      ),
+  ];
+  let requests = prompts.map(|(custom_id, prompt)| {
+      let question = MessageParam::user(prompt);
+      let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .system(system.clone());
+      BatchCreateRequest::builder()
+          .custom_id(custom_id)
+          .params(params)
+          .build()
+  });
+
+  let message_batch = client.messages().batches().create(requests).await?;
+  ```
 </CodeGroup>
 
 In this example, both requests in the batch include identical system messages and the full text of Pride and Prejudice marked with `cache_control` to increase the likelihood of cache hits.
@@ -1805,6 +1929,35 @@ A single 300k-token generation can take over an hour to complete, so plan your b
   )
 
   puts batch
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam,
+              batches::{BatchCreateParams, BatchCreateRequest, BatchCreateRequestParams},
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let prompt = "Write a comprehensive technical guide to building distributed systems, \
+      covering architecture patterns, consistency models, fault tolerance, and operational \
+      best practices.";
+  let question = BetaMessageParam::user(prompt);
+  let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 300_000);
+  let request = BatchCreateRequest::builder()
+      .custom_id("long-form-request")
+      .params(params)
+      .build();
+
+  let batch = BatchCreateParams::new([request]).add_beta(AnthropicBeta::Output300k2026_03_24);
+  let message_batch = client.beta().messages().batches().create(batch).await?;
+  println!("{message_batch:#?}");
   ```
 </CodeGroup>
 

@@ -197,6 +197,37 @@ Prerequisites:
 > You cannot restrict a visibility level that is set as the default for new projects or groups.
 > Conversely, you cannot set a restricted visibility level as the default for new projects or groups.
 
+## Require authentication to view project topics
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282823) in GitLab 19.8.
+
+By default, everyone, including unauthenticated users, can view the
+[project topics](../../user/project/project_topics.md) on your instance.
+
+When you turn on this setting, unauthenticated users can't view any topic data, including
+topics assigned to public projects. Unauthenticated users can't:
+
+- Open the **Explore topics** pages or their RSS feeds.
+- List or retrieve topics with the [Topics API](../../api/topics.md) or the GraphQL `topics` query.
+- See topics on projects or CI/CD Catalog resources in the UI or API.
+  The REST API `topics` and `tag_list` attributes and the GraphQL `topics` field return empty lists.
+- Filter projects or CI/CD Catalog resources by topic. These filters return no results.
+- View topic avatars.
+
+Authenticated users are not affected.
+
+Prerequisites:
+
+- You must be an administrator.
+
+To require authentication to view project topics:
+
+1. In the upper-right corner, select **Admin**.
+1. In the left sidebar, select **Settings** > **General**.
+1. Expand **Visibility and access controls**.
+1. Select the **Require authentication to view project topics** checkbox.
+1. Select **Save changes**.
+
 ## Configure enabled Git access protocols
 
 With GitLab access restrictions, you can select the protocols users can use to

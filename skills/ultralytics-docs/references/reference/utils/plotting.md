@@ -30,18 +30,6 @@ keywords: ultralytics, plotting, utilities, documentation, data visualization, a
 
 <hr>
 
-## ::: ultralytics.utils.plotting._arabic_forms
-
-<hr>
-
-## ::: ultralytics.utils.plotting._rtl
-
-<hr>
-
-## ::: ultralytics.utils.plotting._font
-
-<hr>
-
 ## ::: ultralytics.utils.plotting._text_mask
 
 <hr>
@@ -62,15 +50,15 @@ keywords: ultralytics, plotting, utilities, documentation, data visualization, a
 
 <hr>
 
+## ::: ultralytics.utils.plotting._read_results_csv
+
+<hr>
+
 ## ::: ultralytics.utils.plotting.plot_results
 
 <hr>
 
 ## ::: ultralytics.utils.plotting.plot_multitrain_results
-
-<hr>
-
-## ::: ultralytics.utils.plotting.plt_color_scatter
 
 <hr>
 

@@ -39,7 +39,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.16.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -53,7 +53,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -114,7 +114,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.16.0
+    VERSION=2.21.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -128,7 +128,7 @@ To run the CLI examples, install the CLI:
   </Tab>
 
   <Tab title="go install">
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -255,6 +255,15 @@ First, check what Skills are available. Use the Skills API to list all Anthropic
   skills.data.each do |skill|
     puts "#{skill.id}: #{skill.display_name}"
   end
+  ```
+
+  ```rust Rust
+  // List Anthropic-managed Skills
+  let params = SkillListParams::new().source("anthropic");
+  let mut skills = client.skills().list(params).auto_pager();
+  while let Some(skill) = skills.try_next().await? {
+      println!("{}: {}", skill.id, skill.display_name);
+  }
   ```
 </CodeGroup>
 
@@ -502,6 +511,23 @@ Use the PowerPoint Skill to create a presentation about renewable energy. Specif
   )
 
   puts "stop_reason=#{response.stop_reason}, blocks=#{response.content.length}"
+  ```
+
+  ```rust Rust
+  // Create a message with the PowerPoint Skill
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("pptx").version("latest"));
+  let question = MessageParam::user("Create a presentation about renewable energy with 5 slides");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
+
+  println!(
+      "stop_reason={:?}, blocks={}",
+      response.stop_reason,
+      response.content.len()
+  );
   ```
 </CodeGroup>
 
@@ -780,6 +806,29 @@ The presentation was created in the code execution container and saved as a file
     puts "Presentation saved to #{output_path}"
   end
   ```
+
+  ```rust Rust
+  // Extract the file ID. The code execution tool runs the Skill's code through
+  // its Bash sub-tool, and generated files appear as bash_code_execution_output
+  // items inside the bash_code_execution_tool_result block.
+  let mut file_id = None;
+  for block in &response.content {
+      if let ContentBlock::BashCodeExecutionToolResult(block) = block
+          && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
+          && let Some(output) = result.content.last()
+      {
+          file_id = Some(&output.file_id);
+      }
+  }
+
+  if let Some(file_id) = file_id {
+      // Download the file and save it
+      let output_path = std::env::temp_dir().join("renewable_energy.pptx");
+      let file_content = client.files().download(file_id).await?;
+      file_content.save_to(&output_path).await?;
+      println!("Presentation saved to {}", output_path.display());
+  }
+  ```
 </CodeGroup>
 
 <Note>
@@ -1002,6 +1051,17 @@ Try these variations:
     tools: [{type: "code_execution_20260521", name: "code_execution"}]
   )
   ```
+
+  ```rust Rust
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("xlsx").version("latest"));
+  let question =
+      MessageParam::user("Create a quarterly sales tracking spreadsheet with sample data");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Create a Word document
@@ -1216,6 +1276,16 @@ Try these variations:
     tools: [{type: "code_execution_20260521", name: "code_execution"}]
   )
   ```
+
+  ```rust Rust
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("docx").version("latest"));
+  let question = MessageParam::user("Write a 2-page report on the benefits of renewable energy");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Generate a PDF
@@ -1423,6 +1493,16 @@ Try these variations:
     ],
     tools: [{type: "code_execution_20260521", name: "code_execution"}]
   )
+  ```
+
+  ```rust Rust
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("pdf").version("latest"));
+  let question = MessageParam::user("Generate a PDF invoice template");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
 

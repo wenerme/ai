@@ -32,6 +32,7 @@ from pptx_to_svg.preset_authoring import (
     materialize_compact_authored_preset_tree,
     validate_authored_preset_tree,
 )
+from pptx_to_svg.preset_shorthand import reject_preset_shorthands
 from resource_paths import icon_dir_for_project
 from svg_authoring_view import (
     SEMANTIC_OBJECT_ATTRIBUTE,
@@ -42,6 +43,8 @@ from svg_authoring_view import (
     semantic_shape_text_component,
 )
 from svg_compatibility import normalize_single_child_group_filters
+from svg_finalize.icon_contract import preset_markers, reject_icon_presets, require_inlined_icons
+from svg_xml import is_svg_element
 
 from .context import (
     TEXT_FLOW_PRESERVE,
@@ -271,6 +274,14 @@ def _require_project_nested_svg_crops(
         f'{Path(svg_path).name}: invalid nested SVG crop wrapper(s): '
         f'{preview}{suffix}'
     )
+
+
+def _require_expanded_presets(root: ET.Element, svg_path: Path) -> None:
+    """Keep shorthand rectangles out of the native primitive dispatcher."""
+    try:
+        reject_preset_shorthands(root, source=svg_path.name)
+    except ValueError as exc:
+        raise SvgNativeConversionError(str(exc)) from exc
 
 
 def _require_project_clip_paths(
@@ -627,7 +638,7 @@ def _mark_unchanged_txbody_groups(root: ET.Element) -> None:
 def _mark_unchanged_preset_previews(root: ET.Element) -> None:
     """Snapshot visible preset layers before exporter preprocessing."""
     for group in root.iter():
-        if group.tag.replace(f'{{{SVG_NS}}}', '') != 'g':
+        if not is_svg_element(group, 'g', root=root):
             continue
         if (
             group.get('data-pptx-object') not in {'shape', 'connector'}
@@ -2142,6 +2153,16 @@ def convert_svg_to_slide_shapes(
         )
     except CanvasContractError as exc:
         raise SvgNativeConversionError(str(exc)) from exc
+    _require_native_marker_attributes(root, svg_path)
+    # Match the stamp tool's source tree before normalizing filters, lowering
+    # compact presets, or otherwise rewriting visible fallback geometry.
+    if native_objects or any(elem.get('data-pptx-roundtrip-object') is not None for elem in root.iter()):
+        try:
+            snapshot_native_fallback_freshness(root)
+        except NativeMarkerAttributeError as exc:
+            raise SvgNativeConversionError(
+                f'{svg_path.name}: conflicting chart/table replacement metadata: {exc}'
+            ) from exc
     dangerous_normalizations = (
         normalize_single_child_group_filters(root)
         if dangerous_nonconforming_export
@@ -2152,7 +2173,6 @@ def convert_svg_to_slide_shapes(
             '  [DANGEROUS][NORMALIZED] '
             f'{len(dangerous_normalizations)} single-child group filter(s)'
         )
-    _require_native_marker_attributes(root, svg_path)
     _require_inline_formula_markers(root, svg_path)
     _require_project_hyperlinks(
         root,
@@ -2160,6 +2180,7 @@ def convert_svg_to_slide_shapes(
         slide_count=slide_count,
     )
     _require_project_nested_svg_crops(root, svg_path)
+    _require_expanded_presets(root, svg_path)
     _require_project_clip_paths(root, svg_path)
     authored_errors = validate_authored_preset_tree(root)
     if authored_errors:
@@ -2177,18 +2198,6 @@ def convert_svg_to_slide_shapes(
         ) from exc
     _mark_unchanged_txbody_groups(root)
     _mark_unchanged_preset_previews(root)
-    has_roundtrip_object = any(
-        elem.get('data-pptx-roundtrip-object') is not None
-        for elem in root.iter()
-    )
-    if native_objects or has_roundtrip_object:
-        try:
-            snapshot_native_fallback_freshness(root)
-        except NativeMarkerAttributeError as exc:
-            raise SvgNativeConversionError(
-                f'{Path(svg_path).name}: conflicting chart/table replacement '
-                f'metadata: {exc}'
-            ) from exc
     trace_events: list[dict[str, Any]] | None = [] if trace_out is not None else None
     trace_steps: list[dict[str, Any]] = []
 
@@ -2251,9 +2260,12 @@ def convert_svg_to_slide_shapes(
     )
 
     icons_dir = icon_dir_for_project(resource_root)
+    slide_presets = preset_markers(root)
     try:
         expanded = expand_use_data_icons(root, icons_dir)
-    except UseExpansionError as exc:
+        reject_icon_presets(root, source=svg_path.name, existing=slide_presets)
+        require_inlined_icons(root, source=svg_path.name)
+    except ValueError as exc:
         raise SvgNativeConversionError(
             f'{svg_path.name}: icon expansion failed: {exc}'
         ) from exc
@@ -2327,6 +2339,7 @@ def convert_svg_to_slide_shapes(
     )
 
     # Recheck compiler-injected icon/use wrappers and cloned definition trees.
+    _require_expanded_presets(root, svg_path)
     _require_project_nested_svg_crops(root, svg_path)
     _require_project_images(root, svg_path, resource_root)
     _require_project_clip_paths(root, svg_path)

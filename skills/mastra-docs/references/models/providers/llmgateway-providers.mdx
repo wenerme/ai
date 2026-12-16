@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 534 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 522 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -77,6 +77,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/alibaba/deepseek-v4.1-flash-1017",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 393216,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
+    "model": "llmgateway-providers/alibaba/deepseek-v4.1-flash-1214",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -1744,18 +1756,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.13
   },
   {
-    "model": "llmgateway-providers/baidu/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.28,
-    "outputCost": 1.13
-  },
-  {
     "model": "llmgateway-providers/baidu/ernie-5.5-flash-preview",
     "imageInput": false,
     "audioInput": false,
@@ -1932,8 +1932,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 393216,
-    "inputCost": 0.374,
-    "outputCost": 1.122
+    "inputCost": 0.3,
+    "outputCost": 0.9
   },
   {
     "model": "llmgateway-providers/canopywave/deepseek-v4-pro-0813",
@@ -1944,8 +1944,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 384000,
-    "inputCost": 1.32,
-    "outputCost": 3.96
+    "inputCost": 0.53,
+    "outputCost": 1.59
   },
   {
     "model": "llmgateway-providers/canopywave/deepseek-v4.1-flash-1017",
@@ -1956,20 +1956,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 393216,
-    "inputCost": 0.15,
-    "outputCost": 0.6
-  },
-  {
-    "model": "llmgateway-providers/canopywave/deepseek-v4.1-flash-latest",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 393216,
-    "inputCost": 0.15,
-    "outputCost": 0.6
+    "inputCost": 0.09,
+    "outputCost": 0.35
   },
   {
     "model": "llmgateway-providers/canopywave/glm-5.2",
@@ -1980,8 +1968,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 200000,
     "maxOutput": 32768,
-    "inputCost": 0.84,
-    "outputCost": 2.64
+    "inputCost": 0.55,
+    "outputCost": 1.93
   },
   {
     "model": "llmgateway-providers/canopywave/glm-5.3",
@@ -2004,8 +1992,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 943717,
-    "inputCost": 0.15,
-    "outputCost": 0.5
+    "inputCost": 0.05,
+    "outputCost": 0.2
   },
   {
     "model": "llmgateway-providers/canopywave/kimi-k2.7-code",
@@ -2016,8 +2004,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.8075,
-    "outputCost": 3.4
+    "inputCost": 0.63,
+    "outputCost": 2.6
   },
   {
     "model": "llmgateway-providers/canopywave/kimi-k3",
@@ -2028,8 +2016,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 2.7,
-    "outputCost": 13.5
+    "inputCost": 2.4,
+    "outputCost": 12
   },
   {
     "model": "llmgateway-providers/canopywave/kimi-k3.1-pro",
@@ -2040,8 +2028,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 1000000,
-    "inputCost": 1.9,
-    "outputCost": 9.5
+    "inputCost": 1.8,
+    "outputCost": 9
   },
   {
     "model": "llmgateway-providers/canopywave/minimax-m3.1-flash",
@@ -2064,8 +2052,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 131072,
-    "inputCost": 0.15,
-    "outputCost": 0.5
+    "inputCost": 0.12,
+    "outputCost": 0.39
   },
   {
     "model": "llmgateway-providers/cerebras/gpt-oss-120b",
@@ -2181,7 +2169,7 @@ for await (const chunk of stream.textStream) {
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
-    "reasoning": false,
+    "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 943718,
     "inputCost": 0.1,
@@ -2189,15 +2177,15 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-latest",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
-    "reasoning": false,
+    "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 393216,
+    "maxOutput": 943718,
     "inputCost": 0.1,
-    "outputCost": 0.3
+    "outputCost": 0.7
   },
   {
     "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-uncensored",
@@ -2284,18 +2272,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.285
   },
   {
-    "model": "llmgateway-providers/corvex-ai/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 262144,
-    "inputCost": 0.076,
-    "outputCost": 0.285
-  },
-  {
     "model": "llmgateway-providers/deepinfra/deepseek-v3.2",
     "imageInput": false,
     "audioInput": false,
@@ -2369,6 +2345,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/deepinfra/deepseek-v4.1-flash-1017",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.2,
+    "outputCost": 0.6
+  },
+  {
+    "model": "llmgateway-providers/deepinfra/deepseek-v4.1-flash-1214",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -2620,19 +2608,19 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.6
   },
   {
-    "model": "llmgateway-providers/entrim/deepseek-v4.1-flash-1017",
+    "model": "llmgateway-providers/deepseek/deepseek-v4.1-flash-latest",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1048576,
+    "contextWindow": 1050000,
     "maxOutput": 393216,
-    "inputCost": 0.138,
-    "outputCost": 0.552
+    "inputCost": 0.15,
+    "outputCost": 0.6
   },
   {
-    "model": "llmgateway-providers/entrim/deepseek-v4.1-flash-latest",
+    "model": "llmgateway-providers/entrim/deepseek-v4.1-flash-1017",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -2702,18 +2690,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 393216,
     "inputCost": 1.2,
     "outputCost": 4.8
-  },
-  {
-    "model": "llmgateway-providers/fireworks/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.3,
-    "outputCost": 1.2
   },
   {
     "model": "llmgateway-providers/fireworks/glm-5.3",
@@ -2891,9 +2867,9 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.04365,
-    "outputCost": 0.2619
+    "maxOutput": 943718,
+    "inputCost": 0.08536,
+    "outputCost": 0.67706
   },
   {
     "model": "llmgateway-providers/flexai/ergo-1.0",
@@ -3442,10 +3418,10 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 131072,
-    "inputCost": 0.3,
-    "outputCost": 1
+    "contextWindow": 1040000,
+    "maxOutput": 943718,
+    "inputCost": 0.088,
+    "outputCost": 0.698
   },
   {
     "model": "llmgateway-providers/inference.net/ergo-1.0",
@@ -3748,18 +3724,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.2
   },
   {
-    "model": "llmgateway-providers/mistral/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 131072,
-    "inputCost": 0.3,
-    "outputCost": 1.2
-  },
-  {
     "model": "llmgateway-providers/mistral/devstral-2512",
     "imageInput": false,
     "audioInput": false,
@@ -4048,18 +4012,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.2
   },
   {
-    "model": "llmgateway-providers/morph/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.12,
-    "outputCost": 0.8
-  },
-  {
     "model": "llmgateway-providers/morph/ergo-1.0",
     "imageInput": false,
     "audioInput": false,
@@ -4193,18 +4145,6 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/novita/deepseek-v4.1-flash-1017",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.3,
-    "outputCost": 1.2
-  },
-  {
-    "model": "llmgateway-providers/novita/deepseek-v4.1-flash-latest",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -4840,18 +4780,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.6
   },
   {
-    "model": "llmgateway-providers/reka-ai/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.15,
-    "outputCost": 0.6
-  },
-  {
     "model": "llmgateway-providers/reka-ai/ergo-1.0",
     "imageInput": false,
     "audioInput": false,
@@ -5020,18 +4948,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.6
   },
   {
-    "model": "llmgateway-providers/runware/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.15,
-    "outputCost": 0.6
-  },
-  {
     "model": "llmgateway-providers/runware/gemma-4-31b-it",
     "imageInput": true,
     "audioInput": false,
@@ -5164,18 +5080,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.8
   },
   {
-    "model": "llmgateway-providers/sciforium/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.2,
-    "outputCost": 0.8
-  },
-  {
     "model": "llmgateway-providers/scx-ai-gp/deepseek-v4.1-flash",
     "imageInput": false,
     "audioInput": false,
@@ -5189,18 +5093,6 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/scx-ai-gp/deepseek-v4.1-flash-1017",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1050000,
-    "maxOutput": 393216,
-    "inputCost": 0.135,
-    "outputCost": 0.54
-  },
-  {
-    "model": "llmgateway-providers/scx-ai-gp/deepseek-v4.1-flash-latest",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -5417,18 +5309,6 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/tencent/deepseek-v4.1-flash-1017",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 393216,
-    "inputCost": 0.15,
-    "outputCost": 0.6
-  },
-  {
-    "model": "llmgateway-providers/tencent/deepseek-v4.1-flash-latest",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -5752,18 +5632,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.2
   },
   {
-    "model": "llmgateway-providers/together-ai/deepseek-v4.1-flash-latest",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.3,
-    "outputCost": 1.2
-  },
-  {
     "model": "llmgateway-providers/together-ai/glm-4.7",
     "imageInput": false,
     "audioInput": false,
@@ -6041,18 +5909,6 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "llmgateway-providers/vertex-openai/deepseek-v4.1-flash-1017",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.3,
-    "outputCost": 1.2
-  },
-  {
-    "model": "llmgateway-providers/vertex-openai/deepseek-v4.1-flash-latest",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,

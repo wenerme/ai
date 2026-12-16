@@ -56,7 +56,9 @@ Check on the migration before you run `helm upgrade` again. Its Job keeps runnin
 
 [Read the logs](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#read-the-logs) and then check the Job’s status with `kubectl -n cma-server get job $server-migrate` in the same terminal. If the log shows no problem, a large database might only need more time. Wait for the Job to finish and then run `helm upgrade` again.
 
-If the migration log repeats `a migration still waits for {lock} (blocked by pid {pid}) after {time}`, a long query or an open transaction is blocking the migration. The migration continues when that transaction ends. To end it yourself, run `SELECT pg_terminate_backend(<pid>);` with the `pid` from the log line.
+If the migration log repeats `a migration still waits for {lock}` or `the database ended a migration's wait for {lock}`, another transaction is blocking the migration. Let that transaction finish if you can, because ending it discards its uncommitted work.
+
+To end it, run `SELECT pg_terminate_backend(<pid>);` with the `pid` from the log line. If the line has none, get it from `pg_blocking_pids(pid)` on the waiting migration’s row in `pg_stat_activity`. After the Job finishes or fails, run `helm upgrade` again.
 
 ### Client requests hang during an upgrade
 

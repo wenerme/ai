@@ -1690,6 +1690,361 @@ more queries to Google Search. You will be charged for each individual search
 query performed.
 
 
+## Gemini Live 1 {#gemini-live-1}
+
+*[`gemini-live-1`](/docs/models/gemini-live-1)*
+
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-live-1)
+
+Production real-time conversational audio and video model across more than 70
+languages and over 2,000 preset voices, serving on both the Live Interactions
+API (WebRTC and WebSocket) and `BidiGenerateContent`. Available on both the Free
+and Paid tiers.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.75 (text)    
+$3.00 or $0.005/min (audio)    
+$1.00 or ~$0.015/min (image/video at 1 FPS)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$4.50 (text)    
+$12.00 or $0.018/min (audio)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.0375 (text)    
+$0.15 (audio)    
+$0.05 (image/video)    
+Implicit caching only (95% discount; explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
+
+## Gemini Live Duplex 1 {#gemini-live-duplex-1}
+
+*[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1)*
+
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-live-duplex-1)
+
+Full-duplex audio-visual peer model released on `v1beta` via
+the Live Interactions API (WebRTC and WebSocket). Offers limited Free Tier trial
+quotas on the Gemini API (Google AI Studio currently requires a paid API key for
+this model).
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Session time: audio
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.09 per minute, billed per second*
+
+</th>
+</tr>
+<tr>
+<td>
+
+Session time: audio + video (1 FPS)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.105 per minute, billed per second ($0.09 audio + $0.015 video)*
+
+</td>
+</tr>
+<tr>
+<td>
+
+Session time: standby
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.02 per minute (coming soon; see [Standby billing](/docs/models/gemini-live-duplex-1#standby-billing))
+
+</td>
+</tr>
+<tr>
+<td>
+
+Thinking input (text)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$1.50 per 1M tokens
+
+</td>
+</tr>
+<tr>
+<td>
+
+Thinking output (including thoughts and function calls)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$7.50 per 1M tokens
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching (thinking input)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.075 per 1M tokens (implicit caching only, 95% discount)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* `gemini-live-duplex-1` (released on `v1beta`) offers limited Free Tier
+trial quotas on the Gemini API (Google AI Studio currently requires a paid API
+key for this model) and is not intended for always-on applications. See
+[Rate limits](/docs/rate-limits#gemini-live-duplex-1) for concurrent-session
+limits.
+
+### How billing works {#duplex-billing}
+
+`gemini-live-duplex-1` bills on two meters: **session time** for the live
+conversation and **thinking tokens** for background reasoning and tool calls.
+
+*   **Session time:** You pay per second (rounded down to whole seconds) from
+    the moment the session connects until it disconnects. This covers
+    everything the model hears, sees, and says, including silence while the
+    session is open. Each second with an active 1 FPS video frame bills at the
+    audio + video rate instead of the audio rate.
+*   **Thinking tokens:** When the model reasons in the background or calls a
+    tool, you pay for that reasoning as text input, cached input, and output
+    tokens (including thoughts and function calls). Audio and video the model
+    already processes in the session aren't billed again as tokens.
+*   **Grounding with Google Search:** Billed per search query at the rates
+    above.
+
+| Situation | What you pay |
+| --- | --- |
+| Connected, talking or silent | Audio (or audio + video) rate, per second |
+| Ended (`interaction.complete`) or detached (`interaction.disconnect`) | $0 |
+| WebRTC session ends with no conversation | 15-second minimum, charged once per `interaction.id` |
+| WebSocket session | Exact whole seconds (no minimum) |
+| Setup fails (capacity, auth, or invalid request) | $0 |
+
+**Example:** A 10-minute audio-only call costs $0.90 for session time plus the
+thinking tokens it uses.
+
+**Track your usage:** The server reports cumulative `total_audio_seconds`,
+`total_audio_video_seconds`, and thinking token counts on
+`interaction.status_update` (about every 15 seconds) and on the terminal
+`interaction.completed` or `interaction.cancelled` event.
+
+### Standby billing (coming soon) {#standby-billing}
+
+A lower standby rate ($0.02 per minute) is coming soon. You'll be able to opt in with an idle
+timeout: after the conversation has been quiet for that long, the session enters
+standby, and it wakes automatically when the user speaks or your app sends
+input. Standby will launch for WebRTC first, followed by WebSocket.
+
+Until standby is available, an open session bills at the full session rate even
+when nobody is speaking. To control cost, call `interaction.complete`
+(`session.complete()`) when the conversation ends or the user leaves (idle or
+detached `gemini-live-duplex-1` sessions also terminate automatically after the
+60-second `session_idle_timeout`).
+
 ## Gemini 4 Live {#gemini-4-live}
 
 *[`gemini-4-live`](/docs/models/gemini-4-live)*

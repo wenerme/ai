@@ -20,21 +20,17 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - `url` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/640950) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631699) `can_start_session` to check access to GitLab Duo Agentic Chat for foundational agents that don't need the repository in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) `can_start_session` to `false` for foundational agents that can't run in a CI job in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/641265) `can_start_session` to check access to GitLab Duo Agentic Chat for every foundational agent in GitLab 19.8.
 
 Lists the GitLab Duo agents and flows enabled in a project, so you can discover what is
 available instead of guessing a flow name. Which agents and flows a project offers is
 configured per project, and their IDs differ between projects.
 
 Each entry includes `can_start_session`, which is `true` for a flow you have permission to run,
-and for a foundational chat agent when you can run sessions in CI in the project. A foundational
-chat agent that doesn't need the repository, such as Data Analyst, runs without a CI job, so it is
-`true` when you can use GitLab Duo Agentic Chat in the project. The default
+and for a foundational chat agent when you can use GitLab Duo Agentic Chat in the project. The default
 GitLab Duo agent, other agents, and external agents are listed for discovery only, and
 `can_start_session` is always `false` for them. It is also `false` for a flow you cannot execute,
 or whose version is unreleased or still a draft.
-
-Some foundational chat agents, such as Planner, can't run in a CI job. `can_start_session` is
-`false` for them unless they run without a CI job.
 
 If you do not have a GitLab Ultimate subscription, a foundational chat agent that requires it is
 either not listed or listed with `can_start_session` set to `false`.
@@ -99,6 +95,7 @@ Examples:
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631699) to run foundational agents that don't need the repository without a CI job in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/640509) to accept a foundational agent in `flow` and a foundational flow in `agent` in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) `flow_item_id` to return an error for a custom flow in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/641265) to run every foundational agent, and custom agents started with `flow_item_id`, without a CI job in GitLab 19.8.
 
 Starts an asynchronous GitLab Duo Agent Platform session to accomplish a goal in a project.
 Returns a `workflow_id` immediately. Use `get_duo_session` with that ID to track progress and retrieve the final result.
@@ -106,9 +103,9 @@ Returns a `workflow_id` immediately. Use `get_duo_session` with that ID to track
 These tools are listed only when GitLab Duo Agent Platform is available for you.
 For more information, see [select tool groups](mcp_server.md#select-tool-groups-toolsets).
 
-A flow runs in a CI job that can push commits and open merge requests, and so does a
-foundational agent that needs the repository. A foundational agent that doesn't need it, such as
-Data Analyst, runs without a CI job and answers in seconds.
+A flow runs in a CI job that can push commits and open merge requests. A foundational agent, or a
+custom agent started with `flow_item_id`, runs without a CI job and answers in seconds. As in
+GitLab Duo Agentic Chat, it runs without the file and command tools that need a copy of the repository.
 
 Provide exactly one of `url` or `project_id`. Provide at most one of `flow`, `flow_item_id`,
 `ai_catalog_item_consumer_id`, or `agent`.
@@ -241,10 +238,11 @@ Example:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/617171) in GitLab 19.5.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631699) to continue sessions of foundational agents that don't need the repository without a CI job in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/641265) to continue sessions of every foundational agent, and of custom agents started with `flow_item_id`, without a CI job in GitLab 19.8.
 
 Answers a GitLab Duo Agent Platform session that is waiting for input: approves or rejects a
 pending plan or tool call, or replies to a question the agent asked. Works for sessions started
-from `ai_catalog_item_consumer_id` and for those started from `agent`. A session accepts input
+from `ai_catalog_item_consumer_id`, `flow_item_id`, or `agent`. A session accepts input
 when it is waiting with status `input_required`, `plan_approval_required`, or
 `tool_call_approval_required`. A session that runs in CI accepts it once its last CI job has finished.
 

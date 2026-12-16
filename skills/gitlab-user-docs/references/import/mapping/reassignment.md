@@ -34,16 +34,16 @@ Prerequisites:
 To bypass confirmation for [enterprise users](../../enterprise_user/_index.md)
 when you reassign placeholders:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **Permissions and group features**.
-1. Under **Placeholder user confirmation**, select the
-   **Reassign placeholders to enterprise users without user confirmation** checkbox.
-1. In **When to restore user confirmation**,
+1. In the left sidebar, select  > .
+1. Expand .
+1. Under , select the
+    checkbox.
+1. In ,
    select an end date for bypassing user confirmation.
    The default value is one day.
-1. Select **Save changes**.
+1. Select .
 
 ### Reassigning contributions from multiple placeholder users
 
@@ -128,14 +128,14 @@ Prerequisites:
 You can reassign contributions and memberships in the top-level group.
 To request reassignment of contributions and memberships:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Go to **Awaiting reassignment** sub-tab, where placeholders are listed in a table.
-1. For each placeholder, review information in table columns **Placeholder user** and **Source**.
-1. In the **Reassign placeholder to** column, select a user from the dropdown list.
-1. Select **Reassign**.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Go to  sub-tab, where placeholders are listed in a table.
+1. For each placeholder, review information in table columns  and .
+1. In the  column, select a user from the dropdown list.
+1. Select .
 
 Contributions of only one placeholder user can be reassigned to an active non-bot user on the destination instance.
 
@@ -177,16 +177,16 @@ All other rows are skipped.
 
 To request reassignment of contributions and memberships by using a CSV file:
 
-1. In the top bar, select **Search or go to** and find your group.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Select **Reassign with CSV**.
+1. In the top bar, select  and find your group.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Select .
 1. Download the prefilled CSV template.
 1. In **GitLab username** or **GitLab public email**, enter the username or public email address
    of the GitLab user on the destination instance.
    Instance administrators can reassign users with any confirmed email address.
 1. Upload the completed CSV file.
-1. Select **Reassign**.
+1. Select .
 
 You can assign only contributions from a single placeholder user
 to each active non-bot user on the destination instance.
@@ -233,67 +233,67 @@ When you reassign contributions in bulk, the entire namespace and users with the
 
 To keep placeholder users one at a time:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Go to **Awaiting reassignment** sub-tab, where placeholders are listed in a table.
-1. Find the placeholder user you want to keep by reviewing the **Placeholder user** and **Source** columns.
-1. In the **Reassign placeholder to** column, select **Do not reassign**.
-1. Select **Confirm**.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Go to  sub-tab, where placeholders are listed in a table.
+1. Find the placeholder user you want to keep by reviewing the  and  columns.
+1. In the  column, select .
+1. Select .
 
 To keep placeholder users in bulk:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Above the list, select the vertical ellipsis () > **Keep all as placeholders**.
-1. On the confirmation dialog, select **Confirm**.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Above the list, select the vertical ellipsis () > .
+1. On the confirmation dialog, select .
 
 To undo the operation:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Go to **Reassigned** sub-tab, where placeholders are listed in a table.
-1. Select **Undo** in the correct row.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Go to  sub-tab, where placeholders are listed in a table.
+1. Select  in the correct row.
 
 ### Cancel reassignment request
 
 Before a user accepts a reassignment request, you can cancel the request:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Go to **Awaiting reassignment** sub-tab, where placeholders are listed in a table.
-1. Select **Cancel** in the correct row.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Go to  sub-tab, where placeholders are listed in a table.
+1. Select  in the correct row.
 
 ### Notify user again about pending reassignment requests
 
 If a user is not acting on a reassignment request, you can prompt them again by sending another email:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Go to **Awaiting reassignment** sub-tab, where placeholders are listed in a table.
-1. Select **Notify** in the correct row.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Go to  sub-tab, where placeholders are listed in a table.
+1. Select  in the correct row.
 
 ### View and filter by reassignment status
 
 To view the reassignment status of all placeholder users:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
    This group must be at the top level.
-1. In the left sidebar, select **Manage** > **Members**.
-1. Select the **Placeholders** tab.
-1. Go to **Awaiting reassignment** sub-tab, where placeholders are listed in a table.
-1. See the status of each placeholder user in **Reassignment status** column.
+1. In the left sidebar, select  > .
+1. Select the  tab.
+1. Go to  sub-tab, where placeholders are listed in a table.
+1. See the status of each placeholder user in  column.
 
-In the **Awaiting reassignment** tab, possible statuses are:
+In the  tab, possible statuses are:
 
 - `Not started` - Reassignment has not started.
 - `Pending approval` - Reassignment is waiting on user approval.
@@ -301,7 +301,7 @@ In the **Awaiting reassignment** tab, possible statuses are:
 - `Rejected` - Reassignment was rejected by user.
 - `Failed` - Reassignment failed.
 
-In the **Reassigned** tab, possible statuses are:
+In the  tab, possible statuses are:
 
 - `Success` - Reassignment succeeded.
 - `Kept as placeholder` - Placeholder user was made permanent.
@@ -361,7 +361,7 @@ You can [revoke an accepted reassignment](#revoke-contribution-reassignment) to 
 reassignment in future imports, but contributions that were already reassigned to you are not removed.
 
 The contribution reassignment process starts only after you accept the reassignment request by selecting
-**Approve reassignment** in GitLab. The process doesn't start by selecting links in the email.
+ in GitLab. The process doesn't start by selecting links in the email.
 
 ### Revoke contribution reassignment
 
@@ -383,8 +383,8 @@ might still be assigned to you. The revocation applies to subsequent imports.
 To revoke a contribution reassignment:
 
 1. In the upper-right corner, select your avatar.
-1. Select **Edit profile**.
-1. In the left sidebar, select **Account**.
-1. In the **Reassigned import contributions** section, find the source user.
-1. Select **Revoke**.
-1. On the confirmation dialog, select **Revoke reassignment**.
+1. Select .
+1. In the left sidebar, select .
+1. In the  section, find the source user.
+1. Select .
+1. On the confirmation dialog, select .

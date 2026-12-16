@@ -138,6 +138,23 @@ The smallest working integration is a server that reads each request and allows 
   end
   server.start
   ```
+
+  ```rust Rust
+  // Run with: cargo run
+  // Drain the body; transcripts can be megabytes.
+  async fn verdict(_body: Bytes) -> Json<Value> {
+      Json(json!({ "action": "allow" }))
+  }
+
+  #[tokio::main]
+  async fn main() -> std::io::Result<()> {
+      let app = Router::new()
+          .fallback(post(verdict))
+          .layer(DefaultBodyLimit::max(64 * 1024 * 1024));
+      let listener = TcpListener::bind("0.0.0.0:8000").await?;
+      axum::serve(listener, app).await
+  }
+  ```
 </CodeGroup>
 
 <Note>
@@ -884,6 +901,54 @@ The following samples are server implementations: an AI security server is a lon
         OpenSSL.fixed_length_secure_compare(candidate, expected)
     end
   end
+  ```
+
+  ```rust Rust
+  use std::time::{SystemTime, UNIX_EPOCH};
+
+  use base64::prelude::*;
+  use hmac::{Hmac, KeyInit, Mac};
+  use http::HeaderMap;
+  use sha2::Sha256;
+
+  const TOLERANCE_SECONDS: u64 = 300;
+
+  /// Returns true if the body was signed by Anthropic for this organization.
+  fn verify(secret: &str, headers: &HeaderMap, body: &[u8]) -> bool {
+      // HeaderMap looks names up case-insensitively.
+      let header = |name| headers.get(name)?.to_str().ok();
+      let (Some(message_id), Some(timestamp), Some(signatures)) = (
+          header("webhook-id"),
+          header("webhook-timestamp"),
+          header("webhook-signature"),
+      ) else {
+          return false; // unsigned request: not from Anthropic
+      };
+
+      let now = SystemTime::now().duration_since(UNIX_EPOCH);
+      let (Ok(now), Ok(signed_at)) = (now, timestamp.parse()) else {
+          return false;
+      };
+      if now.as_secs().abs_diff(signed_at) > TOLERANCE_SECONDS {
+          return false; // replayed, or the clocks disagree
+      }
+
+      let key = match BASE64_STANDARD.decode(secret.trim_start_matches("whsec_")) {
+          Ok(key) if !key.is_empty() => key,
+          _ => return false, // misconfigured secret: reject rather than crash
+      };
+
+      let mac = Hmac::<Sha256>::new_from_slice(&key)
+          .expect("HMAC takes a key of any length")
+          .chain_update(format!("{message_id}.{timestamp}."))
+          .chain_update(body);
+
+      // verify_slice() compares in constant time.
+      signatures
+          .split_whitespace()
+          .filter_map(|candidate| BASE64_STANDARD.decode(candidate.strip_prefix("v1,")?).ok())
+          .any(|signature| mac.clone().verify_slice(&signature).is_ok())
+  }
   ```
 </CodeGroup>
 

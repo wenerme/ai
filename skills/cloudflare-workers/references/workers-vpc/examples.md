@@ -19,6 +19,7 @@ image: https://developers.cloudflare.com/workers-vpc/examples/og.png?v=fe53e1aff
 
 - [Access a private API or website](https://developers.cloudflare.com/workers-vpc/examples/private-api/)
 - [Access a private S3 bucket](https://developers.cloudflare.com/workers-vpc/examples/private-s3-bucket/)
+- [Authenticate to a private API with OIDC tokens](https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/)
 - [Connect to a private database](https://developers.cloudflare.com/workers-vpc/examples/private-database/)
 - [Connect Workers to Cloudflare Mesh](https://developers.cloudflare.com/workers-vpc/examples/connect-to-cloudflare-mesh/)
 - [Route to private services from Workers](https://developers.cloudflare.com/workers-vpc/examples/route-across-private-services/)

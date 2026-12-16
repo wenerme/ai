@@ -611,6 +611,288 @@ Lyria 4 doesn't support the [Batch API](/docs/batch-api),
 [Flex inference](/docs/flex-inference), or
 [Priority inference](/docs/priority-inference).
 
+### Gemini Live 1 rate limits {#gemini-live-1}
+
+[`gemini-live-1`](/docs/models/gemini-live-1) enforces the following standard
+interactive rate limits on the
+[Live Interactions API](/docs/live-api/live-interactions) and
+`BidiGenerateContent` (alongside shared concurrent-session caps of 5 on the
+Free tier and 100 / 250 / 1,000 across Paid Tiers 1 to 3; check live per-project
+limits in the
+[Google AI Studio rate limits dashboard](https://aistudio.google.com/rate-limit)):
+
+<table>
+<thead>
+<tr>
+<th>
+
+Usage tier
+
+</th>
+<th>
+
+Requests per minute (RPM)
+
+</th>
+<th>
+
+Tokens per minute (TPM)
+
+</th>
+<th>
+
+Requests per day (RPD)
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+5
+
+</th>
+<th>
+
+65,000
+
+</th>
+<th>
+
+20
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+150
+
+</td>
+<td>
+
+250,000
+
+</td>
+<td>
+
+5,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+300
+
+</td>
+<td>
+
+600,000
+
+</td>
+<td>
+
+15,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+1,000
+
+</td>
+<td>
+
+5,000,000
+
+</td>
+<td>
+
+50,000
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Gemini Live Duplex 1 rate limits {#gemini-live-duplex-1}
+
+[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1) (released on `v1beta`)
+enforces tiered concurrent-session and rate limits on the
+[Live Interactions API](/docs/live-api/live-interactions) (Google AI Studio
+currently requires a paid API key for this model). Exceeding a
+concurrent-session or token limit returns a `RESOURCE_EXHAUSTED` error (HTTP
+`429` on REST and WebRTC handshakes, WebSocket close code `1011`, or a JSON
+`error` event with code `rate_limit_exceeded`, `quota_exceeded`, or
+`too_many_requests`). Check your project's active per-project concurrent-session
+and token limits in the
+[Google AI Studio rate limits dashboard](https://aistudio.google.com/rate-limit).
+
+<table>
+<thead>
+<tr>
+<th>
+
+Usage tier
+
+</th>
+<th>
+
+Concurrent active sessions
+
+</th>
+<th>
+
+Requests per minute (RPM)
+
+</th>
+<th>
+
+Tokens per minute (TPM)
+
+</th>
+<th>
+
+Requests per day (RPD)
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+1
+
+</th>
+<th>
+
+5
+
+</th>
+<th>
+
+65,000
+
+</th>
+<th>
+
+5
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+10
+
+</td>
+<td>
+
+10
+
+</td>
+<td>
+
+200,000
+
+</td>
+<td>
+
+500
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+25
+
+</td>
+<td>
+
+25
+
+</td>
+<td>
+
+1,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+50
+
+</td>
+<td>
+
+50
+
+</td>
+<td>
+
+2,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ### Gemini 4 Live rate limits {#gemini-4-live}
 
 The following standard interactive rate limits apply to

@@ -62,7 +62,7 @@ The response is the agent with a `status` object, shortened here:
 During the pause, your clients see changes such as these:
 
 * **Requests:** New sessions, messages, and tool confirmations get a `400` error whose `error.details.error_code` is `agent_paused`. So do new sessions of a coordinator that [lists the agent as a subagent](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#predefined-and-inline-agents). The server still accepts tool results unless the request also has an interrupt.
-* **Session status:** For each session that hasn’t ended, the `status` (csharp, go: `Status`) field in the response is an object like the agent’s, not a string. The C#, Java, PHP, and Ruby SDKs can throw an error when your code reads it. The next example reads it safely.
+* **Session status:** For each session that hasn’t ended, the `status` (csharp, go: `Status`) field in the response is an object like the agent’s, not a string. The C#, Java, PHP, Ruby, and Rust SDKs can throw an error when your code reads it. The next example reads it safely.
 
 The server API key counts as an administrator. With the built-in roles, only an administrator can lift a pause that an administrator set. If an administrator pauses an agent that a non-administrator already paused, the pause becomes the administrator’s.
 
@@ -203,6 +203,27 @@ Run this example until the agent’s `status.type` is `paused`, usually within 3
     puts "#{session.id} #{session.environment_id} #{session[:status]}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let agents = client.beta().agents();
+  let agent = agents
+      .retrieve("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+      .await?;
+  println!("{}", agent.field("status").unwrap_or_default());
+
+  let params = SessionListParams::new()
+      .agent_id(&agent.id)
+      .include_archived(true);
+  let call = client.beta().sessions().list(params);
+  // unvalidated() accepts a session whose status isn't a string.
+  let mut sessions = call.unvalidated().auto_pager();
+  while let Some(session) = sessions.try_next().await? {
+      let status = session.field("status").unwrap_or_default();
+      println!("{} {} {status}", session.id()?, session.environment_id()?);
+  }
+  ```
 </CodeGroup>
 
 The console on your server can show the agent’s sessions as **Idle**, even when it labels the agent **Pausing…** or **Paused**.
@@ -292,7 +313,7 @@ Copy files from the running container or pod, or mount the volume read-only. On 
 Idle time can keep counting during a pause:
 
 * **Docker Compose:** The next check after you unpause, hourly or at a restart, can delete a volume that is past the idle limit. `CMA_SANDBOX_WORKSPACE_KEEP` in `.env` sets it, and the default is 7 days.
-* **Kubernetes:** The days of [`dispatcher.retentionDays`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) restart from zero only if the dispatcher recorded the pause. It checks every 5 minutes, and it records a pause only while the setting is above `0`.
+* **Kubernetes:** The days of [`dispatcher.retentionDays`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) restart from zero only if the dispatcher recorded the pause. It checks every 5 minutes, and it records a pause only while the setting is above `0`. If you don’t run the latest release, check [whether this setting can delete files during a pause](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#from-0-17-0).
 
 To reset the idle time, as an administrator, send an [update session request](https://platform.claude.com/docs/en/api/beta/sessions/update) with no changes to each session that is idle or `paused`. For a paused agent, wait for `paused`, and send the requests just before you unpause:
 
@@ -421,5 +442,20 @@ To reset the idle time, as an administrator, send an [update session request](ht
     updated = client.beta.sessions.update(session.id)
     puts "#{updated.id} #{updated.updated_at}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let sessions = client.beta().sessions();
+  let params = SessionListParams::new()
+      .agent_id("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+      .add_status(BetaManagedAgentsSessionStatus::Idle);
+  // unvalidated() accepts a session whose status isn't a string.
+  let mut idle = sessions.list(params).unvalidated().auto_pager();
+  while let Some(session) = idle.try_next().await? {
+      let updated = sessions.update(session.id()?).unvalidated().await?;
+      println!("{} {}", updated.id()?, updated.updated_at()?);
+  }
   ```
 </CodeGroup>

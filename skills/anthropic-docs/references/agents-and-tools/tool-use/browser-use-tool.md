@@ -208,6 +208,16 @@ To use the browser use tool, add one entry of type `browser_toolset_20260801`, w
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Open example.com/docs and tell me how to get started.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
+      .add_tool(BrowserToolset20260801::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Claude’s first response ends with `stop_reason: "tool_use"` and carries one or more member `tool_use` blocks, each naming a member tool in `name` and carrying `"toolset_name": "browser"`:
@@ -737,6 +747,52 @@ Here’s a skeleton of that loop’s tool-call step in two parts. First, stub me
     end
   end
   ```
+
+  ```rust Rust
+  // Placeholder image data; a real executor captures the viewport and returns the PNG bytes
+  const PLACEHOLDER_PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+  fn navigate(input: BrowserNavigateInput) -> String {
+      format!("navigated to {}", input.url)
+  }
+
+  fn read_page() -> &'static str {
+      "link \"Docs\" [ref_1]\nbutton \"Search\" [ref_2]"
+  }
+
+  fn click(input: BrowserLeftClickInput) -> anyhow::Result<String> {
+      // A target is an element reference from read_page or find, or a viewport coordinate
+      match input.target {
+          BrowserClickTarget::Ref(target) => Ok(format!("clicked {}", target.element_ref)),
+          BrowserClickTarget::Coordinate(target) => {
+              Ok(format!("clicked at ({}, {})", target.x, target.y))
+          }
+          other => anyhow::bail!("Unknown target type: {}", other.kind()),
+      }
+  }
+
+  fn type_text(input: BrowserTypeInput) -> String {
+      format!("typed: {}", input.text)
+  }
+
+  fn capture_screenshot() -> Vec<ImageBlockParam> {
+      // screenshot answers with an image block rather than text: return the result content list
+      let image = ImageBlockParam::from_base64(PLACEHOLDER_PNG, Base64ImageSourceMediaType::Png);
+      vec![image]
+  }
+
+  fn handle_browser_action(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParamContent> {
+      match call.name.as_str() {
+          "navigate" => Ok(navigate(call.parse_input()?).into()),
+          "read_page" => Ok(read_page().into()),
+          "left_click" => Ok(click(call.parse_input()?)?.into()),
+          "type" => Ok(type_text(call.parse_input()?).into()),
+          "screenshot" => Ok(capture_screenshot().into()),
+          // Handle other actions as needed
+          name => anyhow::bail!("Unknown or unimplemented member: {name}"),
+      }
+  }
+  ```
 </CodeGroup>
 
 The second part runs a batch in order, dispatches each block to those handlers, echoes `toolset_name` on every result, and applies the halt rule from [Batch actions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#batch-actions), turning a handler error into an error result. The sampling loop that calls it is the one shown in [Understand the agent loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#understanding-the-agentic-loop), with the browser toolset in `tools`.
@@ -1058,6 +1114,40 @@ The second part runs a batch in order, dispatches each block to those handlers, 
     end
     tool_results
   end
+  ```
+
+  ```rust Rust
+  const NOT_EXECUTED: &str = "Not executed: an earlier action in this turn failed.";
+
+  /// Runs the browser actions in Claude's response in order and answers each
+  /// one. After the first failure the rest are skipped, because Claude planned
+  /// them assuming the earlier actions succeeded.
+  fn process_tool_calls(response: &Message) -> Vec<ToolResultBlockParam> {
+      let mut tool_results = Vec::new();
+      let mut failed = false;
+      for call in response.tool_uses() {
+          // Only the browser toolset is declared; route other tools here if you add them
+          if call.toolset_name.as_deref() != Some("browser") {
+              continue;
+          }
+          // result() and error_result() echo the call's toolset_name
+          let result = if failed {
+              call.error_result(NOT_EXECUTED)
+          } else {
+              match handle_browser_action(call) {
+                  // A string or a list of content blocks; a real executor also adds a
+                  // browser_state block to navigation and tab-management results
+                  Ok(content) => call.result(content),
+                  Err(error) => {
+                      failed = true;
+                      call.error_result(format!("Error: {error}"))
+                  }
+              }
+          };
+          tool_results.push(result);
+      }
+      tool_results
+  }
   ```
 </CodeGroup>
 

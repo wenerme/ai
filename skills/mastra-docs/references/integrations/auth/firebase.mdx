@@ -174,7 +174,7 @@ export const signOutUser = async () => {
 
 When `auth` is enabled, all requests made with `MastraClient` must include a valid Firebase ID token in the `Authorization` header:
 
-```typescript {6} title="lib/mastra/mastra-client.ts"
+```typescript {7} title="lib/mastra/mastra-client.ts"
 import { MastraClient } from '@mastra/client-js'
 
 export const createMastraClient = (idToken: string) => {

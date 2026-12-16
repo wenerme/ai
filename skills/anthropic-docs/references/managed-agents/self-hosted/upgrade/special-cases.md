@@ -42,6 +42,8 @@ The old servers can keep answering clients during this upgrade, but there are tr
 * **Open event streams end:** Clients need to reconnect.
 * **Old servers might not restart:** If the upgrade fails after the migration, the remaining old servers keep working. One that stops might not start again.
 
+If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
 To upgrade this way, skip the “Stop running work” step and continue from [Back up the database](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#back-up-the-database).
 
 ### Volumes of deleted sessions
@@ -186,18 +188,33 @@ That value is publicly known, and the new release doesn’t start with it. Repla
 
 <Tabs>
   <Tab title="Kubernetes">
-    1. Generate a key with `openssl rand -hex 32`.
-    2. Set it as `CMA_SERVER__API_KEY` in the `cma-server-keys` Secret. Change only that value, because the Secret also holds your encryption key. If your objects have the [earlier names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names), the Secret is `cma-onprem-server`.
-    3. Scale the server’s Deployment to zero. When its pods are gone, scale it back up.
-    4. Give the key to your clients.
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
+    Then, replace the key:
+
+    1. Stop your clients and any workers of your own, as in steps 1 and 2 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade). Wait 1 minute longer than `sandbox.idleTimeout` so that sandboxes save their memory store files. By default, the wait is 6 minutes (31 on 0.15.0 or earlier).
+    2. Generate a key with `openssl rand -hex 32`.
+    3. Set it as `CMA_SERVER__API_KEY` in the `cma-server-keys` Secret. Change only that value, because the Secret also holds your encryption key. If your objects have the [earlier names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names), the Secret is `cma-onprem-server`.
+    4. Run `kubectl -n cma-server logs -l anthropic.com/role=server --prefix --tail=-1 > incident.log`. The restart erases the logs, which you need to check for misuse.
+    5. Scale the server’s Deployment to zero. When its pods are gone, scale it back up.
+    6. Give the key to your clients. Then, start them and your own workers again.
   </Tab>
 
   <Tab title="Docker Compose">
-    1. In the old Compose directory, run `docker compose logs --no-color > incident.log`. The restart erases the logs, which you need to check for misuse.
+    Set up the terminal where you run Compose commands:
+
+    * Run `unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN`. Otherwise, Compose passes their values to your server, which uses them for model calls.
+    * If your stack uses extra Compose files, list every file in `COMPOSE_FILE`, including `docker-compose.yml` and any `docker-compose.override.yml`. For example, run `export COMPOSE_FILE=docker-compose.yml:docker-compose.egress.yml`.
+    * If your stack has a custom project name, export it as `COMPOSE_PROJECT_NAME`.
+
+    Then, replace the key:
+
+    1. Stop your clients and any workers of your own, as in steps 1 and 2 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade). Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the old `.env` so that sandboxes save their memory store files. By default, the wait is 2 minutes.
     2. Generate a key with `openssl rand -hex 32`.
     3. Set it as `CMA_SERVER__API_KEY` in both the old and the new `.env`.
-    4. In the old Compose directory, run `docker compose up -d` to restart the server.
-    5. Give the key to your clients.
+    4. In the terminal where you run Compose commands, go to the old Compose directory and run `docker compose logs --no-color > incident.log`. The restart erases the logs, which you need to check for misuse.
+    5. Run `docker compose up -d` to restart the server.
+    6. Give the key to your clients. Then, start them and your own workers again.
   </Tab>
 </Tabs>
 
@@ -215,7 +232,12 @@ In case someone used the sample key, [revoke any environment key](https://platfo
   On Kubernetes, the dispatcher that manages sandboxes can delete sessions’ files if you change its proxy or `ANTHROPIC_BASE_URL` while it runs.
 </Warning>
 
-To change either on Kubernetes, first stop `cma-dispatcher`. Start it again only after a request to read a session at that address returns `200`.
+To change the dispatcher’s proxy or address on Kubernetes, follow these steps:
+
+1. Follow [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade) through step 3, which stops the dispatcher and its sandboxes. Leave your servers running.
+2. Set up the new proxy or address and read a session through it. Continue only when that request returns `200`.
+3. Add any dispatcher settings to both releases’ sandbox values files. Apply them with the running release’s chart and [resolve any `.spec.replicas` conflict](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#replicas-conflict). After they apply, start each environment’s dispatcher with `kubectl -n cma scale deployment cma-dispatcher --replicas=1`, changing only the namespace.
+4. Start your own workers and your clients again.
 
 Requests to the new release can fail in these cases:
 
@@ -229,7 +251,7 @@ Model calls from the new release can fail in these cases:
 * **A proxy adds `cache_control` to model calls:** Turn off that behavior.
 * **A proxy filters requests to the Claude API:** Allow the `anthropic-beta` header and the `thinking.block_binding` field.
 * **An `anthropic-messages` model gateway rejects streaming:** Set `inference.gateway.streaming` to `false`.
-* **An `anthropic-messages` model gateway rejects web tools:** Delete every `web_tools` setting. Your server then refuses agents that turn on a web tool.
+* **An `anthropic-messages` model gateway rejects web tools:** Delete every `web_tools` setting. Your server then refuses agents that name a web tool and leave that tool on. Other agents lose the tools with no error.
 
 ## Next steps
 

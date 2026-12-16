@@ -77,7 +77,7 @@ Choose either application-managed or webhook-managed provisioning. In both cases
 
 1. [Create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-or-reuse-a-session) whose working directory matches the image, then [open its event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#consume-a-stream).
 2. Call AWS [RunMicrovm](https://docs.aws.amazon.com/lambda/latest/microvm-api/API_RunMicrovm.html) with the image ARN and version, execution role, network connectors, and `runHookPayload`. Save the returned `microvmId` alongside the session ID.
-3. Wait for `agent.session.environment.connected`, then [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) and follow the turn's result.
+3. Wait for `agent.session.environment.connected`, then [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) and follow the turn's result.
 4. Retrieve output files and [stop the MicroVM](#stop-the-microvm).
 
 ### Webhook-managed provisioning

@@ -291,7 +291,7 @@ become eligible approvers in the project. To enable this merge request approval 
 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **Settings** > **Merge requests**.
-1. In the **Merge request approvals** section, in the **Approval rules** section, locate the **All eligible users** rule.
+1. In the **Merge request approvals** section, in the **Approval rules** section, locate the **Minimum required approvals** rule.
 1. In the **Approvals required** column, enter the number of approvals required.
 
 You can also

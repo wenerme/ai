@@ -406,7 +406,7 @@ Each attached environment credential must have a unique `secret_name`. Do not al
 
 ### Call the API from the sandbox
 
-[Send the agent a message](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) asking it to run this command in the sandbox:
+[Send the agent a message](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) asking it to run this command in the sandbox:
 
 ```bash
 curl https://api.github.com/user \

@@ -15,12 +15,13 @@ Restore a backup when you [roll back an upgrade](https://platform.claude.com/doc
 You can also restore without changing releases. In that case, “old” and “new” in these steps both mean the release that you run.
 
 <Warning>
-  A restore returns your deployment to the moment that the backup started:
-
-  * You lose everything that clients have written since then.
-  * Sessions created since then lose their `/workspace` files unless you copy them out.
-  * Turns that were unfinished run again, so their tool calls can repeat.
+  A restore discards everything that clients have written since the backup started.
 </Warning>
+
+A restore affects your agents’ work in these ways:
+
+* **Workspace files:** Sessions created since the backup lose their `/workspace` files unless you [copy the files](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#copy-files).
+* **Unfinished turns:** They run again, so their tool calls can repeat.
 
 A restore also lifts later agent pauses, including those from risk detection. Unless you’re sure that no agent was paused and no sandbox was force-stopped since the backup, follow [Keep a pause through a database restore](https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). That page sends you back here for the restore steps.
 
@@ -96,6 +97,8 @@ Give the restored database your current database’s name so that your connectio
 
 <Tabs>
   <Tab title="Kubernetes">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     Set `$server` to the name of your server’s Deployment:
 
     ```bash
@@ -293,7 +296,7 @@ Save the `/workspace` files that you want to keep to a `.tar` file for each sess
   </Tab>
 
   <Tab title="Docker Compose">
-    1. List the sessions’ volumes. Each name has the form `<project>-ws-<session-id>`.
+    1. List the sessions’ volumes. Each `/workspace` volume is named `<project>-ws-<session-id>`.
 
        ```bash
        docker volume ls --filter label=cma-server.workspace=true
@@ -377,7 +380,7 @@ The `_upgraded` database still holds what clients wrote between the backup and t
 To check a backup before you depend on it, load it into a second database and then delete that database. Your deployment keeps running, and the backup passes if it loads with no error.
 
 <Warning>
-  Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your model and MCP servers.
+  Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your inference provider and MCP servers.
 </Warning>
 
 In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.agekey` with the paths of your backup and its backup key.

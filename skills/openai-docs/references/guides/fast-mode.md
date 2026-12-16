@@ -2,20 +2,21 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Fast mode delivers up to 2.5× faster speeds and more consistent latency with pay-as-you-go pricing. Use it for user-facing applications with regular traffic where latency matters.
+Fast mode can reduce latency for user-facing applications with steady traffic. You pay more per token than with Standard processing. Speed gains vary by model, input length, and output length.
+
+To measure the difference, run representative prompts on the same model with both tiers. Compare [end-to-end latency](https://developers.openai.com/api/docs/guides/latency-optimization.md) for responses of similar length. If you stream responses, also compare time to first token.
 
 For faster speeds with GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, or GPT-6.1 Sol, see [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode.md).
 
-Priority processing was renamed Fast mode on July 30, 2026. We also increased
-  the speed at which Fast mode operates for `gpt-5.6-sol` to make it up to 2.5×
-  faster than Standard processing. You can use either `service_tier: "priority"`
-  or `service_tier: "fast"` in your API requests to access this functionality.
+Priority processing was renamed Fast mode on July 30, 2026. On supported
+  models, `service_tier: "priority"` and `service_tier: "fast"` have the same
+  effect.
 
 ## Configuring Fast mode
 
 You can configure requests to the Responses API or Chat Completions API to use Fast mode through either a request parameter or a project setting.
 
-To opt in to Fast mode for an individual request, set the [`service_tier` parameter](https://platform.openai.com/docs/api-reference/responses/create#responses-create-service_tier) to `fast`. Setting `service_tier` to `priority` provides the same behavior for supported models.
+To opt in to Fast mode for an individual request, set the [`service_tier` parameter](https://platform.openai.com/docs/api-reference/responses/create#responses-create-service_tier) to `fast`.
 
 Create a response with Fast mode
 

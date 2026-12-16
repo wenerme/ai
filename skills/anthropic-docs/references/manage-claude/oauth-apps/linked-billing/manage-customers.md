@@ -324,6 +324,43 @@ From your back end, send a revocation request to `auth.claude.com` with your app
 
   puts(JSON.parse(response.body).fetch("revoked_connection_ids"))
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{env, time::Duration};
+
+  use anyhow::bail;
+  use serde_json::{Value, json};
+  use tokio::fs;
+
+  // The connection ID that you stored when you linked the customer
+  let connection_id = "ocon_01HV9Z";
+
+  let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+  let request = json!({
+      "connection_id": connection_id,
+      "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+      "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+      "client_assertion": assertion.trim(),
+  });
+  let http = reqwest::Client::builder()
+      .redirect(reqwest::redirect::Policy::none())
+      .build()?;
+  let response = http
+      .post("https://auth.claude.com/v1/oauth/revoke")
+      .json(&request)
+      .timeout(Duration::from_secs(10))
+      .send()
+      .await?;
+  let status = response.status();
+  if !status.is_success() {
+      bail!("Revoke failed: {status} {}", response.text().await?);
+  }
+
+  let body: Value = response.json().await?;
+  println!("{}", body["revoked_connection_ids"]);
+  ```
 </CodeGroup>
 
 The response’s `revoked_connection_ids` lists the connections that the request ended. An empty list means that it found none to end: usually the connection had already ended, or the ID was unknown. This means that you can safely repeat a request that sends `connection_id`. To confirm, [check whether the customer is linked](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#check-a-links-status). To unlink through the Claude API instead, see [If you unlink through the Claude API](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#if-you-unlink-through-the-claude-api).

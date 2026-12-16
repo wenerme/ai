@@ -204,7 +204,7 @@ Leave the executor running while the agent works.
 
 ## Send work and monitor the connection
 
-[Send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) from your application while the event stream stays open. The agent needs both a connected environment and user input to start work.
+[Send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) from your application while the event stream stays open. The agent needs both a connected environment and user input to start work.
 
 The stream reports these connection states:
 

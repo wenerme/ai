@@ -2,7 +2,9 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-An agent configuration defines how the agent behaves. You can supply it when creating a session or save it for reuse. The session holds the conversation and work, while the saved agent holds reusable settings.
+An agent configuration defines how the agent behaves. Set it when you create a session or [save it for reuse](#reuse-an-agent-across-sessions). Each session keeps its own conversation.
+
+For a [customer support chat](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md), put the lookup instructions in `agent.instructions` and the function definition in `agent.tools`. Send the customer's question as `input`. On the next turn, send only the new question to the same session.
 
 ## Define the agent's behavior
 
@@ -505,7 +507,7 @@ You cannot update `reasoning.summary`, `text`, `instructions`, or `multi_agent` 
 
 The Agents API supports Daybreak Blue and Daybreak Red. Your API organization needs [Daybreak approval](https://developers.openai.com/api/docs/guides/daybreak.md). Use an API key from a project in that organization with the required program enabled. The project must also have access to your [chosen model](https://developers.openai.com/api/docs/guides/daybreak.md#choose-the-model-and-access-program).
 
-When you [create a session](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md?lang=cURL), include the fields for your program in the request body.
+When you [create a session](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#run-a-script-in-a-sandbox), include the fields for your program in the request body.
 
 **Daybreak Blue**
 
@@ -548,7 +550,7 @@ Set `environment` alongside `agent` when creating a session. It determines where
 
 
 
-Choose `none`, `openai_hosted`, or `self_hosted`. [Architecture](https://developers.openai.com/api/docs/guides/agents-api/architecture.md) explains when to use each option and who manages the environment.
+Use `none` for chat, [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), and remote [MCP servers](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md) when the agent doesn't need a workspace. Include the first message when you create the session. If the agent needs to run commands or edit files, [choose an OpenAI-hosted or self-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/architecture.md).
 
 For an OpenAI-hosted environment, [choose a container size](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#choose-a-container-size) and configure the packages, initial files, and network access the task needs. You can reuse an environment template across sessions. For a self-hosted environment, prepare your compute and [connect an executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md).
 

@@ -832,6 +832,56 @@ The following request is request 3 and contains the whole conversation. Your loo
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct RunTests {
+      package: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let run_tests = Tool::for_type::<RunTests>("run_tests")
+      .description("Run the test suite of one package. A run takes minutes.");
+  let tools: [ToolUnion; 2] = [run_tests.into(), WaitTool20261101::new().into()];
+
+  let run_tests_call = ToolUseBlockParam::builder()
+      .id("toolu_01")
+      .name("run_tests")
+      .input(json!({ "package": "api" }))
+      .build();
+  // The first result, sent at once: the call is running
+  let first_result = ToolResultBlockParam::new("toolu_01")
+      .content("Started job 12. The tests are still running.")
+      .status(ToolResultBlockParamStatus::Running);
+  let wait_call = ToolUseBlockParam::builder()
+      .id("toolu_02")
+      .name("wait")
+      .input(json!({}))
+      .build();
+  let wait_turn: [ContentBlockParam; 2] = [
+      TextBlockParam::new("The tests are running.").into(),
+      wait_call.into(),
+  ];
+  // Sent when the tests finished: the answer to wait and the late result
+  let late_results = [
+      ToolResultBlockParam::new("toolu_02").content("A result arrived."),
+      ToolResultBlockParam::new("toolu_01").content("227 passed, 1 failed: test_login"),
+  ];
+
+  let messages = [
+      MessageParam::user("Run the tests of the api package and tell me what failed."),
+      MessageParam::assistant([run_tests_call]),
+      MessageParam::user([first_result]),
+      MessageParam::assistant(wait_turn),
+      MessageParam::user(late_results),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).tools(tools);
+  let response = client.messages().create(params).await?;
+
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 Claude’s response reports which test failed.

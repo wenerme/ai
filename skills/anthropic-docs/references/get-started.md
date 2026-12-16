@@ -37,7 +37,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -190,7 +190,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             For Linux environments, download the release binary directly.
 
             ```bash
-            VERSION=2.20.0
+            VERSION=2.21.0
             OS=$(uname -s | tr '[:upper:]' '[:lower:]')
             case $(uname -m) in
               x86_64) ARCH=amd64 ;;
@@ -517,7 +517,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.22.0")
+                implementation("com.anthropic:anthropic-java:3.23.0")
             }
 
             application {
@@ -543,7 +543,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.22.0</version>
+                  <version>3.23.0</version>
                 </dependency>
               </dependencies>
             </project>
@@ -701,6 +701,61 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
       <Step title="Run your code" stepNumber={7}>
         ```bash
         bundle exec ruby quickstart.rb
+        ```
+
+        ```text Output wrap
+        Here are some effective search strategies to find the latest developments in renewable energy:
+
+        ## General Search Terms
+        - "Renewable energy news 2025"
+        - ...
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Rust">
+    <Steps>
+      <Step title="Create a project and install the SDK" stepNumber={5}>
+        ```bash
+        cargo new claude-quickstart && cd claude-quickstart
+        cargo add anthropic
+        cargo add tokio --features macros,rt-multi-thread
+        ```
+      </Step>
+
+      <Step title="Create your code" stepNumber={6}>
+        Replace the contents of `src/main.rs`:
+
+        ```rust Rust
+        use anthropic::{
+            Client,
+            types::messages::{MessageCreateParams, MessageParam, Model},
+        };
+
+        #[tokio::main]
+        async fn main() -> anthropic::Result<()> {
+            let client = Client::from_env()?;
+
+            let question = MessageParam::user(
+                "What should I search for to find the latest developments in renewable energy?",
+            );
+            let params = MessageCreateParams::new(
+                Model::ClaudeOpus5_5,
+                [question],
+                1000, // max_tokens
+            );
+            let message = client.messages().create(params).await?;
+
+            println!("{}", message.text());
+            Ok(())
+        }
+        ```
+      </Step>
+
+      <Step title="Run your code" stepNumber={7}>
+        ```bash
+        cargo run
         ```
 
         ```text Output wrap

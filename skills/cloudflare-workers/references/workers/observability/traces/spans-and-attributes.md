@@ -497,46 +497,7 @@ Caller-side and callee-side spans use the execution color of the Worker or Durab
 
 ### [Durable Object Storage SQL API](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api)
 
-The SQL API allow you to modify the SQLite database embedded within a Durable Object.
-
-#### [`durable_object_storage_exec`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#exec)
-
-- `db.system.name`
-- `db.operation.name`
-- `db.query.text`
-- `cloudflare.durable_object.query.bindings`
-- `cloudflare.durable_object.response.rows_read`
-- `cloudflare.durable_object.response.rows_written`
-
-#### [`durable_object_storage_getDatabaseSize`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#databasesize)
-
-- `db.operation.name`
-- `cloudflare.durable_object.response.db_size`
-
-#### [`durable_object_storage_kv_get`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#get)
-
-- `cloudflare.durable_object.kv.query.keys`
-- `cloudflare.durable_object.kv.query.keys.count`
-
-#### [`durable_object_storage_kv_put`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#put)
-
-- `cloudflare.durable_object.kv.query.keys`
-- `cloudflare.durable_object.kv.query.keys.count`
-
-#### [`durable_object_storage_kv_delete`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#delete)
-
-- `cloudflare.durable_object.kv.query.keys`
-- `cloudflare.durable_object.kv.query.keys.count`
-- `cloudflare.durable_object.kv.response.deleted_count`
-
-#### [`durable_object_storage_kv_list`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#list)
-
-- `cloudflare.durable_object.kv.query.start`
-- `cloudflare.durable_object.kv.query.startAfter`
-- `cloudflare.durable_object.kv.query.end`
-- `cloudflare.durable_object.kv.query.prefix`
-- `cloudflare.durable_object.kv.query.reverse`
-- `cloudflare.durable_object.kv.query.limit`
+The SQL API and the synchronous KV methods on `ctx.storage.kv` run against the SQLite database embedded in the Durable Object without waiting on I/O, so they do not emit spans. To trace a query, wrap it in a [custom span](https://developers.cloudflare.com/workers/observability/traces/custom-spans/).
 
 ---
 
@@ -623,5 +584,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/#page","headline":"Spans and attributes","description":"Review the spans and attributes automatically captured by Workers tracing, including fetch calls, bindings, and handler invocations.","url":"https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/og.png?v=88b898105587c218","dateModified":"2026-10-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/#page","headline":"Spans and attributes","description":"Review the spans and attributes automatically captured by Workers tracing, including fetch calls, bindings, and handler invocations.","url":"https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/og.png?v=88b898105587c218","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

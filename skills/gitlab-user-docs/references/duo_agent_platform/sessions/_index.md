@@ -72,8 +72,8 @@ The details of a session list the items linked to it, in the
 
 Sessions that run in GitLab Duo CLI or your IDE have no source.
 They link the issues, merge requests, and comments that GitLab Duo creates with its API tools
-or with `glab` 1.102.0 or later.
-The session doesn't link items that a script creates by calling `glab`.
+or with a direct call to `glab` 1.102.0 or later.
+The session doesn't link items that a script or other program creates when it calls `glab`.
 
 The  list on a merge request or work item doesn't include
 the GitLab Duo CLI or IDE sessions that created the item.

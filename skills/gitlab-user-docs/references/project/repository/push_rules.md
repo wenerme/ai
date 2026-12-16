@@ -10,7 +10,6 @@ can enable in a user-friendly interface. Push rules give you more control over w
 can and can't be pushed to your repository. While GitLab offers
 [protected branches](branches/protected.md), you might need more specific rules, such as:
 
-- Evaluating the contents of a commit.
 - Confirming commit messages match expected formats.
 - Enforcing [branch name rules](branches/_index.md#name-your-branch).
 - Evaluating the details of files.
@@ -232,7 +231,7 @@ Use these rules to prevent unintended consequences.
 
 Use these rules to validate files contained in the commit.
 
-- **Prevent pushing secret files**: Files must not contain [secrets](#prevent-pushing-secrets-to-the-repository).
+- **Prevent pushing secret files**: Filenames must not match a [known secret file pattern](#prevent-pushing-secrets-to-the-repository).
 - **Prohibited filenames**: Files that do not exist in the repository
   must not match the regular expression. To allow all filenames, leave empty. See [common examples](#prohibit-files-by-name).
 - **Maximum file size**: Added or updated files must not exceed this
