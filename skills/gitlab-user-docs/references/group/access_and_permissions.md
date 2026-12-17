@@ -423,6 +423,8 @@ can change the project setting to another value if needed.
   created in GitLab 19.5 and later.
 - [Enabled for existing top-level groups](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/257102) in GitLab 19.6, unless an Owner
   turned it off.
+- The MCP access cache [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/643666) in GitLab 19.8
+  to clear after a direct addition to a top-level group, an accepted invitation, or an approved access request.
 
 Access to the MCP server is on by default for all top-level groups, unless an Owner turned it off.
 
@@ -450,11 +452,15 @@ When working with group access and permissions, you might encounter the followin
 When you connect to the MCP server, you might get a `403 Forbidden` error that states
 `MCP server not enabled for any of your groups`.
 
-On GitLab.com, this issue can occur when you try to connect, and then join a top-level group
-that has MCP client access turned on.
-Your authorization result is cached, and joining a group does not refresh the cache.
-The cached result can persist for up to one hour.
+On GitLab.com, GitLab caches your authorization result for up to one hour.
+When you join a top-level group directly, GitLab clears the cached result as soon as it saves the membership.
+This also applies to accepted invitations and approved access requests for the top-level group.
+If you gain access through a subgroup or project membership, GitLab updates your project access in the background.
+If you connect again before the update completes, GitLab can cache the denial again for up to one hour.
 To resolve the error sooner, a user with the Owner role for the top-level group can refresh the cache.
+
+If you have access only through group sharing, the cache refresh does not include you.
+The cached denial can persist for up to one hour.
 
 If you create a top-level group, GitLab refreshes your cached access, so this issue doesn't occur.
 
@@ -471,7 +477,8 @@ To refresh the cache, change the MCP client access setting:
 1. Select the **Allow connection to GitLab** checkbox again, and select **Save changes**.
 
 GitLab refreshes the cached access for group members in a background job.
-The job usually runs in a few minutes, but it can be delayed for 10 minutes or more when GitLab is under heavy load.
+The job usually runs in a few minutes, but it can be delayed for 10 minutes or more when GitLab
+is under heavy load.
 Wait a few minutes, then connect again.
 If you still get the error, wait a few more minutes and try again.
 

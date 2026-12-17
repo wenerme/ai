@@ -7,7 +7,7 @@
 # Generate images using Imagen
 
 > **Warning:**
-> 
+>
 > Imagen models are shut down. Use Nano Banana for image generation.
 
 Imagen is Google's legacy image generation model. It is now shut down and no longer available in the Gemini API.
@@ -22,4 +22,3 @@ Migrate to Nano Banana for image generation:
 - **Response handling**: Nano Banana returns content parts containing image data instead of a specific image response object.
 
 See the [Image generation guide](/docs/image-generation) for details and examples.
-

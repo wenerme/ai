@@ -42,4 +42,3 @@ Runs a model's tokenizer on input `Content` and returns the token count.
 </tr>
 </tbody>
 </table>
-

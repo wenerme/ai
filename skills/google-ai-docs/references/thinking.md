@@ -77,10 +77,10 @@ An array of content (text and/or images) summarizing the reasoning. May be empty
 </table>
 
 > **Note:**
-> 
+>
 > The Interactions API handles thoughts and signatures differently than the
 > `generateContent` API:
-> 
+>
 > - In the `generateContent` API, there are no dedicated thought blocks. Because
 >   of this, signatures are metadata that can be attached to any part, such as
 >   living inside `functionCall` parts or the final part of a response.
@@ -1082,7 +1082,7 @@ responses, lower `thinking_level` (`low` or `medium`) instead of setting a
 small `max_output_tokens`.
 
 > **Note:**
-> 
+>
 > [Nano Banana image generation models](/docs/image-generation) don't support
 > `max_output_tokens`, so omit it from image generation requests. This parameter
 > doesn't cap image tokens or billed output, and setting it can cause incomplete
@@ -1244,7 +1244,7 @@ thought process. Pricing is based on the full thought tokens the model needs to
 generate, despite only the summary being output from the API.
 
 > **Note:**
-> 
+>
 > Because `max_output_tokens` applies to the combined total of thinking tokens and
 > output tokens, setting a low limit can truncate responses. See
 > [Token limits and `max_output_tokens`](/docs/thinking#token-limits) for details.
@@ -1266,4 +1266,3 @@ Use thinking models efficiently by following these guidelines.
 - [Text generation](/docs/text-generation): Basic text responses
 - [Function calling](/docs/function-calling): Connect to tools
 - [Latest Gemini models](/docs/latest-model): Compare models and read What's new guides
-

@@ -44,7 +44,7 @@ your GitLab MCP server for the first time, it:
 1. Requests authorization to access your GitLab data.
 1. Receives an access token for secure API access.
 
-For a click-through demo, see [GitLab Duo Agent Platform - GitLab MCP server](https://gitlab.navattic.com/gitlab-mcp-server).
+For a click-through demo, see [GitLab Duo Agent Platform - GitLab MCP server](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/gitlab-mcp-server-with-cursor/).
 
 ## Prerequisites
 

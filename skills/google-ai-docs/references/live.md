@@ -512,7 +512,7 @@ Stateful WebSocket connection (WSS)
 You can also connect through third-party real-time media platforms that handle WebRTC routing, telephony, and client SDKs.
 
 > **Note:**
-> 
+>
 > API compatibility: The third-party partner integrations below currently connect through `BidiGenerateContent` (supporting `gemini-live-1` and `gemini-4-live`). They do not yet support `gemini-live-duplex-1` or the Live Interactions API.
 
 [LiveKit](https://docs.livekit.io/agents/models/realtime/plugins/gemini/) — Use the Gemini Live API with LiveKit Agents.
@@ -537,4 +537,3 @@ You can also connect through third-party real-time media platforms that handle W
 *   Build full-duplex audio-visual peers with the [Full-duplex guide (Gemini Live Duplex 1)](/docs/live-api/duplex).
 *   Compare flag parity across models in [Live API capabilities](/docs/live-api/capabilities#model-comparison).
 *   Review [Pricing](/docs/pricing) and [Rate limits](/docs/rate-limits) before scaling to production.
-

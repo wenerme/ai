@@ -119,6 +119,38 @@ To resolve this issue:
   the primary site using IPv4 in the `/etc/hosts` file. Alternatively, you should
   [enable IPv6 on the primary site](https://docs.gitlab.com/omnibus/settings/nginx/#setting-the-nginx-listen-address-or-addresses).
 
+### Error: `There was an error fetching the...`
+
+On the primary site, the  of a secondary site lists the
+data types.
+When you select a data type, the page might show an empty list and an error similar to:
+
+```plaintext
+There was an error fetching the Project Repositories. The primary site might not be able to reach this secondary site. How do I troubleshoot this error?
+```
+
+This issue occurs when the GraphQL request from the primary site to the internal URL of the
+secondary site fails.
+Replication can still work while this error occurs.
+The [health check Rake task](common.md#health-check-rake-task) cannot detect this issue, because
+the task checks only the connection from secondary sites to the primary site.
+
+To find the cause, on each Rails node of the primary site, check
+`/var/log/gitlab/gitlab-rails/geo.log` for errors from `Geo::GraphqlRequestService`, and
+`/var/log/gitlab/gitlab-rails/exceptions_json.log` for related exceptions.
+These log messages mention the primary site, for example `Failed to Net::HTTP::Post to primary url`,
+even though the request goes to the secondary site.
+
+To resolve this issue, use the resolution for the cause you find:
+
+| Error in the logs                                                                     | Cause                                                                                                                                                                    | Resolution |
+|---------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| SSL errors that mention `SSL_connect`                                                 | The primary site does not trust the certificate of the secondary site, for example because the certificate is self-signed.                                               | On each Rails node of the primary site, [install the certificate of the secondary site](https://docs.gitlab.com/omnibus/settings/ssl/#install-custom-public-certificates) in `/etc/gitlab/trusted-certs`, then [reconfigure GitLab](../../../restart_gitlab.md#reconfigure-a-linux-package-installation). |
+| `URL is blocked: Host cannot be resolved or invalid`, or a `getaddrinfo` error        | The primary site cannot resolve the host name in the internal URL of the secondary site.                                                                                 | Make sure each Rails node of the primary site can resolve the host name. |
+| Connection refused errors                                                             | GitLab is not running on the secondary site, the internal URL of the secondary site has the wrong port or protocol, or a firewall blocks requests from the primary site. | Make sure GitLab runs on the secondary site and that its internal URL is correct. Allow HTTP and HTTPS traffic from the Rails nodes of the primary site to the internal URL of the secondary site. |
+| Timeout errors                                                                        | A firewall drops requests from the primary site to the secondary site, or the secondary site responds more slowly than the Geo connection timeout allows.                | Allow HTTP and HTTPS traffic from the Rails nodes of the primary site to the internal URL of the secondary site. If the secondary site is reachable but slow, increase  in the Geo settings. |
+| `Could not connect to Geo primary node - HTTP Status Code:` followed by a status code | The secondary site returns an error for the request.                                                                                                                     | Check the logs on the secondary site for the failed request to `/api/v4/geo/graphql`. |
+
 ## WebSocket requests fail on Geo secondary sites
 
 When using features that rely on WebSockets (such as GitLab Duo Chat, live issue updates, or other real-time features), connections may fail with 404 errors on Geo secondary sites.

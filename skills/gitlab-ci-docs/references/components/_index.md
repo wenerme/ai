@@ -627,7 +627,7 @@ to extend your CI/CD workflow.
 Anyone can [create a component project](#create-a-component-project) and add it to
 the CI/CD Catalog, or contribute to an existing project to improve the available components.
 
-For a click-through demo, see [the CI/CD Catalog beta Product Tour](https://gitlab.navattic.com/cicd-catalog).
+For a click-through demo, see [the CI/CD Catalog beta Product Tour](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/cicd-catalog/).
 
 ### View the CI/CD Catalog
 
@@ -773,8 +773,9 @@ Prerequisites:
   - Have a `README.md` file in the root directory for the commit SHA of the tag being released.
   - Have at least one [CI/CD component in the `templates/` directory](#directory-structure)
     for the commit SHA of the tag being released.
-- You must use the [`release` keyword](../yaml/_index.md#release) in a CI/CD job to create the release,
-  not the [Releases API](../../api/releases/_index.md#create-a-release).
+- Create the release with the [`release` keyword](../yaml/_index.md#release) in a CI/CD job.
+  Or, create the release another way, for example with the [Releases API](../../api/releases/_index.md#create-a-release),
+  and then publish it with the [CI/CD Catalog API](../../api/ci_catalog.md#publish-a-release-to-the-cicd-catalog).
 
 To publish a new version of the component to the catalog:
 

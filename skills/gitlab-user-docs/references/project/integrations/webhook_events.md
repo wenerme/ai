@@ -72,6 +72,14 @@ The `total_commits_count` attribute contains the actual number of commits.
 If you create and push a branch without any new commits, the
 `commits` attribute in the payload is empty.
 
+Push events are also triggered when you delete a branch with `git push`, in the UI, or with the API,
+and when a merge request deletes its source branch.
+In the payload for a deleted branch:
+
+- `after` contains only zeros, for example `0000000000000000000000000000000000000000`.
+- `checkout_sha` is `null`.
+- `commits` is empty and `total_commits_count` is `0`.
+
 Request header:
 
 ```plaintext
@@ -2111,7 +2119,8 @@ Payload example:
   },
   "user_url": "http://10.126.0.2:3000/root",
   "commit_url": "http://10.126.0.2:3000/root/test-deployment-webhooks/-/commit/279484c09fbe69ededfced8c1bb6e6d24616b468",
-  "commit_title": "Add new file"
+  "commit_title": "Add new file",
+  "ref": "master"
 }
 ```
 
@@ -2173,6 +2182,7 @@ Payload example:
   "user_url": "http://10.126.0.2:3000/root",
   "commit_url": "http://10.126.0.2:3000/root/test-deployment-webhooks/-/commit/279484c09fbe69ededfced8c1bb6e6d24616b468",
   "commit_title": "Add new file",
+  "ref": "master",
   "approver": {
     "id": 5,
     "name": "Ops Lead",
@@ -2581,7 +2591,7 @@ Payload example:
 
 Release events are triggered when a release is created, updated, or deleted.
 
-The available values for `object_attributes.action` in the payload are:
+The available values for `action` in the payload are:
 
 - `create`
 - `update`
@@ -2973,6 +2983,12 @@ The available values for `event_name` in the payload are:
 
 - `expiring_deploy_token`
 
+The `interval` field in the payload shows when the token expires:
+
+- `seven_days`: In seven days or fewer.
+- `thirty_days`: In eight to 30 days.
+- `sixty_days`: In 31 to 60 days.
+
 Request header:
 
 ```plaintext
@@ -3005,12 +3021,14 @@ Payload example for project:
   "object_attributes": {
     "id": 79,
     "name": "seven-days-6days",
+    "username": null,
     "expires_at": "2025-08-03T07:57:25.000Z",
     "created_at": "2025-07-28T07:57:25.000Z",
     "revoked": false,
     "deploy_token_type": "project_type"
   },
-  "event_name": "expiring_deploy_token"
+  "event_name": "expiring_deploy_token",
+  "interval": "seven_days"
 }
 ```
 
@@ -3083,8 +3101,6 @@ Payload example:
     ],
     "report_type": "dependency_scanning",
     "scanner_external_id": "gitlab-sbom-vulnerability-scanner",
-    "confidence": "unknown",
-    "confidence_overridden": false,
     "confirmed_at": "2025-01-08T00:46:14.413Z",
     "confirmed_by_id": 1,
     "dismissed_at": null,

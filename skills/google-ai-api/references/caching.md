@@ -1728,4 +1728,3 @@ Output only. Metadata on the usage of the cached content.
 **totalTokenCount**: `integer`
 
 Total number of tokens that the cached content consumes.
-

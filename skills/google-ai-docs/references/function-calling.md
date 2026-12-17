@@ -1674,7 +1674,7 @@ Console.WriteLine(finalResponse.Interaction?.OutputText);
 ```
 
 > **Note:**
-> 
+>
 >  Tool declarations aren't stored with the
 > interaction. Send the same `tools` array on every request, including requests
 > that pass `previous_interaction_id`, as the examples in this step do. If a later
@@ -2099,7 +2099,7 @@ A function declaration is passed as a tool and includes:
 
 
 > **Note:**
-> 
+>
 > To add or remove functions partway through a conversation, send the same
 > `tools` list every turn and use `added_tools` and `removed_tools` on a
 > `system_input` step. Changing the `tools` list between turns invalidates the
@@ -5070,4 +5070,3 @@ several ways:
   position. Use concise property names, remove unused fields, and either
   include array bounds in your prompt (for example, with a Pydantic schema) as
   a softer restriction or check array lengths in your application code.
-

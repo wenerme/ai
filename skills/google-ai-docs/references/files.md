@@ -22,7 +22,7 @@ the total request size (including the files, text prompt, system instructions,
 etc.) is larger than 100 MB. For PDF files, the limit is 50 MB.
 
 > **Note:**
-> 
+>
 > File URIs returned by `files.upload` and `files.get` (`/v1/files/<id>` and
 > `/v1beta/files/<id>`) work interchangeably across `v1` and `v1beta` requests.
 
@@ -1648,5 +1648,3 @@ explain why.
 
 - For more guidance on prompt design, like tuning sampling parameters, see the
   [Prompt strategies](/docs/prompting-strategies) page.
-
-

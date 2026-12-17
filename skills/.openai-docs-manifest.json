@@ -1908,10 +1908,10 @@
   "openai-docs/pricing.md": {
     "url": "https://developers.openai.com/api/docs/pricing.md",
     "skill": "openai-docs",
-    "etag": "W/\"113c9499c927c06107ff1c08eef00297\"",
-    "lastModified": "Tue, 15 Dec 2026 19:15:47 GMT",
-    "size": 27881,
-    "updatedAt": "2026-12-15T19:30:22.782Z"
+    "etag": "W/\"bcc9a88f60794cc0c958969070ae570f\"",
+    "lastModified": "Thu, 17 Dec 2026 09:15:11 GMT",
+    "size": 27898,
+    "updatedAt": "2026-12-17T11:33:23.484Z"
   },
   "openai-docs/quickstart.md": {
     "url": "https://developers.openai.com/api/docs/quickstart.md",

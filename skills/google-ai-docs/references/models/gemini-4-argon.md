@@ -1,22 +1,229 @@
-<br />
+> ## AI Agent Context
+> - Full documentation index: https://aistudio.google.com/llms.txt
+> - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
+> - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-Gemini 4 Argon (`gemini-4-argon`) is our flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, autonomous multi-step agents, and long decode up to 1M tokens.
-[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon)
+# Gemini 4 Argon
 
-## Documentation
+> **Caution:**
+>
+> Gemini 4 Argon (`gemini-4-argon`) is
+> [deprecated](/docs/deprecations#gemini-4-models) and is no longer available to
+> select in Google AI Studio. Effective December 15, 2026, API requests to
+> `gemini-4-argon` from existing projects automatically route to
+> [Gemini 4 Carbon (`gemini-4-carbon`)](/docs/models/gemini-4-carbon) at
+> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> call `gemini-4-argon`.
+>
+> Both models share the same API schema, rate limits, and Standard, Batch, Flex,
+> and Priority rates. `gemini-4-carbon` can spend more thinking tokens. Update
+> your model string to `gemini-4-carbon`, or use
+> [Gemini 4 Neon (`gemini-4-neon`)](/docs/models/gemini-4-neon) for faster
+> responses. Review the
+> [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+> or the
+> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
-Visit the [Latest model](https://ai.google.dev/gemini-api/docs/latest-model) page for full coverage of features, API changes, and migration guidance.
+Gemini 4 Argon (`gemini-4-argon`) is a deprecated Gemini 4 frontier reasoning model. API requests from existing projects automatically route to [Gemini 4 Carbon](/docs/models/gemini-4-carbon). New projects cannot call `gemini-4-argon`. Like Carbon, it supports a unified 1M-token context window and [long decode](/docs/long-decode) up to 1M tokens.
 
-## gemini-4-argon
+## Documentation {#documentation}
 
-| Property | Description |
-|---|---|
-| Model code | `gemini-4-argon` |
-| Supported data types | **Inputs** Text, Image, Video, Audio, and PDF **Output** Text |
-| Token limits^[\[\*\]](https://ai.google.dev/gemini-api/docs/tokens)^ | **Context window (unified input and output token limit)** 1,048,576 **Max output** 65,536 (default synchronous) / up to 1,048,576 (with [long decode](https://ai.google.dev/gemini-api/docs/long-decode)) |
-| Capabilities | **[Agentic video understanding](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding)** Supported (defaults to `static`) **[Audio generation](https://ai.google.dev/gemini-api/docs/speech-generation)** Not supported **[Caching](https://ai.google.dev/gemini-api/docs/caching)** Supported (Implicit only) Note: Explicit caching is not supported. **[Code execution](https://ai.google.dev/gemini-api/docs/code-execution)** Supported **[Computer use](https://ai.google.dev/gemini-api/docs/computer-use)** Supported **[File search](https://ai.google.dev/gemini-api/docs/file-search)** Supported **[Function calling](https://ai.google.dev/gemini-api/docs/function-calling)** Supported **[Grounding with Google Maps](https://ai.google.dev/gemini-api/docs/maps-grounding)** Supported **[Image generation](https://ai.google.dev/gemini-api/docs/image-generation)** Not supported **[Live API](https://ai.google.dev/gemini-api/docs/live-api)** Not supported **[Search grounding](https://ai.google.dev/gemini-api/docs/google-search)** Supported **[Structured outputs](https://ai.google.dev/gemini-api/docs/structured-output)** Supported **[Thinking](https://ai.google.dev/gemini-api/docs/thinking)** Supported (low, medium, high) **[URL context](https://ai.google.dev/gemini-api/docs/url-context)** Supported |
-| Consumption options | **[Batch API](https://ai.google.dev/gemini-api/docs/batch-api)** Supported **[Flex inference](https://ai.google.dev/gemini-api/docs/flex-inference)** Supported **[Priority inference](https://ai.google.dev/gemini-api/docs/priority-inference)** Supported |
-| Versions | Read the [model version patterns](https://ai.google.dev/gemini-api/docs/models#model-versions) for more details. - Stable: `gemini-4-argon` |
-| Latest update | October 2026 |
-| Model card | [Model card](https://deepmind.google/models/model-cards/gemini-4-argon/) |
-| Pricing | [Pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon) |
+Visit [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) for reference coverage of features and API details. For upgrade options, see the [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon) or [Choosing a model](/docs/choosing-a-model).
+
+## gemini-4-argon {#gemini-4-argon}
+
+<table>
+<thead>
+<tr>
+<th>
+
+Property
+
+</th>
+<th>
+
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Model code
+
+</th>
+<th>
+
+`gemini-4-argon`
+
+</th>
+</tr>
+<tr>
+<td>
+
+Supported data types
+
+</td>
+<td>
+
+**Inputs**
+Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
+
+**Output**
+Text
+
+</td>
+</tr>
+<tr>
+<td>
+
+Token limits[[*]](/docs/tokens)
+
+</td>
+<td>
+
+**Context window (unified input and output token limit)**
+1,048,576
+
+**Max output**
+65,536 (default synchronous) / up to 1,048,576 (with [long decode](/docs/long-decode))
+
+</td>
+</tr>
+<tr>
+<td>
+
+Capabilities
+
+</td>
+<td>
+
+[**Agentic video understanding**](/docs/video-understanding#agentic-video-understanding)
+
+Supported (defaults to static)
+
+[**Audio generation**](/docs/speech-generation)
+
+not-supported
+
+[**Code execution**](/docs/code-execution)
+
+supported
+
+[**Computer use**](/docs/computer-use)
+
+supported
+
+[**Context caching**](/docs/caching)
+
+Supported (Implicit only)
+
+Note: Explicit caching is not supported.
+
+[**File search**](/docs/file-search)
+
+supported
+
+[**Function calling**](/docs/function-calling)
+
+supported
+
+[**Grounding with Google Maps**](/docs/maps-grounding)
+
+supported
+
+[**Grounding with Google Search**](/docs/google-search)
+
+supported
+
+[**Image generation**](/docs/image-generation)
+
+not-supported
+
+[**Live API**](/docs/live-api)
+
+not-supported
+
+[**Structured outputs**](/docs/structured-output)
+
+supported
+
+[**Thinking**](/docs/thinking)
+
+Supported (low, medium, high)
+
+[**Tool retrieval**](/docs/tool-retrieval)
+
+Supported (Preview)
+
+[**URL context**](/docs/url-context)
+
+supported
+
+</td>
+</tr>
+<tr>
+<td>
+
+Consumption options
+
+</td>
+<td>
+
+[**Batch API**](/docs/batch-api)
+
+supported
+
+[**Flex inference**](/docs/flex-inference)
+
+supported
+
+[**Priority inference**](/docs/priority-inference)
+
+supported
+
+</td>
+</tr>
+<tr>
+<td>
+
+Versions
+
+</td>
+<td>
+
+Read the [model version patterns](/docs/models#model-versions) for more details.
+
+*   Deprecated: `gemini-4-argon` (API requests from existing projects automatically route to `gemini-4-carbon`. New projects cannot call `gemini-4-argon`.)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Latest update
+
+</td>
+<td>
+
+October 2026
+
+</td>
+</tr>
+<tr>
+<td>
+
+Model card
+
+</td>
+<td>
+
+[Model card](https://deepmind.google/models/model-cards/gemini-4-argon/)
+
+</td>
+</tr>
+</tbody>
+</table>

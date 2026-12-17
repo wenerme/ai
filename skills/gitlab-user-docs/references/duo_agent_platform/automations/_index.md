@@ -9,6 +9,7 @@ Create and manage automations to control when flows run in your project.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/585273) in GitLab 18.8.
 - Feature flag `ai_flow_triggers` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239280) in GitLab 19.1.
 - [Renamed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260755) from triggers to automations in GitLab 19.6 [with a flag](../../../administration/feature_flags/_index.md) named `duo_automations`. Enabled by default.
+- Feature flag `duo_automations` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277836) in GitLab 19.8.
 
 An automation determines when a flow or external agent runs.
 An automation cannot be created for a custom agent or foundational agent.

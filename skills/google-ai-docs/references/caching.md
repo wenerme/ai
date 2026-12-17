@@ -9,11 +9,11 @@
 AI workflows often send the same tool schemas, instructions, documents, or history on every request. Implicit context caching reuses matching prompt prefixes with no setup calls or storage fees. Cached input tokens cost 95% less on Gemini 4 models and up to 90% less on Gemini 3 and 2.5 models.
 
 > **Warning:**
-> 
+>
 > Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes).
 
 > **Note:**
-> 
+>
 > All Gemini 4 models support implicit caching only. For explicit caching on older models, see [Explicit caching](/docs/caching?generate-content=true#explicit-caching).
 
 To confirm that implicit caching is active and discounting your input tokens, check the usage metadata in the response. This example sends two consecutive requests asking different questions about the same policy manual, which exceeds Gemini 4's 4,096-token minimum. The first call populates the cache automatically. The second reuses the shared prefix and reads `usage.total_cached_tokens` to report the cache hit rate:
@@ -161,7 +161,7 @@ On Gemini 3 and earlier models, cached prefixes stay in RAM only. To increase ca
 Durable cache data uses Google default encryption, remains isolated to your project (never served to another project), and is never used to train models on Paid Services. Durable storage does not apply to projects with an approved zero data retention (ZDR) exception, which remain on in-memory (RAM-only) caching. See [Zero data retention](/docs/zdr#customer-data-retention-and-achieving-zero-data-retention) for details.
 
 > **Note:**
-> 
+>
 > On the Interactions API, setting `store=False` opts out of server-side conversation storage while still using implicit caching, including durable storage on Gemini 4 models.
 
 ## Upcoming Gemini 4 caching and pricing changes {#gemini-4-caching-pricing-changes}
@@ -1042,4 +1042,3 @@ If `total_cached_tokens` is `0` or lower than expected, check these five causes 
 * Upload reusable media once using the [Files API](/docs/files).
 * Review privacy and `store=False` controls in [Zero data retention](/docs/zdr).
 * Estimate prompt lengths before sending requests in [Understand and count tokens](/docs/tokens).
-

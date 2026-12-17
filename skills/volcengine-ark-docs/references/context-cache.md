@@ -1371,13 +1371,3 @@ print(response)
 后续轮次会在下一次请求重新计算并存储，被重算内容先按普通输入计费，并产生新的缓存存储费用。
 
 <span id="related"></span>
-
-## 相关文档
-
-- **[快速入门](https://ark.volcengine.com/docs/quick-start)**：完成 API Key 配置和首次模型调用。
-- **[模型列表](https://ark.volcengine.com/docs/model-list#text-code-context-caching)**：核对当前 Model ID 是否支持隐式或显式缓存。
-- **[Chat API](https://ark.volcengine.com/docs/chat-api)**：查看 `prompt_cache_key` 和 `cached_tokens` 字段。
-- **[Responses API](https://ark.volcengine.com/docs/create-model-responses-api)**：查看显式缓存字段、响应 ID 和生命周期参数。
-- **[Messages API](https://ark.volcengine.com/docs/messages-api)**：查看 `cache_read_input_tokens` 字段。
-- **[Batch API](https://ark.volcengine.com/docs/batch-chat-api)**：查看 Batch 当前 `cached_tokens` 的固定零值边界。
-- **[上下文编辑](https://ark.volcengine.com/docs/responses-api-context-editing)**：控制后续请求携带的思维链和工具内容。

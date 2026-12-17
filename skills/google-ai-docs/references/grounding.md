@@ -592,7 +592,7 @@ overview](/docs/models) page.
 | Gemini 2.0 Flash | ✔️ |
 
 > **Note:**
-> 
+>
 > Older models use a `google_search_retrieval` tool. For all current models,
 > use the `google_search` tool as shown in the examples.
 
@@ -610,4 +610,3 @@ Learn more on the [tool combinations](/docs/tool-combination) page.
 
 * Learn about other available tools, like [Function Calling](/docs/function-calling).
 * Learn how to augment prompts with specific URLs using the [URL context tool](/docs/url-context).
-

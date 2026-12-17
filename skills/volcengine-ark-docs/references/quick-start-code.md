@@ -737,20 +737,3 @@ public class ManagedAgentsQuickStart {
 将单次任务写入 `system` 会降低 Agent 定义的复用性；将长期规则放入 Session 事件则需要重复传输，也容易造成不同 Session 的配置不一致。
 
 <span id="next_steps"></span>
-## 后续步骤
-
-**[定义 Agent](https://ark.volcengine.com/docs/define-agent)**
-
-定义 Agent 的模型、系统提示词、工具集与运行行为。
-
-**[配置环境](https://ark.volcengine.com/docs/configure-cloud-environment)**
-
-配置 Agent 运行所在的云端沙箱环境，包含网络、预装依赖包与环境变量。
-
-**[Agent tools](https://ark.volcengine.com/docs/tools)**
-
-配置 Agent 在 Session 中可主动调用的工具集合。
-
-**[Session 事件流](https://ark.volcengine.com/docs/session-event-stream)**
-
-通过 SSE 事件流实时接收 Agent 的消息、工具调用与状态更新。

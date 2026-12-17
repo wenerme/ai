@@ -7,7 +7,7 @@
 # Live API - WebSockets API reference
 
 > **Note:**
-> 
+>
 > **Preview:** The Live API is in preview.
 
 The Live API is a stateful API that uses
@@ -736,7 +736,7 @@ close codes.
 | `1011` | Internal Error | `429 RESOURCE_EXHAUSTED`, `500 INTERNAL`, `503 UNAVAILABLE`, `504 DEADLINE_EXCEEDED` | Session exceeded maximum duration or unheeded `GoAway` past drain deadline on models such as `gemini-4-live` (`504 DEADLINE_EXCEEDED`), rate/quota limit exceeded, or transient server error. |
 
 > **Note:**
-> 
+>
 > **120-second client inactivity timeout:** If no post-setup client messages
 > (or active model turn output after client input) occur for 120 seconds, the
 > server closes the WebSocket with code `1008` (`409 ABORTED`) and **no**
@@ -753,4 +753,3 @@ For more information on the commonly-used API resource types `Blob`,
 `Content`, `FunctionCall`, `FunctionResponse`, `GenerationConfig`,
 `GroundingMetadata`, `ModalityTokenCount`, and `Tool`, see
 [Generating content](/api-reference/generate-content).
-

@@ -34,7 +34,7 @@ computational resources and longer scan duration.
 <i class="fa-youtube-play" aria-hidden="true"></i>
 For an overview, see [GitLab Advanced SAST: Accelerating Vulnerability Resolution](https://youtu.be/xDa1MHOcyn8).
 
-For a product tour, see the [GitLab Advanced SAST product tour](https://gitlab.navattic.com/advanced-sast).
+For a click-through demo, see [GitLab Advanced SAST](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/gitlab-advanced-sast-short/).
 
 ## Features
 

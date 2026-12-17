@@ -26,7 +26,7 @@ Results are based on AI analysis and should be reviewed by security professional
 <i class="fa-youtube-play" aria-hidden="true"></i>
 For an overview, see [GitLab AI-Powered SAST False Positive Detection and Remediation](https://www.youtube.com/watch?v=kVMM5OFva_U).
 
-For a click-through demo, see [SAST False Positive Detection Flow](https://gitlab.navattic.com/sast-fp-detection-flow).
+For a click-through demo, see [SAST False Positive Detection Flow](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/sast-false-positive-detection-flow/).
 
 Security configuration profiles also support this flow. To turn on and configure the flow
 across multiple projects and groups at once, use the

@@ -913,4 +913,3 @@ Possible values:
 **tokenCount**: `integer`
 
 Number of tokens.
-

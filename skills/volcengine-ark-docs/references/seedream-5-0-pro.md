@@ -203,7 +203,7 @@ func main() {
 }
 ```
 
-**选项：OpenAI**
+**选项：OpenAI SDK**
 
 ```Python
 import os
@@ -422,7 +422,7 @@ func main() {
 }
 ```
 
-**选项：OpenAI**
+**选项：OpenAI SDK**
 
 ```Python
 import os
@@ -608,7 +608,7 @@ func main() {
 }
 ```
 
-**选项：OpenAI**
+**选项：OpenAI SDK**
 
 ```Python
 import os

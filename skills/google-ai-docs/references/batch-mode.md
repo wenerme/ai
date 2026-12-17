@@ -7,7 +7,7 @@
 # Batch API
 
 > **Note:**
-> 
+>
 > This feature is currently only available with the generateContent API.
 > Please follow the content on this page for more information.
 
@@ -2966,5 +2966,3 @@ fi
 
 * The OpenAI compatibility layer supports Batch API. Read the examples on the
   [OpenAI Compatibility](/docs/openai#batch) page.
-
-

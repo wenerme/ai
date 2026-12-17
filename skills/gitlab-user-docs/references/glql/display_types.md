@@ -409,8 +409,10 @@ Any other value for `valueLabels`, `color`, or `scale` causes a validation error
 ### Two dimensions
 
 Each row is a value of the first dimension, and its bar splits into stacked segments, one per
-value of the second dimension, with a legend below the chart. Rows are labeled with their compact
-total.
+value of the second dimension, with a legend below the chart.
+Each row shows a compact total only if you can add the segment values together.
+For example, the bar list shows a total for `durationSum` but omits the total for
+rates, averages, quantiles, and counts of unique users.
 
 The `maxSeries` option under `displayConfig` limits how many second dimension values get their
 own segment; the rest combine into an `Other (N)` segment. A single segment past the limit stays

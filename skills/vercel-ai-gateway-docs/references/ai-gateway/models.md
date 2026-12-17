@@ -2,7 +2,7 @@
 
 > List of all 513 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
 > The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 546 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |

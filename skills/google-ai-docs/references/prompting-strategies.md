@@ -484,18 +484,14 @@ different models may differ. The most common parameters are the following:
 
 
 > **Note:**
-> 
-> ```
-> Note: <!-- disableFinding(LINE_OVER_80) -->
-> ```
-> 
-> The `temperature`, `top_p`, and `top_k` parameters control how earlier models
-> generate responses. Gemini 4 and Gemini 3.6+ models ignore custom values for
-> `temperature`, `top_p`, and `top_k` and return deprecation warning headers (and
-> will return `400` errors in a future release). Remove `temperature`, `top_p`,
-> and `top_k` from your request configurations. For earlier Gemini 3 models, keep
-> these parameters at their default values to avoid degraded reasoning
-> performance.
+>
+> Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash,
+> Gemini 3.8 Flash, all Gemini 4 models, and future releases deprecate
+> `temperature`, `top_p`, and `top_k`. These models silently ignore in-range
+> custom values with HTTP `200` and no warning (on the Interactions API, `top_k`
+> returns `400`). Out-of-range values return `400`, and future models may return
+> `400` for any custom value. Remove these parameters from your requests, or keep
+> defaults on earlier Gemini 3 models.
 
 1.  **`topK`:** The `topK` parameter changes how the model selects tokens for
     output. A `topK` of 1 means the selected token is the most probable among
@@ -928,5 +924,3 @@ Before taking any action (either tool calls *or* responses to the user), you mus
     prompt guide.
 
 -   To learn about video prompting, see the [Veo prompt guide](/docs/veo#prompt-guide).
-
-

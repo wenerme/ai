@@ -6,46 +6,46 @@
     "updatedAt": "2026-10-27T00:59:38.759Z"
   },
   "google-ai-api/generate-content.md": {
-    "url": "https://ai.google.dev/api/generate-content",
+    "url": "https://aistudio.google.com/api-reference/generate-content",
     "skill": "google-ai-api",
-    "size": 90193,
-    "updatedAt": "2026-12-15T07:44:15.084Z"
+    "size": 90192,
+    "updatedAt": "2026-12-17T11:35:48.454Z"
   },
   "google-ai-api/caching.md": {
-    "url": "https://ai.google.dev/api/caching",
+    "url": "https://aistudio.google.com/api-reference/caching",
     "skill": "google-ai-api",
-    "size": 59646,
-    "updatedAt": "2026-12-15T07:44:15.698Z"
+    "size": 59645,
+    "updatedAt": "2026-12-17T11:35:48.992Z"
   },
   "google-ai-api/embeddings.md": {
-    "url": "https://ai.google.dev/api/embeddings",
+    "url": "https://aistudio.google.com/api-reference/embeddings",
     "skill": "google-ai-api",
-    "size": 31387,
-    "updatedAt": "2026-12-15T07:44:16.643Z"
+    "size": 31386,
+    "updatedAt": "2026-12-17T11:35:49.622Z"
   },
   "google-ai-api/files.md": {
-    "url": "https://ai.google.dev/api/files",
+    "url": "https://aistudio.google.com/api-reference/files",
     "skill": "google-ai-api",
-    "size": 5315,
-    "updatedAt": "2026-12-15T07:44:17.260Z"
+    "size": 5314,
+    "updatedAt": "2026-12-17T11:35:50.186Z"
   },
   "google-ai-api/live.md": {
-    "url": "https://ai.google.dev/api/live",
+    "url": "https://aistudio.google.com/api-reference/live",
     "skill": "google-ai-api",
-    "size": 31772,
-    "updatedAt": "2026-12-15T07:44:17.942Z"
+    "size": 31769,
+    "updatedAt": "2026-12-17T11:35:50.771Z"
   },
   "google-ai-api/models.md": {
-    "url": "https://ai.google.dev/api/models",
+    "url": "https://aistudio.google.com/api-reference/models",
     "skill": "google-ai-api",
-    "size": 3654,
-    "updatedAt": "2026-12-15T07:44:18.731Z"
+    "size": 3653,
+    "updatedAt": "2026-12-17T11:35:51.354Z"
   },
   "google-ai-api/tokens.md": {
-    "url": "https://ai.google.dev/api/tokens",
+    "url": "https://aistudio.google.com/api-reference/tokens",
     "skill": "google-ai-api",
-    "size": 1024,
-    "updatedAt": "2026-12-15T07:44:19.572Z"
+    "size": 1023,
+    "updatedAt": "2026-12-17T11:35:51.936Z"
   },
   "google-ai-api/batch-mode.md": {
     "url": "https://ai.google.dev/api/batch-mode",
@@ -60,142 +60,142 @@
     "updatedAt": "2026-04-10T00:27:21.872Z"
   },
   "google-ai-docs/quickstart.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+    "url": "https://aistudio.google.com/docs/get-started",
     "skill": "google-ai-docs",
-    "size": 105666,
-    "updatedAt": "2026-12-17T05:43:40.777Z"
+    "size": 105663,
+    "updatedAt": "2026-12-17T11:35:54.426Z"
   },
   "google-ai-docs/api-versions.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/api-versions",
+    "url": "https://aistudio.google.com/api-reference/api-versions",
     "skill": "google-ai-docs",
-    "size": 8419,
-    "updatedAt": "2026-12-17T05:43:41.301Z"
+    "size": 8415,
+    "updatedAt": "2026-12-17T11:35:55.404Z"
   },
   "google-ai-docs/thinking.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/thinking",
+    "url": "https://aistudio.google.com/docs/thinking",
     "skill": "google-ai-docs",
-    "size": 42189,
-    "updatedAt": "2026-12-17T05:43:41.895Z"
+    "size": 42184,
+    "updatedAt": "2026-12-17T11:35:56.001Z"
   },
   "google-ai-docs/text-generation.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/text-generation",
+    "url": "https://aistudio.google.com/docs/text-generation",
     "skill": "google-ai-docs",
-    "size": 49339,
-    "updatedAt": "2026-12-17T05:43:42.468Z"
+    "size": 49655,
+    "updatedAt": "2026-12-17T11:35:56.728Z"
   },
   "google-ai-docs/image-understanding.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/image-understanding",
+    "url": "https://aistudio.google.com/docs/image-understanding",
     "skill": "google-ai-docs",
-    "size": 63336,
-    "updatedAt": "2026-12-17T05:43:43.234Z"
+    "size": 63330,
+    "updatedAt": "2026-12-17T11:35:57.325Z"
   },
   "google-ai-docs/audio.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/audio",
+    "url": "https://aistudio.google.com/docs/audio",
     "skill": "google-ai-docs",
-    "size": 51378,
-    "updatedAt": "2026-12-17T05:43:43.760Z"
+    "size": 51376,
+    "updatedAt": "2026-12-17T11:35:57.980Z"
   },
   "google-ai-docs/video.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/video",
+    "url": "https://aistudio.google.com/docs/video",
     "skill": "google-ai-docs",
-    "size": 2264,
-    "updatedAt": "2026-12-15T07:44:27.026Z"
+    "size": 2262,
+    "updatedAt": "2026-12-17T11:35:58.509Z"
   },
   "google-ai-docs/document-processing.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/document-processing",
+    "url": "https://aistudio.google.com/docs/document-processing",
     "skill": "google-ai-docs",
-    "size": 75852,
-    "updatedAt": "2026-12-17T05:43:45.081Z"
+    "size": 75847,
+    "updatedAt": "2026-12-17T11:35:59.064Z"
   },
   "google-ai-docs/structured-output.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+    "url": "https://aistudio.google.com/docs/structured-output",
     "skill": "google-ai-docs",
-    "size": 69419,
-    "updatedAt": "2026-12-17T05:43:45.859Z"
+    "size": 69416,
+    "updatedAt": "2026-12-17T11:35:59.655Z"
   },
   "google-ai-docs/function-calling.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/function-calling",
+    "url": "https://aistudio.google.com/docs/function-calling",
     "skill": "google-ai-docs",
-    "size": 160304,
-    "updatedAt": "2026-12-17T05:43:46.423Z"
+    "size": 160301,
+    "updatedAt": "2026-12-17T11:36:00.222Z"
   },
   "google-ai-docs/code-execution.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/code-execution",
+    "url": "https://aistudio.google.com/docs/code-execution",
     "skill": "google-ai-docs",
-    "size": 36817,
-    "updatedAt": "2026-12-17T05:43:47.012Z"
+    "size": 36813,
+    "updatedAt": "2026-12-17T11:36:00.808Z"
   },
   "google-ai-docs/grounding.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/grounding",
+    "url": "https://aistudio.google.com/docs/google-search",
     "skill": "google-ai-docs",
-    "size": 21370,
-    "updatedAt": "2026-12-17T05:43:47.632Z"
+    "size": 21368,
+    "updatedAt": "2026-12-17T11:36:01.528Z"
   },
   "google-ai-docs/caching.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/caching",
+    "url": "https://aistudio.google.com/docs/caching",
     "skill": "google-ai-docs",
-    "size": 47938,
-    "updatedAt": "2026-12-16T20:03:22.736Z"
+    "size": 47934,
+    "updatedAt": "2026-12-17T11:36:02.077Z"
   },
   "google-ai-docs/long-context.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/long-context",
+    "url": "https://aistudio.google.com/docs/long-context",
     "skill": "google-ai-docs",
-    "size": 16336,
-    "updatedAt": "2026-12-16T11:49:16.131Z"
+    "size": 16335,
+    "updatedAt": "2026-12-17T11:36:03.146Z"
   },
   "google-ai-docs/prompting-strategies.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+    "url": "https://aistudio.google.com/docs/prompting-strategies",
     "skill": "google-ai-docs",
-    "size": 36108,
-    "updatedAt": "2026-12-15T07:44:35.630Z"
+    "size": 36065,
+    "updatedAt": "2026-12-17T11:36:03.735Z"
   },
   "google-ai-docs/embeddings.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+    "url": "https://aistudio.google.com/docs/embeddings",
     "skill": "google-ai-docs",
-    "size": 55049,
-    "updatedAt": "2026-12-16T04:57:32.189Z"
+    "size": 55042,
+    "updatedAt": "2026-12-17T11:36:05.071Z"
   },
   "google-ai-docs/pricing.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
     "skill": "google-ai-docs",
-    "size": 119167,
-    "updatedAt": "2026-12-17T05:43:51.442Z"
+    "size": 119159,
+    "updatedAt": "2026-12-17T11:36:05.707Z"
   },
   "google-ai-docs/rate-limits.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "url": "https://aistudio.google.com/docs/rate-limits",
     "skill": "google-ai-docs",
-    "size": 23766,
-    "updatedAt": "2026-12-17T05:43:52.872Z"
+    "size": 23765,
+    "updatedAt": "2026-12-17T11:36:06.762Z"
   },
   "google-ai-docs/openai.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/openai",
+    "url": "https://aistudio.google.com/docs/openai",
     "skill": "google-ai-docs",
-    "size": 31123,
-    "updatedAt": "2026-12-15T07:44:40.343Z"
+    "size": 31120,
+    "updatedAt": "2026-12-17T11:36:07.393Z"
   },
   "google-ai-docs/files.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/files",
+    "url": "https://aistudio.google.com/docs/files",
     "skill": "google-ai-docs",
-    "size": 36613,
-    "updatedAt": "2026-12-17T05:43:54.512Z"
+    "size": 36610,
+    "updatedAt": "2026-12-17T11:36:08.132Z"
   },
   "google-ai-docs/live.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/live",
+    "url": "https://aistudio.google.com/docs/live-api",
     "skill": "google-ai-docs",
-    "size": 13130,
-    "updatedAt": "2026-12-17T05:43:55.032Z"
+    "size": 13128,
+    "updatedAt": "2026-12-17T11:36:08.786Z"
   },
   "google-ai-docs/imagen.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/imagen",
+    "url": "https://aistudio.google.com/docs/imagen",
     "skill": "google-ai-docs",
-    "size": 1138,
-    "updatedAt": "2026-12-15T07:44:42.802Z"
+    "size": 1136,
+    "updatedAt": "2026-12-17T11:36:09.336Z"
   },
   "google-ai-docs/batch-mode.md": {
-    "url": "https://ai.google.dev/gemini-api/docs/batch-mode",
+    "url": "https://aistudio.google.com/docs/batch-api",
     "skill": "google-ai-docs",
-    "size": 95858,
-    "updatedAt": "2026-12-17T05:43:56.356Z"
+    "size": 95855,
+    "updatedAt": "2026-12-17T11:36:09.973Z"
   },
   "google-ai-docs/changelog.md": {
     "url": "https://aistudio.google.com/docs/changelog",
@@ -232,5 +232,977 @@
     "skill": "google-ai-docs",
     "size": 50778,
     "updatedAt": "2026-12-17T10:44:40.420Z"
+  },
+  "google-ai-docs/coding-agents.md": {
+    "url": "https://aistudio.google.com/docs/coding-agents",
+    "skill": "google-ai-docs",
+    "size": 13642,
+    "updatedAt": "2026-12-17T11:36:10.944Z"
+  },
+  "google-ai-docs/agent-setup-prompt.md": {
+    "url": "https://aistudio.google.com/docs/agent-setup-prompt",
+    "skill": "google-ai-docs",
+    "size": 4929,
+    "updatedAt": "2026-12-17T11:36:11.371Z"
+  },
+  "google-ai-docs/models/gemini-live-1.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-live-1",
+    "skill": "google-ai-docs",
+    "size": 8857,
+    "updatedAt": "2026-12-17T11:36:11.774Z"
+  },
+  "google-ai-docs/models/gemini-4-live.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+    "skill": "google-ai-docs",
+    "size": 7209,
+    "updatedAt": "2026-12-17T11:36:12.193Z"
+  },
+  "google-ai-docs/models/gemini-live-duplex-1.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+    "skill": "google-ai-docs",
+    "size": 10149,
+    "updatedAt": "2026-12-17T11:36:12.588Z"
+  },
+  "google-ai-docs/live-api/duplex.md": {
+    "url": "https://aistudio.google.com/docs/live-api/duplex",
+    "skill": "google-ai-docs",
+    "size": 37758,
+    "updatedAt": "2026-12-17T11:36:13.002Z"
+  },
+  "google-ai-docs/models/gemini-4-carbon.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+    "skill": "google-ai-docs",
+    "size": 8853,
+    "updatedAt": "2026-12-17T11:36:13.453Z"
+  },
+  "google-ai-docs/models/gemini-4-neon.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-4-neon",
+    "skill": "google-ai-docs",
+    "size": 8841,
+    "updatedAt": "2026-12-17T11:36:13.849Z"
+  },
+  "google-ai-docs/whats-new-gemini-4-carbon.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon",
+    "skill": "google-ai-docs",
+    "size": 25490,
+    "updatedAt": "2026-12-17T11:36:14.252Z"
+  },
+  "google-ai-docs/models/gemini-decision-2.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+    "skill": "google-ai-docs",
+    "size": 7972,
+    "updatedAt": "2026-12-17T11:36:14.694Z"
+  },
+  "google-ai-docs/models/gemini-decision-1.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+    "skill": "google-ai-docs",
+    "size": 7889,
+    "updatedAt": "2026-12-17T11:36:15.085Z"
+  },
+  "google-ai-docs/models/lyria-4.md": {
+    "url": "https://aistudio.google.com/docs/models/lyria-4",
+    "skill": "google-ai-docs",
+    "size": 4328,
+    "updatedAt": "2026-12-17T11:36:15.486Z"
+  },
+  "google-ai-docs/billing.md": {
+    "url": "https://aistudio.google.com/docs/billing",
+    "skill": "google-ai-docs",
+    "size": 46393,
+    "updatedAt": "2026-12-17T11:36:15.892Z"
+  },
+  "google-ai-docs/music-generation.md": {
+    "url": "https://aistudio.google.com/docs/music-generation",
+    "skill": "google-ai-docs",
+    "size": 81777,
+    "updatedAt": "2026-12-17T11:36:16.294Z"
+  },
+  "google-ai-docs/lyria-prompt-guide.md": {
+    "url": "https://aistudio.google.com/docs/lyria-prompt-guide",
+    "skill": "google-ai-docs",
+    "size": 16237,
+    "updatedAt": "2026-12-17T11:36:16.731Z"
+  },
+  "google-ai-docs/models/lyria-realtime-exp.md": {
+    "url": "https://aistudio.google.com/docs/models/lyria-realtime-exp",
+    "skill": "google-ai-docs",
+    "size": 2869,
+    "updatedAt": "2026-12-17T11:36:17.212Z"
+  },
+  "google-ai-api/live-music.md": {
+    "url": "https://aistudio.google.com/api-reference/live-music",
+    "skill": "google-ai-api",
+    "size": 10714,
+    "updatedAt": "2026-12-17T11:36:17.607Z"
+  },
+  "google-ai-docs/models/lyria-3.5.md": {
+    "url": "https://aistudio.google.com/docs/models/lyria-3.5",
+    "skill": "google-ai-docs",
+    "size": 3095,
+    "updatedAt": "2026-12-17T11:36:18.012Z"
+  },
+  "google-ai-docs/models/lyria-3-clip-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/lyria-3-clip-preview",
+    "skill": "google-ai-docs",
+    "size": 3085,
+    "updatedAt": "2026-12-17T11:36:18.953Z"
+  },
+  "google-ai-docs/models/gemini-transcribe-1.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+    "skill": "google-ai-docs",
+    "size": 7861,
+    "updatedAt": "2026-12-17T11:36:19.346Z"
+  },
+  "google-ai-docs/transcribe.md": {
+    "url": "https://aistudio.google.com/docs/transcribe",
+    "skill": "google-ai-docs",
+    "size": 49093,
+    "updatedAt": "2026-12-17T11:36:19.803Z"
+  },
+  "google-ai-docs/models/gemini-transcribe-live-1.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+    "skill": "google-ai-docs",
+    "size": 8313,
+    "updatedAt": "2026-12-17T11:36:20.215Z"
+  },
+  "google-ai-docs/live-api/live-transcribe.md": {
+    "url": "https://aistudio.google.com/docs/live-api/live-transcribe",
+    "skill": "google-ai-docs",
+    "size": 40293,
+    "updatedAt": "2026-12-17T11:36:20.661Z"
+  },
+  "google-ai-docs/models/gemini-omni-flash.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-omni-flash",
+    "skill": "google-ai-docs",
+    "size": 3515,
+    "updatedAt": "2026-12-17T11:36:21.070Z"
+  },
+  "google-ai-docs/omni.md": {
+    "url": "https://aistudio.google.com/docs/omni",
+    "skill": "google-ai-docs",
+    "size": 111855,
+    "updatedAt": "2026-12-17T11:36:21.490Z"
+  },
+  "google-ai-docs/aistudio-agents.md": {
+    "url": "https://aistudio.google.com/docs/aistudio-agents",
+    "skill": "google-ai-docs",
+    "size": 13271,
+    "updatedAt": "2026-12-17T11:36:21.924Z"
+  },
+  "google-ai-docs/models/gemini-nano-banana-3.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+    "skill": "google-ai-docs",
+    "size": 7022,
+    "updatedAt": "2026-12-17T11:36:22.326Z"
+  },
+  "google-ai-docs/interactions-overview.md": {
+    "url": "https://aistudio.google.com/docs/interactions-overview",
+    "skill": "google-ai-docs",
+    "size": 20377,
+    "updatedAt": "2026-12-17T11:36:22.740Z"
+  },
+  "google-ai-docs/image-generation.md": {
+    "url": "https://aistudio.google.com/docs/image-generation",
+    "skill": "google-ai-docs",
+    "size": 356976,
+    "updatedAt": "2026-12-17T11:36:23.178Z"
+  },
+  "google-ai-docs/models/gemini-nano-banana-2.1.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
+    "skill": "google-ai-docs",
+    "size": 6330,
+    "updatedAt": "2026-12-17T11:36:23.581Z"
+  },
+  "google-ai-docs/zdr.md": {
+    "url": "https://aistudio.google.com/docs/zdr",
+    "skill": "google-ai-docs",
+    "size": 5448,
+    "updatedAt": "2026-12-17T11:36:24.142Z"
+  },
+  "google-ai-docs/mid-conversation-instructions.md": {
+    "url": "https://aistudio.google.com/docs/mid-conversation-instructions",
+    "skill": "google-ai-docs",
+    "size": 42196,
+    "updatedAt": "2026-12-17T11:36:24.541Z"
+  },
+  "google-ai-docs/voice-replication.md": {
+    "url": "https://aistudio.google.com/docs/voice-replication",
+    "skill": "google-ai-docs",
+    "size": 21812,
+    "updatedAt": "2026-12-17T11:36:24.946Z"
+  },
+  "google-ai-docs/live-api/capabilities.md": {
+    "url": "https://aistudio.google.com/docs/live-api/capabilities",
+    "skill": "google-ai-docs",
+    "size": 57503,
+    "updatedAt": "2026-12-17T11:36:25.343Z"
+  },
+  "google-ai-docs/live-api/session-management.md": {
+    "url": "https://aistudio.google.com/docs/live-api/session-management",
+    "skill": "google-ai-docs",
+    "size": 15916,
+    "updatedAt": "2026-12-17T11:36:25.748Z"
+  },
+  "google-ai-docs/live-api/thinking.md": {
+    "url": "https://aistudio.google.com/docs/live-api/thinking",
+    "skill": "google-ai-docs",
+    "size": 21196,
+    "updatedAt": "2026-12-17T11:36:26.171Z"
+  },
+  "google-ai-docs/models/gemini-4-live-translate.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+    "skill": "google-ai-docs",
+    "size": 5761,
+    "updatedAt": "2026-12-17T11:36:26.573Z"
+  },
+  "google-ai-docs/live-api/live-translate.md": {
+    "url": "https://aistudio.google.com/docs/live-api/live-translate",
+    "skill": "google-ai-docs",
+    "size": 36896,
+    "updatedAt": "2026-12-17T11:36:26.976Z"
+  },
+  "google-ai-docs/models/gemini-4-argon.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
+    "skill": "google-ai-docs",
+    "size": 4377,
+    "updatedAt": "2026-12-17T11:36:28.171Z"
+  },
+  "google-ai-docs/whats-new-gemini-4-neon.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon",
+    "skill": "google-ai-docs",
+    "size": 23270,
+    "updatedAt": "2026-12-17T11:36:28.603Z"
+  },
+  "google-ai-docs/models/gemini-2.5-pro.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro",
+    "skill": "google-ai-docs",
+    "size": 3069,
+    "updatedAt": "2026-12-17T11:36:29.056Z"
+  },
+  "google-ai-docs/models/gemini-3.8-flash.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "skill": "google-ai-docs",
+    "size": 8119,
+    "updatedAt": "2026-12-17T11:36:29.508Z"
+  },
+  "google-ai-docs/whats-new-gemini-3.8.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-3.8",
+    "skill": "google-ai-docs",
+    "size": 24789,
+    "updatedAt": "2026-12-17T11:36:29.920Z"
+  },
+  "google-ai-docs/models/gemini-2.5-flash.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash",
+    "skill": "google-ai-docs",
+    "size": 3224,
+    "updatedAt": "2026-12-17T11:36:30.303Z"
+  },
+  "google-ai-docs/models/gemini-3.5-flash-lite.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
+    "skill": "google-ai-docs",
+    "size": 8382,
+    "updatedAt": "2026-12-17T11:36:30.734Z"
+  },
+  "google-ai-docs/whats-new-gemini-3.6.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-3.6",
+    "skill": "google-ai-docs",
+    "size": 25017,
+    "updatedAt": "2026-12-17T11:36:31.125Z"
+  },
+  "google-ai-docs/models/gemini-2.5-flash-lite.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite",
+    "skill": "google-ai-docs",
+    "size": 7322,
+    "updatedAt": "2026-12-17T11:36:31.623Z"
+  },
+  "google-ai-docs/models/genie-4.md": {
+    "url": "https://aistudio.google.com/docs/models/genie-4",
+    "skill": "google-ai-docs",
+    "size": 5340,
+    "updatedAt": "2026-12-17T11:36:32.019Z"
+  },
+  "google-ai-docs/genie.md": {
+    "url": "https://aistudio.google.com/docs/genie",
+    "skill": "google-ai-docs",
+    "size": 28003,
+    "updatedAt": "2026-12-17T11:36:32.542Z"
+  },
+  "google-ai-docs/genie-prompting.md": {
+    "url": "https://aistudio.google.com/docs/genie-prompting",
+    "skill": "google-ai-docs",
+    "size": 15827,
+    "updatedAt": "2026-12-17T11:36:32.938Z"
+  },
+  "google-ai-docs/tool-retrieval.md": {
+    "url": "https://aistudio.google.com/docs/tool-retrieval",
+    "skill": "google-ai-docs",
+    "size": 27297,
+    "updatedAt": "2026-12-17T11:36:33.370Z"
+  },
+  "google-ai-docs/video-understanding.md": {
+    "url": "https://aistudio.google.com/docs/video-understanding",
+    "skill": "google-ai-docs",
+    "size": 58405,
+    "updatedAt": "2026-12-17T11:36:33.786Z"
+  },
+  "google-ai-docs/models/gemini-3.5-transcribe.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe",
+    "skill": "google-ai-docs",
+    "size": 9357,
+    "updatedAt": "2026-12-17T11:36:34.219Z"
+  },
+  "google-ai-docs/models/gemini-4-hydrogen.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+    "skill": "google-ai-docs",
+    "size": 7781,
+    "updatedAt": "2026-12-17T11:36:34.610Z"
+  },
+  "google-ai-docs/antigravity-agent.md": {
+    "url": "https://aistudio.google.com/docs/antigravity-agent",
+    "skill": "google-ai-docs",
+    "size": 115232,
+    "updatedAt": "2026-12-17T11:36:35.108Z"
+  },
+  "google-ai-docs/whats-new-gemini-4-hydrogen.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
+    "skill": "google-ai-docs",
+    "size": 24998,
+    "updatedAt": "2026-12-17T11:36:35.500Z"
+  },
+  "google-ai-docs/models/gemini-embedding-2-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-embedding-2-preview",
+    "skill": "google-ai-docs",
+    "size": 3850,
+    "updatedAt": "2026-12-17T11:36:35.934Z"
+  },
+  "google-ai-docs/models/gemini-embedding-2.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-embedding-2",
+    "skill": "google-ai-docs",
+    "size": 3170,
+    "updatedAt": "2026-12-17T11:36:36.505Z"
+  },
+  "google-ai-docs/voice-remixing.md": {
+    "url": "https://aistudio.google.com/docs/voice-remixing",
+    "skill": "google-ai-docs",
+    "size": 17497,
+    "updatedAt": "2026-12-17T11:36:36.939Z"
+  },
+  "google-ai-docs/voice-design.md": {
+    "url": "https://aistudio.google.com/docs/voice-design",
+    "skill": "google-ai-docs",
+    "size": 11568,
+    "updatedAt": "2026-12-17T11:36:37.338Z"
+  },
+  "google-ai-docs/models/gemini-3.8-flash-tts.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-tts",
+    "skill": "google-ai-docs",
+    "size": 13151,
+    "updatedAt": "2026-12-17T11:36:37.728Z"
+  },
+  "google-ai-docs/models/gemini-3.8-flash-lite-tts.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts",
+    "skill": "google-ai-docs",
+    "size": 12667,
+    "updatedAt": "2026-12-17T11:36:38.168Z"
+  },
+  "google-ai-docs/computer-use.md": {
+    "url": "https://aistudio.google.com/docs/computer-use",
+    "skill": "google-ai-docs",
+    "size": 94912,
+    "updatedAt": "2026-12-17T11:36:38.609Z"
+  },
+  "google-ai-docs/cli.md": {
+    "url": "https://aistudio.google.com/docs/cli",
+    "skill": "google-ai-docs",
+    "size": 26985,
+    "updatedAt": "2026-12-17T11:36:39.027Z"
+  },
+  "google-ai-docs/agents.md": {
+    "url": "https://aistudio.google.com/docs/agents",
+    "skill": "google-ai-docs",
+    "size": 8428,
+    "updatedAt": "2026-12-17T11:36:39.426Z"
+  },
+  "google-ai-docs/logs-datasets.md": {
+    "url": "https://aistudio.google.com/docs/logs-datasets",
+    "skill": "google-ai-docs",
+    "size": 11797,
+    "updatedAt": "2026-12-17T11:36:39.937Z"
+  },
+  "google-ai-docs/whats-new-gemini-4-argon.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon",
+    "skill": "google-ai-docs",
+    "size": 17480,
+    "updatedAt": "2026-12-17T11:36:40.368Z"
+  },
+  "google-ai-docs/whats-new-gemini-3.7.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-3.7",
+    "skill": "google-ai-docs",
+    "size": 7170,
+    "updatedAt": "2026-12-17T11:36:40.761Z"
+  },
+  "google-ai-docs/whats-new-gemini-3.5.md": {
+    "url": "https://aistudio.google.com/docs/whats-new-gemini-3.5",
+    "skill": "google-ai-docs",
+    "size": 41743,
+    "updatedAt": "2026-12-17T11:36:41.264Z"
+  },
+  "google-ai-docs/deep-research.md": {
+    "url": "https://aistudio.google.com/docs/deep-research",
+    "skill": "google-ai-docs",
+    "size": 114277,
+    "updatedAt": "2026-12-17T11:36:41.678Z"
+  },
+  "google-ai-docs/models/deep-research-preview-04-2026.md": {
+    "url": "https://aistudio.google.com/docs/models/deep-research-preview-04-2026",
+    "skill": "google-ai-docs",
+    "size": 3180,
+    "updatedAt": "2026-12-17T11:36:42.068Z"
+  },
+  "google-ai-docs/models/deep-research-max-preview-04-2026.md": {
+    "url": "https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026",
+    "skill": "google-ai-docs",
+    "size": 3173,
+    "updatedAt": "2026-12-17T11:36:42.471Z"
+  },
+  "google-ai-docs/models/gemini-3.1-flash-image.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-image",
+    "skill": "google-ai-docs",
+    "size": 4973,
+    "updatedAt": "2026-12-17T11:36:42.952Z"
+  },
+  "google-ai-docs/speech-generation.md": {
+    "url": "https://aistudio.google.com/docs/speech-generation",
+    "skill": "google-ai-docs",
+    "size": 48373,
+    "updatedAt": "2026-12-17T11:36:43.365Z"
+  },
+  "google-ai-docs/models/gemini-3.8-live.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.8-live",
+    "skill": "google-ai-docs",
+    "size": 8015,
+    "updatedAt": "2026-12-17T11:36:43.811Z"
+  },
+  "google-ai-docs/models/gemini-3.8-live-extended-thinking.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking",
+    "skill": "google-ai-docs",
+    "size": 7621,
+    "updatedAt": "2026-12-17T11:36:44.220Z"
+  },
+  "google-ai-docs/models/gemini-3.7-flash.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.7-flash",
+    "skill": "google-ai-docs",
+    "size": 3043,
+    "updatedAt": "2026-12-17T11:36:44.616Z"
+  },
+  "google-ai-docs/latest-model.md": {
+    "url": "https://aistudio.google.com/docs/latest-model",
+    "skill": "google-ai-docs",
+    "size": 10628,
+    "updatedAt": "2026-12-17T11:36:45.010Z"
+  },
+  "google-ai-docs/robotics-overview.md": {
+    "url": "https://aistudio.google.com/docs/robotics-overview",
+    "skill": "google-ai-docs",
+    "size": 27683,
+    "updatedAt": "2026-12-17T11:36:45.455Z"
+  },
+  "google-ai-docs/robotics-streaming.md": {
+    "url": "https://aistudio.google.com/docs/robotics-streaming",
+    "skill": "google-ai-docs",
+    "size": 19441,
+    "updatedAt": "2026-12-17T11:36:45.880Z"
+  },
+  "google-ai-docs/models/gemini-3.1-flash-lite-image.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image",
+    "skill": "google-ai-docs",
+    "size": 4975,
+    "updatedAt": "2026-12-17T11:36:46.270Z"
+  },
+  "google-ai-docs/models/gemini-3.5-flash.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash",
+    "skill": "google-ai-docs",
+    "size": 3059,
+    "updatedAt": "2026-12-17T11:36:47.417Z"
+  },
+  "google-ai-docs/models/gemini-3.1-flash-lite.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite",
+    "skill": "google-ai-docs",
+    "size": 14090,
+    "updatedAt": "2026-12-17T11:36:47.859Z"
+  },
+  "google-ai-docs/models/gemini-3-pro-image.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3-pro-image",
+    "skill": "google-ai-docs",
+    "size": 4325,
+    "updatedAt": "2026-12-17T11:36:48.244Z"
+  },
+  "google-ai-docs/managed-agents-quickstart.md": {
+    "url": "https://aistudio.google.com/docs/managed-agents-quickstart",
+    "skill": "google-ai-docs",
+    "size": 36588,
+    "updatedAt": "2026-12-17T11:36:48.648Z"
+  },
+  "google-ai-docs/models/antigravity-preview-05-2026.md": {
+    "url": "https://aistudio.google.com/docs/models/antigravity-preview-05-2026",
+    "skill": "google-ai-docs",
+    "size": 1988,
+    "updatedAt": "2026-12-17T11:36:49.919Z"
+  },
+  "google-ai-docs/interactions-breaking-changes-may-2026.md": {
+    "url": "https://aistudio.google.com/docs/interactions-breaking-changes-may-2026",
+    "skill": "google-ai-docs",
+    "size": 29315,
+    "updatedAt": "2026-12-17T11:36:50.317Z"
+  },
+  "google-ai-docs/file-search.md": {
+    "url": "https://aistudio.google.com/docs/file-search",
+    "skill": "google-ai-docs",
+    "size": 88973,
+    "updatedAt": "2026-12-17T11:36:50.717Z"
+  },
+  "google-ai-docs/webhooks.md": {
+    "url": "https://aistudio.google.com/docs/webhooks",
+    "skill": "google-ai-docs",
+    "size": 66363,
+    "updatedAt": "2026-12-17T11:36:51.222Z"
+  },
+  "google-ai-docs/models/gemini-robotics-er-1.6-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-1.6-preview",
+    "skill": "google-ai-docs",
+    "size": 2911,
+    "updatedAt": "2026-12-17T11:36:51.613Z"
+  },
+  "google-ai-docs/models/gemini-3.1-flash-tts-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview",
+    "skill": "google-ai-docs",
+    "size": 4300,
+    "updatedAt": "2026-12-17T11:36:52.080Z"
+  },
+  "google-ai-docs/flex-inference.md": {
+    "url": "https://aistudio.google.com/docs/flex-inference",
+    "skill": "google-ai-docs",
+    "size": 19387,
+    "updatedAt": "2026-12-17T11:36:52.480Z"
+  },
+  "google-ai-docs/priority-inference.md": {
+    "url": "https://aistudio.google.com/docs/priority-inference",
+    "skill": "google-ai-docs",
+    "size": 8477,
+    "updatedAt": "2026-12-17T11:36:52.907Z"
+  },
+  "google-ai-docs/models/veo-3.1-lite-generate-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/veo-3.1-lite-generate-preview",
+    "skill": "google-ai-docs",
+    "size": 1900,
+    "updatedAt": "2026-12-17T11:36:53.309Z"
+  },
+  "google-ai-docs/models/gemini-3.1-flash-lite-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-preview",
+    "skill": "google-ai-docs",
+    "size": 2498,
+    "updatedAt": "2026-12-17T11:36:53.702Z"
+  },
+  "google-ai-docs/models/gemini-3.1-flash-live-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview",
+    "skill": "google-ai-docs",
+    "size": 6767,
+    "updatedAt": "2026-12-17T11:36:54.091Z"
+  },
+  "google-ai-docs/models/lyria-3-pro-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/lyria-3-pro-preview",
+    "skill": "google-ai-docs",
+    "size": 3306,
+    "updatedAt": "2026-12-17T11:36:54.489Z"
+  },
+  "google-ai-docs/tool-combination.md": {
+    "url": "https://aistudio.google.com/docs/tool-combination",
+    "skill": "google-ai-docs",
+    "size": 13848,
+    "updatedAt": "2026-12-17T11:36:54.883Z"
+  },
+  "google-ai-docs/maps-grounding.md": {
+    "url": "https://aistudio.google.com/docs/maps-grounding",
+    "skill": "google-ai-docs",
+    "size": 39635,
+    "updatedAt": "2026-12-17T11:36:55.418Z"
+  },
+  "google-ai-docs/models/gemini-3.1-pro-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+    "skill": "google-ai-docs",
+    "size": 9535,
+    "updatedAt": "2026-12-17T11:36:55.819Z"
+  },
+  "google-ai-docs/file-input-methods.md": {
+    "url": "https://aistudio.google.com/docs/file-input-methods",
+    "skill": "google-ai-docs",
+    "size": 44468,
+    "updatedAt": "2026-12-17T11:36:56.219Z"
+  },
+  "google-ai-docs/models/gemini-2.5-flash-native-audio-preview-12-2025.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025",
+    "skill": "google-ai-docs",
+    "size": 3413,
+    "updatedAt": "2026-12-17T11:36:56.725Z"
+  },
+  "google-ai-docs/google-search.md": {
+    "url": "https://aistudio.google.com/docs/google-search",
+    "skill": "google-ai-docs",
+    "size": 21368,
+    "updatedAt": "2026-12-17T11:36:57.124Z"
+  },
+  "google-ai-docs/media-resolution.md": {
+    "url": "https://aistudio.google.com/docs/media-resolution",
+    "skill": "google-ai-docs",
+    "size": 11634,
+    "updatedAt": "2026-12-17T11:36:57.513Z"
+  },
+  "google-ai-docs/models.md": {
+    "url": "https://aistudio.google.com/docs/models",
+    "skill": "google-ai-docs",
+    "size": 30595,
+    "updatedAt": "2026-12-17T11:36:57.920Z"
+  },
+  "google-ai-docs/batch-api.md": {
+    "url": "https://aistudio.google.com/docs/batch-api",
+    "skill": "google-ai-docs",
+    "size": 95855,
+    "updatedAt": "2026-12-17T11:36:58.335Z"
+  },
+  "google-ai-docs/url-context.md": {
+    "url": "https://aistudio.google.com/docs/url-context",
+    "skill": "google-ai-docs",
+    "size": 15032,
+    "updatedAt": "2026-12-17T11:36:58.772Z"
+  },
+  "google-ai-docs/model-tuning.md": {
+    "url": "https://aistudio.google.com/docs/model-tuning",
+    "skill": "google-ai-docs",
+    "size": 911,
+    "updatedAt": "2026-12-17T11:36:59.225Z"
+  },
+  "google-ai-docs/live-api/tools.md": {
+    "url": "https://aistudio.google.com/docs/live-api/tools",
+    "skill": "google-ai-docs",
+    "size": 18866,
+    "updatedAt": "2026-12-17T11:36:59.620Z"
+  },
+  "google-ai-docs/available-regions.md": {
+    "url": "https://aistudio.google.com/docs/available-regions",
+    "skill": "google-ai-docs",
+    "size": 4406,
+    "updatedAt": "2026-12-17T11:37:00.012Z"
+  },
+  "google-ai-docs/safety-settings.md": {
+    "url": "https://aistudio.google.com/docs/safety-settings",
+    "skill": "google-ai-docs",
+    "size": 11300,
+    "updatedAt": "2026-12-17T11:37:00.438Z"
+  },
+  "google-ai-api/generate-content/generate-content.md": {
+    "url": "https://aistudio.google.com/api-reference/generate-content/generate-content",
+    "skill": "google-ai-api",
+    "size": 143397,
+    "updatedAt": "2026-12-17T11:37:00.863Z"
+  },
+  "google-ai-api/api-versions.md": {
+    "url": "https://aistudio.google.com/api-reference/api-versions",
+    "skill": "google-ai-api",
+    "size": 8415,
+    "updatedAt": "2026-12-17T11:37:01.259Z"
+  },
+  "google-ai-docs/choosing-a-model.md": {
+    "url": "https://aistudio.google.com/docs/choosing-a-model",
+    "skill": "google-ai-docs",
+    "size": 15689,
+    "updatedAt": "2026-12-17T11:37:01.669Z"
+  },
+  "google-ai-docs/live-api/ephemeral-tokens.md": {
+    "url": "https://aistudio.google.com/docs/live-api/ephemeral-tokens",
+    "skill": "google-ai-docs",
+    "size": 8739,
+    "updatedAt": "2026-12-17T11:37:02.060Z"
+  },
+  "google-ai-docs/live-api/get-started-websocket.md": {
+    "url": "https://aistudio.google.com/docs/live-api/get-started-websocket",
+    "skill": "google-ai-docs",
+    "size": 18092,
+    "updatedAt": "2026-12-17T11:37:02.498Z"
+  },
+  "google-ai-api/generate-content/stream-generate-content.md": {
+    "url": "https://aistudio.google.com/api-reference/generate-content/stream-generate-content",
+    "skill": "google-ai-api",
+    "size": 103343,
+    "updatedAt": "2026-12-17T11:37:02.909Z"
+  },
+  "google-ai-api/generate-content/create-token.md": {
+    "url": "https://aistudio.google.com/api-reference/generate-content/create-token",
+    "skill": "google-ai-api",
+    "size": 70864,
+    "updatedAt": "2026-12-17T11:37:03.331Z"
+  },
+  "google-ai-api/caching/create-cached-content.md": {
+    "url": "https://aistudio.google.com/api-reference/caching/create-cached-content",
+    "skill": "google-ai-api",
+    "size": 71693,
+    "updatedAt": "2026-12-17T11:37:03.781Z"
+  },
+  "google-ai-api/caching/list-cached-contents.md": {
+    "url": "https://aistudio.google.com/api-reference/caching/list-cached-contents",
+    "skill": "google-ai-api",
+    "size": 62544,
+    "updatedAt": "2026-12-17T11:37:04.188Z"
+  },
+  "google-ai-api/caching/get-cached-content.md": {
+    "url": "https://aistudio.google.com/api-reference/caching/get-cached-content",
+    "skill": "google-ai-api",
+    "size": 4263,
+    "updatedAt": "2026-12-17T11:37:04.632Z"
+  },
+  "google-ai-api/caching/update-cached-content.md": {
+    "url": "https://aistudio.google.com/api-reference/caching/update-cached-content",
+    "skill": "google-ai-api",
+    "size": 62737,
+    "updatedAt": "2026-12-17T11:37:05.038Z"
+  },
+  "google-ai-api/caching/delete-cached-content.md": {
+    "url": "https://aistudio.google.com/api-reference/caching/delete-cached-content",
+    "skill": "google-ai-api",
+    "size": 3191,
+    "updatedAt": "2026-12-17T11:37:05.435Z"
+  },
+  "google-ai-docs/terms.md": {
+    "url": "https://aistudio.google.com/docs/terms",
+    "skill": "google-ai-docs",
+    "size": 22451,
+    "updatedAt": "2026-12-17T11:37:05.830Z"
+  },
+  "google-ai-api/embeddings/embed-content.md": {
+    "url": "https://aistudio.google.com/api-reference/embeddings/embed-content",
+    "skill": "google-ai-api",
+    "size": 27341,
+    "updatedAt": "2026-12-17T11:37:06.291Z"
+  },
+  "google-ai-api/embeddings/batch-embed-contents.md": {
+    "url": "https://aistudio.google.com/api-reference/embeddings/batch-embed-contents",
+    "skill": "google-ai-api",
+    "size": 28333,
+    "updatedAt": "2026-12-17T11:37:06.681Z"
+  },
+  "google-ai-api/embeddings/async-batch-embed-content.md": {
+    "url": "https://aistudio.google.com/api-reference/embeddings/async-batch-embed-content",
+    "skill": "google-ai-api",
+    "size": 34976,
+    "updatedAt": "2026-12-17T11:37:07.082Z"
+  },
+  "google-ai-api/files/get-file.md": {
+    "url": "https://aistudio.google.com/api-reference/files/get-file",
+    "skill": "google-ai-api",
+    "size": 5882,
+    "updatedAt": "2026-12-17T11:37:07.473Z"
+  },
+  "google-ai-api/files/list-files.md": {
+    "url": "https://aistudio.google.com/api-reference/files/list-files",
+    "skill": "google-ai-api",
+    "size": 6184,
+    "updatedAt": "2026-12-17T11:37:07.877Z"
+  },
+  "google-ai-api/files/delete-file.md": {
+    "url": "https://aistudio.google.com/api-reference/files/delete-file",
+    "skill": "google-ai-api",
+    "size": 2197,
+    "updatedAt": "2026-12-17T11:37:08.323Z"
+  },
+  "google-ai-api/files/register-files.md": {
+    "url": "https://aistudio.google.com/api-reference/files/register-files",
+    "skill": "google-ai-api",
+    "size": 5833,
+    "updatedAt": "2026-12-17T11:37:08.713Z"
+  },
+  "google-ai-api/files/create-file.md": {
+    "url": "https://aistudio.google.com/api-reference/files/create-file",
+    "skill": "google-ai-api",
+    "size": 21462,
+    "updatedAt": "2026-12-17T11:37:09.151Z"
+  },
+  "google-ai-api/live/bidi-generate-content.md": {
+    "url": "https://aistudio.google.com/api-reference/live/bidi-generate-content",
+    "skill": "google-ai-api",
+    "size": 5581,
+    "updatedAt": "2026-12-17T11:37:09.678Z"
+  },
+  "google-ai-api/models/get-model.md": {
+    "url": "https://aistudio.google.com/api-reference/models/get-model",
+    "skill": "google-ai-api",
+    "size": 3890,
+    "updatedAt": "2026-12-17T11:37:10.192Z"
+  },
+  "google-ai-api/models/list-models.md": {
+    "url": "https://aistudio.google.com/api-reference/models/list-models",
+    "skill": "google-ai-api",
+    "size": 5259,
+    "updatedAt": "2026-12-17T11:37:10.585Z"
+  },
+  "google-ai-docs/tokens.md": {
+    "url": "https://aistudio.google.com/docs/tokens",
+    "skill": "google-ai-docs",
+    "size": 41294,
+    "updatedAt": "2026-12-17T11:37:11.068Z"
+  },
+  "google-ai-api/tokens/count-tokens.md": {
+    "url": "https://aistudio.google.com/api-reference/tokens/count-tokens",
+    "skill": "google-ai-api",
+    "size": 120944,
+    "updatedAt": "2026-12-17T11:37:11.481Z"
+  },
+  "google-ai-docs/get-started.md": {
+    "url": "https://aistudio.google.com/docs/get-started",
+    "skill": "google-ai-docs",
+    "size": 105663,
+    "updatedAt": "2026-12-17T11:37:11.995Z"
+  },
+  "google-ai-docs/overview.md": {
+    "url": "https://aistudio.google.com/docs",
+    "skill": "google-ai-docs",
+    "size": 31703,
+    "updatedAt": "2026-12-17T11:37:12.417Z"
+  },
+  "google-ai-docs/streaming.md": {
+    "url": "https://aistudio.google.com/docs/streaming",
+    "skill": "google-ai-docs",
+    "size": 82675,
+    "updatedAt": "2026-12-17T11:37:13.646Z"
+  },
+  "google-ai-docs/custom-agents.md": {
+    "url": "https://aistudio.google.com/docs/custom-agents",
+    "skill": "google-ai-docs",
+    "size": 78367,
+    "updatedAt": "2026-12-17T11:37:14.084Z"
+  },
+  "google-ai-docs/background-execution.md": {
+    "url": "https://aistudio.google.com/docs/background-execution",
+    "skill": "google-ai-docs",
+    "size": 35318,
+    "updatedAt": "2026-12-17T11:37:14.486Z"
+  },
+  "google-ai-docs/optimization.md": {
+    "url": "https://aistudio.google.com/docs/optimization",
+    "skill": "google-ai-docs",
+    "size": 6705,
+    "updatedAt": "2026-12-17T11:37:14.973Z"
+  },
+  "google-ai-api/interactions-api.md": {
+    "url": "https://aistudio.google.com/api-reference/interactions-api",
+    "skill": "google-ai-api",
+    "size": 171067,
+    "updatedAt": "2026-12-17T11:37:15.397Z"
+  },
+  "google-ai-api/interactions-api/create-interaction.md": {
+    "url": "https://aistudio.google.com/api-reference/interactions-api/create-interaction",
+    "skill": "google-ai-api",
+    "size": 296981,
+    "updatedAt": "2026-12-17T11:37:15.936Z"
+  },
+  "google-ai-docs/long-decode.md": {
+    "url": "https://aistudio.google.com/docs/long-decode",
+    "skill": "google-ai-docs",
+    "size": 23446,
+    "updatedAt": "2026-12-17T11:37:16.376Z"
+  },
+  "google-ai-docs/safety-guidance.md": {
+    "url": "https://aistudio.google.com/docs/safety-guidance",
+    "skill": "google-ai-docs",
+    "size": 16227,
+    "updatedAt": "2026-12-17T11:37:16.782Z"
+  },
+  "google-ai-docs/thought-signatures.md": {
+    "url": "https://aistudio.google.com/docs/thought-signatures",
+    "skill": "google-ai-docs",
+    "size": 1313,
+    "updatedAt": "2026-12-17T11:37:17.173Z"
+  },
+  "google-ai-docs/veo.md": {
+    "url": "https://aistudio.google.com/docs/veo",
+    "skill": "google-ai-docs",
+    "size": 83876,
+    "updatedAt": "2026-12-17T11:37:17.622Z"
+  },
+  "google-ai-docs/logs-policy.md": {
+    "url": "https://aistudio.google.com/docs/logs-policy",
+    "skill": "google-ai-docs",
+    "size": 7077,
+    "updatedAt": "2026-12-17T11:37:18.016Z"
+  },
+  "google-ai-docs/models/gemini-3.6-flash.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+    "skill": "google-ai-docs",
+    "size": 9054,
+    "updatedAt": "2026-12-17T11:37:18.445Z"
+  },
+  "google-ai-docs/models/gemini-3.5-live-translate-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3.5-live-translate-preview",
+    "skill": "google-ai-docs",
+    "size": 3986,
+    "updatedAt": "2026-12-17T11:37:18.875Z"
+  },
+  "google-ai-docs/models/gemini-3-flash-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-3-flash-preview",
+    "skill": "google-ai-docs",
+    "size": 7861,
+    "updatedAt": "2026-12-17T11:37:19.268Z"
+  },
+  "google-ai-docs/models/gemini-2.5-flash-image.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-image",
+    "skill": "google-ai-docs",
+    "size": 5008,
+    "updatedAt": "2026-12-17T11:37:19.700Z"
+  },
+  "google-ai-docs/models/gemini-2.5-flash-preview-tts.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts",
+    "skill": "google-ai-docs",
+    "size": 3655,
+    "updatedAt": "2026-12-17T11:37:20.100Z"
+  },
+  "google-ai-docs/models/gemini-2.5-pro-preview-tts.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts",
+    "skill": "google-ai-docs",
+    "size": 3643,
+    "updatedAt": "2026-12-17T11:37:20.487Z"
+  },
+  "google-ai-docs/models/gemini-embedding-001.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-embedding-001",
+    "skill": "google-ai-docs",
+    "size": 2423,
+    "updatedAt": "2026-12-17T11:37:20.918Z"
+  },
+  "google-ai-docs/models/gemini-robotics-er-2-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview",
+    "skill": "google-ai-docs",
+    "size": 9053,
+    "updatedAt": "2026-12-17T11:37:21.373Z"
+  },
+  "google-ai-docs/models/gemini-robotics-er-2-streaming-preview.md": {
+    "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-streaming-preview",
+    "skill": "google-ai-docs",
+    "size": 7496,
+    "updatedAt": "2026-12-17T11:37:21.766Z"
+  },
+  "google-ai-docs/api-key.md": {
+    "url": "https://aistudio.google.com/docs/api-key",
+    "skill": "google-ai-docs",
+    "size": 19170,
+    "updatedAt": "2026-12-17T11:37:22.200Z"
+  },
+  "google-ai-api/batch-api/batch-generate-content.md": {
+    "url": "https://aistudio.google.com/api-reference/batch-api/batch-generate-content",
+    "skill": "google-ai-api",
+    "size": 211373,
+    "updatedAt": "2026-12-17T11:37:22.630Z"
+  },
+  "google-ai-docs/troubleshooting.md": {
+    "url": "https://aistudio.google.com/docs/troubleshooting",
+    "skill": "google-ai-docs",
+    "size": 19420,
+    "updatedAt": "2026-12-17T11:37:23.070Z"
   }
 }

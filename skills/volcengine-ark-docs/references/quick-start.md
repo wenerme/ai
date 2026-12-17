@@ -2,7 +2,7 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
-数分钟内完成您的首次 API 调用。
+数分钟内完成您的首次 API 调用。您也可以通过下方快速入口，查看零基础快速入门、Agent 读取文档等资源。
 
 **[快速入门(新手版)](https://ark.volcengine.com/docs/quick-start-beginner)**
 为零基础用户设计的快速入门
@@ -49,6 +49,88 @@ $env:ARK_API_KEY = "your_api_key_here"
 ## 2 开通模型服务
 
 访问 [开通管理页面](https://ark.volcengine.com/region:cn-beijing/openManagement) 开通模型服务。
+
+**推荐模型**
+
+**[Doubao-Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5)**
+高性能视频生成模型，全模态参考输入
+
+**模型 ID**
+`doubao-seedance-2-5-260628`
+**输入**
+文本/图片/视频/音频
+**输出**
+视频
+**能力**
+多模态生视频
+视频编辑
+视频延长
+**产物**
+时长 4–30 秒
+分辨率 480P/720P/1080P/4K
+帧率 24 fps
+**限流**
+最大 RPM 600
+最大并发 10
+**价格**
+480P/720P 70 元/M token
+1080P 77 元/M token
+4K 31 元/M token
+
+**[Doubao-Seed-Evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)**
+Coding & Agent 模型，周级持续进化
+
+**模型 ID**
+`doubao-seed-evolving`
+**输入**
+文本/图片/视频/音频
+**输出**
+文本
+**能力**
+文本生成
+图片内容理解
+视频理解
+音频理解
+Coding·Agent
+**长度**
+上下文 1024K
+最大输出 256K
+最大思考 256K
+**强度**
+low/medium/high/minimal
+**限流**
+最大 RPM 500
+最大 TPM 1,000,000
+**价格**
+非音频输入 3 元/M token
+音频输入 45 元/M token
+缓存命中（非音频）0.15 元/M token
+缓存命中（音频）2.25 元/M token
+输出 15 元/M token
+
+**[Doubao-Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5)**
+最新图像创作模型，多轮精准编辑
+
+**模型 ID**
+`doubao-seedream-5-5-261028`
+**输入**
+文本/图片
+**输出**
+图片
+**能力**
+文本生图
+多参考图生图
+图层拆分
+**产物**
+尺寸 1K–2K
+像素 ≤261 万
+格式 原生 RGBA
+**限流**
+最大 IPM 50
+**价格**
+输入图 0.05 元/张
+输出图 0.13 元/张
+图层输出 按张计费
 
 <span id="b30fecf4"></span>
 ## 3 安装 SDK
@@ -811,7 +893,7 @@ func main() {
 }
 ```
 
-**选项：OpenAI**
+**选项：OpenAI SDK**
 
 ```Python
 import os
@@ -1084,14 +1166,5 @@ for item in response.output:
 * [云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp)：学习如何让模型使用 MCP 服务。
 
 <span id="ffac0939"></span>
-## 5 下一步
-
-现在您已经完成了首次方舟模型服务的 API 调用，您可以探索模型的更多能力，包括：
-
-* [模型列表](https://ark.volcengine.com/docs/model-list)：快速浏览方舟提供的模型全集以及各个模型所具备的能力，快速根据您的实际场景匹配到合适的模型。
-* [模型接入指南（LLM） - 标准流程](https://ark.volcengine.com/docs/go-live-access-sop)：把方舟大模型接入生产环境的完整流程（参数配置、Harness 接入、突发流量爬坡、上线监控）。
-
-* [模型接入指南（LLM） - 常见问题](https://ark.volcengine.com/docs/go-live-faq)：接入 / 上线过程中的效果、可用性、接入配置、选型常见问题。
-* [模型接入指南（LLM） - 性能评测](https://ark.volcengine.com/docs/go-live-benchmark-guide)：上线前跑一次性能基线评测（TTFT / TPOT / E2E / 缓存命中率）。
 
 <!-- pipeline verify: zh docs change 1780326650 -->

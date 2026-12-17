@@ -125,6 +125,8 @@ Administrators can [change this limit](#configure-the-scheduler-rate-limit).
   `dependency_management_refresh_guard`. Disabled by default.
 - Hold for changes the service account did not write [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/642092)
   in GitLab 19.8. Feature flag `dependency_management_refresh_guard` removed.
+- More frequent checks of a paused merge request [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645961)
+  in GitLab 19.8.
 
 GitLab updates open auto-remediation merge requests so they pick up newer fix versions.
 An update replaces the merge request branch with a single commit by the service account.
@@ -141,8 +143,22 @@ When updates stop because of changes the service account did not write, or a his
 GitLab cannot check, GitLab adds a comment to the merge request that explains how to end the pause.
 After the service account commits to the branch again, a later pause gets another comment.
 
-GitLab checks each open merge request for updates at most once every eight hours,
-so updates can take that long to resume.
+GitLab checks each open merge request for updates at most once every eight hours.
+After you allow the service account to force push, updates can take that long to resume.
+
+GitLab checks a merge request more often while updates are paused for changes the
+service account did not write, or for a history GitLab cannot check:
+
+- When only a change to the branch can end the pause, GitLab waits 15 minutes, then checks
+  the branch again on the next scheduler run for the project. This applies to changes the
+  service account did not write, and to a history that stays unchecked until the branch changes.
+  For example, a branch that is too far ahead of its target branch, or has no common ancestor with it.
+- Otherwise, GitLab checks the branch again on the next scheduler run for the project.
+
+If GitLab finds the cause of a pause only after it has prepared an update,
+it waits eight hours before it checks the branch again.
+
+GitLab updates the merge request on the first check after the cause of the pause is gone.
 
 ### Merge request titles and commit messages
 
@@ -647,13 +663,14 @@ On GitLab Self-Managed, an administrator can also find the cause in the `skip_re
 | A security policy prevents push and force push to the branch. | `branch_not_writable` | Change the policy so it does not apply to `dependency-management/` branches. |
 | A protected branch rule does not allow the service account to push to the branch. | `branch_not_writable` | Add the service account to the rule by name, with force push allowed. |
 | The branch has changes that the service account did not write. | `human_owned` | Merge the merge request, or revert the commits that GitLab did not write. |
-| GitLab cannot check the branch history. For example, the branch is 100 or more commits ahead of the merge request's target branch, has no common ancestor with it, or the target branch no longer exists. | `history_unchecked` | GitLab tries again on the next run. If the branch is too far ahead or has no common ancestor, merge the merge request. If the target branch no longer exists, change the target branch. A revert adds commits, so it does not end this pause. |
+| GitLab cannot check the branch history. For example, the branch is 100 or more commits ahead of the merge request's target branch, has no common ancestor with it, or the target branch no longer exists. | `history_unchecked` | GitLab tries again on a later run. If the branch is too far ahead or has no common ancestor, merge the merge request. If the target branch no longer exists, change the target branch. A revert adds commits, so it does not end this pause. |
 
 GitLab checks the branch again just before it commits an update.
 If someone pushes to the branch while the update runs, GitLab keeps the push, adds the comment
 to the merge request, and logs a
 `DependencyManagement: leaving the remediation branch as it is, skipping commit` entry
 with the `skip_reason` value `human_owned` or `history_unchecked`.
+GitLab then waits up to eight hours before it checks that branch again.
 
 To allow force push on an existing protected branch rule, a user with at least the Maintainer role can:
 

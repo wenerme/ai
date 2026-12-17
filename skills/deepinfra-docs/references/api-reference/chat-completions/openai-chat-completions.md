@@ -327,6 +327,7 @@ components:
                 - auto
                 - required
             - $ref: '#/components/schemas/FunctionTool'
+            - $ref: '#/components/schemas/AllowedToolsChoice'
             - type: 'null'
           title: Tool Choice
           description: >-
@@ -334,9 +335,10 @@ components:
             the model will not call a function and instead generates a message.
             auto means the model can pick between generating a message or
             calling a function. required means the model must call a function.
-            defined tool means the model must call that specific tool. none is
-            the default when no functions are present. auto is the default if
-            functions are present.
+            defined tool means the model must call that specific tool.
+            allowed_tools limits the callable tools to a subset of tools, with
+            mode auto or required. none is the default when no functions are
+            present. auto is the default if functions are present.
         response_format:
           anyOf:
             - $ref: '#/components/schemas/TextResponseFormat'
@@ -412,6 +414,12 @@ components:
             - $ref: '#/components/schemas/ChatReasoningSettings'
             - type: 'null'
           description: Reasoning configuration.
+        thinking:
+          title: Thinking
+          description: >-
+            Moonshot/DeepSeek/GLM-style thinking switch: {"type":
+            "enabled"|"disabled", "budget_tokens": N}. disabled is the same as
+            reasoning_effort=none.
         prompt_cache_key:
           anyOf:
             - type: string
@@ -585,16 +593,25 @@ components:
           description: the role of the author of this message
           default: user
         content:
-          anyOf:
+          oneOf:
             - type: string
             - items:
-                anyOf:
+                oneOf:
                   - $ref: '#/components/schemas/ChatCompletionContentPartText'
                   - $ref: '#/components/schemas/ChatCompletionContentPartImage'
                   - $ref: '#/components/schemas/ChatCompletionContentPartAudio'
                   - $ref: '#/components/schemas/ChatCompletionContentPartAudioURL'
                   - $ref: '#/components/schemas/ChatCompletionContentPartVideo'
                   - $ref: '#/components/schemas/ChatCompletionContentPartFile'
+                discriminator:
+                  propertyName: type
+                  mapping:
+                    audio_url: '#/components/schemas/ChatCompletionContentPartAudioURL'
+                    file: '#/components/schemas/ChatCompletionContentPartFile'
+                    image_url: '#/components/schemas/ChatCompletionContentPartImage'
+                    input_audio: '#/components/schemas/ChatCompletionContentPartAudio'
+                    text: '#/components/schemas/ChatCompletionContentPartText'
+                    video_url: '#/components/schemas/ChatCompletionContentPartVideo'
               type: array
           title: Content
           description: the message content
@@ -658,6 +675,22 @@ components:
       required:
         - function
       title: FunctionTool
+    AllowedToolsChoice:
+      properties:
+        type:
+          type: string
+          const: allowed_tools
+          title: Type
+        allowed_tools:
+          $ref: '#/components/schemas/AllowedTools'
+      type: object
+      required:
+        - type
+        - allowed_tools
+      title: AllowedToolsChoice
+      description: >-
+        OpenAI's allowed_tools tool_choice: restricts the callable tools to a
+        subset of `tools`.
     TextResponseFormat:
       properties:
         type:
@@ -938,6 +971,28 @@ components:
       required:
         - name
       title: FunctionDefinition
+    AllowedTools:
+      properties:
+        mode:
+          type: string
+          enum:
+            - auto
+            - required
+          title: Mode
+        tools:
+          anyOf:
+            - items:
+                $ref: '#/components/schemas/AllowedToolRef'
+              type: array
+            - type: 'null'
+          title: Tools
+          description: >-
+            Tools the model may call; unlisted tools are removed. Omitted allows
+            every tool in `tools`.
+      type: object
+      required:
+        - mode
+      title: AllowedTools
     JsonSchema:
       properties:
         name:
@@ -1090,8 +1145,44 @@ components:
             - type: string
             - type: 'null'
           title: Filename
+        file_url:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: File Url
+          description: http(s) URL of the PDF; an alternative to file_data
       type: object
       title: FileData
+    AllowedToolRef:
+      properties:
+        type:
+          type: string
+          const: function
+          title: Type
+          default: function
+        function:
+          anyOf:
+            - $ref: '#/components/schemas/ToolChoiceFunctionName'
+            - type: 'null'
+        name:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Name
+      type: object
+      title: AllowedToolRef
+      description: >-
+        A function by name, in the Chat shape {"function": {"name"}} or the
+        Responses shape {"name"}.
+    ToolChoiceFunctionName:
+      properties:
+        name:
+          type: string
+          title: Name
+      type: object
+      required:
+        - name
+      title: ToolChoiceFunctionName
   securitySchemes:
     HTTPBearer:
       type: http

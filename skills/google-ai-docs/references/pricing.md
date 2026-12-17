@@ -47,7 +47,7 @@ For enterprise deployments, powered by
 [Contact Sales](https://cloud.google.com/contact)
 
 > **Warning:**
-> 
+>
 > Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes).
 
 ## Gemini 4 Carbon {#gemini-4-carbon}
@@ -61,7 +61,7 @@ mathematical and scientific problem solving, high factual accuracy, autonomous
 multi-step agents, and long-decode generation up to 1M tokens.
 
 > **Note:**
-> 
+>
 > Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
@@ -529,7 +529,7 @@ query performed.
 Contributor
 
 > **Note:**
-> 
+>
 > The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
 > token rates. In exchange, Google may use your prompts and responses on
 > participating models to improve our products. Speed and reliability match
@@ -643,7 +643,7 @@ complex software engineering, knowledge work, and science workflows, featuring a
 unified 1M-token context window and long-decode generation up to 1M tokens.
 
 > **Note:**
-> 
+>
 > Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
@@ -1111,7 +1111,7 @@ query performed.
 Contributor
 
 > **Note:**
-> 
+>
 > The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
 > token rates. In exchange, Google may use your prompts and responses on
 > participating models to improve our products. Speed and reliability match
@@ -1225,7 +1225,7 @@ everyday coding and agentic workflows, featuring a unified 1M-token context
 window and long-decode generation up to 1M tokens.
 
 > **Note:**
-> 
+>
 > Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
@@ -10861,5 +10861,3 @@ preview period.
     workloads requiring higher daily limits, consider using
     [Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/grounding-with-google-search#considerations),
     which provides a default quota of 1,000,000 search queries per day.
-
-

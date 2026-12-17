@@ -136,7 +136,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2
 ```
 
 > **Note:**
-> 
+>
 > While `gemini-embedding-001` lets you generate individual embeddings for a
 > list of strings, Gemini Embedding 2 produces a single aggregated embedding for
 > multiple inputs. You can find more information in [Embedding aggregation](/docs/embeddings#embedding-aggregation),
@@ -403,7 +403,7 @@ For `gemini-embedding-001`, you can specify the `task_type` in the
 [Supported task types](/docs/embeddings#supported-task-types) table.
 
 > **Note:**
-> 
+>
 > You cannot use the `task_type` field for the `gemini-embedding-2` model. Instead, include the task as an instruction in your prompt, as detailed in the [above section](/docs/embeddings#task-types-embeddings-2).
 
 The following example shows how you can use `SEMANTIC_SIMILARITY` to check how
@@ -625,7 +625,7 @@ The code snippets will show how similar the different chunks of text are to one
 another when run.
 
 > **Note:**
-> 
+>
 > Cosine similarity is a good distance metric because it focuses on
 > direction rather than magnitude, which more accurately reflects conceptual
 > closeness. Values range from -1 (opposite) to 1 (greatest similarity).
@@ -923,7 +923,7 @@ Length of embedding: 768
 ## Ensuring quality for smaller dimensions {#quality-for-smaller-dimensions}
 
 > **Note:**
-> 
+>
 > `gemini-embedding-2` introduces automatic renormalization for non-default
 > dimensions.
 
@@ -1537,7 +1537,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2
 ```
 
 > **Note:**
-> 
+>
 > The text portion of the multimodal input shouldn't include task type
 > information.
 
@@ -2032,7 +2032,7 @@ limit** (shared across all modalities). The system silently truncates inputs
 that exceed this limit.
 
 > **Note:**
-> 
+>
 > The Gemini Developer API always enables OCR for PDFs and does not support
 > disabling it (the `document_ocr` parameter is only available in Vertex AI).
 
@@ -2501,4 +2501,3 @@ Check out the [embeddings quickstart
 notebook](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Embeddings.ipynb)
 to explore the model capabilities and learn how to customize and visualize your
 embeddings.
-

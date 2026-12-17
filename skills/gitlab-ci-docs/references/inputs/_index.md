@@ -988,6 +988,49 @@ test-job:
   script: echo $[[ inputs.test | expand_vars | posix_escape ]]
 ```
 
+#### `slugify`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/606712) in GitLab 19.8.
+
+Use `slugify` to convert a string input into a slug that is safe to use in values
+with character restrictions, like [`cache:key`](../yaml/_index.md#cachekey), URLs, and domain names.
+The output is similar to [`CI_COMMIT_REF_SLUG`](../variables/predefined_variables.md).
+The function changes the value in this order:
+
+- Converts the value to lowercase.
+- Replaces every character that is not `a-z`, `0-9`, or `-` with `-`.
+- Shortens the value to 63 characters then removes any leading and trailing hyphens.
+
+If the input has no ASCII letters or digits, like `///`, the result is an empty string.
+
+For example, to use the value of a CI/CD variable which might contain unsupported characters in a cache key:
+
+```yaml
+spec:
+  inputs:
+    branch:
+      default: $CI_COMMIT_REF_NAME
+---
+
+test-job:
+  cache:
+    key: cache-$[[ inputs.branch | expand_vars | slugify ]]
+    paths:
+      - node_modules/
+  script: npm test
+```
+
+In this example, if `$CI_COMMIT_REF_NAME` is `Feature/My_Branch`, the cache key is `cache-feature-my-branch`.
+Without `slugify`, the `/` in the value makes the cache key invalid.
+
+If you combine `slugify` with `expand_vars`, you must set `expand_vars` first.
+`slugify` replaces `$` with `-`, so `expand_vars` can no longer find the variable afterwards.
+If `expand_vars` cannot expand a variable, for example a variable defined in `variables:` or scoped to an environment,
+`slugify` turns the variable name into plain text. For example, `$MY_VAR` becomes `my-var`,
+and the value no longer changes per branch.
+
+`slugify` works only with string inputs.
+
 #### `split`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/19368) in GitLab 19.2
