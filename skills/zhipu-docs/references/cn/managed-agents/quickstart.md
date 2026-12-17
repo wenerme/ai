@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 快速入门（API）
 
 本指南将带你完成：创建一个 Agent、配置运行环境、启动会话、流式接收响应，并下载产出文件。示例需要 curl、jq 和一个智谱开放平台 API Key，大约 5 分钟。

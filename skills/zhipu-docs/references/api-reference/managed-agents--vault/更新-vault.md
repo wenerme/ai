@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 更新 Vault
 
 > 更新指定 Vault 的展示名或元数据。元数据使用补丁语义，值为 `null` 时删除对应键。

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 暂停 Deployment
 
 > 暂停指定 Deployment 的定时触发。该操作幂等：重复暂停不会更新时间；如果 Deployment 已因资源错误自动暂停，则保留原有错误原因。已归档 Deployment 不可暂停。

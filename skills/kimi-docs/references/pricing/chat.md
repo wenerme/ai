@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 模型推理价格说明
 
 > [!NOTE]
@@ -53,7 +61,11 @@ Token：代表常见的字符序列，每个汉字使用的 Token 数目可能�
 
 ### 计费逻辑
 
-模型推理接口对 Input 和 Output 均实行按量计费。对于 K3 系列模型，缓存写入按 TTL（5min / 1h）单独计费；缓存命中的输入仅按缓存命中价格计费，不再重复收取缓存写入费用。如果您上传并抽取文档内容，并将抽取的文档内容作为 Input 传输给模型，那么文档内容也将按量计费。文件相关接口（文件内容抽取/文件存储）**限时免费**，即您只上传并抽取文档时，文件接口本身不产生费用。关于如何提高缓存命中率、选择合适的 TTL 档位，详见 [上下文缓存最佳实践](../guide/context-caching.md) 。
+* 模型推理接口对 Input 和 Output 均实行按量计费。
+* 对于 K3 系列模型，缓存写入按 TTL（5min / 1h）单独计费；缓存命中的输入仅按缓存命中价格计费，不再重复收取缓存写入费用。关于如何提高缓存命中率、选择合适的 TTL 档位，详见 [上下文缓存最佳实践](../guide/context-caching.md)。
+* 如果您上传并抽取文档内容，并将抽取的文档内容作为 Input 传输给模型，那么文档内容也将按量计费。
+* 文件相关接口（文件内容抽取/文件存储）**限时免费**，即您只上传并抽取文档时，文件接口本身不产生费用。
+* 对于非流式请求，官方服务端设置了 900 秒的超时时间。请求超时后，由于已占用集群推理资源，仍将根据实际资源消耗正常计费。若您经常遇到请求超时，建议设置 `stream = true`，改用流式请求逐步接收响应，以降低因请求超时而无法获取任何响应的风险。
 
 ## 模型说明
 

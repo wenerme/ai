@@ -117,6 +117,22 @@
     "waku-docs": { "repo": "wakujs/waku", "path": "docs" },
     "xai-grok-docs": { "url": "https://docs.grok.com/llms.txt" },
     "zellij-docs": { "repo": "zellij-org/zellij-org.github.io", "path": "docs" },
-    "zhipu-docs": { "url": "https://docs.bigmodel.cn/llms.txt" }
+    "zhipu-docs": { "url": "https://docs.bigmodel.cn/llms.txt" },
+    "bfl-docs": { "url": "https://docs.bfl.ml/llms.txt" },
+    "bifrost-docs": { "url": "https://docs.getbifrost.ai/_llms/oss.txt" },
+    "byteplus-modelark-docs": { "url": "https://ai.byteplus.com/ark/llms.txt" },
+    "elevenlabs-docs": { "url": "https://elevenlabs.io/docs/llms.txt" },
+    "exa-docs": { "url": "https://exa.ai/docs/llms.txt" },
+    "fal-docs": { "url": "https://fal.ai/docs/llms.txt" },
+    "fish-audio-docs": { "url": "https://docs.fish.audio/llms.txt" },
+    "jiekou-docs": { "url": "https://docs.jiekou.ai/llms.txt" },
+    "novita-docs": { "url": "https://docs.novita.ai/llms.txt" },
+    "paile-docs": { "url": "https://docs.ppio.ai/llms.txt" },
+    "pixverse-docs": { "url": "https://docs.platform.pixverse.ai/llms.txt" },
+    "portkey-docs": { "url": "https://portkey.ai/docs/_llms/latest.txt" },
+    "ppio-docs": { "url": "https://ppio.com/docs/llms.txt" },
+    "tavily-docs": { "url": "https://docs.tavily.com/llms.txt" },
+    "vidu-docs": { "url": "https://platform.vidu.com/docs/llms.txt" },
+    "wavespeed-docs": { "url": "https://wavespeed.ai/docs/llms.txt" }
   }
 }

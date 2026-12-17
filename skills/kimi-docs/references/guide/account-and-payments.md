@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 账号与财务
 
 > 查看 Kimi 开放平台的充值、余额、赠送金、发票、账单和企业实名认证等账号与财务问题。
@@ -29,11 +37,11 @@
 >
 > * 个人：请登录我们的 [用户中心](https://platform.kimi.com/console/auth) 进行实名认证；
 > * 企业：请登录我们的 [用户中心](https://platform.kimi.com/console/auth) 进行企业认证，请提前准备企业相关信息（企业名称，与企业名称相同的银行账号，统一社会信用代码），平台会向您公司账户打款随机金额，用于验证企业信息。请联系贵公司财务确认，填入来自北京月之暗面科技有限公司的打款金额，金额匹配成功后，企业认证通过。
-> * 认证成功后会为您赠送 15 元代金券，具体适用模型见下方说明。
+> * 用户完成首次充值后可领取 15 元代金券，具体适用模型见下方说明。
 
-> [accordion] 新用户赠送的 15 元代金券可以体验 Kimi K3.1 Pro 吗？
+> [accordion] 首充赠送的 15 元代金券可以体验 Kimi K3.1 Pro 吗？
 >
-> 可以。国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed。
+> 可以。国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed。
 
 > [accordion] Kimi K3.1 Pro 如何计费？
 >

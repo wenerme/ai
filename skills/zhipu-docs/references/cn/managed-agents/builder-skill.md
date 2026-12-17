@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Z Agent Builder Skill
 
 想用自然语言创建云端 Agent，可以把 **Z Agent Builder** 安装到本地编码助手。它帮助你选择配置、调用 Managed Agents API、运行一个真实任务，并留下可复用的 Agent / Environment ID。

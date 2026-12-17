@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 使用控制台进行组织管理
 
 > 了解组织、项目与 API Key 的层级关系和版本区别，在控制台设置项目预算与限速、管理成员、配置 IP 白名单访问策略，并查看组织和项目消费分析。

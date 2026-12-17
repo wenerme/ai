@@ -62,16 +62,26 @@ jobs:
         run: |
           set -euo pipefail
           just refresh-provider-docs-ci
+
+      - name: Refresh and verify domestic provider docs
+        working-directory: source
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          just refresh-domestic-provider-docs-ci
+          just lint-openapi-names
+          just test-build-distribution-tree
           just update-readme
 
       - name: Commit source updates
+        id: verified_source
         working-directory: source
         run: |
           set -euo pipefail
           ci_paths=$(bun scripts/fetch-provider-docs.ts --ci-paths)
           test -n "$ci_paths"
           mapfile -t provider_paths <<< "$ci_paths"
-          provider_paths+=(scripts/provider-doc-sources.ts)
+          provider_paths+=(scripts/provider-doc-sources*.ts scripts/fetch-provider-docs.ts scripts/lint-openapi-names.ts scripts/build-distribution-tree.ts)
           check_verified_providers() {
             if ! git diff --quiet "$verified_tree" "$1" -- "${provider_paths[@]}"; then
               echo 'Provider sources changed after validation; rerun the workflow on the new source revision.' >&2
@@ -84,6 +94,8 @@ jobs:
               git fetch origin "$branch"
               git rebase FETCH_HEAD
               check_verified_providers HEAD
+              # A concurrent commit may change a skill outside the provider path gate.
+              bun scripts/lint-openapi-names.ts skills
               if git push origin "HEAD:${branch}"; then
                 return 0
               fi
@@ -98,12 +110,18 @@ jobs:
           verified_tree=$(git write-tree)
           if git diff --cached --quiet; then
             git fetch origin "$SOURCE_BRANCH"
-            check_verified_providers FETCH_HEAD
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" != "$verified_tree" ]; then
+              echo 'Source tree changed after validation; rerun on the new revision.' >&2
+              exit 1
+            fi
+            verified_commit=$(git rev-parse FETCH_HEAD)
             echo "No source changes"
           else
             git commit -m "chore: update skills source [skip ci]"
             push_with_rebase "$SOURCE_BRANCH"
+            verified_commit=$(git rev-parse HEAD)
           fi
+          printf 'commit=%s\n' "$verified_commit" >> "$GITHUB_OUTPUT"
 
       - name: Checkout publish branch
         uses: actions/checkout@v4
@@ -113,14 +131,25 @@ jobs:
           fetch-depth: 0
 
       - name: Publish clean skills branch
+        env:
+          VERIFIED_SOURCE_COMMIT: ${{ steps.verified_source.outputs.commit }}
         run: |
           set -euo pipefail
-          ci_paths=$(cd source && bun scripts/fetch-provider-docs.ts --ci-paths)
-          test -n "$ci_paths"
-          mapfile -t provider_paths <<< "$ci_paths"
-          check_verified_providers() {
-            if ! git diff --quiet "$verified_tree" "$1" -- "${provider_paths[@]}"; then
-              echo 'Provider content on the distribution branch changed after staging; rerun on the new revision.' >&2
+          [[ "$VERIFIED_SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          source_dir="$PWD/source"
+          spec_linter="$source_dir/scripts/lint-openapi-names.ts"
+          source_tree=$(git -C "$source_dir" rev-parse "${VERIFIED_SOURCE_COMMIT}^{tree}")
+          git -C "$source_dir" diff --quiet "$VERIFIED_SOURCE_COMMIT" -- scripts/{build-distribution-tree,lint-openapi-names}.ts
+          check_current_source() {
+            git -C "$source_dir" fetch --no-tags origin "$SOURCE_BRANCH"
+            if [ "$(git -C "$source_dir" rev-parse 'FETCH_HEAD^{tree}')" != "$source_tree" ]; then
+              echo 'Source advanced after verification; rerun rather than distribute a stale snapshot.' >&2
+              return 1
+            fi
+          }
+          check_distribution_tree() {
+            if [ "$(git rev-parse "${1}^{tree}")" != "$verified_tree" ]; then
+              echo 'The distribution tree differs from the verified Git projection; rerun on the current revision.' >&2
               return 1
             fi
           }
@@ -129,7 +158,9 @@ jobs:
             for attempt in 1 2 3; do
               git fetch origin "$branch"
               git rebase FETCH_HEAD
-              check_verified_providers HEAD
+              check_distribution_tree HEAD
+              bun "$spec_linter" skills
+              check_current_source
               if git push origin "HEAD:${branch}"; then
                 return 0
               fi
@@ -138,28 +169,21 @@ jobs:
             echo "Unable to push after three rebase attempts" >&2
             return 1
           }
-          shopt -s dotglob nullglob
+          check_current_source
           cd publish
-          for path in *; do
-            if [ "$path" != ".git" ]; then
-              rm -rf "$path"
-            fi
-          done
-          mkdir -p .github/workflows skills
-          cp ../source/README.md README.md
-          cp ../source/LICENSE LICENSE
-          cp ../source/skills/.gitattributes skills/.gitattributes
-          cp ../source/.github/workflows/schedule-update-skills.yaml .github/workflows/schedule-update-skills.yaml
-          for skill_dir in ../source/skills/*/; do
-            rsync -a --delete "$skill_dir" "skills/$(basename "$skill_dir")/"
-          done
+          # Import the exact source object and project its tracked entries. Do not copy
+          # the source checkout or add untracked and ignored runner files to main.
+          git fetch --no-tags "$source_dir" "$VERIFIED_SOURCE_COMMIT"
+          verified_tree=$(bun "$source_dir/scripts/build-distribution-tree.ts" "$VERIFIED_SOURCE_COMMIT")
+          git read-tree --reset -u "$verified_tree"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          verified_tree=$(git write-tree)
+          test "$(git write-tree)" = "$verified_tree"
+          bun "$spec_linter" skills
           if git diff --cached --quiet; then
             git fetch origin "$PUBLISH_BRANCH"
-            check_verified_providers FETCH_HEAD
+            check_distribution_tree FETCH_HEAD
+            check_current_source
             echo "No publish changes"
           else
             git commit -m "chore: publish skills dist [skip ci]"

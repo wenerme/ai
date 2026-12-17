@@ -3,7 +3,7 @@ Cache
 
 Endpoints
 ---------
-.. openapi:: openapi/authoritative-api-openapi.yaml
+.. openapi:: openapi/authoritative.openapi.yaml
   :paths: /servers/{server_id}/cache/flush
   :examples:
 

@@ -44,7 +44,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d @- <<JSON
 {
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "input": "${LONG_PREFIX} User question: summarize the core plot in five bullet points.",
   "prompt_cache_key": "shared-workflow-v1"
 }
@@ -56,7 +56,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d @- <<JSON
 {
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "input": "${LONG_PREFIX} User question: describe the main characters in three bullet points.",
   "prompt_cache_key": "shared-workflow-v1"
 }
@@ -80,7 +80,7 @@ LONG_PREFIX = PREFIX_CHUNK * 30
 
 def ask(question: str):
     response = client.responses.create(
-        model="doubao-seed-2-1-pro-260915",
+        model="doubao-seed-2-2-turbo-261215",
         input=f"{LONG_PREFIX} User question: {question}",
         prompt_cache_key="shared-workflow-v1",
     )
@@ -119,7 +119,7 @@ func main() {
 
     ask := func(question string) {
         resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-            Model:          "doubao-seed-2-1-pro-260915",
+            Model:          "doubao-seed-2-2-turbo-261215",
             Input:          responses.NewStringResponsesInput(longPrefix + " User question: " + question),
             PromptCacheKey: responses.NewOptString("shared-workflow-v1"),
         })
@@ -158,14 +158,14 @@ class ContextCachePromptCacheKey {
         String longPrefix = prefixChunk.repeat(30);
 
         Response first = arkService.createResponse(ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString(longPrefix + " User question: summarize the core plot in five bullet points."))
                 .promptCacheKey("shared-workflow-v1")
                 .build());
         System.out.println(first);
 
         Response second = arkService.createResponse(ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString(longPrefix + " User question: describe the main characters in three bullet points."))
                 .promptCacheKey("shared-workflow-v1")
                 .build());
@@ -240,7 +240,7 @@ class ContextCachePromptCacheKey {
 输入达到对应模型的最小 Token 数后才会写入缓存，后续相同前缀才可能命中；低于门槛时能力仍然启用，只是本次不写入。不同模型的门槛如下：
 
 - **默认门槛**：至少 1024 Tokens。
-- **128 Tokens**：`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017`、`glm-5-4-261123`。
+- **128 Tokens**：`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261214`、`glm-5-4-261123`。
 - **256 Tokens**：`deepseek-v4-1-flash-260910`、`kimi-k3-1-pro-261024`。
 - **2048 Tokens**：`doubao-seed-2-1-turbo-260628`、`glm-5-2-260617`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。
 - **8960 Tokens**：`glm-5-3-flash-260828`。
@@ -322,7 +322,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input":[
                 {
                  "role":"system",
@@ -349,7 +349,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": "以 Della 的视角写一篇日记，描述其卖掉长发前的心情。",
     "caching":{
         "type":"enabled"
@@ -368,7 +368,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": "根据原文节选和 Della 刚写的日记，想象 Jame 读到这篇日记时会有怎样的感受。",
     "caching":{
         "type":"enabled"
@@ -393,7 +393,7 @@ client = Ark(
 )
 input_text = "你是一名文学分析助手，回答需简洁明了，请根据下面内容分析《麦琪的礼物》相关问题。<麦琪的礼物小说内容>"
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "system",
@@ -412,7 +412,7 @@ print(response.usage.model_dump_json())
 
 # 在后续请求中输入缓存信息
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "以 Della 的视角写一篇日记，描述其卖掉长发前的心情。"}],
     caching={"type": "enabled"},
@@ -423,7 +423,7 @@ print(second_response)
 print(second_response.usage.model_dump_json())
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=second_response.id,
     input=[{"role": "user", "content": "根据原文节选和 Della 刚写的日记，想象 Jame 读到这篇日记时会有怎样的感受。"}],
     caching={"type": "enabled"},
@@ -458,7 +458,7 @@ func main() {
     input := "你是一名文学分析助手，回答需简洁明了，请根据下面内容分析《麦琪的礼物》相关问题。<麦琪的礼物小说内容>"
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleSystem, input),
             easyMessage(responses.MessageRoleUser, "用5个简短的要点总结核心情节。"),
@@ -474,7 +474,7 @@ func main() {
     fmt.Println(resp.GetUsage())
 
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "以 Della 的视角写一篇日记，描述其卖掉长发前的心情。"),
@@ -489,7 +489,7 @@ func main() {
     fmt.Println(second_resp)
     fmt.Println(second_resp.GetUsage())
     third_resp, third_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(second_resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "根据原文节选和 Della 刚写的日记，想象 Jame 读到这篇日记时会有怎样的感受。"),
@@ -530,7 +530,7 @@ public class demo {
         ArkService arkService = ArkService.builder().apiKey(apiKey).baseUrl("https://ark.cn-beijing.volces.com/api/v3").build();
         String input = "你是一名文学分析助手，回答需简洁明了，请根据下面内容分析《麦琪的礼物》相关问题。<麦琪的礼物小说内容>";
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
                                 MessageContent.ofString(input)
                         ).build(), ItemEasyMessage.builder().role(MessageRole.USER).content(
@@ -544,7 +544,7 @@ public class demo {
         System.out.println(resp.getUsage());
         System.out.println("---------------------");
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("以Della的视角写一篇日记，描述其卖掉长发前的心情。")
@@ -557,7 +557,7 @@ public class demo {
         System.out.println(resp2.getUsage());
         System.out.println("---------------------");
         ResponsesRequest request3 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp2.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("根据原文节选和 Della 刚写的日记，想象 Jame 读到这篇日记时会有怎样的感受。")
@@ -587,7 +587,7 @@ client = OpenAI(
 
 input_text = "你是一名文学分析助手，回答需简洁明了，请根据下面内容分析《麦琪的礼物》相关问题。<麦琪的礼物小说内容>"
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
                 "role": "system",
@@ -606,7 +606,7 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "以 Della 的视角写一篇日记，描述其卖掉长发前的心情。"}],
     extra_body={
@@ -617,7 +617,7 @@ second_response = client.responses.create(
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=second_response.id,
     input=[{"role": "user", "content": "根据原文节选和 Della 刚写的日记，想象 Jame 读到这篇日记时会有怎样的感受。"}],
     extra_body={
@@ -667,7 +667,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Content-Type: application/json;charset=utf-8" \
   -d @- <<EOF
 {
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input":[
                 {
                  "role":"system",
@@ -692,7 +692,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": "以 Della 的视角写一篇日记，描述其卖掉长发前的心境。",
     "caching":{
         "type":"enabled"
@@ -711,7 +711,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": "分析 O. Henry 在该故事片段中反讽手法的运用，给出简明阐释。",
     "caching":{
         "type":"enabled"
@@ -740,7 +740,7 @@ prefix_chunk = "《麦琪的礼物》讲述德拉与吉姆在拮据生活中各�
 long_prefix = prefix_chunk * 20
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
              "role": "system",
@@ -753,7 +753,7 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "以 Della 的视角写一篇日记，描述其卖掉长发前的心情。"}],
     caching={"type": "enabled"},
@@ -762,7 +762,7 @@ second_response = client.responses.create(
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "分析 O. Henry 在该故事片段中反讽手法的运用，给出简明阐释。"}],
     caching={"type": "enabled"},
@@ -798,7 +798,7 @@ func main() {
     // Repeat stable content so the prefix is safely above the 256-token minimum.
     longPrefix := strings.Repeat(prefixChunk, 20)
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleSystem, longPrefix),
         }),
@@ -812,7 +812,7 @@ func main() {
     fmt.Println(resp)
 
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "以 Della 的视角写一篇日记，描述其卖掉长发前的心情。"),
@@ -827,7 +827,7 @@ func main() {
     fmt.Println(second_resp)
 
     third_resp, third_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "分析 O. Henry 在该故事片段中反讽手法的运用，给出简明阐释。"),
@@ -871,7 +871,7 @@ public class demo {
         String longPrefix = String.join("", java.util.Collections.nCopies(20, prefixChunk));
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
                                 MessageContent.ofString(longPrefix)
                         ).build())))
@@ -882,7 +882,7 @@ public class demo {
         System.out.println(resp);
         System.out.println("---------------------");
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("以 Della 的视角写一篇日记，描述其卖掉长发前的心情。")
@@ -894,7 +894,7 @@ public class demo {
         System.out.println(resp2);
         System.out.println("---------------------");
         ResponsesRequest request3 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("分析 O. Henry 在该故事片段中反讽手法的运用，给出简明阐释。")
@@ -927,7 +927,7 @@ prefix_chunk = "《麦琪的礼物》讲述德拉与吉姆在拮据生活中各�
 long_prefix = prefix_chunk * 20
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
              "role": "system",
@@ -942,7 +942,7 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "以 Della 的视角写一篇日记，描述其卖掉长发前的心境。"}],
     extra_body={
@@ -953,7 +953,7 @@ second_response = client.responses.create(
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "分析 O. Henry 在该故事片段中反讽手法的运用，给出简明阐释。"}],
     extra_body={
@@ -982,7 +982,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Content-Type: application/json" \
   --data-binary @- <<JSON
 {
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "input": [
     {
       "role": "system",
@@ -1016,7 +1016,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
              "role": "system",
@@ -1053,7 +1053,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleSystem, "Hello"),
         }),
@@ -1096,7 +1096,7 @@ public class demo {
         ArkService arkService = ArkService.builder().apiKey(apiKey).baseUrl("https://ark.cn-beijing.volces.com/api/v3").build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
                                 MessageContent.ofString("Hello")
                         ).build())))
@@ -1129,7 +1129,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
              "role": "system",

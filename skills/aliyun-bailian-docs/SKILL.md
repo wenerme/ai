@@ -13,6 +13,7 @@ Start with the [local index](references/index.md). Read the matching protocol pa
 |---|---|
 | Setup, keys and regions | [First call](references/get-started-with-models.md) · [API key](references/get-api-key.md) · [Regions](references/regions.md) |
 | Model selection | [Models](references/model-studio-model-list.md) · [Pricing](references/model-pricing.md) |
+| Media and async jobs | [HappyWan](references/happywan-video-generation-api-reference.md) · [Wan 3.0](references/wan3-video-generation-api-reference.md) · [Qwen Image](references/qwen-image-generation-and-editing-api-reference.md) · [Task management](references/manage-asynchronous-tasks.md) |
 | Protocol reference | [Chat Completions](references/qwen-api-via-openai-chat-completions.md) · [Responses](references/qwen-api-via-openai-responses.md) · [Messages](references/anthropic-api-messages.md) · [Native DashScope](references/qwen-api-via-dashscope.md) |
 | Tools and structured output | [Function calling](references/qwen-function-calling.md) · [Structured outputs](references/qwen-structured-output.md) |
 | Troubleshooting | [Errors](references/error-code.md) · [Rate limits](references/rate-limit.md) |

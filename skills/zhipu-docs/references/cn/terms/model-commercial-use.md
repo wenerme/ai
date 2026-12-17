@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 模型商用许可协议
 
 > 特别提示：您在选择使用北京智谱华章科技股份有限公司的模型前，请事先认真阅读本协议的条款及内容，特别是关于使用者义务、保证否认及责任限制的条款。使用者使用《模型商用授权申请》及本协议中所涉及的模型即表示完全接受并同意遵守本协议的全部内容。如您不同意本协议的条款，请不要选择付款并立即停止使用大模型。

@@ -38,6 +38,11 @@ const DOCS = [
 
 const SPARSE_PATHS = DOCS.map((doc) => `doc/${doc.source}`);
 
+const OPENAPI_OUTPUT_PATHS = new Map([
+  ["openapi/openapi_v2.yaml", "openapi/v2.openapi.yaml"],
+  ["openapi/openapi_v3.yaml", "openapi/v3.openapi.yaml"],
+]);
+
 function ensureGitlabSourceCheckout() {
   if (!existsSync(REPO)) return;
   const status = execSync("git status --porcelain", { cwd: REPO, encoding: "utf-8" }).trim();
@@ -205,18 +210,20 @@ for (const docs of DOCS) {
     extensions: [...docs.includeExtensions],
   }).filter((rel) => {
     if (rel.endsWith(".md")) return !isRedirectOnlyMarkdown(readFileSync(join(srcDir, rel), "utf-8"));
-    if (docs.name === "gitlab-api-docs" && rel.match(/^openapi\/openapi_v[23]\.yaml$/)) return true;
-    return false;
+    return docs.name === "gitlab-api-docs" && OPENAPI_OUTPUT_PATHS.has(rel);
   });
   if (files.length === 0) throw new Error(`No GitLab docs source files collected for ${docs.name} from ${srcDir}`);
 
   mkdirSync(outDir, { recursive: true });
   let copied = 0;
   let skipped = 0;
+  const outputPaths = new Set<string>();
 
   for (const rel of files) {
     const src = join(srcDir, rel);
-    const dst = join(outDir, rel);
+    const outputRel = OPENAPI_OUTPUT_PATHS.get(rel) ?? rel;
+    outputPaths.add(outputRel);
+    const dst = join(outDir, outputRel);
     const raw = readFileSync(src, "utf-8");
     const output = rel.endsWith(".md") ? cleanMarkdown(raw) : cleanYaml(raw);
     if (existsSync(dst) && readFileSync(dst, "utf-8") === output) {
@@ -228,6 +235,6 @@ for (const docs of DOCS) {
     copied++;
   }
 
-  cleanOutDir(outDir, new Set(files));
+  cleanOutDir(outDir, outputPaths);
   console.log(`Synced ${docs.name}: ${files.length} files, ${copied} copied, ${skipped} unchanged`);
 }

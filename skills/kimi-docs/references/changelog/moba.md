@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # MoBA：面向长文本大模型的混合块注意力机制
 
 > 历史技术文章：了解 MoBA 如何将专家混合思想应用于稀疏注意力，以提高长文本模型的训练与推理效率。

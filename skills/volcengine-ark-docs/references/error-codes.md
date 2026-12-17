@@ -107,14 +107,14 @@
 | 429  | TooManyRequests  | QuotaExceeded  | The request has exceeded the quota. Request ID: {id}.  | 当前账号处于排队中状态的任务数已超过限制，请稍后重试。  |
 | 429  | TooManyRequests  | ServerOverloaded  | The service is currently unable to handle additional requests due to server overload. Please retry later. Request ID: {id}.  | 服务资源紧张，请您稍后重试。常出现在调用流量突增或刚开始调用长时间未使用的推理接入点。  | \
 |   |   |   |   |   | \
-|   |   |   |   | :::tip  | \
+|   |   |   |   | <Tip>  | \
 |   |   |   |   | 调用`doubao-seed-1.8`及之前版本模型触发突增流量限制时，返回此错误码。可参考 [突发流量处理最佳实践](https://ark.volcengine.com/docs/traffic-burst-handling-best-practices) 处理。  | \
-|   |   |   |   | :::  |
+|   |   |   |   | </Tip>  |
 | 429  | TooManyRequests  | RequestBurstTooFast  | System protection triggered by request burst. Please slow down traffic growth and increase requests gradually before retrying.  | 请求量激增触发系统保护，请放缓流量提升速度，逐步增加请求量后再尝试  | \
 |   |   |   |   |   | \
-|   |   |   |   | :::tip  | \
+|   |   |   |   | <Tip>  | \
 |   |   |   |   | 调用 `doubao-seed-2.0`及之后版本模型触发突增流量限制时，返回此错误码，可参考 [突发流量处理最佳实践](https://ark.volcengine.com/docs/traffic-burst-handling-best-practices) 处理。  | \
-|   |   |   |   | :::  |
+|   |   |   |   | </Tip>  |
 | 429  | TooManyRequests  | SetLimitExceeded  | Your account [%s] has reached the set usage limit for the [%s] model, and the model service has been paused. To continue using this model, please visit the Model Activation page to adjust or close the "Safe Experience Mode".  | 当前账号 %s 对 %s 模型已达到设置的模型用量上限值，如需继续调用，请前往火山方舟控制台开通管理页修改模型用量上限值或关闭安心体验模式。  | \
 |   |   |   | Request ID: {id}.  |   |
 | 429  | TooManyRequests  | SetLimitExceeded  | Your account [%s] has reached the set usage limit for the [%s] endpoint, and the endpoint service has been paused. To continue using this endpoint, please visit the endpoint detail page to adjust or close the endpoint usage limit.  | 当前账号 %s 对 %s 接入点已达到设置的接入点用量上限值，如需继续调用，请前往火山方舟控制台接入点详情页修改接入点用量上限值或关闭接入点用量上限。  | \
@@ -149,6 +149,22 @@
 |UnknownError |service error occur, please contact customer service for help |平台服务错误, 不可重试, 建议发起工单协助排查 |
 |InternalError |task failed, please check the logs |训练失败, 建议检查日志后发起重试, 如仍无法解决问题, 建议发起工单协助排查. |
 
+<span id="seed-world-session-error-codes"></span>
+## Seed World 实时交互会话错误码
+
+客户端建立实时连接、进行交互或等待会话结束时，可能收到以下错误码。
+
+| 阶段 | 错误类型（Type） | 错误码（Code） | 错误信息（Message） | 含义与处理方式 |
+| --- | --- | --- | --- | --- |
+| 客户端建连 | Unauthorized | AuthenticationError | The token in the request is missing or invalid. | 连接凭证缺失或无效。请检查是否传入了创建会话时返回的连接凭证。 |
+| 客户端建连 | Unauthorized | TokenExpired | The token has expired. Please request a new token. | 连接凭证已过期，请重新获取凭证。 |
+| 客户端建连 | ServerOverloaded | ServerOverloaded | The server is currently overloaded and cannot allocate generation resources. Please retry later. | 服务暂时无法分配生成资源，请稍后重试。 |
+| 客户端建连或交互 | InternalServiceError | InternalServiceError | The server encountered an internal error while processing the request. Please retry later. | 服务处理请求时发生内部错误，请稍后重试。 |
+| 交互 | BadRequest | InvalidParameter | Input ignored: keyboard key (key_code=26) is not in the preset instruction set and has been dropped. | 按键不在预设指令集中，本次输入已被忽略，会话继续。请使用指令集支持的按键。 |
+| 交互 | BadRequest | InvalidParameter | Input ignored: the selected suggestion is no longer valid. Please select a currently available suggestion. | 所选建议已失效，本次输入已被忽略，会话继续。请从当前可用的建议中重新选择。 |
+| 交互 | BadRequest | SensitiveContentDetected | Sensitive content detected in the input or generated output. The session will be terminated. | 输入或生成内容触发敏感内容检测，会话将终止。 |
+| 即将结束 | InvalidStateError | SessionEnding | Session is about to end and will no longer accept new input. Please wait for the session to close, or create a new session to continue. | 会话即将结束，已停止接收新输入。请等待会话关闭；如需继续交互，请创建新会话。 |
+
 <span id="managed-agent-error-codes"></span>
 ## Managed Agent 错误码
 
@@ -167,21 +183,23 @@
 |400 |BadRequest |MissingParameter |The request failed because it is missing `%s` parameter. |请求缺少必填参数 `%s`。请补齐后重试。 |
 |400 |BadRequest |InvalidAction |The requested action is not valid for the current resource state. |目标资源当前状态不允许该操作。请先将资源迁移到允许该操作的状态（例如结束正在进行的回合、恢复被暂停的资源）后再重试。 |
 |400 |BadRequest |InvalidPayload |Request payload is invalid. |请求体不符合接口约定，可能由 JSON 解析失败、事件列表结构非法或事件参数非法导致。请对照接口文档校验请求体。 |
-|400 |BadRequest |EmptyEvents |Request must include at least one event. |POST events 请求体中的 `events` 数组为空。本码用于与 `InvalidPayload` 区分：`InvalidPayload` 表示 batch 结构非法，`EmptyEvents` 特指结构合法但长度为 0。 |
-|400 |BadRequest |RuntimeRejected |Runtime rejected the request. |POST create 阶段同步 materialize 被 runtime 拒绝。Tool Service 启动期致命错误也会归到此码；create-time 使用 public override 时 `message` 内容可能不同。请检查 agent snapshot 与 runtime 配置是否兼容。 |
-|400 |BadRequest |MissingSessionModel |Request provider mode requires agent.model.name. |POST create 在 request provider 模式下，managed-agent snapshot 中未包含可用的 `agent.model.name`。请在 agent 定义中补齐模型信息。 |
-|400 |BadRequest |MissingSessionId |session_id is required. |POST create 请求体缺失 `session_id` 或该字段为空白字符串。请携带非空 `session_id` 后重试。 |
-|400 |BadRequest |ManagedAgentsRequired |Managed agents integration is required for request provider mode. |POST create 使用 request provider 模式，但服务端未配置 managed-agents loader。请在服务端完成 managed agents 集成后再调用。 |
-|400 |BadRequest |ManagedAgentsRejected |Managed agent definition was rejected. |POST create 阶段 managed-agents 业务层拒绝请求。常见原因：目标 session 不存在、session 已被删除、租户与 session 归属不一致等。 |
-|400 |BadRequest |ManagedAgentsInvalidAgent |Managed agent definition is invalid. |POST create 阶段 agent payload 无法翻译成合法的 AgentSpec。常见原因：`agent.name` 为空、权限策略或工具名不被识别、`skill_id` 缺失等。 |
+|400 |BadRequest |InvalidParameter.LimitedNetworkSnapshotUnsupported |Snapshot prebuilds are not supported in environments with limited network access. |受限网络环境（`networking.type` 为 `limited`）不支持预构建快照。请移除快照预构建配置，或改用不受限网络的环境。 |
+|400 |BadRequest |InvalidParameter.DeniedHostsNetworkSnapshotUnsupported |当前环境配置了域名黑名单（denied_hosts），暂不支持预构建快照。 |环境配置了 `denied_hosts` 域名黑名单，不支持预构建快照。请移除 `denied_hosts` 或快照预构建配置后重试。 |
+|400 |BadRequest |InvalidGithubInput |Invalid GitHub address format. |GitHub 地址格式非法。请使用 `owner/repo` 或仓库 URL 形式。 |
+|400 |BadRequest |TarballTooLarge |Repository snapshot exceeds the 30 MB limit. |仓库快照超过 30 MB 上限。请精简仓库内容后重试。 |
+|400 |BadRequest |TarballLikelyTooLarge |Repository is too large (over 60 MB) to import. |仓库超过 60 MB，无法导入。请精简仓库内容后重试。 |
+|400 |BadRequest |UnsupportedDefaultBranch |Repository default branch must be main or master. |仓库默认分支必须是 `main` 或 `master`。请调整仓库默认分支后重试。 |
+|400 |BadRequest |InputContentBlocked |The request was rejected because the input may violate content safety policies. |输入可能违反内容安全策略，请求被拒绝。请更换输入内容后重试。 |
+|400 |BadRequest |MULTIAGENT_UNSUPPORTED_BY_CLIENT |The agent uses a multiagent topology that this client does not support. Upgrade the SDK to read or update this agent. |Agent 使用了当前客户端不支持的 multiagent 拓扑。请升级 SDK 后重试。 |
+|400 |BadRequest |RequestBodyTooLarge |The request body is larger than the limit allowed. |HTTP 请求体的字节数超过了传输层上限。请压缩或分批传输。此码与 `RequestTooLarge` 的区别是：前者是业务粒度限制，本码是传输粒度限制。 |
 |401 |Unauthorized |AuthenticationError |The API key or AK/SK in the request is missing or invalid. |请求携带的 API Key 或 AK/SK 缺失、非法或已过期。请检查鉴权凭证的设置，或参考 API 调用文档排查。 |
-|401 |Unauthorized |MissingHeader |Authorization header is required for this request. |POST events 在 request provider 模式下要求 `Authorization` 请求头存在、非空且为 `Bearer <token>` 形态。请补齐该请求头。 |
 |401 |Unauthorized |MCPInvalidCredential |The MCP server rejected the credential; verify or update the API key or token. |出向调用的 MCP server 判定当前凭证无效并拒绝请求。请更新对应的 API Key 或 token。 |
 |401 |Unauthorized |MCPNeedsReauth |The MCP credential is unauthorized after refresh; re-authorization is required. |出向 MCP 凭证在自动刷新后仍返回 401，说明 refresh token 已失效。请重新走 OAuth 授权流程获取新凭证。 |
 |403 |Forbidden |AccessDenied |The request failed because you do not have access to the requested resource. |调用方对目标资源无访问权限。请检查资源所属账号、项目授权及白名单配置。 |
 |403 |Forbidden |OperationDenied(.\<cause\>) |Operation is denied [because \<cause\>]. |操作被拒绝，携带子原因码 `<cause>` 指明具体原因，例如：商品未开通、子账号缺少所需权限、账号实名认证未通过、账号欠费导致服务暂停等。请根据 `<cause>` 与 `message` 定位并解决。 |
 |403 |Forbidden |AccountOverdueError |The request failed because your account has an overdue balance. |当前账号存在欠费或计费项未开通，服务被禁止调用。请前往火山引擎费用中心完成充值或开通对应计费项后重试。 |
 |403 |Forbidden |MCPNetworkDenied |Network access to the requested MCP server is denied. |目标 MCP server 未通过接入控制（connector 未启用，或 host 不在出向白名单）。请在方舟控制台开通对应的 MCP 出向策略。 |
+|403 |Forbidden |GithubForbidden |Cannot access the repository. |无法访问目标 GitHub 仓库（私有仓库或无权限）。请检查仓库可见性与访问权限。 |
 |404 |NotFound |PathNotFound |The path of api not found. |请求所指的 API 路径不存在。请核对 endpoint 路径与 API 版本。 |
 |404 |NotFound |InvalidSession.NotFound |The session %s does not exist or you do not have access to it. |指定的 `session_id` 不存在，或调用者对该 session 无访问权限。 |
 |404 |NotFound |InvalidAgent.NotFound |The agent %s does not exist or you do not have access to it. |指定的 `agent_id` 不存在，或调用者对该 agent 无访问权限。 |
@@ -193,20 +211,38 @@
 |404 |NotFound |ResourceNotFound |The requested resource does not exist or you do not have access to it. |请求的资源不存在或调用者无访问权限。当资源类型未落到上述具体 `.NotFound` 分支时使用此通用码。 |
 |404 |NotFound |ManagedAgentNotOpen |Your account %s has not activated the managed agent. Please activate the service in the Ark Console. |当前账号 %s 未开通 Managed Agent 服务。请前往火山方舟控制台开通对应服务后再调用。 |
 |404 |NotFound |NotSupportedMCPServer.NotFound |The MCP server %q is not supported by the OAuth flow yet; ask operator to register it. |OAuth flow 中传入的 `mcp_server_url` 未在服务端预注册。请联系运营方将该 MCP server 完成注册后再走 OAuth 流程。 |
+|404 |NotFound |GithubRepoNotFound |Repository not found. Please check the address. |GitHub 仓库不存在。请检查仓库地址后重试。 |
+|404 |NotFound |WorkspacePathNotFound |The workspace path was not found. |工作区路径不存在。请检查路径后重试。 |
 |409 |Conflict |Conflict |The request conflicts with the current state of the resource. |请求与目标资源的当前状态存在冲突。请刷新资源状态后重试。 |
 |409 |Conflict |ResourceConflict |The request conflicts with the current state of the resource. |资源发生冲突（如同名或同路径的资源已存在）。请更换资源标识后重试。 |
 |409 |Conflict |SessionBusy |The session is currently busy with another in-flight request. Please retry after the current request finishes or send a user.interrupt first. |同一 session 上已有 in-flight 回合正在执行。请等待其结束，或先向该 session 发送 `user.interrupt` 中断当前回合后再重试。 |
-|409 |Conflict |RuntimeBusy |Session is currently busy with another exclusive command; retry later. |POST create / POST events 阶段服务端在 HTTP 入口抢 session redislock 失败：同一 session 上已有另一个独占命令在执行。请等前一独占命令结束后再重试。SSE 阶段的同义码 `loop.kernel.runtime_busy` 通过事件流下发、不携带 HTTP 状态码，语义与本码不同，不可复用其判定规则。 |
+|409 |Conflict |RuntimeBusy |Session is currently busy with another exclusive command; retry later. |POST create / POST events 阶段服务端在 HTTP 入口抢 session 独占锁失败：同一 session 上已有另一个独占命令在执行。请等前一独占命令结束后再重试。 |
+|409 |Conflict |OAuthReauthorizationRequired |OAuth reauthorization is required. |OAuth 凭证已失效，需要重新授权。请重新走 OAuth 授权流程获取新凭证后再调用。 |
+|409 |Conflict |SnapshotBuildInProgress |A snapshot with the same configuration is already being built. |相同配置的快照正在构建中。请等待构建完成后再重试。 |
+|409 |Conflict |SnapshotAlreadyExists |A snapshot with the same configuration already exists. |相同配置的快照已存在。可直接复用已有快照，无需重复创建。 |
+|409 |Conflict |WorkspaceUnsupported |Workspace listing is unsupported for this sandbox. |当前 sandbox 不支持工作区列表操作。请改用支持工作区的环境。 |
+|409 |Conflict |WorkspaceNotRunning |The workspace sandbox is not running. |工作区 sandbox 未运行。请先启动 sandbox 后重试。 |
+|409 |Conflict |WorkspaceFileChanged |The workspace file has changed. Read it again from the beginning. |工作区文件已变化。请从头重新读取文件后再操作。 |
 |413 |PayloadTooLarge |RequestTooLarge |The request entity is larger than the limit allowed. |业务层单个 content / payload 超过上限（含单文件、zip 包、单条消息等业务粒度）。请拆分或压缩后重试。 |
-|413 |PayloadTooLarge |RequestBodyTooLarge |The request body is larger than the limit allowed. |HTTP 请求体的字节数超过了传输层上限。请压缩或分批传输。此码与 `RequestTooLarge` 的区别是：前者是业务粒度限制，本码是传输粒度限制。 |
+|412 |PreconditionFailed |PreconditionFailed |A precondition specified in the request was not met. |请求指定的前置条件未满足。请检查资源状态是否满足操作前提后重试。 |
+|412 |PreconditionFailed |EndpointNotRunning |The endpoint bound to this session is not running. Please start the endpoint and retry. |本 session 绑定的 endpoint 未运行。请先启动 endpoint 后重试。 |
+|422 |UnprocessableEntity |DirectoryTooLarge |The directory exceeds the listing limit. |目录内容超过列表上限。请缩小目录范围后重试。 |
 |424 |FailedDependency |UpstreamUnavailable |An upstream dependency is temporarily unavailable. Please retry later or check that the upstream is healthy. |客户侧上游依赖（如 MCP server、IdP）临时不可达，表现为超时、抖动或返回 5xx。请稍后重试，并排查上游服务健康度。 |
 |424 |FailedDependency |MCPInvalidResponse |The MCP server returned an invalid response; verify the server URL and credential. |MCP server 对 `initialize` 请求返回不合法响应。常见原因是 `mcp_server_url` 指向了非 MCP 服务。请核对 server URL 及凭证。 |
 |429 |TooManyRequests |APIAccountRpmRateLimitExceeded |The RPM (Requests Per Minute) limit for the API on your account has been exceeded. |当前账号在该 API 上的 RPM (Requests Per Minute) 限额已超出。请降低调用频率或稍后重试。 |
 |429 |TooManyRequests |SessionQuotaExceeded |The number of active sessions has reached the quota. Finish or delete existing sessions before creating a new one. |单个 agent 下的活跃 session 数量已达配额上限。请调用 delete session 接口删除部分已完成的 session 释放配额后，再创建新的 session。 |
+|429 |TooManyRequests |AccountFlowLimitExceeded |The request rate for this account has exceeded the current flow control limit. Please retry later. |账号请求速率超过当前流控限制。请稍后重试。 |
+|429 |TooManyRequests |UpstreamRateLimitExceeded |An upstream service request rate limit has been exceeded. Please retry later. |上游服务请求触发限流。请稍后重试。 |
+|429 |TooManyRequests |SessionForkConcurrencyExceeded |The account has reached its concurrent session fork limit. Retry after an initializing fork completes. |账号达到并发 session fork 上限。请等待进行中的 fork 完成后再重试。 |
+|429 |TooManyRequests |WebhookEndpointQuotaExceeded |webhook endpoint limit of 20 reached; delete an endpoint before creating another |webhook endpoint 数量已达 20 个上限。请先删除不再使用的 endpoint 后再创建。 |
+|429 |TooManyRequests |AdmissionQueueFull |session queue is full |session 队列已满，请求未被接收。请稍后重试。 |
 |499 |ClientClosedRequest |RequestCanceled |The request is canceled before response. |服务端在返回响应前请求已被客户端取消，通常由客户端主动断开或超时导致。 |
 |500 |InternalServerError |InternalServiceError |The service encountered an unexpected internal error. Please retry later. |服务内部出现未预期错误。可重试；持续复现时请携带 Request ID 提工单排查。 |
-|500 |InternalServerError |SideEffectFailed |Request side effect failed. |服务端在向运行时分派事件前执行关联操作失败。请重试；持续失败时携带 Request ID 提交工单。 |
-|502 |BadGateway |ManagedAgentsUnavailable |Managed agent definition is temporarily unavailable. |POST create 反查 managed-agents 的 `InnerGetSession` 出现网络错误、非 2xx 响应或响应解码失败，上游 managed-agents 服务暂时不可用。请稍后重试。 |
+|502 |BadGateway |GithubUnreachable |Cannot reach GitHub. Please retry later. |无法连接 GitHub。请稍后重试。 |
+|503 |ServiceUnavailable |WorkspaceUnavailable |The workspace is temporarily unavailable. |工作区暂时不可用。请稍后重试。 |
+|504 |GatewayTimeout |GithubDownloadTimeout |Downloading the repository from GitHub timed out. Please retry. |从 GitHub 下载仓库超时。请重试。 |
+|504 |GatewayTimeout |ImportTimeout |Import timed out. The repository may be too large or the network is unstable. |导入超时。仓库可能过大或网络不稳定。请重试，或精简仓库内容。 |
+|504 |GatewayTimeout |ScanTimeout |Scan timed out. The repository may be too large or the network is unstable. |扫描超时。仓库可能过大或网络不稳定。请重试，或精简仓库内容。 |
 
 <span id="managed-agent-sse-error-codes"></span>
 ### SSE 阶段错误码
@@ -230,31 +266,96 @@ data: {"type": "session.error", "id": "sevt-...", "processed_at": "2026-07-17T15
   "id": "sevt-...",
   "processed_at": "2026-07-17T15:02:00+08:00",
   "error": {
-    "type": "unknown_error",
-    "message": "Tool execution failed due to a runtime issue."
+    "type": "model_request_failed_error",
+    "message": "The model request failed after automatic retries were exhausted.",
+    "retry_status": {"type": "exhausted"},
+    "code": "model_timeout"
   }
 }
 ```
 
-**客户端分类规则**：以 `error.type` 作为程序判别的唯一字段——所有分支都会携带该字段。`error.message` 仅供展示，不作为程序分类依据。
+**客户端分类规则**：
+
+* `error.type` 是所有分支都会携带的必选字段，用于区分错误大类。
+* `error.retry_status` 是所有分支都会携带的必选字段，表示客户端应采取的后续动作。**不要仅凭 `error.type` 判定致命错误**：`retrying` 表示服务端正在自动重试，客户端应等待同一错误类型的后续事件；`exhausted` 表示本轮已终止、会话回到 idle，客户端可发送新 prompt；`terminal` 表示会话遇到终止性错误，将转入 terminated 状态。
+* `error.code` 是可选的稳定原因码，用于细分具体原因。客户端不识别该码时，仍应按 `type`、`message` 和 `retry_status` 处理。
+* `error.message` 仅供展示，不作为程序分类依据。
 
 |error.type |含义 |
 |---|---|
-|model_overloaded_error |Typed 分支，不携带 `error.code`。模型上游过载。 |
-|model_rate_limited_error |Typed 分支，不携带 `error.code`。模型触发限流。 |
-|model_request_failed_error |Typed 分支，不携带 `error.code`。模型请求失败（如上游返回 5xx、连接建立失败等）。 |
-|billing_error |`SessionError` 专属 variant，不携带 `error.code`。计费相关错误。 |
+|model_overloaded_error |模型上游过载。 |
+|model_rate_limited_error |模型触发限流。 |
+|model_request_failed_error |模型请求失败（如上游返回 5xx、连接建立失败等）。 |
+|mcp_connection_failed_error |连接 MCP server 失败。`error.code` 会带上 MCP server 名称对应的公开码。 |
+|mcp_authentication_failed_error |MCP server 认证失败。请检查对应 MCP 凭证。 |
+|billing_error |`SessionError` 专属 variant。计费相关错误（余额不足或已达支出上限）。 |
+|credential_host_unreachable_error |`environment_variable` 凭证的 `allowed_hosts` 包含被网络策略拒绝的 host。请调整凭证的 `allowed_hosts` 或网络策略。 |
 |unknown_error |尚未收敛到 typed 分支的多种致命场景当前统一落此 type，需结合上下文与日志进一步定位。可能触发的场景包括： | \
 | | * Provider snapshot 或 provider HTTP 调用失败，且 runtime 重试用尽后进入 `RunFailed`； | \
 | | * Tool Service 执行期出现回合级致命错误（如 exec 无响应、2xx 响应解码失败、前台 bash 流异常终止等）；exec 期 HTTP 非 2xx 通常作为模型可见的 tool error 由模型处理，**不进入 `session.error` 通道**； | \
 | | * MCP 工具执行期发生致命错误； | \
 | | * 命令进入 runtime 后请求非法（POST 阶段的校验规则不适用于此阶段，不要复用同名码的判定规则）； | \
 | | * Runtime 协议不匹配； | \
-| | * 内核回合占用； | \
+| | * 回合被其他操作占用； | \
 | | * Runtime 内部错误； | \
-| | * Credential host 不可达（typed schema 已声明但 `vault_id` / `credential_id` 字段尚未补齐，当前仍落 `unknown_error`）； | \
 | | * SSE resume 位点超出保留窗口——属于 stream 自身错误，与 runtime / Tool / provider 均无关； | \
 | | * 订阅端消费滞后被服务端主动断开——属于 stream 自身错误。 |
+
+**retry_status.type 取值**：
+
+|retry_status.type |含义与客户端动作 |
+|---|---|
+|retrying |服务端正在自动重试。客户端应等待，同一错误类型可能以 `retrying` 再次下发；重试预算用尽时会再以 `exhausted` 下发一次。 |
+|exhausted |本轮已终止，排队中的输入被清空，会话回到 idle。客户端可发送新 prompt。 |
+|terminal |会话遇到终止性错误，将转入 terminated 状态。客户端应停止重试并按终止流程处理。 |
+
+**error.code 稳定原因码**：
+
+`error.code` 是可选字段，例如 `content_filter`、`context_window_exceeded`、`request_too_large`、`turn_timeout`、`sandbox_disk_full`。客户端应按字符串精确匹配，不识别时回退到 `error.type` + `retry_status` 处理。常见取值包括：
+
+|分类 |error.code |含义 |
+|---|---|---|
+|模型请求 |content_filter |输入或输出命中内容安全策略 |
+|模型请求 |too_many_images |单次请求的图片数量超过上限 |
+|模型请求 |context_window_exceeded |上下文窗口超出模型上限 |
+|模型请求 |request_too_large |请求体超过模型允许的上限 |
+|模型请求 |auth |模型鉴权失败 |
+|模型请求 |invalid_request |模型请求参数非法 |
+|模型请求 |model_timeout |模型请求超时 |
+|模型请求 |transport |模型传输层错误 |
+|模型请求 |output_limit |输出长度超过上限 |
+|模型请求 |stream_closed |模型响应流提前关闭 |
+|模型请求 |unsupported_content |内容类型不被模型支持 |
+|模型请求 |empty_response |模型返回空响应 |
+|模型请求 |invalid_response |模型返回非法响应 |
+|回合 |turn_timeout |回合执行超时 |
+|回合 |turn_lost |回合执行丢失 |
+|回合 |turn_idle_timeout |回合空闲超时 |
+|回合 |command_failed |命令执行失败 |
+|回合 |compaction_failed |上下文压缩失败 |
+|回合 |task_authorization_failed |任务授权失败 |
+|回合 |model_switch_failed |模型切换失败 |
+|回合 |model_switch_compaction_failed |模型切换时的压缩失败 |
+|回合 |state_persist_failed |状态持久化失败 |
+|线程 |fork_config_mismatch |分叉会话配置不匹配 |
+|线程 |interrupt_cleanup_incomplete |中断后的清理未完成 |
+|线程 |conversation_context_lost |会话上下文丢失 |
+|Sandbox |sandbox_error |沙箱执行错误 |
+|Sandbox |sandbox_outdated |沙箱版本过期 |
+|Sandbox |sandbox_create_failed |沙箱创建失败 |
+|Sandbox |sandbox_failed |沙箱运行失败 |
+|Sandbox |sandbox_deleted |沙箱已被删除 |
+|Sandbox |sandbox_not_ready_timeout |沙箱就绪超时 |
+|Sandbox |sandbox_unavailable |沙箱暂时不可用 |
+|Sandbox |sandbox_lost |沙箱丢失 |
+|Sandbox |sandbox_disk_full |沙箱磁盘空间已满 |
+|运行时 |runtime_startup_failed |运行时启动失败 |
+|运行时 |runtime_adoption_failed |运行时接管失败 |
+|运行时 |runtime_configuration_error |运行时配置错误 |
+|运行时 |runtime_protocol_error |运行时协议错误 |
+|运行时 |runtime_exited |运行时退出 |
+|运行时 |output_lost |输出丢失 |
+|容量 |shared_session_capacity_exceeded |共享实例同时运行的会话数达到上限 |
 
 <span id="d674f4be"></span>
 ## 公共错误码

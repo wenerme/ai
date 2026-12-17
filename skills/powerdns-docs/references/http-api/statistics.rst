@@ -4,7 +4,7 @@ Statistics
 Endpoints
 ---------
 
-.. openapi:: openapi/authoritative-api-openapi.yaml
+.. openapi:: openapi/authoritative.openapi.yaml
   :paths: /servers/{server_id}/statistics
   :examples:
 

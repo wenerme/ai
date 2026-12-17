@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # API Key 分类管理说明
 
 > 帮助您快速了解模型标准 API 与 GLM Coding Plan 套餐的 API Key 分类管理方式、新建 Key 的入口选择及历史 Key 的处理规则。

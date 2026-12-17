@@ -57,7 +57,11 @@ export function discoverRoutes(source: ProviderSource, index = ""): Route[] {
     }
     targets = [...index.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1].replaceAll("&amp;", "&"));
   }
+  return routesFromTargets(source, targets);
+}
 
+function routesFromTargets(source: ProviderSource, targets: readonly string[]): Route[] {
+  const indexUrl = new URL(source.discovery.path, source.origin);
   const routes = new Map<string, Route>();
   function add(url: URL, stripPrefix?: string, options: { path?: string; markdownAccept?: true } = {}) {
     if (url.protocol !== "https:" || (!options.path && url.origin !== source.origin) || url.username || url.password || url.search || url.hash) {
@@ -121,6 +125,7 @@ function hasResponses(operation: unknown): boolean {
 }
 
 const SPEC_PATH = /\.(?:json|ya?ml)$/i;
+const OPENAPI_PATH = /(?:^|\/)(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)?openapi\.(?:json|yaml)$/;
 
 function parseSpec(path: string, content: string) {
   return /\.json$/i.test(path) ? JSON.parse(content) : Bun.YAML.parse(content);
@@ -132,6 +137,11 @@ function stripDocIndex(content: string): string {
     "",
   );
 }
+
+const SEARCH_FRONTMATTER_ENDPOINTS = new Map([
+  ["https://docs.siliconflow.com", "https://docs.siliconflow.com/.well-known/search?q={query}"],
+  ["https://exa.ai", "https://exa.ai/docs/.well-known/search?q={query}"],
+]);
 
 export function parsePage(route: Route, mediaType: string, text: string): Page {
   const type = mediaType.split(";", 1)[0].trim().toLowerCase();
@@ -152,6 +162,9 @@ export function parsePage(route: Route, mediaType: string, text: string): Page {
     if (!openApiOk && !asyncApiOk) {
       throw new Error(`${route.url}: expected an OpenAPI or AsyncAPI spec with operations or channels`);
     }
+    if (openApiOk && !OPENAPI_PATH.test(route.path)) {
+      throw new Error(`${route.path}: an OpenAPI artifact must be named openapi.json, openapi.yaml, or <scope>.openapi.json|yaml`);
+    }
     return { ...route, title: String(spec.info?.title || route.path), content };
   }
 
@@ -160,18 +173,25 @@ export function parsePage(route: Route, mediaType: string, text: string): Page {
   }
   const origin = new URL(route.url).origin;
   content = stripDocIndex(content.trimStart());
+  if (origin === "https://elevenlabs.io") {
+    content = content.replace(/^> This is a page from the ElevenLabs documentation\. For an index of the documentation, fetch https:\/\/elevenlabs\.io\/docs\/llms\.txt\.[^\n]*\n\n+(?=# )/, "");
+  }
   if (origin === "https://docs.grok.com") {
     // The Markdown export puts the navigation section above its H1.
     content = content.replace(/^#### (?:Key Information|Release notes|Inference API)\n\n(?=# )/i, "");
   }
   const frontmatter = /^---\n([\s\S]*?)\n---\s*\n/.exec(content);
-  const prose = stripDocIndex((frontmatter ? content.slice(frontmatter[0].length) : content).trimStart());
-  if (frontmatter) {
-    // Keep publisher metadata, except Cloudflare AI Search's site-discovery prompt on SiliconFlow pages.
-    const searchOnly = origin === "https://docs.siliconflow.com"
-      && /^agent:\n  instructions: [^\n]+\n  endpoint: https:\/\/docs\.siliconflow\.com\/\.well-known\/search\?q=\{query\}\n  method: GET\n  documentation: https:\/\/developers\.cloudflare\.com\/ai-search\/how-to\/search-for-agents\/$/.test(frontmatter[1]);
-    content = (searchOnly ? "" : frontmatter[0]) + prose;
+  let prose = stripDocIndex((frontmatter ? content.slice(frontmatter[0].length) : content).trimStart());
+  if (origin === "https://exa.ai" || origin === "https://fal.ai") {
+    prose = prose.replace(/^> ## Agent Instructions\n(?:> [^\n]+\n)+\n+(?=#[ \t]+\S)/, "");
   }
+  if (frontmatter) {
+    // Drop only an exact, known Cloudflare AI Search metadata block.
+    const endpoint = SEARCH_FRONTMATTER_ENDPOINTS.get(origin);
+    const search = /^agent:\n  instructions: [^\n]+\n  endpoint: ([^\n]+)\n  method: GET\n  documentation: https:\/\/developers\.cloudflare\.com\/ai-search\/how-to\/search-for-agents\/$/.exec(frontmatter[1]);
+    const searchOnly = search && search[1] === endpoint;
+    content = (searchOnly ? "" : frontmatter[0]) + prose;
+  } else content = prose;
   const heading = /^#\s+([^\n]+)\n/.exec(prose);
   const title = heading?.[1] ?? frontmatter?.[1].match(/^title:[ \t]*([^\n]+)/m)?.[1]?.replace(/^["']|["']$/g, "");
   const body = prose.slice(heading?.[0].length ?? 0).trim();
@@ -231,6 +251,13 @@ function normalizeVercelModelCatalog(content: string): string {
 export function normalizePages(pages: readonly Page[], source?: ProviderSource): Page[] {
   const byUrl = new Map(pages.map(({ url, path }) => [linkKey(new URL(url)), path]));
   return pages.map((page) => {
+    if (page.url === "https://exa.ai/docs/team-management-spec.yaml" && page.path === "team-management.openapi.yaml") {
+      // Rewrite only the verified example placeholder. Double quotes allow shell expansion.
+      const content = page.content.replace(/(^|\s)((?:-H|--header)(?:[ \t]+|=))(["'])(x-api-key:[ \t]*)YOUR-SERVICE-KEY\3/gim,
+        (_match, leading: string, flag: string, _quote: string, header: string) => `${leading}${flag}"${header}\${EXA_SERVICE_KEY}"`);
+      if (content !== page.content) parseSpec(page.path, content);
+      return { ...page, content };
+    }
     if (!page.path.endsWith(".md")) return page;
     let fence: string | undefined;
     let inTable = false;
@@ -288,7 +315,8 @@ export function verifySpecOperations(source: ProviderSource, pages: readonly Pag
       const specRef = explicitSpec ?? source.defaultSpec;
       if (!specRef) continue; // Some providers inline the complete operation instead of referencing a file.
       // Mintlify spec paths are relative to the docs root (where llms.txt is served).
-      const spec = specs.get(new URL(specRef, indexUrl).href);
+      const publishedPath = source.specReferences && Object.hasOwn(source.specReferences, specRef) ? source.specReferences[specRef] : specRef;
+      const spec = specs.get(new URL(publishedPath, indexUrl).href);
       if (!hasResponses(spec?.paths?.[endpoint]?.[method.toLowerCase()])) {
         throw new Error(`${page.url}: missing ${method.toUpperCase()} ${endpoint} in ${specRef}`);
       }
@@ -514,9 +542,15 @@ function equalSnapshots(previous: Snapshot, next: Snapshot): boolean {
 }
 
 function assertBaseline(source: ProviderSource, baseline: Snapshot) {
-  const routes = discoverRoutes({ ...source, discovery: { ...source.discovery, kind: "curated" } });
   const index = baseline.get(INDEX);
-  if (baseline.size !== routes.length + 1 || !index) {
+  if (!index) throw new Error(`${source.skill}: no complete baseline for CI refresh`);
+  // Dynamic inventories are seeded from our generated index, not from a live
+  // discovery request. Re-apply host/prefix, count, required and spec constraints.
+  const routes = source.selected
+    ? discoverRoutes({ ...source, discovery: { ...source.discovery, kind: "curated" } })
+    : routesFromTargets(source, Array.from(index.matchAll(/^- \[.+\]\(([^)]+)\) · \[source\]\(<([^>]+)>\)/gm))
+      .filter(([, path]) => path.endsWith(".md")).map(([, , url]) => url));
+  if (baseline.size !== routes.length + 1) {
     throw new Error(`${source.skill}: no complete baseline for CI refresh`);
   }
   const pages = routes.map((route) => {
@@ -617,8 +651,9 @@ if (import.meta.main) {
   if (args.length === 1 && args[0] === "--ci-paths") {
     if (!ciSources.length) throw new Error("No providers configured for CI refresh");
     console.log(ciSources.map((source) => `skills/${source.skill}`).join("\n"));
-  } else if (args.length === 1 && args[0] === "--ci") {
-    const results = await refreshCISources(ciSources);
+  } else if (args.length === 1 && (args[0] === "--ci" || args[0] === "--ci-domestic")) {
+    const mode = args[0] === "--ci" ? true : "domestic";
+    const results = await refreshCISources(ciSources.filter((source) => source.refreshInCI === mode));
     let retained = 0;
     let failed = 0;
     for (const { skill, outcome } of results) {

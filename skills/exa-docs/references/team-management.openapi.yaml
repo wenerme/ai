@@ -1,0 +1,1360 @@
+openapi: 3.1.0
+info:
+  version: 1.0.0
+  title: Team Management API
+  description: API for managing API keys within teams. Provides CRUD operations for creating, listing, updating, and deleting API keys with team-based access controls. The API is enabled per team. Contact support@exa.ai to request access.
+servers:
+  - url: https://admin-api.exa.ai/team-management
+security:
+  - apikey: []
+paths:
+  /api-keys:
+    post:
+      operationId: create-api-key
+      summary: Create API key
+      description: >-
+        Creates a new API key for the authenticated team. Optionally specify a name, rate limit, and budget for the
+        API key. The response returns the new key in `secret`. Use `publicId` to refer to the key in later requests.
+      x-codeSamples:
+        - lang: bash
+          label: Create API key with name and rate limit
+          source: |
+            curl -X POST 'https://admin-api.exa.ai/team-management/api-keys' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}" \
+              -H 'Content-Type: application/json' \
+              -d '{
+                "name": "Production API Key",
+                "rateLimit": 1000
+              }'
+        - lang: python
+          label: Create API key with name and rate limit
+          source: |
+            import requests
+
+            headers = {
+                'x-api-key': 'YOUR-SERVICE-KEY',
+                'Content-Type': 'application/json'
+            }
+
+            data = {
+                'name': 'Production API Key',
+                'rateLimit': 1000
+            }
+
+            response = requests.post(
+                'https://admin-api.exa.ai/team-management/api-keys',
+                headers=headers,
+                json=data
+            )
+
+            print(response.json())
+        - lang: javascript
+          label: Create API key with name and rate limit
+          source: |
+            const response = await fetch('https://admin-api.exa.ai/team-management/api-keys', {
+              method: 'POST',
+              headers: {
+                'x-api-key': 'YOUR-SERVICE-KEY',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: 'Production API Key',
+                rateLimit: 1000
+              })
+            });
+
+            const result = await response.json();
+            console.log(result);
+        - lang: bash
+          label: Create API key without optional parameters
+          source: |
+            curl -X POST 'https://admin-api.exa.ai/team-management/api-keys' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}" \
+              -H 'Content-Type: application/json' \
+              -d '{}'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Optional name for the API key
+                  example: "Production API Key"
+                rateLimit:
+                  type: integer
+                  description: Optional rate limit for the API key (requests per second)
+                  example: 1000
+                budgetCents:
+                  type:
+                    - integer
+                    - "null"
+                  minimum: 0
+                  description: Optional spending budget for the API key in the team's current billing period, in cents. It resets when the next billing period starts. Set to null to remove the budget.
+                  example: 5000
+              additionalProperties: false
+      responses:
+        "200":
+          description: API key created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  apiKey:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        deprecated: true
+                        description: Same value as `secret`, kept for backward compatibility. Use `publicId` to identify the key.
+                      publicId:
+                        type: string
+                        description: Stable identifier of the API key. Use it in `/api-keys/{id}` paths. It does not change when the key is rotated.
+                        example: key_a1B2c3D4e5F6g7H8i9J0
+                      secret:
+                        type: string
+                        description: The API key. Send it in the `x-api-key` header of Exa API requests and keep it in your secrets manager.
+                      name:
+                        type: string
+                        description: Name of the API key
+                      rateLimit:
+                        type:
+                          - integer
+                          - "null"
+                        description: Rate limit in requests per second
+                      budgetCents:
+                        type:
+                          - integer
+                          - "null"
+                        description: Spending budget for the API key in the team's current billing period, in cents
+                      isOverBudget:
+                        type: boolean
+                        description: Whether the API key is currently over its budget
+                      teamId:
+                        type: string
+                        format: uuid
+                        description: ID of the team the API key belongs to.
+                      userId:
+                        type: string
+                        format: uuid
+                        description: User ID who created this key
+                      createdAt:
+                        type: string
+                        format: date-time
+                        description: When the key was created
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "400":
+          description: Bad Request - Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    examples:
+                      - "No user found for team"
+                      - "Rate limit cannot exceed team's limit of 500 QPS"
+                      - "Unexpected parameters: invalidParam. Allowed: name, rateLimit, budgetCents."
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+    get:
+      operationId: list-api-keys
+      summary: List API keys
+      description: Returns the authenticated team's API keys. Pass `api_key_id` to return a single key.
+      parameters:
+        - name: api_key_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Optional `publicId` of a single key to return. The key's current secret is also accepted for backward compatibility.
+      x-codeSamples:
+        - lang: bash
+          label: List all API keys
+          source: |
+            curl -X GET 'https://admin-api.exa.ai/team-management/api-keys' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}"
+        - lang: python
+          label: List all API keys
+          source: |
+            import requests
+
+            headers = {
+                'x-api-key': 'YOUR-SERVICE-KEY'
+            }
+
+            response = requests.get(
+                'https://admin-api.exa.ai/team-management/api-keys',
+                headers=headers
+            )
+
+            print(response.json())
+        - lang: javascript
+          label: List all API keys
+          source: |
+            const response = await fetch('https://admin-api.exa.ai/team-management/api-keys', {
+              method: 'GET',
+              headers: {
+                'x-api-key': 'YOUR-SERVICE-KEY'
+              }
+            });
+
+            const result = await response.json();
+            console.log(result);
+      responses:
+        "200":
+          description: List of API keys retrieved successfully
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    properties:
+                      apiKeys:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                              description: The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key.
+                            publicId:
+                              type: string
+                              description: Stable identifier of the API key. It does not change when the key is rotated.
+                            name:
+                              type: string
+                            rateLimit:
+                              type:
+                                - integer
+                                - "null"
+                              description: Rate limit in requests per second
+                            budgetCents:
+                              type:
+                                - integer
+                                - "null"
+                              description: Spending budget for the API key in the team's current billing period, in cents
+                            isOverBudget:
+                              type: boolean
+                              description: Whether the API key is currently over its budget
+                            teamId:
+                              type: string
+                              description: ID of the team the API key belongs to.
+                            teamName:
+                              type: string
+                              description: Name of the team the API key belongs to.
+                            previousSecretExpiresAt:
+                              type:
+                                - string
+                                - "null"
+                              format: date-time
+                              description: When the secret replaced by the last rotation stops working, or null if it no longer works.
+                  - type: object
+                    properties:
+                      apiKey:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                            description: The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key.
+                          publicId:
+                            type: string
+                            description: Stable identifier of the API key. It does not change when the key is rotated.
+                          name:
+                            type: string
+                          rateLimit:
+                            type:
+                              - integer
+                              - "null"
+                            description: Rate limit in requests per second
+                          budgetCents:
+                            type:
+                              - integer
+                              - "null"
+                            description: Spending budget for the API key in the team's current billing period, in cents
+                          isOverBudget:
+                            type: boolean
+                            description: Whether the API key is currently over its budget
+                          teamId:
+                            type: string
+                            format: uuid
+                            description: ID of the team the API key belongs to.
+                          teamName:
+                            type: string
+                            description: Name of the team the API key belongs to.
+                          createdAt:
+                            type: string
+                            format: date-time
+        "400":
+          description: Bad request - invalid API key ID format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Invalid API key ID format."
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "403":
+          description: Forbidden - insufficient permissions to access this API key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Insufficient permissions to access this API key"
+        "404":
+          description: Not found - API key or team not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    examples:
+                      - "API key not found"
+                      - "Team not found"
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+  /api-keys/{id}:
+    get:
+      operationId: get-api-key
+      summary: Get API key
+      description: Retrieves details of a specific API key by its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The key's `publicId`. The key's current secret is also accepted for backward compatibility.
+      x-codeSamples:
+        - lang: bash
+          label: Get a specific API key
+          source: |
+            curl -X GET 'https://admin-api.exa.ai/team-management/api-keys/{id}' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}"
+      responses:
+        "200":
+          description: API key retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  apiKey:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key.
+                      publicId:
+                        type: string
+                        description: Stable identifier of the API key. It does not change when the key is rotated.
+                      name:
+                        type: string
+                      rateLimit:
+                        type:
+                          - integer
+                          - "null"
+                        description: Rate limit in requests per second
+                      budgetCents:
+                        type:
+                          - integer
+                          - "null"
+                        description: Spending budget for the API key in the team's current billing period, in cents
+                      isOverBudget:
+                        type: boolean
+                        description: Whether the API key is currently over its budget
+                      teamId:
+                        type: string
+                        format: uuid
+                        description: ID of the team the API key belongs to.
+                      teamName:
+                        type: string
+                        description: Name of the team the API key belongs to.
+                      createdAt:
+                        type: string
+                        format: date-time
+                      previousSecretExpiresAt:
+                        type:
+                          - string
+                          - "null"
+                        format: date-time
+                        description: When the secret replaced by the last rotation stops working, or null if it no longer works.
+        "400":
+          description: Bad request - invalid API key ID format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Invalid API key ID format."
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "404":
+          description: Not found - API key does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "API key not found"
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+    put:
+      operationId: update-api-key
+      summary: Update API key
+      description: Updates an existing API key's name and/or rate limit. Only API keys belonging to the authenticated team can be updated.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The `publicId` of the key to update. The key's current secret is also accepted for backward compatibility.
+      x-codeSamples:
+        - lang: bash
+          label: Update API key name and rate limit
+          source: |
+            curl -X PUT 'https://admin-api.exa.ai/team-management/api-keys/{id}' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}" \
+              -H 'Content-Type: application/json' \
+              -d '{
+                "name": "Updated Production Key",
+                "rateLimit": 2000
+              }'
+        - lang: python
+          label: Update API key name and rate limit
+          source: |
+            import requests
+
+            headers = {
+                'x-api-key': 'YOUR-SERVICE-KEY',
+                'Content-Type': 'application/json'
+            }
+
+            data = {
+                'name': 'Updated Production Key',
+                'rateLimit': 2000
+            }
+
+            response = requests.put(
+                'https://admin-api.exa.ai/team-management/api-keys/{id}',
+                headers=headers,
+                json=data
+            )
+
+            print(response.json())
+        - lang: javascript
+          label: Update API key name and rate limit
+          source: |
+            const response = await fetch('https://admin-api.exa.ai/team-management/api-keys/{id}', {
+              method: 'PUT',
+              headers: {
+                'x-api-key': 'YOUR-SERVICE-KEY',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: 'Updated Production Key',
+                rateLimit: 2000
+              })
+            });
+
+            const result = await response.json();
+            console.log(result);
+        - lang: bash
+          label: Update only the name
+          source: |
+            curl -X PUT 'https://admin-api.exa.ai/team-management/api-keys/{id}' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}" \
+              -H 'Content-Type: application/json' \
+              -d '{
+                "name": "New Name Only"
+              }'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Optional new name for the API key
+                  example: "Updated Production Key"
+                rateLimit:
+                  type: integer
+                  description: Optional new rate limit for the API key (requests per second)
+                  example: 2000
+                budgetCents:
+                  type:
+                    - integer
+                    - "null"
+                  minimum: 0
+                  description: Optional new spending budget for the API key in the team's current billing period, in cents. It resets when the next billing period starts. Set to null to remove the budget.
+                  example: 5000
+              additionalProperties: false
+      responses:
+        "200":
+          description: API key updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  apiKey:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key.
+                      publicId:
+                        type: string
+                        description: Stable identifier of the API key. It does not change when the key is rotated.
+                      name:
+                        type: string
+                      rateLimit:
+                        type:
+                          - integer
+                          - "null"
+                        description: Rate limit in requests per second
+                      budgetCents:
+                        type:
+                          - integer
+                          - "null"
+                        description: Spending budget for the API key in the team's current billing period, in cents
+                      isOverBudget:
+                        type: boolean
+                        description: Whether the API key is currently over its budget
+                      teamId:
+                        type: string
+                        format: uuid
+                        description: ID of the team the API key belongs to.
+                      userId:
+                        type: string
+                        format: uuid
+                      createdAt:
+                        type: string
+                        format: date-time
+                      updatedAt:
+                        type: string
+                        format: date-time
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "403":
+          description: Forbidden - API key belongs to a different team
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "You do not have permission to access this API key"
+        "404":
+          description: Not Found - API key does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "API key not found"
+        "400":
+          description: Bad Request - Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    examples:
+                      - "api_key_id is required"
+                      - "Invalid API key ID format."
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+    delete:
+      operationId: delete-api-key
+      summary: Delete API key
+      description: Deletes an API key. Only API keys belonging to the authenticated team can be deleted.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The `publicId` of the key to delete. The key's current secret is also accepted for backward compatibility.
+      x-codeSamples:
+        - lang: bash
+          label: Delete an API key
+          source: |
+            curl -X DELETE 'https://admin-api.exa.ai/team-management/api-keys/{id}' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}"
+        - lang: python
+          label: Delete an API key
+          source: |
+            import requests
+
+            headers = {
+                'x-api-key': 'YOUR-SERVICE-KEY',
+                'Content-Type': 'application/json'
+            }
+
+            response = requests.delete(
+                'https://admin-api.exa.ai/team-management/api-keys/{id}',
+                headers=headers
+            )
+
+            print(response.json())
+        - lang: javascript
+          label: Delete an API key
+          source: |
+            const response = await fetch('https://admin-api.exa.ai/team-management/api-keys/{id}', {
+              method: 'DELETE',
+              headers: {
+                'x-api-key': 'YOUR-SERVICE-KEY'
+              }
+            });
+
+            const result = await response.json();
+            console.log(result);
+      responses:
+        "200":
+          description: API key deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "403":
+          description: Forbidden - API key belongs to a different team
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "You do not have permission to access this API key"
+        "404":
+          description: Not Found - API key does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "API key not found"
+        "400":
+          description: Bad Request - Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    examples:
+                      - "api_key_id is required"
+                      - "Invalid API key ID format."
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+  /api-keys/{id}/rotate:
+    post:
+      operationId: rotate-api-key
+      summary: Rotate API key
+      description: >-
+        Replaces an API key's secret and returns the new one. The key keeps its `publicId`, name, rate limit, budget,
+        and usage history. The old secret keeps working for `gracePeriodSeconds` (0 revokes it immediately), so the new
+        secret can be rolled out before the old one stops working. A key has at most one previous secret: while it is
+        still in its grace period, rotation returns 409 unless `force` is true.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >-
+            The key's `publicId`. The key's current secret, or a previous secret still in its grace period, is also
+            accepted for backward compatibility.
+      x-codeSamples:
+        - lang: bash
+          label: Rotate with a one-day grace period
+          source: |
+            curl -X POST 'https://admin-api.exa.ai/team-management/api-keys/{id}/rotate' \
+              -H "x-api-key: $EXA_SERVICE_KEY" \
+              -H 'Content-Type: application/json' \
+              -d '{
+                "gracePeriodSeconds": 86400
+              }'
+        - lang: python
+          label: Rotate with a one-day grace period
+          source: |
+            import os
+
+            import requests
+
+            response = requests.post(
+                'https://admin-api.exa.ai/team-management/api-keys/{id}/rotate',
+                headers={'x-api-key': os.environ['EXA_SERVICE_KEY']},
+                json={'gracePeriodSeconds': 86400}
+            )
+            response.raise_for_status()
+
+            new_secret = response.json()['apiKey']['secret']
+        - lang: javascript
+          label: Rotate with a one-day grace period
+          source: |
+            const response = await fetch('https://admin-api.exa.ai/team-management/api-keys/{id}/rotate', {
+              method: 'POST',
+              headers: {
+                'x-api-key': process.env.EXA_SERVICE_KEY,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ gracePeriodSeconds: 86400 })
+            });
+
+            const { apiKey } = await response.json();
+            const newSecret = apiKey.secret;
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - gracePeriodSeconds
+              properties:
+                gracePeriodSeconds:
+                  type: integer
+                  minimum: 0
+                  maximum: 7776000
+                  description: How long the old secret keeps working, in seconds (at most 90 days). 0 revokes it immediately.
+                  example: 86400
+                force:
+                  type: boolean
+                  default: false
+                  description: >-
+                    Rotate even if the secret replaced by an earlier rotation is still in its grace period. That
+                    secret stops working immediately.
+              additionalProperties: false
+      responses:
+        "200":
+          description: API key rotated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  apiKey:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        deprecated: true
+                        description: Same value as `secret`, kept for backward compatibility. Use `publicId` to identify the key.
+                      publicId:
+                        type: string
+                        description: Stable identifier of the API key, unchanged by rotation.
+                      secret:
+                        type: string
+                        description: The new API key. Send it in the `x-api-key` header of Exa API requests and keep it in your secrets manager.
+                      name:
+                        type: string
+                      rateLimit:
+                        type:
+                          - integer
+                          - "null"
+                        description: Rate limit in requests per second
+                      budgetCents:
+                        type:
+                          - integer
+                          - "null"
+                        description: Spending budget for the API key, in cents
+                      isOverBudget:
+                        type: boolean
+                        description: Whether the API key is currently over its budget
+                      teamId:
+                        type: string
+                        description: ID of the team the API key belongs to.
+                      createdAt:
+                        type: string
+                        format: date-time
+                      previousSecretExpiresAt:
+                        type:
+                          - string
+                          - "null"
+                        format: date-time
+                        description: When the old secret stops working, or null if it was revoked immediately.
+              example:
+                apiKey:
+                  id: "00000000-0000-4000-8000-000000000000"
+                  publicId: "key_a1B2c3D4e5F6g7H8i9J0"
+                  secret: "00000000-0000-4000-8000-000000000000"
+                  name: "Production API Key"
+                  rateLimit: 1000
+                  budgetCents: null
+                  isOverBudget: false
+                  teamId: "cmdz0ppkp0001x7ec2yh4ph46"
+                  createdAt: "2026-01-01T00:00:00.000Z"
+                  previousSecretExpiresAt: "2026-10-06T12:00:00.000Z"
+        "400":
+          description: Bad Request - Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    examples:
+                      - "Invalid API key ID format."
+                      - "gracePeriodSeconds: Invalid input: expected number, received undefined"
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "403":
+          description: Forbidden - the key is managed by an integration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "This key is managed by an integration and cannot be rotated"
+        "404":
+          description: Not Found - API key does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "API key not found"
+        "409":
+          description: >-
+            Conflict - the secret replaced by an earlier rotation is still in its grace period
+            (`previous_secret_active`), or another rotation of the same key finished first (`rotation_conflict`). Nothing
+            was changed.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  code:
+                    type: string
+                    enum:
+                      - previous_secret_active
+                      - rotation_conflict
+                  previousSecretExpiresAt:
+                    type: string
+                    format: date-time
+                    description: When the previous secret stops working. Present with `previous_secret_active`.
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+  /api-keys/{id}/revoke-previous:
+    post:
+      operationId: revoke-previous-api-key-secret
+      summary: Revoke previous API key secret
+      description: >-
+        Ends a rotation's grace period early. The secret replaced by the last rotation stops working now; the current
+        secret is unaffected. Responds with `revoked` set to false when there is no previous secret in its grace period.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The key's `publicId`. The key's current secret is also accepted for backward compatibility.
+      x-codeSamples:
+        - lang: bash
+          label: Revoke the previous secret
+          source: |
+            curl -X POST 'https://admin-api.exa.ai/team-management/api-keys/{id}/revoke-previous' \
+              -H "x-api-key: $EXA_SERVICE_KEY"
+      responses:
+        "200":
+          description: Previous secret revoked, or there was none to revoke
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  apiKey:
+                    type: object
+                    properties:
+                      publicId:
+                        type: string
+                      previousSecretExpiresAt:
+                        type: "null"
+                  revoked:
+                    type: boolean
+                    description: Whether a previous secret was revoked by this request.
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "403":
+          description: Forbidden - the key is managed by an integration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "This key is managed by an integration and cannot be rotated"
+        "404":
+          description: Not Found - API key does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "API key not found"
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+  /api-keys/{id}/usage:
+    get:
+      operationId: get-api-key-usage
+      summary: Get API key usage
+      description: Returns an API key's cost over a time period, in total and by price.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The key's `publicId`. The key's current secret is also accepted for backward compatibility.
+        - name: start_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: Start date for the usage period (ISO 8601 format). Defaults to 30 days ago. Must be within the last 6 months (180 days).
+          example: "2025-01-01T00:00:00Z"
+        - name: end_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+          description: End date for the usage period (ISO 8601 format). Defaults to current time.
+          example: "2025-01-31T23:59:59Z"
+        - name: group_by
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [hour, day, month]
+          description: Has no effect on the response.
+          example: "day"
+      x-codeSamples:
+        - lang: bash
+          label: Get usage for the last 30 days (default)
+          source: |
+            curl -X GET 'https://admin-api.exa.ai/team-management/api-keys/{id}/usage' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}"
+        - lang: bash
+          label: Get usage for a specific date range
+          source: |
+            curl -X GET 'https://admin-api.exa.ai/team-management/api-keys/{id}/usage?start_date=2025-01-01&end_date=2025-01-31' \
+              -H "x-api-key: ${EXA_SERVICE_KEY}"
+        - lang: python
+          label: Get usage for a specific date range
+          source: |
+            import requests
+            from datetime import datetime, timedelta
+
+            headers = {
+                'x-api-key': 'YOUR-SERVICE-KEY'
+            }
+
+            params = {
+                'start_date': '2025-01-01T00:00:00Z',
+                'end_date': '2025-01-31T23:59:59Z'
+            }
+
+            response = requests.get(
+                'https://admin-api.exa.ai/team-management/api-keys/{id}/usage',
+                headers=headers,
+                params=params
+            )
+
+            print(response.json())
+        - lang: javascript
+          label: Get usage for a specific date range
+          source: |
+            const params = new URLSearchParams({
+              start_date: '2025-01-01T00:00:00Z',
+              end_date: '2025-01-31T23:59:59Z'
+            });
+
+            const response = await fetch(
+              `https://admin-api.exa.ai/team-management/api-keys/{id}/usage?${params}`,
+              {
+                method: 'GET',
+                headers: {
+                  'x-api-key': 'YOUR-SERVICE-KEY'
+                }
+              }
+            );
+
+            const result = await response.json();
+            console.log(result);
+      responses:
+        "200":
+          description: Usage data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: The key's `publicId`, its stable identifier.
+                  api_key_id:
+                    type: string
+                    format: uuid
+                    description: The API key's secret, kept for backward compatibility. Despite the field name it is not an identifier; use `id` to identify the key.
+                  api_key_name:
+                    type:
+                      - string
+                      - "null"
+                    description: The name of the API key
+                  team_id:
+                    type: string
+                    format: uuid
+                    description: ID of the team the API key belongs to.
+                  team_name:
+                    type: string
+                    description: Name of the team the API key belongs to.
+                  period:
+                    type: object
+                    properties:
+                      start:
+                        type: string
+                        format: date-time
+                        description: Start of the usage period
+                      end:
+                        type: string
+                        format: date-time
+                        description: End of the usage period
+                  total_cost_usd:
+                    type: number
+                    description: Total cost in USD for the period
+                    example: 45.67
+                  cost_breakdown:
+                    type: array
+                    description: Breakdown of costs by price type
+                    items:
+                      type: object
+                      properties:
+                        price_id:
+                          type: string
+                          description: Unique identifier for the price
+                        price_name:
+                          type: string
+                          description: Name of the price (e.g., "Neural Search", "Content Retrieval")
+                        quantity:
+                          type: number
+                          description: Total quantity consumed
+                        amount_usd:
+                          type: number
+                          description: Cost in USD for this price type
+                  metadata:
+                    type: object
+                    properties:
+                      generated_at:
+                        type: string
+                        format: date-time
+                        description: When this report was generated
+              example:
+                id: "key_abc123def456"
+                api_key_id: "550e8400-e29b-41d4-a716-446655440000"
+                api_key_name: "Production API Key"
+                team_id: "660e8400-e29b-41d4-a716-446655440000"
+                team_name: "Research"
+                period:
+                  start: "2025-01-01T00:00:00Z"
+                  end: "2025-01-31T23:59:59Z"
+                total_cost_usd: 45.67
+                cost_breakdown:
+                  - price_id: "price_neural_search"
+                    price_name: "Neural Search"
+                    quantity: 1000
+                    amount_usd: 30.00
+                  - price_id: "price_content_retrieval"
+                    price_name: "Content Retrieval"
+                    quantity: 500
+                    amount_usd: 15.67
+                metadata:
+                  generated_at: "2025-02-01T10:30:00Z"
+        "400":
+          description: Bad Request - Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    examples:
+                      - "Invalid API key ID format."
+                      - "Invalid date format. Use ISO 8601 format (YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss)"
+                      - "start_date must be before end_date"
+                      - "Date range too far in the past. start_date must be within the last 6 months."
+                      - "Invalid group_by parameter. Must be one of: hour, day, month"
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "404":
+          description: Not Found - API key does not exist
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "API key not found"
+        "500":
+          description: Internal Server Error - Failed to fetch usage data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Failed to fetch usage data. Please try again later."
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+  /credits:
+    get:
+      operationId: get-team-credits
+      summary: Get team credits
+      description: Returns the team's remaining prepaid credit balance in USD and the credits that expire. The balance can lag recent usage by up to 5 minutes.
+      x-codeSamples:
+        - lang: bash
+          label: Get the team's credit balance
+          source: |
+            curl -X GET 'https://admin-api.exa.ai/team-management/credits' \
+              -H "x-api-key: $EXA_SERVICE_KEY"
+        - lang: python
+          label: Get the team's credit balance
+          source: |
+            import os
+            import requests
+
+            response = requests.get(
+                "https://admin-api.exa.ai/team-management/credits",
+                headers={"x-api-key": os.environ["EXA_SERVICE_KEY"]},
+            )
+            print(response.json()["credits_usd"])
+      responses:
+        "200":
+          description: The team's credit balance
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  credits_usd:
+                    type: number
+                    description: Remaining prepaid credits in USD, including granted credits. For a team billed through its organization's billing team, the billing team's credits. Requests are refused once it reaches 0 unless overage is enabled for the team.
+                  expiring_credits:
+                    type: array
+                    description: Credits with an expiry date, soonest first. Usage draws from the soonest-expiring credits first.
+                    items:
+                      type: object
+                      properties:
+                        amount_usd:
+                          type: number
+                          description: Credits left in USD that expire at `expires_at`.
+                        expires_at:
+                          type: string
+                          format: date-time
+                          description: When these credits expire.
+                  metadata:
+                    type: object
+                    properties:
+                      generated_at:
+                        type: string
+                        format: date-time
+                        description: When this response was generated. The balance in it can be up to 5 minutes older.
+              example:
+                credits_usd: 412.37
+                expiring_credits:
+                  - amount_usd: 20.00
+                    expires_at: "2026-12-01T00:00:00Z"
+                metadata:
+                  generated_at: "2026-11-04T19:00:00Z"
+        "401":
+          description: Unauthorized - Invalid or missing service key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Unauthorized"
+        "404":
+          description: Not Found - The team has no billing account
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "No billing account found for this team."
+        "429":
+          description: Too Many Requests - Retry after the number of seconds in the `Retry-After` header
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+        "500":
+          description: Internal Server Error - Failed to fetch the credit balance
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Failed to fetch credit balance. Please try again later."
+      tags:
+        - Team Management
+      security:
+        - apikey: []
+
+components:
+  securitySchemes:
+    apikey:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: Service API key for team authentication

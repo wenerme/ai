@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Agent Skills
 
 Skill 将领域工作流程、模板和脚本打包给云端 Agent。Agent 先读名称与描述，再按任务读取正文和配套资料，不必每次把整套方法塞进 system prompt。

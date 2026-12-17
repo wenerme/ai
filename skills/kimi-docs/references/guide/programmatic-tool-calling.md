@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 通过代码编排工具调用
 
 > 在客户端定义代码执行工具，让模型生成 Python 代码在隔离容器中批量调用函数并汇总结果，减少多轮工具调用的往返次数与上下文长度。

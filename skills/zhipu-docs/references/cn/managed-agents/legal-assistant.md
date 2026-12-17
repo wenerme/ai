@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 法律助理
 
 法律助理可以协助法务审阅合同修订稿，找出哪些变化影响履约，把两版原句和待确认事项整理成可编辑的 Word 工作稿。审阅人据此回到原件核对，并把需要补材料的问题交给业务方。

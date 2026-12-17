@@ -4,8 +4,6 @@
 
 
 
-
-
 <Tabs>
   <Tab title="华北2（北京）">
     HTTP 请求地址：
@@ -580,7 +578,7 @@
 
         temperature越高，生成的文本更多样，反之，生成的文本更确定。
 
-        取值范围： \[0, 2)
+        取值范围：`[0.0, 2.0)`。glm-5.4 支持传入 `0`。
 
         <Accordion title="temperature默认值">
           - `qwen4-max`、`qwen4-35b-a3b`：思考模式为 `1.0`，非思考模式为 `0.7`。
@@ -782,6 +780,8 @@
         可选值：
 
         - `max`：最大力度推理
+
+        glm-5.4 的可选值为 `low`、`high` 和 `max`。
 
         <strong>glm-5.3、ZHIPU/GLM-5.4、ZHIPU/GLM-5.3、ZHIPU/GLM-5.3-Flash、ZHIPU/GLM-5.3-FlashX 与 kimi-k3（阿里云直供）模型：默认值为</strong>`max`
 
@@ -1285,9 +1285,11 @@
           - `max`: 采用更全面的搜索策略，可调用多源搜索引擎，以获取更详尽的搜索结果，但响应时间可能更长。
           - `agent`：可多次调用联网搜索工具与大模型，实现多轮信息检索与内容整合。
 
-            > 该策略仅适用于qwen3.7-max、qwen3.7-max-2026-05-20、qwen3.5-plus、qwen3.5-plus-2026-02-15、qwen3.5-flash与qwen3.5-flash-2026-02-23的思考模式（仅支持流式）的非思考模式。
+            > 对于 qwen3.7-max、qwen3.7-max-2026-05-20、qwen3.5-plus、qwen3.5-plus-2026-02-15、qwen3.5-flash 和 qwen3.5-flash-2026-02-23，该策略仅适用于非思考模式（仅支持流式输出）。
 
             > 启用该策略时，仅支持<strong>返回搜索来源</strong>（`enable_source: true`），其他联网搜索功能不可用。
+
+          deepseek-v4.1-flash-1017：`turbo`、`max`、`agent` 或 `agent_max`（[联网搜索](/zh/model-studio/web-search)）。
 
           <strong>enable\_search\_extension</strong> `boolean`（可选）默认值为`false`
 

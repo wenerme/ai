@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 评测与自迭代
 
 进入 **控制台 Managed Agents → 评测与自迭代**，在固定的 Agent 版本、评测集和评分标准上运行测试，查看整体得分、通过率、各维度评分和逐条数据结果；从低分数据和评分依据中定位问题，按选定策略优化 System Prompt 或 Skills，并用同一批数据比较迭代前后的表现。适合发布前验收、线上问题回归，以及 System Prompt / Skills 优化。只想排查一次运行时，先看[会话调试](session-debugging.md)。

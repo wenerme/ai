@@ -363,8 +363,9 @@
 * `high`：深度分析，处理复杂问题。
 * `xhigh`：更高程度思考。
 * `max`：最高程度思考，适配高难度推理任务。
+* `ultra`：映射为模型支持的最高思考档位。
 
-> **注意：说明**
+> **说明**
 >
 > 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
 
@@ -380,10 +381,14 @@
 模型遇到 `stop_sequences` 字段指定的字符串时将停止继续生成，该字符串本身不会输出。
 
 * 默认最多支持 `4` 个停止序列。
+* `doubao-seed-2-2-turbo-261215` 和 `coze-2-2-turbo-261215` 最多支持 `64` 个停止序列。
 * DeepSeek V4 系列模型最多支持 `16` 个停止序列。
 * Kimi 系列模型最多支持 `5` 个停止序列。
-* DeepSeek V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop_sequences` 参数。
-* 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop_sequences` 参数。
+
+> **说明**
+>
+> * DeepSeek V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop_sequences` 参数。
+> * 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop_sequences` 参数。
 
 示例：`["你好", "天气"]`。
 
@@ -562,7 +567,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages/count_tokens \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "system": "You are a scientist.",
     "messages": [
       {

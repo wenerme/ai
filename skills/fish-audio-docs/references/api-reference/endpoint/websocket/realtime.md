@@ -1,0 +1,899 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.fish.audio/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+# Fish Realtime
+
+> Realtime1-Mini: a full-duplex speech-to-speech voice agent over one WebSocket, using the OpenAI Realtime API (GA) event protocol.
+
+**Fish Realtime** runs **Realtime1-Mini**, a speech-to-speech voice agent, over a single WebSocket. You stream the caller's audio in. The agent listens, decides when the caller has finished, answers in a Fish Audio voice, and calls the function tools you define. Your code runs the tools and sends back their results.
+
+* The model hears the caller's audio directly. There is no speech-to-text step between the caller and the model.
+* The model decides when to speak: when the caller has finished, when they interrupt, and which sounds (such as "mm-hm" while the agent talks) are not an interruption.
+* The protocol is the OpenAI Realtime API protocol with the GA event names. Client code written for it needs few changes; see [Differences from OpenAI Realtime](#differences-from-openai-realtime).
+
+To see how Realtime1-Mini compares with other speech-to-speech models, the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/) has its independent benchmark results, where it is the only open-weight model on the Artificial Analysis Speech to Speech chart, and example calls you can try in Agent Builder.
+
+> [!NOTE]
+>
+> This is a different endpoint from the [Duplex API](https://docs.fish.audio/features/duplex-api.md)
+> (`/v1/duplex/converse`), where you bring your own language model, and from the
+> [OpenAI-compatible Realtime
+> endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol.md) (`/compat/v1/realtime`),
+> which offers text to speech and transcription without an agent or turn
+> detection.
+
+## Before you start
+
+* A [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key.md) and API credit. A Scoped key needs the `realtime:write` scope; a Classic key includes it. See [API Key Types, Scopes, and Spend Limits](../../../developer-guide/getting-started/api-keys-and-scopes.md).
+* Connect from your server. Don't ship your API key in a browser, mobile, or desktop app.
+
+## Connect
+
+```text theme={null}
+GET wss://api.fish.audio/v1/realtime?model=realtime-1-mini
+Authorization: Bearer <API key>
+```
+
+The path also works with a trailing slash (`/v1/realtime/`). You don't need an `OpenAI-Beta` header: the endpoint uses the GA event names.
+
+One connection is one conversation. Closing the socket ends the conversation; a new connection starts with an empty history. Each open connection holds one slot of your [concurrency limit](../../../developer-guide/models-pricing/pricing-and-rate-limits.md#concurrent-request-limits) until it closes.
+
+If the gateway refuses the connection, it answers the upgrade request with an HTTP error:
+
+| Status | Meaning |
+| - | - |
+| 400 | The request is malformed: for example, the `model` header and `?model=` disagree (`x-fish-error-code: conflicting_model`), or the `model` value is invalid (`invalid_model_parameter`). |
+| 401 | The API key is missing or invalid. |
+| 402 | Not enough API credit, or the API key reached its spend limit. |
+| 403 | The Scoped API key doesn't have the `realtime:write` scope (`x-fish-error-code: insufficient_scope`). |
+| 429 | Your team is at its concurrency limit. |
+| 503 | The service is temporarily unavailable. Retry later with backoff, and honor `Retry-After` when present. |
+
+After the upgrade, the server sends `session.created`. If no session can start, it sends an `error` event instead (`no_free_session` or `atd_unavailable`, see [Errors](#errors)) and closes the connection.
+
+A session can also end with one of these WebSocket close codes:
+
+* `1012`: the service is restarting. Reconnect to start a new conversation.
+* `4002`: the API key reached its USD spend limit during the session.
+* `4008`: the session was opened with an ephemeral `ek-fish-` token and reached the token's `max_session_duration_seconds`. See [Ephemeral tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens.md).
+
+## Pricing
+
+Realtime1-Mini costs \$1.20 per session hour (\$0.00033333 per second).
+
+* A session is billed from `session.created` until the connection closes, including silence, rounded up to the next whole second once per session.
+* A connection that ends before `session.created` is not billed.
+
+## Quickstart
+
+This example plays the caller from a WAV file: it streams the recording in real time, prints what the agent says, answers the agent's tool call, and saves the agent's speech to `reply.wav`. Record a question such as "Where is my order 12345?" as a mono, 16-bit PCM WAV file at any sample rate.
+
+The Python example needs Python 3.11 or later and `websockets` 13 or later (`pip install websockets`). The Node.js example needs Node.js 20 or later and `ws` 8 (`npm install ws`).
+
+```python Python theme={null}
+import asyncio
+import base64
+import json
+import os
+import sys
+import wave
+
+from websockets.asyncio.client import connect
+
+URL = "wss://api.fish.audio/v1/realtime?model=realtime-1-mini"
+OUTPUT_RATE = 24000  # the agent's audio: 16-bit PCM, mono, 24 kHz
+CHUNK_S = 0.02  # send the caller's audio in 20 ms chunks
+
+TOOLS = [
+    {
+        "type": "function",
+        "name": "get_order_status",
+        "description": "Look up the shipping status of an order.",
+        "parameters": {
+            "type": "object",
+            "properties": {"order_number": {"type": "string"}},
+            "required": ["order_number"],
+        },
+    }
+]
+
+
+def get_order_status(order_number):
+    # Replace with a lookup in your own system. Run slow I/O with await or
+    # asyncio.to_thread, so it doesn't block the event loop and stop the audio.
+    return {"order_number": order_number, "status": "shipped", "eta": "Friday"}
+
+
+async def stream_audio(ws, pcm, rate):
+    """Send the caller's audio in real time, then keep the line open with silence."""
+    chunk = int(rate * CHUNK_S) * 2  # bytes per chunk (2 bytes per sample)
+    loop = asyncio.get_running_loop()
+    start = loop.time()
+    n = 0
+    while True:
+        data = pcm[n * chunk : (n + 1) * chunk] or bytes(chunk)
+        await ws.send(
+            json.dumps(
+                {
+                    "type": "input_audio_buffer.append",
+                    "audio": base64.b64encode(data).decode(),
+                }
+            )
+        )
+        n += 1
+        await asyncio.sleep(max(0.0, start + n * CHUNK_S - loop.time()))
+
+
+async def handle_events(ws, reply):
+    async for message in ws:
+        event = json.loads(message)
+        kind = event["type"]
+        if kind == "input_audio_buffer.speech_started":
+            # The caller started talking. A live client stops its playback here.
+            print("\n[caller speaking]")
+        elif kind == "response.output_audio.delta":
+            reply.writeframes(base64.b64decode(event["delta"]))
+        elif kind == "response.output_audio_transcript.delta":
+            print(event["delta"], end="", flush=True)
+        elif kind == "response.function_call_arguments.done":
+            args = json.loads(event["arguments"] or "{}")
+            result = get_order_status(args.get("order_number", ""))
+            await ws.send(
+                json.dumps(
+                    {
+                        "type": "conversation.item.create",
+                        "item": {
+                            "type": "function_call_output",
+                            "call_id": event["call_id"],
+                            "output": json.dumps(result),
+                        },
+                    }
+                )
+            )
+        elif kind == "response.done":
+            response = event["response"]
+            print(f"\n[response {response['status']}, usage {response['usage']}]")
+            calls = [i for i in response["output"] if i["type"] == "function_call"]
+            if response["status"] == "completed" and not calls:
+                return  # the agent finished its answer
+        elif kind == "error":
+            print(f"\n[error {event['error']['code']}] {event['error']['message']}")
+    sys.exit("The session closed before the agent finished its answer.")
+
+
+async def main(path):
+    with wave.open(path, "rb") as wav:
+        if wav.getnchannels() != 1 or wav.getsampwidth() != 2:
+            sys.exit("Use a mono, 16-bit PCM WAV file.")
+        input_rate = wav.getframerate()
+        pcm = wav.readframes(wav.getnframes())
+
+    headers = {"Authorization": f"Bearer {os.environ['FISH_API_KEY']}"}
+    async with connect(URL, additional_headers=headers) as ws:
+        await ws.send(
+            json.dumps(
+                {
+                    "type": "session.update",
+                    "session": {
+                        "type": "realtime",
+                        "instructions": (
+                            "You are a support agent for an online store. "
+                            "Keep your replies short."
+                        ),
+                        "tools": TOOLS,
+                        "audio": {
+                            "input": {
+                                "format": {"type": "audio/pcm", "rate": input_rate}
+                            },
+                            "output": {
+                                "format": {"type": "audio/pcm", "rate": OUTPUT_RATE}
+                            },
+                        },
+                    },
+                }
+            )
+        )
+        sender = asyncio.create_task(stream_audio(ws, pcm, input_rate))
+        try:
+            with wave.open("reply.wav", "wb") as reply:
+                reply.setnchannels(1)
+                reply.setsampwidth(2)
+                reply.setframerate(OUTPUT_RATE)
+                async with asyncio.timeout(60):
+                    await handle_events(ws, reply)
+        finally:
+            sender.cancel()
+
+
+asyncio.run(main(sys.argv[1]))
+```
+
+```javascript Node.js theme={null}
+import { readFileSync, writeFileSync } from "node:fs";
+import WebSocket from "ws";
+
+const URL = "wss://api.fish.audio/v1/realtime?model=realtime-1-mini";
+const OUTPUT_RATE = 24000; // the agent's audio: 16-bit PCM, mono, 24 kHz
+const CHUNK_S = 0.02; // send the caller's audio in 20 ms chunks
+
+const tools = [
+  {
+    type: "function",
+    name: "get_order_status",
+    description: "Look up the shipping status of an order.",
+    parameters: {
+      type: "object",
+      properties: { order_number: { type: "string" } },
+      required: ["order_number"],
+    },
+  },
+];
+
+function getOrderStatus(orderNumber) {
+  // Replace with a lookup in your own system. Use asynchronous I/O, so a slow
+  // lookup doesn't block the timer that sends the audio.
+  return { order_number: orderNumber, status: "shipped", eta: "Friday" };
+}
+
+// Reads a mono, 16-bit PCM WAV file.
+function readWav(path) {
+  const buf = readFileSync(path);
+  let format;
+  for (let at = 12; at + 8 <= buf.length; ) {
+    const id = buf.toString("ascii", at, at + 4);
+    const size = buf.readUInt32LE(at + 4);
+    if (id === "fmt ") {
+      format = {
+        channels: buf.readUInt16LE(at + 10),
+        rate: buf.readUInt32LE(at + 12),
+        bits: buf.readUInt16LE(at + 22),
+      };
+    } else if (id === "data" && format) {
+      if (format.channels !== 1 || format.bits !== 16) break;
+      return { rate: format.rate, pcm: buf.subarray(at + 8, at + 8 + size) };
+    }
+    at += 8 + size + (size % 2);
+  }
+  throw new Error("Use a mono, 16-bit PCM WAV file.");
+}
+
+// Writes 16-bit mono PCM as a WAV file.
+function writeWav(path, pcm, rate) {
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0);
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write("WAVEfmt ", 8);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20); // PCM
+  header.writeUInt16LE(1, 22); // mono
+  header.writeUInt32LE(rate, 24);
+  header.writeUInt32LE(rate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(pcm.length, 40);
+  writeFileSync(path, Buffer.concat([header, pcm]));
+}
+
+const input = readWav(process.argv[2]);
+const reply = [];
+const ws = new WebSocket(URL, {
+  headers: { Authorization: `Bearer ${process.env.FISH_API_KEY}` },
+});
+const send = event => ws.send(JSON.stringify(event));
+let sender;
+let finished = false;
+
+ws.on("open", () => {
+  send({
+    type: "session.update",
+    session: {
+      type: "realtime",
+      instructions:
+        "You are a support agent for an online store. Keep your replies short.",
+      tools,
+      audio: {
+        input: { format: { type: "audio/pcm", rate: input.rate } },
+        output: { format: { type: "audio/pcm", rate: OUTPUT_RATE } },
+      },
+    },
+  });
+
+  // Send the caller's audio in real time, then keep the line open with silence.
+  const chunk = Math.round(input.rate * CHUNK_S) * 2; // bytes per chunk
+  const start = Date.now();
+  let n = 0;
+  const sendChunk = () => {
+    const piece = input.pcm.subarray(n * chunk, (n + 1) * chunk);
+    const data = piece.length > 0 ? piece : Buffer.alloc(chunk);
+    send({ type: "input_audio_buffer.append", audio: data.toString("base64") });
+    n += 1;
+    sender = setTimeout(sendChunk, start + n * CHUNK_S * 1000 - Date.now());
+  };
+  sendChunk();
+});
+
+ws.on("message", message => {
+  const event = JSON.parse(message.toString());
+  switch (event.type) {
+    case "input_audio_buffer.speech_started":
+      // The caller started talking. A live client stops its playback here.
+      console.log("\n[caller speaking]");
+      break;
+    case "response.output_audio.delta":
+      reply.push(Buffer.from(event.delta, "base64"));
+      break;
+    case "response.output_audio_transcript.delta":
+      process.stdout.write(event.delta);
+      break;
+    case "response.function_call_arguments.done": {
+      const args = JSON.parse(event.arguments || "{}");
+      send({
+        type: "conversation.item.create",
+        item: {
+          type: "function_call_output",
+          call_id: event.call_id,
+          output: JSON.stringify(getOrderStatus(args.order_number ?? "")),
+        },
+      });
+      break;
+    }
+    case "response.done": {
+      const { status, usage, output } = event.response;
+      console.log(`\n[response ${status}, usage ${JSON.stringify(usage)}]`);
+      const calls = output.filter(item => item.type === "function_call");
+      if (status === "completed" && calls.length === 0) {
+        finished = true; // the agent finished its answer
+        ws.close();
+      }
+      break;
+    }
+    case "error":
+      console.log(`\n[error ${event.error.code}] ${event.error.message}`);
+      break;
+  }
+});
+
+ws.on("close", () => {
+  clearTimeout(sender);
+  writeWav("reply.wav", Buffer.concat(reply), OUTPUT_RATE);
+  if (!finished) {
+    console.error("The session closed before the agent finished its answer.");
+    process.exitCode = 1;
+  }
+});
+ws.on("error", err => console.error(err.message));
+setTimeout(() => ws.close(), 60_000).unref();
+```
+
+Run it with your key in `FISH_API_KEY`:
+
+```bash theme={null}
+export FISH_API_KEY="your_api_key"
+python realtime_agent.py question.wav   # or: node realtime-agent.mjs question.wav
+```
+
+What the example does, in the order a real client needs it:
+
+1. It sends `session.update` before the first audio. The first `input_audio_buffer.append` fixes the input format for the rest of the session.
+2. It sends audio in 20 ms chunks at real-time pace, and keeps sending silence after the recording ends. Send audio continuously, silence included, for the whole call: the model listens continuously to decide when to speak.
+3. On `input_audio_buffer.speech_started`, a live client drops the agent audio it has buffered for playback, so an interrupted agent goes quiet at once. (With `interrupt_response: false`, keep playing: see [Turn detection](#turn-detection).)
+4. On `response.function_call_arguments.done`, it runs the tool and sends the result as a `function_call_output` item. The agent continues by itself.
+5. It stops at the first completed `response.done` that contains no function call: the agent's answer.
+
+## Use the OpenAI SDK
+
+You can also connect with an official OpenAI SDK: set the base URL to `https://api.fish.audio/v1`, pass your Fish Audio API key, and use the model `realtime-1-mini`. These samples completed a turn against the Realtime API with `openai` 3.68.0 (Python), `openai` 7.74.0 (Node.js), and `openai-go` v3.111.0 on December 14, 2026. The session behaves as this page describes, including the [differences from OpenAI Realtime](#differences-from-openai-realtime).
+
+This example lets the agent speak first, prints what it says, and saves its speech to `reply.pcm` (16-bit PCM, mono, 24 kHz). It stops with an error if the server sends an `error` event. Install the SDK:
+
+* Python: `pip install "openai[realtime]"`, then run `python realtime_openai.py`.
+* Node.js: `npm install openai ws`, save the example as `realtime-openai.mjs`, then run `node realtime-openai.mjs`.
+* Go: `go mod init realtime-example` and `go get github.com/openai/openai-go/v3`, save the example as `main.go`, then run `go run main.go`.
+
+Set `FISH_API_KEY` to your Fish Audio API key first. The Node.js and Go examples stop if it is not set; without the check, the Node.js SDK uses `OPENAI_API_KEY` instead.
+
+```python Python theme={null}
+import asyncio
+import base64
+import os
+
+from openai import AsyncOpenAI
+
+
+async def main():
+    client = AsyncOpenAI(
+        api_key=os.environ["FISH_API_KEY"],
+        base_url="https://api.fish.audio/v1",
+    )
+    async with client.realtime.connect(model="realtime-1-mini") as conn:
+        await conn.session.update(
+            session={
+                "type": "realtime",
+                "instructions": "Greet the caller in one short sentence.",
+            }
+        )
+        await conn.response.create()  # the agent speaks first
+
+        with open("reply.pcm", "wb") as reply:  # 16-bit PCM, mono, 24 kHz
+            async for event in conn:
+                if event.type == "response.output_audio.delta":
+                    reply.write(base64.b64decode(event.delta))
+                elif event.type == "response.output_audio_transcript.delta":
+                    print(event.delta, end="", flush=True)
+                elif event.type == "error":
+                    raise SystemExit(f"\n[error {event.error.code}] {event.error.message}")
+                elif event.type == "response.done":
+                    print(f"\n[response {event.response.status}]")
+                    break
+
+
+asyncio.run(main())
+```
+
+```javascript Node.js theme={null}
+import { writeFileSync } from "node:fs";
+import OpenAI from "openai";
+import { OpenAIRealtimeWS } from "openai/realtime/ws";
+
+const apiKey = process.env.FISH_API_KEY;
+if (!apiKey) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
+
+const client = new OpenAI({ apiKey, baseURL: "https://api.fish.audio/v1" });
+const rt = await OpenAIRealtimeWS.create(client, { model: "realtime-1-mini" });
+const audio = [];
+
+rt.socket.on("open", () => {
+  rt.send({
+    type: "session.update",
+    session: {
+      type: "realtime",
+      instructions: "Greet the caller in one short sentence.",
+    },
+  });
+  rt.send({ type: "response.create" }); // the agent speaks first
+});
+
+rt.on("response.output_audio.delta", event => {
+  audio.push(Buffer.from(event.delta, "base64"));
+});
+rt.on("response.output_audio_transcript.delta", event => {
+  process.stdout.write(event.delta);
+});
+rt.on("error", err => {
+  console.error(`\n[error] ${err.message}`);
+  process.exitCode = 1;
+  rt.close();
+});
+rt.on("response.done", event => {
+  console.log(`\n[response ${event.response.status}]`);
+  writeFileSync("reply.pcm", Buffer.concat(audio)); // 16-bit PCM, mono, 24 kHz
+  rt.close();
+});
+```
+
+```go Go theme={null}
+package main
+
+import (
+	"context"
+	"encoding/base64"
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/realtime"
+)
+
+func main() {
+	apiKey := os.Getenv("FISH_API_KEY")
+	if apiKey == "" {
+		log.Fatal("Set FISH_API_KEY to your Fish Audio API key.")
+	}
+	ctx := context.Background()
+	client := openai.NewClient(
+		option.WithAPIKey(apiKey),
+		option.WithBaseURL("https://api.fish.audio/v1"),
+	)
+	conn, err := client.Realtime.Connect(ctx, realtime.RealtimeConnectionOptions{},
+		option.WithQuery("model", "realtime-1-mini"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer conn.Close()
+
+	err = conn.Send(ctx, realtime.RealtimeClientEventParamOfSessionUpdate(
+		realtime.RealtimeSessionCreateRequestParam{
+			Instructions: openai.String("Greet the caller in one short sentence."),
+		}))
+	if err != nil {
+		log.Fatal(err)
+	}
+	// The agent speaks first.
+	err = conn.Send(ctx, realtime.RealtimeClientEventUnionParam{
+		OfResponseCreate: &realtime.ResponseCreateEventParam{},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	reply, err := os.Create("reply.pcm") // 16-bit PCM, mono, 24 kHz
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer reply.Close()
+
+	for {
+		event, err := conn.Recv(ctx)
+		if err != nil {
+			log.Fatal(err)
+		}
+		switch e := event.AsAny().(type) {
+		case realtime.ResponseAudioDeltaEvent:
+			audio, err := base64.StdEncoding.DecodeString(e.Delta)
+			if err != nil {
+				log.Fatal(err)
+			}
+			if _, err := reply.Write(audio); err != nil {
+				log.Fatal(err)
+			}
+		case realtime.ResponseAudioTranscriptDeltaEvent:
+			fmt.Print(e.Delta)
+		case realtime.RealtimeErrorEvent:
+			log.Fatalf("\n[error %s] %s", e.Error.Code, e.Error.Message)
+		case realtime.ResponseDoneEvent:
+			fmt.Printf("\n[response %s]\n", e.Response.Status)
+			return
+		}
+	}
+}
+```
+
+To listen to the reply, convert it with `ffmpeg -f s16le -ar 24000 -ac 1 -i reply.pcm reply.wav`. For a live call, send the caller's audio with `input_audio_buffer.append` as in the [Quickstart](#quickstart) (`await conn.input_audio_buffer.append(audio=...)` in Python), and answer tool calls as in [Tool calls](#tool-calls).
+
+## Session configuration
+
+The server sends `session.created` with the defaults when you connect. Send `session.update` with the fields you want to change, before the first audio. Each `session.update` changes only the fields it contains, and the server answers with `session.updated`, which shows the whole session — including the active `fish` settings.
+
+An object you send replaces the previous one as a whole. A `turn_detection` object without `eagerness`, `create_response`, or `interrupt_response` sets the missing fields back to their defaults, a `transcription` object replaces the previous transcription settings, and an `audio/pcm` format without `rate` means 24000 Hz.
+
+```json theme={null}
+{
+  "type": "session.update",
+  "session": {
+    "type": "realtime",
+    "instructions": "You are a support agent for an online store. Keep your replies short.",
+    "tools": [
+      {
+        "type": "function",
+        "name": "get_order_status",
+        "description": "Look up the shipping status of an order.",
+        "parameters": {
+          "type": "object",
+          "properties": { "order_number": { "type": "string" } },
+          "required": ["order_number"]
+        }
+      }
+    ],
+    "audio": {
+      "input": {
+        "format": { "type": "audio/pcm", "rate": 24000 },
+        "turn_detection": { "type": "semantic_vad", "eagerness": "auto" },
+        "transcription": { "language": "en" }
+      },
+      "output": {
+        "format": { "type": "audio/pcm", "rate": 24000 },
+        "voice": "2321552f1b0d4120b89e59a108bfa9d7"
+      }
+    },
+    "fish": {
+      "language": "en",
+      "clock": "wall",
+      "thinking": true,
+      "include_reasoning": false,
+      "audio_lead_ms": 100,
+      "no_backchannel": false
+    }
+  }
+}
+```
+
+| Field | Default | Description |
+| - | - | - |
+| `instructions` | A short general-assistant prompt | The system prompt. An empty string keeps the current instructions. |
+| `tools` | `[]` | Function tools: `type: "function"`, `name`, `description`, and a JSON Schema `parameters` object. Sending `tools` replaces the whole list. Tools of any other type are dropped. See [Tool calls](#tool-calls). |
+| `tool_choice` | `"auto"` | `"auto"` or `"none"` (disables tool calls for replies). `"required"` and named functions are treated as `"auto"` (`session.updated` shows `"auto"`). Other values are ignored. |
+| `output_modalities` | `["audio"]` | `["audio"]` (the agent speaks with its transcript; `["audio", "text"]` means the same) or `["text"]` (text-only replies via `response.output_text.delta` / `.done`, with no audio synthesis). Other values are ignored. |
+| `audio.input.format` | `{"type": "audio/pcm", "rate": 24000}` | The format of the audio you send. See [Audio formats](#audio-formats). Fixed by the first `input_audio_buffer.append`: later changes are ignored. |
+| `audio.output.format` | `{"type": "audio/pcm", "rate": 24000}` | The format of the agent's audio. |
+| `audio.output.voice` | Reese | The ID of a Fish Audio voice from the [Voice Library](https://docs.fish.audio/overview/platform.md): 32 lowercase hexadecimal characters. Any other value, such as an OpenAI voice name like `alloy`, is ignored and the current voice stays. Without a voice, the agent speaks as Reese, a female American English voice (`2321552f1b0d4120b89e59a108bfa9d7`, the ID in the example above), and `session.updated` shows `null`. |
+| `audio.input.turn_detection` | `{"type": "semantic_vad", "eagerness": "auto", "create_response": true, "interrupt_response": true}` | Who decides when the caller's turn ends. See [Turn detection](#turn-detection). |
+| `audio.input.transcription` | `null` | Transcripts of the caller's turns. See [Caller transcripts](#caller-transcripts). |
+| `reasoning.effort` | `"medium"` (via `fish.thinking`) | OpenAI-style alias for `fish.thinking`: `"none"` disables thinking; `"minimal"`, `"low"`, `"medium"`, `"high"`, and `"xhigh"` enable it. When both are sent, `fish.thinking` wins. Echoed as `fish.thinking` (not `reasoning`). See [Reasoning](#reasoning). |
+| `fish.thinking` | `true` | Boolean. Whether the model thinks before answering. **Strongly recommended to keep `true`**: the model begins thinking before the caller finishes speaking, so keeping thinking on adds very little latency; disable it (`false`) only for special cases. Applies from the next reply and is echoed in `session.created` / `session.updated`. See [Reasoning](#reasoning). |
+| `fish.include_reasoning` | `false` | Boolean. Opt-in streaming of the model's reasoning as `reasoning` output items (`response.reasoning_text.delta` / `.done`) for display or debugging. Echoed in `session.created` / `session.updated`. See [Reasoning](#reasoning). |
+| `fish.audio_lead_ms` | `100` | Number from `0` to `500` (milliseconds). How far ahead of playback time each piece of agent audio is sent. Applies immediately and is echoed in `session.created` / `session.updated`. See [Playing the agent's audio](#playing-the-agent’s-audio). |
+| `fish.language` | `"auto"` | The language the agent speaks in. Echoed in `session.created` / `session.updated`. See [Language](#language). |
+| `fish.clock` | `"wall"` | How the session keeps time (`"wall"` or `"input"`). `"wall"` follows real time and suits every live client, including one that pauses sending while the agent talks. `"input"` follows input audio received; use it only for tests that stream recorded audio continuously faster than real time. Fixed once audio starts; echoed in `session.created` / `session.updated`. |
+| `fish.no_backchannel` | `false` | Boolean. Set to `true` in the first `session.update` to disable live conversational backchannel styling on English calls and use standard TTS synthesis for the session. Echoed in `session.created` / `session.updated`. |
+
+The older positions also work: `voice`, `turn_detection`, `input_audio_transcription`, `input_audio_format`, `output_audio_format`, and `modalities` at the top level of `session`.
+
+Other fields, such as `temperature`, `max_output_tokens`, `noise_reduction`, `truncation`, and `include`, are ignored. Invalid values for `fish.*` fields are ignored without an error, keeping the current setting.
+
+### Audio formats
+
+All audio is mono and base64-encoded in the JSON events.
+
+| Format | Audio |
+| - | - |
+| `{"type": "audio/pcm", "rate": 24000}` | 16-bit little-endian PCM. `rate` is a whole number of Hz from `8000` to `48000` (default `24000`). Other rates are ignored. |
+| `{"type": "audio/pcmu"}` | G.711 μ-law, 8 kHz, as used on phone lines. |
+| `{"type": "audio/pcma"}` | G.711 A-law, 8 kHz. |
+
+The strings `"pcm16"`, `"g711_ulaw"`, and `"g711_alaw"` work in place of these objects. Any other format returns an `error` event with the code `dispatch_failed`, and the rest of that `session.update` may not be applied: send it again with a supported format.
+
+### Turn detection
+
+`audio.input.turn_detection` decides who ends the caller's turn.
+
+**An object** (the default): the model handles turn-taking automatically, whatever `type` you send (`semantic_vad`, `server_vad`, or another), and `session.updated` shows it as `semantic_vad`. These fields apply; others, such as `threshold` or `silence_duration_ms`, are ignored:
+
+| Field | Default | Description |
+| - | - | - |
+| `eagerness` | `"auto"` | `"auto"`, `"medium"`, and `"high"`: the agent answers as soon as the model decides the caller has finished. `"low"`: waits longer before answering so callers who pause mid-thought aren't cut off. Set `"low"` in your first `session.update` before sending audio so patient turn-taking applies from the start of the call. |
+| `create_response` | `true` | `false`: the server still marks and commits the caller's turns, but the agent doesn't answer until you send `response.create`. |
+| `interrupt_response` | `true` | `false`: the caller can't interrupt the agent. A turn the caller finishes while the agent is talking is added to the conversation without starting a new automatic answer. The server still sends `input_audio_buffer.speech_started` when the caller starts speaking, but the agent keeps talking, so don't drop your playback buffer on it. |
+
+**`null`**: manual turns, as in the OpenAI Realtime API. `{}` and `{"type": "none"}` do the same.
+
+* `input_audio_buffer.commit` ends the caller's turn: the audio since the previous commit becomes a user item (`input_audio_buffer.committed`, then `conversation.item.added` and `conversation.item.done`). A commit needs at least 100 ms of audio.
+* `response.create` makes the agent answer the committed turns. If the agent is still talking, it stops first.
+* `input_audio_buffer.clear` drops the audio since the previous commit (`input_audio_buffer.cleared`).
+* The server never starts or stops the agent by itself and sends no `input_audio_buffer.speech_started` or `speech_stopped`.
+
+With turn detection on, the server ignores `input_audio_buffer.commit` and `input_audio_buffer.clear`.
+
+### Caller transcripts
+
+The agent hears the caller's audio itself and doesn't need transcripts. To get them for your logs or interface, set `audio.input.transcription` to an object. Each committed caller turn is then transcribed in the background, without delaying the agent's answer:
+
+* `conversation.item.input_audio_transcription.completed` carries `item_id` (the caller's item), `content_index` (`0`), `transcript`, and `usage` (`{"type": "duration", "seconds": ...}`). It often arrives after the agent has started answering.
+* `conversation.item.input_audio_transcription.failed` carries `item_id`, `content_index`, and an `error` object with `type`, `code`, and `message`.
+
+The object takes one optional field, `language`: a two-letter ISO 639-1 code such as `"en"`. A tag with a region, such as `"en-US"`, is reduced to `"en"`. Without it, the language is detected. The `model` you send is not used: `session.updated` shows the transcription model the session uses (`transcribe-2-pro`). A turn shorter than 0.1 seconds gets an empty transcript. Set `null` to turn transcription off.
+
+### Language
+
+`fish.language` is a Fish Audio extension that sets the language the agent speaks in.
+
+* `"auto"` (the default; also restored by `""` or `null`): the language of each sentence is detected when it is spoken.
+* A BCP-47 language tag of up to 35 characters, such as `"en"`, `"zh"`, `"zh-TW"`, `"ja"`, or `"es-MX"`: the agent's speech uses that language. Regional tags with distinct speech rules (`en-US`, `en-GB`, `es-MX`, `fr-CA`, `pt-BR`, and Traditional Chinese tags such as `zh-TW`) are kept; other tags are reduced to their base language (`de-DE` becomes `de`). A value that isn't a valid tag is ignored.
+
+`session.created` and `session.updated` echo the active setting as `fish.language`. If the caller speaks a language other than English while your instructions are in English, set `fish.language`. Realtime1-Mini has been evaluated on English calls only.
+
+### Reasoning
+
+By default (`fish.thinking: true`), Realtime1-Mini thinks before speaking or calling tools. You can disable thinking with `fish.thinking: false` (or `reasoning: {"effort": "none"}`), or override it for a single reply in `response.create` with `response.fish.thinking` or `response.reasoning.effort`.
+
+> [!WARNING]
+>
+> **Turning thinking off is strongly discouraged** except for special cases. Realtime1-Mini starts thinking before the caller finishes speaking, so keeping `fish.thinking: true` adds very little latency while preserving response and tool-calling quality.
+
+Reasoning stays internal unless you opt in with `fish.include_reasoning: true` (the earlier alias `fish.reasoning` is still accepted on input when `fish.include_reasoning` is omitted, and the echo is always `fish.include_reasoning`). When enabled, each model step emits:
+
+1. `response.output_item.added` with a `reasoning` item (`status: "in_progress"`).
+2. `response.reasoning_text.delta` events carrying the reasoning text as it is written.
+3. `response.reasoning_text.done` and `response.output_item.done` (`status: "completed"`, or `"incomplete"` if interrupted) before `response.done`.
+
+Reasoning items are for display and debugging only: they are omitted from `response.done`'s `output` and from conversation history. Because `response.reasoning_text.*` events are outside the OpenAI Realtime GA event schema, keep `fish.include_reasoning: false` (the default) when using strict SDK validators, or handle raw events.
+
+## Conversation flow
+
+### Caller turns
+
+With turn detection on, a caller turn produces these server events:
+
+1. `input_audio_buffer.speech_started` when the caller starts speaking.
+2. `input_audio_buffer.speech_stopped` and `input_audio_buffer.committed` when the model decides they have finished, then `conversation.item.added` and `conversation.item.done` with the caller's item (`role: "user"`, content type `input_audio`).
+3. The agent's response.
+
+By default the caller speaks first. For the agent to open the conversation, send `response.create` after `session.update`, before the caller speaks.
+
+### Playing the agent's audio
+
+`response.output_audio.delta` events arrive in real time in pieces of up to 320 ms, sent `fish.audio_lead_ms` (100 ms by default, configurable from `0` to `500` ms) before each piece is due to play. The server keeps track of what the caller has heard from this schedule.
+
+Play each delta as it arrives through a small jitter buffer (about 40 to 100 ms), rather than waiting for the whole reply or `response.output_audio.done`. To ride out a higher-jitter connection, raise `fish.audio_lead_ms` (up to `500`) instead of enlarging your client buffer: `fish.audio_lead_ms` adds no latency to the start of a reply, whereas a larger client buffer delays every reply by its length. Drop everything buffered immediately on `input_audio_buffer.speech_started` (unless `interrupt_response` is `false`, in which case keep playing).
+
+Each `response.output_audio_transcript.delta` carries the text of one sentence or phrase and can arrive well before its audio, often with the whole reply's text in the first second or two.
+
+### Interruptions
+
+When the caller starts speaking while the agent is talking (and `interrupt_response` is `true`, the default):
+
+1. The agent stops, and the server sends `input_audio_buffer.speech_started`. Drop the audio you have buffered for playback.
+2. The response ends with `response.done`, `status: "cancelled"`, and `status_details.reason: "turn_detected"`. Its message item has `status: "incomplete"`.
+3. The conversation history keeps only the part of the agent's turn that played before the stop. The server cuts it by its own playback schedule, so you don't need `conversation.item.truncate`.
+
+The transcript in the cancelled response's `.done` events is the text that was scheduled, which can be more than the caller heard.
+
+`response.cancel` stops the agent the same way, with `status_details.reason: "client_cancelled"` and without `speech_started`.
+
+### Tool calls
+
+1. When the agent calls a tool, the server sends `response.output_item.added` and `conversation.item.added` with a `function_call` item, one `response.function_call_arguments.delta` carrying the full JSON arguments (omitted when arguments are empty), `response.function_call_arguments.done` with `call_id`, `name`, and `arguments`, then `response.output_item.done` and `conversation.item.done`.
+
+2. Responses are strictly sequential: a response's `response.created` never arrives before the previous response's `response.done`. If the agent spoke during that response, `response.done` arrives once its audio finishes playing, and `response.output` includes both the message and the `function_call` item. (In a multi-round tool chain where the next round calls another tool without speaking while the prior response's audio is still playing, the follow-up `function_call` items may be emitted in that open response.)
+
+3. Run the tool and send its result:
+
+   ```json theme={null}
+   {
+     "type": "conversation.item.create",
+     "item": {
+       "type": "function_call_output",
+       "call_id": "call_1",
+       "output": "{\"order_number\": \"12345\", \"status\": \"shipped\"}"
+     }
+   }
+   ```
+
+   If the agent called several tools at once, send one `function_call_output` per `call_id`.
+
+4. Once every call has its result, the agent continues by itself in a new response. You don't need to send `response.create`. Clients and SDKs that send a `response.create` after tool outputs (such as the OpenAI Agents SDK, Pipecat, or LiveKit Agents) are handled cleanly: one sent during the turn passes its `metadata` onto the continuation response without triggering a second reply, and a bare `response.create` arriving right after the turn finishes receives an empty `completed` response.
+
+Send each result within 120 seconds. Otherwise the agent's turn ends with a `response.done` whose `status` is `failed`. A result whose `conversation.item.added` event would exceed 240 KiB is refused with `item_too_large`, and the call keeps waiting: send a shorter result.
+
+One caller turn can therefore span several responses, one per round of tool calls.
+
+## Client events
+
+| Event | Effect |
+| - | - |
+| `session.update` | Changes the session. The server answers with `session.updated`. See [Session configuration](#session-configuration). |
+| `input_audio_buffer.append` | `audio`: base64 audio in the input format. Send it continuously in chunks of 20 to 100 ms. |
+| `input_audio_buffer.commit` | Manual turns only: ends the caller's turn. |
+| `input_audio_buffer.clear` | Manual turns only: drops the audio since the previous commit. |
+| `conversation.item.create` | `item` of type `function_call_output` (`call_id`, `output`): a tool result. Or `item` of type `message` with `role` `user`, `system`, or `assistant` and text content (`input_text`, `output_text`, or `text` with `text`; `output_audio` with `transcript`): added at the end of the conversation history (`previous_item_id` is not honoured) without starting an answer. The server answers with `conversation.item.added` and `conversation.item.done`. |
+| `conversation.item.delete` | `item_id`: removes a completed item from the conversation history (`conversation.item.deleted`). Deleting a `function_call` or its `function_call_output` removes both. An item of a response in progress, or a tool call still waiting for its result, can't be deleted. |
+| `conversation.item.truncate` | Acknowledged with `conversation.item.truncated`, without effect: the server cuts interrupted turns itself. |
+| `response.create` | The agent answers now, from the conversation so far: the committed caller turns with manual turns or `create_response: false`, or an opening line before the caller speaks. With manual turns and newly committed audio, an agent that is still talking stops first; otherwise `response.create` is ignored while the agent is talking or waiting for tool results (see [Tool calls](#tool-calls)). Supports per-response `response.instructions`, `response.metadata`, `response.output_modalities` (or `modalities`), `response.tool_choice`, and per-response thinking (`response.fish.thinking` or `response.reasoning.effort`). |
+| `response.cancel` | Stops the agent. |
+
+The server ignores other client event types without an error.
+
+## Server events
+
+| Event | When |
+| - | - |
+| `session.created`, `session.updated` | On connect, and after each `session.update`. |
+| `input_audio_buffer.speech_started` | The caller took the floor (`audio_start_ms`, `item_id`). Stop playback (unless `interrupt_response: false`). |
+| `input_audio_buffer.speech_stopped` | The caller finished (`audio_end_ms`, `item_id`). |
+| `input_audio_buffer.committed`, `input_audio_buffer.cleared` | A caller turn was committed (`item_id`, `previous_item_id`), or the uncommitted audio was dropped. |
+| `conversation.item.added`, `conversation.item.done` | An item entered the conversation (`previous_item_id` links to the prior item): caller turn, agent message, tool call, or your item. |
+| `conversation.item.deleted`, `conversation.item.truncated` | Answers to `conversation.item.delete` and `conversation.item.truncate`. |
+| `conversation.item.input_audio_transcription.completed`, `.failed` | A caller turn's transcript (with `usage`), when transcription is on. |
+| `response.created` ... `response.done` | One response, in the order below. |
+| `response.output_text.delta`, `response.output_text.done` | Text-only replies (`output_modalities: ["text"]`), in place of audio and transcript events. |
+| `response.reasoning_text.delta`, `response.reasoning_text.done` | Model reasoning text, only when `fish.include_reasoning: true`. |
+| `response.function_call_arguments.delta`, `.done` | The agent calls a tool. |
+| `error` | Something went wrong. See [Errors](#errors). |
+
+A spoken response sends its events in this order:
+
+```text theme={null}
+response.created
+response.output_item.added              message item, status "in_progress"
+conversation.item.added
+response.content_part.added             part.type "audio"
+response.output_audio_transcript.delta  one per sentence or phrase, before its audio
+response.output_audio.delta             repeated
+response.output_audio.done
+response.output_audio_transcript.done
+response.content_part.done
+response.output_item.done               status "completed", or "incomplete" if cancelled or failed
+conversation.item.done
+response.done
+```
+
+`response.done` carries the `response` object with:
+
+* `status`: `completed`, `cancelled`, or `failed`.
+* `status_details`: for `cancelled`, `type: "cancelled"` and a `reason` of `turn_detected` (the caller took the turn: they interrupted, or with manual turns a `response.create` for newly committed audio stopped the agent) or `client_cancelled` (`response.cancel`); there is no `reason` when the server restarts a reply that stalled. For `failed`, `type: "failed"` and an `error` object (`code: "response_failed"`).
+* `output`: the items of the response.
+* `usage`: `total_tokens`, `input_tokens`, and `output_tokens` of the model since the previous `response.done`, including work started before the caller's turn was committed. It is for information only: billing is per session second.
+* `metadata`: the `response.metadata` of your `response.create`, if you sent one.
+
+## Errors
+
+An `error` event looks like this, and the session stays open unless the table says otherwise:
+
+```json theme={null}
+{
+  "type": "error",
+  "event_id": "event_42",
+  "error": {
+    "type": "invalid_request_error",
+    "code": "item_too_large",
+    "message": "item payload too large for wire frame limit"
+  }
+}
+```
+
+| Code | Meaning |
+| - | - |
+| `no_free_session` | Sent instead of `session.created`: every session was busy for 10 seconds. The connection closes and is not billed. Retry later with backoff. |
+| `atd_unavailable` | Turn detection is unavailable (sent before `session.created`, or right after the first `input_audio_buffer.append`). The connection closes. Retry later. |
+| `engine_failed` | Turn detection failed during the session. The code is `engine_failed` or the turn detector's own code, such as `closed`, `ws_error`, `gateway_error`, or `protocol_violation`. Whatever the code, the server then closes the connection; start a new one. |
+| `session_too_large` | The `session.updated` answer to your `session.update` would exceed 240 KiB, so nothing was changed. Shorten the instructions or tools. |
+| `item_too_large` | The `conversation.item.added` answer to your `conversation.item.create` would exceed 240 KiB, so the item was not added. A tool call keeps waiting for a shorter result. |
+| `frame_too_large` | Another server event exceeded 240 KiB and was replaced by this error. |
+| `input_audio_buffer_commit_empty` | Manual turns: the commit had less than 100 ms of audio. |
+| `item_delete_in_progress` | The item belongs to a response in progress or to a tool call that is waiting for its result. |
+| `item_delete_invalid_item_id` | `item_id` is missing, or no item has that ID. |
+| `dispatch_failed` | The server couldn't process a client event: for example, it wasn't valid JSON, or a `session.update` named an unsupported audio format. |
+
+Codes that come in other events:
+
+* `conversation.item.input_audio_transcription.failed`: `asr_unavailable` when transcription is not available, `transcription_failed` or another code when a turn's transcription failed.
+* `response.done` with `status: "failed"`: `response_failed` in `status_details.error`.
+
+When an error is caused by a client event that included an `event_id`, `error.event_id` echoes it (errors not tied to a client event, such as `engine_failed`, `frame_too_large`, `no_free_session`, and `atd_unavailable`, omit `error.event_id`). Every `error` event carries its own top-level `event_id`.
+
+## Limits
+
+* **240 KiB per server event.** Every JSON event the server sends is at most 240 KiB. `session.updated` repeats your instructions and tools, and `conversation.item.added` repeats your items, so these must fit too: see `session_too_large`, `item_too_large`, and `frame_too_large` in [Errors](#errors).
+* **Tool results within 120 seconds**, see [Tool calls](#tool-calls).
+* **Commits of at least 100 ms** with manual turns.
+* **One conversation per connection.** A conversation can't be resumed after its connection closes.
+
+## Differences from OpenAI Realtime
+
+* Automatic turn-taking is built into the model. Of the `turn_detection` fields, only `eagerness`, `create_response`, and `interrupt_response` apply.
+* `tool_choice` supports `"auto"` and `"none"`; `"required"` and named functions are treated as `"auto"`.
+* Function call arguments are generated whole and arrive in one `response.function_call_arguments.delta` followed by `response.function_call_arguments.done`.
+* After tool results, the agent continues by itself, and one caller turn can span several sequential responses. A `response.create` sent by an SDK after tool outputs is accepted without triggering a duplicate reply.
+* `conversation.item.truncate` has no effect: the server cuts interrupted turns itself.
+* Audio deltas arrive at playback pace (`fish.audio_lead_ms` ahead of schedule), not faster than real time. See [Playing the agent's audio](#playing-the-agent’s-audio).
+* Voices are Fish Audio voice IDs. `fish.thinking`, `fish.include_reasoning`, `fish.audio_lead_ms`, `fish.language`, `fish.clock`, and `fish.no_backchannel` are Fish Audio extensions echoed in `session.created` / `session.updated`.
+* The transcription model is fixed (`transcribe-2-pro`), and the agent doesn't use the transcripts.
+* `temperature`, `max_output_tokens`, `noise_reduction`, `truncation`, `include`, `conversation.item.retrieve`, `previous_item_id` on `conversation.item.create`, and `response.create` with `conversation: "none"` or `input` are not supported (unknown client events are ignored without an error).
+* `usage` reports `total_tokens`, `input_tokens`, and `output_tokens` only (no token-detail breakdowns).
+
+## Data retention
+
+If your team has zero data retention (ZDR), the Realtime service's call records and session logs keep no audio, transcripts, instructions, or tool arguments from your sessions: only counts and timings. ZDR is available under an enterprise agreement; contact [support@fish.audio](mailto:support@fish.audio).
+
+## Related
+
+> [card] [Duplex API](https://docs.fish.audio/features/duplex-api.md)
+>
+> Bring your own language model and tools, with Fish Audio's turn detection
+> and voices.
+
+> [card] [Realtime protocol (compatible API)](https://docs.fish.audio/developer-guide/compat/realtime-protocol.md)
+>
+> Text to speech and transcription over the OpenAI Realtime protocol.
+
+> [card] [API keys and scopes](../../../developer-guide/getting-started/api-keys-and-scopes.md)
+>
+> Create a key with the `realtime:write` scope.
+
+> [card] [Pricing and rate limits](../../../developer-guide/models-pricing/pricing-and-rate-limits.md)
+>
+> Concurrency limits shared by all your API requests.
+
+> [card] [LiveKit Agents](https://docs.fish.audio/developer-guide/integrations/livekit.md#realtime-model-node-js)
+>
+> Run Realtime1-Mini as the model of a LiveKit agent (Node.js).
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

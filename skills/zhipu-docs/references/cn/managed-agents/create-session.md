@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 创建会话
 
 Session 是一次实际运行的载体：它把一个 Agent 放进一个 Environment，通过事件与你的应用交互。会话可以持续数小时、跨多轮交互。对话历史和 **/mnt/session/outputs** 会跨轮保留；要跨轮保留 **/workspace** 须开启 checkpoint，见下文。

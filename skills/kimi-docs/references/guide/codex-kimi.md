@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 在 Codex 中使用 Kimi K3.1 Pro
 
 > 通过 Kimi Responses API 将 Codex 直连 Kimi K3.1 Pro：配置 API Key、编辑 `~/.codex/config.toml`，并分别在桌面端与 CLI 中验证连接。

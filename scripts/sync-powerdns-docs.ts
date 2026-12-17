@@ -13,6 +13,8 @@ import { cloneOrPull, collectFiles } from "./common.ts";
 const REPO = join(process.env.HOME!, "gits/PowerDNS/pdns");
 const DOCS_DIR = join(REPO, "docs");
 const OUT_DIR = join(import.meta.dir, "../skills/powerdns-docs/references");
+const OPENAPI_SOURCE_PATH = "http-api/openapi/authoritative-api-openapi.yaml";
+const OPENAPI_OUTPUT_PATH = "http-api/openapi/authoritative.openapi.yaml";
 
 const SPARSE_PATHS = [
   "docs",
@@ -143,7 +145,15 @@ function expandRstIncludes(content: string, currentRel: string, stack = new Set<
 function transform(rel: string): string {
   const src = join(DOCS_DIR, rel);
   const content = readFileSync(src, "utf-8");
-  if (rel.endsWith(".rst")) return expandRstIncludes(content, rel);
+  if (rel.endsWith(".rst")) {
+    return expandRstIncludes(content, rel).replace(
+      /^([ \t]*\.\. openapi::[ \t]+)(\S+)([ \t]*)$/gm,
+      (line, prefix, target, suffix) => {
+        if (resolve(dirname(src), target) !== join(DOCS_DIR, OPENAPI_SOURCE_PATH)) return line;
+        return `${prefix}${relative(dirname(src), join(DOCS_DIR, OPENAPI_OUTPUT_PATH))}${suffix}`;
+      },
+    );
+  }
   return cleanText(content);
 }
 
@@ -174,9 +184,12 @@ function cleanOutDir(outDir: string, validFiles: Set<string>) {
 mkdirSync(OUT_DIR, { recursive: true });
 let copied = 0;
 let skipped = 0;
+const outputPaths = new Set<string>();
 for (const rel of files) {
   const output = transform(rel);
-  const dst = join(OUT_DIR, rel);
+  const outputRel = rel === OPENAPI_SOURCE_PATH ? OPENAPI_OUTPUT_PATH : rel;
+  outputPaths.add(outputRel);
+  const dst = join(OUT_DIR, outputRel);
   if (existsSync(dst) && readFileSync(dst, "utf-8") === output) {
     skipped++;
     continue;
@@ -186,5 +199,5 @@ for (const rel of files) {
   copied++;
 }
 
-cleanOutDir(OUT_DIR, new Set(files));
+cleanOutDir(OUT_DIR, outputPaths);
 console.log(`Synced PowerDNS docs: ${copied} copied, ${skipped} unchanged`);

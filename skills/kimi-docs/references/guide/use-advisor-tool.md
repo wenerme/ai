@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 将旗舰模型作为顾问工具
 
 > 在客户端将旗舰模型封装为顾问工具，供轻量模型在长程任务中按需提问，辅助解决复杂排错与方案决策。

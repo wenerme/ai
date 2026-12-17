@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 老用户权益说明
 
 > 帮助您快速了解 2026 年 7 月 30 日 GLM Coding Plan 套餐改版、已订阅用户权益保障及后续订阅安排。

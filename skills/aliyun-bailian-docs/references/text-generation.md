@@ -1068,13 +1068,11 @@ API 使用前提：已[获取与配置 API Key](get-api-key.md)并完成[配置A
           </Tab>
 
           <Tab title="dashscope CLI">
-            通过 dashscope 命令行调用。
-
             ```bash
             export DASHSCOPE_API_KEY="your-api-key"
             # 将 {WorkspaceId} 替换为业务空间ID，cn-beijing 替换为对应地域（新加坡: ap-southeast-1, 美东: us-east-1）
             export DASHSCOPE_HTTP_BASE_URL="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1"
-            dashscope generation create -m qwen-plus -p "你好"
+            dashscope1 generation create -m qwen-plus -p "你好"
             ```
 
             <Tip>SDK Expert 交互式助手可按自然语言完成同样的开发与排障，见 [DashScope SDK Expert](/zh/model-studio/dashscope-sdk-expert)。</Tip>

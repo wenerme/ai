@@ -8158,7 +8158,7 @@
 
 计费规则：按输入Token和输出Token计费。不同模态的Token计算规则请参见[计费与限流](https://help.aliyun.com/zh/model-studio/realtime#cb5caf6a0dg4k)。
 
-输出语音时，`qwen3.8-omni-flash-realtime` 的音频及对应文本分别按音频输出和文本输出单价计费；Qwen3.5-Omni-Realtime 系列仅对音频计费，对应文本不计费。
+输出语音时，Qwen3.8-Omni-Flash-Realtime 和 Qwen3.5-Omni-Realtime 系列模型的音频及对应文本分别按音频输出和文本输出单价计费。
 
 <Note>
   表中标注的免费额度仅适用于华北2（北京）地域，其他地域均无免费额度。
@@ -8222,9 +8222,7 @@
           </th>
 
           <th style={{ verticalAlign: "top" }}>
-            <strong>文本+音频</strong>
-
-            > 仅音频计费
+            <strong>音频</strong>
           </th>
         </tr>
       </thead>
@@ -8508,9 +8506,7 @@
           </th>
 
           <th style={{ verticalAlign: "top" }}>
-            <strong>文本+音频</strong>
-
-            > 仅音频计费
+            <strong>音频</strong>
           </th>
         </tr>
       </thead>
@@ -11461,6 +11457,30 @@
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 2元
+
+            闲时 1元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 8元
+
+            闲时 4元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            100万Token
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
@@ -11618,6 +11638,30 @@
         <tr>
           <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 2元
+
+            闲时 1元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 8元
+
+            闲时 4元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
           </td>
@@ -11816,6 +11860,30 @@
         <tr>
           <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            国际
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 2.188元
+
+            闲时 1.094元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 8.75元
+
+            闲时 4.375元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
           </td>
@@ -12041,6 +12109,30 @@
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 2元
+
+            闲时 1元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 8元
+
+            闲时 4元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
@@ -12172,6 +12264,30 @@
         <tr>
           <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 2元
+
+            闲时 1元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 8元
+
+            闲时 4元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
           </td>
@@ -12370,6 +12486,30 @@
         <tr>
           <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 2元
+
+            闲时 1元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            忙时 8元
+
+            闲时 4元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
           </td>
@@ -12760,6 +12900,46 @@
         <tr>
           <td style={{ verticalAlign: "top" }}>
             vanchin/deepseek-v4.1-flash
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            2元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            无
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            vanchin/deepseek-v4.1-flash-1017
+
+            > [上下文缓存](/zh/model-studio/context-cache)享有折扣
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            2元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            无
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            vanchin/deepseek-v4.1-flash-1214
 
             > [上下文缓存](/zh/model-studio/context-cache)享有折扣
           </td>
@@ -13285,6 +13465,32 @@
       <tbody>
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            glm-5.4
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            28元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            100万Token
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             glm-5.3
           </td>
 
@@ -13519,6 +13725,32 @@
       <tbody>
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            glm-5.4
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            28元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             glm-5.3
           </td>
 
@@ -13721,6 +13953,36 @@
       <tbody>
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            glm-5.4
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            国际
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            10.208元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            32.084元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            无
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             glm-5.3
           </td>
 
@@ -13811,6 +14073,36 @@
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            glm-5.3-prime
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            国际
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            20.42元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            64.17元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            无
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             glm-5.1
           </td>
 
@@ -13889,6 +14181,32 @@
       </thead>
 
       <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            glm-5.4
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            28元
+          </td>
+        </tr>
+
         <tr>
           <td style={{ verticalAlign: "top" }}>
             glm-5.3
@@ -14033,6 +14351,32 @@
       <tbody>
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            glm-5.4
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            28元
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             glm-5.3
           </td>
 
@@ -14149,6 +14493,32 @@
       </thead>
 
       <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            glm-5.4
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            非思考和思考模式
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            不区分阶梯
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            8元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            28元
+          </td>
+        </tr>
+
         <tr>
           <td style={{ verticalAlign: "top" }}>
             glm-5.2
@@ -14978,6 +15348,24 @@
             无
           </td>
         </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            antdigital/ling-3.2-air
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            2元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            6元
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            无
+          </td>
+        </tr>
       </tbody>
     </table>
   </Tab>
@@ -15027,11 +15415,11 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            1.5元
+            原价1.5元<strong>（限时1折）</strong>
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            6元
+            原价6元<strong>（限时1折）</strong>
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -15750,6 +16138,23 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
   <Tab title="新加坡">
     <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40%" }} /><col style={{ width: "15%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>服务部署范围</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash-streaming</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>6.781元/百万 Token</td><td style={{ verticalAlign: "top" }}>5.104元/百万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash-streaming</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>0.00066元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td></tr></tbody></table>
+  </Tab>
+
+  <Tab title="德国（法兰克福）">
+    部署范围：欧盟
+
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+      <colgroup>
+        <col style={{ width: "50%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead><tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th></tr></thead>
+      <tbody><tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>0.00066 元/秒</td><td>不计费</td></tr></tbody>
+    </table>
   </Tab>
 </Tabs>
 
@@ -17291,7 +17696,8 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 - 输入视频的计费时长为<strong>实际输入的视频秒数</strong>。无输入视频时，仅按输出视频时长计费。
 - 输出视频的计费时长为<strong>成功生成的视频秒数</strong>。
-- 输入和输出单价均按输出视频分辨率确定，分别计算输入视频和输出视频的费用。
+- 输入和输出单价均按输出视频的分辨率和动态范围确定，分别计算输入视频和输出视频的费用。
+- 计费表中的 480P、720P、1080P 和 4K 均表示 SDR（标准动态范围）视频的价格，4K HDR 表示 HDR（高动态范围）视频的价格。
 
 <Note>
   以下模型所有地域均无免费额度。
@@ -17299,27 +17705,27 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "22%" }} /><col style={{ width: "14%" }} /><col style={{ width: "18%" }} /><col style={{ width: "18%" }} /><col style={{ width: "28%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "22%" }} /><col style={{ width: "14%" }} /><col style={{ width: "18%" }} /><col style={{ width: "18%" }} /><col style={{ width: "28%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频规格</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K HDR</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.297503元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.495838元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.612506元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.020844元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.225012元/秒</p></td><td style={{ verticalAlign: "top" }}><p>2.041687元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.37471元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.37471元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.74942元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.74942元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.49884元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.49884元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频规格</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.297503元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.495838元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.612506元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.020844元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.225012元/秒</p></td><td style={{ verticalAlign: "top" }}><p>2.041687元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>2.260439元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.718787元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K HDR</p></td><td style={{ verticalAlign: "top" }}><p>2.260439元/秒</p></td><td style={{ verticalAlign: "top" }}><p>4.302127元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.37471元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.37471元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.74942元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.74942元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.49884元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.49884元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="日本（东京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频规格</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K HDR</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频规格</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K HDR</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime-us</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.297503元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.495838元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.612506元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.020844元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.225012元/秒</p></td><td style={{ verticalAlign: "top" }}><p>2.041687元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频规格</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime-us</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.297503元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.495838元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.612506元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.020844元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.225012元/秒</p></td><td style={{ verticalAlign: "top" }}><p>2.041687元/秒</p></td></tr><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K HDR</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="中国香港">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频规格</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>happywan-prime</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.54元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.8元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K HDR</p></td><td style={{ verticalAlign: "top" }}><p>1.98元/秒</p></td><td style={{ verticalAlign: "top" }}><p>3.8元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happywan</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td><td style={{ verticalAlign: "top" }}><p>0.6元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -17724,11 +18130,11 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 计费规则：输入不计费，输出按成功生成的<strong>视频秒数</strong>计费。
 
-不同输出视频分辨率和视频类型（有声/无声）单价不同；请求失败不产生费用，也不消耗免费额度。
+不同输出视频分辨率和视频类型（有声/无声）单价不同，V7系列有声与无声视频单价相同；请求失败不产生费用，也不消耗免费额度。
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频类型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-max-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.83元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.65元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-c1-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.39元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.56元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.36元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.68元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.15元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v5.6-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.7元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v5.6-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.7元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频类型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v7-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.235元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.469元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.939元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.76元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.235元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.469元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.939元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.76元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-max-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.83元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.65元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-c1-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.39元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.56元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.36元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.68元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.15元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v5.6-t2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.7元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v5.6-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.7元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -17736,11 +18142,11 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 计费规则：输入不计费，输出按成功生成的<strong>视频秒数</strong>计费。
 
-不同输出视频分辨率和视频类型（有声/无声）单价不同；请求失败不产生费用，也不消耗免费额度。
+不同输出视频分辨率和视频类型（有声/无声）单价不同，V7系列有声与无声视频单价相同；请求失败不产生费用，也不消耗免费额度。
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频类型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-max-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.83元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.65元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-c1-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.39元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.56元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.36元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.68元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.15元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v5.6-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.7元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频类型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v7-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.235元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.469元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.939元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.76元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.235元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.469元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.939元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.76元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-max-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.83元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.33元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.65元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-c1-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.39元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.24元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.56元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v6-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.36元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.68元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.15元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v5.6-it2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.47元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.53元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.7元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>360P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.27元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.44元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -17758,9 +18164,23 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 ### 爱诗-参考生视频 <span id="pxr002a0h3001" />
 
-计费规则：输入不计费，输出按成功生成的<strong>视频秒数</strong>计费。
+计费规则（V7系列）：输入参考视频和输出视频均<strong>按视频秒数计费</strong>，有声与无声视频单价相同。请求失败不产生费用，也不消耗免费额度。
 
-不同输入参考类型、输出视频分辨率和视频类型（有声/无声）单价不同；请求失败不产生费用，也不消耗免费额度。
+计费公式：`费用 = (参考视频计费时长 + 输出视频计费时长) × 单价`。
+
+- 输入参考视频的计费时长为<strong>所有参考视频实际时长之和</strong>（统一向上取整至整数秒）。无参考视频时，仅按输出视频时长计费；参考图片和参考音频不计费。
+- 输出视频的计费时长为<strong>成功生成的视频秒数</strong>。
+- 单价按输出视频分辨率确定，参考视频和输出视频按同一单价计费。
+
+<Tabs>
+  <Tab title="华北2（北京）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频类型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入和输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={8} style={{ verticalAlign: "top" }}><p>pixverse/pixverse-v7-r2v</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>有声视频</p><p><code>audio=true</code></p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.235元/秒</p></td><td rowSpan={8} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.469元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.939元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.76元/秒</p></td></tr><tr><td rowSpan={4} style={{ verticalAlign: "top" }}><p>无声视频</p><p><code>audio=false</code></p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.235元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.469元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.939元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.76元/秒</p></td></tr></tbody></table>
+  </Tab>
+</Tabs>
+
+---
+
+计费规则（V6及更早系列）：输入不计费，输出按成功生成的<strong>视频秒数</strong>计费。不同输入参考类型、输出视频分辨率和视频类型（有声/无声）单价不同；请求失败不产生费用，也不消耗免费额度。
 
 <Tabs>
   <Tab title="华北2（北京）">
@@ -18436,11 +18856,11 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>decision-model-preview（<a href="/zh/model-studio/product-announcements#announcement-118907">2026 年 12 月 14 日下线</a>）</p></td><td colSpan={2} style={{ verticalAlign: "top" }}><p>限时免费</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>decision-model</p></td><td style={{ verticalAlign: "top" }}><p>0.3元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>decision-model</p></td><td style={{ verticalAlign: "top" }}><p>0.3元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>decision-model-preview（<a href="/zh/model-studio/product-announcements#announcement-118907">2026 年 12 月 14 日下线</a>）</p></td><td colSpan={2} style={{ verticalAlign: "top" }}><p>限时免费</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>decision-model</p></td><td style={{ verticalAlign: "top" }}><p>0.306元</p></td><td style={{ verticalAlign: "top" }}><p>无免费额度</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>decision-model</p></td><td style={{ verticalAlign: "top" }}><p>0.306元</p></td><td style={{ verticalAlign: "top" }}><p>无免费额度</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">

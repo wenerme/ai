@@ -196,5 +196,41 @@
     "skill": "google-ai-docs",
     "size": 95858,
     "updatedAt": "2026-12-17T05:43:56.356Z"
+  },
+  "google-ai-docs/changelog.md": {
+    "url": "https://aistudio.google.com/docs/changelog",
+    "skill": "google-ai-docs",
+    "size": 91280,
+    "updatedAt": "2026-12-17T10:44:37.544Z"
+  },
+  "google-ai-docs/deprecations.md": {
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "skill": "google-ai-docs",
+    "size": 27464,
+    "updatedAt": "2026-12-17T10:44:38.107Z"
+  },
+  "google-ai-docs/decisions-api.md": {
+    "url": "https://aistudio.google.com/docs/decisions-api",
+    "skill": "google-ai-docs",
+    "size": 48282,
+    "updatedAt": "2026-12-17T10:44:38.638Z"
+  },
+  "google-ai-docs/live-api.md": {
+    "url": "https://aistudio.google.com/docs/live-api",
+    "skill": "google-ai-docs",
+    "size": 13128,
+    "updatedAt": "2026-12-17T10:44:39.178Z"
+  },
+  "google-ai-docs/live-api/get-started-sdk.md": {
+    "url": "https://aistudio.google.com/docs/live-api/get-started-sdk",
+    "skill": "google-ai-docs",
+    "size": 9406,
+    "updatedAt": "2026-12-17T10:44:39.827Z"
+  },
+  "google-ai-docs/live-api/live-interactions.md": {
+    "url": "https://aistudio.google.com/docs/live-api/live-interactions",
+    "skill": "google-ai-docs",
+    "size": 50778,
+    "updatedAt": "2026-12-17T10:44:40.420Z"
   }
 }

@@ -108,11 +108,12 @@ describe("provider payloads", () => {
     expect(() => parsePage(spec, "application/json", '{"openapi":"3.0.0","paths":{}}')).toThrow("expected an OpenAPI");
     expect(() => parsePage(spec, "application/json", '{"openapi":"3.0.0","paths":{"/v1/chat":{"post":{}}}}')).toThrow("expected an OpenAPI");
     const json = '{"openapi":"3.1.0","info":{"title":"API"},"paths":{"/v1/chat":{"post":{"responses":{"200":{"description":"OK"}}}}}}\n';
-    expect(parsePage(spec, "application/json", json)).toMatchObject({ title: "API", content: json });
+    expect(parsePage({ ...spec, path: "openapi/v1.openapi.json" }, "application/json", json)).toMatchObject({ title: "API", content: json });
+    expect(() => parsePage(spec, "application/json", json)).toThrow("an OpenAPI artifact must be named");
   });
 
   test("validates native OpenAPI YAML and resolves YAML operation references", () => {
-    const route = { path: "api.yaml", url: "https://example.invalid/api.yaml" };
+    const route = { path: "relay.openapi.yaml", url: "https://example.invalid/api.yaml" };
     const input = `openapi: 3.0.0\npaths:\n  /chat/completions:\n    post:\n      responses:\n        '200':\n          description: OK\n`;
     const spec = parsePage(route, "text/yaml; charset=utf-8", input);
     expect(spec.content).toBe(input);
@@ -142,6 +143,41 @@ describe("provider payloads", () => {
     expect(() => parsePage(route, "text/markdown", "#### Key information\n\n<html>Error body without an H1</html>")).toThrow("incomplete");
   });
 
+  test("drops only the known Fal, Exa and ElevenLabs leading portal boilerplate", () => {
+    const sidebar = "> ## Agent Instructions\n> Portal sidebar.\n\n";
+    const notice = "> This is a page from the ElevenLabs documentation. For an index of the documentation, fetch https://elevenlabs.io/docs/llms.txt. Site instructions.\n\n";
+    for (const origin of ["https://fal.ai", "https://exa.ai"]) {
+      const route = { ...guide, url: `${origin}/docs/guide.md` };
+      expect(parsePage(route, "text/markdown", sidebar + markdown + "\n" + sidebar).content).toContain(markdown + "\n" + sidebar.trimEnd());
+      expect(() => parsePage(route, "text/markdown", sidebar + "# 404 Not Found\n\nAn error page was returned, not a reference.")).toThrow("incomplete");
+    }
+    const route = { ...guide, url: "https://elevenlabs.io/docs/guide.md" };
+    expect(parsePage(route, "text/markdown", notice + markdown).content).toBe(markdown);
+    expect(() => parsePage(guide, "text/markdown", notice + markdown)).toThrow("incomplete");
+  });
+
+  test("changes only the documented Exa service-key placeholder in the exact spec", () => {
+    const route = { path: "team-management.openapi.yaml", url: "https://exa.ai/docs/team-management-spec.yaml" };
+    // Synthesized placeholders exercise the literal-header branch without embedding credentials.
+    const verifiedPlaceholder = ["YOUR", "SERVICE", "KEY"].join("-");
+    const otherPlaceholder = ["other", "placeholder"].join("-");
+    const source = `openapi: 3.1.0
+paths:
+  /keys:
+    get:
+      description: |
+        Keep YOUR-SERVICE-KEY outside headers.
+        curl -H 'x-api-key: ${verifiedPlaceholder}'
+        curl -H 'x-api-key: ${otherPlaceholder}'
+      responses:
+        '200':
+          description: OK
+`;
+    const page = parsePage(route, "text/yaml", source);
+    expect(normalizePages([page])[0]?.content).toBe(source.replace("'x-api-key: YOUR-SERVICE-KEY'", '"x-api-key: ${EXA_SERVICE_KEY}"'));
+    expect(normalizePages([{ ...page, url: "https://example.invalid/team-management-spec.yaml" }])[0]?.content).toBe(source);
+  });
+
   test("Vercel model catalog reorder does not hide real prices or move text between models", () => {
     const route = { path: "models.md", url: "https://vercel.com/ai-gateway/models.md" };
     const footer = "\n\n\nIf you encounter incorrect information, report it at https://vercel.com/feedback.md.\n";
@@ -161,10 +197,14 @@ describe("provider payloads", () => {
   test("checks Mintlify API pointers against the bundled specs", () => {
     const docs = { ...source, discovery: { kind: "llms", path: "/cn/llms.txt" } as const, defaultSpec: "/cn/specs/api.json" };
     const apiPage = parsePage(guide, "text/markdown", markdown + "\n````yaml specs/api.json POST /v1/chat\n````\n");
-    const spec = parsePage({ url: "https://example.invalid/cn/specs/api.json", path: "specs/api.json" }, "application/json",
+    const spec = parsePage({ url: "https://example.invalid/cn/specs/api.json", path: "specs/api.openapi.json" }, "application/json",
       '{"openapi":"3.1.0","paths":{"/v1/chat":{"post":{"responses":{"200":{"description":"OK"}}}}}}');
     expect(() => verifySpecOperations(docs, [apiPage])).toThrow("missing POST /v1/chat");
     expect(() => verifySpecOperations(docs, [apiPage, spec])).not.toThrow();
+    const alternate = parsePage(guide, "text/markdown", markdown + "\n````yaml /specs/api.json POST /v1/chat\n````\n");
+    expect(() => verifySpecOperations(docs, [alternate, spec])).toThrow("missing POST /v1/chat");
+    const withAlias = { ...docs, specReferences: { "/specs/api.json": "/cn/specs/api.json" } };
+    expect(() => verifySpecOperations(withAlias, [alternate, spec])).not.toThrow();
     const implicit = (method: string, path: string) => parsePage(guide, "text/markdown", markdown + `\n\`\`\`\`yaml ${method} ${path}\n\`\`\`\`\n`);
     expect(() => verifySpecOperations(docs, [implicit("POST", "/v1/chat"), spec])).not.toThrow();
     expect(() => verifySpecOperations(docs, [implicit("GET", "/v1/chat"), spec])).toThrow("missing GET /v1/chat");
@@ -352,12 +392,58 @@ describe("CI provider refresh", () => {
   }
 
   test("opts in only the nine intended sources with a pinned page set", () => {
-    const sources = providerSources.filter((p) => p.refreshInCI);
+    const sources = providerSources.filter((p) => p.refreshInCI === true);
     expect(sources.map((p) => p.skill).sort()).toEqual([
       "aws-bedrock-docs", "azure-foundry-docs", "deepinfra-docs", "fireworks-ai-docs", "huawei-modelarts-maas-docs",
       "siliconflow-docs", "together-ai-docs", "vercel-ai-gateway-docs", "xai-grok-docs",
     ]);
     expect(sources.every((p) => p.selected?.length === p.minPages && p.minPages === p.maxPages)).toBe(true);
+  });
+
+  test("includes exactly the reviewed domestic providers in a separate CI group", () => {
+    const domestic = providerSources.filter((p) => p.refreshInCI === "domestic").map((p) => p.skill).sort();
+    expect(domestic).toEqual([
+      "aliyun-bailian-docs", "deepseek-docs", "kimi-docs", "mimo-docs", "minimax-docs", "stepfun-docs", "volcengine-ark-docs", "zhipu-docs",
+    ]);
+    expect(new Set(providerSources.map(({skill}) => skill)).size).toBe(providerSources.length);
+  });
+
+  test("checks dynamic baseline completeness against the recorded index before allowing CI fallback", async () => {
+    const root = mkdtempSync(join(tmpdir(), "dynamic-provider-ci-"));
+    const source = { ...good, selected: undefined, minPages: 1, maxPages: 5 };
+    const dir = join(root, "skills", source.skill, "references");
+    try {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, "..", "SKILL.md"), "# Skill\n");
+      writeFileSync(join(dir, "guide.md"), markdown);
+      const recorded = renderIndex(source, [parsePage({ ...guide, url: `${source.origin}/cn/guide.md` }, "text/markdown", markdown)]);
+      writeFileSync(join(dir, "index.md"), recorded);
+      let fetches = 0;
+      const options = { root, scan: () => {}, request: async () => { fetches++; return new Response(null, { status: 404 }); } };
+      expect((await refreshCISources([source], options))[0]?.outcome.state).toBe("retained");
+      expect(fetches).toBe(1);
+      writeFileSync(join(dir, "index.md"), recorded.replace(`${source.origin}/cn/guide.md`, "https://other.invalid/cn/guide.md"));
+      expect((await refreshCISources([source], options))[0]?.outcome.state).toBe("failed");
+      expect(fetches).toBe(1);
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+
+  test("round-trips a dynamic sitemap baseline with parentheses in the source URL", async () => {
+    const root = mkdtempSync(join(tmpdir(), "dynamic-provider-parentheses-"));
+    try {
+      const source = { ...good, selected: undefined, maxPages: 2, discovery: { kind: "sitemap", path: "/sitemap.xml" } as const };
+      const output = join(root, "skills", source.skill, "references");
+      mkdirSync(output, { recursive: true });
+      writeFileSync(join(output, "..", "SKILL.md"), "# Skill\n");
+      writeFileSync(join(output, "guide.md"), markdown);
+      writeFileSync(join(output, "guide(v2).md"), markdown);
+      const input = `<urlset><url><loc>${source.origin}/cn/guide</loc></url><url><loc>${source.origin}/cn/guide(v2)</loc></url></urlset>`;
+      const pages = discoverRoutes(source, input).map((route) => parsePage(route, "text/markdown", markdown));
+      const rendered = renderIndex(source, pages);
+      expect(rendered).toContain(`guide%28v2%29.md) · [source](<${source.origin}/cn/guide(v2).md>)`);
+      writeFileSync(join(output, "index.md"), rendered);
+      expect((await refreshCISources([source], { root, scan: () => {}, request: async () => new Response(null, { status: 404 }) }))[0]?.outcome.state).toBe("retained");
+    } finally { rmSync(root, { recursive: true, force: true }); }
   });
 
   test("retains the entire previous snapshot after incomplete discovery, a partial fetch, or shrink; later sources update", async () => {

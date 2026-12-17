@@ -12,6 +12,8 @@ CRITICAL: grep `references/` for keywords before answering.
 
 ## Reference Index (664 docs)
 
+- [Cross-provider model catalog sources](model-catalog-sources.md) for price and context-window lookups
+
 ### Providers (170 docs)
 - `references/providers/` — Provider-specific guides for OpenAI, Anthropic, Azure, AWS Bedrock, Google Vertex AI, Gemini, Cohere, Mistral, Groq, Together AI, Fireworks, Deepseek, Ollama, vLLM, Hugging Face, Replicate, Perplexity, Cerebras, Sambanova, xAI, and 80+ more
 

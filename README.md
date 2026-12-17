@@ -10,7 +10,7 @@ npx skills add wenerme/ai --skill <skill-name>
 <!--region skills-->
 ## Skills
 
-> 142 skills available
+> 158 skills available
 
 | Skill | Description | Source |
 |-------|-------------|--------|
@@ -33,11 +33,14 @@ npx skills add wenerme/ai --skill <skill-name>
 | [argocd-docs](./skills/argocd-docs/SKILL.md) | Use when installing, configuring, operating, securing, upgrading, troubleshooting, extending, or developing Argo CD and... | [argoproj/argo-cd/docs](https://github.com/argoproj/argo-cd/tree/master/docs) |
 | [aws-bedrock-docs](./skills/aws-bedrock-docs/SKILL.md) | Use when integrating Amazon Bedrock hosted inference, choosing bedrock-runtime or bedrock-mantle, calling Converse or... | [docs.aws.amazon.com](https://docs.aws.amazon.com/bedrock/latest/userguide/llms.txt) |
 | [azure-foundry-docs](./skills/azure-foundry-docs/SKILL.md) | Use when integrating Microsoft Foundry (Azure AI Foundry), using Azure OpenAI Responses, selecting Azure-sold models, or... | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/foundry/) |
+| [bfl-docs](./skills/bfl-docs/SKILL.md) | Use when integrating the Black Forest Labs FLUX API for image generation, editing, or video, polling asynchronous... | [docs.bfl.ml](https://docs.bfl.ml/llms.txt) |
+| [bifrost-docs](./skills/bifrost-docs/SKILL.md) | Use when working with the Bifrost OSS AI gateway, OpenAI-compatible inference, provider configuration, routing rules,... | [docs.getbifrost.ai](https://docs.getbifrost.ai/_llms/oss.txt) |
 | [biome-docs](./skills/biome-docs/SKILL.md) | Biome documentation — fast web toolchain for JavaScript, TypeScript, JSX, JSON, CSS, and GraphQL. Covers linter (473... | [biomejs/website](https://github.com/biomejs/website) |
 | [biome-lint](./skills/biome-lint/SKILL.md) | Use when fixing Biome linter errors, TypeScript/tsgo type-check errors, or running lint/typecheck workflows |  |
 | [brainstorming](./skills/brainstorming/SKILL.md) | You MUST use this before any creative work - creating features, building components, adding functionality, or modifying... | [obra/superpowers](https://github.com/obra/superpowers) |
 | [bun-docs](./skills/bun-docs/SKILL.md) | Use when working with the Bun JavaScript runtime, package manager, bundler, or test runner: HTTP server, file I/O,... | [oven-sh/bun](https://github.com/oven-sh/bun) |
 | [bun-ffi-interop-pattern](./skills/bun-ffi-interop-pattern/SKILL.md) | Use when calling native libraries via bun:ffi, loading shared libraries with dlopen, or working with FFI pointers and C... |  |
+| [byteplus-modelark-docs](./skills/byteplus-modelark-docs/SKILL.md) | Use when integrating international BytePlus ModelArk for Seedance video jobs, Seedream image generation, asynchronous... | [ai.byteplus.com](https://ai.byteplus.com/ark/llms.txt) |
 | [caddy-docs](./skills/caddy-docs/SKILL.md) | USE THIS SKILL WHEN working with the Caddy web server: Caddyfile configuration, reverse_proxy, automatic HTTPS, TLS,... | [caddyserver.com](https://caddyserver.com/docs) |
 | [chrome-devtools](./skills/chrome-devtools/SKILL.md) | Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web... | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
 | [claude-code-docs](./skills/claude-code-docs/SKILL.md) | Use when answering questions about Claude Code CLI features, configuration, hooks, skills, MCP, permissions, settings,... | [anthropics/claude-code](https://github.com/anthropics/claude-code) |
@@ -64,10 +67,14 @@ npx skills add wenerme/ai --skill <skill-name>
 | [duckdb-ops](./skills/duckdb-ops/SKILL.md) | Use when deploying, operating, securing, sizing, logging, containerizing, or managing DuckDB in production or... | [duckdb/duckdb-web/docs/current/operations_manual](https://github.com/duckdb/duckdb-web/tree/main/docs/current/operations_manual) |
 | [duckdb-quack](./skills/duckdb-quack/SKILL.md) | Use when deploying, connecting to, securing, configuring, or troubleshooting DuckDB Quack remote protocol servers and... | [duckdb/duckdb-web/docs/current/quack](https://github.com/duckdb/duckdb-web/tree/main/docs/current/quack) |
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | Use when writing, debugging, optimizing, or checking DuckDB SQL syntax, statements, functions, data types, dialect, or... | [duckdb/duckdb-web/docs/current/sql](https://github.com/duckdb/duckdb-web/tree/main/docs/current/sql) |
+| [elevenlabs-docs](./skills/elevenlabs-docs/SKILL.md) | Use when integrating ElevenLabs audio APIs for text to speech, speech to text, streaming, voice selection,... | [elevenlabs.io](https://elevenlabs.io/docs/llms.txt) |
 | [evalscope-cli](./skills/evalscope-cli/SKILL.md) | LLM evaluation & inference performance testing via the evalscope CLI. Translates natural language requests into... | [modelscope/evalscope](https://github.com/modelscope/evalscope) |
 | [evalscope-docs](./skills/evalscope-docs/SKILL.md) | USE THIS SKILL WHEN working with EvalScope (ModelScope LLM evaluation framework): running evaluations, TaskConfig,... | [modelscope/evalscope](https://github.com/modelscope/evalscope) |
+| [exa-docs](./skills/exa-docs/SKILL.md) | Use when integrating the Exa web search API, Contents, Answer, Find Similar, or the separate Team Management API,... | [exa.ai](https://exa.ai/docs/llms.txt) |
+| [fal-docs](./skills/fal-docs/SKILL.md) | Use when working with fal hosted Model APIs, endpoint IDs, key authentication, synchronous inference, queue submission... | [fal.ai](https://fal.ai/docs/llms.txt) |
 | [find-skills](./skills/find-skills/SKILL.md) | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is... | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 | [fireworks-ai-docs](./skills/fireworks-ai-docs/SKILL.md) | Use when integrating Fireworks AI hosted inference, using Chat Completions or Responses, listing models, or checking... | [docs.fireworks.ai](https://docs.fireworks.ai/llms.txt) |
+| [fish-audio-docs](./skills/fish-audio-docs/SKILL.md) | Use when integrating Fish Audio text-to-speech, SSE or WebSocket audio streaming, voice design or voice model APIs, or... | [docs.fish.audio](https://docs.fish.audio/llms.txt) |
 | [gemini-cli-docs](./skills/gemini-cli-docs/SKILL.md) | Use when working with Gemini CLI (Google's AI coding agent): CLI commands, authentication, settings, sandbox mode, model... | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | Use when working with Google Cloud Gemini Enterprise Agent Platform: Agent Studio, Agent Runtime, Managed Agents API,... | [docs.cloud.google.com](https://docs.cloud.google.com/gemini-enterprise-agent-platform) |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | Ghostty terminal emulator documentation — fast, native, cross-platform GPU-accelerated terminal. Covers configuration... | [ghostty-org/website](https://github.com/ghostty-org/website) |
@@ -79,7 +86,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [glab-cli](./skills/glab-cli/SKILL.md) | Use when interacting with GitLab via the glab CLI: creating/reviewing merge requests, managing issues, monitoring CI/CD... | [gitlab-org/cli](https://github.com/gitlab-org/cli) |
 | [glab-docs](./skills/glab-docs/SKILL.md) | glab CLI documentation — GitLab's official command-line tool. Covers merge requests, issues, CI/CD pipelines,... | [gitlab-org/cli](https://github.com/gitlab-org/cli) |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | Use when working with the Gemini REST API: generateContent, streamGenerateContent, embedContent, caching, file uploads,... | [ai.google.dev](https://ai.google.dev) |
-| [google-ai-docs](./skills/google-ai-docs/SKILL.md) | Use when learning about Gemini model capabilities, guides, and concepts: text generation, thinking/reasoning, vision,... | [ai.google.dev](https://ai.google.dev) |
+| [google-ai-docs](./skills/google-ai-docs/SKILL.md) | Use when looking up Gemini API developer guides, changelog, deprecations, Decisions API, Live Interactions, model... | [ai.google.dev](https://ai.google.dev) |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | Use when working with Grafana: dashboards, panels, visualizations, alerting, data sources (Prometheus, Loki,... | [grafana/grafana](https://github.com/grafana/grafana) |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | Use when working with Grafana plugins and plugin-specific docs, including data source/app/panel plugins such as... | [grafana.com](https://grafana.com/docs/plugins) |
 | [hono-docs](./skills/hono-docs/SKILL.md) | Use when working with Hono, the Web Standards JavaScript/TypeScript framework: Hono app/router APIs, Context and Request... | [honojs/website/docs](https://github.com/honojs/website/tree/main/docs) |
@@ -88,6 +95,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [humanizer](./skills/humanizer/SKILL.md) | Rewrite AI-sounding text so it reads like the writer without changing what it says. | [blader/humanizer](https://github.com/blader/humanizer) |
 | [image-prompt-guide](./skills/image-prompt-guide/SKILL.md) | USE THIS SKILL WHEN writing prompts for AI image generation: creating illustrations, cover images, infographics,... |  |
 | [immich-docs](./skills/immich-docs/SKILL.md) | Immich documentation — self-hosted photo/video management. Covers installation (Docker, Kubernetes, Synology, TrueNAS,... | [immich-app/immich](https://github.com/immich-app/immich) |
+| [jiekou-docs](./skills/jiekou-docs/SKILL.md) | Use when working with JieKou AI (接口AI) model APIs, including regional base URLs, model discovery, OpenAI-compatible... | [docs.jiekou.ai](https://docs.jiekou.ai/llms.txt) |
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | justfile (just) documentation — a command runner with make-inspired syntax. Covers recipes (parameters, dependencies,... | [casey/just](https://github.com/casey/just) |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | K3s documentation — lightweight Kubernetes for IoT/edge. Covers installation (air-gap, private registry, HA),... | [k3s-io/docs](https://github.com/k3s-io/docs) |
 | [kimi-docs](./skills/kimi-docs/SKILL.md) | Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面), including Chat Completions, Responses,... | [platform.kimi.com](https://platform.kimi.com/docs/llms.txt) |
@@ -106,6 +114,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [minimax-docs](./skills/minimax-docs/SKILL.md) | Use when integrating mainland China MiniMax text models, including its OpenAI Chat Completions, Responses and Anthropic... | [platform.minimax.cn](https://platform.minimax.cn/docs/llms.txt) |
 | [model-reference](./skills/model-reference/SKILL.md) | Use when looking up or comparing current AI model IDs, lifecycle, context/output limits, pricing, modalities,... |  |
 | [nats-docs](./skills/nats-docs/SKILL.md) | Use when working with NATS: core messaging, subjects, request-reply, queue groups, JetStream streams/consumers/KV/object... | [nats-io/nats.docs](https://github.com/nats-io/nats.docs) |
+| [novita-docs](./skills/novita-docs/SKILL.md) | Use when working with Novita AI model APIs, including OpenAI-compatible chat, model IDs and token pricing, asynchronous... | [docs.novita.ai](https://docs.novita.ai/llms.txt) |
 | [openai-api](./skills/openai-api/SKILL.md) | Use when working with the OpenAI REST API: Responses API, Chat Completions, audio transcription/speech, embeddings,... | [platform.openai.com](https://platform.openai.com/docs) |
 | [openai-docs](./skills/openai-docs/SKILL.md) | Use when answering questions about OpenAI platform features, guides, and concepts: Responses API usage, agents, function... | [platform.openai.com](https://platform.openai.com/docs) |
 | [openai-sdk-python](./skills/openai-sdk-python/SKILL.md) | Use when writing Python code with the OpenAI SDK (openai package): creating responses, chat completions, audio... | [openai/openai-python](https://github.com/openai/openai-python) |
@@ -115,9 +124,13 @@ npx skills add wenerme/ai --skill <skill-name>
 | [openrouter-docs](./skills/openrouter-docs/SKILL.md) | Use when working with the OpenRouter API: model routing, provider selection, model variants (free/nitro/thinking), tool... | [openrouter.ai](https://openrouter.ai/docs) |
 | [orpc-docs](./skills/orpc-docs/SKILL.md) | Use when working with oRPC (OpenAPI Remote Procedure Call): defining type-safe RPC procedures, routers, middleware,... | [unnoq/orpc](https://github.com/unnoq/orpc) |
 | [orpc-implementation-sops](./skills/orpc-implementation-sops/SKILL.md) | Use when building, updating, or refactoring oRPC contracts, server handlers, clients, or React Query integration |  |
+| [paile-docs](./skills/paile-docs/SKILL.md) | Use when working with the English PPIO Model API docs at docs.ppio.ai, including model discovery, OpenAI-compatible... | [docs.ppio.ai](https://docs.ppio.ai/llms.txt) |
 | [papermc-docs](./skills/papermc-docs/SKILL.md) | PaperMC documentation — high-performance Minecraft Java server (Paper), Velocity proxy, and Adventure text API. Covers... | [PaperMC/docs](https://github.com/PaperMC/docs) |
 | [peekaboo](./skills/peekaboo/SKILL.md) | Use when using Peekaboo as an installed macOS automation CLI or MCP server: screenshots, UI inspection, clicking,... | [steipete/peekaboo](https://github.com/steipete/peekaboo) |
+| [pixverse-docs](./skills/pixverse-docs/SKILL.md) | Use when integrating the PixVerse Platform API for text-to-video or image-to-video, submitting and polling generation... | [docs.platform.pixverse.ai](https://docs.platform.pixverse.ai/llms.txt) |
+| [portkey-docs](./skills/portkey-docs/SKILL.md) | Use when working with Portkey AI Gateway inference, gateway authentication and headers, routing configs, fallbacks, Chat... | [portkey.ai](https://portkey.ai/docs/_llms/latest.txt) |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | Use when working with PowerDNS Authoritative Server: pdns.conf settings, backends, DNSSEC, primary/secondary operation,... | [PowerDNS/pdns/docs](https://github.com/PowerDNS/pdns/tree/master/docs) |
+| [ppio-docs](./skills/ppio-docs/SKILL.md) | Use when working with mainland China PPIO (派欧云) model APIs, including model discovery, OpenAI-compatible chat, async... | [ppio.com](https://ppio.com/docs/llms.txt) |
 | [ppt-master](./skills/ppt-master/SKILL.md) | AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating... | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | Use when working with PyTorch APIs, tensors, autograd, torch.nn, torch.optim, torch.compile, export, distributed/RPC,... | [pytorch/pytorch/docs](https://github.com/pytorch/pytorch/tree/main/docs) |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | Use when upgrading react-resizable-panels from v3 to v4, fixing v4 type/runtime errors (PanelGroup not exported,... |  |
@@ -131,6 +144,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [stepfun-docs](./skills/stepfun-docs/SKILL.md) | Use when integrating the mainland China StepFun API (阶跃星辰), including Step models, Chat Completions, Responses,... | [platform.stepfun.com](https://platform.stepfun.com/docs/llms.txt) |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | Use when building, configuring, upgrading, testing, documenting, or publishing Storybook component workbenches,... | [storybookjs/storybook/docs](https://github.com/storybookjs/storybook/tree/next/docs) |
 | [swift-ms-docs](./skills/swift-ms-docs/SKILL.md) | USE THIS SKILL WHEN working with ms-swift (ModelScope Swift): fine-tuning LLMs/VLMs, LoRA/QLoRA/DoRA training, GRPO... | [modelscope/swift](https://github.com/modelscope/swift) |
+| [tavily-docs](./skills/tavily-docs/SKILL.md) | Use when integrating Tavily Search, Extract, Crawl, Map, or Research, including research task polling and streaming, API... | [docs.tavily.com](https://docs.tavily.com/llms.txt) |
 | [tea-cli](./skills/tea-cli/SKILL.md) | tea CLI documentation — Gitea's official command-line tool. Covers login/auth, issues, pull requests (checkout, merge,... | [gitea.com](https://gitea.com/gitea/tea) |
 | [tencent-cls](./skills/tencent-cls/SKILL.md) | Use when querying or analyzing Tencent Cloud CLS (Cloud Log Service) logs: writing CQL search queries, performing SQL... | [cloud.tencent.com](https://cloud.tencent.com/document/product/614) |
 | [terraform-docs](./skills/terraform-docs/SKILL.md) | Use when working with the terraform-docs CLI for generating Terraform module documentation:... | [terraform-docs/terraform-docs/docs](https://github.com/terraform-docs/terraform-docs/tree/master/docs) |
@@ -142,12 +156,14 @@ npx skills add wenerme/ai --skill <skill-name>
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing,... | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | Use when working with Ultralytics YOLO, including YOLO26/YOLO11/YOLOv8 models, detect/segment/classify/pose/OBB tasks,... | [ultralytics/ultralytics/docs](https://github.com/ultralytics/ultralytics/tree/main/docs) |
 | [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | Use when integrating Vercel AI Gateway via REST or OpenAI-compatible Chat Completions, listing gateway model IDs, or... | [vercel.com](https://vercel.com/docs/ai-gateway) |
+| [vidu-docs](./skills/vidu-docs/SKILL.md) | Use when integrating the international Vidu API for video generation, model selection, task results, callback... | [platform.vidu.com](https://platform.vidu.com/docs/llms.txt) |
 | [vite-docs](./skills/vite-docs/SKILL.md) | Vite documentation — next-generation frontend build tool. Covers configuration (shared, server, build, preview, SSR, dep... | [vitejs/vite](https://github.com/vitejs/vite) |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | Vitest documentation — next-generation testing framework powered by Vite. Covers test API (describe, test, expect, vi,... | [vitest-dev/vitest](https://github.com/vitest-dev/vitest) |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | Use when working with vLLM inference engine: OpenAI-compatible serving, model deployment, quantization (AWQ, GPTQ, FP8,... | [vllm-project/vllm](https://github.com/vllm-project/vllm) |
 | [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | Use when integrating Volcengine Ark (火山方舟) APIs for Doubao or Seed models in mainland China, including model endpoints,... | [ark.volcengine.com](https://ark.volcengine.com/llms.txt) |
 | [wails-docs](./skills/wails-docs/SKILL.md) | Wails documentation — build desktop applications using Go and web technologies (HTML/CSS/JS). Covers installation,... | [wailsapp/wails](https://github.com/wailsapp/wails) |
 | [waku-docs](./skills/waku-docs/SKILL.md) | Use when working with Waku, the React 19 framework for React Server Components: file-system routing, createPages... | [wakujs/waku/docs](https://github.com/wakujs/waku/tree/main/docs) |
+| [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | Use when integrating WaveSpeedAI model discovery, asynchronous generation, result polling, webhooks, pricing, balance,... | [wavespeed.ai](https://wavespeed.ai/docs/llms.txt) |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | Use when designing, creating, or modifying PostgreSQL table schemas in the Wode project, including ID strategy,... |  |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | Use when implementing event-driven communication between React components using Emittery, including event types, sidecar... |  |
 | [writing-skills](./skills/writing-skills/SKILL.md) | Use when creating new skills, editing existing skills, or verifying skills work before deployment | [obra/superpowers](https://github.com/obra/superpowers) |
@@ -348,6 +364,26 @@ Use when integrating Microsoft Foundry (Azure AI Foundry), using Azure OpenAI Re
 
 </details>
 <details>
+<summary><code>bfl-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill bfl-docs
+```
+
+Use when integrating the Black Forest Labs FLUX API for image generation, editing, or video, polling asynchronous results, or checking FLUX schemas, credits, pricing, and API errors.
+
+</details>
+<details>
+<summary><code>bifrost-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill bifrost-docs
+```
+
+Use when working with the Bifrost OSS AI gateway, OpenAI-compatible inference, provider configuration, routing rules, retries and fallbacks, virtual keys, or model aliases and pricing overrides.
+
+</details>
+<details>
 <summary><code>biome-docs</code></summary>
 
 ```bash
@@ -395,6 +431,16 @@ npx skills add wenerme/ai --skill bun-ffi-interop-pattern
 ```
 
 Use when calling native libraries via bun:ffi, loading shared libraries with dlopen, or working with FFI pointers and C struct memory layouts
+
+</details>
+<details>
+<summary><code>byteplus-modelark-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill byteplus-modelark-docs
+```
+
+Use when integrating international BytePlus ModelArk for Seedance video jobs, Seedream image generation, asynchronous task usage, pricing or regional API endpoints.
 
 </details>
 <details>
@@ -658,6 +704,16 @@ Use when writing, debugging, optimizing, or checking DuckDB SQL syntax, statemen
 
 </details>
 <details>
+<summary><code>elevenlabs-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill elevenlabs-docs
+```
+
+Use when integrating ElevenLabs audio APIs for text to speech, speech to text, streaming, voice selection, authentication or workspace credit usage.
+
+</details>
+<details>
 <summary><code>evalscope-cli</code></summary>
 
 ```bash
@@ -678,6 +734,26 @@ USE THIS SKILL WHEN working with EvalScope (ModelScope LLM evaluation framework)
 
 </details>
 <details>
+<summary><code>exa-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill exa-docs
+```
+
+Use when integrating the Exa web search API, Contents, Answer, Find Similar, or the separate Team Management API, including request fields, response schemas, pricing, and rate limits.
+
+</details>
+<details>
+<summary><code>fal-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill fal-docs
+```
+
+Use when working with fal hosted Model APIs, endpoint IDs, key authentication, synchronous inference, queue submission and results, webhooks, request errors, or the fal model catalog and pricing API.
+
+</details>
+<details>
 <summary><code>find-skills</code></summary>
 
 ```bash
@@ -695,6 +771,16 @@ npx skills add wenerme/ai --skill fireworks-ai-docs
 ```
 
 Use when integrating Fireworks AI hosted inference, using Chat Completions or Responses, listing models, or checking serverless pricing, limits, and API changes.
+
+</details>
+<details>
+<summary><code>fish-audio-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill fish-audio-docs
+```
+
+Use when integrating Fish Audio text-to-speech, SSE or WebSocket audio streaming, voice design or voice model APIs, or checking Fish Audio quotas, pricing, and key scopes.
 
 </details>
 <details>
@@ -814,7 +900,7 @@ Use when working with the Gemini REST API: generateContent, streamGenerateConten
 npx skills add wenerme/ai --skill google-ai-docs
 ```
 
-Use when learning about Gemini model capabilities, guides, and concepts: text generation, thinking/reasoning, vision, audio, video, structured output, function calling, code execution, grounding, prompt caching, context windows, safety, embeddings, pricing, or OpenAI compatibility.
+Use when looking up Gemini API developer guides, changelog, deprecations, Decisions API, Live Interactions, model capabilities, structured output, tool calling, grounding, caching, safety, embeddings, pricing, or OpenAI compatibility.
 
 </details>
 <details>
@@ -898,6 +984,16 @@ npx skills add wenerme/ai --skill immich-docs
 ```
 
 Immich documentation — self-hosted photo/video management. Covers installation (Docker, Kubernetes, Synology, TrueNAS, Unraid), administration (backup, OAuth, reverse proxy, storage templates), features (facial recognition, ML acceleration, hardware transcoding, mobile backup, libraries, search), and developer guides. USE THIS SKILL WHEN the user asks about Immich, immich install, immich backup, immich facial recognition, or immich transcoding.
+
+</details>
+<details>
+<summary><code>jiekou-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill jiekou-docs
+```
+
+Use when working with JieKou AI (接口AI) model APIs, including regional base URLs, model discovery, OpenAI-compatible chat, async media task results, pricing, billing, or API errors.
 
 </details>
 <details>
@@ -1081,6 +1177,16 @@ Use when working with NATS: core messaging, subjects, request-reply, queue group
 
 </details>
 <details>
+<summary><code>novita-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill novita-docs
+```
+
+Use when working with Novita AI model APIs, including OpenAI-compatible chat, model IDs and token pricing, asynchronous LLM batches, billing, or API errors.
+
+</details>
+<details>
 <summary><code>openai-api</code></summary>
 
 ```bash
@@ -1171,6 +1277,16 @@ Use when building, updating, or refactoring oRPC contracts, server handlers, cli
 
 </details>
 <details>
+<summary><code>paile-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill paile-docs
+```
+
+Use when working with the English PPIO Model API docs at docs.ppio.ai, including model discovery, OpenAI-compatible chat, async task results, billing, API errors, or releases.
+
+</details>
+<details>
 <summary><code>papermc-docs</code></summary>
 
 ```bash
@@ -1191,6 +1307,26 @@ Use when using Peekaboo as an installed macOS automation CLI or MCP server: scre
 
 </details>
 <details>
+<summary><code>pixverse-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill pixverse-docs
+```
+
+Use when integrating the PixVerse Platform API for text-to-video or image-to-video, submitting and polling generation tasks, handling webhook callbacks, or checking credits, pricing, and concurrency.
+
+</details>
+<details>
+<summary><code>portkey-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill portkey-docs
+```
+
+Use when working with Portkey AI Gateway inference, gateway authentication and headers, routing configs, fallbacks, Chat Completions, Responses, the Portkey model catalog, or gateway errors.
+
+</details>
+<details>
 <summary><code>powerdns-docs</code></summary>
 
 ```bash
@@ -1198,6 +1334,16 @@ npx skills add wenerme/ai --skill powerdns-docs
 ```
 
 Use when working with PowerDNS Authoritative Server: pdns.conf settings, backends, DNSSEC, primary/secondary operation, catalog zones, DNS UPDATE, TSIG, Lua records, HTTP API, pdnsutil, pdns_control, zone2sql, performance, upgrades, security advisories, and authoritative-server troubleshooting.
+
+</details>
+<details>
+<summary><code>ppio-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill ppio-docs
+```
+
+Use when working with mainland China PPIO (派欧云) model APIs, including model discovery, OpenAI-compatible chat, async video task status, billing, errors, or release notes.
 
 </details>
 <details>
@@ -1331,6 +1477,16 @@ USE THIS SKILL WHEN working with ms-swift (ModelScope Swift): fine-tuning LLMs/V
 
 </details>
 <details>
+<summary><code>tavily-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill tavily-docs
+```
+
+Use when integrating Tavily Search, Extract, Crawl, Map, or Research, including research task polling and streaming, API authentication, usage credits, and rate limits.
+
+</details>
+<details>
 <summary><code>tea-cli</code></summary>
 
 ```bash
@@ -1441,6 +1597,16 @@ Use when integrating Vercel AI Gateway via REST or OpenAI-compatible Chat Comple
 
 </details>
 <details>
+<summary><code>vidu-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill vidu-docs
+```
+
+Use when integrating the international Vidu API for video generation, model selection, task results, callback verification, credit balances or usage limits.
+
+</details>
+<details>
 <summary><code>vite-docs</code></summary>
 
 ```bash
@@ -1498,6 +1664,16 @@ npx skills add wenerme/ai --skill waku-docs
 ```
 
 Use when working with Waku, the React 19 framework for React Server Components: file-system routing, createPages low-level routing, server/client components, API routes, server actions, navigation/prefetching, request context, custom routers, adapters, static or dynamic deployments, Cloudflare/AWS Lambda/Docker deployment, CSP, redirects, typed routes, no-SSR, or Waku build/runtime behavior.
+
+</details>
+<details>
+<summary><code>wavespeed-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill wavespeed-docs
+```
+
+Use when integrating WaveSpeedAI model discovery, asynchronous generation, result polling, webhooks, pricing, balance, usage or rate limits.
 
 </details>
 <details>
@@ -1583,13 +1759,13 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 142 skills, 62181 files, 663 MiB total
+> 158 skills, 62384 files, 671 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
 | [agent-browser](./skills/agent-browser/SKILL.md) | 1 | 3.2 KiB |
 | [ai-sdk](./skills/ai-sdk/SKILL.md) | 1 | 5.7 KiB |
-| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 23 | 2.4 MiB |
+| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.6 MiB |
 | [aliyun-cli-docs](./skills/aliyun-cli-docs/SKILL.md) | 27 | 183 KiB |
 | [alpine-aports-docs](./skills/alpine-aports-docs/SKILL.md) | 7 | 41 KiB |
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
@@ -1606,11 +1782,14 @@ Use when implementing React state management with Zustand, including context-sco
 | [argocd-docs](./skills/argocd-docs/SKILL.md) | 432 | 3.0 MiB |
 | [aws-bedrock-docs](./skills/aws-bedrock-docs/SKILL.md) | 10 | 707 KiB |
 | [azure-foundry-docs](./skills/azure-foundry-docs/SKILL.md) | 7 | 371 KiB |
+| [bfl-docs](./skills/bfl-docs/SKILL.md) | 17 | 220 KiB |
+| [bifrost-docs](./skills/bifrost-docs/SKILL.md) | 13 | 288 KiB |
 | [biome-docs](./skills/biome-docs/SKILL.md) | 1054 | 14 MiB |
 | [biome-lint](./skills/biome-lint/SKILL.md) | 4 | 13 KiB |
 | [brainstorming](./skills/brainstorming/SKILL.md) | 1 | 4.6 KiB |
 | [bun-docs](./skills/bun-docs/SKILL.md) | 1391 | 4.5 MiB |
 | [bun-ffi-interop-pattern](./skills/bun-ffi-interop-pattern/SKILL.md) | 1 | 4.8 KiB |
+| [byteplus-modelark-docs](./skills/byteplus-modelark-docs/SKILL.md) | 16 | 598 KiB |
 | [caddy-docs](./skills/caddy-docs/SKILL.md) | 82 | 667 KiB |
 | [chrome-devtools](./skills/chrome-devtools/SKILL.md) | 1 | 4.7 KiB |
 | [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 169 | 9.1 MiB |
@@ -1619,16 +1798,16 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 335 | 3.3 MiB |
 | [cloudflare-docs](./skills/cloudflare-docs/SKILL.md) | 3 | 39 KiB |
 | [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 849 | 6.1 MiB |
-| [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1464 | 11 MiB |
+| [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1454 | 11 MiB |
 | [cloudflare-security](./skills/cloudflare-security/SKILL.md) | 1078 | 6.5 MiB |
-| [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 924 | 11 MiB |
-| [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 983 | 22 MiB |
+| [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 920 | 10 MiB |
+| [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 970 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15076 | 97 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15074 | 97 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 454 KiB |
-| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 71 | 640 KiB |
-| [doris-docs](./skills/doris-docs/SKILL.md) | 1705 | 11 MiB |
+| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 73 | 663 KiB |
+| [doris-docs](./skills/doris-docs/SKILL.md) | 1704 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
 | [duckdb-dev](./skills/duckdb-dev/SKILL.md) | 29 | 136 KiB |
@@ -1637,12 +1816,16 @@ Use when implementing React state management with Zustand, including context-sco
 | [duckdb-ops](./skills/duckdb-ops/SKILL.md) | 15 | 41 KiB |
 | [duckdb-quack](./skills/duckdb-quack/SKILL.md) | 9 | 44 KiB |
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | 128 | 943 KiB |
+| [elevenlabs-docs](./skills/elevenlabs-docs/SKILL.md) | 8 | 100 KiB |
 | [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 31 KiB |
 | [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 414 | 2.5 MiB |
+| [exa-docs](./skills/exa-docs/SKILL.md) | 11 | 698 KiB |
+| [fal-docs](./skills/fal-docs/SKILL.md) | 16 | 203 KiB |
 | [find-skills](./skills/find-skills/SKILL.md) | 1 | 4.5 KiB |
 | [fireworks-ai-docs](./skills/fireworks-ai-docs/SKILL.md) | 9 | 1.5 MiB |
+| [fish-audio-docs](./skills/fish-audio-docs/SKILL.md) | 19 | 2.4 MiB |
 | [gemini-cli-docs](./skills/gemini-cli-docs/SKILL.md) | 91 | 832 KiB |
-| [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 427 | 5.9 MiB |
+| [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 428 | 5.9 MiB |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | 104 | 625 KiB |
 | [gitea-docs](./skills/gitea-docs/SKILL.md) | 105 | 728 KiB |
 | [gitlab-admin-docs](./skills/gitlab-admin-docs/SKILL.md) | 377 | 5.1 MiB |
@@ -1652,8 +1835,8 @@ Use when implementing React state management with Zustand, including context-sco
 | [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
 | [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 760 KiB |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | 13 | 589 KiB |
-| [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 108 | 3.5 MiB |
-| [grafana-docs](./skills/grafana-docs/SKILL.md) | 642 | 7.1 MiB |
+| [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 112 | 3.7 MiB |
+| [grafana-docs](./skills/grafana-docs/SKILL.md) | 641 | 7.1 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
 | [hono-docs](./skills/hono-docs/SKILL.md) | 95 | 413 KiB |
 | [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 349 KiB |
@@ -1661,12 +1844,13 @@ Use when implementing React state management with Zustand, including context-sco
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 22 KiB |
 | [image-prompt-guide](./skills/image-prompt-guide/SKILL.md) | 9 | 323 KiB |
 | [immich-docs](./skills/immich-docs/SKILL.md) | 79 | 509 KiB |
+| [jiekou-docs](./skills/jiekou-docs/SKILL.md) | 12 | 41 KiB |
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | 115 | 171 KiB |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | 59 | 2.0 MiB |
-| [kimi-docs](./skills/kimi-docs/SKILL.md) | 82 | 1.1 MiB |
+| [kimi-docs](./skills/kimi-docs/SKILL.md) | 83 | 1.1 MiB |
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
-| [litellm-docs](./skills/litellm-docs/SKILL.md) | 1 | 2.8 KiB |
+| [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
 | [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 601 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
@@ -1676,22 +1860,27 @@ Use when implementing React state management with Zustand, including context-sco
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
 | [mimo-docs](./skills/mimo-docs/SKILL.md) | 43 | 687 KiB |
-| [minimax-docs](./skills/minimax-docs/SKILL.md) | 32 | 563 KiB |
+| [minimax-docs](./skills/minimax-docs/SKILL.md) | 48 | 889 KiB |
 | [model-reference](./skills/model-reference/SKILL.md) | 17 | 67 KiB |
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
+| [novita-docs](./skills/novita-docs/SKILL.md) | 13 | 71 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 740 | 54 MiB |
 | [openai-docs](./skills/openai-docs/SKILL.md) | 273 | 6.6 MiB |
 | [openai-sdk-python](./skills/openai-sdk-python/SKILL.md) | 529 | 25 MiB |
 | [openai-sdk-typescript](./skills/openai-sdk-typescript/SKILL.md) | 529 | 24 MiB |
 | [opencode-docs](./skills/opencode-docs/SKILL.md) | 38 | 392 KiB |
-| [openobserve-docs](./skills/openobserve-docs/SKILL.md) | 541 | 3.6 MiB |
+| [openobserve-docs](./skills/openobserve-docs/SKILL.md) | 514 | 3.5 MiB |
 | [openrouter-docs](./skills/openrouter-docs/SKILL.md) | 2459 | 17 MiB |
 | [orpc-docs](./skills/orpc-docs/SKILL.md) | 1 | 4.7 KiB |
 | [orpc-implementation-sops](./skills/orpc-implementation-sops/SKILL.md) | 2 | 7.4 KiB |
+| [paile-docs](./skills/paile-docs/SKILL.md) | 12 | 66 KiB |
 | [papermc-docs](./skills/papermc-docs/SKILL.md) | 192 | 877 KiB |
 | [peekaboo](./skills/peekaboo/SKILL.md) | 1 | 15 KiB |
+| [pixverse-docs](./skills/pixverse-docs/SKILL.md) | 16 | 173 KiB |
+| [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 163 | 1.5 MiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13127 | 39 MiB |
+| [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13126 | 39 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 327 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1704,6 +1893,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [stepfun-docs](./skills/stepfun-docs/SKILL.md) | 88 | 771 KiB |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | 851 | 4.0 MiB |
 | [swift-ms-docs](./skills/swift-ms-docs/SKILL.md) | 1 | 4.0 KiB |
+| [tavily-docs](./skills/tavily-docs/SKILL.md) | 16 | 306 KiB |
 | [tea-cli](./skills/tea-cli/SKILL.md) | 26 | 83 KiB |
 | [tencent-cls](./skills/tencent-cls/SKILL.md) | 4 | 12 KiB |
 | [terraform-docs](./skills/terraform-docs/SKILL.md) | 43 | 170 KiB |
@@ -1715,19 +1905,21 @@ Use when implementing React state management with Zustand, including context-sco
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 90 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 545 | 5.7 MiB |
 | [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 376 KiB |
+| [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 258 | 1.6 MiB |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 198 | 2.3 MiB |
-| [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 26 | 1012 KiB |
+| [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 36 | 1.6 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
 | [waku-docs](./skills/waku-docs/SKILL.md) | 41 | 341 KiB |
+| [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |
 | [writing-skills](./skills/writing-skills/SKILL.md) | 10 | 108 KiB |
 | [xai-grok-docs](./skills/xai-grok-docs/SKILL.md) | 10 | 352 KiB |
 | [zellij-docs](./skills/zellij-docs/SKILL.md) | 91 | 860 KiB |
 | [zellij-session-manager](./skills/zellij-session-manager/SKILL.md) | 1 | 19 KiB |
-| [zhipu-docs](./skills/zhipu-docs/SKILL.md) | 276 | 4.6 MiB |
+| [zhipu-docs](./skills/zhipu-docs/SKILL.md) | 276 | 4.7 MiB |
 | [zustand-mutative-pattern](./skills/zustand-mutative-pattern/SKILL.md) | 2 | 12 KiB |
 
 <!--endregion-->

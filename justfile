@@ -24,12 +24,26 @@ update-openai-docs:
 test-provider-docs:
     bun test scripts/fetch-provider-docs.test.ts
 
+# Verify that tracked and newly generated OpenAPI files are machine-discoverable.
+lint-openapi-names:
+    bun scripts/lint-openapi-names.ts
+
+test-openapi-names:
+    bun test scripts/lint-openapi-names.test.ts
+
+test-build-distribution-tree:
+    bun test scripts/build-distribution-tree.test.ts
+
 [positional-arguments]
 update-provider-docs +providers: test-provider-docs
     bun scripts/fetch-provider-docs.ts "$@"
 
 # Refresh only the CI-eligible providers; the strict gate runs before Git publication.
 refresh-provider-docs-ci: (update-provider-docs "--ci")
+
+# Keep domestic refresh evidence separate from the original curated provider step.
+refresh-domestic-provider-docs-ci:
+    bun scripts/fetch-provider-docs.ts --ci-domestic
 
 # Fetch OpenRouter docs
 update-openrouter-docs:
@@ -38,6 +52,13 @@ update-openrouter-docs:
 # Fetch Google AI (Gemini) docs
 update-google-ai-docs:
     bun scripts/fetch-google-ai-docs.ts
+
+# Refresh only the validated AI Studio pages; leave the Cloud product separate.
+update-google-ai-studio-docs:
+    bun scripts/fetch-google-ai-docs.ts --studio
+
+test-google-ai-docs:
+    bun test scripts/fetch-google-ai-docs.test.ts
 
 # Fetch Google Cloud Gemini Enterprise Agent Platform docs manually.
 # Google Cloud can return broad 429s for this docs tree, so keep it out of `just update`.

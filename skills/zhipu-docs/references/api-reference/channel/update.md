@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 更新 Channel 配置
 
 > 切换 Channel 绑定的同一 Agent 版本，可选择让已有聊天在下一条消息时升级；也可局部更新渠道定时开关及适用的群聊、飞书话题和钉钉卡片设置。成功返回更新后的 Channel。

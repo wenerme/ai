@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 对话补全
 
 > 通过兼容 OpenAI Chat Completions API 的接口调用 MiniMax 模型生成回复，支持流式与非流式。
@@ -914,63 +922,45 @@ components:
       properties:
         model:
           type: string
-          description: 模型 ID。
+          description: 模型 ID。各模型输入模态与参数支持请参阅[模型对比](/guides/text-models-matrix)。
           enum:
             - MiniMax-M4
+            - MiniMax-M4-Highspeed
             - MiniMax-M3.1-Flash
+            - DeepSeek-Flash
             - MiniMax-M3
         messages:
           type: array
-          description: 包含对话历史的消息列表。支持文本、图片、视频和工具调用。
+          description: >-
+            包含对话历史的消息列表。支持文本、图片、视频和工具调用；各模型输入模态请参阅[模型对比](/guides/text-models-matrix)。
           items:
             $ref: '#/components/schemas/Message'
         thinking:
           type: object
-          description: >-
-            控制 thinking 行为。`adaptive` 这个默认值对所有模型都生效，差异只在 `disabled` 的效果上。
-
-            - `MiniMax-M4`、`MiniMax-M3.1-Flash`：强制开启 thinking。传入 `disabled` 会返回
-            HTTP 400。如需调节思考深度，请使用 `reasoning_effort`。
-
-            - `MiniMax-M3`：默认开启 adaptive thinking；传入 `disabled` 会跳过 thinking
-            直接回答。
+          description: 控制深度思考行为。各模型默认状态与开关支持请参阅[模型对比](/guides/text-models-matrix)。
           properties:
             type:
               type: string
               enum:
                 - disabled
                 - adaptive
+                - enabled
               default: adaptive
               description: >-
-                thinking 控制类型。
-
-                - `disabled`：让 `MiniMax-M3` 跳过 thinking 并直接回答。`MiniMax-M4` 和
-                `MiniMax-M3.1-Flash` 不支持该取值，传入会返回 HTTP 400。
-
-                - `adaptive`：开启 adaptive thinking。省略 `thinking` 时默认使用该值，也是
-                `MiniMax-M4` 和 `MiniMax-M3.1-Flash` 唯一接受的取值。
+                thinking 控制类型：`adaptive`、`enabled` 或
+                `disabled`，各模型支持情况详见[模型对比](/guides/text-models-matrix)。
           required: []
         reasoning_effort:
           type: string
           description: >-
-            调节思考深度，可取 `low`、`medium`、`high`、`xhigh`、`max`（不接受 `none`，传入会返回 HTTP
-            400）。
-
-            - `MiniMax-M4`、`MiniMax-M3.1-Flash`：省略时均默认为 `max`。
-
-            - `MiniMax-M3`：不支持调节思考深度，该字段会被忽略。
+            调节思考深度档位（`low`、`medium`、`high`、`xhigh`、`max`、`none`）。各模型默认档位与支持情况详见[模型对比](/guides/text-models-matrix)。
           enum:
             - low
             - medium
             - high
             - xhigh
             - max
-        reasoning_split:
-          type: boolean
-          description: >-
-            输出格式开关。为 `true` 时将 thinking 内容拆分到 `reasoning_content` 字段；为 `false` 时
-            thinking 以 `<think>` 标签保留在 `content` 字段内。`MiniMax-M4` 和
-            `MiniMax-M3.1-Flash` 不支持将该参数设为 `false`。该参数不会开启或关闭 thinking。
+            - none
         stream:
           type: boolean
           description: 是否使用流式传输，默认为 `false`。设置为 `true` 后，响应将分批返回。
@@ -987,25 +977,18 @@ components:
           type: integer
           format: int64
           description: >-
-            指定生成内容长度的上限（Token 数）。
-
-            - `MiniMax-M4`：推荐值为 131072（128K），上限为 262144（256K）。
-
-            - `MiniMax-M3.1-Flash`、`MiniMax-M3`：推荐值为 131072（128K），上限为
-            524288（512K）。
-
-
-            如果生成因 `length` 原因中断，请尝试调高此值。
+            指定生成内容长度的上限（Token 数）；思考 token
+            计入此上限。各模型默认值与上限请参阅[模型对比](/guides/text-models-matrix)。
           minimum: 1
         temperature:
           type: number
           format: double
-          description: 固定为 1，传入的值不会生效。
+          description: 采样温度参数。各模型支持情况请参阅[模型对比](/guides/text-models-matrix)。
           default: 1
         top_p:
           type: number
           format: double
-          description: 固定为 0.95，传入的值不会生效。若传入，取值需在 (0, 1] 范围内。
+          description: 核采样概率阈值参数。各模型支持情况请参阅[模型对比](/guides/text-models-matrix)。
           default: 0.95
         tools:
           type: array

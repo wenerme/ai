@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 数据分析专家
 
 数据分析专家把业务表格整理成可复算的结果。本例解决月会上的一个具体问题：11 月成交额比 10 月多了 400 元，为什么净收入只增加 100 元？四笔样例订单显示，同期退款也多了 300 元。

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 创建 Response
 
 > 创建一次模型响应。`input` 支持文本、图片和文件，可选流式、工具与多轮。详见 [Response API](../../cn/guide/develop/responses/introduction.md)。点击 **Try it** 可试用。

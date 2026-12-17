@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 工具权限
 
 权限策略（permission policy）控制服务端执行的工具——内置工具集与 MCP 工具集——是自动执行，还是先暂停等待你的批准。自定义工具由你的应用自己执行、自己把关，不受权限策略约束。

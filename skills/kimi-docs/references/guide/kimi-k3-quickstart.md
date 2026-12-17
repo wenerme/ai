@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Kimi K3
 
 > 了解 Kimi K3 的长程编程、知识工作、深度推理、视觉理解与 100 万 token 上下文能力。
@@ -30,7 +38,7 @@ Kimi K3 推动了端到端知识工作的进展。除了公开基准外，Kimi K
 
 ## 访问条件
 
-调用前请确保账户有可用余额。在开放平台完成充值（最低充值金额 10 元）后即可解锁调用。新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3。代金券规则详见 [账号与财务](account-and-payments.md)。
+调用前请确保账户有可用余额。在开放平台完成充值（最低充值金额 10 元）后即可解锁调用。用户完成首次充值后领取的 15 元代金券可用于 Kimi K3。代金券规则详见 [账号与财务](account-and-payments.md)。
 
 累计充值金额同时决定账户等级与速率限制（并发、RPM、TPM、TPD），详见 [充值与限速](../pricing/limits.md) 。
 
@@ -392,7 +400,7 @@ for question in ["总结关键结论。", "列出三个实施风险。"]:
 >
 > Kimi K3 上下文长度为 1M tokens，计费不按上下文长度分段，所有用量均按量付费。计费项包括：缓存写入（区分 TTL 5min / TTL 1h 两档）、输入（区分缓存命中与未命中）和输出，均按统一单价计费，详见 [Kimi K3 定价](../pricing/chat.md) 。
 
-> [accordion] 新用户赠送的 15 元代金券可以体验 Kimi K3 吗？
+> [accordion] 首充赠送的 15 元代金券可以体验 Kimi K3 吗？
 >
 > 可以。详见 [账号与财务](account-and-payments.md)。
 

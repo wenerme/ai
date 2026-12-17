@@ -918,6 +918,8 @@ messages.append({
 
 ## 隐式缓存 <span id="2317ea09cfxok" />
 
+deepseek-v4.1-flash 仅支持隐式缓存。传入 `cache_control` 不会创建显式缓存。使用 Chat Completions 时，可通过 `usage.prompt_tokens_details.cached_tokens` 查看命中的 Token 数。
+
 ### 支持的模型 <span id="05160254d97rg" />
 
 <Tabs>
@@ -933,18 +935,18 @@ messages.append({
       - 千问 Coder：qwen3-coder-flash
       - 千问 Character：qwen-plus-character、qwen-flash-character、qwen-flash-character-2026-02-26
       - 千问开源：qwen4-35b-a3b、qwen3.8-2.4t-a95b、qwen3.8-27b
-      - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
-      - DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash、vanchin/deepseek-v4-pro、vanchin/deepseek-v4-pro-0813、vanchin/deepseek-v3.2-think、vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3
+      - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+      - DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash、vanchin/deepseek-v4.1-flash-1017、vanchin/deepseek-v4.1-flash-1214、vanchin/deepseek-v4-pro、vanchin/deepseek-v4-pro-0813、vanchin/deepseek-v3.2-think、vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3
       - Kimi（阿里云百炼部署）：kimi-k3.1-pro、kimi-k3.1-pro-prime、kimi-k3、kimi-k2.7-code、kimi-k2.6、kimi-k2.5
       - Kimi（月之暗面部署）：kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed、kimi/kimi-k3、kimi/kimi-k2.8-preview、kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code、kimi/kimi-k2.6
-      - GLM（阿里云百炼部署）：glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5
+      - GLM（阿里云百炼部署）：glm-5.4、glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5
       - GLM（智谱部署）：ZHIPU/GLM-5.4、ZHIPU/GLM-5.3-FlashX、ZHIPU/GLM-5.3-Flash、ZHIPU/GLM-5.3、ZHIPU/GLM-5.2、ZHIPU/GLM-5.1、ZHIPU/GLM-5
       - MiniMax（阿里云百炼部署）：MiniMax-M2.5
       - MiniMax（稀宇科技部署）：MiniMax/MiniMax-M4、MiniMax/MiniMax-M3.1-Flash、MiniMax/MiniMax-M3、MiniMax/MiniMax-M2.7、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1
       - MiMo（小米部署）：xiaomi/mimo-v2.6-pro-ultraspeed、xiaomi/mimo-v2.5-pro
       - Stepfun（阶跃星辰部署）：stepfun/step-3.7-flash、stepfun/step-5、stepfun/step-5-preview
       - Unisound（云知声部署）：unisound/unisound-u2
-      - Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash
+      - Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash、antdigital/ling-3.2-air
       - Xing（星辰大模型部署）：Xing/Xing4.1-Preview
     - <strong>视觉理解模型</strong>
 
@@ -969,8 +971,8 @@ messages.append({
       - 千问 Coder：qwen3-coder-flash
       - 千问 Character：qwen-plus-character、qwen-flash-character、qwen-plus-character-ja
       - 千问开源：qwen4-35b-a3b、qwen3.8-2.4t-a95b、qwen3.8-27b
-      - DeepSeek：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
-      - GLM（阿里云百炼部署）：glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview、glm-5.1
+      - DeepSeek：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+      - GLM（阿里云百炼部署）：glm-5.4、glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview、glm-5.1
       - Kimi（阿里云百炼部署）：kimi-k3.1-pro、kimi-k3.1-pro-prime、kimi-k3、kimi-k2.7-code
     - <strong>视觉理解模型</strong>
 
@@ -994,9 +996,9 @@ messages.append({
         - 千问 Coder：qwen3-coder-flash
         - 千问开源：qwen4-35b-a3b
         - 千问 Character：qwen-plus-character、qwen-flash-character
-        - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+        - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
         - Kimi（阿里云百炼部署）：kimi-k3.1-pro、kimi-k3、kimi-k2.5、kimi-k2.7-code
-        - GLM（阿里云百炼部署）：glm-5.3、glm-5.2、glm-5.1
+        - GLM（阿里云百炼部署）：glm-5.4、glm-5.3、glm-5.2、glm-5.1
 
       - 视觉理解模型
 
@@ -1009,7 +1011,7 @@ messages.append({
         - 千问 Plus：qwen3.7-plus
         - 千问 Flash：qwen3.8-flash、qwen3.7-flash
         - DeepSeek（阿里云百炼部署）：deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
-        - GLM（阿里云百炼部署）：glm-5.2
+        - GLM（阿里云百炼部署）：glm-5.3、glm-5.2
   </Tab>
 
   <Tab title="德国（法兰克福）">
@@ -1029,9 +1031,9 @@ messages.append({
         - 千问 Coder：qwen3-coder-flash
         - 千问开源：qwen4-35b-a3b
         - 千问 Character：qwen-plus-character
-        - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+        - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
         - Kimi（阿里云百炼部署）：kimi-k3.1-pro、kimi-k3、kimi-k2.5、kimi-k2.7-code
-        - GLM（阿里云百炼部署）：glm-5.3、glm-5.2、glm-5.1
+        - GLM（阿里云百炼部署）：glm-5.4、glm-5.3、glm-5.2、glm-5.1
 
       - 视觉理解模型
 
@@ -1069,8 +1071,8 @@ messages.append({
         - 千问 Flash：qwen3.8-flash、qwen3.7-flash、qwen3.7-flash-2026-07-15
         - 千问开源：qwen4-35b-a3b
         - 千问 Character：qwen-plus-character
-        - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
-        - GLM（阿里云百炼部署）：glm-5.3、glm-5.2、glm-5.1
+        - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+        - GLM（阿里云百炼部署）：glm-5.4、glm-5.3、glm-5.2、glm-5.1
         - Kimi（阿里云百炼部署）：kimi-k3.1-pro、kimi-k3、kimi-k2.5、kimi-k2.7-code
   </Tab>
 
@@ -1091,9 +1093,9 @@ messages.append({
 
       - 千问 Character：qwen-plus-character
 
-      - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+      - DeepSeek（阿里云百炼部署）：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro-0813、deepseek-v4-flash-0731
 
-      - GLM（阿里云百炼部署）：glm-5.3、glm-5.2
+      - GLM（阿里云百炼部署）：glm-5.4、glm-5.3、glm-5.2
 
       - KIMI（阿里云百炼部署）：kimi-k3.1-pro、kimi-k2.7-code
     - <strong>中国香港服务部署范围：</strong>
@@ -1142,20 +1144,21 @@ messages.append({
 
 当请求命中缓存时，命中的输入 Token 按 `cached_token` 计费，折扣比例因模型来源不同而有差异；未被命中的输入 Token 按标准 `input_token`计费。输出 Token 仍按原价计费。
 
-- 阿里云百炼部署的模型（deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b、qwen3.8-omni-flash 除外）：`cached_token` 单价为 `input_token` 单价的 <strong>20%</strong>
+- 阿里云百炼部署的模型（deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4.1-flash-1214、deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b、qwen3.8-omni-flash 除外）：`cached_token` 单价为 `input_token` 单价的 <strong>20%</strong>
 - qwen3.8-omni-flash：命中缓存的输入 Token 按固定单价计费，各地域单价见[模型价格](model-pricing.md#4c2e910ce4pcq)。
 - deepseek-v4-pro：`cached_token` 单价不是 `input_token` 单价的 20%，具体价格请参见百炼控制台
 - deepseek-v4.1-flash、deepseek-v4.1-flash-1017：`cached_token` 单价为 `input_token` 单价的 <strong>2%</strong>。在华北2（北京）、新加坡、美国（弗吉尼亚）、德国（法兰克福）、日本（东京）和中国香港六个地域的繁忙、闲时时段均适用，按对应地域和时段的输入单价计算。
+- deepseek-v4.1-flash、deepseek-v4.1-flash-1214：`cached_token` 单价为 `input_token` 单价的 <strong>2%</strong>。在华北2（北京）、新加坡、美国（弗吉尼亚）、德国（法兰克福）、日本（东京）和中国香港六个地域的繁忙、闲时时段均适用，按对应地域和时段的输入单价计算。
 - deepseek-v4-pro-0813、deepseek-v4-flash-0731：`cached_token` 单价为 `input_token` 单价的 <strong>10%</strong>
 - qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b：`cached_token` 单价不是 `input_token` 单价的 20%，具体价格请参见百炼控制台
-- DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash 为 <strong>2%</strong>；vanchin/deepseek-v4-pro-0813 为 <strong>3.33%</strong>；vanchin/deepseek-v4-pro 为 <strong>8.33%</strong>；vanchin/deepseek-v3.2-think 为 <strong>10%</strong>；vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3 为 <strong>40%</strong>
+- DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash、vanchin/deepseek-v4.1-flash-1017、vanchin/deepseek-v4.1-flash-1214 为 <strong>2%</strong>；vanchin/deepseek-v4-pro-0813 为 <strong>3.33%</strong>；vanchin/deepseek-v4-pro 为 <strong>8.33%</strong>；vanchin/deepseek-v3.2-think 为 <strong>10%</strong>；vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3 为 <strong>40%</strong>
 - Kimi（阿里云百炼部署）：kimi-k3 为 <strong>10%</strong>
 - Kimi（月之暗面部署）：kimi/kimi-k3.1-pro、kimi/kimi-k3 为 <strong>10%</strong>；kimi/kimi-k3.1-pro-highspeed 为 <strong>5%</strong>；kimi/kimi-k2.6 为 <strong>16.9%</strong>；kimi/kimi-k2.8-preview 为 <strong>26.15%</strong>
-- GLM（阿里云百炼部署）：`cached_token` 单价比例因地域而异，具体价格请参见百炼控制台。glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview 在新加坡以及美国（弗吉尼亚）的美国服务部署范围下为 <strong>20%</strong>，在其他地域为 <strong>25%</strong>；glm-5.1 在新加坡为 <strong>18.57%</strong>，在其他地域为 <strong>20%</strong>；glm-5 为 <strong>20%</strong>
+- GLM（阿里云百炼部署）：`cached_token` 单价比例因地域而异，具体价格请参见百炼控制台。glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview 在新加坡的国际部署范围和美国（弗吉尼亚）的美国部署范围为 <strong>20%</strong>，在全球部署范围及其他情况下为 <strong>25%</strong>；glm-5.1 在新加坡为 <strong>18.57%</strong>，在其他地域为 <strong>20%</strong>；glm-5 为 <strong>20%</strong>；glm-5.4 在新加坡为 <strong>20%</strong>，在其他地域为 <strong>25%</strong>
 - MiniMax（稀宇科技部署）：MiniMax/MiniMax-M4 为 <strong>6%</strong>，MiniMax/MiniMax-M3.1-Flash、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1 为 <strong>10%</strong>，MiniMax/MiniMax-M3、MiniMax/MiniMax-M2.7 为 <strong>20%</strong>
 - GLM（智谱部署）：ZHIPU/GLM-5.4、ZHIPU/GLM-5.3、ZHIPU/GLM-5.2、ZHIPU/GLM-5.1、ZHIPU/GLM-5 均为 <strong>25%</strong>；ZHIPU/GLM-5.3-Flash 为 <strong>28.75%</strong>；ZHIPU/GLM-5.3-FlashX 为 <strong>28.5%</strong>
 - Stepfun（阶跃星辰部署）：stepfun/step-5 为 <strong>10%</strong>；stepfun/step-5-preview 为 <strong>5%</strong>
-- Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash 为 <strong>20%</strong>
+- Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash、antdigital/ling-3.2-air 为 <strong>20%</strong>
 - Xing（星辰大模型部署）：Xing/Xing4.1-Preview 为 <strong>2%</strong>
 
 示例：某请求包含 10,000 个输入 Token，其中 5,000 个命中缓存。费用计算如下：

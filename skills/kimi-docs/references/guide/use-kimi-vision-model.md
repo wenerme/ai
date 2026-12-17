@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 配置 Kimi 视觉模型
 
 > 为 Kimi 多模态模型构建图片和视频输入，支持 base64、URL、文件上传与多图片对话。
@@ -205,6 +213,15 @@ SVG 不支持作为图片输入：通过 `purpose="image"` 上传 SVG，或在 `
 
 推荐图片分辨率不超过 4k（4096\*2160），视频分辨率不超过 1080p（1920\*1080）。再高的分辨率只会增加处理时间，也不会对模型理解的效果有提升。
 
+## 控制视频输入长度
+
+单次请求中所有视频的总长度不超过 500 秒（8 分 20 秒）：
+
+* **按单次请求合计**：500 秒是同一请求内所有视频的合计上限，而非单个视频分别计算。例如两个 250 秒视频（合计 500 秒）可通过，两个 300 秒视频（合计 600 秒）或单个 501 秒视频会被拒绝；
+* **多轮对话累计计入**：历史消息中保留的视频也会计入后续请求。若原对话中的视频总长度已超限，继续追问仍可能返回相同错误；
+* **与其他媒体混传**：请求同时包含图片等其他媒体时，建议进一步缩短视频总时长，预留处理额度；
+* **超限处理建议**：可将长视频裁剪或分段提交，减少历史消息中保留的视频，或新建对话后重试。仅压缩文件大小或降低分辨率不一定能解决时长超限问题。
+
 ## 在 base64 与文件上传之间选择
 
 * 由于请求体的整体大小有限制，对于非常大的视频，必须使用上传文件的方式使用视觉理解功能；
@@ -228,5 +245,6 @@ Vision 视觉模型支持的特性包括：
 其他限制：
 
 * 图片数量：Vision 模型没有图片数量限制，但请确保请求的 Body 大小不超过 100M
+* 视频总长度：单次请求中所有视频合计不超过 500 秒（8 分 20 秒），详见 [控制视频输入长度](#控制视频输入长度)
 
 不同模型对 `temperature`、`top_p`、`n` 等参数的取值约束不同，建议不要手动设置；各模型参数差异见 [模型参数配置差异](../api/models-overview.md) 。

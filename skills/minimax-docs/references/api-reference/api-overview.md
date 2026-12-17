@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 接口概览
 
 > MiniMax 开放平台 API 接口能力概览，包括语言、视频、图片、语音、音乐和文件管理等多模态能力。
@@ -13,17 +21,91 @@
 
 ## 语言模型
 
-语言模型接口使用 **MiniMax M4**、**MiniMax M3.1-Flash**、**MiniMax M3**，根据输入的上下文，让模型生成对话内容、工具调用。
+语言模型接口根据输入的上下文，生成对话内容、工具调用。
 
-可通过 **HTTP** 请求、**Anthropic SDK**（推荐） 或 **OpenAI SDK** 接入。
+可通过 **HTTP** 请求、**Anthropic SDK**（推荐） 或 **OpenAI SDK** 接入。跨模型参数差异请参阅[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。
 
 **支持模型**
 
-| 模型名称 | 输入输出总 token | 模型介绍 |
-| :- | :-: | :- |
-| MiniMax-M4 | 1,000,000 | **2.74T 总参数原生多模态开源旗舰模型，支持 1M 上下文，长程编码能力全面进阶** |
-| MiniMax-M3.1-Flash | 1,000,000 | **原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调** |
-| MiniMax-M3 | 1,000,000 | **原生多模态、1M 上下文的 Frontier Coding 模型** |
+官方模型
+
+<table>
+  <colgroup>
+    <col />
+
+    <col />
+
+    <col />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>上下文窗口</th>
+      <th>模型介绍</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>MiniMax-M4</td>
+      <td>1,000,000</td>
+      <td>**2.74T 总参数原生多模态开源旗舰模型，支持 1M 上下文，长程编码能力全面进阶**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M4-Highspeed</td>
+      <td>1,000,000</td>
+      <td>**MiniMax-M4 高速版，同等效果，输出速度约 2\~3 倍（仅对按量付费开放）**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-Internal-Model</td>
+      <td>1,000,000</td>
+      <td>**保留了部分领域最前沿能力的内部模型**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M3.1-Flash</td>
+      <td>1,000,000</td>
+      <td>**原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M3</td>
+      <td>1,000,000</td>
+      <td>**原生多模态、1M 上下文的 Frontier Coding 模型**</td>
+    </tr>
+  </tbody>
+</table>
+
+三方模型
+
+<table>
+  <colgroup>
+    <col />
+
+    <col />
+
+    <col />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>上下文窗口</th>
+      <th>模型介绍</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>DeepSeek-Flash</td>
+      <td>1,000,000</td>
+      <td>**DeepSeek V4.1 Flash（1214）三方模型，支持 1M 上下文与图文输入、可开关思考**</td>
+    </tr>
+  </tbody>
+</table>
 
 如果在使用模型过程中遇到任何问题：
 
@@ -57,11 +139,11 @@
 
 四个模型共用同一套 `content[]` 请求协议与查询接口，切换模型只需改 `model` 字段。MiniMax-H3 任务采用异步方式，提供**创建视频生成任务**、**创建 H3-Context-IR 任务**和**创建视频再生成任务**三个创建入口，并共用查询、列表以及取消或删除接口；MiniMax-H3-Highspeed、MiniMax-H3-Lite 与 MiniMax-H3-Max 仅支持**创建视频生成任务**入口。使用步骤如下：
 
-1. 根据场景创建视频生成任务，使用相同的多模态输入创建 H3-Context-IR 任务，或对符合 MiniMax-H3 768P 输出规格的源视频创建视频再生成任务；再生成请求必须且只能包含一个 `role=base_video` 的源视频项。成功后均返回 `task_id`。
+1. 根据场景创建视频生成任务，使用相同的多模态输入创建 H3-Context-IR 任务，或对符合 MiniMax-H3 768P 输出规格的源视频创建视频再生成任务（支持传入已有任务的 `source_task_id` 或在 `content` 中传入一个 `role=base_video` 的源视频项，二者二选一；其中 `source_task_id` 模式需开通白名单，且源任务须属于当前账号并处于 7 天查询窗口内）。成功后均返回 `task_id`。
 2. 使用**查询任务**接口按 `task_id` 获取状态与结果；视频任务成功后从 `content.url` 获取成片地址，H3-Context-IR 任务成功后从 `content.prompt` 获取增强提示词。也可以使用**查询任务列表**接口批量查看，并通过 `task_type` 区分 `generation`、`h3_context_ir` 与 `regeneration`。
 3. 对排队中的任务，可使用**取消或删除任务**接口取消；对成功或失败的任务，可使用同一接口删除任务记录。
 
-> [card] [创建视频生成任务](https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create.md)
+> [card] [创建视频生成任务](video-generation-v2-create.md)
 >
 > 基于多模态 content 输入创建视频生成任务
 
@@ -73,7 +155,7 @@
 >
 > 将符合 MiniMax-H3 768P 输出规格的视频再生成为 2K 视频
 
-> [card] [查询任务](https://platform.minimaxi.com/docs/api-reference/video-generation-v2-query.md)
+> [card] [查询任务](video-generation-v2-query.md)
 >
 > 按 task\_id 查询任务状态并获取成片下载地址
 
@@ -167,7 +249,7 @@ image-01、image-01-live 的[文生图](https://platform.minimaxi.com/docs/api-r
 > | 13. 印尼语（Indonesian） | 27. 希伯来语（Hebrew） | 40. 阿非利卡语（Afrikaans） |
 > | 14. 越南语（Vietnamese） | | |
 
-> [card] [HTTP 同步语音合成](https://platform.minimaxi.com/docs/api-reference/speech-t2a-http.md)
+> [card] [HTTP 同步语音合成](speech-t2a-http.md)
 >
 > 通过 HTTP 请求进行语音合成
 
@@ -175,23 +257,23 @@ image-01、image-01-live 的[文生图](https://platform.minimaxi.com/docs/api-r
 >
 > 通过 WebSocket 进行流式语音合成
 
-> [card] [创建异步语音任务](https://platform.minimaxi.com/docs/api-reference/speech-t2a-async-create.md)
+> [card] [创建异步语音任务](speech-t2a-async-create.md)
 >
 > 创建长文本语音生成任务
 
-> [card] [查询异步任务状态](https://platform.minimaxi.com/docs/api-reference/speech-t2a-async-query.md)
+> [card] [查询异步任务状态](speech-t2a-async-query.md)
 >
 > 查询语音生成任务状态
 
-> [card] [上传复刻音频](https://platform.minimaxi.com/docs/api-reference/voice-cloning-uploadcloneaudio.md)
+> [card] [上传复刻音频](voice-cloning-uploadcloneaudio.md)
 >
 > 上传待克隆的音频文件
 
-> [card] [快速复刻](https://platform.minimaxi.com/docs/api-reference/voice-cloning-clone.md)
+> [card] [快速复刻](voice-cloning-clone.md)
 >
 > 执行音色克隆
 
-> [card] [音色设计](https://platform.minimaxi.com/docs/api-reference/voice-design-design.md)
+> [card] [音色设计](voice-design-design.md)
 >
 > 基于描述生成个性化音色
 
@@ -203,7 +285,7 @@ image-01、image-01-live 的[文生图](https://platform.minimaxi.com/docs/api-r
 >
 > 自 2026 年 8 月 20 日起，付费接口（音乐生成、歌词生成）不再面向新用户提供服务，历史付费用户可继续使用现有 API 服务；免费音乐生成接口（Music-3.0-free、Music-2.6-free、music-cover-free）停止服务。
 >
-> 如需使用音乐生成能力，可使用已发布在 [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-Music3) 和 [魔搭 ModelScope](https://modelscope.cn/models/MiniMax/MiniMax-Music3) 的 MiniMax Music 3 开源模型。
+> 如需体验或使用音乐生成能力，可前往 [MiniMax Audio](https://www.minimax.cn/audio)，或使用已发布在 [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-Music3) 和 [魔搭 ModelScope](https://modelscope.cn/models/MiniMax/MiniMax-Music3) 的 MiniMax Music 3 开源模型。
 
 本接口根据歌曲描述（prompt）和歌词（lyrics），生成一首人声的歌曲。
 
@@ -211,9 +293,9 @@ image-01、image-01-live 的[文生图](https://platform.minimaxi.com/docs/api-r
 
 | 模型名称 | 使用方法 |
 | :- | :- |
-| music-3.0 | 最新音乐生成模型，支持用户输入音乐灵感和歌词，生成 AI 音乐 |
+| music-3.0 | 支持输入音乐描述和歌词生成 AI 音乐（仅面向历史付费用户开放） |
 
-> [card] [音乐生成接口](https://platform.minimaxi.com/docs/api-reference/music-generation)
+> [card] [音乐生成接口](music-generation.md)
 >
 > 根据描述和歌词生成音乐
 
@@ -239,12 +321,6 @@ image-01、image-01-live 的[文生图](https://platform.minimaxi.com/docs/api-r
 
 ***
 
-> [!NOTE]
->
-> 自 2026 年 8 月 20 日起，付费接口（音乐生成、歌词生成）不再面向新用户提供服务，历史付费用户可继续使用现有 API 服务；免费音乐生成接口（Music-3.0-free、Music-2.6-free、music-cover-free）停止服务。
->
-> 如需体验或使用音乐生成能力，可前往 [MiniMax Audio](https://www.minimaxi.com/audio)，或使用已发布在 [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-Music3) 和 [魔搭 ModelScope](https://modelscope.cn/models/MiniMax/MiniMax-Music3) 的 MiniMax Music 3 开源模型。
-
 ## 工具
 
 **Web Search**
@@ -253,4 +329,4 @@ image-01、image-01-live 的[文生图](https://platform.minimaxi.com/docs/api-r
 
 **官方 MCP**
 
-MiniMax 提供官方的 [Python 版本](https://github.com/MiniMax-AI/MiniMax-MCP) 和 [JavaScript 版本](https://github.com/MiniMax-AI/MiniMax-MCP-JS) 模型上下文协议（MCP）服务器实现代码，支持语音合成、音色克隆、视频生成、音乐生成等功能，详细说明请参考 [MiniMax MCP 使用指南](https://platform.minimaxi.com/docs/guides/mcp-guide.md)
+MiniMax 提供官方的 [Python 版本](https://github.com/MiniMax-AI/MiniMax-MCP) 和 [JavaScript 版本](https://github.com/MiniMax-AI/MiniMax-MCP-JS) 模型上下文协议（MCP）服务器实现代码，支持图片生成、语音合成、音色克隆、视频生成等功能，详细说明请参考 [MiniMax MCP 使用指南](https://platform.minimaxi.com/docs/guides/mcp-guide.md)。

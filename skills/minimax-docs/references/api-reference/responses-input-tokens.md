@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Token 估算
 
 > 估算请求的输入 token 数，不真正调用模型生成。常用于在调用主接口前评估请求成本与是否触发上下文长度上限。
@@ -70,8 +78,14 @@ components:
       properties:
         model:
           type: string
-          description: 调用的模型名称，如 `MiniMax-M4`
-          example: MiniMax-M4
+          description: 调用的模型名称。各模型参数支持请参阅[模型对比](/guides/text-models-matrix)。
+          enum:
+            - MiniMax-M4
+            - MiniMax-M4-Highspeed
+            - MiniMax-Internal-Model
+            - MiniMax-M3.1-Flash
+            - DeepSeek-Flash
+            - MiniMax-M3
         input:
           description: 对话内容，支持简单文本或完整对话历史数组
           oneOf:
@@ -110,13 +124,8 @@ components:
         reasoning:
           type: object
           description: >-
-            推理控制。默认值随模型不同，因此未在 schema 层声明统一默认值。
-
-            - `MiniMax-M4`、`MiniMax-M3.1-Flash`：推理始终开启，省略 `reasoning`
-            时也会推理；`effort` 可取 `low`、`medium`、`high`、`xhigh` 或 `max`（省略时均默认
-            `max`），传入 `"none"` 返回 HTTP 400。
-
-            - `MiniMax-M3`：默认关闭推理；将 `effort` 设为非 `none` 值可开启推理，但不会调节推理深度。
+            推理控制配置（仅用于估算输入 token）。各模型默认状态与 `effort`
+            支持情况请参阅[模型对比](/guides/text-models-matrix)。
           properties:
             effort:
               type: string
@@ -223,6 +232,11 @@ components:
               text:
                 type: string
                 description: 思维链文本
+        encrypted_content:
+          type: string
+          description: >-
+            多轮回放用的加密思考块（仅当 `type` 为 `reasoning` 且调用 `MiniMax-Internal-Model`
+            时原样带回）
     Tool:
       type: object
       required:

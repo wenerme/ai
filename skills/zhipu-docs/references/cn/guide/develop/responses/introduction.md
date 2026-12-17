@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Response API 兼容
 
 智谱提供独立的 Response API 协议。您可以使用现有的 OpenAI SDK `responses` 接口，或直接发 HTTP 请求，只需修改 API Key、基础 URL 和模型编码，即可调用智谱模型。这套协议让您能够：

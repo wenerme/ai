@@ -9,14 +9,14 @@
 > 社区第三方 SDK 不由火山引擎团队维护，本文仅供参考。
 
 <span id="509924d1"></span>
-# 前提条件
+## 前提条件
 
 > **说明**
 >
 > 方舟平台的新用户？获取 API Key 及 开通模型等准备工作，请参见 [快速入门](https://ark.volcengine.com/docs/quick-start)。
 
 <span id="fe0e81ca"></span>
-# OpenAI SDK
+## OpenAI SDK
 
 * Python 版本：3.7及以上。
 * OpenAI SDK：1.0版本及以上，安装命令：
@@ -26,7 +26,7 @@
   ```
 
 <span id="0569f4fe"></span>
-## 快速开始示例
+### 快速开始示例
 
 ```Python
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     messages = [
         {"role": "user", "content": "Hello"},
     ],
@@ -50,7 +50,7 @@ print(completion.choices[0].message.content)
 ```
 
 <span id="922db236"></span>
-## 设置额外字段
+### 设置额外字段
 
 传入 OpenAI SDK 中不支持的字段，可以通过 **extra_body** 字典传入，如开关模型是否深度思考的 **thinking** 字段。
 
@@ -67,7 +67,7 @@ client = OpenAI(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     messages = [
         {"role": "user", "content": "Hello"},
     ],
@@ -82,7 +82,7 @@ print(completion.choices[0].message.content)
 ```
 
 <span id="1cd60a34"></span>
-## 设置自定义 header
+### 设置自定义 header
 
 可以用于传递额外信息，如配置 ID 来串联日志，使能数据加密能力。
 
@@ -99,7 +99,7 @@ client = OpenAI(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     messages = [
         {"role": "user", "content": "Hello"},
     ],
@@ -110,7 +110,7 @@ print(completion.choices[0].message.content)
 ```
 
 <span id="ab87fab7"></span>
-## 向量化 Embedding
+### 向量化 Embedding
 
 > **注意**
 >
@@ -118,7 +118,7 @@ print(completion.choices[0].message.content)
 > * [向量化能力](https://ark.volcengine.com/docs/model-list#embedding) 模型不支持 OpenAI API ，请使用 方舟 SDK，详细请参见 [向量化](https://ark.volcengine.com/docs/vectorization)。
 
 <span id="697a06ce"></span>
-# LangChain OpenAI SDK
+## LangChain OpenAI SDK
 
 安装 LangChain OpenAI SDK：
 
@@ -127,7 +127,7 @@ pip install langchain-openai
 ```
 
 <span id="2bcdd714"></span>
-## 示例代码
+### 示例代码
 
 ```Python
 from langchain_openai import ChatOpenAI
@@ -140,7 +140,7 @@ llm = ChatOpenAI(
     # The base URL for model invocation
     openai_api_base="https://ark.cn-beijing.volces.com/api/v3",
     # Replace with Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
 )
 
 template = """Question: {question}

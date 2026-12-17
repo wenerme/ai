@@ -34,7 +34,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "thinking": { "type": "disabled" },
     "text": {
       "format": {
@@ -68,7 +68,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {"role": "system", "content":
          "你是一位专业的数学助教，收到用户提出的数学问题后，需以结构化 JSON 格式输出。"
@@ -108,7 +108,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleSystem, "你是一位专业的数学助教。请以结构化 JSON 输出，并包含 explanation 和 answer 字段。"),
             easyMessage(responses.MessageRoleUser, "根号三的近似值是多少。"),
@@ -149,7 +149,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
                                 MessageContent.ofString("你是一位专业的数学助教，收到用户提出的数学问题后，需以结构化 JSON 格式输出。返回的json中应包含explanation和answer字段")
 
@@ -181,7 +181,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {"role": "system", "content":
          "你是一位专业的数学助教，收到用户提出的数学问题后，需以结构化 JSON 格式输出。"
@@ -219,7 +219,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": [
         {
             "role": "user",
@@ -296,7 +296,7 @@ class MathResponse(BaseModel):
     steps: list[Step]       # List of solution steps
     final_answer: str       # Final answer
 response = client.responses.parse(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "user",

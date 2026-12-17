@@ -14,7 +14,7 @@
 一站式智能体开发方案，快速搭建专属 AI Agent
 
 <span id="da0e9d90"></span>
-# 1 获取并配置 API Key
+## 1 获取并配置 API Key
 
 1. 获取 API Key：在控制台左下角切换到目标项目，在左侧导航中选择 [**API Key 管理**](https://ark.volcengine.com/region:cn-beijing/apiKey)，创建或获取方舟 API Key。
 2. 配置环境变量：在终端中运行下面命令（替换 `your_api_key_here` 为您的方舟 API Key），配置 API Key 到环境变量。
@@ -46,12 +46,12 @@ $env:ARK_API_KEY = "your_api_key_here"
 ```
 
 <span id="1008bfdb"></span>
-# 2 开通模型服务
+## 2 开通模型服务
 
 访问 [开通管理页面](https://ark.volcengine.com/region:cn-beijing/openManagement) 开通模型服务。
 
 <span id="b30fecf4"></span>
-# 3 安装 SDK
+## 3 安装 SDK
 
 安装方舟官方 SDK 或第三方 SDK。
 
@@ -106,13 +106,13 @@ import "github.com/volcengine/ark-runtime-go/arkruntime"
 > 请从 [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) 获取最新稳定版本，并将 `<VERSION>` 替换为该版本号。
 
 <span id="f97e77a7"></span>
-# 4 发起 API 请求
+## 4 发起 API 请求
 
 以下按输入输出类别列举的典型任务，选择任意示例代码体验如何通过 API 调用及体验大模型及方舟平台能力。
 
 <span id="b25b812a"></span>
 
-## 文本生成
+### 文本生成
 
 传入文本类信息给模型，进行问答、分析、改写、摘要、编程、翻译等任务，并返回文本结果。
 |输入 |输出预览 |
@@ -132,7 +132,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="hello"
 )
 
@@ -151,7 +151,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "hello"
   }'
 ```
@@ -180,7 +180,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("hello"),
     })
     if err != nil {
@@ -206,7 +206,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("hello"))
                 .build();
 
@@ -230,7 +230,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="hello"
 )
 
@@ -248,7 +248,7 @@ for item in response.output:
 
 <span id="efbfe823"></span>
 
-## 多模态理解
+### 多模态理解
 
 传入图片、视频、PDF 文件给模型，进行分析、内容审核、问答、视觉定位等基于多模态理解相关任务，并返回文本结果。
 
@@ -270,7 +270,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "user",
@@ -306,7 +306,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": [
         {
             "role": "user",
@@ -361,7 +361,7 @@ func main() {
     }
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{inputMessage}),
     })
     if err != nil {
@@ -387,7 +387,7 @@ public class demo {
         .build();
 
     ResponsesRequest request = ResponsesRequest.builder()
-        .model("doubao-seed-2-1-pro-260915")
+        .model("doubao-seed-2-2-turbo-261215")
         .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                 MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder()
                         .imageUrl("https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("根据图片，表格中列出了多少颗行星，地球位于哪一行？").build())))
@@ -413,7 +413,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "user",
@@ -450,7 +450,7 @@ for item in response.output:
 
 <span id="18692b80"></span>
 
-## 视频生成
+### 视频生成
 
 通过文本描述、图像素材、视频素材，快速生成高质量、风格多样的视频内容。
 |提示词 |输出画面预览 |
@@ -664,7 +664,7 @@ func main() {
 
 <span id="d481ca5b"></span>
 
-## 图片生成
+### 图片生成
 
 传入图片、文字给模型，进行以下场景&任务：
 
@@ -845,7 +845,7 @@ print(imagesResponse.data[0].url)
 
 <span id="audio-generation"></span>
 
-## 音频生成
+### 音频生成
 
 音频生成模型支持文生音频和多模态参考生音频，可根据文本、图片、音频或视频生成包含人声、环境声、音效与配乐的完整音频；还支持将合轨音频拆分为独立音轨，以及视频翻配。
 
@@ -887,7 +887,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 <span id="086a3233"></span>
 
-## 工具使用
+### 工具使用
 
 通过工具/插件让模型具体读取外部数据及函数的能力，包括
 
@@ -913,7 +913,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "What's the weather like in Beijing?"}],
     tools=[
         {
@@ -938,7 +938,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "stream": false,
     "tools": [
         {
@@ -991,7 +991,7 @@ public class demo {
                 .baseUrl("https://ark.cn-beijing.volces.com/api/v3")
                 .build();
         ResponsesRequest req = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("What's the weather like in Beijing?").build()))
                         ).build())))
@@ -1025,7 +1025,7 @@ func main() {
         arkruntime.WithBaseUrl("https://ark.cn-beijing.volces.com/api/v3"),
     )
     request := &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("What is the weather in Beijing today?"),
         Tools: []responses.Tool{
             {
@@ -1061,7 +1061,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "What's the weather like in Beijing?"}],
     tools=[
         {
@@ -1084,7 +1084,7 @@ for item in response.output:
 * [云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp)：学习如何让模型使用 MCP 服务。
 
 <span id="ffac0939"></span>
-# 5 下一步
+## 5 下一步
 
 现在您已经完成了首次方舟模型服务的 API 调用，您可以探索模型的更多能力，包括：
 

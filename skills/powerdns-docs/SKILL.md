@@ -22,7 +22,7 @@ Use this skill for PowerDNS Authoritative Server (`pdns`) operation and configur
 - `references/lua-records/` — Lua records syntax, functions, examples, GeoIP, health checks, selectors, weights.
 - `references/manpages/` — `pdns_server`, `pdnsutil`, `pdns_control`, `zone2sql`, `zone2json`, `ixplore`, `sdig`, and related tools.
 - `references/security-advisories/`, `security.rst`, `common/security-policy.rst` — advisories and reporting policy.
-- `references/http-api/openapi/authoritative-api-openapi.yaml` — raw API schema for fields and endpoint details.
+- `references/http-api/openapi/authoritative.openapi.yaml` — raw API schema for fields and endpoint details.
 
 This is not the full PowerDNS Recursor or dnsdist documentation set. A few utility manpages may appear because they are in the upstream `docs/` tree, but authoritative-server docs are the source of truth here.
 
@@ -42,7 +42,7 @@ The reference files are RST, not Markdown. Search works normally with `rg`. When
 - `:ref:` and `:doc:` identify Sphinx cross-references; search the target label or nearby setting/section name.
 - `.. code-block::` contains command/config/API examples.
 - `.. warning::`, `.. note::`, `.. deprecated::`, `.. versionchanged::`, and `.. versionadded::` are important operational constraints.
-- `.. openapi::` and `.. json:schema::` point to OpenAPI/schema content; use `references/http-api/openapi/authoritative-api-openapi.yaml` when field-level detail matters.
+- `.. openapi::` and `.. json:schema::` point to OpenAPI/schema content; use `references/http-api/openapi/authoritative.openapi.yaml` when field-level detail matters.
 - Upstream `include` and `literalinclude` directives are expanded during sync where practical, so SQL schemas and backend examples are available inline.
 
 ## Fast Lookup

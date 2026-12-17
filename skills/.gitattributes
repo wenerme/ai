@@ -20,3 +20,14 @@ vercel-ai-gateway-docs/references/** whitespace=-trailing-space
 volcengine-ark-docs/references/** whitespace=-trailing-space
 xai-grok-docs/references/** whitespace=-trailing-space
 zhipu-docs/references/** whitespace=-trailing-space
+
+# Preserve whitespace in these upstream Markdown snapshots.
+bfl-docs/references/api_integration/integration_guidelines.md whitespace=-trailing-space
+bifrost-docs/references/features/governance/virtual-keys.md whitespace=-trailing-space
+byteplus-modelark-docs/references/video-generation-tutorial.md whitespace=-trailing-space
+exa-docs/references/** whitespace=-trailing-space
+pixverse-docs/references/start-here-2394989m0.md whitespace=-trailing-space
+portkey-docs/references/api-reference/inference-api/** whitespace=-trailing-space
+ppio-docs/references/announcement/changelog-llm.md whitespace=-trailing-space
+vidu-docs/references/api-reference/other-documentation/callback-signature.md whitespace=-trailing-space
+wavespeed-docs/references/verify-webhooks.md whitespace=-trailing-space

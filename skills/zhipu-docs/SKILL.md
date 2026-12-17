@@ -13,7 +13,7 @@ Start with the [local index](references/index.md). For a request or response fie
 |---|---|
 | Initial setup and API hosts | [Quickstart](references/cn/guide/start/quick-start.md) · [API introduction](references/cn/api/introduction.md) |
 | Model IDs, capabilities and pricing | [Models](references/cn/guide/start/model-overview.md) · [Pricing](references/cn/guide/start/pricing.md) |
-| Chat and Responses request/response schemas | [Main spec](references/openapi/openapi.json) · [Responses spec](references/openapi/openapi-responses.json) |
-| Realtime and managed agents | [AsyncAPI](references/asyncapi/asyncapi.json) · [Agent guide](references/cn/managed-agents/overview.md) · [Agent spec](references/openapi/openapi-managed-agents.json) |
+| Chat and Responses request/response schemas | [Main spec](references/openapi/openapi.json) · [Responses spec](references/openapi/responses.openapi.json) |
+| Realtime and managed agents | [AsyncAPI](references/asyncapi/asyncapi.json) · [Agent guide](references/cn/managed-agents/overview.md) · [Agent spec](references/openapi/managed-agents.openapi.json) |
 | Errors and rate limits | [Errors](references/cn/api/api-code.md) · [Rate limits](references/cn/api/rate-limit.md) |
 | Coding Plan credentials and plan behavior | [Coding Plan](references/cn/coding-plan/overview.md) · [API key types](references/cn/coding-plan/notice/api-key-management.md) |

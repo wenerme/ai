@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 获取模型列表
 
 > 获取平台支持的所有模型列表，兼容 OpenAI API 规范
@@ -62,9 +70,17 @@ paths:
                         object: model
                         created: 1795848530
                         owned_by: minimax
+                      - id: MiniMax-M4-Highspeed
+                        object: model
+                        created: 1796860800
+                        owned_by: minimax
                       - id: MiniMax-M3.1-Flash
                         object: model
                         created: 1789556118
+                        owned_by: minimax
+                      - id: DeepSeek-Flash
+                        object: model
+                        created: 1796021995
                         owned_by: minimax
                       - id: MiniMax-M3
                         object: model

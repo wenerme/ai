@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 会话线程
 
 Thread 是 Session 内一个 Agent 的执行上下文。普通单 Agent Session 也有 primary thread；委派后新增 child thread。旧 Session 由迁移补齐主线程，历史中无线程归属的事件按主线程读取。
