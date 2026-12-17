@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 套餐概览
 
 GLM Coding Plan 是专为大模型调用打造的订阅套餐，仅需少量投入，即可覆盖从代码生成、调试修复到任务自主拆解与交付全流程，Coding 与 Work 一套搞定，为您带来智能、高速、稳定的体验。

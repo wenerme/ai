@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 订阅及自动续费协议
 
 本《订阅及自动续费协议》（以下简称"本协议"）由用户（以下简称"您"）与 **北京智谱华章科技股份有限公司**（以下简称"智谱"）就使用智谱平台提供的订阅服务事宜达成。请您在订阅前仔细阅读本协议。

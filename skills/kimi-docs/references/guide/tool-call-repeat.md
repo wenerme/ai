@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 如何解决重复调用问题
 
 > 排查 tool_calls 消息布局，并在业务侧检测重复工具调用，通过系统提示词提醒模型停止对同一工具的重复调用。

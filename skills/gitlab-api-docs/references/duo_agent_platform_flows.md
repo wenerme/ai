@@ -152,6 +152,20 @@ If `start_workflow` is `true` and the target project has an empty repository, Gi
 }
 ```
 
+If `start_workflow` is `true`, the flow resolves a SAST vulnerability (`resolve_sast_vulnerability/v1`),
+and the branch the vulnerability was detected on was deleted, GitLab returns
+[`422 Unprocessable entity`](rest/troubleshooting.md#status-codes) with a `reason` of
+`branch_deleted` and does not start the flow:
+
+```json
+{
+  "message": "The branch this vulnerability was detected on no longer exists. A resolution cannot be started.",
+  "reason": "branch_deleted"
+}
+```
+
+`POST /ai/duo_workflows/agent_workflows` returns the same response.
+
 If the `prevent_duplicate_sast_vulnerability_resolutions` feature flag is enabled, the flow resolves
 a SAST vulnerability (`resolve_sast_vulnerability/v1`), and a resolution of that vulnerability is
 already in progress, GitLab returns [`409 Conflict`](rest/troubleshooting.md#status-codes) and
@@ -398,6 +412,8 @@ is enabled, restarting a SAST vulnerability resolution while another resolution 
 in progress also returns `409 Conflict`, as described in [Trigger a flow](#trigger-a-flow). If the
 `sast_fp_detection_one_session_per_vulnerability` feature flag is enabled, restarting a SAST false positive
 detection while another session of the flow is running for the vulnerability also returns `409 Conflict`.
+Restarting a SAST vulnerability resolution whose vulnerability was detected on a deleted branch returns
+`422 Unprocessable entity` with a `reason` of `branch_deleted`, as described in [Trigger a flow](#trigger-a-flow).
 Restarting a business logic scan while the top-level group has the maximum number of business logic
 scans running returns `429 Too Many Requests`.
 

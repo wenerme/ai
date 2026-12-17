@@ -1816,5 +1816,3 @@ For the complete list of supported MIME types and parameter schemas, see the [In
 
 * [Structured output](/docs/structured-output):
   Get transcription results in JSON format
-
-

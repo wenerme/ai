@@ -17,7 +17,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "store": true,
     "input": [
         {
@@ -53,7 +53,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
 {
   "created_at": 1756980000,
   "id": "resp_02175698000123456789abcdef0123",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -92,7 +92,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "previous_response_id": "resp_02175698000123456789abcdef0123",
     "input": [
       {
@@ -111,7 +111,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
 {
     "created_at": 1756980100,
     "id": "resp_02175698010abcdef0123456789gh",
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -168,7 +168,7 @@ weather_tool = [
 # ------------------- First Round Request: Trigger Tool Call -------------------
 print("=== First Round Request: Trigger Tool Call ===")
 first_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     store=True,
     input=[
         {
@@ -205,7 +205,7 @@ print(f"Tool Return Result：{tool_output}")
 # ------------------- Second Round Request: Return Result and Generate Final Response -------------------
 print("=== Second Round Request: Return Result and Generate Final Response ===")
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=previous_response_id,
     input=[
         {
@@ -245,7 +245,7 @@ func main() {
     )
     tool := weatherTool()
     response, err := client.CreateResponses(context.Background(), &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("北京的天气怎么样？"),
         Store: responses.NewOptBool(true),
         Tools: []responses.Tool{tool},
@@ -274,7 +274,7 @@ func main() {
         panic(err)
     }
     second, err := client.CreateResponses(context.Background(), &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(response.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             {
@@ -362,7 +362,7 @@ public class demo {
                 .build();
         System.out.println("=== First Round Request: Trigger Tool Call ===");
         ResponsesRequest req = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .store(true)
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("查询北京今天的天气").build()))
@@ -405,7 +405,7 @@ public class demo {
 
         System.out.println("=== Second Round Request: Return Result and Generate Final Response ===");
         ResponsesRequest secondReq = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(previousId)
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemFunctionToolCallOutput.builder().callId(callId).output(MessageContent.ofString(objectMapper.writeValueAsString(toolOutput))).build())))
                 .tools(buildTools())
@@ -454,7 +454,7 @@ weather_tool = [
 # ------------------- First Round Request: Trigger Tool Call -------------------
 print("=== First Round Request: Trigger Tool Call ===")
 first_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     store=True,
     input=[
         {
@@ -490,7 +490,7 @@ print(f"Tool Return Result：{tool_output}")
 # ------------------- Second Round Request: Return Result and Generate Final Response-------------------
 print("=== Second Round Request: Return Result and Generate Final Response ===")
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=previous_response_id,
     input=[
         {

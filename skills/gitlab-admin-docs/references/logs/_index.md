@@ -278,6 +278,12 @@ additionally log `openbao_calls` and `openbao_duration_s`, which correspond to:
 - `openbao_calls`: Total number of calls to OpenBao
 - `openbao_duration_s`: Total time taken by OpenBao calls
 
+Requests that call the Identity and Access Management (IAM) services over gRPC
+additionally log `iam_service_calls` and `iam_service_duration_s`, which correspond to:
+
+- `iam_service_calls`: Total number of gRPC calls to the IAM auth and data access services
+- `iam_service_duration_s`: Total time taken by those calls
+
 [In GitLab 19.6 and later](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267120), requests that
 query [ClickHouse](../../integration/clickhouse.md) additionally log:
 

@@ -348,7 +348,16 @@
 > - 开通模型服务并查询 Model ID，请参见 [模型列表](https://ark.volcengine.com/docs/model-list)。
 > - 若需要多个应用分别调用模型服务或做更细粒度的权限管理，可改传 Endpoint ID（在线推理接入点的 ID），详细请参考 [获取 Endpoint ID](https://ark.volcengine.com/docs/online-inference-standard)。
 
-**max_tokens** `integer` | 最大输出 token 数
+**max_tokens** `integer` | 最大输出长度
+
+控制模型本次响应输出的最大长度（单位 token），包含模型回答与思维链内容。
+
+> **说明**
+>
+> - `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215` 模型该字段默认值 262144（256K）。
+> - `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型该字段默认值 131072（128K）。
+> - 模型输出总长度还受模型的上下文长度限制，实际可用上限以模型列表为准。
+> - 计入的输出 token 包含模型回答与思维链内容之和。
 
 **output_config** `object` | 输出配置
 
@@ -365,8 +374,9 @@
 * `high`：深度分析，处理复杂问题。
 * `xhigh`：更高程度思考。
 * `max`：最高程度思考，适配高难度推理任务。
+* `ultra`：映射为模型支持的最高思考档位。
 
-> **注意：说明**
+> **说明**
 >
 > 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
 
@@ -405,10 +415,14 @@
 模型遇到 `stop_sequences` 字段指定的字符串时将停止继续生成，该字符串本身不会输出。
 
 * 默认最多支持 `4` 个停止序列。
+* `doubao-seed-2-2-turbo-261215` 和 `coze-2-2-turbo-261215` 最多支持 `64` 个停止序列。
 * DeepSeek V4 系列模型最多支持 `16` 个停止序列。
 * Kimi 系列模型最多支持 `5` 个停止序列。
-* DeepSeek V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop_sequences` 参数。
-* 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop_sequences` 参数。
+
+> **说明**
+>
+> * DeepSeek V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop_sequences` 参数。
+> * 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop_sequences` 参数。
 
 示例：`["你好", "天气"]`。
 
@@ -437,11 +451,22 @@
 
 **temperature** `number` | 采样温度
 
+采样温度，控制生成文本时对每个候选词的概率分布进行平滑的程度。
+
+- 取值为 0 时，模型仅考虑对数概率最大的一个 token。
+- 较高的值（如 0.8）会使输出更加随机，较低的值（如 0.2）会使输出更加集中确定。
+
+> **说明**
+>
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
+> * `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
+> * `deepseek-v4-1-flash` 系列模型在思考模式下，**temperature** 参数不生效。
+
 **取值范围**：`[0, 2]`
 
 **thinking** `object` | 深度思考配置
 
-> **注意：说明**
+> **说明**
 >
 > assistant 预填是否生效取决于模型，部分模型会忽略最后一条 `assistant` 预填并返回完整回答；`thinking` 设置不会改变该行为。
 
@@ -568,7 +593,24 @@
 
 当前传入该参数会被忽略，不生效。
 
-**top_p** `number` | 核采样概率
+**top_p** `number` | 核采样阈值
+
+核采样概率阈值。模型只考虑累计概率质量在 top_p 内的 token；取值为 0 时仅考虑对数概率最大的单个 token。
+
+> **说明**
+>
+> 通常仅调整 `temperature` 或 `top_p` 其中之一，不建议同时修改。
+
+> **说明**
+>
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
+> * `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。
+> * `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 0.95。
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型 top_p 参数取值规则如下：
+>   * 思考模式：参数生效。不传该参数时，使用 tool 时默认值为 0.95，其他情况默认值为 1。
+>     * 传入值 < 0.95：系统自动提升至 0.95。
+>     * 传入值 ≥ 0.95：按实际传入值使用。
+>   * 非思考模式：字段取值固定为 1.0，传入的值将被忽略。
 
 **取值范围**：`[0, 1]`
 
@@ -973,7 +1015,7 @@
 
 > **说明**
 >
-> 当前仅 `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017` 模型支持返回该字段。
+> 当前仅 `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215` 模型支持返回该字段。
 
 **request_id** `string` | 请求 ID
 
@@ -983,7 +1025,7 @@
 
 > **说明**
 >
-> 当前仅 `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017` 模型支持返回该字段。
+> 当前仅 `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215` 模型支持返回该字段。
 
 **MessagesResponseContentBlock** `object` | 内容块增量事件
 
@@ -1175,7 +1217,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "max_tokens": 256,
     "messages": [
       {
@@ -1199,7 +1241,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
       "text": "向量数据库是一类专门存储、索引并检索向量嵌入的数据系统，常用于语义检索、RAG 和相似度匹配。"
     }
   ],
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -1223,7 +1265,7 @@ curl -N https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "max_tokens": 256,
     "stream": true,
     "messages": [
@@ -1239,7 +1281,7 @@ curl -N https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
 
 ```
 event: message_start
-data: {"type":"message_start","message":{"id":"msg_0217****","type":"message","role":"assistant","content":[],"model":"doubao-seed-2-1-pro-260915","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":31,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":139}}}
+data: {"type":"message_start","message":{"id":"msg_0217****","type":"message","role":"assistant","content":[],"model":"doubao-seed-2-2-turbo-261215","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":31,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":139}}}
 
 event: content_block_start
 data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
@@ -1269,7 +1311,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "max_tokens": 512,
     "thinking": {
       "type": "enabled"
@@ -1304,7 +1346,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
       "text": "向量数据库更适合语义检索、RAG 和相似度匹配；关系型数据库更适合结构化数据存储、事务处理和精确条件查询。"
     }
   ],
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -1328,7 +1370,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "max_tokens": 256,
     "messages": [
       {
@@ -1364,7 +1406,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
       "text": "图片展示了一名划着橙色皮划艇的人，周围是平静的湖面、树林和远处覆雪的山峰，整体是安静的自然风景。"
     }
   ],
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -1388,7 +1430,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "max_tokens": 256,
     "messages": [
       {
@@ -1430,7 +1472,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
       "text": "{\"city\":\"北京\",\"temperature\":25}"
     }
   ],
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -1454,7 +1496,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
   -H "Content-Type: application/json" \
   -H "x-api-key: $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "max_tokens": 512,
     "tool_choice": {
       "type": "auto"
@@ -1512,7 +1554,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
       }
     }
   ],
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "stop_reason": "tool_use",
   "stop_sequence": null,
   "usage": {

@@ -1,10 +1,24 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 模型发布
 
 > 本文档汇总MiniMax开放平台最新模型发布动态，覆盖语言、视频、图片、声音、音乐等模态模型信息，帮助开发者了解平台最新模型能力。
 
+## 2026 年 12 月 11 日
+
+> [card] [MiniMax-Internal-Model](https://www.minimax.cn/news/mim)
+>
+> 保留了部分领域最前沿能力的内部模型
+
 ## 2026 年 12 月 3 日
 
-> [card] MiniMax M4
+> [card] [MiniMax M4](https://www.minimax.cn/blog/m4)
 >
 > MiniMax 全新开源旗舰模型，算力约束下扩展超大模型的智能前沿。
 
@@ -70,7 +84,7 @@
 
 ## 2026 年 1 月 16 日
 
-> [card] [Music-2.5](https://platform.minimax.cn/docs/api-reference/music-generation)
+> [card] [Music-2.5](../api-reference/music-generation.md)
 >
 > 最新音乐模型发布，全维度突破，指挥细节，定义真实。
 
@@ -110,7 +124,7 @@
 
 ## 2025 年 9 月 11 日
 
-> [card] [Music-1.5](https://platform.minimax.cn/docs/api-reference/music-generation)
+> [card] [Music-1.5](../api-reference/music-generation.md)
 >
 > 最新音乐模型发布，支持4分钟音乐时长、回归“好听”本质。
 
@@ -122,7 +136,7 @@
 
 ## 2025 年 6 月 20 日
 
-> [card] [Music-1.5（Beta)](https://platform.minimax.cn/docs/api-reference/music-generation)
+> [card] [Music-1.5（Beta)](../api-reference/music-generation.md)
 >
 > 新一代音乐生成模型Music-1.5（Beta)发布，支持输入音乐灵感和歌词进行音乐生成。
 

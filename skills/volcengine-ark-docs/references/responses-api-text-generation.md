@@ -25,7 +25,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "hello"
   }'
 ```
@@ -42,7 +42,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="hello"
 )
 
@@ -75,7 +75,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("hello"),
     })
     if err != nil {
@@ -101,7 +101,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("hello"))
                 .build();
 
@@ -125,7 +125,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="hello"
 )
 
@@ -158,7 +158,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "Hi，讲个笑话。"
   }'
 ```
@@ -168,7 +168,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "previous_response_id":"<id>",
       "input": "这个笑话的笑点在哪？"
   }'
@@ -192,14 +192,14 @@ client = Ark(
 
 # Create the first-round conversation request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="Hi，帮我讲个笑话。"
 )
 print(response)
 
 # Create the second-round conversation request
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "这个笑话的笑点在哪？"}],
 )
@@ -229,7 +229,7 @@ func main() {
     ctx := context.Background()
     // Create the first-round conversation request
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("Hi，讲个笑话。"),
         Store: responses.NewOptBool(true),
     })
@@ -244,7 +244,7 @@ func main() {
     fmt.Println("-----------------")
     // Create the second-round conversation request
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(id),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             inputMessage,
@@ -284,7 +284,7 @@ public class demo {
                 .build();
         // Create the first-round conversation request
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("Hi，帮我讲个笑话。"))
 
                 .build();
@@ -292,7 +292,7 @@ public class demo {
         System.out.println(resp);
         // Create the second-round conversation request
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("这个笑话的笑点在哪？")
@@ -323,14 +323,14 @@ client = OpenAI(
 
 # Create the first-round conversation request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="Hi，帮我讲个笑话。"
 )
 print(response)
 
 # Create the second-round conversation request
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "这个笑话的笑点在哪？"}],
 )
@@ -358,7 +358,7 @@ client = Ark(
 
 # Create the first-round conversation request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "你知道余弦相似度的原理吗？"}],
     store=True,  # store the conversation
 )
@@ -366,7 +366,7 @@ print(response)
 
 # Create the second-round conversation request
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "我希望你可以用小学生都能听懂的方式来解释这个问题"}],
     store=True,
@@ -375,7 +375,7 @@ print(second_response)
 
 # Recreate the second-round conversation request
 re_second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "我希望你可以用教授的思考逻辑来解释这个问题"}],
     store=True,
@@ -406,7 +406,7 @@ func main() {
     ctx := context.Background()
     // Create the first-round conversation request
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("你知道余弦相似度的原理吗？"),
         Store: responses.NewOptBool(true),
     })
@@ -419,7 +419,7 @@ func main() {
     fmt.Println("-----------------")
     // Create the second-round conversation request
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewStringResponsesInput("请用小学生都能听懂的方式解释这个问题。"),
         Store: responses.NewOptBool(true),
@@ -432,7 +432,7 @@ func main() {
     fmt.Println("-----------------")
     // Recreate the second-round conversation request
     re_second_resp, re_second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewStringResponsesInput("请用教授的思考逻辑解释这个问题。"),
         Store: responses.NewOptBool(true),
@@ -460,7 +460,7 @@ public class demo {
                 .build();
         // Create the first-round conversation request
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("你知道余弦相似度的原理吗？")
 
@@ -471,7 +471,7 @@ public class demo {
         System.out.println(resp);
         // Create the second-round conversation request
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("我希望你可以用小学生都能听懂的方式来解释这个问题")
@@ -482,7 +482,7 @@ public class demo {
         System.out.println(resp2);
         // Recreate the second-round conversation request
         ResponsesRequest reRequest2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("我希望你可以用教授的思考逻辑来解释这个问题")
@@ -513,7 +513,7 @@ client = OpenAI(
 
 # Create the first-round conversation request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "你知道余弦相似度的原理吗？"}],
     store=True,  # 设置为True以存储对话
 )
@@ -521,7 +521,7 @@ print(response)
 
 # Create the second-round conversation request
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "我希望你可以用小学生都能听懂的方式来解释这个问题"}],
     store=True,
@@ -530,7 +530,7 @@ print(second_response)
 
 # Recreate the second-round conversation request
 re_second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "我希望你可以用教授的思考逻辑来解释这个问题"}],
     store=True,
@@ -558,20 +558,20 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="讲个谐音梗笑话",
 )
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "讲个有哲理的笑话"}],
 )
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=second_response.id,
     input=[{"role": "user", "content": "讲个冷笑话"}],
 )
@@ -581,7 +581,7 @@ deleting_response = client.responses.delete(second_response.id)
 print(deleting_response)
 
 fourth_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=third_response.id,
     input=[{"role": "user", "content": "你刚刚讲了几个笑话？都是关于什么主题的？"}],
 )
@@ -611,7 +611,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("讲个谐音梗笑话"),
 
     })
@@ -622,7 +622,7 @@ func main() {
     fmt.Println(resp)
 
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "讲个有哲理的笑话"),
@@ -635,7 +635,7 @@ func main() {
     fmt.Println(second_resp)
 
     third_resp, third_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(second_resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "讲个冷笑话"),
@@ -651,7 +651,7 @@ func main() {
     fmt.Println(deleting_resp)
 
     forth_resp, forth_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(third_resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "你刚刚讲了几个笑话？都是关于什么主题的？"),
@@ -691,7 +691,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("讲个谐音梗笑话"))
 
                 .build();
@@ -699,7 +699,7 @@ public class demo {
         System.out.println(resp);
         System.out.println("---------------------");
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("讲个有哲理的笑话")
@@ -710,7 +710,7 @@ public class demo {
         System.out.println(resp2);
         System.out.println("---------------------");
         ResponsesRequest request3 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp2.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("讲个冷笑话")
@@ -726,7 +726,7 @@ public class demo {
         System.out.println(deleteResp);
         System.out.println("---------------------");
         ResponsesRequest request4 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp3.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("你刚刚讲了几个笑话？都是关于什么主题的？")
@@ -756,20 +756,20 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="讲个谐音梗笑话",
 )
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "讲个有哲理的笑话"}],
 )
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=second_response.id,
     input=[{"role": "user", "content": "讲个冷笑话"}],
 )
@@ -779,7 +779,7 @@ deleting_response = client.responses.delete(second_response.id)
 print(deleting_response)
 
 fourth_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=third_response.id,
     input=[{"role": "user", "content": "你刚刚讲了几个笑话？都是关于什么主题的？"}],
 )
@@ -798,7 +798,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "常见的十字花科植物有哪些？",
       "thinking":{"type": "enabled"},
       "stream": true
@@ -852,7 +852,7 @@ client = Ark(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="常见的十字花科植物有哪些？",
     thinking={"type": "enabled"},
     stream=True
@@ -916,7 +916,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponsesStream(ctx, &responses.ResponsesRequest{
-        Model:    "doubao-seed-2-1-pro-260915",
+        Model:    "doubao-seed-2-2-turbo-261215",
         Input:    responses.NewStringResponsesInput("常见的十字花科植物有哪些？"),
 
         Thinking: responses.NewOptThinking(responses.Thinking{Type: responses.NewOptThinkingMode(responses.ThinkingModeEnabled)}),
@@ -984,7 +984,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .stream(true)
                 .input(ResponsesInput.ofString("常见的十字花科植物有哪些？"))
 
@@ -1051,7 +1051,7 @@ client = OpenAI(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="常见的十字花科植物有哪些？",
     stream=True,
     extra_body={
@@ -1112,7 +1112,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "system",
@@ -1123,14 +1123,14 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "请解释一下余弦相似度原理"}],
 )
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     instructions="增加一个要求：我希望你可以用小学生能听懂的方式解释这个问题。",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "请解释一下余弦相似度原理"}],
@@ -1161,7 +1161,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleSystem, "你是一位数学老师，能够讲清楚相应的数学问题。"),
         }),
@@ -1173,7 +1173,7 @@ func main() {
     fmt.Println(resp)
 
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "请解释一下余弦相似度原理"),
@@ -1188,7 +1188,7 @@ func main() {
     str := "增加一个要求：我希望你可以用小学生能听懂的方式解释这个问题。"
 
     third_resp, third_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         Instructions: responses.NewOptString(str),
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
@@ -1229,7 +1229,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
                                 MessageContent.ofString("你是一位数学老师，能够讲清楚相应的数学问题。")
 
@@ -1239,7 +1239,7 @@ public class demo {
         System.out.println(resp);
         System.out.println("---------------------");
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("请解释一下余弦相似度原理")
@@ -1250,7 +1250,7 @@ public class demo {
         System.out.println(resp2);
         System.out.println("---------------------");
         ResponsesRequest request3 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .instructions("增加一个要求：我希望你可以用小学生能听懂的方式解释这个问题。")
 
                 .previousResponseId(resp.getId())
@@ -1282,7 +1282,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "system",
@@ -1293,14 +1293,14 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "请解释一下余弦相似度原理"}],
 )
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     instructions="增加一个要求：我希望你可以用小学生能听懂的方式解释这个问题。",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "请解释一下余弦相似度原理"}],
@@ -1316,19 +1316,23 @@ print(third_response)
 <span id="245d7b22"></span>
 ### 支持模型
 
-* doubao-seed-evolving
-* doubao-seed-2-1-pro-260915
-* doubao-seed-2-1-lite-260915
-* doubao-seed-2-1-pro-260628
-* doubao-seed-2-1-turbo-260628
-* doubao-seed-2-0-lite-260428
-* doubao-seed-2-0-mini-260428
-* doubao-seed-2-0-pro-260215
-* doubao-seed-character-260628
-* deepseek-v4-1-flash-261017
-* deepseek-v4-1-flash-260910
-* deepseek-v4-1-flash-economy-261017
-* kimi-k3-1-pro-261024
+- doubao-seed-evolving
+- doubao-seed-2-2-turbo-261215
+- coze-2-2-turbo-261215
+- doubao-seed-2-1-pro-260915
+- doubao-seed-2-1-lite-260915
+- doubao-seed-2-1-pro-260628
+- doubao-seed-2-1-turbo-260628
+- doubao-seed-2-0-lite-260428
+- doubao-seed-2-0-mini-260428
+- doubao-seed-2-0-pro-260215
+- doubao-seed-character-260628
+- deepseek-v4-1-flash-261017
+- deepseek-v4-1-flash-260910
+- deepseek-v4-1-flash-economy-261017
+- deepseek-v4-1-flash-261214
+- deepseek-v4-1-flash-economy-261214
+- kimi-k3-1-pro-261024
 
 <span id="ad6f6344"></span>
 ### 核心配置
@@ -1346,11 +1350,11 @@ print(third_response)
 >
 > 使用续写模式，需注意：
 >
-> * 使用 `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`kimi-k3-1-pro-261024` 模型时，不设置 `partial` 不会报错，只是不开启续写。
-> * 新一轮输入支持将`assistant`角色的 **content** 设置为空进行 Prefill，实现模型多轮连续回答。
-> * 支持使用前缀缓存和 **Session** 缓存。其中 **Session** 缓存场景下，缓存存储、下一轮的命中缓存，都按本轮输入 **tokens** 计算。
-> * 不支持结构化输出（**json_object** 模式和 **json_schema** 模式）。
-> * 建议不要与内置工具搭配使用。因涉及大模型调用和工具调用的循环逻辑，续写模式下的 **content** 无法作为最终输出的起点内容，导致续写模式失效。
+> - 使用 `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261214`、`kimi-k3-1-pro-261024` 模型时，不设置 `partial` 不会报错，只是不开启续写。
+> - 新一轮输入支持将`assistant`角色的 **content** 设置为空进行 Prefill，实现模型多轮连续回答。
+> - 支持使用前缀缓存和 **Session** 缓存。其中 **Session** 缓存场景下，缓存存储、下一轮的命中缓存，都按本轮输入 **tokens** 计算。
+> - 不支持结构化输出（**json_object** 模式和 **json_schema** 模式）。
+> - 建议不要与内置工具搭配使用。因涉及大模型调用和工具调用的循环逻辑，续写模式下的 **content** 无法作为最终输出的起点内容，导致续写模式失效。
 
 <span id="20bcc621"></span>
 ### 使用示例
@@ -1367,7 +1371,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": [
           {"role": "user", "content": "Please write bubble sort code without any additional content."},
           {"role": "assistant", "content": "def bubble_sort(arr):", "partial": true}
@@ -1388,7 +1392,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {"role": "user", "content": "Please write bubble sort code without any additional content."},
         {"role": "assistant", "content": "def bubble_sort(arr):", "partial": True}
@@ -1426,7 +1430,7 @@ func main() {
         easyMessage(responses.MessageRoleAssistant, "def bubble_sort(arr):", true),
     })
     response, err := client.CreateResponses(context.Background(), &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: input,
         Caching: responses.NewOptResponseCaching(responses.ResponseCaching{
             Type: responses.NewOptCacheMode(responses.CacheModeDisabled),
@@ -1470,7 +1474,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("Please write bubble sort code without any additional content.")
                         ).build(), ItemEasyMessage.builder().role(MessageRole.ASSISTANT).content(
@@ -1498,7 +1502,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {"role": "user", "content": "Please write bubble sort code without any additional content."},
         {"role": "assistant", "content": "def bubble_sort(arr):", "partial": True}
@@ -1541,7 +1545,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input":[
         {
             "role": "system",
@@ -1582,7 +1586,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input":[
           {
               "role": "assistant",

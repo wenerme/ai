@@ -22,7 +22,7 @@ and `v1beta` versions of the Gemini API.
   capabilities before they are promoted to stable.
 
 > **Warning:**
-> 
+>
 > **The latest SDKs default to `v1`.** Starting with the November 2026 major
 > releases, the Google Gen AI SDKs call `v1` unless you set a version. Earlier
 > releases defaulted to `v1beta`. If you upgrade and use any `v1beta`-only feature in the
@@ -37,7 +37,7 @@ and `v1beta` (Beta). Core API capabilities and tools apply to both
 the Interactions API and `generateContent` unless specified otherwise:
 
 > **Note:**
-> 
+>
 > Most models are supported in both `v1` and `v1beta`. Models that depend on
 > `v1beta`-only features may not be available on `v1`. Refer to the
 > [model cards](/docs/models) for details. This table tracks the availability of
@@ -88,7 +88,7 @@ shown in the following code samples. You can also set the
 over the environment variable.
 
 > **Note:**
-> 
+>
 > Unlike the latest Google GenAI SDKs, the [Gemini API CLI](/docs/cli)
 > (`gemini-api`) defaults to **`v1beta`**. Override it with `--api-version` or
 > `GEMINI_API_VERSION`.
@@ -219,4 +219,3 @@ var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 
 Console.WriteLine(response.Interaction?.OutputText);
 ```
-

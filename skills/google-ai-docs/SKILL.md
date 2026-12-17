@@ -1,11 +1,11 @@
 ---
 name: google-ai-docs
-description: "Use when learning about Gemini model capabilities, guides, and concepts: text generation, thinking/reasoning, vision, audio, video, structured output, function calling, code execution, grounding, prompt caching, context windows, safety, embeddings, pricing, or OpenAI compatibility."
+description: "Use when looking up Gemini API developer guides, changelog, deprecations, Decisions API, Live Interactions, model capabilities, structured output, tool calling, grounding, caching, safety, embeddings, pricing, or OpenAI compatibility."
 ---
 
 # Google AI (Gemini) Developer Guides
 
-Official Gemini developer guides (sourced from [ai.google.dev/gemini-api/docs](https://ai.google.dev/gemini-api/docs)).
+Official Gemini developer guides from the [Google AI Studio documentation index](https://aistudio.google.com/llms.txt) and the legacy `ai.google.dev/gemini-api/docs` site.
 
 CRITICAL: grep `references/` for keywords before answering.
 
@@ -26,7 +26,9 @@ CRITICAL: grep `references/` for keywords before answering.
 - `long-context.md` — Long context
 - `embeddings.md` — Embeddings
 - `files.md` — File uploads
-- `live.md` — Live/real-time API
+- [Live API](references/live-api.md), [Live SDK quickstart](references/live-api/get-started-sdk.md), and [Live Interactions](references/live-api/live-interactions.md)
+- [Decisions API](references/decisions-api.md) — typed yes/no, choice, and score questions
+- [Release notes](references/changelog.md) and [deprecations](references/deprecations.md)
 - `safety.md` — Safety settings
 - `pricing.md` — Pricing
 - `openai.md` — OpenAI SDK compatibility

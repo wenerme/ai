@@ -36,7 +36,7 @@ text prompts.
 ## Veo 3.1 {#veo}
 
 > **Warning:**
-> 
+>
 >  Veo 3.1 Preview (`veo-3.1-generate-preview`,
 > `veo-3.1-fast-generate-preview`, and `veo-3.1-lite-generate-preview`) in the
 > Gemini API was [shut down](/docs/deprecations) on **October 22, 2026**; migrate
@@ -49,4 +49,3 @@ text prompts.
 
 If you need to ingest and analyze existing video content rather than generate
 new video, see the [Video understanding guide](/docs/video-understanding).
-

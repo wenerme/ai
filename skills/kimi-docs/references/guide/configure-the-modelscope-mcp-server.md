@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 在 Playground 中配置 ModelScope MCP 服务器
 
 > 在 Kimi Playground 中同步并启用 ModelScope 托管的 MCP 服务，让模型调用已配置的工具。

@@ -446,7 +446,7 @@ gemini-api analyze "Caption this image." -i path/to/small-sample.jpg
 ```
 
 > **Note:**
-> 
+>
 > Inline image data limits your total request size (text prompts, system
 > instructions, and inline bytes) to 20MB. For larger requests,
 > [upload image files](/docs/image-understanding#upload-image) using the File API.
@@ -1250,7 +1250,7 @@ gemini-api generate -i image.png "Detect the all of the prominent items in the i
 ```
 
 > **Note:**
-> 
+>
 > The model also supports generating bounding boxes based on custom
 > instructions, such as: "Show bounding boxes of all green objects in this image".
 
@@ -1268,7 +1268,7 @@ the object, and finally the segmentation mask inside the bounding box, as base64
 encoded png that is a probability map with values between 0 and 255.
 
 > **Note:**
-> 
+>
 > Gemini 4 Hydrogen defaults to `thinking_level` set to `"high"`. For lower latency on high-volume segmentation, you can also test `"low"`, or use `"minimal"` on [models that support minimal thinking](/docs/thinking#thinking-levels) such as `gemini-3.5-flash-lite`.
 
 Python
@@ -1859,7 +1859,7 @@ jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type =
 ```
 
 > **Note:**
-> 
+>
 >  Requests using `response_format.background` or
 > `response_format.mime_type` require the `v1beta` API version.
 > `gemini-nano-banana-3` defaults to `generation_config.thinking_level` set to
@@ -1949,5 +1949,3 @@ from image inputs. To learn more, see the following resources:
   AI models produce unexpected outputs, such as outputs that are inaccurate,
   biased, or offensive. Post-processing and human evaluation are essential to
   limit the risk of harm from such outputs.
-
-

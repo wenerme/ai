@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 问题排查
 
 > 排查 Kimi API 账号、计费、认证、模型参数、输出长度、限速和网络连接等常见问题。
@@ -79,7 +87,7 @@
 
 > [accordion] 使用 Kimi K3.1 Pro 需要什么条件？
 >
-> 调用前请确保账户有可用余额。在开放平台完成充值（最低充值金额 10 元）后即可解锁调用。国内新用户注册并完成认证后获赠的 15 元代金券可用于 Kimi K3.1 Pro；高速版 Kimi K3.1 Pro Highspeed 不适用。详见 [账号与财务](account-and-payments.md)。累计充值金额同时决定账户等级与速率限制，详见 [充值与限速](../pricing/limits.md) 和 [Kimi K3.1 Pro 快速开始](kimi-k3-1-pro-quickstart.md)。
+> 调用前请确保账户有可用余额。在开放平台完成充值（最低充值金额 10 元）后即可解锁调用。国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro；高速版 Kimi K3.1 Pro Highspeed 不适用。详见 [账号与财务](account-and-payments.md)。累计充值金额同时决定账户等级与速率限制，详见 [充值与限速](../pricing/limits.md) 和 [Kimi K3.1 Pro 快速开始](kimi-k3-1-pro-quickstart.md)。
 
 > [accordion] Kimi K3.1 Pro 如何选择推理强度？
 >
@@ -144,6 +152,12 @@
 > [上传文件接口](../api/files-upload.md)
 >
 > [使用视觉模型](use-kimi-vision-model.md)
+
+> [accordion] 视频输入有长度限制吗？超限后怎么处理？
+>
+> 单次请求中所有视频的总长度不超过 500 秒（8 分 20 秒）。该限制按单次请求合计计算，不是单个视频独立计算；多轮对话中历史消息保留的视频也会计入后续请求，原对话已超限时继续追问仍可能返回相同错误。
+>
+> 超限时可将长视频裁剪或分段提交、减少历史消息中的视频，或新建对话后重试（仅压缩文件大小或降低分辨率不一定能解决时长超限）。详见 [控制视频输入长度](use-kimi-vision-model.md#%E6%8E%A7%E5%88%B6%E8%A7%86%E9%A2%91%E8%BE%93%E5%85%A5%E9%95%BF%E5%BA%A6)。
 
 > [accordion] 使用 `files` 接口时，希望使用 `file_id` 引用文件内容
 >

@@ -6,7 +6,7 @@ These endpoints allow configuration of per-zone :doc:`../views`.
 Views Endpoints
 ---------------
 
-.. openapi:: openapi/authoritative-api-openapi.yaml
+.. openapi:: openapi/authoritative.openapi.yaml
   :paths: /servers/{server_id}/views /servers/{server_id}/views/{view} /servers/{server_id}/views/{view}/{id}
   :examples:
 

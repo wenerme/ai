@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 接入聊天渠道
 
 > 将固定版本的 Agent 接入飞书、企业微信、钉钉或个人微信，了解扫码绑定、群聊、图片、文件、引用与记忆边界。

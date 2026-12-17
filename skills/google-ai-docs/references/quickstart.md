@@ -20,11 +20,11 @@ The Interactions API is available through the
 [Gemini API CLI](/docs/cli).
 
 > **Info:**
-> 
+>
 > Building with an AI coding agent? Copy this setup prompt into your agent, or
 > connect our [MCP server and skills](/docs/coding-agents) for live documentation
 > updates.
-> 
+>
 > ```none
 > Set up my Gemini API project using the Interactions API and the latest models. Read https://aistudio.google.com/docs/get-started.md first (every page under https://aistudio.google.com/docs/ is available as Markdown when you add `.md`, or via https://aistudio.google.com/llms.txt).
 > 1. Install `google-genai` (Python) or `@google/genai` (JS/TS) for this project.
@@ -3564,4 +3564,3 @@ guide](/docs/background-execution).
     recursive type definitions.
 -   [Gemini API CLI](/docs/cli): Generate text and media, analyze files, and run
     managed agents from the shell with no project dependencies.
-

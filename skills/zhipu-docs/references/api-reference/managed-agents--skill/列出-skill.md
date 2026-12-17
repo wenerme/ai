@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 列出 Skill
 
 > 分页列出当前身份可访问的 Skill，可使用游标控制排序和分页大小。 新旧字段和 latest 固定规则见 [Skill 使用指南](../../cn/managed-agents/skills.md)。

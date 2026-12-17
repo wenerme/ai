@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 对话生成
 
 > OpenAI Responses API 兼容的主接口调用MiniMax 模型，生成模型回复，支持流式与非流式。
@@ -1018,8 +1026,14 @@ components:
       properties:
         model:
           type: string
-          description: 调用的模型名称，如 `MiniMax-M4`
-          example: MiniMax-M4
+          description: 调用的模型名称。各模型输入模态与参数支持请参阅[模型对比](/guides/text-models-matrix)。
+          enum:
+            - MiniMax-M4
+            - MiniMax-M4-Highspeed
+            - MiniMax-Internal-Model
+            - MiniMax-M3.1-Flash
+            - DeepSeek-Flash
+            - MiniMax-M3
         input:
           description: 对话内容，支持简单文本或完整对话历史数组
           oneOf:
@@ -1035,17 +1049,17 @@ components:
         max_output_tokens:
           type: integer
           description: >-
-            最大输出 token 数。推理 token 也计入此上限，设置过小会导致 `status` 为 `incomplete` 且
-            `output` 中没有 `message` 项。
+            最大输出 token 数；推理 token
+            计入此上限。各模型默认值与上限请参阅[模型对比](/guides/text-models-matrix)。
         temperature:
           type: number
           format: float
-          description: 固定为 1，传入的值不会生效。
+          description: 采样温度参数。各模型支持情况请参阅[模型对比](/guides/text-models-matrix)。
           default: 1
         top_p:
           type: number
           format: float
-          description: 固定为 0.95，传入的值不会生效。若传入，取值需在 (0, 1] 范围内。
+          description: 核采样概率阈值参数。各模型支持情况请参阅[模型对比](/guides/text-models-matrix)。
           default: 0.95
         stream:
           type: boolean
@@ -1084,14 +1098,7 @@ components:
                   description: 输出格式类型
         reasoning:
           type: object
-          description: >-
-            推理控制。默认值随模型不同，因此未在 schema 层声明统一默认值。
-
-            - `MiniMax-M4`、`MiniMax-M3.1-Flash`：推理始终开启，省略 `reasoning`
-            时也会推理；`effort` 可取 `low`、`medium`、`high`、`xhigh` 或 `max`（省略时均默认
-            `max`），传入 `"none"` 返回 HTTP 400。
-
-            - `MiniMax-M3`：默认关闭推理；将 `effort` 设为非 `none` 值可开启推理，但不会调节推理深度。
+          description: 推理控制配置。各模型默认状态与 `effort` 支持情况请参阅[模型对比](/guides/text-models-matrix)。
           properties:
             effort:
               type: string
@@ -1103,6 +1110,16 @@ components:
                 - xhigh
                 - max
                 - none
+            summary:
+              type: string
+              nullable: true
+              enum:
+                - auto
+                - concise
+                - detailed
+              description: >-
+                思考摘要模式（仅 `MiniMax-Internal-Model`）：`auto`、`concise` 或 `detailed`
+                返回摘要，省略或 `null` 不返回摘要。
           required: []
     CreateResponseResp:
       type: object
@@ -1185,8 +1202,8 @@ components:
           type: string
           nullable: true
           description: >-
-            本次请求实际生效的服务层级，取值为 `standard` 或 `priority`。`MiniMax-M4` 和
-            `MiniMax-M3.1-Flash` 不支持该字段，响应中返回 **`null`**。
+            本次请求实际生效的服务层级（`standard` 或 `priority`）；不支持该参数的模型在响应中返回
+            **`null`**，详见[模型对比](/guides/text-models-matrix)。
         safety_identifier:
           type: string
           nullable: true
@@ -1271,6 +1288,11 @@ components:
               text:
                 type: string
                 description: 思维链文本
+        encrypted_content:
+          type: string
+          description: >-
+            多轮回放用的加密思考块（仅当 `type` 为 `reasoning` 且调用 `MiniMax-Internal-Model`
+            时原样带回）
     Tool:
       type: object
       required:
@@ -1344,6 +1366,9 @@ components:
             summary:
               type: array
               description: 思维链摘要
+            encrypted_content:
+              type: string
+              description: 用于多轮回放的加密思考块（调用 `MiniMax-Internal-Model` 时默认返回）
             content:
               type: array
               items:

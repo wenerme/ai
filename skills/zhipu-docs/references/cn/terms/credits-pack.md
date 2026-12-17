@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 加油包使用协议
 
 本节适用于您通过智谱平台购买并使用的 GLM Coding Plan 加油包（以下简称“加油包”）。加油包是为 GLM Coding Plan 个人套餐用户提供的额外用量补充产品，用于在套餐额度不足时补充使用。购买额外用量前，您应仔细阅读本规则，尤其是有关“扣减优先顺序”“退款政策”“责任限制”的条款，以及其他以粗体标示的重要条款。购买加油包即视为您已阅读并同意本节规则。

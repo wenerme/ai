@@ -200,7 +200,6 @@ components:
             - items:
                 anyOf:
                   - $ref: '#/components/schemas/ResponsesFunctionTool'
-                  - $ref: '#/components/schemas/ResponsesWebSearchTool'
                   - $ref: '#/components/schemas/ResponsesNamespaceTool'
                   - additionalProperties: true
                     type: object
@@ -549,55 +548,6 @@ components:
         - type
         - name
       title: ResponsesFunctionTool
-    ResponsesWebSearchTool:
-      properties:
-        type:
-          type: string
-          const: web_search
-          title: Type
-        max_results:
-          anyOf:
-            - type: integer
-            - type: 'null'
-          title: Max Results
-        include_domains:
-          anyOf:
-            - items:
-                type: string
-              type: array
-            - type: 'null'
-          title: Include Domains
-        exclude_domains:
-          anyOf:
-            - items:
-                type: string
-              type: array
-            - type: 'null'
-          title: Exclude Domains
-        search_prompt:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Search Prompt
-        engine:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Engine
-        tier:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Tier
-        external_web_access:
-          anyOf:
-            - type: boolean
-            - type: 'null'
-          title: External Web Access
-      type: object
-      required:
-        - type
-      title: ResponsesWebSearchTool
     ResponsesNamespaceTool:
       properties:
         type:

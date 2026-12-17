@@ -10,7 +10,7 @@
 - <strong>模型独立限流</strong>：不同模型限流额度相互独立，具体参见下方表格。
 - <strong>限流形态</strong>：模型限流形态分为以下三类：
 
-<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "18.00%" }} /><col style={{ width: "30.00%" }} /><col style={{ width: "37.00%" }} /><col style={{ width: "15.00%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>限流形态</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>适用模型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>限流特点</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>参见</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>同步动态限流</strong></p></td><td style={{ verticalAlign: "top" }}><p>主流生成模型（如 qwen3.8-max、qwen3.8-flash、deepseek-v4-pro-0813、kimi-k3 等）</p></td><td style={{ verticalAlign: "top" }}><p>TPM 限流值随百炼月消费档位按月动态调整</p></td><td style={{ verticalAlign: "top" }}><p>[同步动态限流](#dynamic-rate-limiting)</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>异步动态限流</strong></p></td><td style={{ verticalAlign: "top" }}><p>视频生成模型 `happywan`、`happywan-prime`</p></td><td style={{ verticalAlign: "top" }}><p>并发额度随百炼月消费档位按月调整，Prime 版另支持每日浮动的并发额度</p></td><td style={{ verticalAlign: "top" }}><p>[异步动态限流](#async-dynamic-rate-limiting)</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>静态限流</strong></p></td><td style={{ verticalAlign: "top" }}><p>其余模型与地域</p></td><td style={{ verticalAlign: "top" }}><p>限流值固定</p></td><td style={{ verticalAlign: "top" }}><p>[静态限流规则](#static-rate-limit-rules)</p></td></tr></tbody></table>
+<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "18.00%" }} /><col style={{ width: "30.00%" }} /><col style={{ width: "37.00%" }} /><col style={{ width: "15.00%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>限流形态</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>适用模型</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>限流特点</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>参见</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>同步动态限流</strong></p></td><td style={{ verticalAlign: "top" }}><p>主流生成模型（如 qwen3.8-max、qwen3.8-flash、deepseek-v4-pro-0813、kimi-k3 等）</p></td><td style={{ verticalAlign: "top" }}><p>TPM 限流值随百炼月消费档位按月动态调整</p></td><td style={{ verticalAlign: "top" }}><p>[同步动态限流](#dynamic-rate-limiting)</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>异步动态限流</strong></p></td><td style={{ verticalAlign: "top" }}><p>视频生成模型 `happywan`、`happywan-prime`、`happywan-prime-us`</p></td><td style={{ verticalAlign: "top" }}><p>并发额度随百炼月消费档位按月调整，Prime 版另支持每日浮动的并发额度</p></td><td style={{ verticalAlign: "top" }}><p>[异步动态限流](#async-dynamic-rate-limiting)</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>静态限流</strong></p></td><td style={{ verticalAlign: "top" }}><p>其余模型与地域</p></td><td style={{ verticalAlign: "top" }}><p>限流值固定</p></td><td style={{ verticalAlign: "top" }}><p>[静态限流规则](#static-rate-limit-rules)</p></td></tr></tbody></table>
 
 ## 同步动态限流 <span id="dynamic-rate-limiting" />
 
@@ -32,13 +32,13 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>百炼平台月消费：</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级1（当前）≤¥10万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级2 ¥10万\~¥100万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级3 >¥100万</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>支持的模型</strong></p></th><th colSpan={3} style={{ verticalAlign: "top" }}><p><strong>TPM 限流档位</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-35b-a3b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max-0902</strong></p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-omni-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-2.4t-a95b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash-1017</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4-pro-0813</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.4</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-27b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>百炼平台月消费：</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级1（当前）≤¥10万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级2 ¥10万\~¥100万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级3 >¥100万</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>支持的模型</strong></p></th><th colSpan={3} style={{ verticalAlign: "top" }}><p><strong>TPM 限流档位</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-35b-a3b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max-0902</strong></p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-omni-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-2.4t-a95b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash-1214</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash-1017</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4-pro-0813</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.4</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-27b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
     以下档位适用于新加坡的国际部署范围，以及 deepseek-v4.1-flash-1017 与 kimi-k3.1-pro 的全球部署范围。
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>百炼平台月消费：</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级1（当前）≤¥10万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级2 ¥10万\~¥100万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级3 >¥100万</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>支持的模型</strong></p></th><th colSpan={3} style={{ verticalAlign: "top" }}><p><strong>TPM 限流档位</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-35b-a3b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max-0902</strong></p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>250万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-omni-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-2.4t-a95b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash-1017</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4-pro-0813</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.4</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-27b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /><col style={{ width: "25.00%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>百炼平台月消费：</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级1（当前）≤¥10万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级2 ¥10万\~¥100万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级3 >¥100万</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>支持的模型</strong></p></th><th colSpan={3} style={{ verticalAlign: "top" }}><p><strong>TPM 限流档位</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen4-35b-a3b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td><td style={{ verticalAlign: "top" }}><p>2000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-max-0902</strong></p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td><td style={{ verticalAlign: "top" }}><p>150万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>250万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-omni-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-2.4t-a95b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash-1214</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash-1017</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4.1-flash</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>deepseek-v4-pro-0813</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3.1-pro-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>kimi-k3</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>1000万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.4</strong></p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td><td style={{ verticalAlign: "top" }}><p>120万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>glm-5.3-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td><td style={{ verticalAlign: "top" }}><p>200万</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>qwen3.8-27b</strong></p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td><td style={{ verticalAlign: "top" }}><p>500万</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -68,7 +68,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 ## 异步动态限流 <span id="async-dynamic-rate-limiting" />
 
-视频生成等异步模型不按 TPM 限流，限流维度为并发额度，并发指同一时刻可并行处理的任务数量。当前适用的模型为 `happywan` 与 `happywan-prime`；其余异步模型仍为[静态限流](#static-rate-limit-rules)。
+视频生成等异步模型不按 TPM 限流，限流维度为并发额度，并发指同一时刻可并行处理的任务数量。当前适用的模型为 `happywan`、`happywan-prime` 与 `happywan-prime-us`；其余异步模型仍为[静态限流](#static-rate-limit-rules)。
 
 <Note>
   该功能于 2026 年 12 月 8 日至 12 月 15 日灰度发布，灰度期间请以实际请求结果为准。
@@ -89,7 +89,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 基础并发按账号上月的百炼平台月消费金额分档确定，分档金额与[同步动态限流](#sec-tier-h2)一致；账号被认证为个人账号时，基础并发为 1，由风控策略控制。各模型基础并发如下（功能规划值，上线后以控制台实际展示为准）：
 
-<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.00%" }} /><col style={{ width: "20.00%" }} /><col style={{ width: "18.33%" }} /><col style={{ width: "18.33%" }} /><col style={{ width: "18.34%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>风控</strong></p></th><th colSpan={3} style={{ verticalAlign: "top" }}><p><strong>百炼平台月消费</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>等级1（当前）≤¥10万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级2 ¥10万\~¥100万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级3 >¥100万</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>happywan</strong></p></td><td style={{ verticalAlign: "top" }}><p>1</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>happywan-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>1</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>7</p></td><td style={{ verticalAlign: "top" }}><p>10</p></td></tr></tbody></table>
+<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.00%" }} /><col style={{ width: "20.00%" }} /><col style={{ width: "18.33%" }} /><col style={{ width: "18.33%" }} /><col style={{ width: "18.34%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>风控</strong></p></th><th colSpan={3} style={{ verticalAlign: "top" }}><p><strong>百炼平台月消费</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>等级1（当前）≤¥10万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级2 ¥10万\~¥100万</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>等级3 >¥100万</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>happywan</strong></p></td><td style={{ verticalAlign: "top" }}><p>1</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>happywan-prime</strong></p></td><td style={{ verticalAlign: "top" }}><p>1</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>7</p></td><td style={{ verticalAlign: "top" }}><p>10</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>happywan-prime-us</strong></p></td><td style={{ verticalAlign: "top" }}><p>1</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>15</p></td><td style={{ verticalAlign: "top" }}><p>20</p></td></tr></tbody></table>
 
 <Note>
   若并发额度无法满足业务需求，可联系商务经理申请提额。
@@ -97,7 +97,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 ### 浮动并发额度 <span id="async-floating-h2" />
 
-仅 Prime 版模型（当前为 `happywan-prime`）支持浮动并发额度；Prime 版与标准版的其他差异（处理速度、价格等）参见[Prime 模式](https://help.aliyun.com/zh/model-studio/prime-mode)。
+仅 Prime 版模型（当前为 `happywan-prime`、`happywan-prime-us`）支持浮动并发额度；Prime 版与标准版的其他差异（处理速度、价格等）参见[Prime 模式](https://help.aliyun.com/zh/model-studio/prime-mode)。
 
 - <strong>计算方式</strong>：系统根据账号近 7 天使用情况与平台资源状况，每日调整浮动并发额度，使用越多额度越高（快升慢降）。
 - <strong>叠加关系</strong>：浮动并发额度叠加在基础并发之上，不影响基础并发的保底额度。
@@ -6315,6 +6315,16 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
+          </td>
+
+          <td colSpan={2} style={{ verticalAlign: "top" }}>
+            [动态限流](#sec-tier-h2)
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash
           </td>
 
@@ -6424,6 +6434,24 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
         <tr>
           <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            15,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,200,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -6609,6 +6637,20 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            国际
+          </td>
+
+          <td colSpan={2} style={{ verticalAlign: "top" }}>
+            [动态限流](#sec-tier-h2)
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
           </td>
 
@@ -6748,6 +6790,24 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
         <tr>
           <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash-1017
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            15,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,200,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -6955,6 +7015,24 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            15,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,200,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             deepseek-v4.1-flash
           </td>
 
@@ -7078,6 +7156,24 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
           <td style={{ verticalAlign: "top" }}>
             中国香港
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            15,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,200,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            deepseek-v4.1-flash-1214
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -7396,6 +7492,34 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
           <td style={{ verticalAlign: "top" }}>
             600,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            vanchin/deepseek-v4.1-flash-1017
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            60
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            vanchin/deepseek-v4.1-flash-1214
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            60
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
           </td>
         </tr>
       </tbody>
@@ -9422,6 +9546,20 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
             10,000,000
           </td>
         </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            antdigital/ling-3.2-air
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            300
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            10,000,000
+          </td>
+        </tr>
       </tbody>
     </table>
   </Tab>
@@ -9849,6 +9987,21 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
           </td>
         </tr>
       </tbody>
+    </table>
+  </Tab>
+
+  <Tab title="德国（法兰克福）">
+    部署范围：欧盟
+
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+      <colgroup>
+        <col style={{ width: "70%" }} />
+
+        <col style={{ width: "30%" }} />
+      </colgroup>
+
+      <thead><tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr></thead>
+      <tbody><tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>1200</td></tr></tbody>
     </table>
   </Tab>
 </Tabs>
@@ -10929,7 +11082,7 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 #### HappyWan系列 <span id="happywan-series-rate-limit" />
 
 <Note>
-  happywan、happywan-prime 和 happywan-prime-us 的限流值请前往[百炼控制台模型广场](https://bailian.console.aliyun.com/cn-beijing/model/market)，切换至实际调用地域并查看对应模型详情。
+  happywan、happywan-prime 和 happywan-prime-us 采用[异步动态限流](#async-dynamic-rate-limiting)，基础并发随百炼月消费档位调整，具体数值参见[模型与限流数值](#async-tier-h2)。
 </Note>
 
 #### HappyHorse系列 <span id="hh-third-party-title" />
@@ -10964,19 +11117,19 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "23.078698%" }} /><col style={{ width: "38.460651%" }} /><col style={{ width: "38.460651%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-t2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-t2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-i2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-i2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-i2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-kf2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-kf2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-vace-plus</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-videoedit</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-s2v-detect</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>同步接口无限制</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-s2v</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-move</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-mix</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "23.078698%" }} /><col style={{ width: "38.460651%" }} /><col style={{ width: "38.460651%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-t2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-t2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-i2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-i2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-i2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-kf2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-kf2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wanx2.1-vace-plus</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-videoedit</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-s2v-detect</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>同步接口无限制</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-s2v</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-move</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-mix</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "13.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "13.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>60</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>60</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>6,000</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>60</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>60</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "13.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-t2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-t2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-i2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-i2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-kf2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-vace-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-videoedit</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-move</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-mix</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "13.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-06-12</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-t2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-t2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-t2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-t2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v-2026-04-25</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-i2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.5-i2v-preview</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-i2v-turbo</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-i2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-kf2v-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>60</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.1-vace-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>120</p></td><td style={{ verticalAlign: "top" }}><p>2</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-videoedit</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-r2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-move</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.2-animate-mix</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>1</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "13.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "13.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>限流条件（超出任一数值时触发限流）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-t2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-i2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-r2v</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>300</p></td><td style={{ verticalAlign: "top" }}><p>5</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -11102,6 +11255,34 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       </thead>
 
       <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            pixverse/pixverse-v7-t2v
+          </td>
+
+          <td rowSpan={3} style={{ verticalAlign: "top" }}>
+            300
+          </td>
+
+          <td rowSpan={3} style={{ verticalAlign: "top" }}>
+            5
+
+            > 同一个阿里云百炼API Key 下，这 3 个模型共享 5 个并发数。即这 3 个模型处于运行状态的任务总数加起来不能超过 5 个。
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            pixverse/pixverse-v7-it2v
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            pixverse/pixverse-v7-r2v
+          </td>
+        </tr>
+
         <tr>
           <td style={{ verticalAlign: "top" }}>
             pixverse/pixverse-c1-t2v
@@ -13016,20 +13197,6 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       <tbody>
         <tr>
           <td style={{ verticalAlign: "top" }}>
-            decision-model-preview
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1,200
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            2,000,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
             decision-model
           </td>
 
@@ -13082,20 +13249,6 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            decision-model-preview
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1,200
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            2,000,000
-          </td>
-        </tr>
-
         <tr>
           <td style={{ verticalAlign: "top" }}>
             decision-model
@@ -13360,7 +13513,7 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
 ### 异步任务提交成功但状态为排队中（PENDING），是触发限流了吗？ <span id="async-faq-pending-h" />
 
-不是。异步动态限流模型超出并发额度时，任务提交仍会成功（不返回错误），超出部分任务进入排队状态（PENDING）。任务开始处理后转为 RUNNING，完成后转为 SUCCEEDED，属于正常排队而非限流。限流维度参见[异步动态限流机制](#async-mechanism-h2)，任务状态枚举参见[万相3.0-视频生成API参考](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference)。
+不是。异步动态限流模型超出并发额度时，任务提交仍会成功（不返回错误），超出部分任务进入排队状态（PENDING）。任务开始处理后转为 RUNNING，完成后转为 SUCCEEDED，属于正常排队而非限流。限流维度参见[异步动态限流机制](#async-mechanism-h2)，任务状态枚举参见[万相3.0-视频生成API参考](wan3-video-generation-api-reference.md)。
 
 ### happywan 与 happywan-prime 的限流有什么区别？ <span id="async-faq-diff-h" />
 

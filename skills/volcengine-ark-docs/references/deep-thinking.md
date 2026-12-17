@@ -9,7 +9,7 @@
 > 方舟平台的新用户？获取 API Key 及 开通模型等准备工作，请参见 [快速入门](https://ark.volcengine.com/docs/quick-start)。
 
 <span id="18cf565a"></span>
-# 快速开始
+## 快速开始
 
 以下示例展示如何通过 Chat API 调用深度思考模型，并获取思维链和最终回答。
 
@@ -31,7 +31,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "messages": [
         {
             "role": "user",
@@ -61,7 +61,7 @@ client = Ark(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model = "doubao-seed-2-1-pro-260915",
+    model = "doubao-seed-2-2-turbo-261215",
     messages=[
         {"role": "user", "content": "我要研究深度思考模型与非深度思考模型区别的课题，怎么体现我的专业性"}
     ]
@@ -98,7 +98,7 @@ func main() {
     ctx := context.Background()
     req := &chat.ChatCompletionRequest{
         // Replace with Model ID
-       Model: "doubao-seed-2-1-pro-260915",
+       Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
 userMessage("我要研究深度思考模型与非深度思考模型区别的课题，怎么体现我的专业性"),
         },
@@ -156,7 +156,7 @@ public class ChatCompletionsExample {
                 .build();
         chatMessages.add(userMessage);
         ChatCompletionRequest chatCompletionRequest = ChatCompletionRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")//Replace with Model ID
+                .model("doubao-seed-2-2-turbo-261215")//Replace with Model ID
                 .messages(chatMessages)
                 .build();
         try {
@@ -193,7 +193,7 @@ client = OpenAI(
     )
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model = "doubao-seed-2-1-pro-260915",
+    model = "doubao-seed-2-2-turbo-261215",
     messages=[
         {"role": "user", "content": "我要研究深度思考模型与非深度思考模型区别的课题，怎么体现我的专业性"}
     ]
@@ -205,7 +205,7 @@ print(completion.choices[0].message.content)
 ```
 
 <span id="14b5c6db"></span>
-# 模型及 API
+## 模型及 API
 
 支持的模型：[文本生成能力](https://ark.volcengine.com/docs/model-list#text-and-code) 中能力标签含"深度思考"的模型。
 支持的 API：
@@ -216,10 +216,10 @@ print(completion.choices[0].message.content)
 * [Messages API](https://ark.volcengine.com/docs/messages-api)：兼容 Anthropic Messages 接口协议，可用于 Claude Code 等工具接入。
 
 <span id="7cf8f2eb"></span>
-# 基础使用
+## 基础使用
 
 <span id="774e488d"></span>
-## 多轮对话
+### 多轮对话
 
 组合使用系统消息、模型消息以及用户消息，可以实现多轮对话。当需要持续在一个主题内对话，可以将历史轮次的对话记录输入给模型。
 
@@ -227,7 +227,7 @@ print(completion.choices[0].message.content)
 | --- | --- | --- |
 |使用示例 |```JSON |```JSON | \
 | |... |... | \
-| |    "model": "doubao-seed-2-1-pro-260915", |    "model": "doubao-seed-2-1-pro-260915", | \
+| |    "model": "doubao-seed-2-2-turbo-261215", |    "model": "doubao-seed-2-2-turbo-261215", | \
 | |    "messages":[ |    "previous_response_id":"<id>", | \
 | |        {"role": "user", "content": "Hi, tell a joke."}, |    "input": "What is the punchline of this joke?" | \
 | |        {"role": "assistant", "content": "Why did the math book look sad? Because it had too many problems! 😄"}, |... | \
@@ -242,7 +242,7 @@ print(completion.choices[0].message.content)
 > 更多说明及完整示例请参见 [上下文管理](https://ark.volcengine.com/docs/context-management)。
 
 <span id="4ad2b076"></span>
-## 流式输出
+### 流式输出
 
 随着大模型输出，动态输出内容，无需等待模型推理完毕，即可看到中间输出过程内容。
 
@@ -256,7 +256,7 @@ print(completion.choices[0].message.content)
 通过配置 **stream** 为 `true`，来启用流式输出。
 
 ```JSON
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "messages": [
         {"role": "user", "content": "深度思考模型与非深度思考模型区别"}
     ],
@@ -266,7 +266,7 @@ print(completion.choices[0].message.content)
 > 完整示例及更多说明请参见 [流式输出](https://ark.volcengine.com/docs/streaming-output)。
 
 <span id="fa3f44fa"></span>
-## 开启/关闭深度思考
+### 开启/关闭深度思考
 
 提供 **thinking** 字段控制是否关闭深度思考能力，实现“复杂任务深度推理，简单任务高效响应”的精细控制，获得成本、效率收益。
 
@@ -284,7 +284,7 @@ print(completion.choices[0].message.content)
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -d '{
-          "model": "doubao-seed-2-1-pro-260915",
+          "model": "doubao-seed-2-2-turbo-261215",
            "messages": [
                {
                    "role": "user",
@@ -328,7 +328,7 @@ print(completion.choices[0].message.content)
   # 创建一个对话请求
   completion = client.chat.completions.create(
       # Replace with Model ID
-      model="doubao-seed-2-1-pro-260915",
+      model="doubao-seed-2-2-turbo-261215",
       messages=[
           {"role": "user", "content": "我要研究深度思考模型与非深度思考模型区别的课题，体现出我的专业性"}
       ],
@@ -369,7 +369,7 @@ print(completion.choices[0].message.content)
           // 构建聊天完成请求，设置请求的模型和消息内容
           req := &chat.ChatCompletionRequest{
               // Replace with Model ID
-             Model: "doubao-seed-2-1-pro-260915",
+             Model: "doubao-seed-2-2-turbo-261215",
              Messages: []chat.ChatCompletionRequestMessage{
   userMessage("我要研究深度思考模型与非深度思考模型区别的课题，怎么体现我的专业性"),
               },
@@ -440,7 +440,7 @@ print(completion.choices[0].message.content)
           // 将用户消息添加到消息列表
           chatMessages.add(userMessage);
           ChatCompletionRequest chatCompletionRequest = ChatCompletionRequest.builder()
-                  .model("doubao-seed-2-1-pro-260915")//Replace with Model ID
+                  .model("doubao-seed-2-2-turbo-261215")//Replace with Model ID
                   .messages(chatMessages) // 设置消息列表
                   .thinking(Thinking.builder().type(ThinkingMode.DISABLED).build())
                   .build();
@@ -484,7 +484,7 @@ print(completion.choices[0].message.content)
       )
   completion = client.chat.completions.create(
       # Replace with Model ID
-      model = "doubao-seed-2-1-pro-260915",
+      model = "doubao-seed-2-2-turbo-261215",
       messages=[
           {
               "role": "user",
@@ -504,23 +504,27 @@ print(completion.choices[0].message.content)
   ```
 
 * 支持模型：
-    * doubao-seed-evolving：支持 `enabled`（默认）、`disabled`。
-    * doubao-seed-2-1-pro-260915：支持 `enabled`（默认）、`disabled`。
-    * doubao-seed-2-1-lite-260915：支持 `enabled`（默认）、`disabled`。
-    * doubao-seed-2-1-pro-260628：支持 `enabled`（默认）、`disabled`。
-  * doubao-seed-2-1-turbo-260628：支持 `enabled`（默认）、`disabled`。
-  * doubao-seed-2-0-lite-260428：支持 `enabled`（默认）、`disabled`。
-  * doubao-seed-2-0-mini-260428：支持 `enabled`（默认）、`disabled`。
-  * doubao-seed-2-0-pro-260215：支持 `enabled`（默认）、`disabled`。
-  * glm-5-4-261123：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
-  * glm-5-3-flash-260828：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
-  * glm-5-2-260617：支持 `enabled`（默认）、`disabled`。
-  * doubao-seed-character-260628：支持 `enabled`（默认）、`disabled`。
-  * deepseek-v4-1-flash-261017：支持 `enabled`（默认）、`disabled`。
-  * deepseek-v4-1-flash-260910：支持 `enabled`（默认）、`disabled`。
-  * deepseek-v4-1-flash-economy-261017：支持 `enabled`（默认）、`disabled`。
-  * deepseek-v4-pro-ga-260813：支持 `enabled`（默认）、`disabled`。
-  * deepseek-v4-flash-ga-260731：支持 `enabled`（默认）、`disabled`。
+    - doubao-seed-evolving：支持 `enabled`（默认）、`disabled`。
+    - doubao-seed-2-2-turbo-261215：支持 `enabled`（默认）、`disabled`。
+    - coze-2-2-turbo-261215：支持 `enabled`（默认）、`disabled`。
+    - doubao-seed-2-1-pro-260915：支持 `enabled`（默认）、`disabled`。
+    - doubao-seed-2-1-lite-260915：支持 `enabled`（默认）、`disabled`。
+    - doubao-seed-2-1-pro-260628：支持 `enabled`（默认）、`disabled`。
+  - doubao-seed-2-1-turbo-260628：支持 `enabled`（默认）、`disabled`。
+  - doubao-seed-2-0-lite-260428：支持 `enabled`（默认）、`disabled`。
+  - doubao-seed-2-0-mini-260428：支持 `enabled`（默认）、`disabled`。
+  - doubao-seed-2-0-pro-260215：支持 `enabled`（默认）、`disabled`。
+  - glm-5-4-261123：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
+  - glm-5-3-flash-260828：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
+  - glm-5-2-260617：支持 `enabled`（默认）、`disabled`。
+  - doubao-seed-character-260628：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-1-flash-261017：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-1-flash-260910：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-1-flash-economy-261017：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-1-flash-261214：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-1-flash-economy-261214：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-pro-ga-260813：支持 `enabled`（默认）、`disabled`。
+  - deepseek-v4-flash-ga-260731：支持 `enabled`（默认）、`disabled`。
 
 * 更多说明
 
@@ -528,7 +532,7 @@ print(completion.choices[0].message.content)
   * 深度思考会影响续写模式，详细信息请参见 [续写模式](https://ark.volcengine.com/docs/continuation-mode)。
 
 <span id="cfc7c5a8"></span>
-## 设置最大输出长度
+### 设置最大输出长度
 
 模型输出内容由**思维链（Chain of Thought, COT）** 和**最终回答（Answer）** 两部分组成。合理控制模型输出长度，平衡效果、速度、成本与稳定性。
 
@@ -537,7 +541,7 @@ print(completion.choices[0].message.content)
 |API |[Chat API](https://ark.volcengine.com/docs/chat-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |
 |示例 |```JSON |```JSON | \
 | |... |... | \
-| |    "model": "doubao-seed-2-1-pro-260915", |    "model": "doubao-seed-2-1-pro-260915", | \
+| |    "model": "doubao-seed-2-2-turbo-261215", |    "model": "doubao-seed-2-2-turbo-261215", | \
 | |    "messages": [ |    "previous_response_id":"<id>", | \
 | |        {"role": "user", "content": "Hi, tell a joke."} |     "input": "Hi, tell a joke.", | \
 | |    ], |     "max_output_tokens": 300 | \
@@ -548,9 +552,9 @@ print(completion.choices[0].message.content)
 > 完整示例及更多说明请参见 [控制输出（回答+思维链）长度](https://ark.volcengine.com/docs/context-management#3cb3d444)。
 
 <span id="fc5eac89"></span>
-## 调节思考长度
+### 调节思考长度
 
-提供字段 **reasoning_effort**（Chat API）、**reasoning.effort**（Responses API）调节思维链长度，平衡不同场景对效果、时延、成本的需求。取值如下：
+提供字段 **reasoning_effort**（Chat API）、**reasoning.effort**（Responses API）、**output_config.effort**（Messages API）调节思维链长度，平衡不同场景对效果、时延、成本的需求。取值如下：
 * `none`：关闭思考。
 * `minimal`：关闭思考，直接回答。
 * `low`：轻量思考，侧重快速响应。
@@ -558,43 +562,48 @@ print(completion.choices[0].message.content)
 * `high`：深度分析，处理复杂问题。
 * `xhigh`：更高强度思考。
 * `max`：最高强度思考，适配高难度推理任务。
+* `ultra`（仅 Chat API、Messages API 支持）：映射为模型支持的最高思考档位。
 
-下表展示支持调节思考长度的模型，以及各模型对 **reasoning_effort**（Chat API）、**reasoning.effort**（Responses API）的默认取值与兼容映射规则。所有支持该字段的模型均接受全部 7 档取值，部分取值将按表中规则自动映射至等效档位。
+下表列出支持调节思考长度的模型，以及各模型在 Chat API、Responses API 和 Messages API 中的默认取值与兼容映射规则。部分传入值会根据模型映射到对应的思考档位。
 
 | 支持模型 | 默认取值 | 兼容映射 |
 | --- | --- | --- |
 |* `doubao-seed-evolving` | `high` |* 传入 `minimal`：将关闭思考 | \
-|* `doubao-seed-2-1-pro-260915` | |* 传入 `none`：将映射为 `minimal` | \
+|* `doubao-seed-2-2-turbo-261215` | |* 传入 `medium`：将映射为 `high` | \
+|* `coze-2-2-turbo-261215` | |* 传入 `xhigh` / `ultra`：将映射为 `max` |
+|* `doubao-seed-2-1-pro-260915` | `high` |* 传入 `minimal`：将关闭思考 | \
 |* `doubao-seed-2-1-lite-260915` | |* 传入 `none`：将映射为 `minimal` | \
-|* `doubao-seed-2-1-pro-260628` | |* 传入 `xhigh` / `max`：将映射为 `high` | \
+|* `doubao-seed-2-1-pro-260628` | |* 传入 `xhigh` / `max` / `ultra`：将映射为 `high` | \
 |* `doubao-seed-2-1-turbo-260628` | | |
 |* `doubao-seed-2-0-lite-260428` | `medium` |* 传入 `minimal`：将关闭思考 | \
 |* `doubao-seed-2-0-mini-260428` | |* 传入 `none`：将映射为 `minimal` | \
-|* `doubao-seed-2-0-pro-260215` | |* 传入 `xhigh` / `max`：将映射为 `high` | \
+|* `doubao-seed-2-0-pro-260215` | |* 传入 `xhigh` / `max` / `ultra`：将映射为 `high` | \
 |* `doubao-seed-character-260628` | | |
 |* `glm-5-4-261123` | `max` |* 传入 `none` / `minimal` / `low`：将映射为 `low` | \
 |* `glm-5-3-flash-260828` | |* 传入 `medium` / `high`：将映射为 `high` | \
-| | |* 传入 `xhigh` / `max`：将映射为 `max` |
+| | |* 传入 `xhigh` / `max` / `ultra`：将映射为 `max` |
 |* `glm-5-2-260617` | `max` |* 传入 `none` / `minimal`：将关闭思考 | \
 | | |* 传入 `low` / `medium`：将映射为 `high` | \
-| | |* 传入 `xhigh`：将映射为 `max` |
+| | |* 传入 `xhigh` / `ultra`：将映射为 `max` |
 |* `deepseek-v4-1-flash-261017` | `high` |* 传入 `none`：将关闭思考 | \
 |* `deepseek-v4-1-flash-260910` | |* 传入 `minimal`：将映射为 `low` | \
 |* `deepseek-v4-1-flash-economy-261017` | |* 传入 `medium` / `xhigh`：将映射为 `high` | \
+|* `deepseek-v4-1-flash-261214` | | | \
+|* `deepseek-v4-1-flash-economy-261214` | | | \
 | | |* 传入 `ultra`：将映射为 `max` |
 |`kimi-k3-1-pro-261024` | `max` | | \
 | > 始终开启思考，不使用 **thinking** 参数。 | |* 传入 `low` / `medium`：将映射为 `low` | \
 | | |* 传入 `high`：将映射为 `high` | \
-| | |* 传入 `xhigh` / `max`：将映射为 `max` |
+| | |* 传入 `xhigh` / `max` / `ultra`：将映射为 `max` |
 |* `deepseek-v4-pro-ga-260813` | `high` |* 传入 `none` / `minimal`：将关闭思考 | \
 |* `deepseek-v4-flash-ga-260731` | |* 传入 `medium`：将映射为 `low` | \
-| | |* 传入 `xhigh`：将映射为 `high` |
+| | |* 传入 `xhigh` / `ultra`：将映射为 `high` |
 
 |API |[Chat API](https://ark.volcengine.com/docs/chat-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |
 | --- | --- | --- |
 |示例 |```JSON |```JSON | \
 | |... |... | \
-| |    "model": "doubao-seed-2-1-pro-260915", |    "model": "doubao-seed-2-1-pro-260915", | \
+| |    "model": "doubao-seed-2-2-turbo-261215", |    "model": "doubao-seed-2-2-turbo-261215", | \
 | |    "messages": [ |    "input": [ | \
 | |        {"role": "user","content": "What are some common cruciferous plants?"} |        {"role": "user","content":"What are some common cruciferous plants?"} | \
 | |    ], |    ], | \
@@ -604,7 +613,7 @@ print(completion.choices[0].message.content)
 
 完整示例及说明请参见 [控制思维链长度](https://ark.volcengine.com/docs/context-management#480730d0)。
 <span id="3e8661f7"></span>
-## 回传思考内容
+### 回传思考内容
 
 Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，会直接丢弃思维链内容。Doubao-Seed-1.8 及部分模型为给出更详尽准确的回答，将不会直接丢弃思维链内容，思维链内容可能参与后续轮次推理，输入 tokens 会增加，具体参见 [工作原理](https://ark.volcengine.com/docs/deep-thinking#e1e56b26)。
 
@@ -613,7 +622,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 > 推荐在 Responses API 中使用 previous_response_id，平台自动保存历史对话的上下文，并在多轮交互中回传给推理服务。
 
 <span id="8cfd447b"></span>
-### 回传思考内容加密原文
+#### 回传思考内容加密原文
 
 部分模型默认会开启 thinking summary 能力，不会输出模型原始的思考内容，会返回模型思考内容摘要（**choices.message.reasoning_content**）、思考内容加密原文（**choices.message.encrypted_content**）。在多轮工具调用场景（如 agent 场景），必须原样回传思考内容加密原文。
 
@@ -623,6 +632,8 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 
 **支持模型**：
 * doubao-seed-evolving
+* doubao-seed-2-2-turbo-261215
+* coze-2-2-turbo-261215
 * doubao-seed-2-1-pro-260915
 * doubao-seed-2-1-lite-260915
 * doubao-seed-2-1-pro-260628
@@ -651,7 +662,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |  -H "Content-Type: application/json" \ |    -H "Authorization: Bearer $ARK_API_KEY" \ | \
 | |  -H "Authorization: Bearer $ARK_API_KEY" \ |    -H "Content-Type: application/json" \ | \
 | |  -d '{ |    -d '{ | \
-| |    "model": "doubao-seed-2-1-lite-260915", |        "model": "doubao-seed-2-1-lite-260915", | \
+| |    "model": "doubao-seed-2-2-turbo-261215", |        "model": "doubao-seed-2-2-turbo-261215", | \
 | |    "messages": [ |        "input": [ | \
 | |        { |            { | \
 | |            "role": "system", |                "role": "system", | \
@@ -696,7 +707,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | | |    "created_at": 1766126702, | \
 | |```Bash |    "id": "resp_0217661267019147d8950efa0e2f7c9d9cc7a1cc971272cf4548c", | \
 | |{ |    "max_output_tokens": 32768, | \
-| |    "choices": [ |    "model": "doubao-seed-2-1-lite-260915", | \
+| |    "choices": [ |    "model": "doubao-seed-2-2-turbo-261215", | \
 | |        { |    "object": "response", | \
 | |            "finish_reason": "tool_calls", |    "output": [ | \
 | |            "index": 0, |        { | \
@@ -733,8 +744,8 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |  -H "Content-Type: application/json" \ |curl https://ark.cn-beijing.volces.com/api/v3/responses \ | \
 | |  -H "Authorization: Bearer $ARK_API_KEY" \ |    -H "Authorization: Bearer $ARK_API_KEY" \ | \
 | |  -d '{ |    -H "Content-Type: application/json" \ | \
-| |    "model": "doubao-seed-2-1-lite-260915", |    -d '{ | \
-| |    "messages": [ |        "model": "doubao-seed-2-1-lite-260915", | \
+| |    "model": "doubao-seed-2-2-turbo-261215", |    -d '{ | \
+| |    "messages": [ |        "model": "doubao-seed-2-2-turbo-261215", | \
 | |        { |        "input": [ | \
 | |            "role": "system", |            { | \
 | |            "content": "你是人工智能助手。" |                "type": "function_call_output", | \
@@ -797,7 +808,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |``` | |
 
 <span id="120ee16f"></span>
-### 回传原始思考内容
+#### 回传原始思考内容
 
 部分模型开启深度思考后，默认输出模型原始的思考内容。以下是在工具调用场景，回传原始思考内容的示例。
 |API |[Chat API](https://ark.volcengine.com/docs/chat-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |
@@ -806,7 +817,11 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |* doubao-seed-2-0-mini-260428 |* doubao-seed-2-0-mini-260428 | \
 | |* doubao-seed-2-0-pro-260215 |* doubao-seed-2-0-pro-260215 | \
 | |* deepseek-v4-flash-ga-260731 |* deepseek-v4-flash-ga-260731 | \
-| |* deepseek-v4-1-flash-261017<br/>* deepseek-v4-1-flash-260910<br/>* deepseek-v4-1-flash-economy-261017 |* deepseek-v4-1-flash-261017<br/>* deepseek-v4-1-flash-260910<br/>* deepseek-v4-1-flash-economy-261017 | \
+| |* deepseek-v4-1-flash-261017 |* deepseek-v4-1-flash-261017 | \
+| |* deepseek-v4-1-flash-260910 |* deepseek-v4-1-flash-260910 | \
+| |* deepseek-v4-1-flash-economy-261017 |* deepseek-v4-1-flash-economy-261017 | \
+| |* deepseek-v4-1-flash-261214 |* deepseek-v4-1-flash-261214 | \
+| |* deepseek-v4-1-flash-economy-261214 |* deepseek-v4-1-flash-economy-261214 | \
 | |* glm-5-2-260617 |* glm-5-2-260617 |
 |示例 |**第一轮请求：触发工具调用** |**第一轮请求：触发工具调用** | \
 | | | | \
@@ -959,10 +974,10 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |``` | |
 
 <span id="8b944a66"></span>
-# 使用说明
+## 使用说明
 
 <span id="e1e56b26"></span>
-## 工作原理
+### 工作原理
 
 * 多轮对话场景
 
@@ -982,7 +997,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
   | |* 开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
 
 <span id="bcd721c6"></span>
-## 减少请求超时失败
+### 减少请求超时失败
 
 深度思考模型使用思维链输出内容，导致回复篇幅更长、速率更慢，所以极易因超时导致任务失败。尤其在非流式输出模式下，任务未完成时断开连接，未输出内容，又产生 token 用量费用。
 可使用流式输出或设置更长超时时间，减少超时失败：
@@ -993,11 +1008,11 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 > **方舟 Go SDK 特殊说明**：无论是否使用流式输出，均需将 SDK 超时参数设置为 30 分钟以上。
 
 <span id="08906e0e"></span>
-## 使用批量推理获得更高吞吐
+### 使用批量推理获得更高吞吐
 
 当您的业务需要处理大量的数据，且对于模型返回及时性要求不高，您可使用批量推理获取最低 10B token/天的配额以及批量推理的成本降低。批量推理支持任务的方式以及类似 Chat 的接口调用方式，使用批量推理，详细说明请查看 [批量推理](https://ark.volcengine.com/docs/batch-inference)。
 <span id="a33d9cf9"></span>
-## 提示词优化建议
+### 提示词优化建议
 
 深度思考模型会自行分析和拆解问题（思维链），与普通模型相比，提示词侧重点有所不同。
 
@@ -1006,6 +1021,6 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 * 减少使用系统提示词，所有提示词信息直接通过用户提示词（`role: user`）来提问。
 
 <span id="a1850033"></span>
-# 常见问题
+## 常见问题
 
 * [并发 RPM 或者 TPM 额度明明有剩余为什么提示限流报错？](https://ark.volcengine.com/docs/modelark-faq#91505308)

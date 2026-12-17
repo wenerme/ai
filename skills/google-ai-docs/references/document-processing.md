@@ -442,10 +442,10 @@ requests. Uploading once decouples file transfer from model requests, which
 reduces latency and bandwidth.
 
 > **Note:**
-> 
+>
 > The Files API is available at no cost in all regions where the Gemini API
 > is available. Uploaded files are stored for 48 hours.
-> 
+>
 > When you upload a file with the Files API, it is initially in a
 > `PROCESSING` state. Wait until the file state changes to `ACTIVE` before you
 > reference it in a model request.
@@ -1808,7 +1808,7 @@ fields are optional.
 | `resolution` | Set on the outer document block to `low` (~280 tokens/page), `medium` (default, ~560 tokens/page), or `high` (~1,120 tokens/page). |
 
 > **Note:**
-> 
+>
 > For large documents or slide decks, scan with `page_text` first. Then request
 > `page_image` at `high` resolution only for pages with charts or dense layouts.
 
@@ -2452,5 +2452,3 @@ To learn more, see the following resources:
 * [System instructions](/docs/text-generation#system-instructions):
   System instructions let you steer the behavior of the model based on your
   specific needs and use cases.
-
-

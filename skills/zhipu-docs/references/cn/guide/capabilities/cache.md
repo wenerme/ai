@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 上下文缓存
 
 上下文缓存功能通过缓存重复的上下文内容来显著降低 Token 消耗和响应延迟。当您在对话中重复使用相同的系统提示词或历史对话时，缓存机制会自动识别并复用这些内容，从而提升性能并降低成本。
@@ -17,7 +25,7 @@
 >
 > **第一次请求 —— 建立缓存**
 >
-> > 要触发上下文缓存，重复的前缀内容必须足够长（建议 500 Token 以上），两三句话的短系统提示词通常无法命中。下面以"长知识库系统提示词 + 不同用户问题"为例：系统提示词保持完全一致，只有用户问题变化。
+> > 测试上下文缓存时，建议使用超过 8K Token 的公共前缀。上下文较短或请求次数较少时，可能无法观察到缓存命中。下面以"长知识库系统提示词 + 不同用户问题"为例：系统提示词保持完全一致，只有用户问题变化。
 >
 > ```bash theme={null}
 > # 第一次请求 - 建立缓存（cached_tokens 为 0）

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 自部署沙箱
 
 如果 Agent 必须读取企业机器上的文件，或者使用企业维护的软件，可以在企业基础设施上部署执行工具的沙箱。创建运行环境时，对应的 API 类型是 `self_hosted`。企业在自己的机器上运行一个负责接收和执行任务的程序（worker），平台继续运行模型、保存会话记录。

@@ -6,7 +6,7 @@ This API is used to manage :ref:`autoprimaries <autoprimary-operation>`.
 Autoprimary endpoints
 ---------------------
 
-.. openapi:: openapi/authoritative-api-openapi.yaml
+.. openapi:: openapi/authoritative.openapi.yaml
   :paths: /servers/{server_id}/autoprimaries /servers/{server_id}/autoprimaries/{ip}/{nameserver}
   :examples:
 

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Cyber 安全助理
 
 Cyber 安全助理帮助研发团队在合并代码前做静态安全评审。你提供授权源码、目标版本和变更范围，它会生成一份中文报告，列出需要处理的问题、相关代码位置，以及仍需维护者确认的部署条件。

@@ -14,8 +14,8 @@ Use this skill for GitLab REST and GraphQL API behavior. For CI YAML semantics u
 References are Markdown and OpenAPI files under `references/`:
 
 - `references/_index.md`, `api_resources.md`, `rest/`, `graphql/` — API overview, REST conventions, GraphQL docs.
-- `references/openapi/openapi_v3.yaml` — current OpenAPI 3 schema.
-- `references/openapi/openapi_v2.yaml` — deprecated OpenAPI 2 schema, retained for compatibility references.
+- `references/openapi/v3.openapi.yaml` — current OpenAPI 3 schema.
+- `references/openapi/v2.openapi.yaml` — deprecated OpenAPI 2 schema, retained for compatibility references.
 - Root REST endpoint pages such as `projects.md`, `groups.md`, `issues.md`, `merge_requests.md`, `pipelines.md`, `jobs.md`, `branches.md`, `commits.md`, `repository_files.md`, `users.md`, `members.md`, `access_requests.md`, `deploy_tokens.md`, `group_access_tokens.md`, `personal_access_tokens.md`.
 - `references/graphql/` — GraphQL queries, mutations, authorization, limits, IDs, global IDs, pagination.
 - `references/packages/`, `releases/`, `admin/`, `templates/` — package registries, releases, admin endpoints, templates.
@@ -37,7 +37,7 @@ rg -n "GET /|POST /|PUT /|PATCH /|DELETE /|curl --request" skills/gitlab-api-doc
 rg -n "pipeline|job|runner|artifact|trigger|variable" skills/gitlab-api-docs/references/pipelines.md skills/gitlab-api-docs/references/jobs.md skills/gitlab-api-docs/references
 rg -n "GraphQL|global ID|gid://|query|mutation|pageInfo|cursor|complexity" skills/gitlab-api-docs/references/graphql
 rg -n "Tier:|Offering:|Status:|Introduced|Deprecated|Removed|administrator|admin" skills/gitlab-api-docs/references
-rg -n "projects/|groups/|merge_requests|pipelines|jobs|users" skills/gitlab-api-docs/references/openapi/openapi_v3.yaml
+rg -n "projects/|groups/|merge_requests|pipelines|jobs|users" skills/gitlab-api-docs/references/openapi/v3.openapi.yaml
 ```
 
 ## Workflow

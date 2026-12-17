@@ -5,7 +5,7 @@ description: "Browse Kenari model IDs, capabilities, context windows, and pricin
 
 # [Kenari logo]Kenari
 
-Access 82 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
+Access 83 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
 
 Learn more in the [Kenari documentation](https://kenari.id/docs).
 
@@ -674,6 +674,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 0.7778,
     "outputCost": 7.78
+  },
+  {
+    "model": "kenari/kimi-k3-1-pro-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 1.67,
+    "outputCost": 5.56
   },
   {
     "model": "kenari/lyria-3-5",

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 访问 GitHub 仓库
 
 将 GitHub 仓库声明为 Session Resource，Agent 可以在云沙箱中读代码、修改工作树，并在凭据授权范围内执行 git 操作。仓库资源与 GitHub MCP 是两种接法：前者提供工作树，后者提供远程工具。

@@ -323,7 +323,7 @@ inspect images.
 
 
 > **Note:**
-> 
+>
 > While the model automatically handles zooming for small details, you
 > should prompt it explicitly to use code for other tasks, such as "Write code to
 > count the number of gears" or "Rotate this image to make it upright".
@@ -1125,7 +1125,7 @@ The code execution environment includes the following libraries:
 You can't install your own libraries.
 
 > **Note:**
-> 
+>
 > Only `matplotlib` is supported for graph rendering using code execution.
 
 ## What's next {#whats-next}
@@ -1134,5 +1134,3 @@ You can't install your own libraries.
 * Learn about other Gemini API tools:
   * [Function calling](/docs/function-calling)
   * [Grounding with Google Search](/docs/google-search)
-
-

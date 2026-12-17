@@ -37,6 +37,7 @@ The following API resources are available in the project context:
 | [Attestations](attestations.md)                                                | `/projects/:id/attestations/:subject_digest` |
 | [Branches](branches.md)                                                        | `/projects/:id/repository/branches/`, `/projects/:id/repository/merged_branches` |
 | [Cargo packages](packages/cargo.md)                                           | `/projects/:id/packages/cargo` |
+| [CI/CD Catalog](ci_catalog.md)                                                 | `/projects/:id/catalog/publish` |
 | [Commits](commits.md)                                                          | `/projects/:id/repository/commits`, `/projects/:id/statuses` |
 | [Container registry](container_registry.md)                                    | `/projects/:id/registry/repositories` |
 | [Container repository protection rules](container_repository_protection_rules.md)  | `/projects/:id/registry/protection/repository/rules` |
@@ -230,7 +231,7 @@ The following API resources are available outside of project and group contexts 
 | [Compliance and Policy settings](compliance_policy_settings.md)                              | `/admin/security/compliance_policy_settings` |
 | [Custom attributes](custom_attributes.md)                                                    | `/users/:id/custom_attributes` (also available for groups and projects) |
 | [Data management](admin/data_management.md)                                                  | `/admin/data_management/:model_name` |
-| [Database migrations](database_migrations.md)                                                | `/admin/migrations/:version/mark` |
+| [Database migrations](database_migrations.md)                                                | `/admin/migrations/:version/mark`, `/admin/clickhouse/migrations/:version/mark` |
 | [Dependency list exports](dependency_list_export.md)                                         | `/pipelines/:id/dependency_list_exports`, `/projects/:id/dependency_list_exports`, `/groups/:id/dependency_list_exports`, `/security/dependency_list_exports/:id`, `/security/dependency_list_exports/:id/download` |
 | [Deploy keys](deploy_keys.md)                                                                | `/deploy_keys` (also available for projects) |
 | [Deploy tokens](deploy_tokens.md)                                                            | `/deploy_tokens` (also available for projects and groups) |

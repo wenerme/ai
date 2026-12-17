@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 预装沙箱环境
 
 本页列出云沙箱的预装内容与运行契约：语言运行时、数据库、常用工具、目录结构与网络行为。会话中 Agent 的所有工具调用（bash、文件操作）都发生在这个环境里；需要额外依赖时用 Environment 的 **packages** 声明增装，见[配置运行环境](cloud-environment.md)。

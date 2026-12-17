@@ -41,7 +41,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "messages": [
     {
       "role": "system",
@@ -135,7 +135,7 @@ class MathResponse(BaseModel):
 
 # 调用方舟模型生成响应（自动解析为指定模型）
 completion = client.beta.chat.completions.parse(
-    model="doubao-seed-2-1-pro-260915",  # 具体模型需替换为实际可用模型
+    model="doubao-seed-2-2-turbo-261215",  # 具体模型需替换为实际可用模型
     messages=[
         {"role": "system", "content": "你是一位数学辅导老师，需详细展示解题步骤"},
         {"role": "user", "content": "用中文解方程组：8x + 9 = 32 和 x + y = 1"}
@@ -212,7 +212,7 @@ func main() {
     response, err := client.CreateChatCompletion(
         context.Background(),
         &chat.ChatCompletionRequest{
-            Model: "doubao-seed-2-1-pro-260915",
+            Model: "doubao-seed-2-2-turbo-261215",
             Messages: []chat.ChatCompletionRequestMessage{
                 systemMessage("你是一位数学辅导老师，需详细展示解题步骤"),
                 userMessage("用中文解方程组：8x + 9 = 32 和 x + y = 1"),
@@ -339,7 +339,7 @@ public class ChatCompletionsStructuredOutputsExamplev4 {
 
         // 构造请求（包含 thinking 配置）
         ChatCompletionRequest request = ChatCompletionRequest.builder()
-                .model("doubao-seed-2-1-pro-260915") // 替换为实际使用模型
+                .model("doubao-seed-2-2-turbo-261215") // 替换为实际使用模型
                 .messages(messages)
                 .responseFormat(responseFormat)
                 .thinking(Thinking.builder().type(ThinkingMode.DISABLED).build()) // 关闭模型深度思考能力
@@ -380,7 +380,7 @@ class MathResponse(BaseModel):
     final_answer: str
 
 completion = client.beta.chat.completions.parse(
-    model = "doubao-seed-2-1-pro-260915",  # 替换为您需要使用的模型
+    model = "doubao-seed-2-2-turbo-261215",  # 替换为您需要使用的模型
     messages = [
         {"role": "system", "content": "你是一位数学辅导老师。"},
         {"role": "user", "content": "使用中文解题: 8x + 9 = 32 and x + y = 1"},
@@ -438,7 +438,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "messages": [
     {"role": "user", "content": "常见的十字花科植物有哪些？json输出"}
   ],
@@ -473,7 +473,7 @@ client = Ark(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model = "doubao-seed-2-1-pro-260915",
+    model = "doubao-seed-2-2-turbo-261215",
     messages=[
         {"role": "user", "content": "常见的十字花科植物有哪些？json输出"}
     ],
@@ -512,7 +512,7 @@ userMessage("常见的十字花科植物有哪些？json输出"),
 
     // 构造请求（包含 thinking 配置）
     req := &chat.ChatCompletionRequest{
-        Model:    "doubao-seed-2-1-pro-260915", //Replace with Model ID
+        Model:    "doubao-seed-2-2-turbo-261215", //Replace with Model ID
         Messages: messages,
         ResponseFormat: chat.NewOptChatCompletionResponseFormat(chat.ChatCompletionResponseFormat{Type: chat.NewOptResponseFormatType(chat.ResponseFormatTypeJSONObject)}),
         Thinking: chat.NewOptThinking(chat.Thinking{Type: chat.NewOptThinkingMode(chat.ThinkingModeDisabled)}),
@@ -578,7 +578,7 @@ public class ChatCompletionsExample {
 
     // 创建聊天完成请求
     ChatCompletionRequest chatCompletionRequest = ChatCompletionRequest.builder()
-        .model("doubao-seed-2-1-pro-260915")// Replace with Model ID
+        .model("doubao-seed-2-2-turbo-261215")// Replace with Model ID
         .messages(chatMessages) // 设置消息列表
         .responseFormat(ChatCompletionResponseFormat.builder().type(ResponseFormatType.JSON_OBJECT).build())
         .thinking(Thinking.builder().type(ThinkingMode.DISABLED).build())
@@ -615,7 +615,7 @@ client = OpenAI(
 
 # 调用方舟模型生成响应
 completion = client.chat.completions.create(
-    model="doubao-seed-2-1-pro-260915",  # Replace with Model ID
+    model="doubao-seed-2-2-turbo-261215",  # Replace with Model ID
     messages=[
         {"role": "user", "content": "常见的十字花科植物有哪些？json输出"}
     ],
@@ -932,14 +932,15 @@ print(completion.choices[0].message.content)
 
 错误示例
 
-```JSON
+以下示例缺少 `required` 字段。
+
+```json
 {
   "type": "object",
   "properties": {
     "steps": { "type": "array", "items": { "type": "string" } },
     "final_answer": { "type": "string" }
   }
-  // 没有 required
 }
 ```
 

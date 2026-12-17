@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # AI 可读文档
 
 > 通过 llms.txt、llms-full.txt、OpenAPI Schema 和单页 Markdown，将 Kimi 开放平台文档提供给 AI 编程助手、企业机器人或 RAG 系统。

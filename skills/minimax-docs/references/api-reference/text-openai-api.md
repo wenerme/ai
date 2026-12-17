@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # OpenAI SDK
 
 > 通过 OpenAI SDK 调用 MiniMax 模型
@@ -47,25 +55,93 @@ print(f"Text:\n{response.choices[0].message.content}\n")
 
 ### 4. 特别注意
 
-在多轮 Function Call 对话中，必须将完整的模型返回（即 `response_message` 对象）添加到对话历史，包括 `tool_calls` 字段，以及 `MiniMax-M4`、`MiniMax-M3.1-Flash` 通过 `reasoning_content` 字段单独返回的思考内容，以保持思维链的连续性。
+在多轮 Function Call 对话中，必须将完整的模型返回（即 `response_message` 对象）添加到对话历史，包括 `tool_calls` 字段，以及 `MiniMax-M4`、`MiniMax-M4-Highspeed`、`MiniMax-M3.1-Flash`、`DeepSeek-Flash` 通过 `reasoning_content` 字段单独返回的思考内容，以保持思维链的连续性。
 
 ## 支持的模型
 
-使用 OpenAI SDK 时，支持以下 MiniMax 模型。
+使用 OpenAI SDK 时，支持以下模型（跨模型参数差异见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)）。
 
-| 模型名称 | 上下文窗口 | 模型介绍 |
-| :- | :-: | :- |
-| MiniMax-M4 | 1,000,000 | **2.74T 总参数原生多模态开源旗舰模型，支持 1M 上下文，长程编码能力全面进阶** |
-| MiniMax-M3.1-Flash | 1,000,000 | **原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调** |
-| MiniMax-M3 | 1,000,000 | **原生多模态、1M 上下文的 Frontier Coding 模型** |
+官方模型
+
+<table>
+  <colgroup>
+    <col />
+
+    <col />
+
+    <col />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>上下文窗口</th>
+      <th>模型介绍</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>MiniMax-M4</td>
+      <td>1,000,000</td>
+      <td>**2.74T 总参数原生多模态开源旗舰模型，支持 1M 上下文，长程编码能力全面进阶**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M4-Highspeed</td>
+      <td>1,000,000</td>
+      <td>**MiniMax-M4 高速版，同等效果，输出速度约 2\~3 倍（仅对按量付费开放）**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M3.1-Flash</td>
+      <td>1,000,000</td>
+      <td>**原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M3</td>
+      <td>1,000,000</td>
+      <td>**原生多模态、1M 上下文的 Frontier Coding 模型**</td>
+    </tr>
+  </tbody>
+</table>
+
+三方模型
+
+<table>
+  <colgroup>
+    <col />
+
+    <col />
+
+    <col />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>上下文窗口</th>
+      <th>模型介绍</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>DeepSeek-Flash</td>
+      <td>1,000,000</td>
+      <td>**DeepSeek V4.1 Flash（1214）三方模型，支持 1M 上下文与图文输入、可开关思考**</td>
+    </tr>
+  </tbody>
+</table>
 
 > [!NOTE]
 >
-> 更多模型信息请参考标准的 MiniMax API 接口文档。
+> 更多模型信息请参考标准的 MiniMax API 接口文档。调用 `MiniMax-Internal-Model` 请使用 [OpenAI Responses API](responses-create.md)。
 
 ## 多模态输入
 
-OpenAI API 兼容的 Chat Completions 支持文本、图片和视频输入。
+OpenAI API 兼容的 Chat Completions 支持文本、图片和视频输入（`DeepSeek-Flash` 支持文本与图片）。
 
 图片使用 `image_url` 内容块，视频使用 `video_url` 内容块。`detail` 字段可取 `low`、`default`、`high`，默认值为 `default`；可通过 `max_long_side_pixel` 控制最长边。视频可通过 `fps` 设置抽帧频率，默认值为 2，支持 0.2 到 5。
 
@@ -126,24 +202,83 @@ OpenAI API 兼容接口支持以下 Chat Completions 参数：
 
 | 参数 | 说明 |
 | :- | :- |
-| `thinking` | 控制 thinking，`type` 可取 `disabled` 或 `adaptive`（省略时默认开启） • `MiniMax-M4`、`MiniMax-M3.1-Flash`：强制开启 thinking，传入 `disabled` 会返回 `400` • `MiniMax-M3`：传入 `disabled` 可跳过 thinking |
-| `reasoning_effort` | 思考深度档位，可取 `low`、`medium`、`high`、`xhigh`、`max`（不支持 `none`），档位越高思考越充分 • `MiniMax-M4`、`MiniMax-M3.1-Flash`：省略时均默认为 `max` • `MiniMax-M3`：不支持调节思考深度，该字段会被忽略 |
+| `thinking` | 控制 thinking 行为（`adaptive` / `enabled` / `disabled`），各模型差异见下方 [Thinking 控制](#thinking-控制)。 |
+| `reasoning_effort` | 思考深度档位（`low`、`medium`、`high`、`xhigh`、`max`，`DeepSeek-Flash` 另支持 `none`），详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。 |
 | `stream_options.include_usage` | 流式调用时，设为 `true` 可在流中返回 token 用量。 |
 | `max_tokens` | 旧版生成长度限制参数。思考 token 也计入此上限，设置过小会导致 `finish_reason` 为 `length` 且 `content` 为空。 |
 | `max_completion_tokens` | 生成长度限制参数，新接入建议使用此字段。 |
 | `tools` | 函数工具定义。 |
-| `reasoning_split` | 输出格式开关。为 `true` 时把 thinking 内容拆分到 `reasoning_content` 字段；为 `false` 时 thinking 以 `<think>` 标签保留在 `content` 内。`MiniMax-M4` 和 `MiniMax-M3.1-Flash` 不支持将该参数设为 `false`。 |
-| `temperature` | 固定为 1，传入的值不会生效。 |
-| `top_p` | 固定为 0.95，传入的值不会生效。若传入，取值需在 (0, 1] 范围内。 |
+| `temperature` | MiniMax 系列固定为 `1`；`DeepSeek-Flash` 关思考时支持 `[0, 2]`，详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。 |
+| `top_p` | MiniMax 系列固定为 `0.95`；`DeepSeek-Flash` 开思考时支持 `[0.95, 1]`，详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。 |
 
 ### Thinking 控制
 
 `thinking` 参数用于控制模型是否可以输出 thinking 内容。不同模型的行为不同：
 
-| 模型 | 省略 `thinking` | `{"type": "adaptive"}` | `{"type": "disabled"}` |
-| :- | :- | :- | :- |
-| `MiniMax-M4`、`MiniMax-M3.1-Flash` | 开启 thinking | 开启 thinking | **返回 `400`**，thinking 无法关闭 |
-| `MiniMax-M3` | 开启 thinking | 开启 thinking | 跳过 thinking，直接回答 |
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>省略 `thinking` / `reasoning`</th>
+      <th>`adaptive` / `enabled`</th>
+      <th>`disabled`</th>
+      <th>默认 `effort`</th>
+      <th>`effort: "none"`</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>官方模型</td>
+
+      <td colSpan="5" />
+    </tr>
+
+    <tr>
+      <td>
+        `MiniMax-M4`\
+
+        `MiniMax-M4-Highspeed`\
+
+        `MiniMax-Internal-Model`\
+
+        `MiniMax-M3.1-Flash`
+      </td>
+
+      <td>开启思考</td>
+      <td>开启思考（`adaptive`）</td>
+      <td>不支持</td>
+      <td>`max`</td>
+      <td>不支持</td>
+    </tr>
+
+    <tr>
+      <td>`MiniMax-M3`</td>
+      <td>Messages / Responses：关闭\
+      Chat：开启</td>
+      <td>开启思考（`adaptive`）</td>
+      <td>关闭思考</td>
+      <td>不支持</td>
+      <td>Messages / Responses：保持关闭\
+      Chat：跳过思考</td>
+    </tr>
+
+    <tr>
+      <td>三方模型</td>
+
+      <td colSpan="5" />
+    </tr>
+
+    <tr>
+      <td>`DeepSeek-Flash`</td>
+      <td>开启思考</td>
+      <td>开启思考（`adaptive` / `enabled`）</td>
+      <td>关闭思考</td>
+      <td>`high`</td>
+      <td>关闭思考（未传 `thinking` 时）</td>
+    </tr>
+  </tbody>
+</table>
 
 > [!NOTE]
 >
@@ -164,13 +299,13 @@ response = client.chat.completions.create(
 )
 ```
 
-### 思考深度控制（MiniMax-M4 / MiniMax-M3.1-Flash）
+### 思考深度控制（MiniMax-M4 / MiniMax-M4-Highspeed / MiniMax-M3.1-Flash）
 
-`MiniMax-M4` 和 `MiniMax-M3.1-Flash` 支持通过 `reasoning_effort` 调节思考深度，档位从低到高为 `low`、`medium`、`high`、`xhigh`、`max`，省略时均默认为 `max`。档位越高，模型思考越充分，输出的 thinking token 和响应耗时也越多。
+`MiniMax-M4`、`MiniMax-M4-Highspeed` 和 `MiniMax-M3.1-Flash` 支持通过 `reasoning_effort` 调节思考深度，档位从低到高为 `low`、`medium`、`high`、`xhigh`、`max`，省略时均默认为 `max`。档位越高，模型思考越充分，输出的 thinking token 和响应耗时也越多。
 
 `MiniMax-M3` 不支持调节思考深度，传入 `reasoning_effort` 会被忽略。
 
-`none` 不支持，会返回 `400`。
+MiniMax 系列不支持 `none`；`DeepSeek-Flash` 支持通过 `none` 关闭思考，详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。
 
 ```python Python theme={null}
 response = client.chat.completions.create(
@@ -229,7 +364,7 @@ print(f"{text_buffer}\n")
 
 了解如何通过 OpenAI SDK 使用 M4 Tool Use 和 Interleaved Thinking 能力，请参考以下文档。
 
-> [card] [Tool Use & Interleaved Thinking](../guides/text-m3-function-call.md#openai-sdk)
+> [card] [Tool Use & Interleaved Thinking](../guides/text-generation.md#tool-calling)
 >
 > 了解如何利用 MiniMax-M4 工具调用和 Interleaved Thinking 能力，提升复杂任务中的表现。
 
@@ -242,9 +377,9 @@ print(f"{text_buffer}\n")
 
 > [!WARNING]
 >
-> 1. 部分 OpenAI 参数（如 `temperature`、`top_p`、`presence_penalty`、`frequency_penalty`、`logit_bias` 等）会被忽略
+> 1. 部分 OpenAI 参数（如 `presence_penalty`、`frequency_penalty`、`logit_bias` 等）会被忽略；`temperature`、`top_p` 仅在部分模型上支持，详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)
 >
-> 2. 可通过 OpenAI 兼容消息内容块输入图片和视频；当前不支持音频输入
+> 2. 可通过 OpenAI 兼容消息内容块输入图片和视频（`DeepSeek-Flash` 支持图片）；当前不支持音频输入
 >
 > 3. `n` 参数仅支持值为 1
 >

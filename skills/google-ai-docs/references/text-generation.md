@@ -462,7 +462,7 @@ gemini-api generate "Hello there" --system "You are a cat. Your name is Neko."
 ```
 
 > **Note:**
-> 
+>
 > To change instructions later in a conversation, send a `system_input`
 > step instead of a new `system_instruction`. Changing `system_instruction`
 > mid-conversation invalidates the prompt cache. See
@@ -472,8 +472,14 @@ You can also override default generation parameters, such as
 `max_output_tokens` or `thinking_level`, using the `generation_config` parameter.
 
 > **Note:**
-> 
-> Gemini 4 and Gemini 3.6+ models ignore custom values for `temperature`, `top_p`, and `top_k` and return deprecation warning headers. Remove these sampling parameters from your requests.
+>
+> Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash,
+> Gemini 3.8 Flash, all Gemini 4 models, and future releases deprecate
+> `temperature`, `top_p`, and `top_k`. These models silently ignore in-range
+> custom values with HTTP `200` and no warning (on the Interactions API, `top_k`
+> returns `400`). Out-of-range values return `400`, and future models may return
+> `400` for any custom value. Remove these parameters from your requests, or keep
+> defaults on earlier Gemini 3 models.
 
 Python
 
@@ -1050,7 +1056,7 @@ together using `previous_interaction_id`. Each turn is a separate interaction,
 and the API automatically manages conversation history.
 
 > **Note:**
-> 
+>
 > Unlike other APIs where you might manage conversation history manually,
 > the Interactions API handles conversation state server-side. You
 > pass the `id` from the previous interaction to continue the conversation.
@@ -1496,7 +1502,7 @@ To use stateless mode:
 3. In subsequent requests, pass the accumulated steps in the `input` field, and append your new turn as a `user_input` step.
 
 > **Note:**
-> 
+>
 > If the model uses "thinking" or tools, you **must** preserve and resend
 > all model-generated steps (such as `thought` and `function_call` steps) exactly
 > as received, as they contain signatures required to continue the conversation.
@@ -1808,5 +1814,3 @@ suggestions on getting the most out of Gemini.
 
 * Learn about multimodal
   [file prompting strategies](/docs/files#prompt-guide).
-
-

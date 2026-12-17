@@ -119,13 +119,13 @@ for result in response.json()["results"]:
 
   - **`query`** (必填)
 
-    搜索词。支持 `site:`、`-site:`、引号等搜索语法。必须为 1～128 个 Unicode 字符，且不能全为空白。
+    搜索词。支持 `site:`、`-site:`、引号等搜索语法。必须为 1～10000 个 Unicode 字符，且不能全为空白。
 
     - `type`: `string`
 
     - `minLength`: `1`
 
-    - `maxLength`: `128`
+    - `maxLength`: `10000`
 
   - **`count`** (可选)
 
@@ -141,7 +141,7 @@ for result in response.json()["results"]:
 
   - **`ori_question`** (可选)
 
-    触发搜索的用户原始问题，1～128 个字符。提供该字段有助于更好地理解搜索意图；传 `null` 视为未提供。
+    触发搜索的用户原始问题，1～10000 个字符。提供该字段有助于更好地理解搜索意图；传 `null` 视为未提供。
 
     - `type`: `string`
 
@@ -149,7 +149,7 @@ for result in response.json()["results"]:
 
     - `minLength`: `1`
 
-    - `maxLength`: `128`
+    - `maxLength`: `10000`
 
   - **`localization`** (可选)
 

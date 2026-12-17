@@ -1,0 +1,660 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.getbifrost.ai/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+# Custom Pricing
+
+> Set custom rates for any model across global or virtual key scopes, optionally narrowed to a specific provider or key.
+
+## Overview
+
+Bifrost computes request costs using a built-in pricing catalog that is automatically synced from a remote datasheet. **Custom Pricing** lets you override those catalog prices at runtime without redeploying, applying your own rates for any model across any combination of provider, key, and virtual key scopes.
+
+**Key capabilities:**
+
+* **Scoped overrides** - apply prices globally or narrow them to a specific provider, provider key, virtual key, or user
+* **Pattern matching** - target an exact model name or a wildcard prefix (e.g. `gpt-4*`)
+* **Request type filtering** - restrict an override to one or more specific operations (chat, embeddings, image generation, etc.); at least one request type is required
+* **Hierarchical resolution** - the most-specific matching override always wins; broader scopes act as fallbacks
+
+***
+
+## Pricing data source
+
+Before configuring overrides, Bifrost needs a pricing catalog to work from. By default it ships with built-in prices and syncs them every 24 hours. You can point it at a custom pricing URL if you maintain your own datasheet.
+
+> [tab] Web UI
+>
+> 1. Navigate to **Models** in the sidebar
+> 2. Click the **Pricing Settings** tab
+> 3. Enter your pricing datasheet URL in the **Pricing Datasheet URL** field
+> 4. Set the **Pricing Sync Interval** (in hours)
+> 5. Click **Save**
+
+> [tab] config.json
+>
+> ```json theme={null}
+> {
+>   "framework": {
+>     "pricing": {
+>       "pricing_url": "https://your-host/pricing.json",
+>       "model_parameters_url": "https://your-host/model-parameters.json",
+>       "pricing_sync_interval": 86400
+>     }
+>   }
+> }
+> ```
+>
+> `file://` URLs are also supported in `config.json` for loading datasheets from the local filesystem (the Web UI and `PUT /api/config` accept `http(s)://` URLs only):
+>
+> ```json theme={null}
+> "pricing_url": "file:///opt/bifrost/pricing.json"
+> ```
+>
+> | Field | Type | Required | Default | Description |
+> | - | - | - | - | - |
+> | `pricing_url` | string (URI) | No | built-in | URL of the pricing datasheet. Supports `http://`, `https://`, and (in `config.json` only) `file://` |
+> | `model_parameters_url` | string (URI) | No | built-in | URL of the model parameters datasheet. Supports `http://`, `https://`, and (in `config.json` only) `file://` |
+> | `pricing_sync_interval` | integer | No | `86400` | Sync interval in seconds. Minimum `3600` (1 hour) |
+
+***
+
+## Scope hierarchy
+
+Every override is assigned a **scope kind** that determines which requests it applies to. When Bifrost resolves pricing for a request, it evaluates all matching overrides and selects the one with the most specific scope. More specific scopes always win over broader ones. The virtual-key family is checked before the user family, which is checked before the provider/global scopes; within a family, more identifiers present means a more specific match.
+
+```
+virtual_key_provider_key  (most specific)
+virtual_key_provider
+virtual_key
+user_provider_key
+user_provider
+user
+provider_key
+provider
+global                    (least specific / catch-all)
+```
+
+**Scope kinds and their required identifiers:**
+
+| Scope kind | Required | Description |
+| - | - | - |
+| `global` | - | Applies to every request regardless of provider, key, virtual key, or user |
+| `provider` | `provider_id` | Applies to all keys under a specific provider |
+| `provider_key` | `provider_key_id` | Applies to a specific provider API key only |
+| `user` | `user_id` | Applies to all requests made by a specific user |
+| `user_provider` | `user_id` + `provider_id` | Applies when a user's request routes to a specific provider |
+| `user_provider_key` | `user_id` + `provider_key_id` | Applies when a user's request resolves to a specific provider API key |
+| `virtual_key` | `virtual_key_id` | Applies to all requests made under a virtual key |
+| `virtual_key_provider` | `virtual_key_id` + `provider_id` | Applies when a virtual key routes to a specific provider |
+| `virtual_key_provider_key` | `virtual_key_id` + `provider_key_id` | Most specific: virtual key + exact provider API key |
+
+> [!NOTE]
+>
+> Scope identifiers are exclusive to their scope kind - you cannot mix them. For example, `virtual_key_provider` requires `virtual_key_id` and `provider_id` and must not include `provider_key_id`.
+
+***
+
+## Providers that report their own cost
+
+Some providers return a `usage.cost` with each response, and Bifrost uses it in place of catalog pricing whenever it is above zero, so overrides don't apply to them. If that figure is in another unit or currency, as with Cortecs credits, enable `ignore_provider_cost` on the provider. Bifrost then prices those requests from the catalog and your overrides. See [Ignore provider-reported cost](../quickstart/gateway/provider-configuration.md#ignore-provider-reported-cost).
+
+***
+
+## Pattern matching
+
+The `pattern` field controls which model names the override applies to. The `match_type` field controls how the pattern is interpreted.
+
+| Match type | Behavior | Example |
+| - | - | - |
+| `exact` | Matches only the exact model name | `gpt-4o` matches only `gpt-4o` |
+| `wildcard` | Prefix match - pattern must end with `*` | `gpt-4*` matches `gpt-4o`, `gpt-4-turbo`, `gpt-4o-mini` |
+
+> [!NOTE]
+>
+> For wildcard patterns, append a `*` at the end of the prefix. For example, `claude-3*` will match all Claude 3 variants.
+
+***
+
+## Lookup precedence
+
+When pricing resolves a request, it tries lookup candidates in this order against the catalog (built-in entries + your overrides):
+
+1. The alias's canonical `model_name` (`routing_info.resolved_key_alias.model_name`)
+2. The alias's wire `model_id` (`routing_info.resolved_key_alias.model_id`)
+3. The model the caller sent (`routing_info.model`)
+
+The first non-empty candidate that matches a catalog entry wins. The precedence solves the **opaque deployment ID** case: when an admin aliases an unrecognisable wire ID (e.g. an Azure deployment `12345-azure-prod`) to a catalog-known canonical name (e.g. `claude-sonnet-4-5`) via [Static Aliasing](aliasing-models.md), pricing hits the catalog via the canonical name even though the wire identifier wouldn't.
+
+When no key-level alias matches, candidates (1) and (2) are absent and the lookup falls straight through to the model the caller sent — preserving pre-alias behavior.
+
+**Overrides** are matched against the wire model (`model_id` when an alias matched, otherwise the caller-sent model) so per-deployment override pricing stays addressable regardless of how the catalog entry was found.
+
+***
+
+## Request type filtering
+
+`request_types` is **required** and must contain at least one value. Only request types that have pricing support are accepted. Stream variants are treated identically to their base type - specifying `chat_completion` covers both streaming and non-streaming chat requests.
+
+| Type | Description |
+| - | - |
+| `chat_completion` | Chat requests (streaming included) |
+| `text_completion` | Legacy text completions (streaming included) |
+| `responses` | Responses API requests (streaming included) |
+| `embedding` | Embedding generation |
+| `rerank` | Reranking |
+| `decisions` | Decision requests (`/v1/decisions` and its native routes) |
+| `speech` | Text-to-speech (streaming included) |
+| `transcription` | Speech-to-text (streaming included) |
+| `image_generation` | Image generation (streaming included) |
+| `image_variation` | Image variation |
+| `image_edit` | Image editing (streaming included) |
+| `video_generation` | Video generation |
+| `video_remix` | Video remixing |
+
+***
+
+## Creating an override
+
+> [tab] Web UI
+>
+> 1. Navigate to **Models** → **Pricing Overrides** in the sidebar
+>
+>    ![Pricing Overrides Table](https://mintcdn.com/bifrost/aRrq3Eaiqd-A73Wp/media/ui-custom-pricing-table.png?fit=max\&auto=format\&n=aRrq3Eaiqd-A73Wp\&q=85\&s=b54178f2856bb7fe42f91421d5fa6922)
+>
+> 2. Click **Create Override**
+>
+> 3. Fill in the form:
+>    * **Name** - a human-readable label
+>    * **Scope** - select the scope kind and provide the matching IDs
+>    * **Pattern** - enter the model name or wildcard prefix
+>    * **Match type** - choose **Exact** or **Wildcard**
+>    * **Request types** - select one or more request types (required)
+>    * **Pricing fields** - enter the price values you want to override (only non-zero fields are applied)
+>
+> 4. Click **Save**
+>
+>    ![Pricing Override Form](https://mintcdn.com/bifrost/aRrq3Eaiqd-A73Wp/media/ui-custom-pricing-form.png?fit=max\&auto=format\&n=aRrq3Eaiqd-A73Wp\&q=85\&s=f1cdcb5777d1aad950ed6248cd972a7e)
+
+> [tab] API
+>
+> ```bash theme={null}
+> curl -X POST http://localhost:8080/api/governance/pricing-overrides \
+>   -H "Content-Type: application/json" \
+>   -d '{
+>     "name": "GPT-4o reduced input cost",
+>     "scope_kind": "global",
+>     "match_type": "exact",
+>     "pattern": "gpt-4o",
+>     "request_types": ["chat_completion"],
+>     "patch": {
+>       "input_cost_per_token": 0.0000025,
+>       "output_cost_per_token": 0.000010
+>     }
+>   }'
+> ```
+>
+> **Response:**
+>
+> ```json theme={null}
+> {
+>   "message": "Pricing override created successfully",
+>   "pricing_override": {
+>     "id": "550e8400-e29b-41d4-a716-446655440000",
+>     "name": "GPT-4o reduced input cost",
+>     "scope_kind": "global",
+>     "match_type": "exact",
+>     "pattern": "gpt-4o",
+>     "request_types": ["chat_completion"],
+>     "pricing_patch": "{\"input_cost_per_token\":0.0000025,\"output_cost_per_token\":0.00001}",
+>     "created_at": "2026-03-20T10:00:00Z",
+>     "updated_at": "2026-03-20T10:00:00Z"
+>   }
+> }
+> ```
+>
+> **Update (sparse patch):**
+>
+> Omitted fields are merged from the existing record. When `scope_kind` is supplied, all scope identifiers are reset first and only explicitly supplied identifiers are retained. The `patch` field is always replaced in full when provided.
+>
+> ```bash theme={null}
+> curl -X PUT http://localhost:8080/api/governance/pricing-overrides/{id} \
+>   -H "Content-Type: application/json" \
+>   -d '{
+>     "patch": {
+>       "input_cost_per_token": 0.000002
+>     }
+>   }'
+> ```
+>
+> **Delete:**
+>
+> ```bash theme={null}
+> curl -X DELETE http://localhost:8080/api/governance/pricing-overrides/{id}
+> ```
+>
+> **List (with optional filters):**
+>
+> ```bash theme={null}
+> # All overrides
+> curl http://localhost:8080/api/governance/pricing-overrides
+>
+> # Filter by scope
+> curl "http://localhost:8080/api/governance/pricing-overrides?scope_kind=virtual_key&virtual_key_id=vk-abc123"
+>
+> # Paginated, with search - supplying limit, offset, or search switches the
+> # response to the paginated shape (adds total_count, limit, offset)
+> curl "http://localhost:8080/api/governance/pricing-overrides?search=gpt-4o&limit=20&offset=0"
+> ```
+>
+> Supported query filters: `scope_kind`, `user_id`, `virtual_key_id`, `provider_id`, `provider_key_id`, `search`, `limit`, `offset`.
+
+> [tab] config.json
+>
+> Pricing overrides are defined under `governance.pricing_overrides`. Each entry requires `id`, `name`, `scope_kind`, `match_type`, `pattern`, and `request_types`. The `pricing_patch` is a JSON-encoded string containing only the fields you want to override.
+>
+> ```json theme={null}
+> {
+>   "governance": {
+>     "pricing_overrides": [
+>       {
+>         "id": "550e8400-e29b-41d4-a716-446655440000",
+>         "name": "Global GPT-4o rate",
+>         "scope_kind": "global",
+>         "match_type": "exact",
+>         "pattern": "gpt-4o",
+>         "request_types": ["chat_completion"],
+>         "pricing_patch": "{\"input_cost_per_token\":0.0000025,\"output_cost_per_token\":0.00001}"
+>       },
+>       {
+>         "id": "660e8400-e29b-41d4-a716-446655440001",
+>         "name": "All Claude models for prod VK",
+>         "scope_kind": "virtual_key",
+>         "virtual_key_id": "vk-abc123",
+>         "match_type": "wildcard",
+>         "pattern": "claude-3*",
+>         "request_types": ["chat_completion"],
+>         "pricing_patch": "{\"input_cost_per_token\":0.000003,\"output_cost_per_token\":0.000015}"
+>       }
+>     ]
+>   }
+> }
+> ```
+>
+> | Field | Type | Required | Description |
+> | - | - | - | - |
+> | `id` | string | Yes | Unique override ID (UUID recommended) |
+> | `name` | string | Yes | Human-readable label |
+> | `scope_kind` | string | Yes | One of: `global`, `provider`, `provider_key`, `user`, `user_provider`, `user_provider_key`, `virtual_key`, `virtual_key_provider`, `virtual_key_provider_key` |
+> | `user_id` | string | Conditional | Required for `user*` scopes |
+> | `virtual_key_id` | string | Conditional | Required for `virtual_key*` scopes |
+> | `provider_id` | string | Conditional | Required for `provider`, `virtual_key_provider`, and `user_provider` scopes |
+> | `provider_key_id` | string | Conditional | Required for `provider_key`, `virtual_key_provider_key`, and `user_provider_key` scopes |
+> | `match_type` | string | Yes | `exact` or `wildcard` |
+> | `pattern` | string | Yes | Model name or wildcard prefix ending with `*` |
+> | `request_types` | array | Yes | Request types this override applies to. At least one value required. |
+> | `pricing_patch` | string | No | JSON-encoded pricing fields to override |
+> | `config_hash` | string | No | Auto-managed. Do not set manually |
+
+***
+
+## Pricing fields reference
+
+Any field you set (including `0`) is applied as an override; omitted fields are left unchanged. Cost fields are per unit in USD, except `cost_per_request`, which is a flat fee applied once per billed request; multiplier fields are dimensionless.
+
+### Token costs
+
+| Field | Description |
+| - | - |
+| `input_cost_per_token` | Standard input token cost |
+| `output_cost_per_token` | Standard output token cost |
+| `input_cost_per_token_batches` | Input token cost for batch requests |
+| `output_cost_per_token_batches` | Output token cost for batch requests |
+| `input_cost_per_token_priority` | Input token cost for priority requests |
+| `output_cost_per_token_priority` | Output token cost for priority requests |
+| `input_cost_per_token_ultrafast` | Input token cost for ultrafast requests |
+| `output_cost_per_token_ultrafast` | Output token cost for ultrafast requests |
+| `input_cost_per_token_flex` | Input token cost for flex requests |
+| `output_cost_per_token_flex` | Output token cost for flex requests |
+| `input_cost_per_token_decisions` | Input token cost for decision requests, flat across the context window (no tiering). Always wins over `input_cost_per_token`, whether it comes from the datasheet or an override; `input_cost_per_token` is only the fallback when no decision rate is set. Cached decision tokens are priced at `cache_read_input_token_cost` and `cache_creation_input_token_cost`, flat beside a decision rate, or at the decision rate when the row has no cache rate |
+| `output_cost_per_token_decisions` | Output token cost for decision requests, flat across the context window (no tiering). Always wins over `output_cost_per_token`, whether it comes from the datasheet or an override; `output_cost_per_token` is only the fallback when no decision rate is set |
+| `input_cost_per_token_fast` | Input token cost for fast-mode requests (flat across the full context window - no tiering) |
+| `output_cost_per_token_fast` | Output token cost for fast-mode requests (flat across the full context window - no tiering) |
+| `input_cost_per_character` | Input cost per character (character-billed models) |
+
+### Token tier costs
+
+| Field | Description |
+| - | - |
+| `input_cost_per_token_above_128k_tokens` | Input cost above 128k context |
+| `output_cost_per_token_above_128k_tokens` | Output cost above 128k context |
+| `input_cost_per_token_above_100k_tokens` | Input cost above 100k context |
+| `output_cost_per_token_above_100k_tokens` | Output cost above 100k context |
+| `input_cost_per_token_above_200k_tokens` | Input cost above 200k context |
+| `input_cost_per_token_above_200k_tokens_priority` | Input cost above 200k context for priority requests |
+| `output_cost_per_token_above_200k_tokens` | Output cost above 200k context |
+| `output_cost_per_token_above_200k_tokens_priority` | Output cost above 200k context for priority requests |
+| `input_cost_per_token_above_272k_tokens` | Input cost above 272k context |
+| `input_cost_per_token_above_272k_tokens_priority` | Input cost above 272k context for priority requests |
+| `input_cost_per_token_flex_above_272k_tokens` | Input cost above 272k context for flex requests |
+| `output_cost_per_token_above_272k_tokens` | Output cost above 272k context |
+| `output_cost_per_token_above_272k_tokens_priority` | Output cost above 272k context for priority requests |
+| `output_cost_per_token_flex_above_272k_tokens` | Output cost above 272k context for flex requests |
+| `input_cost_per_token_above_272k_tokens_ultrafast` | Input cost above 272k context for ultrafast requests |
+| `output_cost_per_token_above_272k_tokens_ultrafast` | Output cost above 272k context for ultrafast requests |
+| `input_cost_per_image_above_128k_tokens` | Input cost per image above 128k context |
+
+### Cache costs
+
+| Field | Description |
+| - | - |
+| `cache_creation_input_token_cost` | Cost to write a token to the prompt cache |
+| `cache_read_input_token_cost` | Cost to read a cached input token |
+| `cache_creation_input_token_cost_above_200k_tokens` | Cache creation above 200k context |
+| `cache_read_input_token_cost_above_200k_tokens` | Cache read above 200k context |
+| `cache_read_input_token_cost_above_200k_tokens_priority` | Cache read above 200k context for priority requests |
+| `cache_read_input_token_cost_priority` | Priority cache read cost |
+| `cache_read_input_token_cost_ultrafast` | Ultrafast cache read cost |
+| `cache_read_input_token_cost_flex` | Flex cache read cost |
+| `cache_read_input_token_cost_above_272k_tokens` | Cache read above 272k context |
+| `cache_read_input_token_cost_above_272k_tokens_priority` | Cache read above 272k context for priority requests |
+| `cache_read_input_token_cost_flex_above_272k_tokens` | Cache read above 272k context for flex requests |
+| `cache_read_input_token_cost_above_272k_tokens_ultrafast` | Cache read above 272k context for ultrafast requests |
+| `cache_read_input_image_token_cost` | Cache read cost for image tokens |
+| `cache_creation_input_audio_token_cost` | Cache creation cost for audio tokens |
+| `cache_creation_input_token_cost_above_1hr` | Cache creation cost for 1hr+ TTL entries |
+| `cache_creation_input_token_cost_above_1hr_above_200k_tokens` | Cache creation cost for 1hr+ TTL entries above 200k context |
+| `cache_creation_input_token_cost_above_100k_tokens` | Cache creation above 100k context |
+| `cache_read_input_token_cost_above_100k_tokens` | Cache read above 100k context |
+| `cache_creation_input_token_cost_above_1hr_above_100k_tokens` | Cache creation cost for 1hr+ TTL entries above 100k context |
+| `cache_creation_input_token_cost_above_272k_tokens` | Cache creation above 272k context |
+| `cache_creation_input_token_cost_flex` | Flex cache creation cost |
+| `cache_creation_input_token_cost_flex_above_272k_tokens` | Cache creation above 272k context for flex requests |
+| `cache_creation_input_token_cost_priority` | Priority cache creation cost |
+| `cache_creation_input_token_cost_above_272k_tokens_priority` | Cache creation above 272k context for priority (OpenAI Fast mode) requests |
+| `cache_creation_input_token_cost_ultrafast` | Ultrafast cache creation cost |
+| `cache_creation_input_token_cost_above_272k_tokens_ultrafast` | Cache creation above 272k context for ultrafast requests |
+| `cache_creation_input_token_cost_fast` | Cache creation cost for fast-mode requests (flat across the full context window - no tiering) |
+| `cache_creation_input_token_cost_above_1hr_fast` | Cache creation cost for fast-mode requests with 1hr+ TTL entries |
+| `cache_creation_input_token_cost_above_12hr` | Cache creation cost for OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_above_272k_tokens` | Cache creation above 272k context for OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_priority` | Priority cache creation cost for OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority` | Cache creation above 272k context for priority requests with OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_flex` | Flex cache creation cost for OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex` | Cache creation above 272k context for flex requests with OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_ultrafast` | Ultrafast cache creation cost for OpenAI 12h TTL entries |
+| `cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast` | Cache creation above 272k context for ultrafast requests with OpenAI 12h TTL entries |
+| `cache_read_input_token_cost_fast` | Cache read cost for fast-mode requests (flat across the full context window - no tiering) |
+
+### Image costs
+
+| Field | Description |
+| - | - |
+| `input_cost_per_image` | Cost per input image |
+| `output_cost_per_image` | Cost per generated image |
+| `input_cost_per_pixel` | Cost per input pixel |
+| `output_cost_per_pixel` | Cost per output pixel |
+| `input_cost_per_image_token` | Cost per image input token |
+| `output_cost_per_image_token` | Cost per image output token |
+| `output_cost_per_image_low_quality` | Generated image - low quality |
+| `output_cost_per_image_medium_quality` | Generated image - medium quality |
+| `output_cost_per_image_high_quality` | Generated image - high quality |
+| `output_cost_per_image_auto_quality` | Generated image - auto quality |
+| `output_cost_per_image_above_512_and_512_pixels` | Generated image at or above 512×512 |
+| `output_cost_per_image_above_1024_and_1024_pixels` | Generated image at or above 1024×1024 |
+| `output_cost_per_image_above_1024_and_1536_pixels` | Generated image at or above 1024×1536 |
+| `output_cost_per_image_above_1536_and_1024_pixels` | Generated image at or above 1536×1024 |
+| `output_cost_per_image_above_2048_and_2048_pixels` | Generated image at or above 2048×2048 |
+| `output_cost_per_image_above_4096_and_4096_pixels` | Generated image at or above 4096×4096 |
+| `output_cost_per_image_above_4_megapixels` | Generated image output at or above 4 megapixels |
+| `output_cost_per_image_above_8_megapixels` | Generated image output at or above 8 megapixels |
+| `output_cost_per_image_above_16_megapixels` | Generated image output at or above 16 megapixels |
+| `output_cost_per_image_above_32_megapixels` | Generated image output at or above 32 megapixels |
+| `output_cost_per_image_above_64_megapixels` | Generated image output at or above 64 megapixels |
+| `output_cost_per_image_premium_image` | Generated image - premium image |
+| `output_cost_per_image_above_512_and_512_pixels_and_premium_image` | Generated image at or above 512×512, premium image |
+| `output_cost_per_image_above_1024_and_1024_pixels_and_premium_image` | Generated image at or above 1024×1024, premium image |
+| `output_cost_per_image_above_1024_and_1024_pixels_low_quality` | Generated image at or above 1024×1024, low quality |
+| `output_cost_per_image_above_1024_and_1536_pixels_low_quality` | Generated image at or above 1024×1536, low quality |
+| `output_cost_per_image_above_1536_and_1024_pixels_low_quality` | Generated image at or above 1536×1024, low quality |
+| `output_cost_per_image_above_1024_and_1024_pixels_medium_quality` | Generated image at or above 1024×1024, medium quality |
+| `output_cost_per_image_above_1024_and_1536_pixels_medium_quality` | Generated image at or above 1024×1536, medium quality |
+| `output_cost_per_image_above_1536_and_1024_pixels_medium_quality` | Generated image at or above 1536×1024, medium quality |
+| `output_cost_per_image_above_1024_and_1024_pixels_high_quality` | Generated image at or above 1024×1024, high quality |
+| `output_cost_per_image_above_1024_and_1536_pixels_high_quality` | Generated image at or above 1024×1536, high quality |
+| `output_cost_per_image_above_1536_and_1024_pixels_high_quality` | Generated image at or above 1536×1024, high quality |
+| `output_cost_per_image_above_1024_and_1024_pixels_standard_quality` | Generated image at or above 1024×1024, standard quality |
+| `output_cost_per_image_above_1024_and_1536_pixels_standard_quality` | Generated image at or above 1024×1536, standard quality |
+| `output_cost_per_image_above_1536_and_1024_pixels_standard_quality` | Generated image at or above 1536×1024, standard quality |
+
+> [!NOTE]
+>
+> The megapixel rates are available in **Bifrost v2.0.0 and above**.
+
+When several per-image rates could apply, the most specific one wins: a joint size and quality
+rate first, then a quality-only rate, then a size-only rate, then the flat `output_cost_per_image`.
+The 1024×1536 and 1536×1024 thresholds have the same pixel count, so they are matched on width
+and height rather than on the total. An image that clears both (width at least 1536 and height at
+least 1536) is billed at the 1536×1024 rate, which is checked first.
+
+### Audio and video costs
+
+| Field | Description |
+| - | - |
+| `input_cost_per_audio_token` | Cost per audio input token |
+| `input_cost_per_audio_per_second` | Cost per second of audio input |
+| `input_cost_per_second` | Cost per second of input (generic) |
+| `input_cost_per_video_per_second` | Cost per second of video input |
+| `output_cost_per_audio_token` | Cost per audio output token |
+| `output_cost_per_second` | Cost per second of audio output |
+| `output_cost_per_video_per_second` | Cost per second of video output |
+| `output_cost_per_video_per_second_480p` | Cost per second of 480p video output |
+| `output_cost_per_video_per_second_720p` | Cost per second of 720p video output |
+| `output_cost_per_video_per_second_1024p` | Cost per second of 1024p video output |
+| `output_cost_per_video_per_second_1080p` | Cost per second of 1080p video output |
+| `output_cost_per_video_per_second_4k` | Cost per second of 4K video output |
+| `output_cost_per_video_token` | Cost per video output token, for providers that meter video in tokens (BytePlus Seedance) |
+| `input_cost_per_video_per_second_above_128k_tokens` | Video input cost above 128k context |
+| `input_cost_per_audio_per_second_above_128k_tokens` | Audio input cost above 128k context |
+
+The resolution-banded video rates are matched on the short edge of the generated video's size, so `1920x1080` and `1080x1920` both resolve to `output_cost_per_video_per_second_1080p`. A size matching no band falls back to `output_cost_per_video_per_second`, then `output_cost_per_second`. The resolved rate is multiplied by the number of clips the job returned. When the provider reports metered video tokens, `output_cost_per_video_token` applies to them first, and a row without a token rate falls back to the per-second rates.
+
+### Azure Voice Live costs
+
+Azure Voice Live turns use these rates in place of the matching rates above. Each falls back to its normal rate when unset.
+
+| Field | Description |
+| - | - |
+| `input_cost_per_token_voice_live` | Cost per text input token |
+| `output_cost_per_token_voice_live` | Cost per text output token |
+| `cache_read_input_token_cost_voice_live` | Cost per cached input token |
+| `input_cost_per_audio_token_voice_live` | Cost per audio input token the model hears natively |
+| `output_cost_per_audio_token_voice_live` | Cost per audio output token from the model's own voice |
+| `input_cost_per_standard_speech_audio_token_voice_live` | Cost per audio input token transcribed by Azure speech to text |
+| `output_cost_per_standard_speech_audio_token_voice_live` | Cost per audio output token from an Azure standard voice |
+| `input_cost_per_custom_speech_audio_token_voice_live` | Cost per audio input token transcribed by a custom speech model |
+| `output_cost_per_custom_speech_audio_token_voice_live` | Cost per audio output token from a custom or personal voice |
+
+### Realtime avatar costs
+
+| Field | Description |
+| - | - |
+| `output_cost_per_avatar_second` | Cost per billable second a realtime avatar runs |
+| `output_cost_per_custom_avatar_second` | Cost per billable second a custom avatar runs; falls back to `output_cost_per_avatar_second` |
+
+Bifrost bills Azure Voice Live avatars. An avatar's time runs from its start (`session.updated` for WebSocket output, `session.avatar.connecting` for WebRTC) until the avatar is removed, the session ends, or five minutes after the avatar goes idle, whichever comes first. Speaking and idle time both bill. Each avatar is billed on a log row of its own when it is removed, changes tier, or the session ends, rounded up to the second, under `usage.avatar` (`seconds` and `tier`).
+
+### Other costs
+
+> [!NOTE]
+>
+> `input_cost_per_query` and `cost_per_request` are available in **Bifrost v2.0.0 and above**.
+
+| Field | Description |
+| - | - |
+| `web_search_cost_per_request` | Cost per server-side web search call, billed from `usage.tool_usage.web_search.num_requests` |
+| `input_cost_per_query` | Cost per rerank query. One query covers up to 100 document chunks, so a larger request bills as several. Does not apply to Vertex, which bills content-size-derived ranking units |
+| `code_interpreter_cost_per_session` | Cost per container session, on the `container` and `container-<memory>` models. Billed on explicit container creates and on containers a request starts through a code interpreter, hosted shell or code execution tool |
+| `inference_geo_us_multiplier` | Data-residency cost multiplier applied when a request is served from a US inference region |
+| `cost_per_request` | Flat fee added once per billed request, on top of any usage-based cost |
+
+### OCR costs
+
+| Field | Description |
+| - | - |
+| `ocr_cost_per_page` | Cost per page processed by OCR |
+| `annotation_cost_per_page` | Cost per annotated page |
+
+### Time-of-day costs
+
+Some providers bill the same model at different rates depending on when the request is made. DeepSeek, for example, charges half its normal rate outside a set of published peak windows.
+
+| Field | Description |
+| - | - |
+| `off_peak_cost_multiplier` | Multiplier applied to every usage-based charge when the request falls outside `peak_hours`. Must be greater than `0` and at most `1` |
+| `peak_hours` | The recurring weekly windows during which the model is billed at its base rates |
+
+Three rules govern how this works:
+
+* **Base rates are the peak rates.** Every other cost field is the higher, peak-hour price, and `off_peak_cost_multiplier` discounts downward from it. A row that carries a schedule but no multiplier — or whose schedule cannot be evaluated — bills at the full base rate rather than silently under-billing.
+* **Both fields are required on the resolved row.** A multiplier with no schedule has no way to know when to apply, and a schedule with no multiplier has nothing to apply. An override may set one and inherit the other from the model's datasheet entry, so setting the multiplier alone still discounts when the datasheet already declares a schedule. It bills at the base rate only when neither the override nor the datasheet supplies the missing half.
+* **Flat fees are not discounted.** `cost_per_request`, `input_cost_per_query`, and `web_search_cost_per_request` are per-request and per-query charges rather than usage charges, so they are billed in full at any hour.
+
+`peak_hours` takes a timezone and a list of windows:
+
+```json theme={null}
+{
+  "off_peak_cost_multiplier": 0.5,
+  "peak_hours": {
+    "timezone": "UTC",
+    "windows": [
+      { "days": [1, 2, 3, 4, 5], "start": "01:00", "end": "04:00" },
+      { "days": [1, 2, 3, 4, 5], "start": "06:00", "end": "10:00" }
+    ]
+  }
+}
+```
+
+* `timezone` is an IANA location name. Leave it empty for UTC.
+* `days` are weekday numbers, `0` = Sunday through `6` = Saturday.
+* `start` and `end` are `"HH:MM"` in the schedule's own timezone, covering the half-open interval `[start, end)` — a window ending at `04:00` does not include `04:00` itself, so adjacent windows never double-count.
+* An `end` less than or equal to `start` wraps past midnight. In that case `days` names the weekday the window *starts* on, so `Mon 22:00-02:00` also covers Tuesday's small hours.
+
+> [!NOTE]
+>
+> Peak vs off-peak is decided by the **request's start time**, not its completion time. This keeps pricing deterministic and reproducible, and makes streaming and non-streaming requests agree. A long stream that crosses a window boundary bills entirely at its start-time rate.
+
+The override UI exposes `off_peak_cost_multiplier` as a numeric field. `peak_hours` is a schedule object rather than a number, so it is edited through the API or the JSON patch editor; an existing schedule is preserved when you edit an override's other fields in the UI.
+
+***
+
+## Examples
+
+### Flat rate for all Anthropic models
+
+Apply a single input/output rate to every Claude model globally:
+
+```json theme={null}
+{
+  "id": "anthropic-flat-rate",
+  "name": "Anthropic flat rate",
+  "scope_kind": "provider",
+  "provider_id": "anthropic",
+  "match_type": "wildcard",
+  "pattern": "claude*",
+  "request_types": ["chat_completion", "text_completion", "responses"],
+  "pricing_patch": "{\"input_cost_per_token\":0.000003,\"output_cost_per_token\":0.000015}"
+}
+```
+
+### Per-virtual-key negotiated rate
+
+A specific virtual key has negotiated lower prices for GPT-4o:
+
+```json theme={null}
+{
+  "id": "vk-prod-gpt4o-rate",
+  "name": "Prod VK - GPT-4o negotiated rate",
+  "scope_kind": "virtual_key",
+  "virtual_key_id": "vk-abc123",
+  "match_type": "exact",
+  "pattern": "gpt-4o",
+  "request_types": ["chat_completion"],
+  "pricing_patch": "{\"input_cost_per_token\":0.000002,\"output_cost_per_token\":0.000008}"
+}
+```
+
+### Image generation override
+
+Override costs for a specific image model at global scope:
+
+```json theme={null}
+{
+  "id": "dall-e-3-rate",
+  "name": "DALL-E 3 custom rate",
+  "scope_kind": "global",
+  "match_type": "exact",
+  "pattern": "dall-e-3",
+  "request_types": ["image_generation"],
+  "pricing_patch": "{\"output_cost_per_image_high_quality\":0.04,\"output_cost_per_image_medium_quality\":0.02}"
+}
+```
+
+### Halving costs outside peak hours
+
+Mirrors DeepSeek's published schedule: base rates are the peak prices, and everything outside Monday-Friday `01:00-04:00` and `06:00-10:00` UTC bills at half.
+
+```json theme={null}
+{
+  "name": "DeepSeek peak/off-peak",
+  "scope_kind": "provider",
+  "provider_id": "deepseek",
+  "match_type": "wildcard",
+  "pattern": "deepseek-v4*",
+  "request_types": ["chat_completion"],
+  "pricing_patch": {
+    "input_cost_per_token": 0.00000044,
+    "cache_read_input_token_cost": 0.000000014,
+    "output_cost_per_token": 0.00000132,
+    "off_peak_cost_multiplier": 0.5,
+    "peak_hours": {
+      "timezone": "UTC",
+      "windows": [
+        { "days": [1, 2, 3, 4, 5], "start": "01:00", "end": "04:00" },
+        { "days": [1, 2, 3, 4, 5], "start": "06:00", "end": "10:00" }
+      ]
+    }
+  }
+}
+```
+
+### Global catch-all for a new model
+
+Use a global override to add pricing for a model not yet in the built-in catalog:
+
+```json theme={null}
+{
+  "id": "my-new-model-rate",
+  "name": "my-new-model pricing",
+  "scope_kind": "global",
+  "match_type": "exact",
+  "pattern": "my-new-model-v1",
+  "request_types": ["chat_completion"],
+  "pricing_patch": "{\"input_cost_per_token\":0.000001,\"output_cost_per_token\":0.000005}"
+}
+```
+
+***
+
+## Next steps
+
+* **[Virtual Keys](../features/governance/virtual-keys.md)** - Attach virtual-key-scoped overrides to virtual keys for per-customer pricing
+* **[Budget and Limits](https://docs.getbifrost.ai/features/governance/budget-and-limits.md)** - Understand how costs are tracked against budgets
+* **[Model Catalog](https://docs.getbifrost.ai/architecture/framework/model-catalog.md)** - Deep dive into how pricing resolution and cost calculation work internally
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

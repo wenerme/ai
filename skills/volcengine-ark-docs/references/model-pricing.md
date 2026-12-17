@@ -4,30 +4,31 @@
 
 不同模型服务支持的能力及单价各不相同，本文为您介绍各模型的计费公式及单价，方便您进行模型价格查阅和比较。
 
-> **说明**
->
-> * 如需了解计费方式及详细计费逻辑，请参见 [模型服务计费说明](https://ark.volcengine.com/docs/model-service-pricing)。
->
-> * 支持通过 [价格计算器](https://www.volcengine.com/pricing?product=ark_bd&tab=2) **预估** 满足业务需求所需的费用。
-> * 本文价格和 [定价详情页](https://www.volcengine.com/pricing?product=ark_bd&tab=1) 仅作为商品规格和价格的参考，具体可购买的商品规格及费用请以实际下单结果为准。
+**[模型服务计费说明](https://ark.volcengine.com/docs/model-service-pricing)**
+如需了解计费方式及详细计费逻辑，请参见模型服务计费说明。
+
+**[价格计算器](https://www.volcengine.com/pricing?product=ark_bd&tab=2)**
+支持通过价格计算器预估满足业务需求所需的费用。
+
+**[定价详情页](https://www.volcengine.com/pricing?product=ark_bd&tab=1)**
+价格和规格仅供参考，实际费用以实际下单结果为准。
 
 <span id="large-language-models"></span>
-# 大语言模型
+## 大语言模型
 
 <span id="standard-online-inference"></span>
-## 在线推理（常规）
+### 在线推理（常规）
 
-> **注意**
->
-> DeepSeek-V4.1-Flash 模型高峰、空闲时段如下。实际费用以**请求完成时间**对应的计费时段为准。
->   - 高峰时段：**北京时间周一至周五 09:00–12:00、14:00–18:00**。
->   - 空闲时段：除上述高峰时段外，其余均为空闲时段。
+<span id="standard-online-inference-pricing"></span>
+#### 计费单价
 
 |模型名称 |条件 |输入 |输入 |缓存命中 |缓存命中 |输出 |缓存存储 | \
 | |&nbsp; |非音频 |音频 |非音频 |音频 |&nbsp; |&nbsp; | \
 | |K token |元/M token |元/M token |元/M token |元/M token |元/M token |元/M token/小时 |
 |:---|:---|---:|---:|---:|---:|---:|---:|
-|Doubao-Seed-Evolving |输入长度 [0, 1024] |6.00 |\- |1.20 |\- |30.00 |0.017 |
+|Doubao-Seed-Evolving |输入长度 [0, 1024] |3.00 |45.00 |0.15 |2.25 |15.00 |0.017 |
+|Doubao-Seed-2.2-turbo |输入长度 [0, 1024] |3.00 |45.00 |0.15 |2.25 |15.00 |0.017 |
+|Coze-2.2-turbo |输入长度 [0, 1024] |3.00 |45.00 |0.15 |2.25 |15.00 |0.017 |
 |Doubao-Seed-2.1-pro |输入长度 [0, 1024] |6.00 |\- |1.20 |\- |30.00 |0.017 |
 |Doubao-Seed-2.1-lite |输入长度 [0, 1024] |0.80 |12.00 |0.16 |2.40 |2.70 |0.017 |
 |Doubao-Seed-2.1-turbo |输入长度 [0, 256] |3.00 |\- |0.60 |\- |15.00 |0.017 |
@@ -63,14 +64,29 @@
 |DeepSeek-V4-Pro正式版 |\- |9.00 |\- |0.30 |\- |27.00 |0.017 |
 |DeepSeek-V4-Flash正式版 |\- |3.00 |\- |0.10 |\- |9.00 |0.017 |
 
+<span id="standard-online-inference-notes"></span>
+#### 补充说明
+
 * 按 token 后付费，计算公式：
-  * `在线推理费用 = 输入(非音频)单价 × 输入(非音频)token + 输入(音频)单价 × 输入(音频)token + 缓存命中(非音频)单价 × 缓存命中(非音频)token + 缓存命中(音频)单价 × 缓存命中(音频)token + 缓存存储单价 × 缓存存储token × 时长 + 输出单价 × 输出token`
+
+  ```text
+  在线推理费用 =
+    输入(非音频)单价 * 输入(非音频)token              # 非音频输入费用
+    + 输入(音频)单价 * 输入(音频)token                # 音频输入费用
+    + 缓存命中(非音频)单价 * 缓存命中(非音频)token    # 非音频缓存命中费用
+    + 缓存命中(音频)单价 * 缓存命中(音频)token        # 音频缓存命中费用
+    + 缓存存储单价 * 缓存存储token * 时长             # 缓存存储费用
+    + 输出单价 * 输出token                            # 输出费用
+  ```
 * 分段计费：部分模型适用，不同输入长度（和输出长度），token 单价不同：
   * 举例：请求输入 200K tokens，输出 14K tokens，满足 **输入长度 (128, 256]** 条件，模型输入输出 token 按照：输入 2.4 元/M token，输出 24 元/M token 单价计费。
 * 常见问题： [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#fba666f2)
 
 <span id="low-latency-inference"></span>
-## 在线推理（低延迟）
+### 在线推理（低延迟）
+
+<span id="low-latency-inference-pricing"></span>
+#### 计费单价
 
 |模型名称 |条件 |输入 |输入 |缓存命中 |缓存命中 |输出 | \
 | |&nbsp; |非音频 |音频 |非音频 |音频 |&nbsp; | \
@@ -95,12 +111,17 @@
 | |输入长度 (128, 256] |1.60 |24.00 |0.32 |4.80 |16.00 |
 
 <span id="flex"></span>
-## 在线推理（低优）
+### 在线推理（低优）
+
+<span id="flex-pricing"></span>
+#### 计费单价
 
 |模型名称 |条件 |输入 |输入 |缓存命中 |缓存命中 |输出 | \
 | |&nbsp; |非音频 |音频 |非音频 |音频 |&nbsp; | \
 | |K token |元/M token |元/M token |元/M token |元/M token |元/M token |
 |:---|:---|---:|---:|---:|---:|---:|
+|Doubao-Seed-2.2-turbo |输入长度 [0, 1024] |1.50 |22.50 |0.15 |2.25 |7.50 |
+|Coze-2.2-turbo |输入长度 [0, 1024] |1.50 |22.50 |0.15 |2.25 |7.50 |
 |Doubao-Seed-2.1-pro |输入长度 [0, 1024] |3.00 |\- |1.20 |\- |15.00 |
 |Doubao-Seed-2.1-lite |输入长度 [0, 1024] |0.40 |6.00 |0.16 |2.40 |1.35 |
 |Doubao-Seed-2.1-turbo |输入长度 [0, 256] |1.50 |\- |0.60 |\- |7.50 |
@@ -123,17 +144,25 @@
 |DeepSeek-V4-Pro正式版 |\- |4.50 |\- |0.30 |\- |13.50 |
 |DeepSeek-V4-Flash正式版 |\- |1.50 |\- |0.10 |\- |4.50 |
 
+<span id="flex-notes"></span>
+#### 补充说明
+
 * 在线推理（低优）的输入和输出 token 单价约为在线推理（常规）的 50%，缓存命中单价与在线推理（常规）相同。
 * 同时适用高峰 / 空闲时段计价的模型，空闲时段按该模型在线推理（常规）的空闲时段单价计费，不区分是否使用在线推理（低优）；高峰时段使用在线推理（低优）时，按低优单价计费。
 * 在线推理（低优）仅支持隐式缓存，无额外缓存存储费用。
 
 <span id="a6471f38"></span>
-## 批量推理
+### 批量推理
+
+<span id="batch-inference-pricing"></span>
+#### 计费单价
 
 |模型名称 |条件 |输入 |输入 |缓存命中 |缓存命中 |输出 | \
 | |&nbsp; |非音频 |音频 |非音频 |音频 |&nbsp; | \
 | |K token |元/M token |元/M token |元/M token |元/M token |元/M token |
 |:---|:---|---:|---:|---:|---:|---:|
+|Doubao-Seed-2.2-turbo |输入长度 [0, 1024] |1.50 |22.50 |0.15 |2.25 |7.50 |
+|Coze-2.2-turbo |输入长度 [0, 1024] |1.50 |22.50 |0.15 |2.25 |7.50 |
 |Doubao-Seed-2.1-pro |输入长度 [0, 1024] |3.00 |\- |1.20 |\- |15.00 |
 |Doubao-Seed-2.1-lite |输入长度 [0, 1024] |0.40 |6.00 |0.16 |2.40 |1.35 |
 |Doubao-Seed-2.1-turbo |输入长度 [0, 256] |1.50 |\- |0.60 |\- |7.50 |
@@ -157,14 +186,24 @@
 |DeepSeek-V4-Pro正式版 |\- |4.50 |\- |0.30 |\- |13.50 |
 |DeepSeek-V4-Flash正式版 |\- |1.50 |\- |0.10 |\- |4.50 |
 
-* 按 token 后付费，计算公式：`批量推理费用 = 输入单价 × 输入token + 缓存命中单价 × 缓存命中token + 输出单价 × 输出token`
+<span id="batch-inference-notes"></span>
+#### 补充说明
+
+* 按 token 后付费，计算公式：
+
+  ```text
+  批量推理费用 =
+    输入单价 * 输入token              # 输入费用
+    + 缓存命中单价 * 缓存命中token    # 缓存命中费用
+    + 输出单价 * 输出token            # 输出费用
+  ```
 * 部分模型已支持透明前缀缓存能力，无需任何配置，享受命中缓存后的更低单价。
 * Doubao-Seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及输出长度，采用不同 token 单价。
   * 举例：当某次请求的输入长度为 200K，输出长度为 14K 时，满足 **输入长度 (128, 256]** 条件，模型产生的所有 token 按照：输入4.8 元/M token，输出 24.0 元/M token 单价计费。
 * 查看往期调用的输入输出长度分布，请查看常见问题 [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#fba666f2)
 
 <span id="video-generation-models"></span>
-# 视频生成模型
+## 视频生成模型
 
 > **说明：价格说明**
 >
@@ -175,45 +214,52 @@
 > 每条视频的价格可使用 [Seedance-2.0 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) 、[Seedance-2.5 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh) 估算，也可参考下方 [价格示例](#video-generation-price-examples) 了解典型场景的视频价格。
 
 <span id="2864f00a"></span>
-## 按 token 单价
+### 按 token 单价
 
-**选项：Seedance-2.x**
+**选项：Doubao-Seedance-2.x**
 
-|模型 |输出视频分辨率 |在线推理单价（元/M token） ||
-|^^ |^^ |输入不含视频 |输入包含视频 |
+<span id="token-unit-price-pricing"></span>
+#### 计费单价
+
+|模型 |输出视频分辨率 |在线推理单价 |在线推理单价 | \
+| | |输入不含视频 |输入包含视频 | \
+| | |元/M token |元/M token |
 |:---|:---|---:|---:|
-|Seedance-2.5 |480p、720p |70.00 |42.00 |
+|Doubao-Seedance-2.5 |480p、720p |70.00 |42.00 |
 |^^ |1080p |77.00 |46.00 |
 |^^ |4K |31.00 |19.00 |
-|Seedance-2.5-flash |480p、720p |46.00 |28.00 |
-|Seedance-2.0 |480p、720p |46.00 |28.00 |
+|Doubao-Seedance-2.5-flash |480p、720p |46.00 |28.00 |
+|Doubao-Seedance-2.0 |480p、720p |46.00 |28.00 |
 |^^ |1080p |51.00 |31.00 |
 |^^ |4K |26.00 |16.00 |
-|Seedance-2.0-fast |480p、720p |37.00 |22.00 |
-|Seedance-2.0-mini |480p、720p |23.00 |14.00 |
+|Doubao-Seedance-2.0-fast |480p、720p |37.00 |22.00 |
+|Doubao-Seedance-2.0-mini |480p、720p |23.00 |14.00 |
+
+<span id="token-unit-price-notes"></span>
+#### 补充说明
 
 * 仅对成功生成的视频计费。因审核等原因导致生成失败的，不收取费用。
 * 视频价格估算公式：`token 单价 × token 用量`
 * token 用量估算公式：`(输入视频时长+输出视频时长) × 输出视频的宽 × 输出视频的高 × 输出视频的帧率/1024`，该计算结果为估算值，准确 token 用量以调用 API 后返回的 usage.**completion_tokens** 字段为准。
-* [Seedance-2.5 样片（Draft）模式](https://ark.volcengine.com/docs/seedance-2-5#2.5_draft_mode) 包含两步任务，每个任务独立计费：
+* [Doubao-Seedance-2.5 样片（Draft）模式](https://ark.volcengine.com/docs/seedance-2-5#2.5_draft_mode) 包含两步任务，每个任务独立计费：
   * Step 1：生成 Draft 视频，按 480p 视频计费。
   * Step 2：基于 Draft 生成正式视频，按目标分辨率计费：
       * token 单价**根据 Step 1 是否包含输入视频确定**。
       * 计算 token 用量时，**输入视频时长按 Step 1 的输入视频计算，Draft 视频不计入**。
 
 <span id="video-generation-price-examples"></span>
-## 价格示例
+### 价格示例
 
 基于 token 用量公式估算的视频单价，方便您直观了解不同规格的视频成本。更多价格示例请参见 [火山方舟视频生成模型价格快查表](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblns3WjGMNbR8sL&view=vewPa39Do4#CategoryScheduledTask)。
 
 > **说明：最低 token 用量限制说明**
 >
-> 对于 Seedance-2.0 系列、Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制：
+> 对于 Doubao-Seedance-2.0 系列、Doubao-Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制：
 > * 如果估算 token 用量 ＜ 最低 token 用量，则按最低 token 用量计算视频价格。
-> * 最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 [Seedance-2.0 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 、[Seedance-2.5 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 或使用 [Seedance-2.0 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) 、[Seedance-2.5 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh) 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage.**completion_tokens** 字段为准。
+> * 最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 [Doubao-Seedance-2.0 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 、[Doubao-Seedance-2.5 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 或使用 [Seedance-2.0 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) 、[Seedance-2.5 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh) 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage.**completion_tokens** 字段为准。
 
 <span id="sd25_price"></span>
-### Seedance-2.5 系列
+#### Doubao-Seedance-2.5 系列
 
 **选项：输入不含视频**
 
@@ -221,10 +267,10 @@
 
 |模型 |价格口径 |480p |720p |1080p |4K |
 |:---|:---|---:|---:|---:|---:|
-|Seedance-2.5 |视频单价（元/个） |3.36 |7.56 |18.71 |30.13 |
-|^^ |折合价格（元/秒） |0.67 |1.51 |3.74 |6.03 |
-|Seedance-2.5-flash |视频单价（元/个） |2.21 |4.97 |不支持 |不支持 |
-|^^ |折合价格（元/秒） |0.44 |0.99 |不支持 |不支持 |
+|Doubao-Seedance-2.5 |视频单价<br>元/个 |3.36 |7.56 |18.71 |30.13 |
+|^^ |折合价格<br>元/秒 |0.67 |1.51 |3.74 |6.03 |
+|Doubao-Seedance-2.5-flash |视频单价<br>元/个 |2.21 |4.97 |不支持 |不支持 |
+|^^ |折合价格<br>元/秒 |0.44 |0.99 |不支持 |不支持 |
 
 **选项：输入包含视频**
 
@@ -232,14 +278,15 @@
 
 以下价格均按 16:9、输入视频时长 2～30 秒、输出视频时长 5 秒估算。价格下限对应输入 2～4 秒，价格上限对应输入 30 秒。
 
-|模型 |视频价格范围（元/个） ||||
-|^^ |480p |720p |1080p |4K |
+|模型 |视频价格范围 |视频价格范围 |视频价格范围 |视频价格范围 | \
+| |480p |720p |1080p |4K | \
+| |元/个 |元/个 |元/个 |元/个 |
 |:---|---:|---:|---:|---:|
-|Seedance-2.5 |3.63～14.12 |8.16～31.75 |20.12～78.25 |33.24～129.28 |
-|Seedance-2.5-flash |2.42～9.42 |5.44～21.17 |不支持 |不支持 |
+|Doubao-Seedance-2.5 |3.63～14.12 |8.16～31.75 |20.12～78.25 |33.24～129.28 |
+|Doubao-Seedance-2.5-flash |2.42～9.42 |5.44～21.17 |不支持 |不支持 |
 
 <span id="83af2aad"></span>
-### Seedance-2.0 系列
+#### Doubao-Seedance-2.0 系列
 
 **选项：输入不含视频**
 
@@ -247,34 +294,38 @@
 
 |模型 |价格口径 |480p |720p |1080p |4K |
 |:---|:---|---:|---:|---:|---:|
-|Seedance-2.0 |视频单价（元/个） |2.31 |4.97 |12.39 |25.27 |
-|^^ |折合价格（元/秒） |0.46 |0.99 |2.48 |5.05 |
-|Seedance-2.0-fast |视频单价（元/个） |1.86 |4.00 |不支持 |不支持 |
-|^^ |折合价格（元/秒） |0.37 |0.80 |不支持 |不支持 |
-|Seedance-2.0-mini |视频单价（元/个） |1.16 |2.48 |不支持 |不支持 |
-|^^ |折合价格（元/秒） |0.23 |0.50 |不支持 |不支持 |
+|Doubao-Seedance-2.0 |视频单价<br>元/个 |2.31 |4.97 |12.39 |25.27 |
+|^^ |折合价格<br>元/秒 |0.46 |0.99 |2.48 |5.05 |
+|Doubao-Seedance-2.0-fast |视频单价<br>元/个 |1.86 |4.00 |不支持 |不支持 |
+|^^ |折合价格<br>元/秒 |0.37 |0.80 |不支持 |不支持 |
+|Doubao-Seedance-2.0-mini |视频单价<br>元/个 |1.16 |2.48 |不支持 |不支持 |
+|^^ |折合价格<br>元/秒 |0.23 |0.50 |不支持 |不支持 |
 
 **选项：输入包含视频**
 
 以下价格均按 16:9、输入视频时长 2～15 秒、输出视频时长 5 秒估算。价格下限对应输入 2～4 秒，价格上限对应输入 15 秒。
 
-|模型 |视频价格范围（元/个） ||||
-|^^ |480p |720p |1080p |4K |
+|模型 |视频价格范围 |视频价格范围 |视频价格范围 |视频价格范围 | \
+| |480p |720p |1080p |4K | \
+| |元/个 |元/个 |元/个 |元/个 |
 |:---|---:|---:|---:|---:|
-|Seedance-2.0 |2.53～5.62 |5.44～12.10 |13.56～30.13 |27.99～62.21 |
-|Seedance-2.0-fast |1.99～4.42 |4.28～9.50 |不支持 |不支持 |
-|Seedance-2.0-mini |1.27～2.81 |2.72～6.05 |不支持 |不支持 |
+|Doubao-Seedance-2.0 |2.53～5.62 |5.44～12.10 |13.56～30.13 |27.99～62.21 |
+|Doubao-Seedance-2.0-fast |1.99～4.42 |4.28～9.50 |不支持 |不支持 |
+|Doubao-Seedance-2.0-mini |1.27～2.81 |2.72～6.05 |不支持 |不支持 |
 
 <span id="image-generation-models"></span>
-# 图片生成模型
+## 图片生成模型
 
-|模型名称 |输入图单价（元/张） | 输出图单价（元/张） |
+<span id="image-generation-pricing"></span>
+### 计费单价
+
+|模型名称 |输入图单价<br>元/张 | 输出图单价<br>元/张 |
 |:---|:---|:---|
 |Doubao-Seedream-5.5 |0.05 |* P ≤ 2.61M：0.13 | \
 | | |* 2.61M < P ≤ 4.63M：0.23 | \
 | | |* 4.63M < P ≤ 8.30M：0.52 |
 |Doubao-Seedream-5.0-pro |* 首张免费 |**单图生成场景：** | \
-|> 按生图场景区分定价 |* 第 2 张起：0.02 |* P ≤ 2.61M：0.30 | \
+| |* 第 2 张起：0.02 |* P ≤ 2.61M：0.30 | \
 | | |* P > 2.61M：0.60 | \
 | | | | \
 | | |**图层拆分场景：** | \
@@ -283,18 +334,55 @@
 |Doubao-Seedream-5.0-flash |免费 |0.12 |
 |Doubao-Seedream-4.0 |免费 |0.20 |
 
-计费公式：`单次请求费用 = Σ（每张输入图片 × 输入图单价）+ Σ（每张输出图片 × 对应档位的输出图单价）`
+<span id="image-generation-notes"></span>
+### 补充说明
 
-> **注意**
+计费公式：
+
+```text
+单次请求费用 =
+  Σ（每张输入图片 × 输入图单价）
+  + Σ（每张输出图片 × 对应档位的输出图单价）
+```
+
+> **说明**
 >
 > * 因审核等原因未成功输出的图片不计费。
 > * Seedream-5.5 / 5.0-pro 图层拆分场景，单次请求中的每个图层可能归属不同分辨率档位，按实际生成情况计费。
 > * Seedream-4.0 组图场景，按实际生成的图片数量计费。
 
-<span id="audio_price"></span>
-# 音频生成模型
+<span id="world-models"></span>
+## 世界模型
 
-|模型名称 |任务类型 |输出单价（元/分钟） |
+> **说明**
+>
+> Doubao-Seed-World-1.0 目前处于邀测阶段，如需调用 API，请联系您的客户经理申请邀测权限。
+
+<span id="world-model-pricing"></span>
+### 计费单价
+
+邀测用户可在方舟控制台的 [模型详情页](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-world-1-0-preview) 查看具体单价。
+
+|模型名称 |计费项 |单价 |
+|:---|:---|:---|
+|Doubao-Seed-World-1.0 |世界初始化 |XX 元/次 |
+|^^ |实时交互 |XX 元/M token |
+
+<span id="world-model-notes"></span>
+### 补充说明
+
+* **总费用** = 世界初始化费用 + 实时交互费用。
+* **实时交互 token 用量** ≈ 视频时长（秒）× 宽度（像素）× 高度（像素）× 帧率（fps）÷ 1024。
+
+  例如，在分辨率为 1280 × 720、帧率为 24 fps 时，1 秒实时交互产生约 21,600 个 token。
+
+<span id="audio_price"></span>
+## 音频生成模型
+
+<span id="audio-generation-pricing"></span>
+### 计费单价
+
+|模型名称 |任务类型 |输出单价<br>元/分钟 |
 |:---|:---|---:|
 |Doubao-Seed-Audio-1.5 |文生音频 |1.00 |
 |^^ |多模态参考生音频（输入不含视频） |1.00 |
@@ -302,33 +390,40 @@
 |^^ |视频翻配 |4.00 |
 |^^ |音频分轨 |0.35 |
 
-* 音频计费用量以响应中的 `usage.duration_ms` 为准，该字段表示模型原始输出的音频时长。倍速不影响计费时长，例如模型原始生成 1 分钟音频，调用时配置 2 倍速，实际输出音频为 0.5 分钟，仍按 1 分钟计费。
-* 音频分轨按每条实际输出音轨分别计费；复合轨视为 1 条输出音轨，不按其包含的音频类别数重复计费。
+<span id="audio-generation-notes"></span>
+### 补充说明
+
+* 多模态参考生音频和视频翻配：`总费用 = 单价 × 输出音频时长`
+* 音频分轨：`总费用 = 单价 × 音轨数 × 单条音轨时长`。例如输入 1 分钟音频拆出 3 条各 1 分钟的音轨，按 3 分钟计费。特别注意，复合轨视为 1 条输出音轨，按该音轨自身时长计费，不按其包含的音频类别数重复计费。
+* 音频计费用量以响应中的 `usage.duration_ms` 为准，该字段表示模型原始输出的音频时长。
+  * 倍速不影响计费时长，例如模型原始生成 1 分钟音频，调用时配置 2 倍速，实际输出音频为 0.5 分钟，仍按 1 分钟计费。
+  * 计费时长按 `usage.duration_ms` 折算的实际秒数计算，不做整分钟向上取整。例如文生音频输出 1 分 30 秒，按 90 秒计费，不按 2 分钟计费。
+* 视频翻配与音视频参考（视频配音，TAV2A）任务的输出音频时长与输入视频时长一致（例如输入 64 秒的视频，输出音频也是 64 秒）。
 * 因审核等原因未成功输出的音频不计费。
 
 <span id="3d-generation-models"></span>
-# 3D 生成模型
+## 3D 生成模型
 
-|模型 |产物（3D 文件） |输出单价 | \
-| | |元/次 |
+<span id="3d-generation-pricing"></span>
+### 计费单价
+
+|模型 |产物（3D 文件） |输出单价<br>元/次 |
 |:---|:---|---:|
-|Doubao-Seed3D-2.0 |带纹理和 PBR 材质的 3D 模型文件 |2.40 | \
-| | |> `30K token / 次` * `0.08 元/K token` |
+|Doubao-Seed3D-2.0 |带纹理和 PBR 材质的 3D 模型文件 |2.40 |
 |Hyper3D-Gen2 |* 白模 |1.80 | \
-| |* 带纹理模型 |> `30K token / 次` * `0.06 元/K token` | \
+| |* 带纹理模型 | | \
 | |* PBR 材质模型 | | \
 | |* 带纹理 + PBR 材质模型 | |
-|Hitem3D-2.0 |标准白模 |5.80 | \
-| | |> `72.5K token / 次` * `0.08 元/K token` |
+|Hitem3D-2.0 |标准白模 |5.80 |
 |^^ | | | \
-| |标准纹理模型 |10.15 | \
-| | |> `126.875K token / 次` * `0.08 元/K token` |
+| |标准纹理模型 |10.15 |
 |^^ | | | \
-| |高精白模 |8.70 | \
-| | |> `108.75K token / 次` * `0.08 元/K token` |
+| |高精白模 |8.70 |
 |^^ | | | \
-| |高精纹理模型 |13.05 | \
-| | |> `163.125K token / 次` * `0.08 元/K token` |
+| |高精纹理模型 |13.05 |
+
+<span id="3d-generation-notes"></span>
+### 补充说明
 
 * 按成功输出 3D 文件数计费。
 * Hyper3D-Gen2 模型提供优惠资源包，购买链接：[影眸大模型服务资源包](https://console.volcengine.com/common-buy/ark_ym_sanfang%7C%7C7291580783171506476)
@@ -336,50 +431,82 @@
   * 30M token：1000元，可生成 1000次，平均 1 元/次。
 
 <span id="embedding-models"></span>
-# 向量模型
+## 向量模型
 
-|模型 |文本输入 |图片输入 | \
-| |元/M token |元/M token |
+<span id="embedding-pricing"></span>
+### 计费单价
+
+|模型 |文本输入<br>元/M token |图片输入<br>元/M token |
 |:---|---:|---:|
 |Doubao-Embedding-Vision |0.70 |1.80 |
 
+<span id="embedding-notes"></span>
+### 补充说明
+
 按输入的 tokens 计费：
-费用 = `文本输入 tokens × 文本输入单价 + 图片输入 tokens × 图片输入单价`
-= `文本输入 tokens × 文本输入单价+ min((width × height)/784，1312 ) × 图片输入单价`
+
+```text
+费用 =
+  文本输入 tokens × 文本输入单价
+  + 图片输入 tokens × 图片输入单价
+```
+
+其中，图片输入 tokens = min((width × height) / 784, 1312)，即单张图片最多按 1312 tokens 计费。
 
 <span id="model-fine-tuning"></span>
-# 模型精调
+## 模型精调
 
 <span id="7e451788"></span>
-## 精调-按 token 后付费
+### 精调-按 token 后付费
 
-|基础模型名称 |LoRA 精调 |全量精调 | \
-| |元/M token |元/M token |
+<span id="fine-tuning-token-pricing"></span>
+#### 计费单价
+
+|基础模型名称 |LoRA 精调<br>元/M token |全量精调<br>元/M token |
 |:---|---:|---:|
 |Doubao-Seed-2.0-lite |40 |80 |
 |Doubao-Seed-2.0-mini |10 |20 |
 
-训练费用 = 总 token 数  x 精调单价 =（用户训练集 token 数+混入 token 数+验证集 token 数）x 迭代轮次 x 精调 token 单价
+<span id="fine-tuning-token-notes"></span>
+#### 补充说明
+
+```text
+训练费用
+  = 总 token 数 x 精调单价
+  =（用户训练集 token 数+混入 token 数+验证集 token 数）x 迭代轮次 x 精调 token 单价
+```
 * 若 token 数小于 1000，将会上取整为 1000 tokens 计算。
 
 <span id="b2811e92"></span>
-## 精调-按算力付费
+### 精调-按算力付费
 
-|算力规格 |计费方式 |定价 | \
-| | |元/小时 |
+<span id="fine-tuning-compute-pricing"></span>
+#### 计费单价
+
+|算力规格 |计费方式 |定价<br>元/小时 |
 |:---|:---|---:|
 |方舟 A 型模型单元 |按量后付费 |25 |
 |方舟 B 型模型单元 |按量后付费 |15 |
 |方舟 C 型模型单元 |按量后付费 |10 |
 |方舟 D 型模型单元 |按量后付费 |20 |
 
-训练费用=训练计费时长\*使用的模型单元单价=训练计费时长\*模型单元数\*模型单元单价。
+<span id="fine-tuning-compute-notes"></span>
+#### 补充说明
+
+```text
+训练费用 = 训练计费时长 * 使用的模型单元单价
+         = 训练计费时长 * 模型单元数 * 模型单元单价
+```
 
 <span id="c6d128f7"></span>
-## 推理-在线推理
+### 推理-在线推理
 
-|精调模型对应的基础模型 |条件（K token） |输入（非音频） |输入（音频） |输出 | \
-| | |元/M token |元/M token |元/M token |
+<span id="fine-tuning-online-inference-pricing"></span>
+#### 计费单价
+
+|精调模型对应的基础模型 |条件 |输入 |输入 |输出 | \
+| |&nbsp; |非音频 |音频 |&nbsp; | \
+| |K token |元/M token |元/M token |元/M token |
 |:---|:---|---:|---:|---:|
 |Doubao-Seed-2.0-lite |输入长度 [0, 32] |1.20 |18.00 |7.20 |
 |^^| | | | | \
@@ -392,14 +519,20 @@
 |^^| | | | | \
 | |输入长度 (128, 256] |1.60 |24.00 |16.00 |
 
+<span id="fine-tuning-online-inference-notes"></span>
+#### 补充说明
+
 按 token 后付费价格，仅部分 Doubao 模型在精调后支持按 token 付费，以 [接入点创建页](https://ark.volcengine.com/region:cn-beijing/endpoint/create) 可选的付费方式为准。
 
 <span id="0c211d41"></span>
-## 推理-批量推理
+### 推理-批量推理
 
-|精调模型对应的基础模型 |条件（K token） |输入 |输入 |缓存命中 |缓存命中 |输出 | \
-| | |（非音频） |（音频） |（非音频） |（音频） | | \
-| | |元/M token |元/M token |元/M token |元/M token |元/M token |
+<span id="fine-tuning-batch-inference-pricing"></span>
+#### 计费单价
+
+|精调模型对应的基础模型 |条件 |输入 |输入 |缓存命中 |缓存命中 |输出 | \
+| |&nbsp; |非音频 |音频 |非音频 |音频 |&nbsp; | \
+| |K token |元/M token |元/M token |元/M token |元/M token |元/M token |
 |:---|:---|---:|---:|---:|---:|---:|
 |Doubao-Seed-2.0-lite |输入长度 [0, 32] |1.20 |18.00 |0.24 |3.60 |7.20 |
 |^^| | | | | | | \
@@ -412,13 +545,18 @@
 |^^| | | | | | | \
 | |输入长度 (128, 256] |1.60 |24.00 |0.32 |4.80 |16.00 |
 
+<span id="fine-tuning-batch-inference-notes"></span>
+#### 补充说明
+
 按 token 后付费，相比在线推理，价格低至50%。
 
 <span id="model-unit"></span>
-# 模型单元
+## 模型单元
 
-|机型 |计费方式 |定价 | \
-| | |元/个 |
+<span id="model-unit-pricing"></span>
+### 计费单价
+
+|机型 |计费方式 |定价<br>元/个 |
 |:---|:---|---:|
 |方舟 A 型模型单元 |按购买时长后付费 |25.00 |
 |^^| | | \
@@ -433,12 +571,47 @@
 |^^| | | \
 | |包月预付费 |12800.00 |
 
+<span id="model-unit-notes"></span>
+### 补充说明
+
 支持「按购买时长后付费」和「包月预付费」两种方式叠加购买，可灵活组合。
 
 **提供** [**单元计算器**](https://ark.volcengine.com/region:cn-beijing/endpoint/create) 估算需要的机型数量。更推荐通过实际业务流量压测，计算需要的机型和数量。
 
 <span id="managed-agents"></span>
-# Managed Agents
+## Managed Agents
+
+<span id="managed-agents-pricing"></span>
+### 计费单价
+
+**模型调用**
+
+| 调用类型 | 单价 |
+| :--- | :--- |
+| 通用模型调用 | 参见 [在线推理（常规）](#standard-online-inference) 和 [在线推理（低延迟）](#low-latency-inference) |
+| SeeDream 图片生成、Seedance 视频生成 | 参见 [图片生成模型](#image-generation-models) 和 [视频生成模型](#video-generation-models) |
+
+**Agent 运行时**
+
+| 沙箱规格 | 单价 |
+| :--- | ---: |
+| `1x` | 0.5 元/小时 |
+| `2x` | 1 元/小时 |
+| `4x` | 2 元/小时 |
+| `8x` | 4 元/小时 |
+
+**工具调用**
+
+| 工具 | 单价 |
+| :--- | :--- |
+| `web_search` | 0.02 元/次 |
+| `web_fetch` | 限时免费 |
+| `general_search` | 0.02 元/次 |
+| `visual_search` | 0.02 元/次 |
+| `compose_video` | 限时免费 |
+
+<span id="managed-agents-notes"></span>
+### 补充说明
 
 按照 Agent 运行过程中实际产生的模型用量、Agent 运行时时长和工具调用次数三项累加计费。
 
@@ -452,56 +625,79 @@ Seedance Managed Agent 不新增独立计费项。图片和视频生成归入模
 > - 免费额度可抵扣 Managed Agents 后付费费用，调用时优先消耗剩余免费额度。
 > - 可在 [费用中心](https://console.volcengine.com/finance/resource-package) 查看免费额度使用情况;请注意费用中心数据更新与实际调用存在小时级延迟。
 
-|计费项 |含义 |计费规则 |单价 |
-|:---|:---|:---|:---|
-|模型调用 |Agent 调用模型产生的费用。 |按 token 后付费，单价以实际调用的模型为准；仅支持常规在线推理；按小时出账。 |参见 [在线推理（常规）](#standard-online-inference) |
-|^^ |Seedance Managed Agent 通过 `image_generate`、`video_generate` 调用绑定的图片或视频生成模型产生的费用。 |按实际调用的模型、生成规格和对应模型的计费规则结算。 |* [图片生成模型](#image-generation-models) | \
-| | | |* [视频生成模型](#video-generation-models) |
-|Agent 运行时 |Agent 的云端隔离沙箱，用于在会话内执行代码、读写文件、运行命令行工具，会话结束后自动回收。 |仅在 Session 状态为 `running` 时计费；处于 `idle`（等待用户下一条消息或工具确认）、`rescheduling`、`terminated` 状态时不计费；运行时长精确到秒，按小时出账。 |0.5 元/小时 | \
-|||||
-|工具调用 |Agent 调用工具产生的费用，当前支持 `web_search`（实时联网搜索，返回网页标题、摘要与链接）与 `web_fetch`（网页内容抓取，返回正文 Markdown 或提炼文本）。 |按 Agent 实际调用次数计费，按小时出账。 |* web_search：0.02 元/次| \
-| | | |* web_fetch：限时免费|
-|^^ |Seedance Managed Agent 调用搜索和视频合成工具产生的费用。 |按 Agent 实际调用次数计费，按小时出账。 |* `general_search`：0.02 元/次 | \
-| | | |* `visual_search`：0.02 元/次 | \
-| | | |* `compose_video`：限时免费 |
+**模型调用**
 
-计费公式：`Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调用费用`
+- 含义：Agent 调用模型产生的费用。
+- 计费规则：按 token 后付费，单价以实际调用的模型和服务档位为准；支持常规在线推理和低延迟推理（`service_tier: fast`，仅部分模型支持）；按小时出账。
+- Seedance 说明：Seedance Managed Agent 通过 `image_generate`、`video_generate` 调用绑定的图片或视频生成模型产生的费用；按实际调用的模型、生成规格和对应模型的计费规则结算。
+
+**Agent 运行时**
+
+- 含义：Agent 的云端隔离沙箱，用于在会话内执行代码、读写文件、运行命令行工具，会话结束后自动回收。
+- 计费规则：仅在 Session 状态为 `running` 时计费；处于 `idle`（等待用户下一条消息或工具确认）、`rescheduling`、`terminated` 状态时不计费。
+- 计费倍率：按所选沙箱规格（`config.spec`）的倍率线性计费，`1x` 为 2 vCPU/4 GiB 基准。
+- 出账方式：运行时长精确到秒，按小时出账。
+
+**工具调用**
+
+- 含义：Agent 调用工具产生的费用，当前支持 `web_search`（实时联网搜索，返回网页标题、摘要与链接）与 `web_fetch`（网页内容抓取，返回正文 Markdown 或提炼文本）。
+- 计费规则：按 Agent 实际调用次数计费，按小时出账。
+- Seedance 说明：Seedance Managed Agent 调用搜索和视频合成工具产生的费用；按 Agent 实际调用次数计费，按小时出账。
+
+**计费公式**
+
+```text
+Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调用费用
+```
 
 <span id="3adb5876"></span>
-# 工具及插件
+## 工具及插件
 
 <span id="f2e7c4f6"></span>
-## 联网内容插件
+### 联网内容插件
 
-|服务项 |价格 |说明 | \
-| |元/K 次 | |
+<span id="online-content-plugin-pricing"></span>
+#### 计费单价
+
+|服务项 |价格<br>元/K 次 |说明 |
 |:---|---:|:---|
 |联网资源 |4 |实时搜索互联网公开域内容，每月提供 20K 次免费额度。 |
 |头条资源 |6 |实时搜索今日头条图文内容，并提供内容详情信息供展示交互卡片。 |
 |抖音资源 |6 |实时搜索抖音百科内容，并提供内容详情信息供展示交互卡片。 |
 |墨迹天气 |6 |实时搜索墨迹天气内容资源。 |
 
+<span id="online-content-plugin-notes"></span>
+#### 补充说明
+
 * 出账及计费：按量后付费
 * 用量：每次请求产生的调用次数，可返回结构体的 **source_type** 字段计算得到。
 * 更多说明请参见 [联网内容插件功能说明](https://ark.volcengine.com/docs/online-content-plugin-guide)。
 
 <span id="abf4f1e8"></span>
-## 豆包助手
+### 豆包助手
 
-|服务项 |价格 |说明 | \
-| |元/次 | |
+<span id="doubao-assistant-pricing"></span>
+#### 计费单价
+
+|服务项 |价格<br>元/次 |说明 |
 |:---|---:|:---|
 |日常沟通 |0.1 |全能助手，自然交流，多轮对话，高情商人格化聊天。 |
 |深度沟通 |0.2 |深度理解，精准解析，先思考再回答，复杂问题尽在掌握。 |
 |联网搜索 |0.2 |全网搜索，信源丰富，无需费力找资料，一键搜索实时资讯。 |
 |边想边搜 |0.5 |逻辑缜密，深度洞察，遇难题问豆包，想得更深，答得更准。 |
 
+<span id="doubao-assistant-notes"></span>
+#### 补充说明
+
 * 出账及计费：按量后付费
 * 用量：每次请求产生的调用次数，可返回结构体的 **source_type** 字段计算得到。
 * 更多说明请参见 [豆包助手计费](https://ark.volcengine.com/docs/doubao-assistant-pricing)。
 
 <span id="bce8c602"></span>
-## 知识库
+### 知识库
+
+<span id="knowledge-base-pricing"></span>
+#### 计费单价
 
 |服务项 |价格 |
 |:---|---:|
@@ -516,22 +712,31 @@ Seedance Managed Agent 不新增独立计费项。图片和视频生成归入模
 |多模态向量模型（Doubao-Embedding-Vision-Image）-知识库【通用】 |1.8 元/M token |
 |重排模型-知识库【通用】 |0.5 元/M token |
 
+<span id="knowledge-base-notes"></span>
+#### 补充说明
+
 更多说明请参见 [知识库计费](https://ark.volcengine.com/docs/knowledge-base-pricing)。
 
 <span id="2653buc3"></span>
-# 版权 IP
+## 版权 IP
 
 使用版权 IP 生成视频时，不同版权单价不同。具体价格信息请在 [体验中心](https://ark.volcengine.com/region:cn-beijing/experience/gen_video?model=doubao-seedance-2-0-260128) 查看。
 
 版权视频生成费用按各输入 IP 的单价和视频时长（秒）求和：
 
-`单条视频版权费用 = Σ（每个输入 IP 的单价 × 视频时长（秒））`
+```text
+单条视频版权费用 =
+  Σ（每个输入 IP 的单价 × 视频时长（秒））
+```
 
 - 视频生成模型价格信息请参考 [视频生成模型](#video-generation-models)。
 - 版权视频生成教程请参考 [使用版权内容生成视频](https://ark.volcengine.com/docs/generate-copyright-video)。
 
 <span id="f47e6c9b"></span>
-# Coding Plan 个人版
+## Coding Plan 个人版
+
+<span id="coding-plan-pricing"></span>
+### 计费单价
 
 |套餐类型 |订阅时长 |价格 |
 | :--- | ---: | ---: |
@@ -542,10 +747,16 @@ Seedance Managed Agent 不新增独立计费项。图片和视频生成归入模
 |^^| | | \
 | |3 个月 |600 元/季 |
 
+<span id="coding-plan-notes"></span>
+### 补充说明
+
 套餐信息及特惠活动参见 [套餐概览](https://ark.volcengine.com/docs/coding-plan-personal-plan-overview)。
 
 <span id="a4e1c7d2"></span>
-# Agent Plan 个人版
+## Agent Plan 个人版
+
+<span id="agent-plan-pricing"></span>
+### 计费单价
 
 |套餐类型 |价格 |
 |:---|---:|
@@ -553,6 +764,9 @@ Seedance Managed Agent 不新增独立计费项。图片和视频生成归入模
 |Medium 套餐 |200 元/月 |
 |Large 套餐 |500 元/月 |
 |Max 套餐 |1000 元/月 |
+
+<span id="agent-plan-notes"></span>
+### 补充说明
 
 套餐信息参见 [套餐概览](https://ark.volcengine.com/docs/agent-plan-personal-plan-overview)。
 <!-- updated: 2026-05-27 -->

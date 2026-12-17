@@ -17,18 +17,18 @@ Responses API 原生支持高效的上下文管理，提供更简洁的输入输
 
 | 能力 || Chat API | Responses API |
 | --- | --- | --- | --- |
-| 文本生成 || ⬤ | ⬤ |
-| 视觉理解 || ⬤ | ⬤ |
-| 音频理解 || ⬤ | ⬤ |
-| 结构化输出 || ◯（Beta 阶段） | ◯（Beta 阶段） |
-| 工具调用 | 函数调用（Function Calling） | ⬤ | ⬤ |
-|^^ | 联网搜索（Web Search） | ◯（仅支持豆包搜索 Custom 版） | ⬤（支持豆包搜索 Custom 版和联网内容插件） |
-|^^ | 图像处理（Image Process） | — | ⬤ |
-|^^ | 私域知识库搜索（Knowledge Search） | — | ⬤ |
-| ^^ | 云部署 MCP | — | ⬤ |
-|^^ | 代码补丁工具（Apply Patch） | — | ⬤ |
-| 上下文缓存 | 隐式缓存 | ⬤ | ⬤ |
-| ^^ | 显式缓存 | — | ⬤ |
+| 文本生成 || ◉ | ◉ |
+| 视觉理解 || ◉ | ◉ |
+| 音频理解 || ◉ | ◉ |
+| 结构化输出 || ◐（Beta 阶段） | ◐（Beta 阶段） |
+| 工具调用 | 函数调用（Function Calling） | ◉ | ◉ |
+|^^ | 联网搜索（Web Search） | ◐（仅支持豆包搜索 Custom 版） | ◉（支持豆包搜索 Custom 版和联网内容插件） |
+|^^ | 图像处理（Image Process） | ◯ | ◉ |
+|^^ | 私域知识库搜索（Knowledge Search） | ◯ | ◉ |
+| ^^ | 云部署 MCP | ◯ | ◉ |
+|^^ | 代码补丁工具（Apply Patch） | ◯ | ◉ |
+| 上下文缓存 | 隐式缓存 | ◉ | ◉ |
+| ^^ | 显式缓存 | ◯ | ◉ |
 
 > **说明**
 >
@@ -66,7 +66,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |) |) | \
 | | | \
 |completion = client.chat.completions.create( |response = client.responses.create( | \
-|    model = "doubao-seed-2-1-pro-260915", |    model="doubao-seed-2-1-pro-260915", | \
+|    model = "doubao-seed-2-2-turbo-261215", |    model="doubao-seed-2-2-turbo-261215", | \
 |    messages=[ |    input="Hello.", | \
 |        {"role": "user", "content": "Hello."}, |) | \
 |    ], | | \
@@ -80,7 +80,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |    "choices": [ |    "created_at": 1765193461, | \
 |        { |    "id": "resp_0217651934613099e1bacc68b98f823c2af95ea68bff0aec36f83", | \
 |            "finish_reason": "stop", |    "max_output_tokens": 32768, | \
-|            "index": 0, |    "model": "doubao-seed-2-1-pro-260915", | \
+|            "index": 0, |    "model": "doubao-seed-2-2-turbo-261215", | \
 |            "logprobs": null, |    "object": "response", | \
 |            "message": { |    "output": [ | \
 |                "content": "Hello! How can I assist you today? Whether you have a question you'd like answered, want to chat about something that's on your mind, or need help with a specific task, feel free to share—I'm here to help. 😊", |        { | \
@@ -91,7 +91,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |    ], |                    "type": "summary_text", | \
 |    "created": 1765193367, |                    "text": "\nGot it, let's see. The user said \"hello.\" First, I need to respond in a friendly way. Since the system prompt mentions being a helpful assistant, I should greet back and maybe invite them to ask whatever they need help with. Let me make it natural. Like, \"Hello! How can I assist you today?\" That's simple and open-ended. Yeah, that works." | \
 |    "id": "0217651933631536335e3dfd75940b9979797202ce7ea2a894823", |                } | \
-|    "model": "doubao-seed-2-1-pro-260915", |            ], | \
+|    "model": "doubao-seed-2-2-turbo-261215", |            ], | \
 |    "service_tier": "default", |            "status": "completed" | \
 |    "object": "chat.completion", |        }, | \
 |    "usage": { |        { | \
@@ -151,7 +151,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 | | | \
 |completion = client.chat.completions.create( |# Create the first-round conversation request | \
 |    # Replace with Model ID |response = client.responses.create( | \
-|    model = "doubao-seed-2-1-pro-260915", |    model="doubao-seed-2-1-pro-260915", | \
+|    model = "doubao-seed-2-2-turbo-261215", |    model="doubao-seed-2-2-turbo-261215", | \
 |    messages=[ |    input=[{"role": "user", "content": "Hi，帮我讲个笑话。"}], | \
 |        {"role": "user","content": "Hi，帮我讲个笑话。"}, | | \
 | |) | \
@@ -159,7 +159,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 | | | \
 |        {"role": "user","content": "这个笑话的笑点在哪？"} |# Create the second-round conversation request | \
 | |second_response = client.responses.create( | \
-|    ] |    model="doubao-seed-2-1-pro-260915", | \
+|    ] |    model="doubao-seed-2-2-turbo-261215", | \
 |) |    previous_response_id=response.id, | \
 |print(completion.choices[0].message.content) |    input=[{"role": "user", "content": "这个笑话的笑点在哪？"}], | \
 |``` | | \
@@ -186,7 +186,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |) |) | \
 | | | \
 |completion = client.chat.completions.create( |response = client.responses.create( | \
-|    model = "doubao-seed-2-1-pro-260915", |    model="doubao-seed-2-1-pro-260915",  | \
+|    model = "doubao-seed-2-2-turbo-261215", |    model="doubao-seed-2-2-turbo-261215",  | \
 |    messages=[ |    input=[ | \
 |        {"role": "user", "content": "常见的十字花科植物有哪些？json 输出"}, |        {"role": "user", "content": "常见的十字花科植物有哪些？json 输出"}, | \
 | | | \
@@ -215,7 +215,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |) |) | \
 | | | \
 |completion = client.chat.completions.create( |response = client.responses.create( | \
-|    model = "doubao-seed-2-1-pro-260915", |    model="doubao-seed-2-1-pro-260915",  | \
+|    model = "doubao-seed-2-2-turbo-261215", |    model="doubao-seed-2-2-turbo-261215",  | \
 |    messages=[ |    input=[ | \
 |        {"role": "system", "content": "你是 AI 人工智能助手"}, |        {"role": "system", "content": "你是 AI 人工智能助手"}, | \
 |        {"role": "user", "content": "常见的十字花科植物有哪些？"}, |        {"role": "user", "content": "常见的十字花科植物有哪些？"}, | \
@@ -285,7 +285,7 @@ curl 'https://ark.cn-beijing.volces.com/api/v3/responses' \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "stream": true,
     "tools": [
         {
@@ -326,7 +326,7 @@ tools = [{
 }]
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "北京的天气怎么样？"}],
     tools=tools,
 )
@@ -409,7 +409,7 @@ client = OpenAI(
 
 # Initiate a knowledge base search request.
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "user",
@@ -452,7 +452,7 @@ client = Ark(
 )
 # Send a basic MCP call request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     tools=[
         {
             "type": "mcp",

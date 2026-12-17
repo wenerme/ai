@@ -621,6 +621,14 @@ use a custom profile to:
 You can apply a custom profile to many projects at once.
 You do not have to set the same CI/CD variables in each project's `.gitlab-ci.yml` file.
 
+Jobs that a profile adds to a pipeline follow the same [CI/CD variable precedence](../../../ci/variables/_index.md#cicd-variable-precedence) as other jobs.
+Variables with higher precedence, such as pipeline, project, group, and instance variables, override most of a profile's settings.
+They cannot override : a higher-precedence `DS_DISABLED_RESOLUTION_JOBS` variable can skip more resolution jobs, but cannot run a job that the profile skips.
+
+Variables in the project's `.gitlab-ci.yml` file do not override a profile's settings or the variables that profile jobs set by default, such as `SECURE_ANALYZERS_PREFIX` and `DS_EXCLUDED_PATHS`.
+A `DS_MAX_DEPTH` variable in the `.gitlab-ci.yml` file still applies when the dependency scanning profile does not set .
+Jobs that a profile adds do not replace the jobs from a scanner template in the `.gitlab-ci.yml` file, so a pipeline can run both.
+
 You can create secret detection, SAST, and dependency scanning profiles in the UI or with the GraphQL API.
 To create an automated triage and remediation profile, see
 [create a custom automated triage and remediation profile](#create-a-custom-automated-triage-and-remediation-profile).

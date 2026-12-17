@@ -26,6 +26,7 @@ The local snapshot is indexed from [the official source](https://api-docs.deepse
 - [语音识别](guides/asr.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/asr.md>)
 - [构建 Chatbot](guides/build_a_chatbot.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/build_a_chatbot.md>)
 - [对话前缀续写（Beta）](guides/chat_prefix_completion.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/chat_prefix_completion.md>)
+- [自动电脑操作](guides/computer_use.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/computer_use.md>)
 - [会话标题](guides/conversation_title.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/conversation_title.md>)
 - [文件解析](guides/document_parsing.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/document_parsing.md>)
 - [Files API](guides/files_api.md) · [source](<https://api-docs.deepseek.com/zh-cn/guides/files_api.md>)
@@ -66,6 +67,7 @@ The local snapshot is indexed from [the official source](https://api-docs.deepse
 - [DeepSeek V4.1 Flash：更强、更快、更普惠](news/news260910.md) · [source](<https://api-docs.deepseek.com/zh-cn/news/news260910.md>)
 - [DeepSeek V4.1 Flash 新版本：许愿式编程一键成真](news/news261017.md) · [source](<https://api-docs.deepseek.com/zh-cn/news/news261017.md>)
 - [DeepSeek 发布全家桶应用 API](news/news261113.md) · [source](<https://api-docs.deepseek.com/zh-cn/news/news261113.md>)
+- [DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位](news/news261214.md) · [source](<https://api-docs.deepseek.com/zh-cn/news/news261214.md>)
 
 ## quick_start
 

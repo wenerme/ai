@@ -382,4 +382,3 @@ associated with asking questions about that information.
 There is some fixed amount of latency in any given request, regardless of the
 size, but generally longer queries will have higher latency (time to first
 token).
-

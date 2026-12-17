@@ -124,4 +124,3 @@ For Top-k sampling. Top-k sampling considers the set of `top_k` most probable to
 **thinking**: `boolean`
 
 Whether the model supports thinking.
-

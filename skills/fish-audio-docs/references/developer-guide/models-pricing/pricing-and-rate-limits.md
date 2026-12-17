@@ -1,0 +1,225 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.fish.audio/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+# Pricing & Rate Limits
+
+> Understand Fish Audio pricing plans, usage costs, and API rate limits
+
+## API Pricing
+
+The Fish Audio API bills by actual usage. You can pay as you go with no monthly minimum, or subscribe to a monthly plan for a higher [concurrency limit](#concurrent-request-limits). A plan's monthly fee becomes subscription credit of the same amount, which is used before your API credit and stays valid for its billing period and the next two.
+
+### Text-to-Speech (TTS) Models
+
+TTS pricing is based on the size of input text, measured in millions of UTF-8 bytes.
+
+> [!TIP]
+>
+> Try S3 Pro for free: send `model: s3-pro-free`. It is the same model at \$0
+> under fair-use limits, for testing, prototyping, and development. On
+> `s3-pro-free`, `latency: "low"` is accepted without error and runs at
+> `balanced` latency.
+
+| Model Name | Price (USD) |
+| - | - |
+| `s3-pro` (recommended) | \$15.00 / M UTF-8 bytes |
+| `s3-pro-free` | \$0.00 / M UTF-8 bytes |
+| `drama-3` | \$50.00 / M UTF-8 bytes |
+| `s2.1-pro` | \$15.00 / M UTF-8 bytes |
+| `s2-pro` | \$15.00 / M UTF-8 bytes |
+| `s1` (deprecated, retiring December 31, 2026) | \$15.00 / M UTF-8 bytes |
+
+> [!NOTE]
+>
+> 1M UTF-8 bytes is approximately 180,000 English words, or about 12 hours of
+> speech
+
+The `drama-3` launch promotion price of \$10.00 / M UTF-8 bytes ended on
+December 14, 2026 (December 15, 00:00 PT / 08:00 UTC). Since then, `drama-3` is
+billed at the list price above. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3.md).
+
+S1 is deprecated and will be retired on December 31, 2026. After that date,
+requests that specify `s1` are served by `s3-pro` and billed as `s3-pro`, at
+the same list price. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1.md).
+
+### Automatic Speech Recognition (ASR) Models
+
+| Model Name | Price (USD) |
+| - | - |
+| `transcribe-2-pro` (recommended) | \$0.16 / audio hour |
+| `transcribe-1-pro` | \$0.36 / audio hour |
+| `transcribe-1` | \$0.36 / audio hour |
+| `transcribe-stream-1` (Realtime ASR) | \$0.36 / session hour |
+| `transcribe-stream-2` (Realtime ASR, recommended) | \$0.26 / session hour |
+
+For recordings, we recommend `transcribe-2-pro`, which handles multi-speaker conversations (speaker markers and speaker turns), long recordings, and inline emotion cues, and adds language hints, written or spoken numbers, a verbatim option, and key terms. All three file models use the [Speech to Text API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text.md). Send the `model: transcribe-2-pro` or `model: transcribe-1-pro` HTTP header to select a Pro model; a request whose `model` header is missing or not an exact match is served and billed as `transcribe-1`. See [Transcribe 2](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2.md).
+
+Through December 31, 2026 (until January 1, 2027, 00:00 PT / 08:00 UTC), `transcribe-2-pro` is billed at a launch promotion price of \$0.06 / audio hour. From then on, it is billed at the list price of \$0.16 / audio hour.
+
+`transcribe-stream-1` and `transcribe-stream-2` transcribe live audio over the [realtime WebSocket](https://docs.fish.audio/features/speech-to-text/realtime.md) and are billed as their own line item, Realtime ASR, separate from file transcription. Send the `model: transcribe-stream-2` header (or, from a browser, `?model=transcribe-stream-2` in the WebSocket URL) to select `transcribe-stream-2`; a connection that names no model, or a well-formed name that is not an exact match, is served and billed as `transcribe-stream-1`.
+
+Through December 31, 2026, `transcribe-stream-2` is billed at a launch promotion price of \$0.12 / session hour. From January 1, 2027, 08:00 UTC, it is billed at the list price of \$0.26 / session hour.
+
+**How ASR billing works for files (`transcribe-2-pro`, `transcribe-1-pro`, `transcribe-1`):**
+
+* Charges are based on the duration of audio processed
+* Duration is rounded up to the nearest second
+* The full duration of the recording is billed, including silence, once per successful request
+* Requests that return an error response are not billed
+
+**How Realtime ASR billing works (`transcribe-stream-1`, `transcribe-stream-2`):**
+
+* Charges are based on session duration, billed per second at the price of the session's model, once per session
+* Session duration is the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second
+
+### Duplex API
+
+| Model Name | Price (USD) |
+| - | - |
+| `live-3` (`wss://api.fish.audio/v1/duplex/converse`) | \$1.00 / session hour |
+
+**How Duplex API billing works:**
+
+* Charges are based on session duration from `session.started` until close (including silence and `listen.pause` time), billed per second at \$1.00 / session hour, once per session (rounded up to the nearest second)
+* Maximum session duration is 30 minutes (`1,800` seconds, or at most \$0.50 per session)
+* Connections that fail or close before `session.started` are not billed
+* Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see [Concurrent Request Limits](#concurrent-request-limits)
+
+See [Duplex API](https://docs.fish.audio/features/duplex-api.md) and the [Converse WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse.md).
+
+### Fish Realtime
+
+| Model Name | Price (USD) |
+| - | - |
+| `realtime-1-mini` (`wss://api.fish.audio/v1/realtime`) | \$1.20 / session hour |
+
+**How Fish Realtime billing works:**
+
+* Charges are based on session duration from `session.created` until close (including silence), billed per second at \$1.20 / session hour, once per session (rounded up to the nearest second)
+* Connections that end before `session.created` are not billed
+* Each open Realtime WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see [Concurrent Request Limits](#concurrent-request-limits)
+
+See the [Fish Realtime WebSocket reference](../../api-reference/endpoint/websocket/realtime.md).
+
+### Voice Design
+
+| Model Name | Price (USD) |
+| - | - |
+| `voice-design-1` | \$0.01 / successful API request |
+
+**How Voice Design billing works:**
+
+* Charges are based on successful `POST /v1/voice-design` requests
+* One successful request is charged once, even when it returns multiple candidates
+* Authentication, validation, balance, concurrency, and service errors are not billed
+
+## Rate Limits
+
+These limits help us ensure fair usage and maintain service quality for all users.
+
+### Concurrent Request Limits
+
+Your concurrency limit follows your plan.
+
+| Plan | Monthly Fee | Concurrent Requests |
+| - | - | - |
+| Pay as you go | \$0 | 5 requests |
+| Starter | \$20 | 10 requests |
+| Growth | \$100 | 15 requests |
+| Scale | \$500 | 50 requests |
+| Enterprise | Custom | Custom limits |
+
+> [!TIP]
+>
+> Topping up adds API credit but does not raise your concurrency limit. To get
+> more concurrency, upgrade on the [Plans
+> page](https://fish.audio/app/developers/billing/plans/). An upgrade applies as
+> soon as the payment succeeds. If your account already has a higher limit, you
+> keep it.
+
+Speech-to-text requests count against the same concurrency limit as your other
+API requests, shared by all API keys on your account. Each `/v1/asr` request
+holds one slot until its response is returned, which for long
+recordings can be several minutes. Each open
+`/v1/duplex/converse` WebSocket session likewise holds one concurrency slot from
+the moment it opens until it closes, shared with your other API requests.
+
+When you are at the limit, the [native API](../../api-reference/introduction.md),
+including `POST /v1/asr`, returns 429 without a `Retry-After` header. Retry
+with exponential backoff.
+
+### Convert Concurrency to QPS or QPM
+
+Fish Audio rate limits are based on **concurrent requests**: the number of
+requests that can be in progress at the same time. This is different from QPS
+(queries per second) or QPM (queries per minute), which measure how many
+requests complete over time.
+
+The conversion depends on how long your Fish Audio request occupies a
+concurrency slot. Short interactive requests can produce much higher QPM from
+the same concurrency tier than long-form synthesis requests.
+
+Use this planning formula:
+
+```text theme={null}
+QPS ~= concurrency / average_request_duration_seconds
+QPM ~= concurrency * 60 / average_request_duration_seconds
+required_concurrency ~= target_QPM * average_request_duration_seconds / 60
+```
+
+Before you estimate throughput, measure your own average request duration:
+
+1. For TTS workloads, send representative production-shaped requests with
+   `latency="normal"` to get a stable quality-first baseline. For other APIs,
+   use the same request shape you expect in production.
+2. Measure from request start until the full response completes. For WebSocket
+   streaming, measure until the final audio chunk is received or the stream is
+   closed.
+3. Calculate the average duration for each workload type. If one business
+   workflow makes multiple Fish Audio calls, estimate each call separately. Use
+   p95 duration when you need safer capacity planning for bursts, retries, or
+   uneven traffic.
+
+> [!NOTE]
+>
+> There is no single fixed conversion from concurrency to QPM. A customer whose
+> average request occupies a slot for 2 seconds can complete about 30 times as
+> many requests per minute as a customer whose average request occupies a slot
+> for 60 seconds, even on the same concurrency tier.
+
+Example planning estimates:
+
+| Workload | Average occupied time | 5 concurrency | 15 concurrency | 50 concurrency |
+| - | - | - | - | - |
+| AI companion short reply | 2 seconds | \~150 QPM | \~450 QPM | \~1,500 QPM |
+| Voice-agent support turn | 4 seconds | \~75 QPM | \~225 QPM | \~750 QPM |
+| Narration paragraph | 12 seconds | \~25 QPM | \~75 QPM | \~250 QPM |
+| Audiobook or long-form synthesis | 60 seconds | \~5 QPM | \~15 QPM | \~50 QPM |
+
+Treat these numbers as examples, not guarantees. Your actual QPS and QPM depend
+on text length, model, reference audio, output format, network path, streaming
+behavior, and the latency distribution of your own application.
+
+> [!NOTE]
+>
+> Please reach out to our team to enable enterprise volume pricing, rate limits,
+> and billing.
+
+## Support
+
+Need help? Check out these resources:
+
+* [API Reference](../../api-reference/introduction.md) - Complete API documentation
+* [Create a Voice Clone](../../api-reference/endpoint/model/create-model.md) - Create a voice clone model
+* [Generate Speech](../../api-reference/endpoint/openapi-v1/text-to-speech.md) - Generate realistic speech
+* [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime.md) - WebSocket for real-time streaming
+* [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) - Get help from the community
+* [Support Email](mailto:support@fish.audio) - Contact our support team
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -4,8 +4,6 @@
 
 
 
-
-
 <Tabs>
   <Tab title="华北2（北京）">
     SDK 调用配置的`base_url`：`https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`
@@ -503,7 +501,7 @@
 
         temperature越高，生成的文本更多样，反之，生成的文本更确定。
 
-        取值范围： \[0, 2)
+        取值范围：`[0.0, 2.0)`。glm-5.4 支持传入 `0`。
 
         MiniMax/MiniMax-M4、MiniMax/MiniMax-M3.1-Flash 和 MiniMax/MiniMax-M3 固定使用 `1.0`，不支持自定义；传入其他值时不会生效。
 
@@ -924,7 +922,9 @@
 
         - `max`：最大力度推理
 
-        <strong>glm-5.3、ZHIPU/GLM-5.4、ZHIPU/GLM-5.3、ZHIPU/GLM-5.3-Flash、ZHIPU/GLM-5.3-FlashX 与 kimi-k3（阿里云直供）模型：默认值为</strong>`max`
+        glm-5.4 的可选值为 `low`、`high` 和 `max`。
+
+        <strong>glm-5.3、glm-5.3-prime、ZHIPU/GLM-5.4、ZHIPU/GLM-5.3、ZHIPU/GLM-5.3-Flash、ZHIPU/GLM-5.3-FlashX 与 kimi-k3（阿里云直供）模型：默认值为</strong>`max`
 
         可选值：
 
@@ -1088,6 +1088,7 @@
         > MiniMax/MiniMax-M4 的 `tool_choice` 不生效，`none`、`required` 或指定函数名称均不能保证模型按指定方式调用工具。MiniMax/MiniMax-M3.1-Flash 仅支持 `auto`，`none`、`required` 或指定函数名称等其他取值可能报错或不生效；指定函数名称不能保证模型调用该函数。
 
         `deepseek-v4.1-flash-1017` 支持将 `tool_choice` 设为 `auto`、`none`、`required` 或指定函数名称。
+        `deepseek-v4.1-flash-1214` 支持将 `tool_choice` 设为 `auto`、`none`、`required` 或指定函数名称。
 
         可选值：
 
@@ -1162,7 +1163,9 @@
           - `max`: 采用更全面的搜索策略，可调用多源搜索引擎，以获取更详尽的搜索结果，但响应时间可能更长。
           - `agent`：可多次调用联网搜索工具与大模型，实现多轮信息检索与内容整合。
 
-            > 该策略仅适用于 qwen3.5-plus、qwen3.5-plus-2026-02-15、qwen3.5-flash、qwen3.5-flash-2026-02-23、qwen3.8-omni-flash、qwen3.5-omni-plus、qwen3.5-omni-plus-2026-03-15、qwen3.5-omni-flash、qwen3.5-omni-flash-2026-03-15。
+            > 支持该策略的模型包括 qwen3.5-plus、qwen3.5-plus-2026-02-15、qwen3.5-flash、qwen3.5-flash-2026-02-23、qwen3.8-omni-flash、qwen3.5-omni-plus、qwen3.5-omni-plus-2026-03-15、qwen3.5-omni-flash、qwen3.5-omni-flash-2026-03-15。
+
+          deepseek-v4.1-flash-1017：`turbo`、`max`、`agent` 或 `agent_max`（[联网搜索](/zh/model-studio/web-search)）。
 
           <strong>enable\_search\_extension</strong> `boolean`（可选）默认值为`false`
 

@@ -36,6 +36,7 @@ CI/CD job tokens can access the following resources:
 | ----------------------------------------------------------------------------------------------------- | ----- |
 | [Badges API](../../api/project_badges.md)                                                             | Can access all endpoints in this API. |
 | [Branches API](../../api/branches.md)                                                                 | Can access the `GET /projects/:id/repository/branches` endpoint. |
+| [CI/CD Catalog API](../../api/ci_catalog.md)                                                          | Can access the `POST /projects/:id/catalog/publish` endpoint. |
 | [Commits API](../../api/commits.md)                                                                   | Can access the `GET /projects/:id/repository/commits/:sha`, `GET /projects/:id/repository/commits/:sha/merge_requests`, and `GET /projects/:id/repository/commits/:sha/refs` endpoints. |
 | [Container registry](../../user/packages/container_registry/build_and_push_images.md#use-gitlab-cicd) | Used as the `$CI_REGISTRY_PASSWORD` [predefined variable](../variables/predefined_variables.md) to authenticate with the container registry associated with the job's project. |
 | [Package registry](../../user/packages/package_registry/_index.md#to-build-packages)                  | Used to authenticate with the registry. |

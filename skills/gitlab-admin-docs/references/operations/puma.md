@@ -9,6 +9,12 @@ features of GitLab.
 
 ## Tuning memory use
 
+The memory limit, the worker count, and the procedures in this topic apply to the Linux package.
+The GitLab Helm chart does not enforce the memory limit by default, because `puma.disableWorkerKiller` is `true`.
+Instead, the memory watchdog restarts workers whose unique memory grows beyond a multiple of the unique memory
+of the primary process, by default three times.
+For more information, see [Puma worker memory watchdog](https://docs.gitlab.com/charts/charts/gitlab/webservice/#puma-worker-memory-watchdog).
+
 To reduce memory use, Puma forks worker processes. Each time a worker is created,
 it shares memory with the primary process. The worker uses additional memory only
 when it changes or adds to its memory pages. This can lead to Puma workers using
@@ -33,30 +39,13 @@ To check the RSS of each Puma worker in kilobytes, run:
 ps -eo rss,args | grep '[p]uma: cluster worker'
 ```
 
-To override the default value, set `per_worker_max_memory_mb` to the new RSS limit in megabytes:
-
-1. Edit `/etc/gitlab/gitlab.rb`:
-
-   ```ruby
-   puma['per_worker_max_memory_mb'] = 2000 # 2 GB
-   ```
-
-1. Reconfigure GitLab:
-
-   ```shell
-   sudo gitlab-ctl reconfigure
-   ```
-
-When workers are restarted, capacity to run GitLab is reduced for a short
-period of time. Set `per_worker_max_memory_mb` to a higher value if workers are replaced too often.
-
 Worker count is calculated automatically as the minimum of:
 
 - The number of CPUs available to the process, detected using `nproc`.
   This respects cgroup CPU limits, so deployments in containers such as
   LXC or Docker use the container's CPU quota rather than the host's
   physical core count.
-- The number of workers that fit in available RAM, reserving 1.5 GB for
+- The number of workers that fit in the total RAM, reserving 1.5 GB for
   other processes and allowing approximately 1 GB per Puma worker.
 
 The 1 GB is an estimate of the memory that each additional worker uses on its own.
@@ -67,10 +56,145 @@ required for the web editor.
 If auto-detection produces incorrect results, set `puma['worker_processes']`
 explicitly in `/etc/gitlab/gitlab.rb`.
 
-A small GitLab deployment with 4-8 workers might experience performance issues
-if workers are being restarted too often (once or more per minute).
+### Monitor worker restarts
 
-A higher `per_worker_max_memory_mb` value could be beneficial if the server has free memory.
+When GitLab restarts a worker because of high memory use, GitLab writes a log event to
+`/var/log/gitlab/gitlab-rails/application_json.log`.
+For example:
+
+```json
+{
+  "severity": "WARN",
+  "time": "2023-01-04T09:45:16.173Z",
+  "correlation_id": null,
+  "pid": 2725,
+  "worker_id": "puma_0",
+  "memwd_handler_class": "Gitlab::Memory::Watchdog::Handlers::PumaHandler",
+  "memwd_sleep_time_s": 60,
+  "memwd_rss_bytes": 1677721600,
+  "memwd_max_rss_bytes": 1572864000,
+  "memwd_max_strikes": 5,
+  "memwd_cur_strikes": 6,
+  "message": "rss memory limit exceeded"
+}
+```
+
+`memwd_rss_bytes` is the actual amount of memory consumed, and `memwd_max_rss_bytes` is the
+RSS limit set through `per_worker_max_memory_mb` or defined by
+[`DEFAULT_PUMA_WORKER_RSS_LIMIT_MB`](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/memory/watchdog/configurator.rb).
+
+To list the time of each restart in the current and the rotated log files, run:
+
+```shell
+sudo sh -c 'zgrep -h "rss memory limit exceeded" /var/log/gitlab/gitlab-rails/application_json.log*' | grep -o '"time":"[^"]*"' | sort
+```
+
+If you monitor GitLab with Prometheus, count the start of new Puma worker processes.
+For example, to count the Puma worker restarts in the last hour:
+
+```plaintext
+sum(changes(ruby_process_start_time_seconds{job="gitlab-rails",pid=~"puma_[0-9]+"}[1h]))
+```
+
+This query counts every new worker process, including workers that restart for other reasons,
+for example after a reconfigure.
+
+Occasional restarts are expected, for example after a request that used an unusual amount of memory.
+After a restart, the node has one fewer worker until the new worker has started.
+If workers restart every few minutes, response times increase, especially on nodes with few workers.
+
+To decide what to change, check the memory of the node at peak load:
+
+```shell
+free -m
+```
+
+Then, based on the `available` value and the swap use:
+
+- If little memory is available or the node uses swap, do not raise the limit.
+  Instead, add memory to the node, or reduce the number of workers.
+- Otherwise, a higher limit can reduce the restarts.
+  All workers must fit in the memory of the node at the new limit.
+
+### Change the memory limit and worker count
+
+The `puma['per_worker_max_memory_mb']` setting sets the RSS limit of each worker in megabytes.
+At a higher limit, workers can use more memory than the approximately 1 GB per worker
+that the automatic worker count allows.
+Before you raise the limit, calculate how many workers fit in the memory of the node,
+and set the worker count together with the limit.
+
+The memory limit applies to the RSS of a worker, which includes the memory that the worker
+shares with the primary process.
+At the limit, the unique memory of a worker, which no other process shares, is the limit minus the shared memory.
+A worker can stay above the limit for several minutes before GitLab restarts the worker,
+so keep a reserve of free memory.
+
+To change the memory limit and worker count:
+
+1. Let the workers run for a few hours.
+   Then, at peak load, check the memory of each Puma worker and of the node at the same time:
+
+   ```shell
+   for pid in $(pgrep -f 'puma: cluster worker'); do
+     sudo awk '/^Rss:/ {rss = $2} /^Private_(Clean|Dirty):/ {own += $2}
+       END {printf "%d MB RSS, %d MB unique, %d MB shared with other processes\n", rss / 1024, own / 1024, (rss - own) / 1024}' "/proc/$pid/smaps_rollup"
+   done; free -m
+   ```
+
+   Note these values:
+
+   - The lowest value of memory shared with other processes.
+   - The sum of the `unique` values of all workers.
+   - The `available` value of `free`.
+
+   Workers that started recently share more memory with the primary process than workers that have run for a while.
+
+1. Calculate the memory for Puma workers.
+   Add the `available` value and the sum of the `unique` values.
+   Then subtract a reserve, for example 10% of the `total` value.
+
+   Use the `available` value, not the `used` value.
+   Depending on the version of `free`, the `used` value does not include shared memory,
+   such as the shared buffers of a PostgreSQL database on the same node.
+
+1. Choose a memory limit and calculate the number of workers:
+
+   ```plaintext
+   workers = memory for Puma workers / (per_worker_max_memory_mb - shared memory)
+   ```
+
+   Round down, and use no more workers than the node has CPUs.
+   If the result is less than two, lower the limit or add memory to the node.
+
+   For example, a node has eight CPUs and 15900 MB of total memory, so it runs eight workers.
+   At peak load, the values are:
+
+   - Available memory: 3000 MB.
+   - Unique memory of all workers together: 5600 MB.
+   - Reserve, 10% of the total memory: 1590 MB.
+   - Memory for Puma workers: 3000 + 5600 - 1590 = 7010 MB.
+   - Shared memory of a worker: 850 MB.
+   - Chosen limit: 1800 MB, which leaves 950 MB of unique memory for each worker.
+
+   7010 / 950 rounds down to seven workers.
+
+1. Edit `/etc/gitlab/gitlab.rb`:
+
+   ```ruby
+   puma['worker_processes'] = 7
+   puma['per_worker_max_memory_mb'] = 1800
+   ```
+
+1. Reconfigure GitLab:
+
+   ```shell
+   sudo gitlab-ctl reconfigure
+   ```
+
+After the change, check the worker restarts and the available memory again.
+Memory use changes between GitLab versions, and a set worker count does not follow changes to the node.
+Repeat these checks after you upgrade GitLab or change the CPU or memory of the node.
 
 ## Worker and thread sizing
 
@@ -107,33 +231,6 @@ This value is not the same as PostgreSQL `max_connections`, which is bounded by 
 For guidance on sizing `max_connections`, see [Determine your database host capacity](../postgresql/tune.md#determine-your-database-host-capacity-max_connections).
 
 For detailed connection planning and calculations, see the [Tune PostgreSQL](../postgresql/tune.md) page.
-
-### Monitor worker restarts
-
-GitLab emits log events if workers are restarted due to high memory use.
-
-The following is an example of one of these log events in `/var/log/gitlab/gitlab-rails/application_json.log`:
-
-```json
-{
-  "severity": "WARN",
-  "time": "2023-01-04T09:45:16.173Z",
-  "correlation_id": null,
-  "pid": 2725,
-  "worker_id": "puma_0",
-  "memwd_handler_class": "Gitlab::Memory::Watchdog::Handlers::PumaHandler",
-  "memwd_sleep_time_s": 5,
-  "memwd_rss_bytes": 1077682176,
-  "memwd_max_rss_bytes": 629145600,
-  "memwd_max_strikes": 5,
-  "memwd_cur_strikes": 6,
-  "message": "rss memory limit exceeded"
-}
-```
-
-`memwd_rss_bytes` is the actual amount of memory consumed, and `memwd_max_rss_bytes` is the
-RSS limit set through `per_worker_max_memory_mb` or defined by
-[`DEFAULT_PUMA_WORKER_RSS_LIMIT_MB`](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/memory/watchdog/configurator.rb).
 
 ## Change the worker timeout
 

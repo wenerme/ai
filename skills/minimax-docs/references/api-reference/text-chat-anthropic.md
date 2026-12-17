@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 消息生成
 
 > 通过兼容 Anthropic Messages API 的接口调用 MiniMax 模型生成回复，支持流式与非流式。
@@ -781,13 +789,13 @@ components:
       properties:
         model:
           type: string
-          description: >-
-            模型 ID。原生支持文本、图片和视频输入，并兼容工具调用与 thinking 内容块；`MiniMax-M4` 和
-            `MiniMax-M3.1-Flash` 会强制开启 thinking，并支持通过 `output_config.effort`
-            调节思考深度。
+          description: 模型 ID。各模型的多模态输入与参数支持差异请参阅[模型对比](/guides/text-models-matrix)。
           enum:
             - MiniMax-M4
+            - MiniMax-M4-Highspeed
+            - MiniMax-Internal-Model
             - MiniMax-M3.1-Flash
+            - DeepSeek-Flash
             - MiniMax-M3
         system:
           description: 设置模型角色与行为。
@@ -796,8 +804,8 @@ components:
               description: 纯文本系统提示词
             - type: array
               description: >-
-                内容块数组格式的系统提示词。text 块可携带
-                cache_control（MiniMax-M3、MiniMax-M3.1-Flash 和 MiniMax-M4 不支持）。
+                内容块数组格式的系统提示词。`text` 块可声明 `cache_control`
+                字段（当前均采用自动被动缓存，详见[模型对比](/guides/text-models-matrix)）。
               items:
                 type: object
                 properties:
@@ -816,7 +824,9 @@ components:
                   - text
         messages:
           type: array
-          description: 对话历史。支持文本、图片、视频、工具调用、工具结果和 thinking 内容块。
+          description: >-
+            对话历史。支持文本、图片、视频、工具调用、工具结果和 thinking
+            内容块；各模型输入模态请参阅[模型对比](/guides/text-models-matrix)。
           items:
             $ref: '#/components/schemas/Message'
         stream:
@@ -827,25 +837,18 @@ components:
           type: integer
           format: int64
           description: >-
-            指定生成内容长度的上限（Token 数）。
-
-            - `MiniMax-M4`：推荐值为 131072（128K），上限为 262144（256K）。
-
-            - `MiniMax-M3.1-Flash`、`MiniMax-M3`：推荐值为 131072（128K），上限为
-            524288（512K）。
-
-
-            超过上限的内容会被截断。如果 `stop_reason` 为 `max_tokens`，请尝试调高此值。
+            指定生成内容长度的上限（Token 数）；思考 token
+            计入此上限。各模型默认值与上限请参阅[模型对比](/guides/text-models-matrix)。
           minimum: 1
         temperature:
           type: number
           format: double
-          description: 固定为 1，传入的值不会生效。
+          description: 采样温度参数。各模型支持情况请参阅[模型对比](/guides/text-models-matrix)。
           default: 1
         top_p:
           type: number
           format: double
-          description: 固定为 0.95，传入的值不会生效。若传入，取值需在 (0, 1] 范围内。
+          description: 核采样概率阈值参数。各模型支持情况请参阅[模型对比](/guides/text-models-matrix)。
           default: 0.95
         tools:
           type: array
@@ -856,50 +859,41 @@ components:
           $ref: '#/components/schemas/ToolChoice'
         thinking:
           type: object
-          description: >-
-            控制 thinking 行为。默认值随模型不同，因此未在 schema 层声明统一默认值。
-
-            - `MiniMax-M4`、`MiniMax-M3.1-Flash`：强制开启 thinking。若传入 `type` 只能为
-            `adaptive`；传入 `disabled` 会返回 HTTP 400。如需调节思考深度，请使用
-            `output_config.effort`。
-
-            - `MiniMax-M3`：省略 `thinking` 时默认关闭；传入 `adaptive` 可开启并返回 thinking 块。
+          description: 控制深度思考行为。各模型默认状态与开关支持请参阅[模型对比](/guides/text-models-matrix)。
           properties:
             type:
               type: string
               enum:
                 - disabled
                 - adaptive
+                - enabled
               description: >-
-                thinking 控制类型。
-
-                - `disabled`：关闭 `MiniMax-M3` 的 thinking 输出。`MiniMax-M4` 和
-                `MiniMax-M3.1-Flash` 传入该值会返回 HTTP 400。
-
-                - `adaptive`：开启 thinking 输出并返回 thinking 块。这是 `MiniMax-M4` 和
-                `MiniMax-M3.1-Flash` 唯一接受的取值。
+                thinking 控制类型：`adaptive`、`enabled` 或
+                `disabled`，各模型支持情况详见[模型对比](/guides/text-models-matrix)。
+            display:
+              type: string
+              enum:
+                - summarized
+                - omitted
+              description: >-
+                是否展示思考摘要（仅 `MiniMax-Internal-Model`）：`summarized`（默认，展示摘要）或
+                `omitted`（不展示摘要）。
           required: []
         output_config:
           type: object
-          description: >-
-            输出配置。通过 `effort` 调节 `MiniMax-M4` 和 `MiniMax-M3.1-Flash`
-            的思考深度；`MiniMax-M3` 不支持调节思考深度。
+          description: 输出配置，可通过 `effort` 调节思考深度。详见[模型对比](/guides/text-models-matrix)。
           properties:
             effort:
               type: string
               description: >-
-                思考深度档位，可取 `low`、`medium`、`high`、`xhigh`、`max`（不支持 `none`，传入会返回
-                HTTP 400）。
-
-                - `MiniMax-M4`、`MiniMax-M3.1-Flash`：省略时均默认为 `max`。
-
-                - `MiniMax-M3`：不支持调节思考深度，该字段会被忽略。
+                思考深度档位（`low`、`medium`、`high`、`xhigh`、`max`、`none`）。各模型默认档位与支持情况详见[模型对比](/guides/text-models-matrix)。
               enum:
                 - low
                 - medium
                 - high
                 - xhigh
                 - max
+                - none
           required: []
         metadata:
           type: object
@@ -1077,7 +1071,7 @@ components:
               description: 错误详情。
     CacheControl:
       type: object
-      description: 提示词缓存标记。MiniMax-M3、MiniMax-M3.1-Flash 和 MiniMax-M4 不支持该参数。
+      description: 提示词显式缓存标记。当前均采用自动被动缓存，详见[模型对比](/guides/text-models-matrix)。
       properties:
         type:
           type: string

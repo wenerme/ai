@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 更新 Memory
 
 > 更新指定 Memory 的路径或内容。可选 `content_sha256` 前置条件用于避免覆盖并发修改；未提供或为 `null` 的字段保持不变。

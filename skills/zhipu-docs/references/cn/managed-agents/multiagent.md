@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # Multi Agent
 
 当任务可以拆成独立调研、文件处理或专业评审时，配置一个主 Agent（coordinator）把工作交给成员 Agent。客户端仍创建一个 Session；平台在 Session 内生成多个独立上下文的 Thread。

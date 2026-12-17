@@ -81,7 +81,7 @@ Environment 定义 Agent 执行代码和调用工具时使用的沙箱环境，�
 
 本示例使用 `config.type=cloud` 的云托管环境，由方舟按需启动和自动休眠沙箱，无需自行维护主机。
 
-> `name` 在当前项目内必须唯一；与已有环境重名时，创建请求会失败。
+> `name` 在当前项目内必须唯一；与已有环境重名时，创建请求返回 HTTP 409 `ResourceConflict`。
 
 ```Bash
 environment=$(
@@ -131,7 +131,7 @@ echo "Session ID: $SESSION_ID"
 ## 4. 发送消息并流式接收响应
 获取 `session_id` 后，先通过 [流式获取会话事件](https://ark.volcengine.com/docs/stream-events-api) 建立 SSE 连接并等待服务端返回 `: ready`，再通过 [发送会话事件](https://ark.volcengine.com/docs/send-event-api) 发送 `user.message` 事件。客户端通过已建立的连接接收 Agent 状态、工具调用和响应内容。
 
-> **注意**
+> **说明**
 >
 > SSE 只推送连接建立后产生的事件，不回放历史事件。如果先发送消息再建立连接，客户端会漏掉连接建立前已产生的事件。
 
@@ -255,15 +255,16 @@ set -euo pipefail
 
 export ARK_API_KEY="${ARK_API_KEY:?请先 export ARK_API_KEY}"
 ARK_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
+RESOURCE_SUFFIX="$(date +%Y%m%d%H%M%S)-$RANDOM"
 
 # Step 1: Create Agent
 agent=$(
   curl -sS --fail-with-body "$ARK_BASE_URL/agents" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
-    -d @- <<'EOF'
+    -d @- <<EOF
 {
-  "name": "Quick Start Agent",
+  "name": "quick-start-agent-$RESOURCE_SUFFIX",
   "model": {"id": "doubao-seed-2-1-pro-260628"},
   "system": "你是一个高效的编程助手，擅长代码编写和问题排查。",
   "tools": [
@@ -280,9 +281,9 @@ environment=$(
   curl -sS --fail-with-body "$ARK_BASE_URL/environments" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
-    -d @- <<'EOF'
+    -d @- <<EOF
 {
-  "name": "demo-env",
+  "name": "quick-start-env-$RESOURCE_SUFFIX",
   "config": {
     "type": "cloud",
     "networking": {"type": "unrestricted"}
@@ -466,8 +467,8 @@ try:
             if not line.startswith("data:"):
                 continue
             data = line.removeprefix("data:").strip()
-            if data == "[DONE]":
-                break
+            if not data:
+                continue
             event = json.loads(data)
             print(event)
             if event["type"] in {
@@ -665,20 +666,37 @@ public class ManagedAgentsQuickStart {
             }
             try (ResponseBody body = response.body()) {
                 BufferedSource source = body.source();
+
+                // SSE only delivers events produced after the connection is established: wait for : ready before sending the message
+                String line;
+                boolean streamReady = false;
+                while ((line = source.readUtf8Line()) != null) {
+                    if (": ready".equals(line)) {
+                        streamReady = true;
+                        break;
+                    }
+                }
+                if (!streamReady) {
+                    throw new IllegalStateException(
+                            "SSE stream closed before it was ready.");
+                }
+
                 service.sendSessionEvents(
                         session.getId(),
                         SendSessionEventsRequest.builder()
                                 .events(Arrays.asList(event))
                                 .build());
 
-                String line;
                 boolean agentFinished = false;
                 while ((line = source.readUtf8Line()) != null) {
-                    if (line.startsWith("data:")) {
-                        System.out.println(line.substring(5).trim());
+                    if (!line.startsWith("data:")) {
+                        continue;
                     }
-                    if (line.contains("session.status_idle")
-                            || line.contains("session.status_terminated")) {
+                    String data = line.substring(5).trim();
+                    System.out.println(data);
+                    // 用顶层 type 字段判定终态，避免子串匹配误命中 Agent 回复文本
+                    if (data.contains("\"type\":\"session.status_idle\"")
+                            || data.contains("\"type\":\"session.status_terminated\"")) {
                         agentFinished = true;
                         break;
                     }
@@ -719,20 +737,3 @@ public class ManagedAgentsQuickStart {
 将单次任务写入 `system` 会降低 Agent 定义的复用性；将长期规则放入 Session 事件则需要重复传输，也容易造成不同 Session 的配置不一致。
 
 <span id="next_steps"></span>
-## 后续步骤
-
-**[定义 Agent](https://ark.volcengine.com/docs/define-agent)**
-
-定义 Agent 的模型、系统提示词、工具集与运行行为。
-
-**[配置环境](https://ark.volcengine.com/docs/configure-cloud-environment)**
-
-配置 Agent 运行所在的云端沙箱环境，包含网络、预装依赖包与环境变量。
-
-**[Agent tools](https://ark.volcengine.com/docs/tools)**
-
-配置 Agent 在 Session 中可主动调用的工具集合。
-
-**[Session 事件流](https://ark.volcengine.com/docs/session-event-stream)**
-
-通过 SSE 事件流实时接收 Agent 的消息、工具调用与状态更新。

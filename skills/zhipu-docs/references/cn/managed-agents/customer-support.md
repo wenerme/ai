@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 智能客服
 
 智能客服模板适合既要回答产品问题、又要处理售后工单的团队。客户希望一次说清问题，客服则要把每句答复落到政策或业务记录上。以「昨天续费了，为什么还不能用？」为例，一次有用的接待要告诉客户款项是否收到、权益是否开通，以及异常由谁跟进。

@@ -54,13 +54,11 @@ Example response:
 [
     {
         "author_id": 1,
-        "confidence": "medium",
         "created_at": "2020-04-07T14:01:04.655Z",
         "description": null,
         "dismissed_at": null,
         "dismissed_by_id": null,
         "finding": {
-            "confidence": "medium",
             "created_at": "2020-04-07T14:01:04.630Z",
             "id": 103,
             "location_fingerprint": "228998b5db51d86d3b091939e2f5873ada0a14a1",
@@ -125,7 +123,6 @@ its source Vulnerability Finding, or with these default values:
 | `title`      | The `name` attribute of a Vulnerability Finding       |
 | `state`      | `opened`                                              |
 | `severity`   | The `severity` attribute of a Vulnerability Finding   |
-| `confidence` | The `confidence` attribute of a Vulnerability Finding |
 
 ```shell
 curl --request POST \
@@ -138,13 +135,11 @@ Example response:
 ```json
 {
     "author_id": 1,
-    "confidence": "medium",
     "created_at": "2020-04-07T14:01:04.655Z",
     "description": null,
     "dismissed_at": null,
     "dismissed_by_id": null,
     "finding": {
-        "confidence": "medium",
         "created_at": "2020-04-07T14:01:04.630Z",
         "id": 103,
         "location_fingerprint": "228998b5db51d86d3b091939e2f5873ada0a14a1",

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 迁移至 GLM-5.4
 
 本文介绍如何将调用从 GLM-5.2 或其它更早期模型迁移到我们最新的旗舰模型 GLM-5.4，涵盖采样参数差异、流式工具调用等要点。

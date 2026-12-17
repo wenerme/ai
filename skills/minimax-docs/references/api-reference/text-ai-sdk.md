@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # AI SDK
 
 > 通过 AI SDK 调用 MiniMax 模型
@@ -54,17 +62,91 @@ console.log(`Text:\n${text}\n`);
 
 ## 支持的模型
 
-使用 AI SDK 时，支持以下模型。
+使用 AI SDK 时，支持以下模型（跨模型参数差异见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)）。
 
-| 模型名称 | 上下文窗口 | 模型介绍 |
-| :- | :-: | :- |
-| MiniMax-M4 | 1,000,000 | **2.74T 总参数原生多模态开源旗舰模型，支持 1M 上下文，长程编码能力全面进阶** |
-| MiniMax-M3.1-Flash | 1,000,000 | **原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调** |
-| MiniMax-M3 | 1,000,000 | **原生多模态、1M 上下文的 Frontier Coding 模型** |
+官方模型
+
+<table>
+  <colgroup>
+    <col />
+
+    <col />
+
+    <col />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>上下文窗口</th>
+      <th>模型介绍</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>MiniMax-M4</td>
+      <td>1,000,000</td>
+      <td>**2.74T 总参数原生多模态开源旗舰模型，支持 1M 上下文，长程编码能力全面进阶**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M4-Highspeed</td>
+      <td>1,000,000</td>
+      <td>**MiniMax-M4 高速版，同等效果，输出速度约 2\~3 倍（仅对按量付费开放）**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-Internal-Model</td>
+      <td>1,000,000</td>
+      <td>**保留了部分领域最前沿能力的内部模型**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M3.1-Flash</td>
+      <td>1,000,000</td>
+      <td>**原生多模态、1M 上下文的 Frontier Coding 模型，思考深度可调**</td>
+    </tr>
+
+    <tr>
+      <td>MiniMax-M3</td>
+      <td>1,000,000</td>
+      <td>**原生多模态、1M 上下文的 Frontier Coding 模型**</td>
+    </tr>
+  </tbody>
+</table>
+
+三方模型
+
+<table>
+  <colgroup>
+    <col />
+
+    <col />
+
+    <col />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>模型名称</th>
+      <th>上下文窗口</th>
+      <th>模型介绍</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>DeepSeek-Flash</td>
+      <td>1,000,000</td>
+      <td>**DeepSeek V4.1 Flash（1214）三方模型，支持 1M 上下文与图文输入、可开关思考**</td>
+    </tr>
+  </tbody>
+</table>
 
 > [!NOTE]
 >
-> AI SDK 兼容接口支持 MiniMax 语言模型。其他类型的模型请使用对应的 MiniMax API 接口。
+> AI SDK 兼容接口支持 MiniMax 语言模型（其中 `MiniMax-Internal-Model` 仅支持默认 `createMinimax` 的 Anthropic 兼容格式）。其他类型的模型请使用对应的 MiniMax API 接口。
 
 ## 兼容性说明
 
@@ -80,8 +162,8 @@ console.log(`Text:\n${text}\n`);
 | `system` | 支持 | 系统提示词 |
 | `toolChoice` | 部分支持 | 工具选择策略，仅支持 `auto` |
 | `tools` | 支持 | 工具定义 |
-| `temperature` | 忽略 | 固定为 1，传入的值不会生效 |
-| `topP` | 忽略 | 固定为 0.95，传入的值不会生效。若传入，取值需在 (0, 1] 范围内 |
+| `temperature` | 按模型而异 | MiniMax 系列固定为 `1`；`DeepSeek-Flash` 关思考时支持 `[0, 2]`（详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)） |
+| `topP` | 按模型而异 | MiniMax 系列固定为 `0.95`；`DeepSeek-Flash` 开思考时支持 `[0.95, 1]`（详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)） |
 
 ### Messages 字段支持
 
@@ -173,7 +255,7 @@ console.log("\n");
 >
 > 1. AI SDK 兼容接口支持 MiniMax 语言模型
 >
-> 2. `temperature`、`topP` 参数会被忽略
+> 2. `temperature`、`topP` 在 MiniMax 系列模型中会被忽略，`DeepSeek-Flash` 参数支持见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)
 >
 > 3. 当前不支持通过 AI SDK 输入视频；PDF 文档仅在使用默认的 `minimax`（Anthropic 兼容格式）时支持
 >

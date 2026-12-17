@@ -46,7 +46,7 @@ To use a feature with MCP:
 <i class="fa-youtube-play" aria-hidden="true"></i>
 For an overview, see [GitLab Duo Chat (agentic) - MCP tool call approval](https://www.youtube.com/watch?v=_cHoTmG8Yj8).
 
-For a click-through demo, see [GitLab Duo Agent Platform - MCP client](https://gitlab.navattic.com/mcp).
+For a click-through demo, see [GitLab Duo Agent Platform - MCP client](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/duo-agent-platform-mcp/).
 
 ## Prerequisites
 

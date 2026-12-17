@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 团队套餐购买协议
 
 欢迎您与智谱开放平台（北京智谱华章科技股份有限公司，下称“智谱开放平台”或“我们”）共同签署《GLM Coding Plan 团队套餐购买协议》（下称“本协议”）并使用 GLM Coding Plan 团队套餐服务（下称“本服务”）。

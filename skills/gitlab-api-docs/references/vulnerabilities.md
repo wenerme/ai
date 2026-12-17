@@ -56,7 +56,6 @@ Example response:
   "description": null,
   "state": "opened",
   "severity": "medium",
-  "confidence": "medium",
   "report_type": "sast",
   "project": {
     "id": 32,
@@ -103,7 +102,6 @@ Example response:
   "description": null,
   "state": "confirmed",
   "severity": "medium",
-  "confidence": "medium",
   "report_type": "sast",
   "project": {
     "id": 32,
@@ -150,7 +148,6 @@ Example response:
   "description": null,
   "state": "resolved",
   "severity": "medium",
-  "confidence": "medium",
   "report_type": "sast",
   "project": {
     "id": 32,
@@ -197,7 +194,6 @@ Example response:
   "description": null,
   "state": "closed",
   "severity": "medium",
-  "confidence": "medium",
   "report_type": "sast",
   "project": {
     "id": 32,
@@ -244,7 +240,6 @@ Example response:
   "description": null,
   "state": "detected",
   "severity": "medium",
-  "confidence": "medium",
   "report_type": "sast",
   "project": {
     "id": 32,

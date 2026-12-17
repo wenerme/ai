@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 脱敏 Memory Version
 
 > 对指定 Memory Version 执行脱敏，使敏感历史内容不再可读取。该操作针对版本记录，不修改当前 Memory 的业务路径。不能对当前 head 版本脱敏（409）。

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 获取 Deployment
 
 > 获取指定 Deployment 的当前配置和运行状态，包括固定的 Agent 版本、Environment、资源、Vault、调度计划及初始事件。已归档状态通过 `archived_at` 返回。

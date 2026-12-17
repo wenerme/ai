@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.minimaxi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 速率限制
 
 > 为保证资源的高效使用，引入速率限制（Rate Limits），以确保服务的可用性、稳定性。
@@ -8,11 +16,51 @@
 
 ### 语言
 
-| 模型 | MiniMax-M4 MiniMax-M3.1-Flash MiniMax-M3 | MiniMax-M4 MiniMax-M3.1-Flash MiniMax-M3 |
-| :- | :- | :- |
-| 限制类型 | RPM | TPM |
-| 免费用户 | 20 | 1,000,000 |
-| 充值用户 | 200 | 10,000,000 |
+<table>
+  <thead>
+    <tr>
+      <th scope="col">模型</th>
+      <th scope="col">RPM\
+      （免费用户）</th>
+      <th scope="col">TPM\
+      （免费用户）</th>
+      <th scope="col">RPM\
+      （充值用户）</th>
+      <th scope="col">TPM\
+      （充值用户）</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>**MiniMax-M4**</td>
+      <td rowSpan="6">20</td>
+      <td rowSpan="6">1,000,000</td>
+      <td rowSpan="6">200</td>
+      <td rowSpan="6">10,000,000</td>
+    </tr>
+
+    <tr>
+      <td>**MiniMax-M4-Highspeed**</td>
+    </tr>
+
+    <tr>
+      <td>**MiniMax-Internal-Model**</td>
+    </tr>
+
+    <tr>
+      <td>**MiniMax-M3.1-Flash**</td>
+    </tr>
+
+    <tr>
+      <td>**MiniMax-M3**</td>
+    </tr>
+
+    <tr>
+      <td>**DeepSeek-Flash**</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 视频
 
@@ -52,7 +100,11 @@
 
 | 接口名                   | 模型                 | RPM         | CONN               |
 | :- | :- | :- | :- |
-| Music Generation | music-2.6 music-cover music-2.0 | 120 | 20 |
+| Music Generation | music-3.0 music-2.6 music-cover | 120 | 20 |
+
+> [!NOTE]
+>
+> 自 2026 年 8 月 20 日起，音乐生成接口不再面向新用户开放，上表速率限制仅适用于继续使用该服务的历史付费用户。
 
 ## 相关说明
 

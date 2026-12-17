@@ -625,7 +625,7 @@ bash -c '
 Generate an image using `gemini-2.5-flash-image` or `gemini-3-pro-image-preview`. Supported parameters include `prompt`, `model`, `n`, `size`, and `response_format`. Any other parameters not listed here or in the [`extra_body`](/docs/openai#extra-body) section will be silently ignored by the compatibility layer.
 
 > **Note:**
-> 
+>
 > You can enable **Grounding with Google Search** and configure **safety settings**
 > using the `extra_body` parameter. See the [`extra_body`](/docs/openai#extra-body) section
 > for available parameters. Grounding with Google Search is only available on Gemini 3 and newer models.
@@ -698,7 +698,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/openai/images/generations
 ## Generate a video {#generate-video}
 
 > **Warning:**
-> 
+>
 >  Veo 3.1 Preview (`veo-3.1-generate-preview`,
 > `veo-3.1-fast-generate-preview`, and `veo-3.1-lite-generate-preview`) in the
 > Gemini API was [shut down](/docs/deprecations) on **October 22, 2026**. Migrate
@@ -1219,4 +1219,3 @@ any issues getting started with Gemini, join our [Developer Forum](https://discu
 
 Try our [OpenAI Compatibility Colab](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_OpenAI_Compatibility.ipynb) to work through more detailed
 examples.
-

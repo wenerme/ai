@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 创建 Session
 
 > 基于指定 Agent 和 Environment 创建 Session，可固定 Agent 版本或提供会话级覆盖。云托管会话可挂载文件、记忆库或 GitHub 仓库，按需引用 Vault。initial_events 支持初始用户消息，也可包含至多一条验收目标。

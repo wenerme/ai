@@ -6494,6 +6494,7 @@ Name of the feature that the callout is for.
 | `WEB_IDE_ALERT_DISMISSED` | Callout feature name for web_ide_alert_dismissed. |
 | `WEB_IDE_CI_ENVIRONMENTS_GUIDANCE` | Callout feature name for web_ide_ci_environments_guidance. |
 | `WORK_ITEM_BOARD_VIEW_POPOVER` | Callout feature name for work_item_board_view_popover. |
+| `WORK_ITEM_BOARD_VIEW_TIP` | Callout feature name for work_item_board_view_tip. |
 | `WORK_ITEM_DECISION_LOG_POPOVER` | Callout feature name for work_item_decision_log_popover. |
 | `WORK_ITEM_EPIC_FEEDBACK` | Callout feature name for work_item_epic_feedback. |
 | `WORK_ITEM_TEST_CASE_MIGRATION` | Callout feature name for work_item_test_case_migration. |

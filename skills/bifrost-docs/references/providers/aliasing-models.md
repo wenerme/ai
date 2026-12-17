@@ -1,0 +1,498 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.getbifrost.ai/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+# Aliasing Models
+
+> Map arbitrary model names to any target identifier using static key-level aliases or dynamic routing rules.
+
+## Overview
+
+Model aliasing lets you decouple the model name your application sends from the identifier Bifrost actually uses when calling a provider. You can:
+
+* Send `"best-model"` and have Bifrost resolve it to whatever model you've decided is best - without touching your application code
+* Map a single logical name like `"gpt-4o"` to a provider-specific deployment name, inference profile ARN, or fine-tuned model ID
+* Give different teams different underlying models behind the same name
+
+There are two aliasing mechanisms, and they operate at different layers:
+
+| | Static Aliases | Dynamic Aliases (Routing Rules) |
+| - | - | - |
+| **Where configured** | On a provider key | On routing rules, scoped to VK / Team / Customer / Global |
+| **When applied** | After key selection, before the provider API call | At request time, before key selection |
+| **Scope** | Per-key | Per-VK, per-team, per-customer, or global |
+| **Condition-based** | No - always resolves | Yes - CEL expression controls when it fires |
+
+***
+
+## Static Aliasing
+
+> [!NOTE]
+>
+> Static aliasing is available in **Bifrost v1.5.0-prerelease2 and above**.
+
+Static aliases are configured directly on a provider key. Every request that is served by that key will have its model name resolved through the alias map before the request reaches the provider API.
+
+### How it works
+
+1. Your application sends a request with `model: "best-model"`
+2. Bifrost selects a key that supports `"best-model"` (alias names are treated as model identifiers for key selection and allowlists)
+3. Before calling the provider, Bifrost resolves `"best-model"` → `"gpt-4o-2024-11-20"` using that key's `aliases` map
+4. The provider receives `"gpt-4o-2024-11-20"` - your application never needs to know
+
+### Configuration
+
+Add an `aliases` object to any key in `config.json`:
+
+```json theme={null}
+{
+  "providers": {
+    "openai": {
+      "keys": [
+        {
+          "value": "env.OPENAI_API_KEY",
+          "models": ["*"],
+          "aliases": {
+            "best-model": "gpt-4o-2024-11-20",
+            "fast-model": "gpt-4o-mini",
+            "embedder": "text-embedding-3-large"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+You can also add aliases via the provider keys API:
+
+```bash theme={null}
+curl -X POST http://localhost:8080/api/providers/openai/keys \
+  -H "Content-Type: application/json" \
+  -d '{
+    "value": "env.OPENAI_API_KEY",
+    "models": ["*"],
+    "aliases": {
+      "best-model": "gpt-4o-2024-11-20",
+      "fast-model": "gpt-4o-mini"
+    }
+  }'
+```
+
+Each alias maps the name your application sends to either a plain target string (the simplest form) or an object that additionally tags the alias with the canonical name used for pricing/logs, the model family used for provider routing, and any provider-specific overrides. The shorthand and the rich object form are interchangeable - both are accepted on the wire.
+
+```json theme={null}
+{
+  "aliases": {
+    "fast-model": "gpt-4o-mini",
+    "best-model": {
+      "model_id": "12345-azure-deployment",
+      "model_name": "claude-sonnet-4-5",
+      "model_family": "anthropic",
+      "description": "Claude Sonnet 4.5 on our Azure tenant",
+      "api_version": "2024-10-21",
+      "endpoint": "env.AZURE_SECONDARY_ENDPOINT"
+    }
+  }
+}
+```
+
+| Field | Type | Description |
+| - | - | - |
+| `model_id` | string | **Required.** The wire identifier forwarded to the provider — deployment name, inference profile ARN, fine-tune ID, anything. |
+| `model_name` | string | Canonical model name used by pricing and logs. Set this when `model_id` is opaque (e.g. an Azure deployment ID) so cost attribution still hits the catalog. |
+| `model_family` | enum | Forces the family used for provider routing decisions (request shape, response parsing, etc.). One of: `anthropic`, `openai`, `mistral`, `cohere`, `gemini`, `gemma`, `llama`, `imagen`, `veo`, `nova`, `titan`. When unset, the family is auto-detected by substring matching against `model_name`, `model_id`, and the alias name. |
+| `description` | string | Free-form note. Surfaced in the UI; not used for routing. |
+| `region` | string / EnvVar | Per-alias region override (Bedrock, SageMaker, Vertex). Falls back to the key-level region when unset. |
+| `service_tier` | enum | Per-alias override of the key's `service_tier`, sent on chat completions and responses requests in place of any tier the request sets. Takes the same values as the key's `service_tier` for its provider. Falls back to the key-level tier when unset. |
+
+**Provider-specific overrides** (only set on aliases whose owning key matches the provider; validation rejects mismatches):
+
+| Provider | Field | Description |
+| - | - | - |
+| Azure | `api_version` | Overrides the `api-version` query parameter |
+| Azure | `anthropic_version` | Overrides the `anthropic-version` header for Claude-on-Azure deployments |
+| Azure | `endpoint` | Overrides the key-level Azure endpoint — useful when one credential spans deployments on multiple Azure resources |
+| Azure | `use_speech_endpoints` | Sends the alias's speech and transcription requests to Azure AI Speech instead of Azure OpenAI; overrides the key-level value |
+| Azure | `use_voice_live_endpoints` | Sends the alias's realtime WebSocket sessions to Azure Voice Live instead of Azure OpenAI; overrides the key-level value |
+| Vertex | `project_id` | Per-alias GCP project ID |
+| Vertex | `project_number` | Per-alias GCP project number (required for fine-tuned models) |
+| Bedrock | `inference_profile_arn` | Cross-region inference profile ARN invoked instead of the model ID |
+| Replicate | `use_deployments_endpoint` | Routes the alias through Replicate's deployments endpoint |
+
+### Validation rules
+
+Bifrost rejects an aliases map that violates any of these:
+
+* **No empty strings** - both the alias name and `model_id` must be non-empty
+* **No leading or trailing whitespace** on either side
+* **No duplicate alias names** (checked case-insensitively) - `"GPT-4o"` and `"gpt-4o"` cannot both be keys in the same map
+* **Valid patterns** - a `regex:` alias name must compile as RE2, and its `model_id` and `model_name` may only reference capture groups the pattern defines (see [Pattern aliases](#pattern-aliases))
+* **No provider mismatch on sub-configs** - an Azure-specific override (`api_version`, `endpoint`, …) can only appear on an alias whose owning key is an Azure key, and likewise for Vertex / Bedrock / Replicate
+
+### Case-insensitive matching
+
+Alias lookup is case-insensitive. If your map has `"GPT-4O": "gpt-4o-2024-11-20"` and a request comes in with `model: "gpt-4o"`, it resolves correctly. Aliases are stored as-is but matched without regard to case.
+
+### Pattern aliases
+
+An alias name that starts with `regex:` is a pattern. One row then covers every model name that matches, so you do not add a row for each model. The common case is a Bedrock key where every Claude model goes through a `global.` inference profile:
+
+```json theme={null}
+{
+  "providers": {
+    "bedrock": {
+      "keys": [
+        {
+          "name": "bedrock-claude",
+          "weight": 1,
+          "models": ["regex:claude-.*"],
+          "aliases": {
+            "regex:(claude-.*)": { "model_id": "global.anthropic.$1" }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+A request for `claude-opus-5` goes to Bedrock as `global.anthropic.claude-opus-5`. The log row records `global.anthropic.claude-opus-5` as the model and `claude-opus-5` as the alias. Cost comes from the `global.anthropic.claude-opus-5` pricing row.
+
+The pattern is RE2, case-insensitive, and has to match the whole requested model name. That is the same rule `regex:` entries follow in `models` and `blacklisted_models`. In `model_id` and `model_name`, `$1` or `${1}` inserts the first capture group and `${name}` inserts a named group `(?P<name>...)`. Write `$$` for a literal dollar sign.
+
+| Behaviour | Rule |
+| - | - |
+| Which alias wins | An exact name always beats a pattern. Among patterns, Bifrost tries the longest pattern text first, then alphabetical order. |
+| `model_name` | Empty unless you set it, the same as on an exact alias. Cost lookup then tries the expanded `model_id` first and falls back to the requested name, so a `us.anthropic.$1` template is priced from the `us.` row. Set a template such as `$1` when the upstream ID has no pricing row, for example an opaque deployment name. |
+| Other fields | `model_family`, `region` and the provider overrides apply to every model the pattern matches. |
+| Allow list | A pattern alias does not allow a model by itself. The key's `models` list must also admit the requested name, with `*` or a matching `regex:` entry. |
+| Block list | `blacklisted_models` is checked against the requested name, never the upstream ID. Block `claude-opus-5`, not `global.anthropic.claude-opus-5`. |
+| Model listing | `/v1/models` does not list the names a pattern could match. See [Pattern aliases and model listing](#pattern-aliases-and-model-listing). |
+
+To pin one model to a different target, add an exact row next to the pattern. With `"claude-opus-4-8": "us.anthropic.claude-opus-4-8"` in the same map, that one name uses the `us.` profile and every other Claude model still follows the pattern.
+
+Bifrost rejects a pattern that does not compile, an empty pattern, `regex:*`, and a template that references a capture group the pattern does not define. Watch for `$1x`. Go reads it as a group named `1x`, so write `${1}x`.
+
+#### Pattern aliases and model listing
+
+`/v1/models` lists what the provider returns, filtered by the key's `models` list. Bifrost cannot enumerate the names a pattern could match, so a pattern alias adds nothing to the list and does not rename the entries the provider returns.
+
+For the Bedrock key above, that has a side effect. Bedrock returns `anthropic.claude-opus-5`, and `regex:claude-.*` has to match the whole name, so the key lists no Claude models even though a request for `claude-opus-5` works. What you see depends on the `models` list:
+
+| `models` on the key | Claude entries in `/v1/models` | A request for `anthropic.claude-opus-5` |
+| - | - | - |
+| `["regex:claude-.*"]` | None | Refused, the key does not allow that name |
+| `["*"]` | `anthropic.claude-opus-5` | Sent upstream unchanged, because `(claude-.*)` does not match it |
+| `["claude-opus-5"]` | `claude-opus-5` | Refused, the key does not allow that name |
+
+If clients pick model names from `/v1/models`, make the vendor prefix optional in both the allow list and the pattern:
+
+```json theme={null}
+{
+  "models": ["regex:(?:anthropic\\.)?claude-.*"],
+  "aliases": {
+    "regex:(?:anthropic\\.)?(claude-.*)": { "model_id": "global.anthropic.$1" }
+  }
+}
+```
+
+The key then lists `anthropic.claude-opus-5`. Both `claude-opus-5` and `anthropic.claude-opus-5` go to Bedrock as `global.anthropic.claude-opus-5`.
+
+### Tracking in responses
+
+Every response includes a `routing_info` block in `extra_fields` describing the routing decisions Bifrost made:
+
+```json theme={null}
+{
+  "extra_fields": {
+    "routing_info": {
+      "provider": "openai",
+      "model": "best-model",
+      "key": "production-key",
+      "resolved_key_alias": {
+        "model_id": "gpt-4o-2024-11-20",
+        "model_name": "gpt-4o"
+      },
+      "requested_provider": "openai",
+      "requested_model": "best-model"
+    }
+  }
+}
+```
+
+| Field | Description |
+| - | - |
+| `routing_info.provider` | Provider that handled the request |
+| `routing_info.model` | Model name this attempt was routed to, after any routing rule rewrite (the LHS of the alias map when an alias matched) |
+| `routing_info.key` | Human-friendly name of the key used |
+| `routing_info.resolved_key_alias` | Present only when an alias matched. Carries the wire `model_id`, the canonical `model_name` (if set), and the resolved `model_family` (if set). |
+| `routing_info.is_fallback` | `true` when the request was served by a fallback attempt rather than the primary |
+| `routing_info.primary_provider` / `routing_info.primary_model` | Populated on fallback attempts with the primary attempt's provider/model |
+| `routing_info.requested_provider` / `routing_info.requested_model` | What the caller sent, before routing rules, load balancing or session routing rewrote it. `requested_provider` is omitted when the caller sent a bare model. |
+
+Each field is also sent as a response header, so SDK routes whose body has no `extra_fields` can read it: `x-bifrost-routing-info-provider`, `x-bifrost-routing-info-model`, `x-bifrost-routing-info-requested-model`, and so on; see [Response Headers](response-headers.md).
+
+When no alias matches, `resolved_key_alias` is omitted and `model` carries the wire identifier directly.
+
+> [!NOTE]
+>
+> `extra_fields.provider`, `extra_fields.original_model_requested`, and `extra_fields.resolved_model_used` are deprecated but still populated for backward compatibility. New consumers should read from `routing_info`. Despite its name, `original_model_requested` is the model after routing rules ran; the model the caller sent is `routing_info.requested_model`.
+
+***
+
+## Dynamic Aliasing
+
+Dynamic aliasing uses [Routing Rules](https://docs.getbifrost.ai/providers/routing-rules.md) to rewrite the model at request time based on a CEL expression. Unlike static aliases (which are fixed to a key), dynamic aliases fire conditionally and are scoped - so the same model name can resolve differently depending on who is making the request.
+
+### How scopes make it dynamic
+
+Routing rules are organized into four scopes, evaluated in priority order:
+
+```
+Virtual Key scope  →  Team scope  →  Customer scope  →  Global scope
+```
+
+This means you can configure aliasing at any level of your org hierarchy. For example:
+
+* **Global scope** aliases `"best-model"` → `"gpt-4o-mini"` (cost-effective default for everyone)
+* **Team scope** for the AI team overrides `"best-model"` → `"claude-3-5-sonnet-20241022"` (more capable)
+* **Virtual Key scope** for a specific VK overrides `"best-model"` → `"o1"` (highest capability, specific use case)
+
+Each requester gets the right model behind the same name, with zero changes to the application.
+
+### Example: alias based on request type
+
+```json theme={null}
+{
+  "name": "route-embeddings-to-fast-model",
+  "cel_expression": "request_type == 'embedding' && model == 'embedder'",
+  "targets": [
+    { "model": "text-embedding-3-small", "weight": 1.0 }
+  ],
+  "scope": "global"
+}
+```
+
+Any request with `model: "embedder"` that is an embedding request gets routed to `"text-embedding-3-small"`.
+
+### Example: alias with provider switch
+
+```json theme={null}
+{
+  "name": "premium-tier-routing",
+  "cel_expression": "headers['x-tier'] == 'premium'",
+  "targets": [
+    { "provider": "anthropic", "model": "claude-3-5-sonnet-20241022", "weight": 1.0 }
+  ],
+  "scope": "global"
+}
+```
+
+Premium-tier requests get routed to Anthropic's Sonnet regardless of what model the client sent.
+
+### Multi-step rewrites with chaining
+
+Setting `chain_rule: true` on a rule causes Bifrost to re-evaluate the full scope chain with the new provider/model as the new context. This lets you build layered alias resolution where a global rule establishes provider intent and a VK-scoped rule applies the final key selection.
+
+**Scenario:** All clients send `model: "best-model"`. Premium VKs should get `gpt-5` via a high-tier key; standard VKs should get `gpt-4.1` via a lower-tier key.
+
+**Rule 1 - Global scope (`chain_rule: true`):**
+
+```json theme={null}
+{
+  "name": "resolve-best-model-provider",
+  "cel_expression": "model == 'best-model'",
+  "targets": [
+    { "provider": "openai", "model": "best-model", "weight": 1.0 }
+  ],
+  "scope": "global",
+  "chain_rule": true
+}
+```
+
+This establishes that `best-model` resolves to OpenAI and re-evaluates the scope chain with `provider="openai", model="best-model"`.
+
+**Rule 2a - VK scope on `premium-vk` (`chain_rule: false`):**
+
+```json theme={null}
+{
+  "name": "premium-model-selection",
+  "cel_expression": "provider == 'openai' && model == 'best-model'",
+  "targets": [
+    { "provider": "openai", "model": "gpt-5", "weight": 1.0 }
+  ],
+  "scope": "virtual_key",
+  "scope_id": "premium-vk"
+}
+```
+
+**Rule 2b - VK scope on `standard-vk` (`chain_rule: false`):**
+
+```json theme={null}
+{
+  "name": "standard-model-selection",
+  "cel_expression": "provider == 'openai' && model == 'best-model'",
+  "targets": [
+    { "provider": "openai", "model": "gpt-4.1", "weight": 1.0 }
+  ],
+  "scope": "virtual_key",
+  "scope_id": "standard-vk"
+}
+```
+
+**What happens for a `premium-vk` request:**
+
+```
+model="best-model" via premium-vk
+  ↓ Rule 1 (global, chain_rule: true)
+provider="openai", model="best-model" - re-evaluate scope chain
+  ↓ Rule 2a (premium-vk scope, chain_rule: false)
+provider="openai", model="gpt-5" - done
+OpenAI receives model="gpt-5"
+```
+
+**What happens for a `standard-vk` request:**
+
+```
+model="best-model" via standard-vk
+  ↓ Rule 1 (global, chain_rule: true)
+provider="openai", model="best-model" - re-evaluate scope chain
+  ↓ Rule 2b (standard-vk scope, chain_rule: false)
+provider="openai", model="gpt-4.1" - done
+OpenAI receives model="gpt-4.1"
+```
+
+Each step in the chain can change provider, model, or both. Cycle detection prevents infinite loops.
+
+See the [Routing Rules](https://docs.getbifrost.ai/providers/routing-rules.md) documentation for the full CEL expression reference, priority configuration, and chaining details.
+
+***
+
+## Advanced: Combining Both Layers
+
+Static and dynamic aliasing compose naturally - routing rules fire first (at the HTTP layer), then key-level aliases resolve second (inside the inference worker, after key selection). This lets you separate concerns across two distinct layers:
+
+* **Routing rules** decide *which provider* and *which key tier* to use, based on who is making the request
+* **Key aliases** handle *the final model identifier* forwarded to the provider
+
+### Example
+
+**Setup:** Two OpenAI keys with different tiers, each with their own `best-model` alias:
+
+```json theme={null}
+{
+  "providers": {
+    "openai": {
+      "keys": [
+        {
+          "id": "high-tier-key",
+          "value": "env.OPENAI_HIGH_TIER_KEY",
+          "models": ["*"],
+          "aliases": { "best-model": "gpt-5" }
+        },
+        {
+          "id": "low-tier-key",
+          "value": "env.OPENAI_LOW_TIER_KEY",
+          "models": ["*"],
+          "aliases": { "best-model": "gpt-4o" }
+        }
+      ]
+    },
+    "anthropic": {
+      "keys": [
+        {
+          "id": "anthropic-key",
+          "value": "env.ANTHROPIC_KEY",
+          "models": ["*"],
+          "aliases": { "best-model": "claude-3-5-sonnet-20241022" }
+        }
+      ]
+    }
+  }
+}
+```
+
+**Routing rules:** Two team-scoped rules handle provider selection, and two VK-scoped rules handle key tier selection.
+
+```json theme={null}
+[
+  {
+    "name": "tech-team-provider",
+    "cel_expression": "model == 'best-model'",
+    "targets": [{ "provider": "openai", "model": "best-model", "weight": 1.0 }],
+    "scope": "team",
+    "scope_id": "tech-team",
+    "chain_rule": true
+  },
+  {
+    "name": "ml-team-provider",
+    "cel_expression": "model == 'best-model'",
+    "targets": [{ "provider": "anthropic", "model": "best-model", "weight": 1.0 }],
+    "scope": "team",
+    "scope_id": "ml-team",
+    "chain_rule": true
+  },
+  {
+    "name": "premium-vk-key-selection",
+    "cel_expression": "provider == 'openai' && model == 'best-model'",
+    "targets": [{ "provider": "openai", "model": "best-model", "key_id": "high-tier-key", "weight": 1.0 }],
+    "scope": "virtual_key",
+    "scope_id": "premium-vk"
+  },
+  {
+    "name": "standard-vk-key-selection",
+    "cel_expression": "provider == 'openai' && model == 'best-model'",
+    "targets": [{ "provider": "openai", "model": "best-model", "key_id": "low-tier-key", "weight": 1.0 }],
+    "scope": "virtual_key",
+    "scope_id": "standard-vk"
+  }
+]
+```
+
+**Resolution paths:**
+
+```
+tech-team + premium-vk → model="best-model"
+  ↓ Team rule: provider="openai", model="best-model" (chain)
+  ↓ VK rule: key=high-tier-key
+  ↓ Alias: "best-model" → "gpt-5"
+  → OpenAI receives model="gpt-5"
+
+tech-team + standard-vk → model="best-model"
+  ↓ Team rule: provider="openai", model="best-model" (chain)
+  ↓ VK rule: key=low-tier-key
+  ↓ Alias: "best-model" → "gpt-4o"
+  → OpenAI receives model="gpt-4o"
+
+ml-team → model="best-model"
+  ↓ Team rule: provider="anthropic", model="best-model" (chain)
+  ↓ No VK rule matches anthropic - chain terminates
+  ↓ Alias: "best-model" → "claude-3-5-sonnet-20241022"
+  → Anthropic receives model="claude-3-5-sonnet-20241022"
+```
+
+**Response `extra_fields.routing_info` for tech-team + premium-vk:**
+
+```json theme={null}
+{
+  "routing_info": {
+    "provider": "openai",
+    "model": "best-model",
+    "key": "high-tier-key",
+    "resolved_key_alias": {
+      "model_id": "gpt-5"
+    },
+    "requested_model": "best-model"
+  }
+}
+```
+
+`routing_info.model` is the model after any routing rule rewrites, and `routing_info.requested_model` is what the client sent before them. `routing_info.resolved_key_alias.model_id` is the final identifier that reached the provider API - after both routing and key-level alias resolution. When no key-level alias matches, `resolved_key_alias` is omitted and the wire model equals `routing_info.model`.
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

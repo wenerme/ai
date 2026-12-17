@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.bigmodel.cn/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 速率限制
 
 为保障平台服务稳定性、模型资源的公平使用，以及整体服务质量，智谱开放平台对 API 调用实施 **速率限制（Rate Limits）机制**。下面对速率限制的触发场景、常见错误码及应对方式进行详细说明。

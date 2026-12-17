@@ -32,7 +32,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "常见的十字花科植物有哪些？",
       "thinking":{"type": "enabled"},
       "stream": true
@@ -43,10 +43,10 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
 
 ```
 event: response.created
-data: {"type":"response.created","response":{"created_at":1764229579,"id":"resp_021764229578658fe9a0f6cb2cc6c828e7a59adbdb971872aee70","max_output_tokens":32768,"model":"doubao-seed-2-1-pro-260915","object":"response","thinking":{"type":"enabled"},"service_tier":"default","caching":{"type":"disabled"},"store":true,"expire_at":1764488778},"sequence_number":0}
+data: {"type":"response.created","response":{"created_at":1764229579,"id":"resp_021764229578658fe9a0f6cb2cc6c828e7a59adbdb971872aee70","max_output_tokens":32768,"model":"doubao-seed-2-2-turbo-261215","object":"response","thinking":{"type":"enabled"},"service_tier":"default","caching":{"type":"disabled"},"store":true,"expire_at":1764488778},"sequence_number":0}
 
 event: response.in_progress
-data: {"type":"response.in_progress","response":{"created_at":1764229579,"id":"resp_021764229578658fe9a0f6cb2cc6c828e7a59adbdb971872aee70","max_output_tokens":32768,"model":"doubao-seed-2-1-pro-260915","object":"response","thinking":{"type":"enabled"},"service_tier":"default","caching":{"type":"disabled"},"store":true,"expire_at":1764488778},"sequence_number":1}
+data: {"type":"response.in_progress","response":{"created_at":1764229579,"id":"resp_021764229578658fe9a0f6cb2cc6c828e7a59adbdb971872aee70","max_output_tokens":32768,"model":"doubao-seed-2-2-turbo-261215","object":"response","thinking":{"type":"enabled"},"service_tier":"default","caching":{"type":"disabled"},"store":true,"expire_at":1764488778},"sequence_number":1}
 
 event: response.output_item.added
 data: {"type":"response.output_item.added","output_index":0,"item":{"id":"rs_02176422957963700000000000000000000ffffac15dd335c9c43","type":"reasoning","status":"in_progress"},"sequence_number":2}
@@ -86,7 +86,7 @@ client = Ark(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="常见的十字花科植物有哪些？",
     thinking={"type": "enabled"},
     stream=True
@@ -150,7 +150,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponsesStream(ctx, &responses.ResponsesRequest{
-        Model:    "doubao-seed-2-1-pro-260915",
+        Model:    "doubao-seed-2-2-turbo-261215",
         Input:    responses.NewStringResponsesInput("常见的十字花科植物有哪些？"),
 
         Thinking: responses.NewOptThinking(responses.Thinking{Type: responses.NewOptThinkingMode(responses.ThinkingModeEnabled)}),
@@ -218,7 +218,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .stream(true)
                 .input(ResponsesInput.ofString("常见的十字花科植物有哪些？"))
 
@@ -285,7 +285,7 @@ client = OpenAI(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="常见的十字花科植物有哪些？",
     stream=True,
     extra_body={
@@ -333,23 +333,27 @@ Response Completed. Usage = {"input_tokens":42,"input_tokens_details":{"cached_t
 * `disabled`：强制关闭深度思考能力。
 
 支持 Responses API 中 **thinking** 字段来控制深度思考的模型如下：
-* doubao-seed-evolving：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-1-pro-260915：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-1-lite-260915：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-1-pro-260628：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-1-turbo-260628：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-0-lite-260428：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-0-mini-260428：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-2-0-pro-260215：支持 `enabled`（默认）、`disabled`。
-* glm-5-4-261123：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
-* glm-5-3-flash-260828：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
-* glm-5-2-260617：支持 `enabled`（默认）、`disabled`。
-* doubao-seed-character-260628：支持 `enabled`（默认）、`disabled`。
-* deepseek-v4-1-flash-261017：支持 `enabled`（默认）、`disabled`。
-* deepseek-v4-1-flash-260910：支持 `enabled`（默认）、`disabled`。
-* deepseek-v4-1-flash-economy-261017：支持 `enabled`（默认）、`disabled`。
-* deepseek-v4-pro-ga-260813：支持 `enabled`（默认）、`disabled`。
-* deepseek-v4-flash-ga-260731：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-evolving：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-2-turbo-261215：支持 `enabled`（默认）、`disabled`。
+- coze-2-2-turbo-261215：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-1-pro-260915：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-1-lite-260915：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-1-pro-260628：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-1-turbo-260628：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-0-lite-260428：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-0-mini-260428：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-2-0-pro-260215：支持 `enabled`（默认）、`disabled`。
+- glm-5-4-261123：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
+- glm-5-3-flash-260828：支持 `enabled`（默认）。(**始终启用思考，不再支持禁用思考。**)
+- glm-5-2-260617：支持 `enabled`（默认）、`disabled`。
+- doubao-seed-character-260628：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-1-flash-261017：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-1-flash-260910：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-1-flash-economy-261017：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-1-flash-261214：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-1-flash-economy-261214：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-pro-ga-260813：支持 `enabled`（默认）、`disabled`。
+- deepseek-v4-flash-ga-260731：支持 `enabled`（默认）、`disabled`。
 
 **选项：Curl**
 
@@ -358,7 +362,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "推理模型与非推理模型区别。",
       "thinking":{"type": "enabled"}
   }'
@@ -380,7 +384,7 @@ client = Ark(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="推理模型与非推理模型区别。",
     thinking={"type": "enabled"},
 )
@@ -411,7 +415,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:    "doubao-seed-2-1-pro-260915",
+        Model:    "doubao-seed-2-2-turbo-261215",
         Input:    responses.NewStringResponsesInput("推理模型与非推理模型区别。"),
         Thinking: responses.NewOptThinking(responses.Thinking{Type: responses.NewOptThinkingMode(responses.ThinkingModeEnabled)}),
     })
@@ -438,7 +442,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("推理模型与非推理模型区别。"))
 
                 .thinking(Thinking.builder().type(ThinkingMode.ENABLED).build())
@@ -466,7 +470,7 @@ client = OpenAI(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="推理模型与非推理模型区别。",
     extra_body={
         "thinking": {"type": "enabled"},
@@ -483,6 +487,8 @@ print(response)
 ### 支持模型
 
 * doubao-seed-evolving
+* doubao-seed-2-2-turbo-261215
+* coze-2-2-turbo-261215
 * doubao-seed-2-1-pro-260915
 * doubao-seed-2-1-lite-260915
 * doubao-seed-2-1-pro-260628
@@ -522,12 +528,14 @@ print(response)
 * `xhigh`：更高强度思考。
 * `max`：最高强度思考，适配高难度推理任务。
 
-下表展示支持调节思考长度的模型，以及各模型对 **reasoning.effort** 的支持取值、默认取值与兼容映射规则。所有支持该字段的模型均接受全部 7 档取值，部分取值将按表中规则自动映射至等效档位。
+下表列出支持调节思考长度的模型及其默认取值和兼容映射规则。部分传入值会根据模型映射到对应的思考档位。
 
 | 支持模型 | 默认取值 | 兼容映射 |
 | --- | --- | --- |
 |* `doubao-seed-evolving` | `high` |* 传入 `minimal`：将关闭思考 | \
-|* `doubao-seed-2-1-pro-260915` | |* 传入 `none`：将映射为 `minimal` | \
+|* `doubao-seed-2-2-turbo-261215` | |* 传入 `medium`：将映射为 `high` | \
+|* `coze-2-2-turbo-261215` | |* 传入 `xhigh`：将映射为 `max` |
+|* `doubao-seed-2-1-pro-260915` | `high` |* 传入 `minimal`：将关闭思考 | \
 |* `doubao-seed-2-1-lite-260915` | |* 传入 `none`：将映射为 `minimal` | \
 |* `doubao-seed-2-1-pro-260628` | |* 传入 `xhigh` / `max`：将映射为 `high` | \
 |* `doubao-seed-2-1-turbo-260628` | | |
@@ -543,7 +551,9 @@ print(response)
 | | |* 传入 `xhigh`：将映射为 `max` |
 |* `deepseek-v4-1-flash-261017` | `high` |* 传入 `none`：将关闭思考 | \
 |* `deepseek-v4-1-flash-260910` | |* 传入 `minimal`：将映射为 `low` | \
-|* `deepseek-v4-1-flash-economy-261017` | |* 传入 `medium` / `xhigh`：将映射为 `high` |
+|* `deepseek-v4-1-flash-economy-261017` | |* 传入 `medium` / `xhigh`：将映射为 `high` | \
+|* `deepseek-v4-1-flash-261214` | | | \
+|* `deepseek-v4-1-flash-economy-261214` | | |
 |* `kimi-k3-1-pro-261024` | `max` | | \
 | > 始终开启思考，不使用 **thinking** 参数。 | |* 传入 `low` / `medium`：将映射为 `low` | \
 | | |* 传入 `high`：将映射为 `high` | \
@@ -564,7 +574,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": [
         {
             "role": "user",
@@ -600,7 +610,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "user",
@@ -662,7 +672,7 @@ func main() {
     }
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{inputMessage}),
         Thinking:  responses.NewOptThinking(responses.Thinking{Type: responses.NewOptThinkingMode(responses.ThinkingModeEnabled)}),
         Reasoning: responses.NewOptReasoning(responses.Reasoning{Effort: responses.NewOptReasoningEffort(responses.ReasoningEffortLow)}),
@@ -690,7 +700,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/ark_demo_img_1.png").build(), ContentItemText.builder().text("你看见了什么？").build()))
                         ).build())))
@@ -720,7 +730,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
         {
             "role": "user",
@@ -759,7 +769,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-      "model": "doubao-seed-2-1-pro-260915",
+      "model": "doubao-seed-2-2-turbo-261215",
       "input": "推理模型与非推理模型区别。",
       "max_output_tokens": 1024
   }'
@@ -781,7 +791,7 @@ client = Ark(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="推理模型与非推理模型区别。",
     max_output_tokens=1024
 )
@@ -812,7 +822,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:    "doubao-seed-2-1-pro-260915",
+        Model:    "doubao-seed-2-2-turbo-261215",
         Input:    responses.NewStringResponsesInput("推理模型与非推理模型区别。"),
         MaxOutputTokens: responses.NewOptInt64(int64(1024)),
     })
@@ -839,7 +849,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("推理模型与非推理模型区别。"))
 
                 .maxOutputTokens(1024L)
@@ -867,7 +877,7 @@ client = OpenAI(
 
 # Create a request
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="推理模型与非推理模型区别。",
     max_output_tokens=1024
 )

@@ -22,7 +22,7 @@ allow defining schemas using
 [Zod](https://zod.dev/) (JavaScript).
 
 > **Note:**
-> 
+>
 >  If you need yes/no probabilities, single-select
 > choices, or rubric scores with calibrated confidence and zero output tokens, use
 > the [Gemini Decision 2](/docs/models/gemini-decision-2) model with the
@@ -1527,7 +1527,7 @@ if (response.InteractionSSEStreamEvent != null)
 ## Structured outputs with tools {#tools}
 
 > **Note:**
-> 
+>
 > Preview: This feature is available only to Gemini 4 and Gemini 3 series models,
 > such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, and `gemini-3.8-flash`.
 
@@ -1974,4 +1974,3 @@ factor of your schema. You can simplify complex schemas in several ways:
   state space. Use concise property names, remove unused fields, and either
   include bounds in your prompt (for example, with a Pydantic schema) as a
   softer restriction or validate bounds in your application code.
-

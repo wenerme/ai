@@ -13,6 +13,7 @@ Use the [local index](references/index.md) for the mirrored routes and [the full
 |---|---|
 | Setup, endpoints and authentication | [Quickstart](references/quick-start-code.md) · [Authentication](references/base-url-and-authentication.md) |
 | Model IDs and pricing | [Models](references/model-list.md) · [Pricing](references/model-pricing.md) |
+| Seedance and Seedream | [Seedance 2.5](references/seedance-2-5.md) · [Seedream 5.5](references/seedream-5-5.md) · [Image API](references/image-generation-api.md) · [Video submission and status](references/create-video-generation-task-api.md) / [query](references/get-video-generation-task-api.md) |
 | Text protocols | [Chat Completions](references/chat-api.md) · [Responses](references/create-model-responses-api.md) · [Messages](references/messages-api.md) |
 | Tools, cache and reasoning | [Responses tool use](references/responses-api-tool-calling.md) · [Context caching](references/context-cache.md) · [Thinking](references/deep-thinking.md) |
 | Errors | [Error codes](references/error-codes.md) |

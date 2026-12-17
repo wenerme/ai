@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 推理强度
 
 > 使用 `reasoning_effort` 在 `low`、`high` 和 `max` 之间调节 Kimi K3.1 Pro 的推理深度、延迟与 token 消耗。

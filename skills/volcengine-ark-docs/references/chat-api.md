@@ -1,4 +1,4 @@
-# 对话(Chat) API
+# Chat Completions
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
@@ -93,7 +93,7 @@
 * 生效优先级：高于 **detail** 字段，即同时配置 **detail** 与 **image_pixel_limit** 字段时，生效 **image_pixel_limit** 字段配置。
 * 默认生效规则：若未设置**image_pixel_limit**，则使用 **detail** 配置的值对应的 **min_pixels** / **max_pixels** 值。
 
-> **注意**
+> **说明**
 >
 > 图片像素范围需在 [196, 36,000,000]，否则会直接报错。
 
@@ -180,7 +180,7 @@
 
 音频模态的内容。 音频输入支持**file_id、url、data**三个字段，需三选一传入。具体使用请参见 [音频理解](https://ark.volcengine.com/docs/audio-understanding)
 
-> **注意**
+> **说明**
 >
 > * 文件大小不超过 25 MB。
 > * 单次请求音频总时长不超过 120 分钟，仅统计纯音频时长，视频内嵌音频不计入统计。
@@ -369,7 +369,7 @@
 * 生效优先级：高于 **detail** 字段，即同时配置 **detail** 与 **image_pixel_limit** 字段时，生效 **image_pixel_limit** 字段配置。
 * 默认生效规则：若未设置**image_pixel_limit**，则使用 **detail** 配置的值对应的 **min_pixels** / **max_pixels** 值。
 
-> **注意**
+> **说明**
 >
 > 图片像素范围需在 [196, 36,000,000]，否则会直接报错。
 
@@ -456,7 +456,7 @@
 
 音频模态的内容。 音频输入支持**file_id、url、data**三个字段，需三选一传入。具体使用请参见 [音频理解](https://ark.volcengine.com/docs/audio-understanding)
 
-> **注意**
+> **说明**
 >
 > * 文件大小不超过 25 MB。
 > * 单次请求音频总时长不超过 120 分钟，仅统计纯音频时长，视频内嵌音频不计入统计。
@@ -591,7 +591,7 @@
 * [关键规则](https://ark.volcengine.com/docs/agent-model-invocation-practice#key-rules)
 * [回传思考内容加密块使用示例](https://ark.volcengine.com/docs/agent-model-invocation-practice#encrypted-thinking-block-examples)
 
-> **注意**
+> **说明**
 >
 > * 回传 `encrypted_content` 内容需有效，篡改或无法还原时返回错误：`Invalid signature`。
 > * `encrypted_content` 优先级高于 `reasoning_content`，回传 `encrypted_content` 时，将忽略 `reasoning_content` 内容。
@@ -738,7 +738,7 @@
 * 生效优先级：高于 **detail** 字段，即同时配置 **detail** 与 **image_pixel_limit** 字段时，生效 **image_pixel_limit** 字段配置。
 * 默认生效规则：若未设置**image_pixel_limit**，则使用 **detail** 配置的值对应的 **min_pixels** / **max_pixels** 值。
 
-> **注意**
+> **说明**
 >
 > 图片像素范围需在 [196, 36,000,000]，否则会直接报错。
 
@@ -825,7 +825,7 @@
 
 音频模态的内容。 音频输入支持**file_id、url、data**三个字段，需三选一传入。具体使用请参见 [音频理解](https://ark.volcengine.com/docs/audio-understanding)
 
-> **注意**
+> **说明**
 >
 > * 文件大小不超过 25 MB。
 > * 单次请求音频总时长不超过 120 分钟，仅统计纯音频时长，视频内嵌音频不计入统计。
@@ -945,7 +945,7 @@
 
 如值为正，根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。
 
-> **注意**
+> **说明**
 >
 > * Doubao-Seed-2.0 及后续系列、DeepSeek-V4.1-Flash、GLM-5.4 都不支持该参数。
 > * DeepSeek-V4-Pro、DeepSeek-V4-Flash 在思考模式下也不支持该参数。
@@ -965,7 +965,7 @@
 
 示例：`{"<Token_ID>": -100}`。该参数的实际效果可能因模型而异。
 
-> **注意**
+> **说明**
 >
 > 带深度思考能力模型不支持该参数，即 [模型列表](https://ark.volcengine.com/docs/model-list#text-and-code)中能力标签含"深度思考"的模型。
 
@@ -978,9 +978,9 @@
 * `false`：不返回对数概率信息。
 * `true`：返回消息内容中每个输出 token 的对数概率。
 
-> **注意**
+> **说明**
 >
-> [深度思考能力模型](https://ark.volcengine.com/docs/model-list)不支持该参数。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731` 支持该参数。
+> [深度思考能力模型](https://ark.volcengine.com/docs/model-list)不支持该参数。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731` 支持该参数。
 
 **max_completion_tokens** `integer` | 最大输出长度
 
@@ -990,9 +990,10 @@
 
 不可与 `max_tokens` 参数同时设置。
 
-> **注意**
+> **说明**
 >
-> `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_completion_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
 
 **取值范围**：`[1, 65536]`
 
@@ -1002,7 +1003,8 @@
 
 > **说明**
 >
-> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`：`max_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 131072（128K）。
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`：`max_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 131072（128K）。
 > * 除上述模型的其他模型：`max_tokens` 控制模型回答长度，不包含思维链内容，模型回答 = 模型输出 - 模型思维链（如有）
 > * 输出 token 的总长度还受模型的上下文长度限制。
 
@@ -1017,7 +1019,7 @@
 
 如果值为正，会根据新 token 到目前为止是否出现在文本中对其进行惩罚，从而增加模型谈论新主题的可能性。
 
-> **注意**
+> **说明**
 >
 > * Doubao-Seed-2.0 及后续系列、DeepSeek-V4.1-Flash、GLM-5.4 都不支持该参数。
 > * DeepSeek-V4-Pro、DeepSeek-V4-Flash 在思考模式下也不支持该参数。
@@ -1047,8 +1049,9 @@
 * `high`：深度分析，处理复杂问题。
 * `xhigh`：更高程度思考。
 * `max`：最高程度思考，适配高难度推理任务。
+* `ultra`：映射为模型支持的最高思考档位。
 
-> **注意：说明**
+> **说明**
 >
 > 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
 
@@ -1056,7 +1059,7 @@
 
 指定模型回答格式。默认值：`{"type": "text"}`
 
-> **注意**
+> **说明**
 >
 > * 支持该参数的模型请参见 [文档](https://ark.volcengine.com/docs/structured-output-beta#3aae5325)。
 > * 该能力尚在 beta 阶段，请谨慎在生产环境使用。
@@ -1118,10 +1121,14 @@ JSON Schema 的名称，用于标识本次响应格式
 模型遇到 `stop` 字段指定的字符串时将停止继续生成，该字符串本身不会输出。
 
 * 默认最多支持 `4` 个停止词。
+* `doubao-seed-2-2-turbo-261215` 和 `coze-2-2-turbo-261215` 最多支持 `64` 个停止词。
 * DeepSeek-V4 系列模型最多支持 `16` 个停止词。
 * Kimi 系列模型最多支持 `5` 个停止词。
-* DeepSeek-V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop` 参数。
-* 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop` 参数。
+
+> **说明**
+>
+> * DeepSeek-V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop` 参数。
+> * 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop` 参数。
 
 示例：`["你好", "天气"]`。
 
@@ -1156,7 +1163,7 @@ JSON Schema 的名称，用于标识本次响应格式
 
 > **说明**
 >
-> `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017` 模型不支持通过该参数控制用量信息的返回方式。上述模型默认在带有 `finish_reason` 的 chunk 中返回本次请求的 `usage` 信息，不额外返回独立的用量信息 chunk。
+> `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型不支持通过该参数控制用量信息的返回方式。上述模型默认在带有 `finish_reason` 的 chunk 中返回本次请求的 `usage` 信息，不额外返回独立的用量信息 chunk。
 
 **temperature** `number` `默认值 1.0` | 采样温度
 
@@ -1166,9 +1173,9 @@ JSON Schema 的名称，用于标识本次响应格式
 
 通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。
 
-> **注意**
+> **说明**
 >
-> * `doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
 > * `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
 > * `DeepSeek-V4.1-Flash` 系列模型在思考模式下，**temperature** 参数不生效。
 
@@ -1178,7 +1185,7 @@ JSON Schema 的名称，用于标识本次响应格式
 
 控制模型是否开启深度思考模式。
 
-> **注意**
+> **说明**
 >
 > 不同模型是否支持以及默认取值不同，详情请查询 [文档](https://ark.volcengine.com/docs/deep-thinking#14b5c6db)。
 
@@ -1287,10 +1294,10 @@ JSON Schema 的名称，用于标识本次响应格式
 
 指定每个输出 token 位置最有可能返回的 token 数量，每个 token 都有关联的对数概率。
 
-> **注意**
+> **说明**
 >
 > * 仅当 `logprobs=true` 时可以设置本参数。
-> * [深度思考能力模型](https://ark.volcengine.com/docs/model-list)不支持该参数。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731` 支持该参数。
+> * [深度思考能力模型](https://ark.volcengine.com/docs/model-list)不支持该参数。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731` 支持该参数。
 
 **取值范围**：`[0, 20]`
 
@@ -1302,12 +1309,12 @@ JSON Schema 的名称，用于标识本次响应格式
 
 通常建议仅调整 `temperature` 或 `top_p` 其中之一，不建议两者都修改。
 
-> **注意**
+> **说明**
 >
-> * `doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
 > * `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。
 > * `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 `0.95`。
-> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型 top_p 参数取值规则如下：
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型 top_p 参数取值规则如下：
 >   * 思考模式：参数生效。不传该参数时，使用 tool 时默认值为 0.95，其他情况默认值为 1。
 >     * 传入值 < 0.95：系统自动提升至 0.95。
 >     * 传入值 ≥ 0.95：按实际传入值使用。
@@ -1584,7 +1591,7 @@ URL 引用详情。
 * `severe_violation`：模型输出文字涉及严重违规。
 * `violence`：模型输出文字涉及激进行为。
 
-> **说明：注意**
+> **说明**
 >
 > 注意：当前只有 [视觉理解模型](https://ark.volcengine.com/docs/image-understanding#f8d6cc48)支持返回该字段，且只有在方舟控制台 [接入点配置页面](https://ark.volcengine.com/region:cn-beijing/endpoint/create?customModelId=) 或者 CreateEndpoint 接口中，将内容护栏方案（ModerationStrategy）设置为基础方案（Basic）时，才会返回风险分类标签。
 
@@ -1749,7 +1756,7 @@ URL 引用详情。
 
 自 `doubao-seed-2-0-lite-260428` 版本起，返回思考内容摘要。
 
-> **注意**
+> **说明**
 >
 > 针对长文本生成、深度推理等耗时场景，建议适当调大首 Token 超时时间（TTFT）与逐 Token 生成超时时间（TPOT），避免请求因超时而中断。
 
@@ -1890,7 +1897,7 @@ message 列表中每个 content 元素中的 token 对数概率信息
 * `severe_violation`：模型输出文字涉及严重违规。
 * `violence`：模型输出文字涉及激进行为。
 
-> **说明：注意**
+> **说明**
 >
 > 注意：当前只有 [视觉理解模型](https://ark.volcengine.com/docs/image-understanding#f8d6cc48)支持返回该字段，且只有在方舟控制台 [接入点配置页面](https://ark.volcengine.com/region:cn-beijing/endpoint/create?customModelId=) 或者 CreateEndpoint 接口中，将内容护栏方案（ModerationStrategy）设置为基础方案（Basic）时，才会返回风险分类标签。
 
@@ -1946,7 +1953,7 @@ message 列表中每个 content 元素中的 token 对数概率信息
 
 默认行为：
 
-* 部分模型默认在输出结束前返回本次请求的 token 用量信息。适用模型：`doubao-seed-2-1-lite-260915`、`glm-5-4-261123`、`glm-5-3-flash-260828`、`glm-5-2-260617`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017` 默认在带有 `finish_reason` 的 chunk 中返回本次请求的 token 用量信息。
+* 部分模型默认在输出结束前返回本次请求的 token 用量信息。适用模型：`doubao-seed-2-1-lite-260915`、`glm-5-4-261123`、`glm-5-3-flash-260828`、`glm-5-2-260617`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 默认在带有 `finish_reason` 的 chunk 中返回本次请求的 token 用量信息。
 * 其他模型：默认不统计 token 用量信息，返回值为 `null`。如需统计，需设置 `stream_options.include_usage` 为 `true`。
 
 **completion_tokens** `integer` | 输出 Token 数
@@ -2030,7 +2037,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "messages": [
         {
             "role": "system",
@@ -2061,7 +2068,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   ],
   "created": 1742631811,
   "id": "0217426318107460cfa43dc3f3683b1de1c09624ff49085a456ac",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2093,7 +2100,7 @@ client = Ark(
 )
 
 completion = client.chat.completions.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     messages=[
         {"role": "user", "content": "You are a helpful assistant."}
     ]
@@ -2118,7 +2125,7 @@ print(completion.choices[0].message)
   ],
   "created": 1742631811,
   "id": "0217426318107460cfa43dc3f3683b1de1c09624ff49085a456ac",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2159,7 +2166,7 @@ func main() {
     )
     ctx := context.Background()
     req := &chat.ChatCompletionRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             userMessage("You are a helpful assistant."),
         },
@@ -2201,7 +2208,7 @@ func userMessage(content string) chat.ChatCompletionRequestMessage {
   ],
   "created": 1742631811,
   "id": "0217426318107460cfa43dc3f3683b1de1c09624ff49085a456ac",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2274,7 +2281,7 @@ public class Sample {
 
         ChatCompletionRequest req =
                 ChatCompletionRequest.builder()
-                        .model("doubao-seed-2-1-pro-260915")
+                        .model("doubao-seed-2-2-turbo-261215")
                         .messages(messagesForReqList)
                         .build();
 
@@ -2304,7 +2311,7 @@ public class Sample {
   ],
   "created": 1742631811,
   "id": "0217426318107460cfa43dc3f3683b1de1c09624ff49085a456ac",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2343,7 +2350,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
             "role": "user"
         }
     ],
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "stream": true
 }'
 ```
@@ -2351,25 +2358,25 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
 #### Response
 
 ```
-{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
 [DONE]
 ```
@@ -2391,7 +2398,7 @@ client = Ark(
 
 if __name__ == "__main__":
     resp = client.chat.completions.create(
-        model="doubao-seed-2-1-pro-260915",
+        model="doubao-seed-2-2-turbo-261215",
         messages=[{"content":"You are a helpful assistant.","role":"system"},{"content":"hello","role":"user"}],
         stream=True,
     )
@@ -2405,25 +2412,25 @@ if __name__ == "__main__":
 #### Response
 
 ```
-{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
 [DONE]
 ```
@@ -2453,7 +2460,7 @@ func main() {
     )
     ctx := context.Background()
     req := &chat.ChatCompletionRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             systemMessage("You are a helpful assistant."),
             userMessage("hello"),
@@ -2508,25 +2515,25 @@ func userMessage(content string) chat.ChatCompletionRequestMessage {
 #### Response
 
 ```
-{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
 [DONE]
 ```
@@ -2591,7 +2598,7 @@ public class Sample {
 
         ChatCompletionRequest req =
                 ChatCompletionRequest.builder()
-                        .model("doubao-seed-2-1-pro-260915")
+                        .model("doubao-seed-2-2-turbo-261215")
                         .messages(messagesForReqList)
                         .stream(true)
                         .build();
@@ -2614,25 +2621,25 @@ public class Sample {
 #### Response
 
 ```
-{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"Hello","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"!","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" How","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" can","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" I","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" help","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" you","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":" today","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"?","role":"assistant"},"index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
-{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-1-pro-260915","service_tier":"default","object":"chat.completion.chunk","usage":null}
+{"choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":"stop","index":0}],"created":1742632436,"id":"021742632435712396f12d018b5d576a7a55349c2eba0815061fc","model":"doubao-seed-2-2-turbo-261215","service_tier":"default","object":"chat.completion.chunk","usage":null}
 
 [DONE]
 ```
@@ -2651,7 +2658,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "temperature": 0,
     "max_completion_tokens": 320,
     "messages": [
@@ -2690,7 +2697,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   ],
   "created": 1788490760,
   "id": "02178849076046900000****",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2732,7 +2739,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
             "role": "assistant"
         }
     ],
-    "model": "doubao-seed-2-1-pro-260915"
+    "model": "doubao-seed-2-2-turbo-261215"
 }'
 ```
 
@@ -2753,7 +2760,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   ],
   "created": 1742634165,
   "id": "0217426341647344ee2a242cadeb3c7acc981f0bd805884bc65fc",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2787,7 +2794,7 @@ client = Ark(
 
 if __name__ == "__main__":
     resp = client.chat.completions.create(
-        model="doubao-seed-2-1-pro-260915",
+        model="doubao-seed-2-2-turbo-261215",
         messages=[{"content":"你是一个计算器，请计算： 1 + 1","role":"user"},{"content":"=","role":"assistant"}],
     )
     print(resp.choices[0].message.content)
@@ -2809,7 +2816,7 @@ if __name__ == "__main__":
   ],
   "created": 1742634165,
   "id": "0217426341647344ee2a242cadeb3c7acc981f0bd805884bc65fc",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2850,7 +2857,7 @@ func main() {
     )
     ctx := context.Background()
     req := &chat.ChatCompletionRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             userMessage("你是一个计算器，请计算：1 + 1"),
             assistantMessage("="),
@@ -2905,7 +2912,7 @@ func assistantMessage(content string) chat.ChatCompletionRequestMessage {
   ],
   "created": 1742634165,
   "id": "0217426341647344ee2a242cadeb3c7acc981f0bd805884bc65fc",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -2980,7 +2987,7 @@ public class Sample {
 
         ChatCompletionRequest req =
                 ChatCompletionRequest.builder()
-                        .model("doubao-seed-2-1-pro-260915")
+                        .model("doubao-seed-2-2-turbo-261215")
                         .messages(messagesForReqList)
                         .build();
 
@@ -3010,7 +3017,7 @@ public class Sample {
   ],
   "created": 1742634165,
   "id": "0217426341647344ee2a242cadeb3c7acc981f0bd805884bc65fc",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -3039,7 +3046,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d $'{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "messages": [
         {
             "content": [
@@ -3077,7 +3084,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   ],
   "created": 1742636149,
   "id": "0217426361458116592a076493be583bc5e33f80ac2dcf1efc31b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -3112,7 +3119,7 @@ client = Ark(
 
 if __name__ == "__main__":
     resp = client.chat.completions.create(
-        model="doubao-seed-2-1-pro-260915",
+        model="doubao-seed-2-2-turbo-261215",
         messages=[{"content":[{"image_url":{"url":"https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg"},"type":"image_url"},{"text":"图片主要讲了什么?","type":"text"}],"role":"user"}],
     )
     print(resp.choices[0].message.content)
@@ -3134,7 +3141,7 @@ if __name__ == "__main__":
   ],
   "created": 1742636149,
   "id": "0217426361458116592a076493be583bc5e33f80ac2dcf1efc31b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -3175,7 +3182,7 @@ func main() {
     )
     ctx := context.Background()
     req := &chat.ChatCompletionRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             imageMessage(
                 "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg",
@@ -3243,7 +3250,7 @@ func imageMessage(imageURL, prompt string) chat.ChatCompletionRequestMessage {
   ],
   "created": 1742636149,
   "id": "0217426361458116592a076493be583bc5e33f80ac2dcf1efc31b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -3337,7 +3344,7 @@ public class Sample {
 
         ChatCompletionRequest req =
                 ChatCompletionRequest.builder()
-                        .model("doubao-seed-2-1-pro-260915")
+                        .model("doubao-seed-2-2-turbo-261215")
                         .messages(messagesForReqList)
                         .build();
 
@@ -3367,7 +3374,7 @@ public class Sample {
   ],
   "created": 1742636149,
   "id": "0217426361458116592a076493be583bc5e33f80ac2dcf1efc31b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -3396,7 +3403,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "messages": [
         {
             "role": "user",
@@ -3428,7 +3435,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
     ],
     "created": 1769687250,
     "id": "02176968724393181abbd6c16bee1cf75e33ac11302acbd610474",
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "service_tier": "default",
     "object": "chat.completion",
     "usage": {
@@ -3463,7 +3470,7 @@ client = Ark(
 
 completion = client.chat.completions.create(
     # Replace with Model ID .
-    model = "doubao-seed-2-1-pro-260915",
+    model = "doubao-seed-2-2-turbo-261215",
     messages=[
         {
             "role": "user",
@@ -3502,7 +3509,7 @@ print(completion.choices[0])
     ],
     "created": 1769687250,
     "id": "02176968724393181abbd6c16bee1cf75e33ac11302acbd610474",
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "service_tier": "default",
     "object": "chat.completion",
     "usage": {
@@ -3563,7 +3570,7 @@ func main() {
         },
     }
     req := &chat.ChatCompletionRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             userMessage(contentParts),
         },
@@ -3610,7 +3617,7 @@ func userMessage(parts []chat.ChatCompletionContentPart) chat.ChatCompletionRequ
     ],
     "created": 1769687250,
     "id": "02176968724393181abbd6c16bee1cf75e33ac11302acbd610474",
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "service_tier": "default",
     "object": "chat.completion",
     "usage": {
@@ -3679,7 +3686,7 @@ public class VideoSample {
         .build());
 
     ChatCompletionRequest req = ChatCompletionRequest.builder()
-        .model("doubao-seed-2-1-pro-260915") //Replace with Model ID .
+        .model("doubao-seed-2-2-turbo-261215") //Replace with Model ID .
         .messages(messagesForReqList)
         .maxTokens(300)
         .build();
@@ -3711,7 +3718,7 @@ public class VideoSample {
     ],
     "created": 1769687250,
     "id": "02176968724393181abbd6c16bee1cf75e33ac11302acbd610474",
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "service_tier": "default",
     "object": "chat.completion",
     "usage": {
@@ -3740,7 +3747,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -H "Content-Type: application/json"  \
   -H "Authorization: Bearer $ARK_API_KEY"  \
   -d '{
-    "model": "doubao-seed-2-1-lite-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "messages": [
         {
             "role": "user",
@@ -3818,7 +3825,7 @@ client = Ark(
 
 completion = client.chat.completions.create(
     # Replace with Model ID
-    model = "doubao-seed-2-1-lite-260915",
+    model = "doubao-seed-2-2-turbo-261215",
     messages=[
         {
             "role": "user",
@@ -3930,7 +3937,7 @@ public class Sample {
                 .build());
 
         ChatCompletionRequest req = ChatCompletionRequest.builder()
-                .model("doubao-seed-2-1-lite-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .messages(messagesForReqList)
                 .build();
 
@@ -3999,7 +4006,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
             "role": "user"
         }
     ],
-    "model": "doubao-seed-2-1-pro-260915"
+    "model": "doubao-seed-2-2-turbo-261215"
 }'
 ```
 
@@ -4021,7 +4028,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   ],
   "created": 1742636537,
   "id": "0217426364949596592a076493be583bc5e33f80ac2dcf1eeaf9b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -4057,7 +4064,7 @@ client = Ark(
     )
 response = client.chat.completions.create(
     # 替换 <Model> 为模型的Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     messages=[
         {"role": "user", "content": "我要有研究推理模型与非推理模型区别的课题，怎么体现我的专业性"}
     ]
@@ -4086,7 +4093,7 @@ print(response.choices[0].message.content)
   ],
   "created": 1742636537,
   "id": "0217426364949596592a076493be583bc5e33f80ac2dcf1eeaf9b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -4129,7 +4136,7 @@ func main() {
     )
     ctx := context.Background()
     req := &chat.ChatCompletionRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             userMessage("我要研究推理模型与非推理模型的区别，如何体现课题的专业性？"),
         },
@@ -4176,7 +4183,7 @@ func userMessage(content string) chat.ChatCompletionRequestMessage {
   ],
   "created": 1742636537,
   "id": "0217426364949596592a076493be583bc5e33f80ac2dcf1eeaf9b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {
@@ -4231,7 +4238,7 @@ public class ChatCompletionsExample {
         chatMessages.add(userMessage);
         // 创建聊天完成请求
         ChatCompletionRequest chatCompletionRequest = ChatCompletionRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .messages(chatMessages) // 设置消息列表
                 .build();
         // 发送聊天完成请求并打印响应
@@ -4277,7 +4284,7 @@ public class ChatCompletionsExample {
   ],
   "created": 1742636537,
   "id": "0217426364949596592a076493be583bc5e33f80ac2dcf1eeaf9b",
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "service_tier": "default",
   "object": "chat.completion",
   "usage": {

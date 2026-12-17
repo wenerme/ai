@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://platform.kimi.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 # 上下文缓存最佳实践
 
 > 了解 Kimi API 上下文缓存的适用场景与计费，提高缓存命中率，选择 5m / 1h 缓存时长（TTL），并查看缓存用量。

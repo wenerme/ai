@@ -6,6 +6,10 @@
 
 通过 Responses API 创建一个 Response，本文介绍接口的输入输出参数。
 
+> **说明**
+>
+> Responses API 正在逐步更新响应 ID（`id`）的格式，预计于 2026 年 12 月底完成切换。过渡期间，接口返回的响应 ID 可能为旧格式 `resp_02****` 或新格式 `resp_03****`。如客户端依赖固定格式校验或解析响应 ID，请调整相关逻辑，直接使用接口返回的完整 `id`。
+
 ## 鉴权
 
 本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/docs/base-url-and-authentication)。
@@ -124,7 +128,7 @@
 
 输入给模型的图片的像素范围，如不在此范围，图片会被等比例缩放至该范围。
 
-> **注意**
+> **说明**
 >
 > 图片像素范围需在 `[196, 36000000]`，否则会直接报错。
 >
@@ -784,7 +788,7 @@ Base64 编码的文件内容。
 
 输入给模型的图片的像素范围，如不在此范围，图片会被等比例缩放至该范围。
 
-> **注意**
+> **说明**
 >
 > 图片像素范围需在 `[196, 36000000]`，否则会直接报错。
 >
@@ -1769,7 +1773,7 @@ MCP 工具调用 `object`
 
 是否为本次请求开启上下文缓存。
 
-> **注意**
+> **说明**
 >
 > 不可与 instructions 字段、tools（除自定义函数 Function Calling 外）字段一起使用。
 
@@ -1890,7 +1894,7 @@ MCP 工具调用 `object`
 
 保留策略，配置清理思维链后仍要保留的内容范围。
 
-> **注意**
+> **说明**
 >
 > *ClearThinkingKeep* 二选一：设 *all* 为 `"all"` 表示全部保留，或通过 *thinking_turn_params* 保留指定轮次。
 
@@ -1954,7 +1958,7 @@ MCP 工具调用 `object`
 >
 > 与 `previous_response_id` 一起使用时，前一个回复中的指令不会被继承到下一个回复中。
 
-> **注意**
+> **说明**
 >
 > 不可与缓存能力一起使用。配置了 instructions 字段后，本轮请求无法写入缓存和使用缓存：
 > - caching 字段配置为 `{"type":"enabled"}` 时报错。
@@ -1966,7 +1970,8 @@ MCP 工具调用 `object`
 
 > **说明**
 >
-> - `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型该字段默认值 131072（128K）。
+> - `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215` 模型该字段默认值 262144（256K）。
+> - `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型该字段默认值 131072（128K）。
 > - 模型输出总长度还受模型的上下文长度限制，实际可用上限以模型列表为准。
 > - 计入的输出 token 包含模型回答与思维链内容之和。
 
@@ -1974,7 +1979,7 @@ MCP 工具调用 `object`
 
 最大工具调用轮次（一轮里不限制次数），在工具调用达到此限制次数后，提示模型停止更多工具调用并进行回答。
 
-> **注意**
+> **说明**
 >
 > * 该参数为尽力而为（best effort）机制，不保证成功，最终调用次数会受模型推理效果、工具返回结果有效性等因素影响。
 > * 各工具类型的默认值：
@@ -2026,7 +2031,7 @@ MCP 工具调用 `object`
 * `xhigh`：更高程度思考。
 * `max`：最高程度思考，适配高难度推理任务。
 
-> **注意：说明**
+> **说明**
 >
 > 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/responses-api-deep-thinking#dc4c1547)。
 
@@ -2048,10 +2053,14 @@ MCP 工具调用 `object`
 模型遇到 `stop` 字段指定的字符串时将停止继续生成，该字符串本身不会输出。
 
 * 默认最多支持 `4` 个停止词。
+* `doubao-seed-2-2-turbo-261215` 和 `coze-2-2-turbo-261215` 最多支持 `64` 个停止词。
 * DeepSeek V4 系列模型最多支持 `16` 个停止词。
 * Kimi 系列模型最多支持 `5` 个停止词。
-* DeepSeek V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop` 参数。
-* 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop` 参数。
+
+> **说明**
+>
+> * DeepSeek V4 系列、Kimi 系列、GLM 系列模型无论是否开启深度思考，均支持 `stop` 参数。
+> * 其他 [深度思考能力模型](https://ark.volcengine.com/docs/model-list#text-and-code)仅在关闭深度思考时支持 `stop` 参数。
 
 示例：`["你好", "天气"]`。
 
@@ -2078,9 +2087,9 @@ MCP 工具调用 `object`
 - 取值为 0 时，模型仅考虑对数概率最大的一个 token。
 - 较高的值（如 0.8）会使输出更加随机，较低的值（如 0.2）会使输出更加集中确定。
 
-> **注意**
+> **说明**
 >
-> * `doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
 > * `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
 > * `deepseek-v4-1-flash` 系列模型在思考模式下，**temperature** 参数不生效。
 
@@ -2102,7 +2111,7 @@ MCP 工具调用 `object`
 
 输出格式类型。可选值：`text`、`json_schema`、`json_object`。
 
-> **注意**
+> **说明**
 >
 > `json_object` / `json_schema` 能力尚在 beta 阶段，请谨慎在生产环境使用。
 
@@ -2118,7 +2127,7 @@ MCP 工具调用 `object`
 
 格式名称，作为 JSON Schema 输出格式的标识。
 
-> **注意**
+> **说明**
 >
 > 仅当 *type* 为 `json_schema` 时需要提供此字段。
 
@@ -2134,7 +2143,7 @@ JSON Schema 定义。当 *type* 为 `json_schema` 时必填。
 
 是否严格按 JSON Schema 校验模型输出。
 
-> **注意**
+> **说明**
 >
 > 仅当 *type* 为 `json_schema` 时生效。
 
@@ -2300,7 +2309,7 @@ JSON Schema 定义。当 *type* 为 `json_schema` 时必填。
 
 站点与权威性过滤条件，仅在 `sources` 为 `doubao` 时生效。
 
-> **注意**
+> **说明**
 >
 > 站点过滤按字符串包含匹配：只要结果站点的域名中包含配置的字符串，就会被命中或屏蔽。它既不是精确域名匹配，也不是按域名层级（根域与子域）匹配。
 >
@@ -2456,7 +2465,7 @@ JSON Schema 定义。当 *type* 为 `json_schema` 时必填。
 
 旋转功能开关。启用后模型可请求对图片按指定角度进行旋转。
 
-> **注意**
+> **说明**
 >
 > 旋转角度支持范围为 0-359 度。
 
@@ -2706,7 +2715,7 @@ rerank 模型选择。可选值：`base-multilingual-rerank`、`m3-v2-rerank`。
 
 进入重排的切片数量。
 
-> **注意**
+> **说明**
 >
 > * 仅在 `rerank_switch` 为 `true` 时生效。
 > * `retrieve_count` 需要大于等于 `limit`，否则会抛出错误。
@@ -2733,7 +2742,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -2755,7 +2764,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -2777,7 +2786,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -2799,7 +2808,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -2861,12 +2870,12 @@ AI 搜索功能配置。
 >
 > 通常仅调整 `temperature` 或 `top_p` 其中之一，不建议同时修改。
 
-> **注意**
+> **说明**
 >
-> * `doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
+> * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
 > * `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。
 > * `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 0.95。
-> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型 top_p 参数取值规则如下：
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型 top_p 参数取值规则如下：
 >   * 思考模式：参数生效。不传该参数时，使用 tool 时默认值为 0.95，其他情况默认值为 1。
 >     * 传入值 < 0.95：系统自动提升至 0.95。
 >     * 传入值 ≥ 0.95：按实际传入值使用。
@@ -4462,7 +4471,7 @@ AI 搜索过程中对本轮搜索结果的总结性文字，概括从搜索结�
 * `xhigh`：更高程度思考。
 * `max`：最高程度思考，适配高难度推理任务。
 
-> **注意：说明**
+> **说明**
 >
 > 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/responses-api-deep-thinking#dc4c1547)。
 
@@ -4502,7 +4511,7 @@ AI 搜索过程中对本轮搜索结果的总结性文字，概括从搜索结�
 
 输出格式类型。可选值：`text`、`json_schema`、`json_object`。
 
-> **注意**
+> **说明**
 >
 > `json_object` / `json_schema` 能力尚在 beta 阶段，请谨慎在生产环境使用。
 
@@ -4518,7 +4527,7 @@ AI 搜索过程中对本轮搜索结果的总结性文字，概括从搜索结�
 
 格式名称，作为 JSON Schema 输出格式的标识。
 
-> **注意**
+> **说明**
 >
 > 仅当 *type* 为 `json_schema` 时需要提供此字段。
 
@@ -4534,7 +4543,7 @@ JSON Schema 定义。当 *type* 为 `json_schema` 时必填。
 
 是否严格按 JSON Schema 校验模型输出。
 
-> **注意**
+> **说明**
 >
 > 仅当 *type* 为 `json_schema` 时生效。
 
@@ -4692,7 +4701,7 @@ JSON Schema 定义。当 *type* 为 `json_schema` 时必填。
 
 站点与权威性过滤条件，仅在 `sources` 为 `doubao` 时生效。
 
-> **注意**
+> **说明**
 >
 > 站点过滤按字符串包含匹配：只要结果站点的域名中包含配置的字符串，就会被命中或屏蔽。它既不是精确域名匹配，也不是按域名层级（根域与子域）匹配。
 >
@@ -4848,7 +4857,7 @@ JSON Schema 定义。当 *type* 为 `json_schema` 时必填。
 
 旋转功能开关。启用后模型可请求对图片按指定角度进行旋转。
 
-> **注意**
+> **说明**
 >
 > 旋转角度支持范围为 0-359 度。
 
@@ -5098,7 +5107,7 @@ rerank 模型选择。可选值：`base-multilingual-rerank`、`m3-v2-rerank`。
 
 进入重排的切片数量。
 
-> **注意**
+> **说明**
 >
 > * 仅在 `rerank_switch` 为 `true` 时生效。
 > * `retrieve_count` 需要大于等于 `limit`，否则会抛出错误。
@@ -5125,7 +5134,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -5147,7 +5156,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -5169,7 +5178,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -5191,7 +5200,7 @@ AI 搜索功能配置。
 
 使用豆包助手时修改角色设定。默认值：`你的名字是豆包,有很强的专业性。`
 
-> **注意**
+> **说明**
 >
 > 此字段与 `system prompt`、`instructions` 互斥，同时配置时以本字段为准。
 
@@ -5398,7 +5407,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/responses" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": "你好呀。"
 }'
 ```
@@ -5411,7 +5420,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/responses" \
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -5489,7 +5498,7 @@ client = OpenAI(
 # 创建一个对话请求
 response = client.responses.create(
     # 替换为模型的Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="你好呀。"
 )
 
@@ -5505,7 +5514,7 @@ print(response)
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -5583,7 +5592,7 @@ client = Ark(
 # 创建一个对话请求
 response = client.responses.create(
     # 替换为模型的Model ID
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="你好呀。"
 )
 
@@ -5599,7 +5608,7 @@ print(response)
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -5681,7 +5690,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("你好呀。"),
     })
     if err != nil {
@@ -5701,7 +5710,7 @@ func main() {
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -5777,7 +5786,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .stream(false)
                 .input(ResponsesInput.ofString("你好呀。"))
                 .thinking(Thinking.builder().type(ThinkingMode.DISABLED).build())
@@ -5799,7 +5808,7 @@ public class demo {
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -5878,14 +5887,14 @@ client = OpenAI(
 
 # 创建第一轮对话请求
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="Hi，帮我讲个笑话。"
 )
 print(response)
 
 # 创建第二轮对话请求
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "这个笑话的笑点在哪？"}],
 )
@@ -5902,7 +5911,7 @@ print(second_response)
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -5955,7 +5964,7 @@ print(second_response)
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6024,7 +6033,7 @@ client = Ark(
 
 # 创建第一轮对话请求
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input="Hi，帮我讲个笑话。",
     extra_body={
         "thinking":{"type":"disabled"}
@@ -6034,7 +6043,7 @@ print(response)
 
 # 创建第二轮对话请求
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input="这个笑话的笑点在哪？",
     extra_body={
@@ -6054,7 +6063,7 @@ print(second_response)
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6107,7 +6116,7 @@ print(second_response)
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6182,7 +6191,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewStringResponsesInput("你好，帮我讲个笑话。"),
     })
     if err != nil {
@@ -6192,7 +6201,7 @@ func main() {
     fmt.Println(resp)
 
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input:              responses.NewStringResponsesInput("这个笑话的笑点在哪里？"),
     })
@@ -6214,7 +6223,7 @@ func main() {
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6267,7 +6276,7 @@ func main() {
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6340,14 +6349,14 @@ public class demo {
                 .build();
         // create a response first
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofString("Hi，帮我讲个笑话。"))
                 .build();
         Response resp = arkService.createResponse(request);
         System.out.println(resp);
         // create second response
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("这个笑话的笑点在哪？").build()))
@@ -6371,7 +6380,7 @@ public class demo {
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6424,7 +6433,7 @@ public class demo {
     "error": null,
     "incomplete_details": null,
     "instructions": null,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
       {
@@ -6494,7 +6503,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
              "role": "system",
@@ -6513,7 +6522,7 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "下一句"}],
     extra_body={
@@ -6524,7 +6533,7 @@ second_response = client.responses.create(
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=second_response.id,
     input=[{"role": "user", "content": "下一句"}],
     extra_body={
@@ -6542,7 +6551,7 @@ print(third_response)
     "created_at": 1760168118,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6584,7 +6593,7 @@ print(third_response)
     "created_at": 1760168211,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6627,7 +6636,7 @@ print(third_response)
     "created_at": 1760168277,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6686,7 +6695,7 @@ client = Ark(
 )
 
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[
             {
              "role": "system",
@@ -6703,7 +6712,7 @@ response = client.responses.create(
 print(response)
 
 second_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
     input=[{"role": "user", "content": "下一句"}],
     caching={"type": "enabled"},
@@ -6712,7 +6721,7 @@ second_response = client.responses.create(
 print(second_response)
 
 third_response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     previous_response_id=second_response.id,
     input=[{"role": "user", "content": "下一句"}],
     caching={"type": "enabled"},
@@ -6728,7 +6737,7 @@ print(third_response)
     "created_at": 1760168118,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6770,7 +6779,7 @@ print(third_response)
     "created_at": 1760168211,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6813,7 +6822,7 @@ print(third_response)
     "created_at": 1760168277,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6881,7 +6890,7 @@ func main() {
     ctx := context.Background()
 
     resp, err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model: "doubao-seed-2-1-pro-260915",
+        Model: "doubao-seed-2-2-turbo-261215",
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleSystem, "你是三字经小能手。每次用户输入时，你只能用三个汉字作出回应。用户输入如果是三个字，就用三个字像对对联一样进行匹配回应；如果不是三个字，就将用户输入的意思总结成三个字。无论何时，回复都严格限制为三个字。"),
             easyMessage(responses.MessageRoleUser, "人之初"),
@@ -6896,7 +6905,7 @@ func main() {
     fmt.Println(resp)
 
     second_resp, second_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "下一句"),
@@ -6911,7 +6920,7 @@ func main() {
     fmt.Println(second_resp)
 
     third_resp, third_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
-        Model:              "doubao-seed-2-1-pro-260915",
+        Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(second_resp.ID),
         Input: responses.NewInputItemArrayResponsesInput([]responses.InputItem{
             easyMessage(responses.MessageRoleUser, "下一句"),
@@ -6945,7 +6954,7 @@ func easyMessage(role responses.MessageRole, content string) responses.InputItem
     "created_at": 1760168118,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -6987,7 +6996,7 @@ func easyMessage(role responses.MessageRole, content string) responses.InputItem
     "created_at": 1760168211,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -7030,7 +7039,7 @@ func easyMessage(role responses.MessageRole, content string) responses.InputItem
     "created_at": 1760168277,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -7089,7 +7098,7 @@ public class demo {
                 .build();
 
         ResponsesRequest request = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
                                 MessageContent.ofString("你是三字经小能手。每次用户输入时，你只能用三个汉字作出回应。用户输入如果是三个字，就用三个字像对对联一样进行匹配回应；如果不是三个字，就将用户输入的意思总结成三个字。无论何时，回复都严格限制为三个字。")
                         ).build(), ItemEasyMessage.builder().role(MessageRole.SYSTEM).content(
@@ -7102,7 +7111,7 @@ public class demo {
         System.out.println(resp);
         System.out.println("---------------------");
         ResponsesRequest request2 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("下一句")
@@ -7114,7 +7123,7 @@ public class demo {
         System.out.println(resp2);
         System.out.println("---------------------");
         ResponsesRequest request3 = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp2.getId())
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofString("下一句")
@@ -7137,7 +7146,7 @@ public class demo {
     "created_at": 1760168118,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -7179,7 +7188,7 @@ public class demo {
     "created_at": 1760168211,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -7222,7 +7231,7 @@ public class demo {
     "created_at": 1760168277,
     "id": "resp_0217*****",
     "max_output_tokens": 32768,
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
         {
@@ -7275,7 +7284,7 @@ curl 'https://ark.cn-beijing.volces.com/api/v3/responses' \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-2-turbo-261215",
     "input": "查询北京今天的天气",
     "tools":[
         {
@@ -7308,7 +7317,7 @@ curl 'https://ark.cn-beijing.volces.com/api/v3/responses' \
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -7414,7 +7423,7 @@ tools = [{
 
 # 创建一个对话请求
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "北京的天气怎么样？"}],
     tools=tools,
 )
@@ -7431,7 +7440,7 @@ print(response)
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -7537,7 +7546,7 @@ tools = [{
 
 # 创建一个对话请求
 response = client.responses.create(
-    model="doubao-seed-2-1-pro-260915",
+    model="doubao-seed-2-2-turbo-261215",
     input=[{"role": "user", "content": "北京的天气怎么样？"}],
     tools=tools,
 )
@@ -7554,7 +7563,7 @@ print(response)
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -7647,7 +7656,7 @@ func main() {
         arkruntime.WithBaseUrl("https://ark.cn-beijing.volces.com/api/v3"),
 	)
 	response, err := client.CreateResponses(context.Background(), &responses.ResponsesRequest{
-		Model: "doubao-seed-2-1-pro-260915",
+		Model: "doubao-seed-2-2-turbo-261215",
 		Input: responses.NewStringResponsesInput("北京的天气怎么样？"),
 		Tools: []responses.Tool{
 			functionTool(),
@@ -7690,7 +7699,7 @@ func functionTool() responses.Tool {
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {
@@ -7798,7 +7807,7 @@ public class demo {
                 .baseUrl("https://ark.cn-beijing.volces.com/api/v3")
                 .build();
         ResponsesRequest req = ResponsesRequest.builder()
-                .model("doubao-seed-2-1-pro-260915")
+                .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                                 MessageContent.ofList(java.util.Arrays.asList(ContentItemText.builder().text("查询北京今天的天气").build()))
                         ).build())))
@@ -7821,7 +7830,7 @@ public class demo {
   "error": null,
   "incomplete_details": null,
   "instructions": null,
-  "model": "doubao-seed-2-1-pro-260915",
+  "model": "doubao-seed-2-2-turbo-261215",
   "object": "response",
   "output": [
     {

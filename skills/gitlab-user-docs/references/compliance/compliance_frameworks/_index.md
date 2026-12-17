@@ -15,7 +15,7 @@ its frameworks are removed.
 
 You can apply up to 20 compliance frameworks to each project.
 
-For a click-through demo, see [Custom Compliance frameworks](https://gitlab.navattic.com/custom-compliance).
+For a click-through demo, see [Custom Compliance frameworks](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/custom-compliance-frameworks/).
 
 ## Prerequisites
 

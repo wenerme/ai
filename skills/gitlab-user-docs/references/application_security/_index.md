@@ -23,7 +23,7 @@ exploits, new risks to your project's software libraries and container images ar
 Together, these methods identify risks that weren't previously known during the original development
 cycle.
 
-For a click-through demo, see [Integrating security to the pipeline](https://gitlab.navattic.com/gitlab-scans).
+For a click-through demo, see [Integrating security to the pipeline](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/security-scans-in-ci-pipeline/).
 
 ## Vulnerability management cycle
 

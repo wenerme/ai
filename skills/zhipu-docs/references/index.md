@@ -307,7 +307,7 @@ The local snapshot is indexed from [the official source](https://docs.bigmodel.c
 
 ## openapi
 
-- [Channel API](openapi/openapi-channel.json) · [source](<https://docs.bigmodel.cn/openapi/openapi-channel.json>)
-- [智谱 AI Managed Agents API](openapi/openapi-managed-agents.json) · [source](<https://docs.bigmodel.cn/openapi/openapi-managed-agents.json>)
-- [智谱 AI Response API](openapi/openapi-responses.json) · [source](<https://docs.bigmodel.cn/openapi/openapi-responses.json>)
+- [Channel API](openapi/channel.openapi.json) · [source](<https://docs.bigmodel.cn/openapi/openapi-channel.json>)
+- [智谱 AI Managed Agents API](openapi/managed-agents.openapi.json) · [source](<https://docs.bigmodel.cn/openapi/openapi-managed-agents.json>)
 - [ZHIPU AI API](openapi/openapi.json) · [source](<https://docs.bigmodel.cn/openapi/openapi.json>)
+- [智谱 AI Response API](openapi/responses.openapi.json) · [source](<https://docs.bigmodel.cn/openapi/openapi-responses.json>)
