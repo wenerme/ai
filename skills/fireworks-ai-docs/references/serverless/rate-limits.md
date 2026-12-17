@@ -87,7 +87,7 @@ Fast, Ultra-fast, Priority, and US-only variants of a model share the same tier 
 | - | - |
 | **Small** | DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1214, GLM 5.3, GLM 5.3 Flash, HY4 Flash, Inkling 2 Mini, Inkling 2 Small, MiniMax M3, Muse Glimmer 30B (LoRA adapters through [Specialized Model Inference](https://docs.fireworks.ai/serverless/specialized-model-inference/overview.md) only), NVIDIA Nemotron 3 Ultra (Preview), NVIDIA Nemotron 3.5 Lightning 30B A3B, Rune 26B-A4B |
 | **Medium** | Muse Spark Open |
-| **Large** | Ember-1, Kimi K3, Kimi K3.1 Pro, Qwen 3.8 Max, Qwen 4 Max |
+| **Large** | Ember-1, Kimi K3, Kimi K3.1 Pro, MiniMax M4, Qwen 3.8 Max, Qwen 4 Max |
 
 Models not listed here are tiered by total parameter count using the thresholds above.
 

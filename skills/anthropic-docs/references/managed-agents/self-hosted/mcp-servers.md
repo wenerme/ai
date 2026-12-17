@@ -90,6 +90,13 @@ Use an IP address when the MCP server is in another address range or you don’t
 
 Add the address to `mcp.allowed_hostnames`, apply the change, and use the address in the agent’s MCP server URL. The MCP server’s certificate must include the address.
 
+## Use OAuth credentials
+
+If an MCP server uses OAuth, store its tokens in an `mcp_oauth` [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults). Your server needs the following to store and refresh them:
+
+* **Encrypted storage:** Your server refuses the credential unless it has an encryption key or a [secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager). The Kubernetes and Docker Compose installs set the encryption key.
+* **Access to the token endpoint:** Add the token endpoint’s exact hostname to `mcp.allowed_hostnames`. Otherwise, your server can’t refresh the access token, and the agent loses access when it expires.
+
 ## Considerations
 
 * **Responses over 8 MiB are refused:** The model reads an error instead of the tool’s result.

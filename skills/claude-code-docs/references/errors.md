@@ -79,8 +79,8 @@ The following table lists error messages and the section or step for each.
 | `Your account or API key may still be in the config file. Run claude auth logout.` | [Authentication](#your-account-or-api-key-may-still-be-in-the-config-file) |
 | `Authentication required · Sign in again to continue` | [Authentication](#not-logged-in) |
 | `Couldn't revoke the MCP sign-in for` / `Couldn't revoke <N> MCP sign-ins` | Revoke each sign-in at the service the message names. |
-| `Sign in again to continue` followed by `For security, Claude Code needs a recent sign-in.` | [Wrapper and IDE errors](#claude-code-needs-a-recent-sign-in) |
-| `Claude Code needs a recent sign-in. Signing in won’t stop sessions.` | [Wrapper and IDE errors](#claude-code-needs-a-recent-sign-in) |
+| `Sign in again to continue`, on a card in the Code tab | [Wrapper and IDE errors](#claude-code-needs-a-recent-sign-in) |
+| `Sign in again to use Claude Code`, in a banner in the Code tab | [Wrapper and IDE errors](#claude-code-needs-a-recent-sign-in) |
 | `Could not resolve authentication method` | [Authentication](#could-not-resolve-authentication-method) |
 | `Invalid API key` | [Authentication](#invalid-api-key) |
 | `Your apiKeyHelper script is failing` | [Authentication](#your-apikeyhelper-script-is-failing) |
@@ -225,7 +225,6 @@ The following table lists error messages and the section or step for each.
 | `N sessions ended while this machine was offline — the environment was cleaned up on the server and can't be resumed.` | [Network](#sessions-ended-while-this-machine-was-offline) |
 | `Couldn't share the transcript.` | [Network](#couldnt-share-the-transcript) |
 | `Couldn't send feedback` | [Network](#couldnt-send-feedback) |
-| `Feedback payload too large. Try again without the transcript, or shorten the details.` | [Network](#feedback-payload-too-large) |
 | `MCP server "<name>" connection timed out. Your computer went to sleep or its clock changed while connecting.` | [Network](#mcp-server-connection-timed-out-during-a-sleep-or-clock-change) |
 | `Prompt is too long` / `Input is too long for requested model` | [Request errors](#prompt-is-too-long) |
 | `Prompt is too long · automatic compaction failed:` | [Request errors](#prompt-is-too-long) |
@@ -1941,6 +1940,7 @@ Login expired · Run /login to sign in again, or re-authenticate your Anthropic 
 
 * If the message leads with `Login expired`, run `/login` to sign in again
 * To renew a profile that the keyless Console sign-in or the Claude Platform CLI's `ant auth login` wrote, run `/login` on a machine that [offers the keyless sign-in](https://code.claude.com/docs/en/authentication.md#sign-in-without-an-api-key). Choose the Anthropic Console account, then **Sign in with your Console account**. Claude Code replaces the expired credential in that profile
+* If your organization turned off sign-ins without an API key, [switch to an API key](https://code.claude.com/docs/en/authentication.md#turn-off-sign-ins-without-an-api-key) instead
 * To renew a profile that another tool created, sign in again with that tool. If you choose **Sign in with your Console account** at `/login` instead, Claude Code leaves the profile as it is and creates an API key
 * If an administrator provisioned the profile's credential, ask them to issue a new one
 * Run `/status` to confirm the active credential source and profile name
@@ -2635,7 +2635,7 @@ The upload must fit an 8 MiB limit. On a long session, Claude Code progressively
 
 ### Couldn't send feedback
 
-A message starting `Couldn't send feedback` means the feedback service didn't confirm the report you submitted from the [`/feedback`, `/bug`, or `/share` dialog](https://code.claude.com/docs/en/commands#all-commands), or a queued [feedback draft](https://code.claude.com/docs/en/tools-reference.md#sendfeedback-tool-behavior). Treat it as not received. When a sentence about your organization follows the colon, your organization refuses feedback.
+A message starting `Couldn't send feedback` means the feedback service didn't confirm the report you submitted from the [`/feedback`, `/bug`, or `/share` dialog](https://code.claude.com/docs/en/commands#all-commands). Treat it as not received. When a sentence about your organization follows the colon, your organization refuses feedback.
 
 The second example is an organization's refusal:
 
@@ -2648,26 +2648,14 @@ Couldn't send feedback: Feedback has not been enabled for your organization. To 
 **What to do:**
 
 * **Not signed in**: the message continues `: not signed in. Run /login, then retry.` Run `/login`, then send again
-* **Your organization's refusal**: for example `: Feedback has not been enabled for your organization.` or `: Feedback collection is not available for organizations with custom data retention policies.` `/feedback` can then answer that it's [disabled by your organization's policy](#feedback-is-disabled-by-your-organizations-policy) for seven days. A queued draft stays queued and still [expires on schedule](https://code.claude.com/docs/en/tools-reference.md#discard-or-keep-a-draft)
+* **Your organization's refusal**: for example `: Feedback has not been enabled for your organization.` or `: Feedback collection is not available for organizations with custom data retention policies.` `/feedback` can then answer that it's [disabled by your organization's policy](#feedback-is-disabled-by-your-organizations-policy) for seven days
 * **Refused credentials**: the message continues `: the sign-in this session uses is not allowed to send feedback` or `: the server did not accept the credentials this session uses`. Run `/status` at the Claude Code prompt to see which login, token, or API key this session sends
-* **`(request timed out)` or `(couldn't reach the service)` straight after `Couldn't send feedback`**: send the report or the queued draft again. The dialog keeps your text, and a queued draft's message says `The draft is still queued.` If other requests are failing too, check your network connection and see [Unable to connect to API](#unable-to-connect-to-api). If it keeps failing, file the report at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
+* **`(request timed out)` or `(couldn't reach the service)` straight after `Couldn't send feedback`**: send the report again. The dialog keeps your text. If other requests are failing too, check your network connection and see [Unable to connect to API](#unable-to-connect-to-api). If it keeps failing, file the report at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
 * **`(server returned <status>)`, or no reason, straight after `Couldn't send feedback`**: the status is the service's response code. The service's own message follows it when one was sent, as in `(server returned 403: Access Forbidden)`. If it keeps failing, file the report at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
 
 Issues at github.com/anthropics/claude-code are public, so leave out code, transcripts, and anything else confidential when you open one.
 
 Before v2.1.281, every send failed with this message once a Remote Control **Stop** or an urgent cross-session message had arrived while the dialog was open. On those versions, close the dialog, reopen it, and send again.
-
-### Feedback payload too large
-
-This message in the [review screen](https://code.claude.com/docs/en/tools-reference.md#review-and-edit-a-draft) for a [feedback draft](https://code.claude.com/docs/en/tools-reference.md#sendfeedback-tool-behavior) means Claude Code has no confirmation that the service accepted the draft. Treat it as not received. The draft stays in your `/feedback` queue, so you can send it again.
-
-```text wrap theme={null}
-Feedback payload too large. Try again without the transcript, or shorten the details.
-```
-
-**What to do:**
-
-* In the review screen, set **Send transcript** to `no`, then send the draft again. Shortening the details removes at most 10 KB of text, which is all a draft's details can hold.
 
 ### MCP server connection timed out during a sleep or clock change
 
@@ -4736,16 +4724,16 @@ Claude Code refuses the marketplace name "anthropic-plugins-v2"
 
 For an imitating name, the marketplace's own error reads `Claude Code refuses this marketplace's name: it looks like one of Anthropic's own` instead. `claude plugin marketplace add` refuses any impersonating name with `Marketplace name impersonates an official Anthropic/Claude marketplace`.
 
-Before v2.1.282, `claude plugin list` and `/plugin` reported the plugins of an imitating name as failed to load too, without naming the marketplace's name as the cause.
+Before v2.1.282, `claude plugin list` and `/plugin` reported the plugins of an imitating name as failed to load, without naming the marketplace's name as the cause.
 
 **What to do:**
 
 * To keep a marketplace that a settings file declares inline with `"source": "settings"`, rename it before you remove the old name, because removing the marketplace also deletes its entry from your settings files. Claude Code v2.1.292 or later lists these steps in the message:
   1. In each settings file that lists the marketplace under `extraKnownMarketplaces`, give the entry's key and its `source.name` one new plain-ASCII name that doesn't look like an official one. If an administrator adds the marketplace through your organization's managed settings, the administrator does this step
-  2. Run `claude plugin marketplace remove <old-name>`, or remove the old name in the **Marketplaces** tab in `/plugin`. This also uninstalls its plugins and deletes their data, options, and secrets
+  2. Run `claude plugin marketplace remove <old-name>`, or remove the old name in the **Marketplaces** tab in `/plugin`. This also uninstalls its plugins and deletes their data, options, and secrets [where it can](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-marketplace-remove)
   3. Start Claude Code again, in the project's folder if the file is a project's settings file. Then install the plugins from the renamed marketplace
 * To keep any other marketplace, wait until its maintainer renames it, then run `claude plugin marketplace update <name>`
-* To remove the marketplace, run `claude plugin marketplace remove <name>`. This also uninstalls the plugins installed from the marketplace and deletes their data, options, and secrets
+* To remove the marketplace, run `claude plugin marketplace remove <name>`. This also uninstalls its plugins and deletes their data, options, and secrets [where it can](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-marketplace-remove)
 * If you publish the marketplace, rename it in your `marketplace.json`; users then update the marketplace instead of removing it
 
 ### Marketplace is already added from a different source
@@ -6206,12 +6194,12 @@ The connection to Claude Code ended. Your message may not have been processed. S
 
 Before v2.1.336, the message read `The connection to Claude Code ended before this message completed — it may not have been processed, so please send it again.`
 
-### Claude Code needs a recent sign-in
+### `Sign in again to continue` in the Code tab
 
-When a local, WSL, or SSH session in the Code tab needs a new saved sign-in and you haven't signed in recently, the [Claude Desktop app](https://code.claude.com/docs/en/desktop.md) shows this message:
+When a local, WSL, or SSH session in the Code tab needs a new saved sign-in and you haven't signed in recently, the [Claude Desktop app](https://code.claude.com/docs/en/desktop.md) shows this card:
 
 ```text theme={null}
-For security, Claude Code needs a recent sign-in.
+Sign in again to continue
 ```
 
 For these sessions, being asked up to about once a month for each account and organization on each computer is routine, with or without single sign-on (SSO).
@@ -6219,13 +6207,15 @@ For these sessions, being asked up to about once a month for each account and or
 **What to do:**
 
 * Click **Sign in again** on the card, then sign in
-* If a banner at the top of the Code tab says `Claude Code needs a recent sign-in. Signing in won’t stop sessions.`, click **Sign in again** on the banner
+* If a banner at the top of the Code tab starts with `Sign in again to use Claude Code`, click **Sign in again** on the banner
 * If you're asked again within three weeks for these sessions, with the same account and organization on the same computer, [check your version](https://code.claude.com/docs/en/desktop.md#check-your-version) of Claude Desktop. If it's older than v5.11492.0, update it:
   * **macOS**: select **Claude > Check for Updates…**
   * **Windows**: select **Help > Check for Updates…**, or update through the Microsoft Store if you installed the app from there
   * **Linux**: [update through apt](https://code.claude.com/docs/en/desktop-linux.md#update)
   * **Managed updates**: if your organization [turns off auto-updates](https://code.claude.com/docs/en/desktop.md#device-management-policies), ask your administrator for v5.11492.0 or later
 * If that continues on v5.11492.0 or later, [contact support](https://code.claude.com/docs/en/desktop.md#still-stuck)
+
+If your message starts with `Authentication required`, see [Not logged in](#not-logged-in) instead.
 
 If you see the card in a Remote Control session, see [Trusted Devices](https://code.claude.com/docs/en/remote-control.md#trusted-devices), which can ask for a more recent sign-in.
 

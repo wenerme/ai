@@ -37,6 +37,10 @@ terraform {
 
 If you are using 2FA or OAuth use a [personal access token](development/api-usage.md#authentication) instead of the password.
 
+## State permissions
+
+State can be read by its owner, site administrators and members of organization teams with package access. Owner visibility alone grants no access.
+
 ## Initialize the backend
 
 After configuring the backend, you can initialize it with:
@@ -58,7 +62,9 @@ Terraform handles these requests automatically when configured as shown above.
 
 ## Encrypted state
 
-The state registry supports [encrypted state](https://opentofu.org/docs/language/state/encryption/).
+State stores secrets like passwords and keys in plain text.
+OpenTofu can [encrypt state](https://opentofu.org/docs/language/state/encryption/) before uploading it.
+Terraform cannot encrypt state, use [ephemeral values](https://developer.hashicorp.com/terraform/language/manage-sensitive-data/ephemeral) and [write-only arguments](https://developer.hashicorp.com/terraform/language/manage-sensitive-data/write-only) to keep secrets out of it.
 
 ## State Versions and Management
 

@@ -50,10 +50,13 @@ curl --fail-with-body -sS -G \
       "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
       "model": "claude-opus-5-5",
       "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
-      "project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+      "project_id": null,
       "user": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
         "email_address": "user@example.com"
+      },
+      "tags": {
+        "cost_code": "CC-4410"
       }
     }
   ],
@@ -102,10 +105,13 @@ The messages endpoint returns the chat’s metadata plus a `chat_messages` array
   "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
   "model": "claude-opus-5-5",
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
-  "project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+  "project_id": null,
   "user": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
     "email_address": "user@example.com"
+  },
+  "tags": {
+    "cost_code": "CC-4410"
   },
   "chat_messages": [
     {
@@ -174,6 +180,27 @@ The messages endpoint returns the chat’s metadata plus a `chat_messages` array
 `files`, `generated_files`, and `artifacts` can each be `null` on a given message. `files` are the files and text attachments (for example, PDFs, images, spreadsheets, documents, and pasted text) the user attached to the message, as claude.ai stored them. On an assistant message, `files` can also include files that Claude gave the user from a session in the cloud. `generated_files` are binary files the assistant created during the conversation through tool use (for example, PDFs, spreadsheets, or slide decks). `artifacts` are versioned documents (for example, code or markdown) the assistant generated or updated in its response; an artifact can be revised across multiple assistant turns in the same chat, and each revision appears as a new `version_id` under the same artifact `id`. Pass each entry’s `id` (or `version_id` for artifacts) to the matching content endpoint in [Retrieve files and artifacts](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-files-and-artifacts) to download it. An `id` in `generated_files` starts with either `claude_gen_file_` or `claude_file_`. Choose the endpoint by the prefix, not by the array the entry came from.
 
 An artifact that Claude creates in a chat can instead be a code artifact (ID prefix `cart_`). Code artifacts are not in `artifacts`. [List code artifacts](https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list) returns them, but does not identify the chat that each one came from.
+
+### Tags on a chat
+
+Users can set tags, such as a cost code, on a chat that isn’t in a project. Tags are available in beta to eligible Claude Enterprise organizations. To find out whether your organization is eligible, see [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
+
+[List chats](https://platform.claude.com/docs/en/api/compliance/apps/chats/list) and [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list) return a chat’s tags in a `tags` object. The object maps each tag’s key to the tag’s current value, such as `{"cost_code": "CC-4410"}`.
+
+`tags` is never `null`: a chat with no tags has `{}`. A chat also has `{}` in cases such as these:
+
+* The chat is in a project. `tags` never holds the [project’s tags](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-project). If the chat moves out of the project, `tags` holds the chat’s own tags again.
+* The chat is deleted, so `deleted_at` is set.
+* The chat’s organization isn’t eligible for tags.
+
+If the API can’t read a chat’s tags, the request returns a 503 error. Retry the request with backoff, as [500 Internal Server Error](https://platform.claude.com/docs/en/manage-claude/compliance-errors#500-internal-server-error) describes. On List chats, one chat with unreadable tags fails the whole page of results.
+
+A tag change might not change a chat’s `updated_at`, so an export that you keep current by `updated_at` can miss the tag change. To follow tag changes, read the `claude_chat_tags_updated` activity in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). This activity has the following limits:
+
+* The activity lists the IDs (ID prefix `tkey_`) of the tag keys that changed, never a tag key’s text or a value. To read a tag key’s text, [get the tag key by its ID](https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits#endpoints) with an Enterprise Admin API key that has the [`read:project_tags` scope](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes#admin-api-project-tags).
+* Moving the chat into or out of a project doesn’t record the activity.
+
+Users can also set tags on a session. See [Tags on a local session](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#tags-on-a-local-session) and [Tags on a remote session](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#tags-on-a-remote-session).
 
 ### What chat messages do not return
 
@@ -291,6 +318,14 @@ Projects bundle related chats together with custom instructions, knowledge base 
 The same endpoints also return projects in the new projects experience, in which Claude runs the work in [remote sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions). See [The new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) for how they differ.
 
 Project results are sorted by creation date ascending. Attachment results are sorted by `created_at` ascending, with ties broken by `id`. Project list and attachment list responses paginate with an opaque `next_page` page token instead of the `first_id`/`last_id` cursors used by chats and the Activity Feed. Pass the token back as the `page` query parameter on the next request. A page of either list can hold fewer entries than `limit`, or none, even when `has_more` is `true`. Keep paginating until `has_more` is `false`. For a project in the new projects experience, attachment results are sorted by file path instead of `created_at`.
+
+### Tags on a project
+
+[Get project details](https://platform.claude.com/docs/en/api/compliance/apps/projects/retrieve) returns the project’s tags in a `tags` object. [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list) doesn’t return tags.
+
+A project’s `tags` object works like a [chat’s `tags` object](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat). The object is never `null`. It’s `{}` in cases such as a deleted project or an organization that isn’t eligible for tags. The request returns a 503 error if the API can’t read the tags. A tag change might not change `updated_at`.
+
+To follow tag changes, read the `claude_project_tags_updated` activity in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). The activity lists the IDs of the tag keys that changed, never a tag key’s text or a value. To read a tag key’s text, see [Tags on a chat](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat).
 
 ### Project files versus project documents
 

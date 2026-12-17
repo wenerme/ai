@@ -130,6 +130,7 @@ You can filter the session list to narrow results:
 ## View session details
 
 -  section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266063) in GitLab 19.6.
+- Pipelines in the  section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281698) in GitLab 19.8.
 
 To inspect the events within a session:
 
@@ -141,17 +142,17 @@ To inspect the events within a session:
 
 For GitLab Duo Agent Platform sessions, the panel also shows a
  section.
-It lists the merge requests, work items, and comments that the session is linked to, in two groups:
+It lists the merge requests, work items, comments, and pipelines that the session is linked to, in two groups:
 
 - : The items that started the session or triggered it.
 - : The items that the session created.
 
-Comments appear as `Comment by <author>`.
+Comments appear as `Comment by <author>`, and pipelines as `Pipeline #<ID>`.
 The section hides items you don't have permission to view.
 Sessions from external agents connected with the GitLab CLI and from the GitLab MCP server have no linked items.
 For these sessions, and for sessions with no links, the panel doesn't show the section.
 
-The section shows up to 20 merge requests, 20 work items, and 20 comments.
+The section shows up to 20 merge requests, 20 work items, 20 comments, and 20 pipelines.
 When a session has more links, the section shows
 
 When the session has a details page, the message also links to it.

@@ -161,6 +161,50 @@ BatchJob inlineBatchJob = client.batches.create("gemini-4-hydrogen", src, config
 System.out.println("Created batch job: " + inlineBatchJob.name().orElse(""));
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+// A list of InlinedRequest objects
+var inlineRequests = new List<InlinedRequest>
+{
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content
+            {
+                Role = "user",
+                Parts = new List<Part> { Part.FromText("Tell me a one-sentence joke.") },
+            },
+        },
+    },
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content
+            {
+                Role = "user",
+                Parts = new List<Part> { Part.FromText("Why is the sky blue?") },
+            },
+        },
+    },
+};
+
+var inlineBatchJob = await client.Batches.CreateAsync(
+    model: "gemini-4-hydrogen",
+    src: new BatchJobSource { InlinedRequests = inlineRequests },
+    config: new CreateBatchJobConfig { DisplayName = "inlined-requests-job-1" }
+);
+
+Console.WriteLine($"Created batch job: {inlineBatchJob.Name}");
+```
+
 REST
 
 ```bash
@@ -335,6 +379,35 @@ File uploadedFile = client.files.upload("my-batch-requests.jsonl", uploadConfig)
 System.out.println("Uploaded file: " + uploadedFile.name().orElse(""));
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+// Create a sample JSONL file
+string[] requests =
+[
+    """{"key": "request-1", "request": {"contents": [{"parts": [{"text": "Describe the process of photosynthesis."}]}]}}""",
+    """{"key": "request-2", "request": {"contents": [{"parts": [{"text": "What are the main ingredients in a Margherita pizza?"}]}]}}""",
+];
+await System.IO.File.WriteAllLinesAsync("my-batch-requests.jsonl", requests);
+
+// Upload the file to the File API
+var uploadedFile = await client.Files.UploadAsync(
+    "my-batch-requests.jsonl",
+    new UploadFileConfig
+    {
+        DisplayName = "my-batch-requests",
+        MimeType = "jsonl",
+    }
+);
+
+Console.WriteLine($"Uploaded file: {uploadedFile.Name}");
+```
+
 REST
 
 ```bash
@@ -428,6 +501,26 @@ CreateBatchJobConfig config =
 BatchJob fileBatchJob = client.batches.create("gemini-4-hydrogen", src, config);
 
 System.out.println("Created batch job: " + fileBatchJob.name().orElse(""));
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+// Assumes uploadedFileName is the file name from the previous step
+const string uploadedFileName = "files/my-batch-requests-id";
+
+var fileBatchJob = await client.Batches.CreateAsync(
+    model: "gemini-4-hydrogen",
+    src: new BatchJobSource { FileName = uploadedFileName },
+    config: new CreateBatchJobConfig { DisplayName = "file-upload-job-1" }
+);
+
+Console.WriteLine($"Created batch job: {fileBatchJob.Name}");
 ```
 
 REST
@@ -552,6 +645,40 @@ BatchJob batchJob =
 System.out.println("Created batch job: " + batchJob.name().orElse(""));
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+const string uploadedFileName = "files/my-embedding-requests-id";
+
+// Creating an embeddings batch job with an input file request:
+var fileJob = await client.Batches.CreateEmbeddingsAsync(
+    model: "gemini-embedding-2",
+    src: new EmbeddingsBatchJobSource { FileName = uploadedFileName },
+    config: new CreateEmbeddingsBatchJobConfig { DisplayName = "Input embeddings batch" }
+);
+Console.WriteLine($"Created batch job: {fileJob.Name}");
+
+// Creating an embeddings batch job with an inline request:
+var inlinedRequests = new EmbedContentBatch
+{
+    Contents = new List<Content>
+    {
+        new Content { Parts = new List<Part> { Part.FromText("What is the meaning of life?") } },
+    },
+};
+var batchJob = await client.Batches.CreateEmbeddingsAsync(
+    model: "gemini-embedding-2",
+    src: new EmbeddingsBatchJobSource { InlinedRequests = inlinedRequests },
+    config: new CreateEmbeddingsBatchJobConfig { DisplayName = "Inlined embeddings batch" }
+);
+Console.WriteLine($"Created batch job: {batchJob.Name}");
+```
+
 Read the Embeddings section in the [Batch API cookbook](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Batch_mode.ipynb)
 for more examples.
 
@@ -613,6 +740,37 @@ List<InlinedRequest> inlineRequestsList =
             .build());
 ```
 
+C#
+
+```csharp
+using Google.GenAI.Types;
+
+var inlineRequestsList = new List<InlinedRequest>
+{
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content { Parts = new List<Part> { Part.FromText("Write a short poem about a cloud.") } },
+        },
+    },
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content { Parts = new List<Part> { Part.FromText("Write a short poem about a cat.") } },
+        },
+        Config = new GenerateContentConfig
+        {
+            SystemInstruction = new Content
+            {
+                Parts = new List<Part> { Part.FromText("You are a cat. Your name is Neko.") },
+            },
+        },
+    },
+};
+```
+
 Similarly can specify tools to use for a request. The following example
 shows a request that enables the [Google Search tool](/docs/google-search):
 
@@ -659,6 +817,37 @@ List<InlinedRequest> inlinedRequests =
                     .tools(Tool.builder().googleSearch(GoogleSearch.builder().build()).build())
                     .build())
             .build());
+```
+
+C#
+
+```csharp
+using Google.GenAI.Types;
+
+var inlinedRequests = new List<InlinedRequest>
+{
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content { Parts = new List<Part> { Part.FromText("Who won the euro 1998?") } },
+        },
+    },
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content { Parts = new List<Part> { Part.FromText("Who won the euro 2025?") } },
+        },
+        Config = new GenerateContentConfig
+        {
+            Tools = new List<Tool>
+            {
+                new Tool { GoogleSearch = new GoogleSearch() },
+            },
+        },
+    },
+};
 ```
 
 You can specify [structured output](/docs/structured-output) as well.
@@ -931,6 +1120,113 @@ for (int i = 0; i < responses.size(); i++) {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var recipeSchema = new Schema
+{
+    Type = Google.GenAI.Types.Type.Array,
+    Items = new Schema
+    {
+        Type = Google.GenAI.Types.Type.Object,
+        Properties = new Dictionary<string, Schema>
+        {
+            ["recipeName"] = new Schema { Type = Google.GenAI.Types.Type.String },
+            ["ingredients"] = new Schema
+            {
+                Type = Google.GenAI.Types.Type.Array,
+                Items = new Schema { Type = Google.GenAI.Types.Type.String },
+            },
+        },
+        Required = new List<string> { "recipeName" },
+    },
+};
+
+var jsonConfig = new GenerateContentConfig
+{
+    ResponseMimeType = "application/json",
+    ResponseSchema = recipeSchema,
+};
+
+var inlineRequests = new List<InlinedRequest>
+{
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content
+            {
+                Role = "user",
+                Parts = new List<Part>
+                {
+                    Part.FromText("List a few popular cookie recipes, and include the amounts of ingredients."),
+                },
+            },
+        },
+        Config = jsonConfig,
+    },
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content
+            {
+                Role = "user",
+                Parts = new List<Part>
+                {
+                    Part.FromText("List a few popular gluten free cookie recipes, and include the amounts of ingredients."),
+                },
+            },
+        },
+        Config = jsonConfig,
+    },
+};
+
+var inlineBatchJob = await client.Batches.CreateAsync(
+    model: "gemini-4-hydrogen",
+    src: new BatchJobSource { InlinedRequests = inlineRequests },
+    config: new CreateBatchJobConfig { DisplayName = "structured-output-job-1" }
+);
+
+// Wait for the job to finish
+string jobName = inlineBatchJob.Name!;
+Console.WriteLine($"Polling status for job: {jobName}");
+
+HashSet<JobState> completedStates =
+[
+    JobState.JobStateSucceeded,
+    JobState.JobStateFailed,
+    JobState.JobStateCancelled,
+    JobState.JobStateExpired,
+];
+
+var batchJobInline = await client.Batches.GetAsync(jobName);
+while (batchJobInline.State is { } state && !completedStates.Contains(state))
+{
+    Console.WriteLine($"Job not finished. Current state: {state}. Waiting 30 seconds...");
+    await Task.Delay(TimeSpan.FromSeconds(30));
+    batchJobInline = await client.Batches.GetAsync(jobName);
+}
+
+Console.WriteLine($"Job finished with state: {batchJobInline.State}");
+
+// Print the response
+var responses = batchJobInline.Dest?.InlinedResponses ?? [];
+for (int i = 0; i < responses.Count; i++)
+{
+    Console.WriteLine($"\n--- Response {i + 1} ---");
+    if (responses[i].Response != null)
+    {
+        Console.WriteLine(responses[i].Response.Text);
+    }
+}
+```
+
 The following shows an example output of this job:
 
 ```json
@@ -1145,6 +1441,41 @@ if (batchJob.state().get().knownEnum() == JobState.Known.JOB_STATE_FAILED) {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+// Use the name of the job you want to check
+const string jobName = "batches/your-batch-id";
+
+HashSet<JobState> completedStates =
+[
+    JobState.JobStateSucceeded,
+    JobState.JobStateFailed,
+    JobState.JobStateCancelled,
+    JobState.JobStateExpired,
+];
+
+Console.WriteLine($"Polling status for job: {jobName}");
+var batchJob = await client.Batches.GetAsync(jobName);
+while (batchJob.State is { } state && !completedStates.Contains(state))
+{
+    Console.WriteLine($"Current state: {state}");
+    await Task.Delay(TimeSpan.FromSeconds(30)); // Wait for 30 seconds before polling again
+    batchJob = await client.Batches.GetAsync(jobName);
+}
+
+Console.WriteLine($"Job finished with state: {batchJob.State}");
+if (batchJob.State == JobState.JobStateFailed)
+{
+    Console.WriteLine($"Error: {batchJob.Error}");
+}
+```
+
 ### Polling and webhooks {#webhooks}
 
 **Tired of polling?** Gemini now supports
@@ -1214,6 +1545,28 @@ WebhookInput input =
 
 Webhook webhook = client.webhooks.create(input).webhook().get();
 System.out.println("Created webhook: " + webhook.name().orElse(""));
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Webhooks;
+
+var client = new Client();
+
+var response = await client.Webhooks.CreateAsync(new WebhookInput
+{
+    Name = "MyBatchWebhook",
+    SubscribedEvents = new List<WebhookSubscribedEvent>
+    {
+        WebhookSubscribedEvent.BatchSucceeded,
+        WebhookSubscribedEvent.BatchFailed,
+    },
+    Uri = "https://my-api.com/gemini-callback",
+});
+
+Console.WriteLine($"Created webhook: {response.Webhook?.Name}");
 ```
 
 REST
@@ -1423,6 +1776,84 @@ if (batchJob.state().get().knownEnum() == JobState.Known.JOB_STATE_SUCCEEDED) {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+// Use the name of the job you want to check
+const string jobName = "batches/your-batch-id";
+var batchJob = await client.Batches.GetAsync(jobName);
+
+if (batchJob.State == JobState.JobStateSucceeded)
+{
+    var dest = batchJob.Dest;
+
+    // If batch job was created with a file destination
+    if (!string.IsNullOrEmpty(dest?.FileName))
+    {
+        string resultFileName = dest.FileName;
+        Console.WriteLine($"Results are in file: {resultFileName}");
+
+        Console.WriteLine("Downloading result file content...");
+        await client.Files.DownloadToFileAsync(resultFileName, "batch_results.jsonl");
+        string fileContent = await System.IO.File.ReadAllTextAsync("batch_results.jsonl");
+        Console.WriteLine(fileContent);
+    }
+    // If batch job was created with inline requests
+    else if (dest?.InlinedResponses != null)
+    {
+        Console.WriteLine("Results are inline:");
+        for (int i = 0; i < dest.InlinedResponses.Count; i++)
+        {
+            Console.WriteLine($"Response {i + 1}:");
+            var inlineResponse = dest.InlinedResponses[i];
+            if (inlineResponse.Response != null)
+            {
+                Console.WriteLine(inlineResponse.Response.Text);
+            }
+            else if (inlineResponse.Error != null)
+            {
+                Console.WriteLine($"Error: {inlineResponse.Error}");
+            }
+        }
+    }
+    // If batch job was an embedding batch with inline responses
+    else if (dest?.InlinedEmbedContentResponses != null)
+    {
+        Console.WriteLine("Embedding results found inline:");
+        for (int i = 0; i < dest.InlinedEmbedContentResponses.Count; i++)
+        {
+            Console.WriteLine($"Response {i + 1}:");
+            var inlineResponse = dest.InlinedEmbedContentResponses[i];
+            if (inlineResponse.Response != null)
+            {
+                Console.WriteLine(inlineResponse.Response);
+            }
+            else if (inlineResponse.Error != null)
+            {
+                Console.WriteLine($"Error: {inlineResponse.Error}");
+            }
+        }
+    }
+    else
+    {
+        Console.WriteLine("No results found (neither file nor inline).");
+    }
+}
+else
+{
+    Console.WriteLine($"Job did not succeed. Final state: {batchJob.State}");
+    if (batchJob.Error != null)
+    {
+        Console.WriteLine($"Error: {batchJob.Error}");
+    }
+}
+```
+
 REST
 
 ```bash
@@ -1503,6 +1934,24 @@ for (BatchJob batchJob : batchJobs) {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var batchJobs = await client.Batches.ListAsync();
+
+// Optional: pass new ListBatchJobsConfig with PageSize = 5 to limit page size.
+
+await foreach (var batchJob in batchJobs)
+{
+    Console.WriteLine(batchJob);
+}
+```
+
 REST
 
 ```bash
@@ -1536,6 +1985,17 @@ Client client = new Client();
 
 String batchJobToCancelName = "batches/your-batch-id";
 client.batches.cancel(batchJobToCancelName, null);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+const string batchJobToCancelName = "batches/your-batch-id";
+await client.Batches.CancelAsync(batchJobToCancelName);
 ```
 
 REST
@@ -1580,6 +2040,17 @@ Client client = new Client();
 
 String batchJobToDeleteName = "batches/your-batch-id";
 client.batches.delete(batchJobToDeleteName, null);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+const string batchJobToDeleteName = "batches/your-batch-id";
+await client.Batches.DeleteAsync(batchJobToDeleteName);
 ```
 
 REST
@@ -1857,6 +2328,118 @@ if (batchJob.state().get().knownEnum() == JobState.Known.JOB_STATE_SUCCEEDED) {
   }
 } else if (batchJob.state().get().knownEnum() == JobState.Known.JOB_STATE_FAILED) {
   System.out.println("Error: " + batchJob.error().orElse(null));
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+// 1. Create batch job with inline requests
+var imageConfig = new GenerateContentConfig
+{
+    ResponseModalities = new List<string> { "TEXT", "IMAGE" },
+};
+
+var inlineRequests = new List<InlinedRequest>
+{
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content
+            {
+                Parts = new List<Part>
+                {
+                    Part.FromText("A big letter A surrounded by animals starting with the A letter"),
+                },
+            },
+        },
+        Config = imageConfig,
+    },
+    new InlinedRequest
+    {
+        Contents = new List<Content>
+        {
+            new Content
+            {
+                Parts = new List<Part>
+                {
+                    Part.FromText("A big letter B surrounded by animals starting with the B letter"),
+                },
+            },
+        },
+        Config = imageConfig,
+    },
+};
+
+var inlineBatchJob = await client.Batches.CreateAsync(
+    model: "gemini-nano-banana-3",
+    src: new BatchJobSource { InlinedRequests = inlineRequests },
+    config: new CreateBatchJobConfig { DisplayName = "inlined-image-requests-job-1" }
+);
+
+Console.WriteLine($"Created batch job: {inlineBatchJob.Name}");
+
+// 2. Monitor job status
+string jobName = inlineBatchJob.Name!;
+Console.WriteLine($"Polling status for job: {jobName}");
+
+HashSet<JobState> completedStates =
+[
+    JobState.JobStateSucceeded,
+    JobState.JobStateFailed,
+    JobState.JobStateCancelled,
+    JobState.JobStateExpired,
+];
+
+var batchJob = await client.Batches.GetAsync(jobName);
+while (batchJob.State is { } state && !completedStates.Contains(state))
+{
+    Console.WriteLine($"Current state: {state}");
+    await Task.Delay(TimeSpan.FromSeconds(10)); // Wait for 10 seconds before polling again
+    batchJob = await client.Batches.GetAsync(jobName);
+}
+
+Console.WriteLine($"Job finished with state: {batchJob.State}");
+
+// 3. Retrieve results
+if (batchJob.State == JobState.JobStateSucceeded)
+{
+    Console.WriteLine("Results are inline:");
+    var responses = batchJob.Dest?.InlinedResponses ?? [];
+    for (int i = 0; i < responses.Count; i++)
+    {
+        Console.WriteLine($"Response {i + 1}:");
+        var inlineResponse = responses[i];
+        if (inlineResponse.Response != null)
+        {
+            foreach (var part in inlineResponse.Response.Parts ?? [])
+            {
+                if (!string.IsNullOrEmpty(part.Text))
+                {
+                    Console.WriteLine(part.Text);
+                }
+                else if (part.InlineData?.Data != null)
+                {
+                    Console.WriteLine($"Image mime type: {part.InlineData.MimeType}");
+                    await System.IO.File.WriteAllBytesAsync($"image_{i + 1}.png", part.InlineData.Data);
+                }
+            }
+        }
+        else if (inlineResponse.Error != null)
+        {
+            Console.WriteLine($"Error: {inlineResponse.Error}");
+        }
+    }
+}
+else if (batchJob.State == JobState.JobStateFailed)
+{
+    Console.WriteLine($"Error: {batchJob.Error}");
 }
 ```
 
@@ -2176,6 +2759,109 @@ if (batchJob.state().get().knownEnum() == JobState.Known.JOB_STATE_SUCCEEDED) {
   }
 } else if (batchJob.state().get().knownEnum() == JobState.Known.JOB_STATE_FAILED) {
   System.out.println("Error: " + batchJob.error().orElse(null));
+}
+```
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+// 1. Create and upload file
+const string fileName = "my-batch-image-requests.jsonl";
+string[] requests =
+[
+    """{"key": "request-1", "request": {"contents": [{"parts": [{"text": "A big letter A surrounded by animals starting with the A letter"}]}], "generation_config": {"responseModalities": ["TEXT", "IMAGE"]}}}""",
+    """{"key": "request-2", "request": {"contents": [{"parts": [{"text": "A big letter B surrounded by animals starting with the B letter"}]}], "generation_config": {"responseModalities": ["TEXT", "IMAGE"]}}}""",
+];
+await System.IO.File.WriteAllLinesAsync(fileName, requests);
+
+var uploadedFile = await client.Files.UploadAsync(
+    fileName,
+    new UploadFileConfig
+    {
+        DisplayName = "my-batch-image-requests",
+        MimeType = "jsonl",
+    }
+);
+Console.WriteLine($"Uploaded file: {uploadedFile.Name}");
+
+// 2. Create batch job
+var fileBatchJob = await client.Batches.CreateAsync(
+    model: "gemini-nano-banana-3",
+    src: new BatchJobSource { FileName = uploadedFile.Name },
+    config: new CreateBatchJobConfig { DisplayName = "file-image-upload-job-1" }
+);
+Console.WriteLine($"Created batch job: {fileBatchJob.Name}");
+
+// 3. Monitor job status
+string jobName = fileBatchJob.Name!;
+Console.WriteLine($"Polling status for job: {jobName}");
+
+HashSet<JobState> completedStates =
+[
+    JobState.JobStateSucceeded,
+    JobState.JobStateFailed,
+    JobState.JobStateCancelled,
+    JobState.JobStateExpired,
+];
+
+var batchJob = await client.Batches.GetAsync(jobName);
+while (batchJob.State is { } state && !completedStates.Contains(state))
+{
+    Console.WriteLine($"Current state: {state}");
+    await Task.Delay(TimeSpan.FromSeconds(10)); // Wait for 10 seconds before polling again
+    batchJob = await client.Batches.GetAsync(jobName);
+}
+
+Console.WriteLine($"Job finished with state: {batchJob.State}");
+
+// 4. Retrieve results
+if (batchJob.State == JobState.JobStateSucceeded)
+{
+    string resultFileName = batchJob.Dest!.FileName!;
+    Console.WriteLine($"Results are in file: {resultFileName}");
+    Console.WriteLine("Downloading result file content...");
+    await client.Files.DownloadToFileAsync(resultFileName, "batch_image_results.jsonl");
+
+    foreach (string line in await System.IO.File.ReadAllLinesAsync("batch_image_results.jsonl"))
+    {
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            continue;
+        }
+        using var doc = JsonDocument.Parse(line);
+        if (doc.RootElement.TryGetProperty("response", out var responseElem))
+        {
+            var parts = responseElem.GetProperty("candidates")[0]
+                .GetProperty("content")
+                .GetProperty("parts");
+            foreach (var part in parts.EnumerateArray())
+            {
+                if (part.TryGetProperty("text", out var textElem))
+                {
+                    Console.WriteLine(textElem.GetString());
+                }
+                else if (part.TryGetProperty("inlineData", out var inlineDataElem))
+                {
+                    Console.WriteLine($"Image mime type: {inlineDataElem.GetProperty("mimeType").GetString()}");
+                    byte[] data = Convert.FromBase64String(inlineDataElem.GetProperty("data").GetString()!);
+                }
+            }
+        }
+        else if (doc.RootElement.TryGetProperty("error", out var errorElem))
+        {
+            Console.WriteLine($"Error: {errorElem}");
+        }
+    }
+}
+else if (batchJob.State == JobState.JobStateFailed)
+{
+    Console.WriteLine($"Error: {batchJob.Error}");
 }
 ```
 

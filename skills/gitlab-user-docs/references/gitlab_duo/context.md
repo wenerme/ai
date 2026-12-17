@@ -35,4 +35,17 @@ they are sent to GitLab Duo Chat.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/589801) in GitLab 18.10. Feature flag `use_duo_context_exclusion` removed.
 
 You can exclude project content from the context that Code Review uses.
-For more information, see [manage context exclusions](../duo_agent_platform/context.md#manage-context-exclusions).
+Exclude context to protect sensitive information, like password and configuration files.
+
+Prerequisites:
+
+- The Maintainer or Owner role for the project.
+
+To specify content that Code Review excludes:
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Under , in the  section, select .
+1. Specify which project files and directories are excluded from GitLab Duo context, and select .
+1. Optional. To delete an existing exclusion, select  () for the appropriate exclusion.
+1. Select .

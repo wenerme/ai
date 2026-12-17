@@ -14,7 +14,7 @@ Prerequisites:
 ## Start a group or project migration
 
 Starts a new group or project migration.
-To migrate a project, specify `entities[project_entity]`.
+To migrate a project, set `entities[source_type]` to `project_entity`.
 
 ```plaintext
 POST /bulk_imports

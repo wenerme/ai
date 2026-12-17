@@ -8018,44 +8018,6 @@ paths:
           description: Invalid request parameters.
         '404':
           description: Video ID not found.
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.videos.retrieve("<VIDEO_ID>")
-
-            print(response.status)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.videos.retrieve("<VIDEO_ID>");
-
-            console.log(response.status);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.videos.retrieve("<VIDEO_ID>");
-
-            console.log(response.status);
   /v2/videos:
     post:
       tags: ['Video']
@@ -8074,53 +8036,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/VideoJob'
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.videos.create(
-                model="minimax/video-01-director",
-                prompt="A cartoon of an astronaut riding a horse on the moon"
-            )
-
-            print(response.id)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.videos.create({
-              model: "minimax/video-01-director",
-              prompt: "A cartoon of an astronaut riding a horse on the moon",
-            });
-
-            console.log(response.id);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.videos.create({
-              model: "minimax/video-01-director",
-              prompt: "A cartoon of an astronaut riding a horse on the moon",
-            });
-
-            console.log(response.id);
   /v1/chat/completions:
     post:
       tags: ['Chat']
@@ -8711,63 +8626,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ImageResponse'
-      x-codeSamples:
-        - lang: Python
-          label: Together AI SDK (Python)
-          source: |
-            from together import Together
-            import os
-
-            client = Together(
-                api_key=os.environ.get("TOGETHER_API_KEY"),
-            )
-
-            response = client.images.generate(
-                model="black-forest-labs/FLUX.2-dev",
-                prompt="A cartoon of an astronaut riding a horse on the moon",
-            )
-
-            print(response.data[0].url)
-        - lang: TypeScript
-          label: Together AI SDK (TypeScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.images.generate({
-              model: "black-forest-labs/FLUX.2-dev",
-              prompt: "A cartoon of an astronaut riding a horse on the moon",
-            });
-
-            console.log(response.data[0].url);
-        - lang: JavaScript
-          label: Together AI SDK (JavaScript)
-          source: |
-            import Together from "together-ai";
-
-            const client = new Together({
-              apiKey: process.env.TOGETHER_API_KEY,
-            });
-
-            const response = await client.images.generate({
-              model: "black-forest-labs/FLUX.2-dev",
-              prompt: "A cartoon of an astronaut riding a horse on the moon",
-            });
-
-            console.log(response.data[0].url);
-        - lang: Shell
-          label: cURL
-          source: |
-            curl -X POST "https://api.together.ai/v1/images/generations" \
-                 -H "Authorization: Bearer $TOGETHER_API_KEY" \
-                 -H "Content-Type: application/json" \
-                 -d '{
-                   "model": "black-forest-labs/FLUX.2-dev",
-                   "prompt": "A cartoon of an astronaut riding a horse on the moon"
-                 }'
   /v1/files:
     get:
       tags: ['Files']

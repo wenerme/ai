@@ -199,6 +199,7 @@ For these conversations:
 ### Allow common write tools by default
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273263) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_tool_governance_relaxed_defaults`. Enabled by default.
+- [Applied to GitLab MCP server tools](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282042) in GitLab 19.8.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -237,8 +238,10 @@ unless  is set to  or .
 
 A mode you set for a tool always applies, and a project rule can still be stricter than the group rule.
 
-These defaults do not apply to the equivalent GitLab MCP server tools, such as `save_merge_request`.
-In GitLab Duo Agent Platform sessions, those tools still prompt for approval.
+These defaults also apply to the GitLab MCP server tools that serve these tools,
+such as `save_merge_request`, `save_work_item`, and `add_branch`.
+`save_note` keeps , because it also serves `set_discussion_resolved`.
+For more information, see [GitLab MCP server tools](#gitlab-mcp-server-tools).
 
 ### GitLab MCP server tools
 
@@ -277,14 +280,26 @@ restrictive declaration wins. The tools on the tab also vary by GitLab edition,
 license, and enabled features, because those determine which tools the MCP
 server exposes.
 
-Many capabilities exist as a GitLab Duo Agent Platform tool and an MCP server
-tool. One mode governs both, even when the two tools have different names. For
-example, setting a mode for `create_merge_request` also applies to the MCP
-server tool `save_merge_request`. Set the mode on the GitLab Duo Agent Platform
-tool. You don't need to find and set the MCP server tool separately.
+Many capabilities exist as a GitLab Duo Agent Platform tool and an MCP server tool.
+One mode governs both, even when the two tools have different names.
+Set the mode on the GitLab Duo Agent Platform tool.
+You don't need to find and set the MCP server tool separately.
 
-If you don't set a mode, behavior is unchanged. Read-only MCP tools remain
-pre-approved. Write and delete MCP tools still prompt for approval.
+Some MCP server tools do the work of several GitLab Duo Agent Platform tools.
+These MCP server tools take the strictest mode of all the tools they serve:
+
+-  or  on any of the tools applies to the MCP server tool.
+  For example, `save_note` serves `create_merge_request_note`, `reply_to_discussion`,
+  and `set_discussion_resolved`.
+  A  on `set_discussion_resolved` also blocks comments made through `save_note`,
+  including from third-party MCP clients.
+-  applies only when every tool it serves is allowed, by a mode you set or by its default.
+  For example, `save_merge_request` serves `create_merge_request` and `update_merge_request`.
+  If you allow only `create_merge_request`, `save_merge_request` keeps the mode of `update_merge_request`.
+
+If you don't set a mode, read-only MCP tools remain pre-approved.
+Write and delete MCP tools prompt for approval, unless every tool they serve is
+[allowed by default](#allow-common-write-tools-by-default).
 
 #### Deny enforcement
 
@@ -674,6 +689,16 @@ ancestor.
    does not apply, because no user is present to respond to an approval prompt
   in a background flow. A tool with no  mode defaults to ,
   unless  is set to  or .
+- A rule applies to a whole tool and cannot match the command a call runs.
+  `run_command` is the only tool in the default Developer Flow toolset that runs shell commands, including `git` and `glab`.
+  If `run_command` is set to , the flow starts but cannot create a branch or merge request.
+  The setting that applies is , or  when the
+  `duo_workflow_background_tool_governance` feature flag is turned on.
+  With the flag turned on, an  setting of  or  also blocks `run_command`
+  when  is not set.
+  If `duo_workflow_background_fail_closed` is also turned on, `run_command` with no rule is blocked too.
+  To let the Developer Flow run shell commands, set  to  for `run_command`.
+  With `duo_workflow_background_tool_governance` turned off, do not set  to  or  for `run_command`.
 - The `search` tool served by the GitLab MCP server aggregates what the GitLab Duo Agent Platform
   exposes as separate, narrower search tools, and replaces those tools in the toolset.
   Rules configured on the narrower tools have no effect while `search` is available, including

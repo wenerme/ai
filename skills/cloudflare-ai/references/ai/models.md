@@ -1214,6 +1214,7 @@ Compare
 [![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg)<h3>gpt-6.3-astra</h3>OpenAIText Generation OpenAI's most capable model for the hardest projects, from start to finish. GPT-6.3 Astra supports advanced reasoning, coding, and agentic workflows.](https://developers.cloudflare.com/ai/models/openai/gpt-6.3-astra/)
 
 - Third-party
+- +1
 
 Compare
 
@@ -1726,6 +1727,7 @@ Compare
 [![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-5533ed0d5a03da2f.svg)![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-dark-b41ede8a7408e5c4.svg)<h3>glm-5.3</h3>Z.aiText Generation GLM-5.3 from Z.ai, available through Cloudflare Workers AI and Subconscious.](https://developers.cloudflare.com/ai/models/z-ai/glm-5.3/)
 
 - Third-party
+- +1
 
 Compare
 

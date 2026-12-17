@@ -1769,7 +1769,62 @@ curl --request POST \
 To confirm the transfer was successful, [retrieve the group](#retrieve-a-group) until its `parent_id` matches the ID of the new parent group.
 The value is `null` for a top-level group.
 
+To check if the transfer is still running or why it failed, [retrieve the transfer status](#retrieve-the-transfer-status-of-a-group).
+
 If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action. To get to-do items, see [list all to-do items](todos.md#list-all-to-do-items).
+
+#### Retrieve the transfer status of a group
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645033) in GitLab 19.8.
+
+Retrieves the status of the latest transfer of a group, and the reason if it failed.
+Use this endpoint after you request a transfer to check if it is still running or has failed.
+
+Transfers run in the background, and can be delayed when the database is under heavy load.
+If a transfer stays `scheduled` for more than an hour, GitLab cancels it and `status` changes to `failed`.
+
+Prerequisites:
+
+- You must have the Owner role for the group.
+
+```plaintext
+GET /groups/:id/transfer
+```
+
+Supported attributes:
+
+| Attribute | Type              | Required | Description |
+|:----------|:------------------|:---------|:------------|
+| `id`      | integer or string | Yes      | The ID or [URL-encoded path of the group](rest/_index.md#namespaced-paths). |
+
+If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following
+response attributes:
+
+| Attribute      | Type     | Description |
+|:---------------|:---------|:------------|
+| `error`        | string   | Reason the last transfer failed. `null` unless `status` is `failed`. |
+| `scheduled_at` | datetime | When the current transfer was scheduled. `null` unless `status` is `scheduled` or `in_progress`. |
+| `status`       | string   | Status of the latest transfer. One of `scheduled`, `in_progress`, or `failed`. `null` if no transfer was requested, or if the latest transfer succeeded. |
+
+While GitLab retries a transfer after an unexpected error, `status` can change from `failed` back to `scheduled` or `in_progress`.
+
+Example request:
+
+```shell
+curl --request GET \
+  --header "PRIVATE-TOKEN: <your_access_token>" \
+  --url "https://gitlab.example.com/api/v4/groups/1/transfer"
+```
+
+Example response:
+
+```json
+{
+  "status": "failed",
+  "scheduled_at": null,
+  "error": "The parent group already has a subgroup or a project with the same path."
+}
+```
 
 #### List all locations available for group transfer
 
@@ -2279,6 +2334,7 @@ Example response:
 ### List all group and project access tokens for a group
 
 - `all` value for the `state` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260698) in GitLab 19.6.
+- `role` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277553) in GitLab 19.7.
 
 Lists all group and project access tokens associated with a top-level group.
 
@@ -2324,6 +2380,7 @@ Example response:
     "active": true,
     "expires_at": "2025-06-19",
     "access_level": 10,
+    "role": "Guest",
     "resource_type": "group",
     "resource_id": 77449520
   }

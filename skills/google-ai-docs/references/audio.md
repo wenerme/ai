@@ -158,6 +158,36 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = uploadedFile.MimeType,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -519,6 +549,84 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var youtubeUrl = "https://www.youtube.com/watch?v=ku-N-eS1lgM";
+
+var prompt = """
+    Process the audio file and generate a detailed transcription.
+
+    Requirements:
+
+    1. Identify distinct speakers (e.g., Speaker 1, Speaker 2).
+    2. Provide accurate timestamps for each segment (Format: MM:SS).
+    3. Detect the primary language of each segment.
+    4. If not English, provide the English translation.
+    5. Identify the primary emotion: Happy, Sad, Angry, or Neutral.
+    6. Provide a brief summary at the beginning.
+    """;
+
+var responseSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["summary"] = new Dictionary<string, object> { ["type"] = "string" },
+        ["segments"] = new Dictionary<string, object>
+        {
+            ["type"] = "array",
+            ["items"] = new Dictionary<string, object>
+            {
+                ["type"] = "object",
+                ["properties"] = new Dictionary<string, object>
+                {
+                    ["speaker"] = new Dictionary<string, object> { ["type"] = "string" },
+                    ["timestamp"] = new Dictionary<string, object> { ["type"] = "string" },
+                    ["content"] = new Dictionary<string, object> { ["type"] = "string" },
+                    ["language"] = new Dictionary<string, object> { ["type"] = "string" },
+                    ["emotion"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "string",
+                        ["enum"] = new List<string> { "happy", "sad", "angry", "neutral" },
+                    },
+                },
+                ["required"] = new List<string> { "speaker", "timestamp", "content", "emotion" },
+            },
+        },
+    },
+    ["required"] = new List<string> { "summary", "segments" },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = youtubeUrl,
+            MimeType = VideoContentMimeType.VideoMp4,
+        }),
+        Content.CreateText(new TextContent { Text = prompt }),
+    }),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = responseSchema,
+        })
+    ),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -781,6 +889,37 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+// Upload an audio file using the Files API (recommended for files > 20 MB)
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = uploadedFile.MimeType,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -964,6 +1103,34 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var audioBytes = await File.ReadAllBytesAsync("path/to/small-sample.mp3");
+var base64Audio = Convert.ToBase64String(audioBytes);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
+        Content.CreateAudio(new AudioContent
+        {
+            Data = base64Audio,
+            MimeType = AudioContentMimeType.AudioMp3,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -1141,6 +1308,36 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Generate a transcript of the speech." }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = uploadedFile.MimeType,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 CLI
 
 ```bash
@@ -1282,6 +1479,36 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Provide a transcript from 02:30 to 03:29." }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = uploadedFile.MimeType,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 CLI
 
 ```bash
@@ -1364,6 +1591,44 @@ const interaction = await ai.interactions.create({
 });
 
 console.log(interaction.output_text);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "interview.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mpeg" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = uploadedFile.MimeType,
+            Processing = new AudioStaticMediaProcessing
+            {
+                StartOffset = "60s",
+                EndOffset = "150s",
+            },
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "Summarize the speaker's main points in this segment.",
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -1485,6 +1750,33 @@ func main() {
 
     fmt.Println(response.TotalTokens)
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Models.CountTokensAsync(
+    "gemini-4-hydrogen",
+    new Content
+    {
+        Parts = new List<Part>
+        {
+            Part.FromUri(uploadedFile.Uri!, uploadedFile.MimeType),
+        },
+    }
+);
+
+Console.WriteLine(response.TotalTokens);
 ```
 
 ## Supported audio formats {#supported-formats}

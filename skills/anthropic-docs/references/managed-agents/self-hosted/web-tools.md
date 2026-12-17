@@ -58,6 +58,8 @@ Your server [refuses to save an agent](https://platform.claude.com/docs/en/manag
 
 * **Domain lists don’t limit search queries:** Each query still goes to the search service.
 * **Web tools run outside your sandboxes:** Your inference provider runs each search and fetch, so a sandbox’s network rules don’t apply to them.
+* **Agents fetch only URLs from certain sources:** A URL must come from a user message, a custom tool result, a search result, or a fetched page. If it appears only in a system prompt, a file, or an MCP tool result, send it in a user message.
+* **Each fetch adds a model request:** Your inference provider bills you for that request.
 
 ## Next steps
 

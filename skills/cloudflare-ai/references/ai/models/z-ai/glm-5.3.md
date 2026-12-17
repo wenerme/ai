@@ -30,12 +30,14 @@ Use with the [Workers AI binding](https://developers.cloudflare.com/ai-gateway/u
 Calling the provider directly? Use the provider's model name instead, including with [provider-native endpoints](https://developers.cloudflare.com/ai-gateway/usage/providers/) or the provider's own SDK. For example, Anthropic's name for `anthropic/claude-opus-4.8` is `claude-opus-4-8`.
 
 - Third-party
+- Zero data retention
 
 GLM-5.3 from Z.ai, available through Cloudflare Workers AI and Subconscious.
 
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://www.zhipuai.cn/) |
+| Zero data retention | Yes |
 | Request formats | Chat Completions, Responses |
 
 ## Providers

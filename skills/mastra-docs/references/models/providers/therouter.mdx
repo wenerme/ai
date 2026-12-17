@@ -5,7 +5,7 @@ description: "Browse TheRouter model IDs, capabilities, context windows, and pri
 
 # [TheRouter logo]TheRouter
 
-Access 1 TheRouter model through Mastra's model router. Authentication is handled automatically using the `THEROUTER_API_KEY` environment variable.
+Access 2 TheRouter models through Mastra's model router. Authentication is handled automatically using the `THEROUTER_API_KEY` environment variable.
 
 Learn more in the [TheRouter documentation](https://therouter.ai/docs/quickstart/).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "therouter/openai/gpt-4o-mini"
+  model: "therouter/anthropic/claude-haiku-4.5"
 });
 
 // Generate a response
@@ -40,6 +40,18 @@ for await (const chunk of stream.textStream) {
 <ProviderModelsTable
   models={[
   {
+    "model": "therouter/anthropic/claude-haiku-4.5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 200000,
+    "maxOutput": 8192,
+    "inputCost": 1.15,
+    "outputCost": 5.75
+  },
+  {
     "model": "therouter/openai/gpt-4o-mini",
     "imageInput": true,
     "audioInput": false,
@@ -48,8 +60,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": false,
     "contextWindow": 128000,
     "maxOutput": 16384,
-    "inputCost": 0.162,
-    "outputCost": 0.648
+    "inputCost": 0.1725,
+    "outputCost": 0.69
   }
 ]}
 />
@@ -69,7 +81,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://api.therouter.ai/v1",
-    id: "therouter/openai/gpt-4o-mini",
+    id: "therouter/anthropic/claude-haiku-4.5",
     apiKey: process.env.THEROUTER_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -91,7 +103,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "therouter/openai/gpt-4o-mini"
-      : "therouter/openai/gpt-4o-mini";
+      : "therouter/anthropic/claude-haiku-4.5";
   }
 });
 ```

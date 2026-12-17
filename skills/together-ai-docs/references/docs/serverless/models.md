@@ -117,6 +117,12 @@ Use the [speech endpoint](https://docs.together.ai/reference/audio-speech.md) fo
 * [PDF to podcast notebook](https://github.com/togethercomputer/together-cookbook/blob/main/apps/PDF_to_Podcast.ipynb): Generate a NotebookLM-style podcast from a PDF.
 * [Audio podcast agent workflow](https://github.com/togethercomputer/together-cookbook/blob/main/agents/Serial_Chain_Agent_Workflow.ipynb): Generate audio files from input content with an agent workflow.
 
+## Image and video models
+
+Serverless inference doesn't offer image or video generation models. The [Deprecations](https://docs.together.ai/docs/deprecations.md) page lists the models that were available.
+
+To run an image or video generation model yourself, deploy it in your own container with [dedicated container inference](https://docs.together.ai/docs/dedicated-container-inference.md).
+
 ## Passthrough models
 
 A *passthrough model* runs on a third-party provider's infrastructure. When you call one, Together forwards your request to the provider, which handles your prompts and other inputs under its own data policy.

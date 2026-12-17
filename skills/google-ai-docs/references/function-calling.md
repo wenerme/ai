@@ -276,6 +276,67 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var scheduleMeetingFunction = new Function
+{
+    Name = "schedule_meeting",
+    Description = "Schedules a meeting with specified attendees at a given time and date.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["attendees"] = new Dictionary<string, object>
+            {
+                ["type"] = "array",
+                ["items"] = new Dictionary<string, object> { ["type"] = "string" },
+            },
+            ["date"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "Date (e.g., '2024-07-29')",
+            },
+            ["time"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "Time (e.g., '15:00')",
+            },
+            ["topic"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The meeting topic.",
+            },
+        },
+        ["required"] = new List<string> { "attendees", "date", "time", "topic" },
+    },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning."),
+    Tools = new List<Tool> { Tool.CreateFunction(scheduleMeetingFunction) },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } fc)
+    {
+        Console.WriteLine($"Function to call: {fc.Name}");
+        Console.WriteLine($"Arguments: {JsonSerializer.Serialize(fc.Arguments)}");
+    }
+}
+```
+
 ### Get Weather {#weather}
 
 This example shows how to define a function that retrieves temperature data for a location, enabling the model to call external APIs to answer queries requiring real-time or external information.
@@ -489,6 +550,51 @@ func main() {
             fmt.Println("Function to call:", fc.Name)
             fmt.Println("Arguments:", fc.Arguments)
         }
+    }
+}
+```
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var weatherFunction = new Function
+{
+    Name = "get_current_temperature",
+    Description = "Gets the current temperature for a given location.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["location"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The city name, e.g. San Francisco",
+            },
+        },
+        ["required"] = new List<string> { "location" },
+    },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What's the temperature in London?"),
+    Tools = new List<Tool> { Tool.CreateFunction(weatherFunction) },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } fc)
+    {
+        Console.WriteLine($"Function to call: {fc.Name}");
+        Console.WriteLine($"Arguments: {JsonSerializer.Serialize(fc.Arguments)}");
     }
 }
 ```
@@ -716,6 +822,62 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var createChartFunction = new Function
+{
+    Name = "create_bar_chart",
+    Description = "Creates a bar chart given a title, labels, and values.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["title"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The title for the chart.",
+            },
+            ["labels"] = new Dictionary<string, object>
+            {
+                ["type"] = "array",
+                ["items"] = new Dictionary<string, object> { ["type"] = "string" },
+            },
+            ["values"] = new Dictionary<string, object>
+            {
+                ["type"] = "array",
+                ["items"] = new Dictionary<string, object> { ["type"] = "number" },
+            },
+        },
+        ["required"] = new List<string> { "title", "labels", "values" },
+    },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."),
+    Tools = new List<Tool> { Tool.CreateFunction(createChartFunction) },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } fc)
+    {
+        Console.WriteLine($"Function to call: {fc.Name}");
+        Console.WriteLine($"Arguments: {JsonSerializer.Serialize(fc.Arguments)}");
+    }
+}
+```
+
 ## How function calling works {#how-it-works}
 
 ![](https://www.gstatic.com/cloud-cms/6fae8435a773b720d5db0c8746efb318.png)
@@ -874,6 +1036,40 @@ func main() {
     })
     _ = setLightValuesDeclaration
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI.Interactions.Models.Interactions;
+
+var setLightValuesDeclaration = Tool.CreateFunction(new Function
+{
+    Name = "set_light_values",
+    Description = "Sets the brightness and color temperature of a light.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["brightness"] = new Dictionary<string, object>
+            {
+                ["type"] = "integer",
+                ["description"] = "Light level from 0 to 100",
+            },
+            ["color_temp"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["enum"] = new List<string> { "daylight", "cool", "warm" },
+                ["description"] = "Color temperature",
+            },
+        },
+        ["required"] = new List<string> { "brightness", "color_temp" },
+    },
+});
+
+static Dictionary<string, object> SetLightValues(int brightness, string colorTemp) =>
+    new() { ["brightness"] = brightness, ["colorTemperature"] = colorTemp };
 ```
 
 ### Step 2: Call the model with function declarations {#step-2}
@@ -1044,6 +1240,28 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Turn the lights down to a romantic level"),
+    Tools = new List<Tool> { setLightValuesDeclaration },
+});
+
+var fcStep = (response.Interaction?.Steps ?? [])
+    .Select(s => s.FunctionCallStep)
+    .FirstOrDefault(fc => fc != null);
+Console.WriteLine(JsonSerializer.Serialize(fcStep));
+```
+
 The model returns a `function_call` step with `type`, `name`, and `arguments`:
 
 ```python
@@ -1211,6 +1429,21 @@ func main() {
             }
         }
     }
+}
+```
+
+C#
+
+```csharp
+using System.Text.Json;
+
+Dictionary<string, object>? result = null;
+if (fcStep?.Name == "set_light_values" && fcStep.Arguments != null)
+{
+    var brightness = Convert.ToInt32(fcStep.Arguments["brightness"]);
+    var colorTemp = fcStep.Arguments["color_temp"]?.ToString() ?? "warm";
+    result = SetLightValues(brightness, colorTemp);
+    Console.WriteLine($"Function execution result: {JsonSerializer.Serialize(result)}");
 }
 ```
 
@@ -1406,6 +1639,38 @@ func main() {
         fmt.Println(finalResp.Interaction.GetOutputText())
     }
 }
+```
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var resultStep = Step.CreateFunctionResult(new FunctionResultStep
+{
+    Name = fcStep!.Name,
+    CallId = fcStep.Id,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateText(new TextContent
+            {
+                Text = JsonSerializer.Serialize(result),
+            }),
+        }),
+});
+
+var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    PreviousInteractionId = response.Interaction?.Id,
+    Tools = new List<Tool> { setLightValuesDeclaration },
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
+});
+
+Console.WriteLine(finalResponse.Interaction?.OutputText);
 ```
 
 > **Note:**
@@ -1751,6 +2016,75 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var history = new List<Step>
+{
+    Step.CreateUserInput(new UserInputStep
+    {
+        Content = new List<Content>
+        {
+            Content.CreateText(new TextContent { Text = "Turn the lights down to a romantic level" }),
+        },
+    }),
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Store = false,
+    Input = InteractionsInput.CreateArrayOfStep(history),
+    Tools = new List<Tool> { setLightValuesDeclaration },
+});
+
+if (response.Interaction?.Steps != null)
+{
+    history.AddRange(response.Interaction.Steps);
+}
+
+var fcStep = (response.Interaction?.Steps ?? [])
+    .Select(s => s.FunctionCallStep)
+    .FirstOrDefault(fc => fc != null);
+
+if (fcStep?.Name == "set_light_values" && fcStep.Arguments != null)
+{
+    var brightness = Convert.ToInt32(fcStep.Arguments["brightness"]);
+    var colorTemp = fcStep.Arguments["color_temp"]?.ToString() ?? "warm";
+    var result = SetLightValues(brightness, colorTemp);
+
+    history.Add(Step.CreateFunctionResult(new FunctionResultStep
+    {
+        Name = fcStep.Name,
+        CallId = fcStep.Id,
+        Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+            new List<FunctionResultSubcontent>
+            {
+                FunctionResultSubcontent.CreateText(new TextContent
+                {
+                    Text = JsonSerializer.Serialize(result),
+                }),
+            }),
+    }));
+
+    var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "gemini-4-hydrogen",
+        Store = false,
+        Input = InteractionsInput.CreateArrayOfStep(history),
+        Tools = new List<Tool> { setLightValuesDeclaration },
+    });
+
+    Console.WriteLine(finalResponse.Interaction?.OutputText);
+}
+```
+
 ## Function declarations {#function-declarations}
 
 A function declaration is passed as a tool and includes:
@@ -2006,6 +2340,81 @@ func main() {
             fc := step.FunctionCallStep
             fmt.Printf("%s(%v)\n", fc.Name, fc.Arguments)
         }
+    }
+}
+```
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var powerDiscoBall = Tool.CreateFunction(new Function
+{
+    Name = "power_disco_ball",
+    Description = "Powers the disco ball.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["power"] = new Dictionary<string, object> { ["type"] = "boolean" },
+        },
+        ["required"] = new List<string> { "power" },
+    },
+});
+
+var startMusic = Tool.CreateFunction(new Function
+{
+    Name = "start_music",
+    Description = "Play music.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["energetic"] = new Dictionary<string, object> { ["type"] = "boolean" },
+            ["loud"] = new Dictionary<string, object> { ["type"] = "boolean" },
+        },
+        ["required"] = new List<string> { "energetic", "loud" },
+    },
+});
+
+var dimLights = Tool.CreateFunction(new Function
+{
+    Name = "dim_lights",
+    Description = "Dim the lights.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["brightness"] = new Dictionary<string, object> { ["type"] = "number" },
+        },
+        ["required"] = new List<string> { "brightness" },
+    },
+});
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Turn this place into a party!"),
+    Tools = new List<Tool> { powerDiscoBall, startMusic, dimLights },
+    GenerationConfig = new GenerationConfig
+    {
+        ToolChoice = ToolChoice.CreateToolChoiceType(ToolChoiceType.Any),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } fc)
+    {
+        Console.WriteLine($"{fc.Name}({JsonSerializer.Serialize(fc.Arguments)})");
     }
 }
 ```
@@ -2286,6 +2695,81 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var getWeatherForecast = Tool.CreateFunction(new Function
+{
+    Name = "get_weather_forecast",
+    Description = "Gets the current weather temperature for a given location.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["location"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The location",
+            },
+        },
+        ["required"] = new List<string> { "location" },
+    },
+});
+
+var setThermostatTemperature = Tool.CreateFunction(new Function
+{
+    Name = "set_thermostat_temperature",
+    Description = "Sets the thermostat to a desired temperature.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["temperature"] = new Dictionary<string, object>
+            {
+                ["type"] = "integer",
+                ["description"] = "The temperature in Celsius",
+            },
+        },
+        ["required"] = new List<string> { "temperature" },
+    },
+});
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C."),
+    Tools = new List<Tool> { getWeatherForecast, setThermostatTemperature },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } fc)
+    {
+        Console.WriteLine($"Function to call: {fc.Name}");
+        Console.WriteLine($"Arguments: {JsonSerializer.Serialize(fc.Arguments)}");
+    }
+    else if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var part in outputStep.Content ?? [])
+        {
+            if (part.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+            }
+        }
+    }
+}
+```
+
 ## Scaling to large tool libraries {#tool-retrieval}
 
 Every function declaration you send is billed as input tokens on every request,
@@ -2456,6 +2940,24 @@ func main() {
     }
     _ = generationConfig
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI.Interactions.Models.Interactions;
+
+var generationConfig = new GenerationConfig
+{
+    ToolChoice = ToolChoice.CreateToolChoiceConfig(new ToolChoiceConfig
+    {
+        AllowedTools = new AllowedTools
+        {
+            Mode = ToolChoiceType.Any,
+            Tools = new List<string> { "get_current_temperature" },
+        },
+    }),
+};
 ```
 
 ## Multi-tool use {#native-tools}
@@ -2773,6 +3275,79 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var getWeather = Tool.CreateFunction(new Function
+{
+    Name = "get_weather",
+    Description = "Gets the weather for a requested city.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["city"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The city and state, e.g. Utqiaġvik, Alaska",
+            },
+        },
+        ["required"] = new List<string> { "city" },
+    },
+});
+
+var tools = new List<Tool>
+{
+    Tool.CreateGoogleSearch(new GoogleSearch()),
+    getWeather,
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "What is the northernmost city in the United States? What's the weather like there today?"),
+    Tools = tools,
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } fcStep)
+    {
+        Console.WriteLine($"Function call: {fcStep.Name} (ID: {fcStep.Id})");
+        var resultJson = JsonSerializer.Serialize(new { response = "Very cold. 22 degrees Fahrenheit." });
+
+        var resultStep = Step.CreateFunctionResult(new FunctionResultStep
+        {
+            Name = fcStep.Name,
+            CallId = fcStep.Id,
+            Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+                new List<FunctionResultSubcontent>
+                {
+                    FunctionResultSubcontent.CreateText(new TextContent { Text = resultJson }),
+                }),
+        });
+
+        var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+        {
+            Model = "gemini-4-hydrogen",
+            PreviousInteractionId = response.Interaction?.Id,
+            Tools = tools,
+            Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
+        });
+
+        Console.WriteLine(response2.Interaction?.OutputText);
+    }
+}
+```
+
 ## Multimodal function responses {#multimodal}
 
 For Gemini 3 and later models, you can include multimodal content in
@@ -3035,6 +3610,48 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var toolCall = (interaction.Steps ?? [])
+    .Select(s => s.FunctionCallStep)
+    .First(fc => fc != null);
+
+using var httpClient = new HttpClient();
+var imageBytes = await httpClient.GetByteArrayAsync("https://goo.gle/instrument-img");
+var base64ImageData = Convert.ToBase64String(imageBytes);
+
+var resultStep = Step.CreateFunctionResult(new FunctionResultStep
+{
+    Name = toolCall.Name,
+    CallId = toolCall.Id,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateText(new TextContent { Text = "instrument.jpg" }),
+            FunctionResultSubcontent.CreateImage(new ImageContent
+            {
+                MimeType = ImageContentMimeType.ImageJpeg,
+                Data = base64ImageData,
+            }),
+        }),
+});
+
+var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    PreviousInteractionId = interaction.Id,
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
+});
+
+Console.WriteLine(finalResponse.Interaction?.OutputText);
+```
+
 ### Return files by URI {#file-uri}
 
 Inline data counts toward the request size limit. For large files, such as
@@ -3133,6 +3750,60 @@ const finalInteraction = await client.interactions.create({
 });
 
 console.log(finalInteraction.output_text);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var toolCall = (interaction.Steps ?? [])
+    .Select(s => s.FunctionCallStep)
+    .First(fc => fc != null);
+
+// Your tool uploads the files and returns their URIs.
+var sheet = await client.Files.UploadAsync(
+    "q3_sales.xlsx",
+    new Google.GenAI.Types.UploadFileConfig
+    {
+        MimeType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    });
+var clip = await client.Files.UploadAsync("store_walkthrough.mp4");
+
+var resultStep = Step.CreateFunctionResult(new FunctionResultStep
+{
+    Name = toolCall.Name,
+    CallId = toolCall.Id,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateText(new TextContent { Text = """{"status": "ok"}""" }),
+            FunctionResultSubcontent.CreateDocument(new DocumentContent
+            {
+                Uri = sheet.Uri,
+                MimeType = DocumentContentMimeType.Of(
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+            }),
+            FunctionResultSubcontent.CreateVideo(new VideoContent
+            {
+                Uri = clip.Uri,
+                MimeType = VideoContentMimeType.VideoMp4,
+                Processing = Processing.CreateProcessingEnum(ProcessingEnum.Agentic),
+            }),
+        }),
+});
+
+var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    PreviousInteractionId = interaction.Id,
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
+});
+
+Console.WriteLine(finalResponse.Interaction?.OutputText);
 ```
 
 REST
@@ -3312,6 +3983,100 @@ const turn2 = await ai.interactions.create({
 });
 
 console.log(turn2.output_text);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var manualFile = await client.Files.UploadAsync("service_manual.pdf");
+
+var tools = new List<Tool>
+{
+    Tool.CreateFunction(new Function
+    {
+        Name = "inspect_document_pages",
+        Description = "Load specific pages of service_manual.pdf.",
+        Parameters = new Dictionary<string, object>
+        {
+            ["type"] = "object",
+            ["properties"] = new Dictionary<string, object>
+            {
+                ["start_page"] = new Dictionary<string, object>
+                {
+                    ["type"] = "integer",
+                    ["description"] = "1-indexed start page.",
+                },
+                ["end_page"] = new Dictionary<string, object>
+                {
+                    ["type"] = "integer",
+                    ["description"] = "1-indexed end page.",
+                },
+            },
+            ["required"] = new List<string> { "start_page", "end_page" },
+        },
+    }),
+};
+
+var turn1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Tools = tools,
+    Input = InteractionsInput.CreateStr(
+        "Use inspect_document_pages to read pages 14-16 of service_manual.pdf."),
+});
+
+var call = (turn1.Interaction?.Steps ?? [])
+    .Select(s => s.FunctionCallStep)
+    .OfType<FunctionCallStep>()
+    .First();
+
+var startPage = Convert.ToInt32(call.Arguments!["start_page"]);
+var endPage = Convert.ToInt32(call.Arguments["end_page"]);
+
+var resultStep = Step.CreateFunctionResult(new FunctionResultStep
+{
+    CallId = call.Id,
+    Name = call.Name,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateDocument(new DocumentContent
+            {
+                Uri = manualFile.Uri,
+                MimeType = DocumentContentMimeType.ApplicationPdf,
+                Resolution = MediaResolution.High,
+                Processing = DocumentProcessing.CreateDocumentMediaProcessing(
+                    DocumentMediaProcessing.CreateDocumentStaticMediaProcessing(
+                        new DocumentStaticMediaProcessing
+                        {
+                            PageOptions = new PageProcessingOptions
+                            {
+                                StartPage = startPage,
+                                EndPage = endPage,
+                                ContentLayers = new List<PageProcessingOptionsContentLayer>
+                                {
+                                    PageProcessingOptionsContentLayer.PageImage,
+                                },
+                            },
+                        })),
+            }),
+        }),
+});
+
+var turn2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    PreviousInteractionId = turn1.Interaction?.Id,
+    Tools = tools,
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
+});
+
+Console.WriteLine(turn2.Interaction?.OutputText);
 ```
 
 REST
@@ -3519,6 +4284,29 @@ func main() {
     }
     _ = resp
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Check the weather in San Francisco."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateMcpServer(new MCPServer
+        {
+            Name = "weather",
+            Url = "https://gemini-api-demos.uc.r.appspot.com/mcp",
+        }),
+    },
+});
 ```
 
 ## Stream tool calls {#streaming-tool-calls}
@@ -3841,6 +4629,91 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text;
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var weatherTool = Tool.CreateFunction(new Function
+{
+    Name = "get_weather",
+    Description = "Gets the weather for a given location.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["location"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The city and state",
+            },
+        },
+        ["required"] = new List<string> { "location" },
+    },
+});
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What is the weather in Paris?"),
+    Tools = new List<Tool> { weatherTool },
+    Stream = true,
+});
+
+var currentCalls = new Dictionary<int, (string Id, string Name, StringBuilder Args)>();
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepStart() is { } stepStart
+            && stepStart.GetStepFunctionCall() is { } fcStep)
+        {
+            var argsBuilder = new StringBuilder();
+            if (fcStep.Arguments is { Count: > 0 })
+            {
+                argsBuilder.Append(JsonSerializer.Serialize(fcStep.Arguments));
+            }
+            currentCalls[stepStart.Index] = (fcStep.Id, fcStep.Name, argsBuilder);
+        }
+        else if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaArgumentsDelta() is { Arguments: not null } argsDelta
+                && currentCalls.TryGetValue(stepDelta.Index, out var call))
+            {
+                call.Args.Append(argsDelta.Arguments);
+            }
+            else if (stepDelta.GetDeltaText() is { } textDelta)
+            {
+                Console.Write(textDelta.Text);
+            }
+        }
+        else if (sseEvent.GetDataInteractionCompleted() != null)
+        {
+            var toolCalls = currentCalls.Values.Select(c => new
+            {
+                type = "function_call",
+                id = c.Id,
+                name = c.Name,
+                arguments = c.Args.Length > 0
+                    ? JsonSerializer.Deserialize<Dictionary<string, object>>(c.Args.ToString())
+                    : new Dictionary<string, object>(),
+            }).ToList();
+
+            Console.WriteLine("\nFinal tool calls ready to execute:");
+            Console.WriteLine(JsonSerializer.Serialize(
+                toolCalls, new JsonSerializerOptions { WriteIndented = true }));
+        }
+    }
+}
+```
+
 ### Stream function call arguments (Preview) {#stream-function-call-arguments}
 
 By default, the API buffers function call arguments until the full call completes. On `v1beta` with Gemini 3 and later models, set `stream_function_call_arguments` to `true` inside `generation_config` to receive partial JSON chunks in `arguments_delta` events as the model generates them. This keeps connections active during large tool calls, such as writing files.
@@ -3935,6 +4808,74 @@ for await (const event of stream) {
     const call = buffers[event.index];
     console.log(`\n${call.name}:`, JSON.parse(call.arguments));
   }
+}
+```
+
+C#
+
+```csharp
+using System.Text;
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var writeFileTool = Tool.CreateFunction(new Function
+{
+    Name = "write_file",
+    Description = "Writes text content to a file.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["path"] = new Dictionary<string, object> { ["type"] = "string" },
+            ["content"] = new Dictionary<string, object> { ["type"] = "string" },
+        },
+        ["required"] = new List<string> { "path", "content" },
+    },
+});
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Write a haiku about rain to rain.txt."),
+    Tools = new List<Tool> { writeFileTool },
+    GenerationConfig = new GenerationConfig
+    {
+        StreamFunctionCallArguments = true,
+        ToolChoice = ToolChoice.CreateToolChoiceType(ToolChoiceType.Validated),
+    },
+    Stream = true,
+});
+
+var buffers = new Dictionary<int, (string Name, StringBuilder Arguments)>();
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepStart() is { } stepStart
+            && stepStart.GetStepFunctionCall() is { } fcStep)
+        {
+            buffers[stepStart.Index] = (fcStep.Name, new StringBuilder());
+        }
+        else if (sseEvent.GetDataStepDelta() is { } stepDelta
+            && stepDelta.GetDeltaArgumentsDelta() is { } argsDelta
+            && buffers.TryGetValue(stepDelta.Index, out var call))
+        {
+            var chunk = argsDelta.Arguments ?? "";
+            call.Arguments.Append(chunk);
+            Console.Write(chunk);
+        }
+        else if (sseEvent.GetDataStepStop() is { } stepStop
+            && buffers.TryGetValue(stepStop.Index, out var finished))
+        {
+            var parsed = JsonSerializer.Deserialize<JsonElement>(finished.Arguments.ToString());
+            Console.WriteLine($"\n{finished.Name}: {parsed}");
+        }
+    }
 }
 ```
 

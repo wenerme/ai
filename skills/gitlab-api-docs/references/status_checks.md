@@ -144,7 +144,7 @@ POST /projects/:id/merge_requests/:merge_request_iid/status_check_responses
 | `merge_request_iid`        | integer | yes      | IID of a merge request                                                                            |
 | `sha`                      | string  | yes      | SHA at `HEAD` of the source branch                                                                |
 | `external_status_check_id` | integer | yes      | ID of an external status check                                                                    |
-| `status`                   | string  | no       | Set to `pending` to mark the check as pending, `passed` to pass the check, or `failed` to fail it |
+| `status`                   | string  | yes      | Set to `pending` to mark the check as pending, `passed` to pass the check, or `failed` to fail it |
 
 > [!note]
 > `sha` must be the SHA at the `HEAD` of the merge request's source branch.

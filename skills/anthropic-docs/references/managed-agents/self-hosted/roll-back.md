@@ -29,6 +29,13 @@ If you aren’t sure, try a redeploy. An old release that refuses the database l
   If you redeploy 0.16.x or earlier, sessions that the new release served can fail or end and can lose their `/workspace` files.
 </Warning>
 
+Releases 0.18.0 and earlier refuse the database after either of these events:
+
+* An agent has started a [dynamic workflow](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows) run, even one that failed. To prevent a first run, [set `workflows.enabled` to `false`](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows#turn-off) now.
+* All of your servers have had the `skills.store` setting at the same time, even if you removed it later.
+
+Releases 0.17.0 and earlier can refuse the `self-hosted-2026-12-01` beta. If you return to one, remove that beta from your clients while they’re stopped.
+
 Check the new archive’s `CHANGELOG.md` for extra work to go back from each release. Add that work to the next two steps, which both methods share.
 
 ## Prepare the old release’s files
@@ -56,6 +63,12 @@ The old files can give back access that you took away later, so repeat these cha
 * **Replaced credentials:** Update each credential that you replaced during or after the upgrade.
 * **Egress gateway:** If you turned it on after the upgrade, turn it on here too. Otherwise, sandboxes get their earlier network access back.
 
+Releases 0.18.0 and earlier can also need changes outside those files:
+
+* **Access limits:** They ignore an environment’s own list of hosts and any changes to what a role may do. Enforce those limits in your firewall or identity provider.
+* **Your own authorization service:** They ask about a whole resource, such as a memory store, and never about its parts. If your rules deny only a part, deny the whole resource before you roll back.
+* **PgBouncer:** They can stall behind PgBouncer 1.26 or later in transaction mode, so [leave transaction mode](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#pgbouncer).
+
 ## Turn off idle cleanup
 
 Idle cleanup deletes a session’s `/workspace` files after the session has been idle for a set time. On 0.17.x or earlier and after any restore, it can delete files that you still need.
@@ -74,6 +87,17 @@ Turn it off for every rollback, because a redeploy can end in a restore. Change 
 
 **If you’re restoring, continue with [Restore a database backup](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup).** If you’re redeploying, go on to the next step.
 
+## Stop using what the old release lacks
+
+If you’ve used any of these features on 0.20.0, make the following changes while that release is still running:
+
+* **Advisors:** Remove the [session advisor](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#give-the-session-an-advisor) from each agent that has one. The old release can’t start sessions for those agents.
+* **The `multiagent_20261001` type:** Change the agent’s `multiagent` type to `coordinator`, or the old release refuses its sessions or drops its subagents. If the agent has no subagents, remove `multiagent` instead.
+* **Async tools:** Let each session that uses async tools finish and then archive it. Its turns can fail on the old release.
+* **Files API:** Stop giving agents work, let sessions finish, and [download the outputs](https://platform.claude.com/docs/en/managed-agents/self-hosted/files#download-outputs) that you need, because the old release can’t serve them. Then, have clients stop sending the `self-hosted-files-2026-12-09` beta, which the old release can refuse.
+
+You can leave [scheduled deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments) as they are, but they don’t run until you upgrade again.
+
 ## Redeploy the old release
 
 Plan for an outage. Stop your clients and let running sessions finish if they can. Then, stop any workers that you started yourself.
@@ -82,6 +106,8 @@ If the old release is 0.16.x or earlier, [copy the files that you need](https://
 
 <Tabs>
   <Tab title="Kubernetes">
+    First, set `server.resources.limits.memory` in the old server values file to the limit that you run now, which is `6Gi` unless you changed it. With the old chart’s 4 GiB limit, a session that has a thread larger than 512 MiB ends permanently.
+
     If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
 
     Set `$server` to the name of your server’s Deployment:

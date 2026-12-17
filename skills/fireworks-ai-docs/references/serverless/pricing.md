@@ -62,6 +62,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [HY4 Flash](https://app.fireworks.ai/models/fireworks/hy4-flash) | \$0.07 / \$0.003 / \$0.281 | \$0.0875 / \$0.00375 / \$0.35125 | \$0.035 / \$0.0015 / \$0.1405 |
 | [Qwen 4 Max](https://app.fireworks.ai/models/fireworks/qwen4-max) | \$1.50 / \$0.075 / \$4.50 | \$1.875 / \$0.09375 / \$5.625 | \$0.75 / \$0.0375 / \$2.25 |
 | [Qwen 3.8 Max](https://app.fireworks.ai/models/fireworks/qwen3p8-max) | \$2.00 / \$0.25 / \$6.00 | \$3.00 / \$0.375 / \$9.00 | — |
+| [MiniMax M4](https://app.fireworks.ai/models/fireworks/minimax-m4) | \$0.80 / \$0.05 / \$3.10 | \$1.20 / \$0.075 / \$4.65 | — |
 | [MiniMax M3](https://app.fireworks.ai/models/fireworks/minimax-m3) | \$0.30 / \$0.06 / \$1.20 | \$0.45 / \$0.09 / \$1.80 | — |
 | [NVIDIA Nemotron 3.5 Lightning 30B A3B](https://app.fireworks.ai/models/fireworks/nemotron-lightning-3p5-30b-a3b) | \$0.05 / \$0.01 / \$0.20 | \$0.0625 / \$0.0125 / \$0.25 | \$0.025 / \$0.005 / \$0.10 |
 | [NVIDIA Nemotron 3 Ultra (Preview)](https://app.fireworks.ai/models/fireworks/nemotron-3-ultra-nvfp4) | \$0.60 / \$0.12 / \$2.40 | \$0.75 / \$0.15 / \$3.00 | \$0.30 / \$0.06 / \$1.20 |

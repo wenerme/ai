@@ -18,6 +18,7 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 - `409 Conflict` for a SAST vulnerability resolution that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274422) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `prevent_duplicate_sast_vulnerability_resolutions`. Enabled by default.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) to return `403 Forbidden` when `start_workflow` is `true` and `workflow_definition` names neither a GitLab flow nor a foundational agent that can run in a CI job in GitLab 19.7.
 - `409 Conflict` for a SAST false positive detection that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276517) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `sast_fp_detection_one_session_per_vulnerability`. Disabled by default.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279811) to return `429 Too Many Requests` instead of `400 Bad Request` when the top-level group has the maximum number of business logic scans running in GitLab 19.8.
 
 > [!flag]
 > The requirement for a composite identity service account is controlled by a feature flag.
@@ -180,6 +181,16 @@ for the vulnerability, GitLab returns [`409 Conflict`](rest/troubleshooting.md#s
 {
   "message": "A session of this flow is already running for this resource.",
   "reason": "session_in_flight"
+}
+```
+
+If the flow is a [business logic scan](../user/application_security/business_logic_scanning/_index.md)
+and the top-level group already has the maximum number of business logic scans running, GitLab
+returns [`429 Too Many Requests`](rest/troubleshooting.md#status-codes) and does not start the flow:
+
+```json
+{
+  "message": "This group already has 20 business logic security scans running. Try again when one of them finishes."
 }
 ```
 
@@ -375,6 +386,8 @@ To receive lifecycle events instead of polling, use
 
 - Status: Experiment
 
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279811) to return `429 Too Many Requests` instead of `400 Bad Request` when the top-level group has the maximum number of business logic scans running in GitLab 19.8.
+
 Restarts a failed or stopped flow by starting a new flow with the same flow parameters. The new flow runs
 from the beginning. The original flow is not modified and keeps its `failed` or `stopped` status.
 
@@ -385,6 +398,8 @@ is enabled, restarting a SAST vulnerability resolution while another resolution 
 in progress also returns `409 Conflict`, as described in [Trigger a flow](#trigger-a-flow). If the
 `sast_fp_detection_one_session_per_vulnerability` feature flag is enabled, restarting a SAST false positive
 detection while another session of the flow is running for the vulnerability also returns `409 Conflict`.
+Restarting a business logic scan while the top-level group has the maximum number of business logic
+scans running returns `429 Too Many Requests`.
 
 ```plaintext
 POST /ai/duo_workflows/workflows/:workflow_id/restart

@@ -464,14 +464,25 @@ Credentials are matched by URL, so the vault must contain a credential whose `mc
 
 ### Handle connection and authentication failures
 
-Session creation does not validate MCP connectivity or credentials. It does check each declared server’s host against the environment’s networking. With `limited` networking, session creation fails with a 400 error when a host is not allowed, as described under [Provide authentication at session creation](https://platform.claude.com/docs/en/managed-agents/mcp-connector#provide-authentication-at-session-creation). If an MCP server is unreachable or rejects the supplied credential, the session still starts, and you can still interact with it. The session emits a [`session.error`](https://platform.claude.com/docs/en/managed-agents/reference#event-types) event with the `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) of the affected server and a `retry_status` (java, php: `retryStatus`; csharp, go: `RetryStatus`):
+Session creation does not validate MCP connectivity or credentials. It does check each declared server’s host against the environment’s networking. With `limited` networking, session creation fails with a 400 error when a host is not allowed, as described under [Provide authentication at session creation](https://platform.claude.com/docs/en/managed-agents/mcp-connector#provide-authentication-at-session-creation). It also fails [when your organization turns off the MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector#when-your-organization-turns-off-the-mcp-connector). If an MCP server is unreachable or rejects the supplied credential, the session still starts, and you can still interact with it. The session emits a [`session.error`](https://platform.claude.com/docs/en/managed-agents/reference#event-types) event with the `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) of the affected server and a `retry_status` (java, php: `retryStatus`; csharp, go: `RetryStatus`):
 
 | Error type | Meaning |
 | ----- | ----- |
-| `mcp_connection_failed_error` | The MCP server could not be reached (network error, timeout, or non-authentication HTTP failure). |
+| `mcp_connection_failed_error` | The MCP server could not be reached (network error, timeout, or non-authentication HTTP failure), or [your organization turned off the MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector#when-your-organization-turns-off-the-mcp-connector). |
 | `mcp_authentication_failed_error` | Authentication with the MCP server failed: the server rejected the credential from the attached vault, the server required authentication when no matching credential was configured, or an OAuth token refresh failed. |
 
 You can decide whether to block further interaction on this error, trigger a credential rotation, or let the session continue without the affected server’s tools. The connection is retried on the next `session.status_idle` to `session.status_running` transition.
+
+## When your organization turns off the MCP connector
+
+An organization admin can [turn off the MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#turn-off-the-mcp-connector-for-your-organization) in the Claude Console. With it off:
+
+* Creating a session whose agent has MCP servers fails.
+* [Updating a session](https://platform.claude.com/docs/en/managed-agents/session-operations#updating-the-agent-configuration) to add an MCP server fails.
+* Existing sessions continue without their MCP tools. At the start of each turn, the session emits an `mcp_connection_failed_error` for each MCP server.
+* [Validating an MCP OAuth credential](https://platform.claude.com/docs/en/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) in a vault fails.
+
+This Console setting is not available on Amazon Bedrock.
 
 ## Next steps
 

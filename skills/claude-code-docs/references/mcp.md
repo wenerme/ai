@@ -649,7 +649,7 @@ In cloud sessions and chats that have tasks, a [subagent](https://code.claude.co
 
 #### Answer an MCP task's question in the cloud
 
-When a task asks you a question in a cloud session or chat, select **Allow** on the permission prompt, then answer in the form that opens. If the prompt is denied, or if the form closes before you answer, the task keeps waiting, so ask Claude to show the question again.
+When a task asks you a question in a cloud session or claude.ai chat, select **Allow** if a permission prompt appears, then answer in the form that opens. If the prompt is denied or the form closes before you answer, the task keeps waiting, so ask Claude to show the question again.
 
 You can't answer in the **Cowork** option, in Claude Code's [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md), or in recurring work that you schedule from a chat or from Cowork. If Claude reports there, or in any other session or chat, that the question cancelled the MCP task, start the MCP task again from an interactive terminal session.
 
@@ -2007,7 +2007,7 @@ For example, if you added a server named `docs` that has a `pdf` skill, the skil
 /docs:pdf report.pdf
 ```
 
-Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a connector named Docs, or `plugin_my-plugin_docs:pdf` for a `docs` server from `my-plugin`. In `<server>`, spaces and punctuation other than `-` become `_`.
+Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` in the terminal for a connector named Docs, or `plugin_my-plugin_docs:pdf` for a `docs` server from `my-plugin`. In `<server>`, spaces and punctuation other than `-` become `_`.
 
 ### Approvals for MCP skills
 
@@ -2039,7 +2039,7 @@ With `deny` rules, normal [resource reads](#use-mcp-resources) from the server a
 
 ### Security scanning for MCP skills
 
-Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For these connectors, a version loads only after it passes the scan:
+Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For the following connectors, a skill version can load only after its scan finishes, and a version that fails the scan is blocked:
 
 * Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
 * Custom connectors, while your Enterprise organization keeps security scanning turned on in the [**Policy** tab or page of **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). The setting is named **Plugin security scanning** or **Skill and plugin security scanning**.

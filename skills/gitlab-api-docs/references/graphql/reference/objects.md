@@ -1483,6 +1483,7 @@ AI session recorded for AI governance, from GitLab Duo or an external agent.
 | `id` | [`AiGovernanceSessionID!`](scalars.md#aigovernancesessionid) | Global ID of the session. |
 | `mergeRequestLinks` | [`AiGovernanceSessionMergeRequestLinkConnection`](#aigovernancesessionmergerequestlinkconnection) | Links to merge requests the session was started from or created. Empty for sessions from sources other than GitLab Duo. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `noteLinks` | [`AiGovernanceSessionNoteLinkConnection`](#aigovernancesessionnotelinkconnection) | Links to notes that triggered the session or that the session created. Empty for sessions from sources other than GitLab Duo. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
+| `pipelineLinks` | [`AiGovernanceSessionPipelineLinkConnection`](#aigovernancesessionpipelinelinkconnection) | Links to pipelines the session was started from. Empty for sessions from sources other than GitLab Duo. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `project` | [`Project`](#project) | Project the session belongs to. Null for namespace-scoped sessions, or when the current user cannot read the project. |
 | `sessionId` | [`String`](scalars.md#string) | ID of the session in its source. For GitLab Duo sessions, the Duo workflow ID. For other sources, the session ID from the external agent. |
 | `sessionStartedAt` | [`Time!`](scalars.md#time) | Timestamp of when the session started. |
@@ -1564,6 +1565,23 @@ Link between an AI governance session and a note.
 ## `AiGovernanceSessionNoteLinkConnection`
 
 Paginated collection of [`AiGovernanceSessionNoteLink`](#aigovernancesessionnotelink). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
+
+## `AiGovernanceSessionPipelineLink`
+
+Link between an AI governance session and a pipeline.
+
+### `AiGovernanceSessionPipelineLink` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the link was created. |
+| `id` | [`GlobalID!`](scalars.md#globalid) | Global ID of the link. |
+| `linkType` | [`DuoWorkflowPipelineLinkType!`](enums.md#duoworkflowpipelinelinktype) | How the pipeline relates to the session. |
+| `pipeline` | [`Pipeline`](#pipeline) | Linked pipeline. Null when the current user cannot read the pipeline. |
+
+## `AiGovernanceSessionPipelineLinkConnection`
+
+Paginated collection of [`AiGovernanceSessionPipelineLink`](#aigovernancesessionpipelinelink). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
 
 ## `AiGovernanceSessionUsage`
 

@@ -2,12 +2,24 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Graders measure your model's performance against reference answers. Use the [fine-tuning graders API](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/alpha/subresources/graders) to test graders for supported fine-tuning workflows.
+The [endpoints for running and validating fine-tuning
+  graders](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning) shut
+  down on December 15, 2026. [Hosted Evals](https://developers.openai.com/api/docs/guides/evals.md) shut down on
+  November 30, 2026.
 
-Graders for hosted Evals shut down on November 30, 2026. For application
-  evaluations, [use Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md). For
-  fine-tuning graders, see the [fine-tuning
-  timeline](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning).
+[Write Promptfoo assertions](https://developers.openai.com/api/docs/guides/evals.md#recreate-an-evaluation-in-promptfoo) using the criteria from your saved graders. Run the assertions on examples you graded by hand and compare the results with your manual grades.
+
+
+
+<a id="archive"></a>
+
+
+
+## Archived grader reference
+
+
+
+The examples below use the retired grader endpoints.
 
 ## Overview
 
@@ -139,7 +151,7 @@ Where each message is of the following form:
 To use a score model grader, the input is a list of chat messages, each containing a `role` and `content`. The output of the grader will be truncated to the given `range`, and default to 0 for all non-numeric outputs.
 Within each message, the same templating can be used as with other common graders to reference the ground truth or model sample.
 
-Here’s a full runnable code sample:
+This example calls the retired grader endpoint.
 
 Run a score model grader
 
@@ -331,7 +343,7 @@ The second argument is a dictionary of fields from the input data.
 }
 ```
 
-Here's a working example.
+The following examples call the retired grader endpoint.
 
 
 

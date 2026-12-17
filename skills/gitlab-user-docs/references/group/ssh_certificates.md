@@ -103,7 +103,7 @@ Prerequisites:
 To issue user certificates, use the private key from the pair you [created earlier](#add-a-ca-certificate-to-a-top-level-group):
 
 ```shell
-ssh-keygen -s CA -I user@example.com -V +1d user-key.pub
+ssh-keygen -s CA -I user@example.com -n git -V +1d user-key.pub
 ```
 
 The (`user-key.pub`) key is the public key from an SSH key pair that is used by a user for SSH authentication.
@@ -115,18 +115,14 @@ The user certificates can only be used to access the projects in the top-level g
 
 ### Certificate principals
 
-The previous `ssh-keygen` example does not set any certificate principals (`-n` flag).
-Without principals, OpenSSH accepts the certificate for any SSH login user. GitLab maps the
-certificate to a user with the identity (`-I`) value.
+The `-n git` flag sets the certificate principal to `git`,
+because users authenticate to GitLab over SSH as the `git` user (for example, `git@gitlab.com`).
+GitLab maps the certificate to a user with the identity (`-I`) value.
 
-If you sign the certificate with one or more principals, the list must include `git`, because
-users authenticate to GitLab over SSH as the `git` user (for example, `git@gitlab.com`):
+GitLab also accepts certificates signed without the `-n` flag.
+However, other SSH servers, such as OpenSSH 10.3 and later, reject certificates without principals.
 
-```shell
-ssh-keygen -s CA -I user@example.com -n git -V +1d user-key.pub
-```
-
-If `git` is missing from a non-empty principals list, GitLab rejects the certificate with an
+If you set principals and the list does not include `git`, GitLab rejects the certificate with an
 error similar to:
 
 ```plaintext

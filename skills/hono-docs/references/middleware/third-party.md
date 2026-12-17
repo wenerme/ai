@@ -44,6 +44,7 @@ Most of this middleware leverages external libraries.
 
 ### Development
 
+- [apiprofiler (Per-request profiler: SQL, N+1 detection, timeline)](https://github.com/jul6art/apiprofiler/tree/master/packages/hono)
 - [ESLint Config](https://github.com/honojs/middleware/tree/main/packages/eslint-config)
 - [hono-testkit](https://github.com/md-sagban/hono-testkit)
 - [SSG Plugin Essential](https://github.com/honojs/middleware/tree/main/packages/ssg-plugins-essential)
@@ -54,6 +55,7 @@ Most of this middleware leverages external libraries.
 - [Auditstream (Database audit trail context)](https://auditstream.dev/docs/typescript/http/) ([GitHub](https://github.com/auditstream/auditstream-js))
 - [FlareLog (Error tracking & logging)](https://docs.flarelog.dev/frameworks/hono)
 - [Highlight.io](https://www.highlight.io/docs/getting-started/backend-sdk/js/hono)
+- [LogBrew (Error monitoring & tracing)](https://docs.logbrew.co/guides/hono) ([GitHub](https://github.com/LogBrewCo/sdk/tree/main/js/logbrew-hono))
 - [LogTape (Logging)](https://logtape.org/manual/integrations#hono)
 - [OpenTelemetry](https://github.com/honojs/middleware/tree/main/packages/otel)
 - [Prometheus Metrics](https://github.com/honojs/middleware/tree/main/packages/prometheus)
@@ -78,7 +80,6 @@ Most of this middleware leverages external libraries.
 ### UI / Renderer
 
 - [Asyntai AI Chatbot](https://asyntai.com/documentation/integrations/hono/)
-- [Qwik City](https://github.com/honojs/middleware/tree/main/packages/qwik-city)
 - [React Compatibility](https://github.com/honojs/middleware/tree/main/packages/react-compat)
 - [React Renderer](https://github.com/honojs/middleware/tree/main/packages/react-renderer)
 
@@ -99,13 +100,12 @@ Most of this middleware leverages external libraries.
 - [Hono Rate Limiter](https://github.com/rhinobase/hono-rate-limiter)
 - [Hono Problem Details (RFC 9457)](https://github.com/paveg/hono-problem-details)
 - [Hono Simple DI](https://github.com/maou-shonen/hono-simple-DI)
-- [InferDI](https://github.com/inferdi/inferdi/tree/main/packages/hono)
+- [InferDI](https://inferdi.com/adapters/hono) - Dependency injection with inferred service types and compile-time lifetime checks
 - [Idempotency (Stripe-style idempotency keys)](https://github.com/paveg/hono-idempotency)
 - [idempot-js](https://js.idempot.dev) - spec-compliant middleware, supporting multiple storage backends (redis, postgres, mysql, sqlite)
 - [jsonv-ts (Validator, OpenAPI, MCP)](https://github.com/dswbx/jsonv-ts)
 - [MCP](https://github.com/honojs/middleware/tree/main/packages/mcp)
 - [Paymos (Crypto payment webhooks & API client)](https://paymos.io/docs/webhooks) ([GitHub](https://github.com/Paymos-labs/hono-paymos))
-- [RONIN (Database)](https://github.com/ronin-co/hono-client)
 - [Session](https://github.com/honojs/middleware/tree/main/packages/session)
 - [StitchAPI (Typed, resilient API calls + SSE)](https://github.com/rejifald/StitchAPI/tree/main/packages/hono)
 - [tsyringe](https://github.com/honojs/middleware/tree/main/packages/tsyringe)

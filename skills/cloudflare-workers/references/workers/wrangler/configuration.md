@@ -426,30 +426,65 @@ crons = [ "* * * * *" ]
 
 ## Observability
 
-The [Observability](https://developers.cloudflare.com/workers/observability/logs/workers-logs) setting allows you to automatically ingest, store, filter, and analyze logging data emitted from Cloudflare Workers directly from your Cloudflare Worker's dashboard.
+The [Observability](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) setting allows you to automatically ingest, store, filter, and analyze logging and tracing data emitted from Cloudflare Workers directly from your Cloudflare Worker's dashboard.
 
 - `enabled` `boolean` optional
-  - Shorthand for `logs.enabled`. When set to `true` on a Worker, logs for the Worker are persisted. Defaults to `true` for all new Workers.
-- `logs.enabled` `boolean` optional
-  - Whether logs for the Worker are persisted.
+  - Shorthand for `logs.enabled`. Enables logs only — does not enable traces ( `traces.enabled` defaults to `false`). Defaults to `true` for all new Workers.
 - `head_sampling_rate` `number` optional
-  - A number between 0 and 1, where 0 indicates zero out of one hundred requests are logged, and 1 indicates every request is logged. If `head_sampling_rate` is unspecified, it is configured to a default value of 1 (100%). Read more about [head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling).
+  - Shorthand for `logs.head_sampling_rate`. A number between `0` and `1`, where `0` indicates zero out of one hundred requests are logged and `1` indicates every request is logged. Defaults to `1`. Refer to [Head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling).
+- `redact_query_string` `boolean` optional
+  - Whether to redact query string values from logged request URLs.
+- `logs` `object` optional
+  - `enabled` `boolean` optional Whether [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) is enabled for the Worker.
+  - `head_sampling_rate` `number` optional A number between `0` and `1` controlling the fraction of invocations logged. Defaults to `1`.
+  - `invocation_logs` `boolean` optional Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are emitted for each Worker invocation. Defaults to `true`.
+  - `persist` `boolean` optional Whether logs are stored in Cloudflare. Defaults to `true`. Set to `false` to export logs only to external `destinations`.
+  - `destinations` `string[]` optional Array of [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names to receive Worker logs.
+- `traces` `object` optional
+  - `enabled` `boolean` optional Whether [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/) is enabled for the Worker. Defaults to `false`.
+  - `head_sampling_rate` `number` optional A number between `0` and `1` controlling the fraction of invocations traced. Defaults to `1` when `traces.enabled` is `true`.
+  - `persist` `boolean` optional Whether traces are stored in Cloudflare. Defaults to `true`. Set to `false` to export traces only to external `destinations`.
+  - `destinations` `string[]` optional Array of [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names to receive Worker traces.
 
 Example:
 
 ```jsonc
 {
 	"observability": {
-		"enabled": true,
-		"head_sampling_rate": 0.1, // 10% of requests are logged
+		"redact_query_string": true,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 0.1, // 10% of requests are logged
+			"invocation_logs": true,
+			"persist": true,
+			"destinations": ["logs-destination-name"],
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 0.05, // 5% of requests are traced
+			"persist": true,
+			"destinations": ["tracing-destination-name"],
+		},
 	},
 }
 ```
 
 ```toml
 [observability]
-enabled = true
-head_sampling_rate = 0.1
+redact_query_string = true
+
+  [observability.logs]
+  enabled = true
+  head_sampling_rate = 0.1
+  invocation_logs = true
+  persist = true
+  destinations = [ "logs-destination-name" ]
+
+  [observability.traces]
+  enabled = true
+  head_sampling_rate = 0.05
+  persist = true
+  destinations = [ "tracing-destination-name" ]
 ```
 
 ### Issues

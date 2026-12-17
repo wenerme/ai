@@ -12,6 +12,18 @@ agent:
 
 All
 
+**2026-12-14**
+
+Training
+
+# Serverless Training deprecation: GLM 5.3
+
+**[GLM 5.3](https://app.fireworks.ai/models/fireworks/glm-5p3)** is removed from the shared Serverless Training pool effective December 14, 2026. We notified active users on November 30.
+
+Migrate Serverless Training workloads to **[GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash)** or **[DeepSeek V4.1 Flash 1017](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017)**. Models you've already promoted keep working.
+
+This change applies only to Serverless Training. GLM 5.3 remains available for inference and on dedicated LoRA shapes through the Training API. Check the [training model catalog](https://docs.fireworks.ai/fine-tuning/models.md) for current availability.
+
 **2026-12-09**
 
 Inference

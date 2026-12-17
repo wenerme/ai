@@ -2,12 +2,25 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-If you're not getting strong results with a fine-tuned model, consider the following iterations on your process.
+The [self-serve fine-tuning API and
+  dashboard](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning)
+  shut down on December 15, 2026. You can continue to [use existing fine-tuned
+  models](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#try-using-your-fine-tuned-model)
+  for inference until their base models shut down.
 
-Eligible existing customers can create training jobs until [December 15,
-  2026](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning), unless
-  the base model shuts down earlier. Fine-tuned models remain available for
-  inference until their base model shuts down.
+To [compare your fine-tuned model with a replacement](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md), run both on the same test cases. Use examples you left out of the training data.
+
+
+
+<a id="archive"></a>
+
+
+
+## Archived training recommendations
+
+
+
+These recommendations are preserved for reference.
 
 ### Iterating on data quality
 
@@ -23,7 +36,7 @@ Below are a few ways to consider improving the quality of your training data set
   - If we want the model to compliment a user based on their personal traits and a training example includes assistant compliments for traits not found in the preceding conversation, the model may learn to hallucinate information.
 - Look at the agreement and consistency in the training examples.
   - If multiple people created the training data, it's likely that model performance will be limited by the level of agreement and consistency between people. For instance, in a text extraction task, if people only agreed on 70% of extracted snippets, the model would likely not be able to do better than this.
-- Make sure your all of your training examples are in the same format, as expected for inference.
+- Make sure all of your training examples use the same format you expect at inference time.
 
 ### Iterating on data quantity
 
@@ -218,7 +231,7 @@ Use the optional `weight` key (value set to either 0 or 1) to disable fine-tunin
 
 ### Token limits
 
-For eligible fine-tuning customers, the training and inference limits depend on the base model:
+Training and inference limits depended on the base model:
 
 | Model                     | Inference context length | Examples context length |
 | ------------------------- | ------------------------ | ----------------------- |

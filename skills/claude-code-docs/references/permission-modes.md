@@ -50,7 +50,7 @@ Claude Code doesn't auto-approve the following in any mode, including `bypassPer
 * Subscriptions to [MCP events](https://code.claude.com/docs/en/mcp.md#mcp-events)
 * Reads outside the working directories while the [`permissions.blockReadsOutsideWorkingDirectories`](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories) setting is on: recognized file-reading Bash commands, such as `cat`, prompt even in `bypassPermissions` mode. An [unsandboxed retry](https://code.claude.com/docs/en/sandbox-setup.md#the-unsandboxed-retry-escape-hatch) can prompt too. Requires Claude Code v2.1.257 or later.
 
-  A command the shell parser can't trace, such as one that changes directory more than once or runs a subshell, prompts the same way even when it names no outside path. This prompt doesn't apply when the command runs in the [sandbox](https://code.claude.com/docs/en/sandboxing.md) and the sandbox enforces the block.
+  A command that the shell parser can't trace, such as one that changes directory more than once or runs a subshell, triggers a permission prompt the same way. That includes commands that name only paths inside your working directories. This permission prompt doesn't apply when the command runs in the [sandbox](https://code.claude.com/docs/en/sandboxing.md) and the sandbox enforces the block.
 
   In auto mode, the [classifier](#how-the-classifier-evaluates-actions) can review file-reading and untraceable commands instead of prompting you. Which ones it reviews depends on your connection and on [server-side review](#server-side-classifier-review):
 
@@ -248,12 +248,10 @@ Each interface has its own control for switching permission modes during a sessi
 
 > [tab] Desktop
 >
-> **During a session**: in the Code tab, use the mode selector in the row under the prompt box. Not every mode appears in the selector:
+> **During a session**: in the Code tab, use the mode selector in the row under the prompt box. If you see **Permission mode** in the prompt box's **+** menu, switch modes there. Some permission modes have requirements:
 >
-> * **Auto**: appears when [auto mode is available](#eliminate-prompts-with-auto-mode)
+> * **Auto**: if it's grayed out or missing, check the model, your Desktop version, and your organization's settings against [Auto mode availability](https://code.claude.com/docs/en/desktop.md#auto-mode-availability).
 > * **Bypass permissions**: requires the **Allow bypass permissions mode** toggle in Desktop settings on Pro, Max, and Ultra plans; on Team and Enterprise plans, organization policy controls it instead
->
-> If the prompt box's **+** menu has a **Permission mode** option, switch modes with that option.
 >
 > Cowork has its own permission modes. See the [Cowork docs](https://claude.com/docs/cowork/overview).
 >
@@ -376,12 +374,8 @@ Auto mode is available only when your account meets all of these requirements:
 
 * **Plan**: All plans.
 * **Organization**: on Team and Enterprise, auto mode is available by default. Administrators can turn it off for the organization by setting `permissions.disableAutoMode` to `"disable"` in [managed settings](https://code.claude.com/docs/en/managed-settings.md).
-* **Provider and model**: available by default on these providers, with these models:
-
-  * **Anthropic API, [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md)**: Claude Opus 4.6 or later, Sonnet 4.6 or later, Haiku 5.5, or a [Fable model](https://code.claude.com/docs/en/model-config.md#work-with-fable)
-  * **Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, and signed-in [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) sessions**: only Claude Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and the Fable models
-
-  Older models, including Sonnet 4.5, Opus 4.5, Haiku 4.5, and claude-3 models, are not supported on any provider.
+* **Provider**: All providers.
+* **Model**: Claude Opus 4.6 or later, Sonnet 4.6 or later, Haiku 5.5, or a [Fable model](https://code.claude.com/docs/en/model-config.md#work-with-fable). On Bedrock, Agent Platform, Foundry, and Claude apps gateway sessions, Opus 4.6, Sonnet 4.6, and Haiku 5.5 each need a [minimum Claude Code version](#enable-auto-mode-on-bedrock-agent-platform-or-foundry).
 
 If Claude Code reports auto mode as unavailable, first check these requirements and whether any settings file sets [`disableAutoMode`](https://code.claude.com/docs/en/settings-reference#disableautomode). Anthropic may also have turned auto mode off server-side, or the server may have rejected auto mode for your account. A session that received either answer keeps auto mode off until the session ends, so start a new session later.
 
@@ -389,12 +383,14 @@ A separate message that names a model and says auto mode "cannot determine the s
 
 ### Auto mode on Bedrock, Agent Platform, or Foundry
 
-On [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), and signed-in [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) sessions, auto mode is available by default. If you don't set a permission mode there, interactive sessions start in auto mode, and `claude -p` or Agent SDK runs start in Manual mode, whose config value is `default`:
+On [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), and signed-in [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) sessions, auto mode is available by default. You can use it there with Claude Opus 4.6 or later, Sonnet 4.6 or later, Haiku 5.5, and the Fable models. For Claude Desktop, see [Auto mode availability](https://code.claude.com/docs/en/desktop.md#auto-mode-availability) instead.
+
+With Opus 4.6 or Sonnet 4.6, auto mode there requires Claude Code v2.1.328 or later. With Haiku 5.5, it requires v2.1.293 or later. If an interactive session on one of those models starts in Manual mode instead of auto mode on an earlier version, [update Claude Code](https://code.claude.com/docs/en/setup.md#update-claude-code).
+
+You can change the permission mode a session starts in:
 
 * **Interactive terminal and VS Code sessions**: to start them in a permission mode other than auto, set `permissions.defaultMode` as [Start in a different permission mode](#start-in-a-different-mode) describes, or pick one from the VS Code extension's [mode indicator](#switch-permission-modes). [Which mode a session starts in](#which-mode-a-session-starts-in) lists the Claude Code versions that start them in auto mode.
 * **`claude -p` and Agent SDK runs**: to start one in auto mode, pass `--permission-mode auto` to `claude -p`, or pass `permissionMode: "auto"` in TypeScript or `permission_mode="auto"` in Python. If you pass no permission mode, see [Tool calls denied in `claude -p` and Agent SDK runs](#which-mode-a-non-interactive-run-starts-in), which also covers earlier Claude Code versions.
-
-Only Claude Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and the Fable models are supported on these providers. On any other model, the session starts in Manual instead. Auto mode with Haiku 5.5 on these providers requires Claude Code v2.1.293 or later.
 
 To prevent developers from using auto mode, set `disableAutoMode` to `"disable"` in [managed settings](https://code.claude.com/docs/en/managed-settings.md). This removes `auto` from the `Shift+Tab` cycle, and a session started with `--permission-mode auto` starts in Manual instead. A session already running in auto mode leaves it when the setting reaches that session from an [admin-deployed source](https://code.claude.com/docs/en/managed-settings.md#which-managed-source-claude-code-uses), and shows `auto mode disabled by settings`. Before v2.1.251, a running session kept auto mode until it ended.
 

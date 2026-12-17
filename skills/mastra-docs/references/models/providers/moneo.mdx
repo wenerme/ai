@@ -5,7 +5,7 @@ description: "Browse Moneo model IDs, capabilities, context windows, and pricing
 
 # [Moneo logo]Moneo
 
-Access 9 Moneo models through Mastra's model router. Authentication is handled automatically using the `MONEO_API_KEY` environment variable.
+Access 13 Moneo models through Mastra's model router. Authentication is handled automatically using the `MONEO_API_KEY` environment variable.
 
 Learn more in the [Moneo documentation](https://moneo.one).
 
@@ -40,6 +40,18 @@ for await (const chunk of stream.textStream) {
 <ProviderModelsTable
   models={[
   {
+    "model": "moneo/bytedance-seed-2-0-code",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 128000,
+    "maxOutput": 128000,
+    "inputCost": 1.42,
+    "outputCost": 2.83
+  },
+  {
     "model": "moneo/deepseek-v4-flash:web",
     "imageInput": false,
     "audioInput": false,
@@ -62,6 +74,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 32768,
     "inputCost": 0.15,
     "outputCost": 0.4
+  },
+  {
+    "model": "moneo/glm-5.2:web",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 200000,
+    "maxOutput": 131072,
+    "inputCost": 1.25,
+    "outputCost": 4.4
+  },
+  {
+    "model": "moneo/gpt-5-4-mini",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 128000,
+    "maxOutput": 128000,
+    "inputCost": 0.75,
+    "outputCost": 4.5
   },
   {
     "model": "moneo/gpt-5-6-luna",
@@ -134,6 +170,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 0.7,
     "outputCost": 2.8
+  },
+  {
+    "model": "moneo/venice-uncensored",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 32000,
+    "maxOutput": 8192,
+    "inputCost": 0.2,
+    "outputCost": 0.9
   },
   {
     "model": "moneo/z-ai-glm-5-3-flash",

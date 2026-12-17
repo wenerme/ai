@@ -65,11 +65,10 @@ For speech migrations, see the [Realtime API guide](https://developers.openai.co
 
 
 
-| Shutdown date    | Affected feature or endpoint                                                                     | Status                                                                     | Recommended replacement                                                                                                                                                     | Notice date  |
-| ---------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| **Dec 15, 2026** | Self-serve fine-tuning API and dashboard                                                         | Restricted access | See the [fine-tuning timeline](#update-to-openais-self-serve-fine-tuning).                                                                                                  | May 7, 2026  |
-| **Jan 11, 2027** | GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and `service_tier: fast` or `priority` | Deprecated               | The same models with EU data residency and Standard processing (`service_tier: default`), or the [GPT-6.2 model family](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md). | Nov 18, 2026 |
-| **Feb 26, 2027** | `/v1/audio/translations`                                                                         | Deprecated               | [`/v1/realtime/translations`](https://developers.openai.com/api/docs/guides/realtime-translation.md)                                                                                                        | Aug 26, 2026 |
+| Shutdown date    | Affected feature or endpoint                                                                     | Status                                                       | Recommended replacement                                                                                                                                                     | Notice date  |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| **Jan 11, 2027** | GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and `service_tier: fast` or `priority` | Deprecated | The same models with EU data residency and Standard processing (`service_tier: default`), or the [GPT-6.2 model family](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md). | Nov 18, 2026 |
+| **Feb 26, 2027** | `/v1/audio/translations`                                                                         | Deprecated | [`/v1/realtime/translations`](https://developers.openai.com/api/docs/guides/realtime-translation.md)                                                                                                        | Aug 26, 2026 |
 
 
 
@@ -107,19 +106,13 @@ If you have no saved results or only scores from a different grader, compare the
 
 ## Update to OpenAI’s self-serve fine-tuning
 
-On **December 15, 2026**, OpenAI will stop accepting new self-serve fine-tuning jobs and remove the **Fine-tuning** tab from the Platform dashboard. This moves the cutoff for new jobs up from January 6, 2027.
+The self-serve fine-tuning API and the **Fine-tuning** tab in the dashboard shut down on **December 15, 2026**, ahead of the original January 6, 2027 cutoff for new jobs.
 
-**Before December 15**, submit any new jobs and save any job details, training events, or checkpoint metrics you’ll need. After the shutdown, you won’t be able to check job status or history in the dashboard or through the API.
+You can still [list the models your project can access](https://developers.openai.com/api/reference/resources/models/methods/list) and [use each fine-tuned model for inference](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#try-using-your-fine-tuned-model) until its base model shuts down.
 
-Save the job and file IDs together so you know which files each job used or produced.
+Job history is no longer available. If you saved file IDs, use them to [download available training, validation, and result files](https://developers.openai.com/api/reference/resources/files/methods/content) that you have permission to keep.
 
-1. [List your jobs](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/list). While `has_more` is `true`, pass the last job's `id` as `after` to get the next page. If you only need one job and know its ID, [retrieve that job](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/retrieve) instead.
-2. Save one record per job with `id`, `model` (the base model), `fine_tuned_model`, `training_file`, `validation_file`, and the full `result_files` array. The `fine_tuned_model` and `validation_file` fields can be `null`, and `result_files` can be empty.
-3. If you need training history, [list each job's events](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/list_events) and save them with the job's `id`. While `has_more` is `true`, pass the last event's `id` as `after` to get the next page.
-4. If you use checkpoint models, [list the job's checkpoints](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/subresources/checkpoints/methods/list) and save each `fine_tuned_model_checkpoint` with the job's `id`. To get the next page, pass the last checkpoint's `id` as `after`.
-5. Use the training, validation, and result file IDs to [download any available files](https://developers.openai.com/api/reference/resources/files/methods/content) you need and are allowed to keep.
-
-The following endpoints under `/v1/fine_tuning` will shut down on December 15.
+These endpoints under `/v1/fine_tuning` return HTTP 410:
 
 | Endpoint                                                                  | What changes                                                                                                                                      |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -129,8 +122,6 @@ The following endpoints under `/v1/fine_tuning` will shut down on December 15.
 | `/model_limits`                                                           | You can no longer retrieve training limits through the API.                                                                                       |
 
 To revoke a project’s access to a checkpoint after the shutdown, an organization owner can [contact Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support) with the organization ID, checkpoint model ID, owning project ID, and ID of the project losing access.
-
-Use [`GET /v1/models`](https://developers.openai.com/api/reference/resources/models/methods/list) to find fine-tuned models your project can access. You can continue to use each model ID for inference through the Chat Completions and Responses APIs until its base model shuts down.
 
 | Date         | Update                                                                                                                 |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -153,6 +144,7 @@ Use [`GET /v1/models`](https://developers.openai.com/api/reference/resources/mod
 
 | Shutdown date                                                                                | Affected model or feature                                                                                                                                                                             | Listed replacement                                                                                    | Notice date  |
 | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------ |
+| **Dec 15, 2026**                                                                             | Self-serve fine-tuning API and dashboard                                                                                                                                                              | [Use existing models and manage checkpoint access](#update-to-openais-self-serve-fine-tuning)         | May 7, 2026  |
 | **Dec 11, 2026**                                                                             | <a id="2026-06-11-gpt-5-and-o3-model-deprecations"></a>`gpt-5`, `gpt-5-2025-08-07`                                                                                                              | `gpt-6.2-sol`                                                                                         | Jun 11, 2026 |
 | **Dec 11, 2026**                                                                             | `gpt-5-mini`, `gpt-5-mini-2025-08-07`                                                                                                                                                                 | `gpt-6.1-terra`                                                                                       | Jun 11, 2026 |
 | **Dec 11, 2026**                                                                             | `gpt-5-nano`, `gpt-5-nano-2025-08-07`                                                                                                                                                                 | `gpt-6-luna`                                                                                          | Jun 11, 2026 |

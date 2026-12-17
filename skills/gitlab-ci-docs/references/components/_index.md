@@ -713,7 +713,7 @@ To view component usage details:
 1. Select a component project from the catalog.
 1. On the detail page, select the  tab.
 
-This tab lists the projects that included any of this project's component in a pipeline in the last 30 days.
+This tab lists the projects that included any of this project's components in a pipeline in the last 30 days.
 The list only includes projects that you have permission to view.
 
 The details include:
@@ -968,7 +968,7 @@ you deliver to users, follow these best practices:
 - **Sign all commits**: [Sign all commits](../../user/project/repository/signed_commits/_index.md) to the component project.
 - **Discourage using `latest`**: Avoid including examples in your `README.md` that use `@latest`.
 - **Limit dependency on caches and artifacts from other jobs**: Only use cache and artifacts
-  from other jobs in CI/CD components if absolutely necessary
+  from other jobs in CI/CD components if absolutely necessary.
 - **Update CI/CD component dependencies**: Check for and apply updates to dependencies regularly.
 - **Review changes carefully**:
   - Carefully review all changes to the CI/CD component pipeline configuration before

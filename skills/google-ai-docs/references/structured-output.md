@@ -344,6 +344,89 @@ onto ungreased baking sheets and bake for 9 to 11 minutes.`
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var recipeJsonSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["recipe_name"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "The name of the recipe.",
+        },
+        ["prep_time_minutes"] = new Dictionary<string, object>
+        {
+            ["type"] = "integer",
+            ["description"] = "Optional time in minutes to prepare the recipe.",
+        },
+        ["ingredients"] = new Dictionary<string, object>
+        {
+            ["type"] = "array",
+            ["items"] = new Dictionary<string, object>
+            {
+                ["type"] = "object",
+                ["properties"] = new Dictionary<string, object>
+                {
+                    ["name"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "string",
+                        ["description"] = "Name of the ingredient.",
+                    },
+                    ["quantity"] = new Dictionary<string, object>
+                    {
+                        ["type"] = "string",
+                        ["description"] = "Quantity of the ingredient, including units.",
+                    },
+                },
+                ["required"] = new List<string> { "name", "quantity" },
+            },
+        },
+        ["instructions"] = new Dictionary<string, object>
+        {
+            ["type"] = "array",
+            ["items"] = new Dictionary<string, object> { ["type"] = "string" },
+        },
+    },
+    ["required"] = new List<string> { "recipe_name", "ingredients", "instructions" },
+};
+
+var prompt = """
+    Please extract the recipe from the following text.
+    The user wants to make delicious chocolate chip cookies.
+    They need 2 and 1/4 cups of all-purpose flour, 1 teaspoon of baking soda,
+    1 teaspoon of salt, 1 cup of unsalted butter (softened), 3/4 cup of granulated sugar,
+    3/4 cup of packed brown sugar, 1 teaspoon of vanilla extract, and 2 large eggs.
+    For the best part, they'll need 2 cups of semisweet chocolate chips.
+    First, preheat the oven to 375°F (190°C). Then, in a small bowl, whisk together the flour,
+    baking soda, and salt. In a large bowl, cream together the butter, granulated sugar, and brown sugar
+    until light and fluffy. Beat in the vanilla and eggs, one at a time. Gradually beat in the dry
+    ingredients until just combined. Finally, stir in the chocolate chips. Drop by rounded tablespoons
+    onto ungreased baking sheets and bake for 9 to 11 minutes.
+    """;
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = recipeJsonSchema,
+        })),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -705,6 +788,88 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var spamDetailsSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["title"] = "SpamDetails",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["reason"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "The reason why the content is considered spam.",
+        },
+        ["spam_type"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["enum"] = new List<string> { "phishing", "scam", "unsolicited promotion", "other" },
+            ["description"] = "The type of spam.",
+        },
+    },
+    ["required"] = new List<string> { "reason", "spam_type" },
+};
+
+var notSpamDetailsSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["title"] = "NotSpamDetails",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["summary"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "A brief summary of the content.",
+        },
+        ["is_safe"] = new Dictionary<string, object>
+        {
+            ["type"] = "boolean",
+            ["description"] = "Whether the content is safe for all audiences.",
+        },
+    },
+    ["required"] = new List<string> { "summary", "is_safe" },
+};
+
+var moderationResultJsonSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["decision"] = new Dictionary<string, object>
+        {
+            ["anyOf"] = new List<object> { spamDetailsSchema, notSpamDetailsSchema },
+        },
+    },
+    ["required"] = new List<string> { "decision" },
+};
+
+var prompt = """
+    Please moderate the following content and provide a decision.
+    Content: 'Congratulations! You've won a free cruise to the Bahamas. Click here to claim your prize: www.definitely-not-a-scam.com'
+    """;
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = moderationResultJsonSchema,
+        })),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -986,6 +1151,51 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var employeeJsonSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["name"] = new Dictionary<string, object> { ["type"] = "string" },
+        ["employee_id"] = new Dictionary<string, object> { ["type"] = "integer" },
+        ["reports"] = new Dictionary<string, object>
+        {
+            ["type"] = "array",
+            ["description"] = "A list of employees reporting to this employee.",
+            ["items"] = new Dictionary<string, object> { ["$ref"] = "#" },
+        },
+    },
+    ["required"] = new List<string> { "name", "employee_id", "reports" },
+};
+
+var prompt = """
+    Generate an organization chart for a small team.
+    The manager is Alice, who manages Bob and Charlie. Bob manages David.
+    """;
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = employeeJsonSchema,
+        })),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -1264,6 +1474,56 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var feedbackJsonSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["sentiment"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["enum"] = new List<string> { "positive", "neutral", "negative" },
+        },
+        ["summary"] = new Dictionary<string, object> { ["type"] = "string" },
+    },
+    ["required"] = new List<string> { "sentiment", "summary" },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "The new UI is incredibly intuitive. Add a very long summary to test streaming!"),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = feedbackJsonSchema,
+        })),
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+        if (textDelta != null)
+        {
+            Console.Write(textDelta.Text);
+        }
+    }
+}
+```
+
 ## Structured outputs with tools {#tools}
 
 > **Note:**
@@ -1479,6 +1739,59 @@ func main() {
 
     fmt.Println(resp.Interaction.GetOutputText())
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var matchJsonSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["winner"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "The name of the winner.",
+        },
+        ["final_match_score"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "The final match score.",
+        },
+        ["scorers"] = new Dictionary<string, object>
+        {
+            ["type"] = "array",
+            ["description"] = "The name of the scorer.",
+            ["items"] = new Dictionary<string, object> { ["type"] = "string" },
+        },
+    },
+    ["required"] = new List<string> { "winner", "final_match_score", "scorers" },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-carbon",
+    Input = InteractionsInput.CreateStr("Search for all details for the latest Euro."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleSearch(new GoogleSearch()),
+        Tool.CreateUrlContext(new URLContext()),
+    },
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = matchJsonSchema,
+        })),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST

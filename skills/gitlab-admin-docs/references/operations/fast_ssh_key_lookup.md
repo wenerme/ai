@@ -211,6 +211,19 @@ To debug an in-progress Git over SSH connection from IP address `<client_ip_addr
 
    The other process is the `[priv]` process, owned by `root`.
 
+1. If the `strace` command is not installed, install it:
+
+   ```shell
+   # Debian or Ubuntu
+   sudo apt-get install strace
+
+   # AlmaLinux, RHEL, Oracle Linux, or Amazon Linux 2023
+   sudo dnf install strace
+
+   # SUSE
+   sudo zypper install strace
+   ```
+
 1. Run `strace` or `lsof` on that process ID:
 
    ```shell

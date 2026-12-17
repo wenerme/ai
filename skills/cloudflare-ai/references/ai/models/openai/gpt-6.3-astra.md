@@ -30,6 +30,7 @@ Use with the [Workers AI binding](https://developers.cloudflare.com/ai-gateway/u
 Calling the provider directly? Use the provider's model name instead, including with [provider-native endpoints](https://developers.cloudflare.com/ai-gateway/usage/providers/) or the provider's own SDK. For example, Anthropic's name for `anthropic/claude-opus-4.8` is `claude-opus-4-8`.
 
 - Third-party
+- Zero data retention
 
 OpenAI's most capable model for the hardest projects, from start to finish. GPT-6.3 Astra supports advanced reasoning, coding, and agentic workflows.
 
@@ -38,6 +39,7 @@ OpenAI's most capable model for the hardest projects, from start to finish. GPT-
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 1,050,000 tokens |
 | Terms and License | [link ↗](https://openai.com/policies/) |
 | More information | [link ↗](https://developers.openai.com/api/docs/models/gpt-6.3-astra) |
+| Zero data retention | Yes |
 | Request formats | Responses, Chat Completions |
 
 ## Providers

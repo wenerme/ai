@@ -21,7 +21,7 @@ Use reports by project and project tag when you:
 Use something else when you:
 
 * Want totals or a CSV file without writing code: the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page in claude.ai, for the periods that it offers
-* Want totals that include tags on chats and sessions, as the spend page’s totals do: the `tags.claude_apps[<key>]` group-by value in the [cost endpoint’s reference](https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list)
+* Want totals that include tags on chats and sessions, as the spend page’s totals do: [Include chat and session tags in a report](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags)
 * Want to set a spend limit on each member: [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api)
 
 These reports are only for Claude Enterprise organizations. In a Claude Console organization, break down cost by workspace with the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api).

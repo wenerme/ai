@@ -666,10 +666,11 @@ To create an incremental backup, run:
 sudo gitlab-backup create INCREMENTAL=yes PREVIOUS_BACKUP=<backup-id>
 ```
 
-To create an [untarred](#skipping-tar-creation) incremental backup from a tarred backup, use `SKIP=tar`:
+To create an [untarred](#skipping-tar-creation) incremental backup from a tarred backup, use `SKIP=tar`
+and specify the tarred backup with `PREVIOUS_BACKUP`:
 
 ```shell
-sudo gitlab-backup create INCREMENTAL=yes SKIP=tar
+sudo gitlab-backup create INCREMENTAL=yes SKIP=tar PREVIOUS_BACKUP=<backup-id>
 ```
 
 #### Back up specific repository storages

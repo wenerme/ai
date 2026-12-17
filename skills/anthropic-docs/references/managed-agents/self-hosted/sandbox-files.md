@@ -20,6 +20,8 @@ No API serves the working directory, so how you move files depends on what runs 
 | A worker that you start | Put files in the working directory before you send the message. | Read them from that directory afterward. |
 | A container that you start for each session | [Stage the session’s files](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session#stage-files-for-a-session) in a directory and mount it as the working directory. | Collect them after the container exits. |
 
+On Kubernetes and Docker Compose, you can also [use the Files API](https://platform.claude.com/docs/en/managed-agents/self-hosted/files#what-works) to attach files to a session and download its outputs.
+
 ## How long files last
 
 On Kubernetes and Docker Compose, each session has its own `/workspace` volume. A sandbox stops when its session is idle, and the next sandbox finds the same files.
@@ -60,6 +62,6 @@ The new sandbox usually starts within about 2 minutes on Docker Compose and 6 mi
 | Files in `/tmp` | Lost |
 | Unsaved changes to memory stores | Lost |
 | Background commands | Not restarted |
-| The interrupted tool call | Runs again from the start |
+| The interrupted tool call | Runs again from the start, or returns an error if your client approved it |
 
 In a long turn, have the agent upload or push its work as it goes. Avoid commands that cause harm if they run twice.

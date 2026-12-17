@@ -186,6 +186,24 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Explain the concept of Occam's Razor and provide a simple, everyday example."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -370,6 +388,53 @@ func main() {
 
     if res.Interaction.OutputText != nil {
         fmt.Printf("Answer:\n%s\n", *res.Interaction.OutputText)
+    }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What is the sum of the first 50 prime numbers?"),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingSummaries = ThinkingSummaries.Auto,
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ThoughtStep is { } thoughtStep)
+    {
+        Console.WriteLine("Thought summary:");
+        foreach (var contentBlock in thoughtStep.Summary ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+            }
+        }
+        Console.WriteLine();
+    }
+    else if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine("Answer:");
+                Console.WriteLine(textContent.Text);
+                Console.WriteLine();
+            }
+        }
     }
 }
 ```
@@ -633,6 +698,66 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var prompt = """
+    Alice, Bob, and Carol each live in a different house on the same street: red, green, and blue.
+    Alice does not live in the red house.
+    Bob does not live in the green house.
+    Carol does not live in the red or green house.
+    Which house does each person live in?
+    """;
+
+var thoughts = new StringBuilder();
+var answer = new StringBuilder();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingSummaries = ThinkingSummaries.Auto,
+    },
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaThoughtSummary()?.GetContentText() is { } thoughtText)
+            {
+                if (thoughts.Length == 0)
+                {
+                    Console.WriteLine("Thinking...");
+                }
+                Console.Write($"[Thought] {thoughtText.Text}");
+                thoughts.Append(thoughtText.Text);
+            }
+            else if (stepDelta.GetDeltaText() is { Text: { Length: > 0 } text })
+            {
+                if (answer.Length == 0)
+                {
+                    Console.WriteLine("\nAnswer:");
+                }
+                Console.Write(text);
+                answer.Append(text);
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```shell
@@ -757,6 +882,28 @@ const interaction = await client.interactions.create({
 console.log(interaction.output_text);
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic."),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.Xhigh,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash
@@ -877,6 +1024,28 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Provide a list of 3 famous physicists and their key contributions"),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.Low,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -1045,6 +1214,27 @@ func main() {
             fmt.Println("Output tokens:", *usage.TotalOutputTokens)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Explain the concept of Occam's Razor."),
+});
+
+if (response.Interaction?.Usage is { } usage)
+{
+    Console.WriteLine($"Thoughts tokens: {usage.TotalThoughtTokens}");
+    Console.WriteLine($"Output tokens: {usage.TotalOutputTokens}");
 }
 ```
 

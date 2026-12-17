@@ -401,6 +401,30 @@ The actor represents who or what performed the action. Its identity attributes d
 
 Context is recorded only for actions performed through the Cloudflare dashboard or API. [System-initiated actions](#system-initiated-audit-logs) are performed internally by Cloudflare, so they do not include a context.
 
+#### Actor fields by actor type
+
+Which actor fields are filled in depends on the actor type and, for `user` and `account` actors, on the context. Use the field that identifies the actor for each type, as listed below.
+
+The table uses the API field names. The Logpush fields of the [Audit Logs v2 dataset](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/audit_logs_v2/) are `ActorType`, `ActorID`, `ActorContext`, `ActorEmail`, `ActorIPAddress`, and `ActorTokenDetails` (token ID and name).
+
+| Actor type | Identifies the actor | Context | Other actor fields |
+| --- | --- | --- | --- |
+| `user` | `actor.id` (the user ID) | `api_token`, `api_key`, `oauth`, `dash`, or `api` | `actor.token_id` is set when the context is `api_token`. `actor.ip_address` is set. `actor.email` and `actor.token_name` are included when available and can be empty. |
+| `account` | `actor.token_id` (the [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) used) | `api_token` | `actor.id` is the account ID. `actor.ip_address` is set. `actor.email` is empty. `actor.token_name` is included when available and can be empty. |
+| `cloudflare_admin` | Not exposed. The action was performed by Cloudflare staff. | Empty | `actor.id`, `actor.email`, `actor.ip_address`, and the context are empty. |
+| `delegated_service` | Not exposed. The action was performed by a Cloudflare service acting on a user's behalf. | Empty | `actor.id`, `actor.email`, and `actor.ip_address` are empty. The `raw` fields describe the request. |
+| `system` | Not exposed. The action was performed automatically by a Cloudflare system. | Empty | `actor.id`, `actor.email`, and `actor.ip_address` are empty. There is no HTTP request, so the `raw` fields are empty. |
+
+To tell how a `user` actor authenticated, use the context together with `actor.id`:
+
+- `api_token`: `actor.token_id` identifies the API token.
+- `api_key`: The Global API Key of the user in `actor.id`. Each user has one Global API Key, so no key ID is recorded.
+- `oauth`: An OAuth application acting as the user in `actor.id`. The application is not identified.
+- `dash`: The user in `actor.id`, signed in to the Cloudflare dashboard.
+- `api`: The user in `actor.id`, through the API. The credential type was not recorded.
+
+Rarely, an audit log has no actor type and no actor fields. This happens mostly when the client closed the connection before Cloudflare responded (`raw.status_code` is `499`): the actor details are recorded with the response, so they are missing from these entries.
+
 ### Action
 
 The action field captures the nature of the event and whether it was successful. It includes a high-level type (e.g., `create`, `update`, `delete`), a specific description (such as `SSO_LOGIN`), the timestamp of when the action occurred, and the result (`success` or `failure`).
@@ -428,5 +452,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/#page","headline":"Audit Logs - version 2","description":"Use Cloudflare Audit Logs v2 to track user-initiated and system-initiated actions across your account via the dashboard, API, or Logpush.","url":"https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/og.png?v=86ea1f6eba2914ff","dateModified":"2026-11-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/#page","headline":"Audit Logs - version 2","description":"Use Cloudflare Audit Logs v2 to track user-initiated and system-initiated actions across your account via the dashboard, API, or Logpush.","url":"https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/og.png?v=86ea1f6eba2914ff","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

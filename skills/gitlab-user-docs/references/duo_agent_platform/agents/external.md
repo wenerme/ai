@@ -311,6 +311,8 @@ The variables that GitLab sets include:
 | `AI_FLOW_EVENT`              | Type of event (for example, `mention`). |
 | `AI_FLOW_GOAL`               | Goal set on the automation for the event that fired, if a goal is set. |
 | `AI_FLOW_DISCUSSION_ID`      | ID of the discussion that contains the progress comment from the service account. For a mention, the discussion that contains the mention. |
+| `DUO_WORKFLOW_SOURCE_BRANCH` | For a pipeline event on a branch, the name of the branch. |
+| `DUO_WORKFLOW_WORKFLOW_ID`   | ID of the agent session. `glab` sends this ID with API requests, so notes and merge requests that the agent creates are linked to the session, and flows that the agent starts run as [child sessions](../automations/_index.md#flows-that-start-other-flows). |
 | `GIT_AUTHOR_NAME`            | Name of the service account. |
 | `GIT_AUTHOR_EMAIL`           | Commit email of the service account. |
 | `GIT_COMMITTER_NAME`         | Name of the user who triggered the agent. For a merge conflict or a merged merge request, the name of the merge request author. |

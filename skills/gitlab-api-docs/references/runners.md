@@ -1054,6 +1054,7 @@ POST /runners/verify
 |-------------|--------|----------|-------------|
 | `token`     | string | yes      | The runner's [authentication token](#registration-and-authentication-tokens). |
 | `system_id` | string | no       | The runner's system identifier. This attribute is required if the `token` starts with `glrt-`. |
+| `info`      | hash   | no       | The runner's metadata. You can include `name`, `version`, `revision`, `platform`, `architecture`, `executor`, `features`, `config`, and `labels`. `version` can be at most 2048 characters, and `revision`, `platform`, and `architecture` at most 255. |
 
 ```shell
 curl --request POST \

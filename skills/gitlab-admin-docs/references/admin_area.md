@@ -143,7 +143,8 @@ To impersonate a user:
   1. To stop impersonating, in the upper-right corner, select **Stop impersonating** ().
 - With the API, using [impersonation tokens](../api/rest/authentication.md#impersonation-tokens).
 
-All impersonation activities are [captured with audit events](compliance/audit_event_reports.md#user-impersonation).
+Impersonation is [recorded in audit events](compliance/audit_event_reports.md#user-impersonation),
+but some impersonated actions are attributed only to the impersonated user.
 By default, impersonation is enabled. GitLab can be configured to
 [disable impersonation](../api/rest/authentication.md#disable-impersonation).
 

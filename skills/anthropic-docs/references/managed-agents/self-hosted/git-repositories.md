@@ -47,6 +47,10 @@ To let agents clone from and push to GitHub or another Git host, follow these st
 
 ## Attach a repository to a session
 
+<Warning>
+  Anyone who can commit to a repository can instruct the agent through the skills in its `.claude/skills` directory. Check who can commit before you attach it.
+</Warning>
+
 When you create a session, add a `github_repository` resource with the repository’s HTTPS URL and an access token. Use this resource type for any Git host. The requests in [Accessing GitHub](https://platform.claude.com/docs/en/managed-agents/github), including token rotation, work on your server.
 
 In your prompt, tell the agent which branch to push to. Your server names the allowed branches to the agent only after it refuses a push.
@@ -57,6 +61,7 @@ Check the branch on your Git host before you treat an agent’s work as saved. Y
 
 ## Considerations
 
+* **Agents can always read a repository’s skills:** Setting `git.repository_skills` to `false` only stops your server from pointing agents to them.
 * **Your server connects to the Git host directly:** Git traffic doesn’t use `HTTPS_PROXY`, so your network must allow the connection.
 * **Some Git features aren’t available:** Agents can’t use SSH or Git LFS, push tags, or delete branches. Check your repositories against the [Git settings and limits](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#git-repositories).
 

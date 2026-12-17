@@ -10,7 +10,7 @@ description: Upgrade a self-hosted Claude Managed Agents deployment on Kubernete
 
 ## Who needs to upgrade
 
-Upgrade if you run a release of self-hosted Claude Managed Agents earlier than 0.18.0. Your release number is in the name of the archive that you installed from. You don’t need to install the releases in between.
+Upgrade if you run a release of self-hosted Claude Managed Agents earlier than 0.20.0. Your release number is in the name of the archive that you installed from. You don’t need to install the releases in between.
 
 Plan a maintenance window, because your server is unavailable while you switch releases.
 
@@ -35,8 +35,9 @@ Before the maintenance window, extract the new release and give it a copy of you
     1. Extract the new archive.
     2. [Build and push the images](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#build-and-push-the-images) from the new archive. Tag them with its release number. Leave the old sandbox image in your registry, because some existing sessions keep using it.
     3. Copy your server values file (`cma-server-values.yaml`) and each sandbox values file (such as `cma-values.yaml`) to the new archive’s top directory.
-    4. If a copy sets `image.tag`, `image.reference`, or `image.references`, point it to the new images. Otherwise, the old images keep running even if Helm reports success.
-    5. If you use the egress gateway, your own sandbox image, or a separate database role for migrations, follow [Customized deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
+    4. In every copy, set `release: 0.20.0` at the top level. Without it, `helm upgrade` fails.
+    5. If a copy sets `image.tag`, `image.reference`, or `image.references`, point it to the new images. Otherwise, the old images keep running even if Helm reports success.
+    6. If you use the egress gateway, your own sandbox image, the Files API, or a separate database role for migrations, follow [Customized deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
   </Tab>
 
   <Tab title="Docker Compose">
@@ -79,6 +80,66 @@ Start with the first “From” section and stop after the one for your release.
 [Server settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go) go under `server.config` in the server values file (Kubernetes) or in `compose.config.yaml` (Docker Compose). Items marked Kubernetes name chart values, which go outside `server.config`.
 
 For less common changes, read each later release’s entry in the new archive’s `CHANGELOG.md`. Look for security fixes that call for replacing keys. Use this page’s upgrade procedure in place of the changelog’s.
+
+### From 0.18.0
+
+<Warning>
+  [Dynamic workflows](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows) are on by default in 0.20.0. After the first workflow run, you can roll back only by restoring a backup, which loses later writes. Set `workflows.enabled` to `false` until you’re sure that you’ll keep 0.20.0.
+</Warning>
+
+Some requests that work in 0.18.0 fail in 0.20.0:
+
+* **`web_fetch` refuses some URLs:** It [fetches only URLs from certain sources](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#considerations). If a URL comes from elsewhere, such as a system prompt, send it in a user message.
+
+* **Skill names must be unique:** You can’t create a session if an agent and its subagents have two different skills with the same `name`. Remove or rename one.
+
+* **A request can send at most 50 events:** Larger batches return a `400` error, so split them.
+
+* **Removing an MCP server from a session takes two changes:** Remove the MCP server and its toolset in the same update. Otherwise, the update returns a `400` error, and the agent keeps its access.
+
+* **Four routes under `/cma-server/` need another beta:** Add `self-hosted-2026-12-01` to the `anthropic-beta` header of each such request, not to your client’s defaults. If you run 0.17.0 or earlier, add it after the upgrade. Without it, these reads return a `400` error:
+
+  * `sessions/{id}/sandbox`
+  * `sessions/{id}/egress`
+  * `environments/{id}/sandbox_options`
+  * `admin/model_requests/{message_id}`
+
+* **The old admin CLI’s `find-message` command fails:** Use `cma-server-admin` from the new archive.
+
+Clients that answer tool calls might need changes:
+
+* **A repeated answer might get no idle event:** Don’t wait for `session.status_idle` after you approve, deny, or send a result for a call that’s already closed.
+
+Agents can also spend more:
+
+* **Fetches cost more:** Each `web_fetch` call makes an extra model request, which your inference provider bills.
+* **MCP tools can cost more:** Each model request can carry up to 256 KiB more of their input schemas. A request that overflows the context window ends the session, so [enable only the MCP tools that an agent needs](https://platform.claude.com/docs/en/managed-agents/mcp-connector#configure-which-mcp-tools-are-available).
+* **A workflow run can start up to 1,000 agents:** An agent whose `multiagent` type is `multiagent_20261001` can start a run without being asked. If you leave workflows on, [limit what a run spends](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows#limit-spend).
+* **Turns can run without a limit:** A turn that calls sandbox or custom tools doesn’t stop at 500 model replies. Give every unattended session a [session budget](https://platform.claude.com/docs/en/managed-agents/budgets).
+
+Check these security risks:
+
+* **An impostor host can collect your database password:** Check that every connection string that uses a password has `sslmode=verify-full` or `require_auth=scram-sha-256`. The second works only if your database and any pooler support SCRAM authentication. The Compose stack’s own string needs no change.
+* **Earlier releases could expose secrets:** [Check which secrets to replace](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#exposed-secrets).
+* **On Kubernetes, sandboxes might be able to send data out in pings:** Some network plugins let pings bypass network policies, so [check that pings are blocked](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#check-pings).
+
+The remaining changes depend on your setup:
+
+| If you have | What to do |
+| ----- | ----- |
+| PgBouncer in transaction mode, including Azure’s built-in one | [Change how your servers connect](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#pgbouncer) before you upgrade, or sessions can end permanently. |
+| Database connection strings that you wrote | [Check your connection strings](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#database-connections) for forms that stop your server from starting. |
+| Your own authorization service | [Update its rules and your settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#authorization-service). Otherwise, your server doesn’t start, or the rules allow more than you intend. |
+| A service that trusts session metadata in headers or agent tokens | Keep the `developer` role only for people that you trust. In 0.20.0, a `developer` can set that metadata to pose as someone else. |
+| Vaults or credentials that you archived before 0.20.0 | Delete them before or after the upgrade, or their secrets can stay in your database or secret manager. |
+| Sessions with [Git repositories](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories) | Check who can commit, because 0.20.0 tells agents to follow the skills in a repository’s `.claude/skills`. |
+| Sandbox code that uses the egress gateway | Write hostnames in lowercase, or its requests can be refused. |
+| `inference.headers`, exported traces, or `OTEL_LOGS_EXPORTER` | [Check your headers and telemetry](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#headers-and-telemetry). Otherwise, your server might not start, might export its log, or might have MCP and model calls rejected. |
+| Plans to keep skills in a bucket with `skills.store` | Wait until you’re sure that you’ll keep 0.20.0. After your servers run with it, 0.18.0 and earlier don’t start on your database. |
+| Kubernetes with an egress gateway whose certificate authority isn’t self-signed | If a tool such as cert-manager writes the certificate, remove that certificate from the tool permanently. After step 3 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade), [renew the certificate](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#renew-the-certificate), which creates a self-signed authority. Otherwise, the egress gateway doesn’t start. |
+| Kubernetes with a quota or policy that caps memory | Allow 6 GiB for each server, or it doesn’t start. To keep the old limits on memory and session size instead, set `server.resources.limits.memory` to `4Gi`. |
+
+If you run 0.18.0 or any later release, skip to [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade).
 
 ### From 0.17.0
 
@@ -179,8 +240,6 @@ Your maintenance window starts here. Stop sandboxes while your server is still r
   <Tab title="Kubernetes">
     If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
 
-    If you run 0.17.0, you can skip this step and [upgrade without an outage](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#no-outage).
-
     Set `$server` to the name of your server’s Deployment:
 
     ```bash
@@ -273,6 +332,8 @@ Then, make the backup under an unused file name, because `age` overwrites existi
 
 If you see any error, the backup isn’t usable. Fix the cause and make the backup again before you continue. To confirm that it loads, you can [test the backup](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#test-a-backup).
 
+If you ever rotated the encryption key because it might have leaked, [replace the signing key](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#exposed-secrets) now.
+
 ## Start the new release
 
 The new release migrates the database and then starts your server.
@@ -321,7 +382,9 @@ The new release migrates the database and then starts your server.
 
 ## Check the result
 
-[Start a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#start-a-session) and ask the agent to run a command. If the command runs, your clients can send messages again. Then, finish any changes that had to wait for the upgrade.
+[Start a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#start-a-session) and ask the agent to run a command. If the command runs, your clients can send messages again. Then, finish any changes that had to wait for the upgrade, such as replacing exposed secrets.
+
+On Docker Compose, the old and new directories control the same stack, so `docker compose down -v` in either one deletes your database.
 
 If the new release doesn’t start or the command doesn’t run, [troubleshoot the upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#upgrades). If you can’t fix the cause, [roll back the upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back).
 
