@@ -127,6 +127,15 @@ This error occurs when the namespace has used all of its compute minutes, which 
 
 Ask someone with billing access to add compute minutes, then request a new review. For more details, see [A flow's job or session fails to start](../../../troubleshooting.md#a-flows-job-or-session-fails-to-start).
 
+## `Error DCR4013`
+
+You might get an error that states
+`Code Review Flow could not start because this GitLab instance already has the maximum number of GitLab Duo Agent Platform sessions running. Request a new review in a few minutes. If the error persists, contact your administrator. Error code: DCR4013`.
+
+This error occurs when the instance has reached the maximum number of concurrent GitLab Duo Agent Platform sessions.
+
+Wait a few minutes, then request a new review. If the error persists, contact your administrator.
+
 ## `Error DCR5000`
 
 You might get an error that states

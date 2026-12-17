@@ -49,21 +49,26 @@ The following attributes are configurable at the top-level.
 
 Note
 
-At a minimum, the `main_module` key is required to upload a Worker.
+`main_module` is required when uploading Worker code. For static-assets-only Workers, you can omit `main_module` when you provide `assets.jwt` or `keep_assets: true`.
 
-- `main_module` `string` required
-  - The part name that contains the module entry point of the Worker that will be executed. For example, `main.js`.
+- `main_module` `string` optional
+  - The part name that contains the module entry point of the Worker to execute (for example, `main.js`). Required when uploading Worker code, and optional for static-assets-only Workers when you provide `assets.jwt` or `keep_assets: true`.
 - `assets` `object` optional
   - [Asset](https://developers.cloudflare.com/workers/static-assets/) configuration for a Worker.
   - `config` `object` optional
     - [`base_path`](https://developers.cloudflare.com/workers/static-assets/routing/advanced/serving-a-subdirectory/) determines the URL path prefix where static assets are available.
-    - [html\_handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) determines the redirects and rewrites of requests for HTML content.
-    - [not\_found\_handling](https://developers.cloudflare.com/workers/static-assets/#routing-behavior) determines the response when a request does not match a static asset.
+    - [`html_handling`](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) determines the redirects and rewrites of requests for HTML content.
+    - [`not_found_handling`](https://developers.cloudflare.com/workers/static-assets/#routing-behavior) determines the response when a request does not match a static asset.
+    - [`run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) controls whether the Worker script runs before static assets. Accepts a boolean ( `true` or `false`) or an array of route pattern strings.
   - `jwt` field provides a token authorizing assets to be attached to a Worker.
 - `keep_assets` `boolean` optional
-  - Specifies whether assets should be retained from a previously uploaded Worker version; used in lieu of providing a completion token.
+  - Inherits the asset bundle and `assets.config` from the most recently uploaded Worker version instead of requiring a completion token. Any `assets.config` sent in the same request is silently ignored. To update `assets.config` without re-uploading asset files, omit `keep_assets` and refer to [Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/#update-asset-configuration-without-re-uploading-files).
 - `bindings` array\[object] optional
   - [Bindings](#bindings) to expose in the Worker.
+- `keep_bindings` array\[string] optional
+  - List of binding types to preserve from the most recently uploaded Worker version without re-supplying their values. For example, pass `["secret_text"]` to preserve existing secrets during code-only uploads.
+- `containers` array\[object] optional
+  - [Containers](https://developers.cloudflare.com/containers/) configuration associating Durable Object classes in the Worker with containers. Each object specifies `class_name` (for example, `[{ "class_name": "MyContainer" }]`).
 - `placement` `object` optional
   - [Smart placement](https://developers.cloudflare.com/workers/configuration/placement/) object for the Worker.
   - `mode` field only supports `smart` for automatic placement.
@@ -143,6 +148,11 @@ Workers can interact with resources on the Cloudflare Developer Platform using [
 			"id": "<HYPERDRIVE_ID>"
 		},
 		{
+			"type": "inherit",
+			"name": "<VARIABLE_NAME>",
+			"version_id": "latest"
+		},
+		{
 			"type": "kv_namespace",
 			"name": "<VARIABLE_NAME>",
 			"namespace_id": "<KV_ID>"
@@ -191,6 +201,12 @@ Workers can interact with resources on the Cloudflare Developer Platform using [
 }
 ```
 
+### Inherit bindings
+
+Use a binding with `"type": "inherit"` to carry an existing binding forward from an earlier version without re-supplying its value (for example, to preserve a `secret_text` binding).
+
+On `PUT /accounts/{account_id}/workers/scripts/{script_name}`, `POST /accounts/{account_id}/workers/scripts/{script_name}/versions`, and `PATCH /accounts/{account_id}/workers/scripts/{script_name}/settings`, `version_id` accepts only the literal `"latest"`. Passing a version UUID fails with HTTP `400` and error code `10057`. To inherit a binding from a specific version UUID, use the beta `POST /accounts/{account_id}/workers/workers/{worker_id}/versions` endpoint. For more information, refer to [Inherit binding errors (10057)](https://developers.cloudflare.com/workers/observability/errors/#inherit-binding-errors-10057).
+
 Was this helpful?
 
 YesNo
@@ -200,5 +216,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#page","headline":"Multipart upload metadata","description":"Define Workers configuration in JSON metadata for multipart form-data script uploads.","url":"https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/og.png?v=e03a6759be39ccfb","dateModified":"2026-11-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#page","headline":"Multipart upload metadata","description":"Define Workers configuration in JSON metadata for multipart form-data script uploads.","url":"https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/og.png?v=e03a6759be39ccfb","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

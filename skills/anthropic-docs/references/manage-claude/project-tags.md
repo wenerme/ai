@@ -835,6 +835,8 @@ The response holds the tags that are left.
 
 To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai and group by your tag key. To get usage and cost by project tag from your own systems, see [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
+The spend page’s totals include tags on chats and sessions. To include them in your own reports, see [Include chat and session tags in a report](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
+
 ## Considerations
 
 Before you build on project tags, plan for the following:

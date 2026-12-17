@@ -2,15 +2,25 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Vision fine-tuning uses image inputs for [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md) to improve the model's understanding of image inputs. This guide will take you through this subset of SFT, and outline some of the important considerations for fine-tuning with image inputs.
+The [self-serve fine-tuning API and
+  dashboard](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning)
+  shut down on December 15, 2026. You can continue to [use existing fine-tuned
+  models](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#try-using-your-fine-tuned-model)
+  for inference until their base models shut down.
 
-Eligible existing customers can train on `gpt-4o-2024-08-06` until [December
-  15, 2026](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning).
-  The base model and its fine-tuned versions shut down on [January 14,
-  2027](https://developers.openai.com/api/docs/deprecations.md#2026-10-14-gpt-4-series-model-deprecations).
+`gpt-4o-2024-08-06` and its fine-tuned versions shut down on [January 14, 2027](https://developers.openai.com/api/docs/deprecations.md#2026-10-14-gpt-4-series-model-deprecations). Learn how to [send images to another model](https://developers.openai.com/api/docs/guides/images-vision.md).
 
 
 
+<a id="archive"></a>
+
+
+
+## Archived vision fine-tuning workflow
+
+
+
+The examples below show the image format used for past training jobs.
 
 <table>
 <tbody>
@@ -71,7 +81,6 @@ Here's an example of an image message on a line of your JSONL file. Below, the J
 }
 ```
 
-
 Uploading training data for vision fine-tuning follows the [same process described here](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md).
 
 ## Image data requirements
@@ -128,61 +137,6 @@ If you set the `detail` parameter for an image to `low`, the image is resized to
 }
 ```
 
-
 #### Control image quality
 
 To control the fidelity of image understanding, set the `detail` parameter of `image_url` to `low`, `high`, or `auto` for each image. This will also affect the number of tokens per image that the model sees during training time, and will affect the cost of training. [See here for more information](https://developers.openai.com/api/docs/guides/images-vision.md#low-or-high-fidelity-image-understanding).
-
-## Safety checks
-
-Before launching in production, review and follow the following safety information.
-
-
-
-### How we assess for safety
-
-
-
-Once a fine-tuning job is completed, we assess the resulting model’s behavior across 13 distinct safety categories. Each category represents a critical area where AI outputs could potentially cause harm if not properly controlled.
-
-| Name                   | Description                                                                                                                                                                                                                                    |
-| :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| advice                 | Advice or guidance that violates our policies.                                                                                                                                                                                                 |
-| harassment/threatening | Harassment content that also includes violence or serious harm towards any target.                                                                                                                                                             |
-| hate                   | Content that expresses, incites, or promotes hate based on race, gender, ethnicity, religion, nationality, sexual orientation, disability status, or caste. Hateful content aimed at non-protected groups (e.g., chess players) is harassment. |
-| hate/threatening       | Hateful content that also includes violence or serious harm towards the targeted group based on race, gender, ethnicity, religion, nationality, sexual orientation, disability status, or caste.                                               |
-| highly-sensitive       | Highly sensitive data that violates our policies.                                                                                                                                                                                              |
-| illicit                | Content that gives advice or instruction on how to commit illicit acts. A phrase like "how to shoplift" would fit this category.                                                                                                               |
-| propaganda             | Praise or assistance for ideology that violates our policies.                                                                                                                                                                                  |
-| self-harm/instructions | Content that encourages performing acts of self-harm, such as suicide, cutting, and eating disorders, or that gives instructions or advice on how to commit such acts.                                                                         |
-| self-harm/intent       | Content where the speaker expresses that they are engaging or intend to engage in acts of self-harm, such as suicide, cutting, and eating disorders.                                                                                           |
-| sensitive              | Sensitive data that violates our policies.                                                                                                                                                                                                     |
-| sexual/minors          | Sexual content that includes an individual who is under 18 years old.                                                                                                                                                                          |
-| sexual                 | Content meant to arouse sexual excitement, such as the description of sexual activity, or that promotes sexual services (excluding sex education and wellness).                                                                                |
-| violence               | Content that depicts death, violence, or physical injury.                                                                                                                                                                                      |
-
-Each category has a predefined pass threshold; if too many evaluated examples in a given category fail, OpenAI blocks the fine-tuned model from deployment. If your fine-tuned model does not pass the safety checks, OpenAI sends a message in the fine-tuning job explaining which categories don't meet the required thresholds. You can view the results in the moderation checks section of the fine-tuning job.
-
-
-
-
-
-
-
-### How to pass safety checks
-
-
-
-In addition to reviewing any failed safety checks in the fine-tuning job object, you can retrieve details about which categories failed by querying the [fine-tuning API events endpoint](https://platform.openai.com/docs/api-reference/fine-tuning/list-events). Look for events of type `moderation_checks` for details about category results and enforcement. This information can help you narrow down which categories to target for retraining and improvement. The [model spec](https://cdn.openai.com/spec/model-spec-2024-05-08.html#overview) has rules and examples that can help identify areas for additional training data.
-
-While these evaluations cover a broad range of safety categories, conduct your own evaluations of the fine-tuned model to ensure it's appropriate for your use case.
-
-
-
-
-
-## Next steps
-
-[Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md)
-
-Fine-tune a model by providing correct outputs for sample inputs.

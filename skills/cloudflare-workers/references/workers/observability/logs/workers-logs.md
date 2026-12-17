@@ -52,7 +52,74 @@ enabled = true
 head_sampling_rate = 1
 ```
 
-[Head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling) allows you set the percentage of Workers requests that are logged.
+[Head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling) allows you to set the percentage of Workers requests that are logged.
+
+Setting `observability.enabled` to `true` enables logs only — it does **not** enable [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/) (`observability.traces.enabled` defaults to `false`).
+
+### Full observability configuration
+
+You can configure logs, traces, issues, and query string redaction under the `observability` key in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/#observability):
+
+```jsonc
+{
+	"observability": {
+		"redact_query_string": true,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"invocation_logs": true,
+			"persist": true,
+			"destinations": ["logs-destination-name"]
+		},
+		"traces": {
+			"enabled": false,
+			"head_sampling_rate": 0.1,
+			"persist": true,
+			"destinations": ["tracing-destination-name"]
+		},
+		"issues": {
+			"enabled": true
+		}
+	}
+}
+```
+
+```toml
+[observability]
+redact_query_string = true
+
+  [observability.logs]
+  enabled = true
+  head_sampling_rate = 1
+  invocation_logs = true
+  persist = true
+  destinations = [ "logs-destination-name" ]
+
+  [observability.traces]
+  enabled = false
+  head_sampling_rate = 0.1
+  persist = true
+  destinations = [ "tracing-destination-name" ]
+
+  [observability.issues]
+  enabled = true
+```
+
+The `observability` object supports the following fields:
+
+| Field | Description |
+| --- | --- |
+| `logs.enabled` | Enables Workers Logs (`observability.enabled` is shorthand for `logs.enabled` and does not enable traces). |
+| `logs.head_sampling_rate` | Fraction of invocations to log, from `0` to `1` (defaults to `1`). `observability.head_sampling_rate` is shorthand for this field. |
+| `logs.invocation_logs` | Emits one [invocation log](#invocation-logs) per Worker invocation (defaults to `true`). |
+| `logs.persist` | Stores logs in Cloudflare (defaults to `true`). Set to `false` to export logs only to `logs.destinations`. |
+| `logs.destinations` | [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names for logs. |
+| `redact_query_string` | Redacts query string values from logged request URLs. |
+| `traces.enabled` | Enables [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/) (defaults to `false`). |
+| `traces.head_sampling_rate` | Fraction of invocations to trace, from `0` to `1` (defaults to `1` when traces are enabled). |
+| `traces.persist` | Stores traces in Cloudflare (defaults to `true`). Set to `false` to export traces only to `traces.destinations`. |
+| `traces.destinations` | [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names for traces. |
+| `issues.enabled` | Enables [Workers Issues](https://developers.cloudflare.com/workers/observability/issues/) to detect and group recurring failures. |
 
 ### Enabling with environments
 
@@ -89,6 +156,10 @@ Access logs for your Worker from the Cloudflare dashboard:
 3. Select **Observability**.
 
 To run structured queries, filters, and aggregations across stored logs, use the [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/).
+
+Expect approximately 15–60 seconds of ingestion latency before newly generated logs appear in Workers Logs and Query Builder.
+
+To query telemetry programmatically, send requests to `POST /accounts/{account_id}/workers/observability/telemetry/query` and list available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`. For API query details and caveats, refer to [Query telemetry via the REST API](https://developers.cloudflare.com/workers/observability/query-builder/#query-telemetry-via-the-rest-api).
 
 ## Stream logs using `cf observability tail`
 
@@ -180,6 +251,8 @@ Each Workers invocation returns a single invocation log that contains details su
 In the Workers Logs UI, logs are presented with a localized timestamp and a message. The message is dependent on the invocation handler. For example, Fetch requests will have a message describing the request method and the request URL, while cron events will be listed as cron. Below is a list of invocation handlers along with their invocation message.
 
 Invocation logs can be disabled in wrangler by adding the `invocation_logs = false` configuration.
+
+Requests served directly by [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) do not invoke your Worker and do not generate Worker logs unless [`assets.run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) matches the request.
 
 ```jsonc
 {
@@ -363,5 +436,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/#page","headline":"Workers Logs","description":"Store, filter, and analyze log data emitted from Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/og.png?v=e1cc88de13f81f13","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/#page","headline":"Workers Logs","description":"Store, filter, and analyze log data emitted from Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/og.png?v=e1cc88de13f81f13","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

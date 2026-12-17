@@ -188,6 +188,158 @@ merge request was created with, even if the default branch history changes.
 A merge request with the default format switches to Conventional Commits the next time
 GitLab updates it, if the default branch then follows the convention.
 
+## Batch updates into one merge request per lockfile
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/603257) in GitLab 19.7
+  [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `dependency_management_batch_updates`. Disabled by default.
+
+> [!flag]
+> The availability of batch updates is controlled by a feature flag.
+> For more information, see the history.
+> This feature is available for testing, but not ready for production use.
+
+Batch updates when you want one merge request for each lockfile instead of one merge request
+for each vulnerable dependency.
+A batch merge request updates several vulnerable dependencies in the same lockfile in one commit.
+
+GitLab-recommended profiles cannot be edited, so you must create your own profile.
+
+Prerequisites:
+
+- The Security Manager, Maintainer, or Owner role for the group.
+
+To batch updates:
+
+1. Create a dependency scanning auto-remediation profile with the
+   `securityScanProfileCreate` mutation and set `batchUpdates` to `true`:
+
+   ```graphql
+   mutation {
+     securityScanProfileCreate(input: {
+       namespaceId: "gid://gitlab/Group/123",
+       scanType: DEPENDENCY_SCANNING_POST_PROCESSING,
+       name: "Batched auto-remediation",
+       description: "Opens one auto-remediation merge request for each lockfile",
+       triggers: [
+         {
+           triggerType: SBOM_INGESTED,
+           configuration: {
+             dependencyScanningPostProcessing: {
+               autoRemediation: {
+                 batchUpdates: true,
+                 maxUpdatesPerBatch: 5
+               }
+             }
+           }
+         }
+       ]
+     }) {
+       scanProfile {
+         id
+         name
+       }
+       errors
+     }
+   }
+   ```
+
+   Settings you do not specify keep their default values.
+
+1. Attach the profile to your projects or groups. For instructions, see
+   [apply a profile with the GraphQL API](../configuration/security_configuration_profiles.md#apply-profiles-with-the-graphql-api).
+
+To change the settings later, update your profile with the `securityScanProfileUpdate` mutation.
+The update replaces the profile's triggers and their settings, so include every trigger
+and setting you want to keep.
+The automated triage and remediation profile accepts the same fields under
+`triageAndRemediation.sbomIngested.autoRemediation`.
+
+The profile has these batch settings:
+
+| Setting              | Type    | Default | Description |
+|----------------------|---------|---------|-------------|
+| `batchUpdates`       | Boolean | `false` | Group the updates for each lockfile into one merge request. |
+| `maxUpdatesPerBatch` | Integer | `10`    | Maximum number of dependencies in one batch merge request, from 1 to 30. |
+
+If you turn off batch updates, GitLab stops updating open batch merge requests.
+They still count toward the open merge request limit.
+
+### Batch merge requests
+
+A batch merge request has a title like `Security: Update dependencies in Gemfile.lock`.
+If the default branch follows Conventional Commits, the title is like
+`build(deps): [security] update dependencies in Gemfile.lock`.
+The commit subject is the same as the title.
+For more information, see [merge request titles and commit messages](#merge-request-titles-and-commit-messages).
+
+The branch name starts with `dependency-management/batch/`, so protected branch rules
+that match `dependency-management/*` apply to it.
+
+The merge request description has a table with one row for each dependency in the batch:
+
+- The package, its current version, and the proposed version.
+- The update type: `major`, `minor`, or `patch`.
+- A link to each vulnerability the update fixes, labeled with its severity.
+- The status:
+  - `Updated`: The commit updates the dependency.
+  - `Not updated`: The updater did not propose a version for the dependency.
+  - `Failed`: The update failed. The status gives the reason, like
+    `No fixed version is available yet.`
+  - `Updated to a version closed earlier`: The commit updates the dependency to a version
+    that someone closed in an earlier merge request.
+
+### Dependencies in a batch
+
+GitLab builds one batch for each lockfile that has vulnerabilities to fix:
+
+- GitLab adds dependencies with more severe vulnerabilities first.
+- A batch holds at most `maxUpdatesPerBatch` dependencies.
+  Two installed versions of the same package count as one dependency.
+  The other dependencies wait until a later run has room in the batch,
+  for example after you merge the batch merge request.
+- Each batch merge request counts as one merge request toward the open merge request limit.
+  GitLab opens a batch for another lockfile only while the limit has room.
+- A dependency that already has an open single-dependency merge request stays out of the batch.
+  GitLab keeps updating that merge request.
+
+### Updates to batch merge requests
+
+GitLab updates an open batch merge request when the lockfile has a vulnerable dependency that
+the merge request does not cover yet.
+Otherwise, GitLab checks the merge request for updates at most once every eight hours.
+Each update replaces the branch with one commit for the current batch of the lockfile.
+
+If an update leaves out a dependency, the new commit no longer updates it, and GitLab
+unlinks its vulnerabilities from the merge request.
+An update leaves out a dependency when the batch is full or when the dependency has
+no vulnerability left to fix.
+GitLab removes only the links that auto-remediation created.
+
+GitLab stops updating a batch merge request when someone pushes to its branch.
+GitLab adds a comment that explains how to end the pause.
+For more information, see [updates to open merge requests](#updates-to-open-merge-requests).
+
+When the lockfile has no vulnerabilities left to fix, GitLab closes the batch merge request and
+adds a comment.
+GitLab closes it only when two runs find nothing to fix.
+The runs are at least five minutes apart, or one scheduler rate limit period apart if that is longer.
+If you reopen a batch merge request that GitLab closed, GitLab does not close it again.
+
+### Closed batch merge requests
+
+When you close a batch merge request, GitLab records the version proposed for each
+dependency as closed.
+Later batches for the lockfile do not propose those exact versions.
+GitLab can still propose a different fixed version of the same dependency.
+If every version a batch would propose was closed, GitLab does not open a merge request.
+
+If the package manager can resolve only a closed version, the commit can still include it.
+The description then marks the dependency as `Updated to a version closed earlier`
+and names the merge request where it was closed.
+
+To let GitLab propose the closed versions again, reopen the merge request.
+
 ## Enable agentic breaking-change resolution
 
 When a version bump causes a pipeline failure because of a breaking change, GitLab Duo can attempt
@@ -387,8 +539,8 @@ During the beta phase:
   which are more likely to introduce breaking changes, are not attempted unless agentic
   breaking-change resolution is enabled.
 - One vulnerability per pipeline run: Each pipeline run targets a single
-  vulnerability with an available fix. Batching multiple fixes into one merge request
-  is proposed in [epic 19244](https://gitlab.com/groups/gitlab-org/-/work_items/19244).
+  vulnerability with an available fix. To group fixes for one lockfile, see
+  [batch updates](#batch-updates-into-one-merge-request-per-lockfile).
 - No fix available: If no non-breaking fix version exists for a vulnerability,
   no merge request is created for that finding.
 - Merge request creation depends on a successful pipeline. GitLab creates the
@@ -398,6 +550,21 @@ During the beta phase:
   A `dependency-management/` branch that has no merge request and no commit that changes a
   manifest file indicates that the pipeline did not succeed.
   Check the status of the pipeline on that branch.
+
+With batch updates:
+
+- Dependencies with no fix in scope: A dependency with no fixed version, or with a fix only outside
+  the version bump scope, still takes a place in the batch.
+  The batch shows the dependency as `Not updated` and updates fewer dependencies than
+  `maxUpdatesPerBatch`.
+  A batch merge request stays open when the only dependency left in the batch has no fix in scope.
+- Closed batches: After you close a batch merge request, the next scheduler run can open a new one
+  for the same dependencies at a nearby version.
+- Removed branch protection: A protected branch rule can stop updates to a batch merge request.
+  After you remove the rule, updates can take up to eight hours to resume.
+- Batch updates turned off: After you turn off batch updates, GitLab can open a separate merge
+  request for each dependency an open batch merge request already updates.
+  These merge requests change the same lockfile and can conflict with the batch.
 
 ## Troubleshooting
 

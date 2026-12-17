@@ -220,15 +220,21 @@ your users:
 
 1. Obtain the user's public SSH key
    (for example, `id_ed25519.pub`).
-1. Sign the user's public key with the CA, setting the `-I`
-   (identity/KeyId) flag to the user's exact GitLab username:
+1. Sign the user's public key with the CA.
+   Set the `-I` (identity/KeyId) flag to the user's exact GitLab username,
+   and the `-n` (principals) flag to `git`.
+   If you changed the SSH user with `user['username']` in `/etc/gitlab/gitlab.rb`,
+   set `-n` to that user instead:
 
    ```shell
-   ssh-keygen -s ssh_user_ca -I <gitlab-username> -V +1d user-key.pub
+   ssh-keygen -s ssh_user_ca -I <gitlab-username> -n git -V +1d user-key.pub
    ```
 
    This command creates a certificate file
    (for example, `user-key-cert.pub`) that is valid for one day.
+
+   `gitlab-sshd` still accepts certificates signed without `-n`, but OpenSSH 10.3
+   and later reject them.
 
    To set a longer validity period, adjust the `-V` flag.
    For example, `-V +30d` for 30 days or `-V +52w` for

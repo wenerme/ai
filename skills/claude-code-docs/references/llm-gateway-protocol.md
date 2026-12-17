@@ -389,6 +389,10 @@ If the upstream's response has no `safeguard_results` field, check that the rout
 
 If developers see `Request too large` or another size error, check your request size limits, because requests with `safeguards` can be up to about 1 MB larger.
 
+### Update Claude Code for custom model names
+
+To keep the checks working when a gateway or Microsoft Foundry model name contains the ID of an older model than it serves, use Claude Code v2.1.348 or later. With a name like that, checks on versions before v2.1.347 can fail for tool calls that a [hook](https://code.claude.com/docs/en/hooks.md) changed and for work that a [subagent](https://code.claude.com/docs/en/sub-agents.md) returns. Skip v2.1.347, which can fail behind some gateways.
+
 ## Model discovery
 
 When `ANTHROPIC_BASE_URL` points at a gateway that exposes the Anthropic Messages format, Claude Code can query the gateway's `/v1/models` endpoint at startup and add the returned models to the `/model` picker. If you or your administrator set `replaceBuiltInOptions` in a [`modelPicker`](https://code.claude.com/docs/en/settings-reference#modelpicker) lineup, Claude Code hides the discovered models from the picker.

@@ -1828,9 +1828,8 @@ query performed.
 [Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-live-duplex-1)
 
 Full-duplex audio-visual peer model released on `v1beta` via
-the Live Interactions API (WebRTC and WebSocket). Offers limited Free Tier trial
-quotas on the Gemini API (Google AI Studio currently requires a paid API key for
-this model).
+the Live Interactions API (WebRTC and WebSocket). Available on both the Free
+and Paid tiers.
 
 <table>
 <thead>
@@ -1993,10 +1992,9 @@ Used to improve our products
 </tbody>
 </table>
 
-* `gemini-live-duplex-1` (released on `v1beta`) offers limited Free Tier
-trial quotas on the Gemini API (Google AI Studio currently requires a paid API
-key for this model) and is not intended for always-on applications. See
-[Rate limits](/docs/rate-limits#gemini-live-duplex-1) for concurrent-session
+* `gemini-live-duplex-1` (released on `v1beta`) is available
+on both the Free and Paid tiers and is not intended for always-on applications.
+See [Rate limits](/docs/rate-limits#gemini-live-duplex-1) for concurrent-session
 limits.
 
 ### How billing works {#duplex-billing}

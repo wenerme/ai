@@ -73,10 +73,30 @@ All items are sorted by `created_at` in descending order, newest first.
 - Tier: Premium, Ultimate
 - Offering: GitLab Self-Managed
 
-When a user is [impersonated](../admin_area.md#user-impersonation), their actions are logged as audit events with the following additional details:
+When an administrator [impersonates a user through the UI](../admin_area.md#user-impersonation),
+GitLab records:
 
-- Audit events include information about the impersonating administrator.
-- Extra audit events are recorded for the start and end of the administrator's impersonation session.
+- Audit events for the start and end of the impersonation session. These events are recorded
+  on the administrator's user, and copied to up to 20 groups the impersonated user is a direct member of.
+- The impersonating administrator's name in the action message of audit events for actions
+  performed through the web UI.
+
+Audit events for the following actions do not include information about the impersonating
+administrator, and are attributed only to the impersonated user:
+
+- Actions performed through the REST API. Some web UI actions call the REST API and do not
+  include the administrator's name. For example, the  button
+  on a merge request calls the REST API.
+- Activity in GitLab Duo Agent Platform sessions. These sessions can continue after the
+  impersonation ends.
+
+[Impersonation tokens](../../api/rest/authentication.md#impersonation-tokens) do not start
+an impersonation session, so GitLab does not record start or end events for them. Actions
+performed with an impersonation token, such as REST API, GraphQL API, or Git over HTTPS requests,
+are attributed only to the impersonated user.
+
+Merge request approval events are not saved to the database, so they do not appear in the
+audit event report. They are sent only to [streaming destinations](../../user/compliance/audit_event_streaming.md).
 
 [An audit event with an impersonated user.]
 

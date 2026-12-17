@@ -116,6 +116,7 @@ Use the alternative attributes instead.
 - `dap_powered` value for `reviewer_assignment_strategy` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607677) in GitLab 19.4.
 - `duo_scheduled_automations_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634139) in GitLab 19.6.
 - `ai_governance_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.
+- `ai_governance_external_agents_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
 
 Retrieves the specified project. This endpoint can be accessed without authentication if
 the project is publicly accessible.
@@ -315,6 +316,7 @@ following response attributes:
 | `prevent_merge_without_jira_issue` | boolean | Indicates if merges require an associated Jira issue. |
 | `reviewer_assignment_strategy` | string | Strategy used to automatically assign reviewers to merge requests. One of `disabled` or `code_owners`. This attribute can also return `dap_powered` for projects configured before GitLab 19.4. Premium and Ultimate only. |
 | `ai_governance_enabled` | boolean | Whether AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. |
+| `ai_governance_external_agents_enabled` | boolean | Whether external agent sessions are captured for the project. When the `ai_governance_session_gate` feature flag is enabled, `true` when AI Governance and the external agents dashboard setting are both turned on. Otherwise, matches the top-level group's external agents setting. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. |
 | `duo_remote_flows_enabled` | boolean | Indicates if GitLab Duo remote flows are enabled. |
 | `duo_foundational_flows_enabled` | boolean | Indicates if GitLab Duo foundational flows are enabled. |
 | `duo_scheduled_automations_enabled` | boolean | Indicates if GitLab Duo scheduled automations are turned on. |
@@ -3104,8 +3106,63 @@ Example response:
 
 To confirm the transfer was successful, [retrieve the project](#retrieve-a-project) until its `namespace.id` matches the ID of the new namespace.
 
+To check if the transfer is still running or why it failed, [retrieve the transfer status](#retrieve-the-transfer-status-of-a-project).
+
 If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action.
 To get to-do items, see [list all to-do items](todos.md#list-all-to-do-items).
+
+#### Retrieve the transfer status of a project
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645033) in GitLab 19.8.
+
+Retrieves the status of the latest transfer of a project, and the reason if it failed.
+Use this endpoint after you request a transfer to check if it is still running or has failed.
+
+Transfers run in the background, and can be delayed when the database is under heavy load.
+If a transfer stays `scheduled` for more than an hour, GitLab cancels it and `status` changes to `failed`.
+
+Prerequisites:
+
+- You must be an administrator or have the Owner role for the project.
+
+```plaintext
+GET /projects/:id/transfer
+```
+
+Supported attributes:
+
+| Attribute | Type              | Required | Description |
+|:----------|:------------------|:---------|:------------|
+| `id`      | integer or string | Yes      | The ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
+
+If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following
+response attributes:
+
+| Attribute      | Type     | Description |
+|:---------------|:---------|:------------|
+| `error`        | string   | Reason the last transfer failed. `null` unless `status` is `failed`. |
+| `scheduled_at` | datetime | When the current transfer was scheduled. `null` unless `status` is `scheduled` or `in_progress`. |
+| `status`       | string   | Status of the latest transfer. One of `scheduled`, `in_progress`, or `failed`. `null` if no transfer was requested, or if the latest transfer succeeded. |
+
+While GitLab retries a transfer after an unexpected error, `status` can change from `failed` back to `scheduled` or `in_progress`.
+
+Example request:
+
+```shell
+curl --request GET \
+  --header "PRIVATE-TOKEN: <your_access_token>" \
+  --url "https://gitlab.example.com/api/v4/projects/1/transfer"
+```
+
+Example response:
+
+```json
+{
+  "status": "failed",
+  "scheduled_at": null,
+  "error": "Project with same name or path in target namespace already exists"
+}
+```
 
 #### List groups available for project transfer
 

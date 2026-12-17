@@ -17,7 +17,7 @@ The Gemini Live API powers low-latency, real-time voice and video applications a
 Pick the track that fits your latency, interaction style, and deployment requirements:
 
 *   Choose [Gemini Live 1](/docs/models/gemini-live-1) (`gemini-live-1`, Stable / GA) for global production voice agents, customer support, telephony, multilingual conversations (70+ languages), multi-step tool calling, and third-party framework plugins.
-*   Choose [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, released on `v1beta`) to build full-duplex audio-visual peers that listen, see live 1 FPS camera or screen feeds, and speak simultaneously with natural backchannels and smooth barge-in. Optimized for English with preset voices; performance, consistency, and voice quality in other languages may vary. Offers limited Free Tier trial quotas on the Gemini API (Google AI Studio currently requires a paid API key); not intended for always-on applications.
+*   Choose [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) (`gemini-live-duplex-1`, released on `v1beta`) to build full-duplex audio-visual peers that listen, see live 1 FPS camera or screen feeds, and speak simultaneously with natural backchannels and smooth barge-in. Optimized for English with preset voices; performance, consistency, and voice quality in other languages may vary. Available on both the Free and Paid tiers with tiered concurrent-session caps; not intended for always-on applications.
 *   Keep [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`, Stable / GA) if your project relies on existing `BidiGenerateContent` integrations without changing models.
 
 <table>
@@ -101,7 +101,7 @@ Stable (GA); Free and Paid tiers
 </td>
 <td>
 
-Released on `v1beta`; Free trial and Paid tiers (paid API key in AI Studio), 1/10/25/50 concurrent caps, not for always-on apps
+Released on `v1beta`; Free and Paid tiers, 1/10/25/50 concurrent caps, not for always-on apps
 
 </td>
 <td>

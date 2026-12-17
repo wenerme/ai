@@ -186,6 +186,51 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "What is the sum of the first 50 prime numbers? "
+        + "Generate and run code for the calculation, and make sure you get all 50."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateCodeExecution(new CodeExecution()),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+            }
+        }
+    }
+    else if (step.CodeExecutionCallStep is { } callStep)
+    {
+        Console.WriteLine(callStep.Arguments?.Code);
+    }
+    else if (step.CodeExecutionResultStep is { } resultStep)
+    {
+        Console.WriteLine(resultStep.Result?.Str);
+    }
+}
+```
+
 REST
 
 ```shell
@@ -531,6 +576,70 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+using var httpClient = new HttpClient();
+var imageBytes = await httpClient.GetByteArrayAsync("https://goo.gle/instrument-img");
+var base64Image = Convert.ToBase64String(imageBytes);
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateImage(new ImageContent
+        {
+            Data = base64Image,
+            MimeType = ImageContentMimeType.ImageJpeg,
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "Zoom into the expression pedals and tell me how many pedals are there?",
+        }),
+    }),
+    Tools = new List<Tool>
+    {
+        Tool.CreateCodeExecution(new CodeExecution()),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+            }
+            else if (contentBlock.ImageContent is { Data: not null } imgContent)
+            {
+                await File.WriteAllBytesAsync(
+                    "output_image.jpg",
+                    Convert.FromBase64String(imgContent.Data));
+            }
+        }
+    }
+    else if (step.CodeExecutionCallStep is { } callStep)
+    {
+        Console.WriteLine(callStep.Arguments?.Code);
+    }
+    else if (step.CodeExecutionResultStep is { } resultStep)
+    {
+        Console.WriteLine(resultStep.Result?.Str);
+    }
+}
+```
+
 REST
 
 ```shell
@@ -780,6 +889,63 @@ func main() {
                 fmt.Println(*result)
             }
         }
+    }
+}
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("I have a math question for you."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateCodeExecution(new CodeExecution()),
+    },
+});
+Console.WriteLine(response1.Interaction?.OutputText);
+
+var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    PreviousInteractionId = response1.Interaction?.Id,
+    Input = InteractionsInput.CreateStr(
+        "What is the sum of the first 50 prime numbers? "
+        + "Generate and run code for the calculation, and make sure you get all 50."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateCodeExecution(new CodeExecution()),
+    },
+});
+
+foreach (var step in response2.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+            }
+        }
+    }
+    else if (step.CodeExecutionCallStep is { } callStep)
+    {
+        Console.WriteLine(callStep.Arguments?.Code);
+    }
+    else if (step.CodeExecutionResultStep is { } resultStep)
+    {
+        Console.WriteLine(resultStep.Result?.Str);
     }
 }
 ```

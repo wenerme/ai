@@ -185,17 +185,9 @@ Gitaly and GitLab use two shared secrets for authentication:
      1. On all nodes running GitLab Rails, edit `/etc/gitlab/gitlab.rb`.
      1. Replace `GITLAB_SHELL_SECRET_TOKEN` with the real secret:
 
-        - GitLab 17.5 and later:
-
-          ```ruby
-          gitaly['gitlab_secret'] = 'GITLAB_SHELL_SECRET_TOKEN'
-          ```
-
-        - GitLab 17.4 and earlier:
-
-          ```ruby
-          gitlab_shell['secret_token'] = 'GITLAB_SHELL_SECRET_TOKEN'
-          ```
+        ```ruby
+        gitlab_shell['secret_token'] = 'GITLAB_SHELL_SECRET_TOKEN'
+        ```
 
      1. On all nodes running Gitaly, edit `/etc/gitlab/gitlab.rb`.
      1. Replace `GITLAB_SHELL_SECRET_TOKEN` with the real secret:

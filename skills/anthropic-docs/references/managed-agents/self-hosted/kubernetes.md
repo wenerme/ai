@@ -129,6 +129,14 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
         namespace: cma
     ```
 
+    Add this line at the top level of the file. Replace `1.2.3` with the version that you set as `TAG` in the first step:
+
+    ```yaml
+    release: 1.2.3
+    ```
+
+    Without `release`, the install works, but the chart refuses any later `helm upgrade`, even one that only changes a setting.
+
     Then, install the chart:
 
     ```bash
@@ -165,6 +173,8 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
             anthropic.com/role: server
         port: 8400
     ```
+
+    Copy the `release` line from `cma-server-values.yaml` into this file, because this chart also refuses `helm upgrade` without it.
 
     `egress.cmaServer` opens the path to your servers. To compare `publicInternet` with the two other modes, see [What sandboxes can reach](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach).
 
@@ -219,7 +229,7 @@ These steps use a new install’s names. If your server values file has `earlier
 The server speaks plain HTTP on port 8400, and requests from your applications carry the server API key. Before clients outside the cluster connect, put a load balancer or ingress that terminates TLS in front of the `cma-server` Service. It must:
 
 * Pass request paths and headers through unchanged.
-* Accept request bodies up to 32 MiB.
+* Accept request bodies up to 32 MiB. If you use the Files API, set [higher limits for uploads](https://platform.claude.com/docs/en/managed-agents/self-hosted/files#considerations).
 * Pass responses through unbuffered.
 * Set a default read timeout of 2 minutes. For Git requests, set a read timeout of 10 minutes for paths matching `^/cma-[a-z]+/git/`.
 * Send traffic only to servers that are ready. The `cma-server` Service already does this. A load balancer that reaches the pods directly must probe `/cma-server/readyz` on each pod and skip one that returns `503`.
@@ -240,6 +250,35 @@ This table compares it with the two other modes:
 | `publicInternet` | Your servers, the dispatcher, a DNS server, and the public internet |
 | `gateway` | Your servers, the dispatcher, and, through the egress gateway, the hosts that you list. See [Turn on the gateway on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#turn-on-the-gateway-on-kubernetes). |
 
+### Check that pings are blocked
+
+Some network plugins, such as kube-router in k3s, let pings bypass network policies. Code in a sandbox can then send data to any address in a ping, whichever `egress.mode` you set.
+
+To test your cluster and block pings, follow these steps:
+
+1. List the sandbox pods and their addresses with `kubectl -n cma get pods -l anthropic.com/role=sandbox -o wide`.
+
+2. Pick two running pods in which no session has run a command. If you don’t have two, start two sessions of an agent that has no tools and send each a message.
+
+3. Ping the second pod from the first:
+
+   ```bash
+   kubectl -n cma exec <first-pod-name> -c worker -- ping -c 2 -W 2 <second-pod-address>
+   ```
+
+   If the command reports `100% packet loss`, pings are blocked, and you’re done. Any other error proves nothing, so fix it and repeat the test.
+
+4. If the ping gets an answer, run these commands on each sandbox node and have the node run them at every boot.
+
+   Replace `veth` with the prefix of the pods’ interfaces, which `ip link` shows. If they have a `master`, such as `cni0` on k3s, write that name in place of `veth+`:
+
+   ```bash
+   iptables -w -t mangle -I PREROUTING 1 -i veth+ -p icmp --icmp-type echo-request -j DROP
+   ip6tables -w -t mangle -I PREROUTING 1 -i veth+ -p ipv6-icmp --icmpv6-type echo-request -j DROP
+   ```
+
+5. Repeat the ping and check that it reports `100% packet loss`.
+
 ## Set up the add-on on GKE
 
 Release 0.16.0 needs a cluster on GKE 1.35 and the Agent Sandbox add-on’s `v1alpha1` API. GKE can’t move a cluster back to an earlier minor version. If yours is on 1.36 or later, create a new cluster. A new cluster doesn’t have the `/workspace` volumes of your existing sessions, so copy out any files you need before you delete the old cluster.
@@ -257,6 +296,8 @@ Set `platform` in `cma-values.yaml` to `eks` for Amazon EKS, to `aks` for Azure 
 * **Amazon EKS:** A node group with gVisor’s `runsc` registered as a containerd handler named `runsc`. Label the nodes `cma.anthropic.com/sandbox-node=true`, and taint them `cma.anthropic.com/sandbox-node=true:NoSchedule`. The chart registers the `gvisor` RuntimeClass against that handler.
 * **AKS:** A node pool with Pod Sandboxing, with the same label and taint as on Amazon EKS. Put the name of the cluster’s network policy engine (`cilium`, `calico`, or `azure`) in `aks.networkPolicy`. Keep `egress.mode: publicInternet`, the only mode that the chart accepts on AKS. Test the chart on your cluster before agents do real work on it.
 * **Any other cluster:** A RuntimeClass for gVisor or another sandboxed runtime. Put its name in `runtimeClass.name`.
+
+If the nodes of one of these clusters can’t run gVisor or Kata, you can [run sandboxes under `runc`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc). Sandboxes then share their node’s kernel, which isolates them less.
 
 The folder `kubernetes/chart/examples/` in the archive has a complete values file for each kind of cluster.
 

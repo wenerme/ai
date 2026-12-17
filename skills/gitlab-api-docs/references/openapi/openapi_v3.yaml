@@ -41729,6 +41729,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '409':
+          description: Conflict
         '422':
           description: Validation failure
         '400':
@@ -50830,7 +50832,8 @@ paths:
       description: Transfers a project to another namespace. The transfer runs asynchronously.
         To confirm it succeeded, retrieve the project until its `namespace.id` matches
         the ID of the new namespace. If the transfer fails, the user who requested
-        it gets a to-do item with the `transfer_failed` action.
+        it gets a to-do item with the `transfer_failed` action. To check if the transfer
+        is still running or why it failed, retrieve the transfer status.
       tags:
       - Projects
       responses:
@@ -50861,6 +50864,37 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4ProjectsIdTransferRequest"
+    get:
+      operationId: getApiV4ProjectsIdTransfer
+      summary: Retrieve the transfer status of a project
+      description: Retrieves the status of the latest transfer of a project, and the
+        reason if it failed.
+      tags:
+      - Projects
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesNamespaceTransferStatus"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '400':
+          description: Bad Request
+      parameters:
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the project.
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
   "/api/v4/projects/{id}/transfer_locations":
     get:
       operationId: getApiV4ProjectsIdTransferLocations
@@ -79441,8 +79475,9 @@ paths:
         in: query
       - name: search
         required: false
-        description: Return list of environments matching the search criteria. Must
-          be at least 3 characters. Mutually exclusive with `name`.
+        description: Return a list of environments matching the search criteria. Must
+          be at least 3 characters. Cannot be used with `name`. Mutually exclusive
+          with `name`.
         schema:
           type: string
           nullable: true
@@ -80071,7 +80106,9 @@ paths:
         example: 20
       - name: order_by
         required: false
-        description: Sort results by the specified field.
+        description: Sort results by the specified field. `order_by=finished_at` requires
+          `finished_after`, `finished_before`, or a `status` of `success`, `failed`,
+          or `canceled`.
         schema:
           type: string
           enum:
@@ -80096,8 +80133,9 @@ paths:
         in: query
       - name: updated_after
         required: false
-        description: Return deployments updated after the specified date. Expected
-          in ISO 8601 format (`2019-03-15T08:00:00Z`)
+        description: Return deployments updated after the specified ISO 8601 date,
+          such as `2019-03-15T08:00:00Z`. Requires `order_by=updated_at`. Cannot be
+          combined with `finished_after` or `finished_before`.
         schema:
           type: string
           format: date-time
@@ -80105,8 +80143,9 @@ paths:
         in: query
       - name: updated_before
         required: false
-        description: Return deployments updated before the specified date. Expected
-          in ISO 8601 format (`2019-03-15T08:00:00Z`)
+        description: Return deployments updated before the specified ISO 8601 date,
+          such as `2019-03-15T08:00:00Z`. Requires `order_by=updated_at`. Cannot be
+          combined with `finished_after` or `finished_before`.
         schema:
           type: string
           format: date-time
@@ -80114,8 +80153,9 @@ paths:
         in: query
       - name: finished_after
         required: false
-        description: Return deployments finished after the specified date. Expected
-          in ISO 8601 format (`2019-03-15T08:00:00Z`)
+        description: Return deployments finished after the specified ISO 8601 date,
+          such as `2019-03-15T08:00:00Z`. Requires `order_by=finished_at` and `status=success`.
+          Cannot be combined with `updated_after` or `updated_before`.
         schema:
           type: string
           format: date-time
@@ -80123,8 +80163,9 @@ paths:
         in: query
       - name: finished_before
         required: false
-        description: Return deployments finished before the specified date. Expected
-          in ISO 8601 format (`2019-03-15T08:00:00Z`)
+        description: Return deployments finished before the specified ISO 8601 date,
+          such as `2019-03-15T08:00:00Z`. Requires `order_by=finished_at` and `status=success`.
+          Cannot be combined with `updated_after` or `updated_before`.
         schema:
           type: string
           format: date-time
@@ -94361,7 +94402,8 @@ paths:
         be able to create top-level groups. The transfer runs asynchronously. To confirm
         it, retrieve the group until its `parent_id` matches the ID of the new parent
         group, or is `null` for a top-level group. If the transfer fails, the user
-        who requested it gets a to-do item with the `transfer_failed` action.
+        who requested it gets a to-do item with the `transfer_failed` action. To check
+        if the transfer is still running or why it failed, retrieve the transfer status.
       tags:
       - Groups
       responses:
@@ -94388,6 +94430,35 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4GroupsIdTransferRequest"
+    get:
+      operationId: getApiV4GroupsIdTransfer
+      summary: Retrieve the transfer status of a group
+      description: Retrieves the status of the latest transfer of a group, and the
+        reason if it failed.
+      tags:
+      - Groups
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesNamespaceTransferStatus"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '400':
+          description: Bad Request
+      parameters:
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the group.
+        schema:
+          type: string
+        in: path
   "/api/v4/groups/{id}/transfer_to_organization":
     post:
       operationId: postApiV4GroupsIdTransferToOrganization
@@ -95709,8 +95780,8 @@ paths:
     post:
       operationId: postApiV4BulkImports
       summary: Start a group or project migration
-      description: Starts a group or project migration. To migrate a project, specify
-        `entities[project_entity]`.
+      description: Starts a group or project migration. To migrate a project, set
+        `entities[source_type]` to `project_entity`.
       tags:
       - Imports
       responses:
@@ -103031,10 +103102,13 @@ components:
           - 40
           - 50
           example: 40
+          nullable: true
         role:
           type: string
-          description: Name of the default or custom role for the token.
+          description: Name of the default or custom role for the token. Null when
+            the bot user has no membership.
           example: Maintainer
+          nullable: true
         resource_type:
           type: string
           enum:
@@ -116343,10 +116417,13 @@ components:
           - 40
           - 50
           example: 40
+          nullable: true
         role:
           type: string
-          description: Name of the default or custom role for the token.
+          description: Name of the default or custom role for the token. Null when
+            the bot user has no membership.
           example: Maintainer
+          nullable: true
         resource_type:
           type: string
           enum:
@@ -119369,6 +119446,15 @@ components:
             only for users with the Developer, Maintainer, or Owner role, and for
             auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185)
             in GitLab 19.7.
+        ai_governance_external_agents_enabled:
+          type: boolean
+          description: If `true`, external agent sessions are captured for the project.
+            When the `ai_governance_session_gate` feature flag is enabled, `true`
+            when AI Governance and the external agents dashboard setting are both
+            turned on. Otherwise, matches the top-level group's external agents setting.
+            Returned only for users with the Developer, Maintainer, or Owner role,
+            and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696)
+            in GitLab 19.8.
     APIEntitiesProjectsWithCatalogSetting:
       type: object
       properties:
@@ -120166,6 +120252,29 @@ components:
         member_role_id:
           type: integer
           example: 12
+    APIEntitiesNamespaceTransferStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          description: Status of the latest transfer. `null` if no transfer was requested,
+            or if the latest transfer succeeded.
+          enum:
+          - scheduled
+          - in_progress
+          - failed
+          example: failed
+        scheduled_at:
+          type: string
+          description: When the current transfer was scheduled. `null` unless `status`
+            is `scheduled` or `in_progress`.
+          format: date-time
+          example: '2026-12-03T10:15:30.000Z'
+        error:
+          type: string
+          description: Reason the last transfer failed. `null` unless `status` is
+            `failed`.
+          example: Project with same name or path in target namespace already exists
     APIEntitiesProjectRepositoryStorage:
       type: object
       properties:
@@ -152397,9 +152506,9 @@ components:
           enum:
           - full
           - id_only
-          description: Whether notifications carry the full content or only identifiers.
-            `full` sends notification content in the push payload. `id_only` sends
-            only record identifiers. New registrations default to `full`.
+          description: "`full` sends encrypted notification content when a `content_key`
+            is stored. `id_only` sends only record identifiers, for content-free payloads.
+            New registrations default to `full`."
           nullable: true
         content_key:
           type: string
@@ -164752,6 +164861,56 @@ components:
           description: System identifier of the runner. Must be provided if `token`
             starts with `glrt-`.
           nullable: true
+        info:
+          type: object
+          description: Runner's metadata
+          properties:
+            name:
+              type: string
+              description: Runner's name
+              nullable: true
+            version:
+              type: string
+              description: Runner's version
+              nullable: true
+              maxLength: 2048
+            revision:
+              type: string
+              description: Runner's revision
+              nullable: true
+              maxLength: 255
+            platform:
+              type: string
+              description: Runner's platform
+              nullable: true
+              maxLength: 255
+            architecture:
+              type: string
+              description: Runner's architecture
+              nullable: true
+              maxLength: 255
+            executor:
+              type: string
+              description: Runner's executor
+              nullable: true
+            features:
+              type: object
+              description: Runner's features
+              nullable: true
+            config:
+              type: object
+              description: Runner's config
+              properties:
+                gpus:
+                  type: string
+                  description: GPUs enabled
+                  nullable: true
+              nullable: true
+            labels:
+              type: object
+              description: Runner's labels
+              nullable: true
+          nullable: true
       required:
       - token
     postApiV4RunnersResetAuthenticationTokenRequest:
@@ -164760,6 +164919,56 @@ components:
         token:
           type: string
           description: Authentication token of the runner.
+          nullable: true
+        info:
+          type: object
+          description: Runner's metadata
+          properties:
+            name:
+              type: string
+              description: Runner's name
+              nullable: true
+            version:
+              type: string
+              description: Runner's version
+              nullable: true
+              maxLength: 2048
+            revision:
+              type: string
+              description: Runner's revision
+              nullable: true
+              maxLength: 255
+            platform:
+              type: string
+              description: Runner's platform
+              nullable: true
+              maxLength: 255
+            architecture:
+              type: string
+              description: Runner's architecture
+              nullable: true
+              maxLength: 255
+            executor:
+              type: string
+              description: Runner's executor
+              nullable: true
+            features:
+              type: object
+              description: Runner's features
+              nullable: true
+            config:
+              type: object
+              description: Runner's config
+              properties:
+                gpus:
+                  type: string
+                  description: GPUs enabled
+                  nullable: true
+              nullable: true
+            labels:
+              type: object
+              description: Runner's labels
+              nullable: true
           nullable: true
       required:
       - token
@@ -164790,18 +164999,22 @@ components:
               type: string
               description: Runner's version
               nullable: true
+              maxLength: 2048
             revision:
               type: string
               description: Runner's revision
               nullable: true
+              maxLength: 255
             platform:
               type: string
               description: Runner's platform
               nullable: true
+              maxLength: 255
             architecture:
               type: string
               description: Runner's architecture
               nullable: true
+              maxLength: 255
             executor:
               type: string
               description: Runner's executor

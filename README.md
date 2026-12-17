@@ -1583,7 +1583,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 142 skills, 62160 files, 663 MiB total
+> 142 skills, 62181 files, 663 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1595,7 +1595,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
 | [anthropic-agent-sdk](./skills/anthropic-agent-sdk/SKILL.md) | 30 | 614 KiB |
 | [anthropic-api](./skills/anthropic-api/SKILL.md) | 921 | 58 MiB |
-| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 509 | 16 MiB |
+| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 517 | 16 MiB |
 | [anthropic-sdk-csharp](./skills/anthropic-sdk-csharp/SKILL.md) | 159 | 8.8 MiB |
 | [anthropic-sdk-go](./skills/anthropic-sdk-go/SKILL.md) | 159 | 11 MiB |
 | [anthropic-sdk-java](./skills/anthropic-sdk-java/SKILL.md) | 159 | 9.0 MiB |
@@ -1613,7 +1613,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [bun-ffi-interop-pattern](./skills/bun-ffi-interop-pattern/SKILL.md) | 1 | 4.8 KiB |
 | [caddy-docs](./skills/caddy-docs/SKILL.md) | 82 | 667 KiB |
 | [chrome-devtools](./skills/chrome-devtools/SKILL.md) | 1 | 4.7 KiB |
-| [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 169 | 9.0 MiB |
+| [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 169 | 9.1 MiB |
 | [clickhouse-docs](./skills/clickhouse-docs/SKILL.md) | 1105 | 10 MiB |
 | [cloudflare-ai](./skills/cloudflare-ai/SKILL.md) | 1778 | 16 MiB |
 | [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 335 | 3.3 MiB |
@@ -1621,10 +1621,10 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 849 | 6.1 MiB |
 | [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1464 | 11 MiB |
 | [cloudflare-security](./skills/cloudflare-security/SKILL.md) | 1078 | 6.5 MiB |
-| [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 924 | 10 MiB |
+| [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 924 | 11 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 983 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15064 | 97 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15076 | 97 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 454 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 71 | 640 KiB |
@@ -1652,10 +1652,10 @@ Use when implementing React state management with Zustand, including context-sco
 | [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
 | [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 760 KiB |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | 13 | 589 KiB |
-| [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 108 | 3.4 MiB |
+| [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 108 | 3.5 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 642 | 7.1 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
-| [hono-docs](./skills/hono-docs/SKILL.md) | 94 | 407 KiB |
+| [hono-docs](./skills/hono-docs/SKILL.md) | 95 | 413 KiB |
 | [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 349 KiB |
 | [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 374 | 2.4 MiB |
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 22 KiB |
@@ -1667,7 +1667,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 1 | 2.8 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 600 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 601 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
@@ -1680,7 +1680,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [model-reference](./skills/model-reference/SKILL.md) | 17 | 67 KiB |
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 740 | 54 MiB |
-| [openai-docs](./skills/openai-docs/SKILL.md) | 273 | 6.7 MiB |
+| [openai-docs](./skills/openai-docs/SKILL.md) | 273 | 6.6 MiB |
 | [openai-sdk-python](./skills/openai-sdk-python/SKILL.md) | 529 | 25 MiB |
 | [openai-sdk-typescript](./skills/openai-sdk-typescript/SKILL.md) | 529 | 24 MiB |
 | [opencode-docs](./skills/opencode-docs/SKILL.md) | 38 | 392 KiB |
@@ -1691,7 +1691,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [papermc-docs](./skills/papermc-docs/SKILL.md) | 192 | 877 KiB |
 | [peekaboo](./skills/peekaboo/SKILL.md) | 1 | 15 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 163 | 1.5 MiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13126 | 39 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13127 | 39 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 327 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1711,10 +1711,10 @@ Use when implementing React state management with Zustand, including context-sco
 | [threejs-guide](./skills/threejs-guide/SKILL.md) | 11 | 134 KiB |
 | [tmux-session-manager](./skills/tmux-session-manager/SKILL.md) | 1 | 1.7 KiB |
 | [together-ai-docs](./skills/together-ai-docs/SKILL.md) | 9 | 1.2 MiB |
-| [transformers-docs](./skills/transformers-docs/SKILL.md) | 180 | 1.5 MiB |
+| [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 90 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 545 | 5.7 MiB |
-| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 373 KiB |
+| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 376 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 258 | 1.6 MiB |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 198 | 2.3 MiB |

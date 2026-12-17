@@ -23,6 +23,7 @@ The server connects only to these destinations:
 * The services that issue the server’s credential for model calls, if it gets that credential from a service
 * A cloud provider’s service for listing models, if your inference provider lists its models on a separate service
 * The MCP servers that you allow
+* The token endpoints that refresh `mcp_oauth` vault credentials, if their hosts are in `mcp.allowed_hostnames`
 * The OAuth authorization servers that you list for [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants)
 * The token endpoints that those servers name, on hosts in `mcp.allowed_hostnames`
 * The Git hosts that you allow, for the repositories that sessions use
@@ -77,7 +78,7 @@ If a model gateway or proxy passes a call on to another provider, `metadata.user
 
 ## Where the log, traces, and metrics go
 
-The server writes its log to standard error. When you run the server under Docker, Kubernetes, or a service manager, that system collects the log from standard error.
+The server writes its log to standard error. When you run the server under Docker, Kubernetes, or a service manager, that system collects the log from standard error. If you set `OTEL_LOGS_EXPORTER` to `otlp`, the server also sends its log lines, which can identify people, to your OpenTelemetry collector.
 
 The server records no traces or metrics until you turn them on with the standard OpenTelemetry environment variables. It sends them only where those variables point. A Prometheus endpoint can also expose metrics. See [Where the server listens](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#where-the-server-listens).
 
@@ -86,6 +87,8 @@ The server records no traces or metrics until you turn them on with the standard
 Your log pipeline, your collector, and your tracing backend determine how long the log, traces, and metrics are kept. The server keeps no log files and stores no traces or metrics.
 
 The server stores everything else, such as agents, sessions, and session history, in your database. If you set up no database, which is the default, the server holds that data in memory, and a restart erases it. If you configure a secret manager, the server keeps the secret of each new [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults) there instead of in the database. Secrets that it stored earlier stay in the database.
+
+If you turn on the [Files API](https://platform.claude.com/docs/en/managed-agents/self-hosted/files), the server keeps each file’s contents in your file store, which is a bucket or a directory. The database holds the file’s name, size, and owner.
 
 The server also keeps a record of each model reply, by default for 45 days, even after you delete the session. An administrator can use it to find the session and the people behind a reply. The record holds no conversation content. It holds IDs and, with single sign-on, people’s identifiers, which can be email addresses.
 

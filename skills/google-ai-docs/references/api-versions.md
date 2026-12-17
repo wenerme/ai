@@ -55,6 +55,8 @@ the Interactions API and `generateContent` unless specified otherwise:
 | [System Instructions](/docs/text-generation#system-instructions) | supported | supported |
 | [Audio Output (Speech Config)](/docs/speech-generation) |  | supported |
 | [Audio Transcription (Transcription Config)](/docs/transcribe) |  | supported |
+| [Music Generation (Lyria)](/docs/music-generation) |  | supported |
+| [Interactive World Generation (Genie 4)](/docs/genie) (Interactions API only) |  | supported |
 | [Service Tier (Priority / Flex)](/docs/optimization#inference-tiers) | supported | supported |
 | **Tools** |  |  |
 | [Code Execution Tool](/docs/code-execution) | supported | supported |
@@ -72,6 +74,7 @@ the Interactions API and `generateContent` unless specified otherwise:
 | [Files Service Route](/docs/files) | supported | supported |
 | [File Search Stores Route](/docs/file-search#file-search-stores) | supported | supported |
 | [Agents API](/docs/agents) |  | supported |
+| [Decisions API](/docs/decisions-api) |  | supported |
 | [Webhooks API](/docs/webhooks) | supported | supported |
 | [Explicit Context Caching](/docs/caching?generate-content=true#explicit-caching) |  | supported |
 
@@ -198,5 +201,22 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Explain how AI works"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 

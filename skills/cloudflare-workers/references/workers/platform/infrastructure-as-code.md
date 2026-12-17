@@ -958,7 +958,7 @@ EOF
 
 ### Python Workers
 
-[Python Workers](https://developers.cloudflare.com/workers/languages/python/) have their own special `text/x-python` content type and `python_workers` compatibility flag for uploading using the multipart/form-data API.
+[Python Workers](https://developers.cloudflare.com/workers/languages/python/) use the `text/x-python` content type and the `python_workers` compatibility flag when uploading through the `multipart/form-data` API. For compatibility dates on or after `2026-04-21`, direct API uploads fail with `ModuleNotFoundError: No module named 'workers'` unless `workers-py` `1.9` or later bundles `workers-runtime-sdk` or you include `"disable_python_external_sdk"` in `compatibility_flags`. Refer to the [Python external SDK compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#python-external-sdk).
 
 ```bash
 curl https://api.cloudflare.com/client/v4/accounts/<account_id>/workers/scripts/my-hello-world-script \
@@ -975,7 +975,8 @@ curl https://api.cloudflare.com/client/v4/accounts/<account_id>/workers/scripts/
         ],
         "compatibility_date": "$today",
         "compatibility_flags": [
-          "python_workers"
+          "python_workers",
+          "disable_python_external_sdk"
         ]
       };type=application/json' \
   -F 'my-hello-world-script.py=@-;filename=my-hello-world-script.py;type=text/x-python' <<EOF
@@ -1021,6 +1022,47 @@ resource "cloudflare_workers_deployment" "my_worker_deployment" {
 ```
 
 To make this succeed, you first have to comment out the `durable_object` binding block, apply the plan, uncomment it, comment out the `migrations` block, then apply again. This time the plan will succeed. This also applies to the API or SDKs. This is an example where it makes sense to just manage the `cloudflare_worker` and/or `cloudflare_workers_deployment` resources while using Wrangler for build and Version management.
+
+### REST API `migrations` object shape
+
+When uploading a Worker directly with `PUT /accounts/{account_id}/workers/scripts/{script_name}`, the `migrations` field in the upload `metadata` JSON is a single object, not an array like Wrangler's `migrations` configuration.
+
+For a single-step migration, pass the migration directives directly on the object:
+
+```json
+{
+	"migrations": {
+		"new_tag": "v1",
+		"new_sqlite_classes": ["MyDO"]
+	}
+}
+```
+
+To apply multiple migration steps in one upload, pass a `steps` array inside the object:
+
+```json
+{
+	"migrations": {
+		"new_tag": "v2",
+		"old_tag": "v1",
+		"steps": [
+			{
+				"new_sqlite_classes": ["AnotherDO"]
+			},
+			{
+				"renamed_classes": [
+					{
+						"from": "MyDO",
+						"to": "RenamedDO"
+					}
+				]
+			}
+		]
+	}
+}
+```
+
+On a first-time deploy, omit `old_tag` (or pass `""`). Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `400` (error `10021`). On subsequent migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
 
 ## Considerations with Worker Versions
 
@@ -1092,5 +1134,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/platform/infrastructure-as-code/#page","headline":"Infrastructure as Code (IaC)","description":"Deploy and manage Cloudflare Workers using Terraform, Pulumi, and the Cloudflare API SDKs.","url":"https://developers.cloudflare.com/workers/platform/infrastructure-as-code/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/platform/infrastructure-as-code/og.png?v=600f367ed79d2a9a","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/platform/infrastructure-as-code/#page","headline":"Infrastructure as Code (IaC)","description":"Deploy and manage Cloudflare Workers using Terraform, Pulumi, and the Cloudflare API SDKs.","url":"https://developers.cloudflare.com/workers/platform/infrastructure-as-code/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/platform/infrastructure-as-code/og.png?v=600f367ed79d2a9a","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

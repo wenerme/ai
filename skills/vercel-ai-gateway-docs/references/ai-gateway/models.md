@@ -1,7 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 509 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 542 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> List of all 513 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 546 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -193,6 +194,8 @@
 | google/gemini-decision-2 | decision | 262.1K | $0.10/1M | $0.00/1M | google | decision, vision, file-input |
 | google/gemini-embedding-001 | embedding | 0 | $0.15/1M | $0.00/1M | google, vertex |  |
 | google/gemini-embedding-2 | embedding | 0 | $0.20/1M | $0.00/1M | google, vertex |  |
+| google/gemini-live-1 | realtime | 0 | $0.75/1M | $4.50/1M | google | implicit-caching, websockets |
+| google/gemini-live-duplex-1 | realtime | 0 | $1.50/1M | $7.50/1M | google | implicit-caching, websockets |
 | google/gemini-nano-banana-2.1 | chat | 131.1K | $1.50/1M | $7.50/1M | google, vertex | image-generation, reasoning, vision, structured-output, web-search |
 | google/gemini-nano-banana-3 | chat | 131.1K | $1.50/1M | $7.50/1M | vertex, google | image-generation, reasoning, vision, web-search |
 | google/gemini-omni-1.2-flash | chat | 1.0M | $1.50/1M | $9.00/1M | google, vertex | file-input, reasoning, vision, video-generation, video-input |
@@ -200,7 +203,7 @@
 | google/gemini-transcribe-1 | transcription | 0 | $1.25/1M | $7.50/1M | google | transcription |
 | google/gemini-transcribe-live-1 | transcription | 0 | $0.38/hr | — | google | websockets |
 | google/gemma-4-26b-a4b-it | chat | 262.1K | $0.13/1M | $0.40/1M | novita, parasail, vertex | file-input, reasoning, tool-use, vision, structured-output, open-weights |
-| google/gemma-4-31b-it | chat | 262.1K | $0.14/1M | $0.40/1M | novita, parasail, friendli | file-input, reasoning, tool-use, vision, structured-output, open-weights |
+| google/gemma-4-31b-it | chat | 262.1K | $0.14/1M | $0.40/1M | parasail, friendli | tool-use, vision, structured-output, open-weights |
 | google/text-embedding-005 | embedding | 0 | $0.03/1M | $0.00/1M | vertex |  |
 | google/text-multilingual-embedding-002 | embedding | 0 | $0.03/1M | $0.00/1M | vertex |  |
 | google/veo-3.1-fast-generate-001 | video | 0 | $0.00/1M | $0.00/1M | vertex | text-to-video, image-to-video |
@@ -235,7 +238,6 @@
 | klingai/kling-v3.0-i2v | video | 0 | $0.00/1M | $0.00/1M | klingai | image-to-video, multi-shot, audio-generation |
 | klingai/kling-v3.0-motion-control | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, motion-control |
 | klingai/kling-v3.0-t2v | video | 0 | $0.00/1M | $0.00/1M | klingai | text-to-video, multi-shot, audio-generation |
-| langchain/raven-1 | decision | 5M | Free | Free | langchain | decision, free |
 | liquid/d1.2 | decision | 65.5K | $0.02/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.2-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.3-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
@@ -251,10 +253,12 @@
 | meta/muse-ember-1.1 | chat | 1.0M | $0.07/1M | $0.35/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-glimmer-30b | chat | 131.1K | $0.35/1M | $1.50/1M | togetherai | vision, implicit-caching, reasoning, tool-use, structured-output |
 | meta/muse-image-1.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
+| meta/muse-image-2.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
 | meta/muse-spark-1.1 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-1.2 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-1.3 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-open | chat | 1.0M | $1.25/1M | $4.25/1M | fireworks, baseten, togetherai, modal, nebius | implicit-caching, reasoning, structured-output, tool-use, vision |
+| meta/muse-video-2.0 | video | 0 | $0.00/1M | $0.00/1M | meta | text-to-video, image-to-video, reference-to-video, vision, video-input |
 | meta/muse-wonder-1.0 | chat | 1.0M | $4.00/1M | $20.00/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | microsoft/decision-1.1 | decision | 0 | $0.04/1M | $0.00/1M | azure | decision |
 | microsoft/mai-image-2.6 | image | 0 | $5.00/1M | $38.00/1M | azure | image-generation |
@@ -471,7 +475,7 @@
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
 | thinkingmachines/inkling | chat | 256K | $1.00/1M | $4.05/1M | thinkingmachines | reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | thinkingmachines/inkling-2-mini | chat | 1.0M | $0.03/1M | $0.14/1M | deepinfra, fireworks, boundless | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| thinkingmachines/inkling-2-small | chat | 1.0M | $0.24/1M | $0.80/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| thinkingmachines/inkling-2-small | chat | 1.0M | $0.27/1M | $0.90/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-small | chat | 1M | $0.30/1M | $1.20/1M | deepinfra, thinkingmachines | reasoning, tool-use, vision, file-input, implicit-caching, structured-output, open-weights |
 | topaz/proteus | video | 0 | $0.00/1M | $0.00/1M | topaz | video-editing |
 | topaz/starlight-precise-2.6 | video | 0 | $0.00/1M | $0.00/1M | topaz | video-editing |
@@ -479,6 +483,7 @@
 | typesafe-ai/jev | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai | decision |
 | typesafe-ai/jev-1.13.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai, digitalocean | decision, vision |
 | typesafe-ai/jev-1.14.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai | decision, vision |
+| typesafe-ai/jev-1.16.0 | decision | 32K | $0.02/1M | $0.00/1M | typesafe-ai | decision, vision |
 | voyage/rerank-2.5 | reranking | 32K | $0.05/1M | $0.00/1M | voyage | reranking |
 | voyage/rerank-2.5-lite | reranking | 32K | $0.02/1M | $0.00/1M | voyage | reranking |
 | voyage/rerank-3 | reranking | 32K | $0.05/1M | $0.00/1M | voyage | reranking |
@@ -859,6 +864,7 @@ Amazon Ergo 1.0 on Amazon Bedrock, served through Global cross-Region inference 
 - **Cached input cost:** $0.03/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/amazon/ergo-1.0>
 
 ### amazon/nova-2-lite
@@ -1552,6 +1558,7 @@ DeepSeek V4.1 Flash is an AI model from DeepSeek designed for fast, efficient mu
 - **Cached input cost:** $0.0015/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash>
 
 ### deepseek/deepseek-v4.1-flash-1017
@@ -1562,6 +1569,7 @@ DeepSeek-V4.1-Flash-1017 is a minor update to DeepSeek-V4.1-Flash, delivering su
 - **Cached input cost:** $0.0015/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1017>
 
 ### deepseek/deepseek-v4.1-flash-1017-fast
@@ -1591,6 +1599,7 @@ DeepSeek V4.1 Flash 1017 Ultrafast serves the October 17, 2026 update of DeepSee
 - **Cached input cost:** $0.0015/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214>
 
 ### deepseek/deepseek-v4.1-flash-fast
@@ -2052,6 +2061,20 @@ Google’s first fully multimodal Embedding model that is capable of mapping tex
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-embedding-2>
 
+### google/gemini-live-1
+
+Gemini Live 1 is Google's turn-based model for real-time voice conversations. It responds with natural spoken audio, accepts text, streaming audio and live camera or screen frames, and offers adjustable background reasoning for tool calls and multi-step tasks.
+
+- **Cached input cost:** $0.04/1M
+- **Details:** <https://vercel.com/ai-gateway/models/google/gemini-live-1>
+
+### google/gemini-live-duplex-1
+
+Gemini Live Duplex 1 (Research Preview) is Google's full-duplex model for real-time voice and vision conversations. It listens, sees and speaks at the same time, handling overlapping speech, backchannels and barge-in, takes live camera or screen frames alongside streaming audio, and runs tool calls in the background without pausing the conversation.
+
+- **Cached input cost:** $0.07/1M
+- **Details:** <https://vercel.com/ai-gateway/models/google/gemini-live-duplex-1>
+
 ### google/gemini-nano-banana-2.1
 
 Gemini Nano Banana 2.1 is optimized for image understanding and generation and offers a balance of price and performance.
@@ -2378,12 +2401,6 @@ Build upon an All-in-One product framework, the Kling 3.0 model series supports 
 - **Video cost:** $0.17/1M
 - **Details:** <https://vercel.com/ai-gateway/models/klingai/kling-v3.0-t2v>
 
-### langchain/raven-1
-
-Raven 1 is LangChain's trajectory model for AI agent evaluation. It answers yes/no, multiple-choice, and score questions about entire agent trajectories of up to 5 million tokens, returning probabilities and evidence spans that point to the messages and tool calls behind each result. LangChain reports about 90% of Claude Opus 5.5's evaluation accuracy at roughly 450x lower cost, making it practical to evaluate every production trajectory instead of a sample.
-
-- **Details:** <https://vercel.com/ai-gateway/models/langchain/raven-1>
-
 ### liquid/d1.2
 
 Liquid d1.2 is a decision model for classification, routing, and scoring across text and images. It answers typed yes/no, multiple-choice, and scale questions about shared state in a single forward pass and returns structured answers with calibrated probabilities, without generating output tokens.
@@ -2511,6 +2528,14 @@ Muse Image is the first image generation model from Meta Superintelligence Labs,
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-image-1.0>
 
+### meta/muse-image-2.0
+
+Muse Image 2.0 is Meta's image generation and editing model. It generates images from text and edits or combines up to 10 input images, with clean lettering and people and products that stay recognizable across images. Outputs any aspect ratio from 1:4 to 4:1, up to about 4.6 million pixels.
+
+- **Image cost:** $0.01/1M
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/meta/muse-image-2.0>
+
 ### meta/muse-spark-1.1
 
 Muse Spark 1.1 is strongest at agentic performance, tool use, and computer use. It does well on long-running tasks with 1M token context window, can delegate execution to sub-agents running in parallel, and is trained to use computer interfaces on desktop, mobile, or browser.
@@ -2547,6 +2572,13 @@ Muse Spark Open is Meta’s open-weight reasoning model for coding and agentic w
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-spark-open>
+
+### meta/muse-video-2.0
+
+Muse Video 2.0 is Meta's video generation model. It generates 720p clips with audio, 4 to 30 seconds long, from text plus up to 20 reference images, 5 reference videos and 5 voice or music clips, continues a clip from its final frame, and edits existing video.
+
+- **Video cost:** $0.08/1M
+- **Details:** <https://vercel.com/ai-gateway/models/meta/muse-video-2.0>
 
 ### meta/muse-wonder-1.0
 
@@ -2929,6 +2961,7 @@ Kimi’s flagship model for long-horizon coding and end-to-end knowledge work, w
 - **Cached input cost:** $0.12/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k3>
 
 ### moonshotai/kimi-k3-fast
@@ -2948,6 +2981,7 @@ Kimi K3.1 Pro is a frontier model from Moonshot AI for complex reasoning, coding
 - **Cached input cost:** $0.09/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.1-pro>
 
 ### moonshotai/kimi-k3.1-pro-highspeed
@@ -4390,8 +4424,9 @@ Inkling 2 Mini is Thinking Machines Lab's small multimodal Mixture-of-Experts mo
 Inkling 2 Small is Thinking Machines Lab’s second-generation multimodal Mixture-of-Experts model, with 594 billion total parameters and 17 billion active per token. It combines text and image understanding with controllable reasoning for coding, tool use, and professional knowledge work.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.02/1M
+- **Cached input cost:** $0.03/1M
 - **Zero data retention:** available
+- **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/thinkingmachines/inkling-2-small>
 
 ### thinkingmachines/inkling-small
@@ -4443,6 +4478,13 @@ Jev 1.14.0 is TypeSafe AI’s System One evaluation model for fast, structured d
 
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/typesafe-ai/jev-1.14.0>
+
+### typesafe-ai/jev-1.16.0
+
+Jev 1.16.0 is TypeSafe AI's System One evaluation model for fast, structured decisions in software. It evaluates shared state against typed questions and returns choices, scores, and boolean probabilities, supporting classification, routing, rubric-based assessment, and automated verification. Multiple questions can be evaluated in parallel within a single request.
+
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/typesafe-ai/jev-1.16.0>
 
 ### voyage/rerank-2.5
 
@@ -4673,6 +4715,7 @@ GLM 5.3 delivers comprehensive advancements in complex software engineering and 
 - **Cached input cost:** $0.06/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/zai/glm-5.3>
 
 ### zai/glm-5.3-fast
@@ -4693,6 +4736,7 @@ GLM-5.3-Flash is Z.ai’s native multimodal coding model, featuring 320B total p
 - **Cached input cost:** $0.01/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/zai/glm-5.3-flash>
 
 ### zai/glm-5.3-flashx

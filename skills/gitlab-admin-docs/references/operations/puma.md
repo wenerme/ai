@@ -406,10 +406,24 @@ something in the check fails. This issue might occur for the following reasons:
 
 To diagnose this problem, try to reproduce the problem and then see if there
 is a Puma worker that is spinning via `top`. Try to use the `gdb`
-techniques documented previously. In addition, using `strace` might help isolate issues:
+techniques documented previously. In addition, using `strace` might help isolate issues.
+If the `strace` command is not installed, install it:
 
 ```shell
-strace -ttTfyyy -s 1024 -p <PID of puma worker> -o /tmp/puma.txt
+# Debian or Ubuntu
+sudo apt-get install strace
+
+# AlmaLinux, RHEL, Oracle Linux, or Amazon Linux 2023
+sudo dnf install strace
+
+# SUSE
+sudo zypper install strace
+```
+
+Then run `strace` on the Puma worker:
+
+```shell
+sudo strace -ttTfyyy -s 1024 -p <PID of puma worker> -o /tmp/puma.txt
 ```
 
 If you cannot isolate which Puma worker is the issue, try to run `strace`
@@ -417,7 +431,7 @@ on all the Puma workers to see where the
 `/internal/allowed` endpoint gets stuck:
 
 ```shell
-ps auwx | grep puma | awk '{ print " -p " $2}' | xargs  strace -ttTfyyy -s 1024 -o /tmp/puma.txt
+ps auwx | grep puma | awk '{ print " -p " $2}' | xargs sudo strace -ttTfyyy -s 1024 -o /tmp/puma.txt
 ```
 
 The output in `/tmp/puma.txt` might help diagnose the root cause.

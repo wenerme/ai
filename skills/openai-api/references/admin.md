@@ -2127,7 +2127,7 @@ List user actions and configuration changes within this organization.
 
     - `changes_requested: optional object { title }`
 
-      The payload used to update the project.
+      The payload used to update the project. For Daybreak access changes made in the dashboard, `daybreak_blue_enabled` and `daybreak_red_enabled` are the new boolean settings. Enabling Daybreak Red also enables Daybreak Blue. Compare each value with the same field in the event's `previous` object to see what changed.
 
       - `title: optional string`
 
@@ -3601,7 +3601,7 @@ curl https://api.openai.com/v1/organization/audit_logs \
 
     - `changes_requested: optional object { title }`
 
-      The payload used to update the project.
+      The payload used to update the project. For Daybreak access changes made in the dashboard, `daybreak_blue_enabled` and `daybreak_red_enabled` are the new boolean settings. Enabling Daybreak Red also enables Daybreak Blue. Compare each value with the same field in the event's `previous` object to see what changed.
 
       - `title: optional string`
 

@@ -80,6 +80,8 @@ To run Claude Opus 5.5 in fast mode, follow these steps:
 
 Custom tools, MCP tools, and the tools that your workers run are available with every provider.
 
+[Async tools](https://platform.claude.com/docs/en/managed-agents/async-tools) are available with `anthropic`, `bedrock`, `vertex`, and `foundry`. With `gateway` or in AWS GovCloud, leave out `async_tools` (java, php: `asyncTools`; csharp, go: `AsyncTools`) when you create a session.
+
 If you plan to use risk detection, check your provider against the [risk detection availability details](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/settings-and-limits#availability-details).
 
 ## Next steps

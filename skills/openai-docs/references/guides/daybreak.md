@@ -11,7 +11,7 @@ If OpenAI approved you for Daybreak Blue as an individual, [sign in to
 
 For API access, OpenAI must approve your API organization for Daybreak. Ask an organization owner to [enable the approved access level](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team#set-up-api-project-access) in a named (non-default) project. Use an API key from that project.
 
-To create a Daybreak Red API key, sign in to the API organization approved for Red. Starting December 14, 2026, you must use [single sign-on (SSO) or phishing-resistant multi-factor authentication (MFA)](https://help.openai.com/en/articles/20001734-openai-daybreak-trusted-access-requirements). SMS and authenticator app codes don't qualify as phishing-resistant MFA.
+To enable Daybreak Red on a project or create an API key in a project where Red is already enabled, sign in with [enterprise single sign-on (SSO) or phishing-resistant multi-factor authentication (MFA)](https://help.openai.com/en/articles/20001734-openai-daybreak-trusted-access-requirements#daybreak-red-for-organizations). For MFA, use a hardware or software passkey. SMS and authenticator app codes don't qualify. If you signed in another way, sign in again with SSO or a passkey and retry.
 
 You can also [use Daybreak in the Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#use-daybreak-in-a-session). Set `access_programs.cyber` when you create or update a session, not on individual messages. The request and response examples below use the Responses API.
 

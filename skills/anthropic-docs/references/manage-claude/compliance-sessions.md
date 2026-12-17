@@ -46,7 +46,7 @@ Coverage is stable for Cowork sessions (local and remote), Claude Code sessions,
 Capture of local sessions is tied to the Compliance API being enabled for your organization and applies while users are signed in with their Claude Enterprise account. The session endpoints do not return the following:
 
 * Claude Code sessions authenticated with a Claude Console Developer API key, or run through a third-party cloud platform such as Amazon Bedrock, Claude Models on Google Cloud (Google managed), or Microsoft Foundry.
-* [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web) (including [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines)), which run on cloud infrastructure instead of the user’s machine. These cloud sessions are not remote sessions, even though both run in the cloud, unless they belong to a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience). The remote session endpoints return sessions from Cowork, Claude Tag, and the new projects experience only.
+* [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web) (including [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines)), which run on cloud infrastructure instead of the user’s machine. These cloud sessions are not remote sessions, even though both run in the cloud, unless they belong to a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience). The remote session endpoints return sessions from Cowork, Claude Tag, [Claude Duet](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#claude-duet-sessions), and the new projects experience only.
 * Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) enabled. In those organizations, the local session endpoints return Cowork and Claude Code sessions only, and captured session content is stored for 30 days.
 * Local sessions for which [zero data retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) is in effect. These sessions are excluded from list results, and the retrieve and messages endpoints return 404 for them.
 
@@ -109,7 +109,10 @@ curl --fail-with-body -sS -G \
       },
       "product_surface": "cowork",
       "created_at": "2026-07-09T14:02:11Z",
-      "updated_at": "2026-07-09T14:02:38Z"
+      "updated_at": "2026-07-09T14:02:38Z",
+      "tags": {
+        "cost_code": "CC-4410"
+      }
     },
     {
       "type": "compliance_local_session",
@@ -122,7 +125,8 @@ curl --fail-with-body -sS -G \
       },
       "product_surface": "claude_code",
       "created_at": "2026-07-08T09:15:43Z",
-      "updated_at": "2026-07-08T09:52:10Z"
+      "updated_at": "2026-07-08T09:52:10Z",
+      "tags": {}
     }
   ],
   "next_page": "page_AAEfQx7mPdLkq9Rt2VwHbZk"
@@ -166,6 +170,20 @@ The value comes from the session’s most recent activity, so it can change over
   **Build forward-compatible handlers.** Pass through unrecognized `product_surface` values, and ignore fields your handler does not expect, so your integration keeps working as new product surfaces ship.
 </Note>
 
+### Tags on a local session
+
+Users can set tags, such as a cost code, on a local Claude Code or Cowork session that isn’t in a claude.ai project. Tags are available in beta to [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+
+All three local session endpoints return the session’s tags in a `tags` object. The object has the same format as a [chat’s `tags` object](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat). If the API can’t read one session’s tags, the whole request returns a 503 error. Retry it with backoff, as [Local sessions temporarily unavailable](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-sessions-temporarily-unavailable) describes.
+
+`tags` holds the tags sent with the session’s latest retained Claude API call, so a tag change appears only after the session’s next call. `tags` is `{}` in cases such as these:
+
+* The latest call had no tags or was made in a claude.ai project.
+* The session’s organization isn’t eligible for tags.
+* The session’s organization uses a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek).
+
+The [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) doesn’t record tag changes on local sessions. To keep tags current, poll with overlapping `updated_at.gte` windows, as [Sessions on users’ machines (local sessions)](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-local-sessions) describes.
+
 ### Retrieve a local session transcript
 
 The messages endpoint returns the session’s transcript, reconstructed from the captured Claude API calls: user prompts, assistant text, tool calls, and the text portions of tool results, all returned as they were sent apart from size truncation. Nothing masks URLs, credentials, or personal data in that content, so treat transcripts as sensitive. The transcript omits or replaces the following:
@@ -199,7 +217,10 @@ curl --fail-with-body -sS \
     },
     "product_surface": "cowork",
     "created_at": "2026-07-09T14:02:11Z",
-    "updated_at": "2026-07-09T14:02:38Z"
+    "updated_at": "2026-07-09T14:02:38Z",
+    "tags": {
+      "cost_code": "CC-4410"
+    }
   },
   "data": [
     {
@@ -355,7 +376,8 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-07-01T18:00:41Z",
       "product_surface": "cowork_remote",
       "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
-      "scheduled_task_id": null
+      "scheduled_task_id": null,
+      "tags": {}
     },
     {
       "id": "cse_01TkNpRsUvWxYzAbCdEfGhJ4",
@@ -371,7 +393,10 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-06-28T09:47:10Z",
       "product_surface": "cowork_remote",
       "claude_project_id": null,
-      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7"
+      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7",
+      "tags": {
+        "cost_code": "CC-4410"
+      }
     }
   ],
   "next_page": "page_AAEfMk93cXpYdGxrZXk"
@@ -397,6 +422,26 @@ To retrieve a chat in the unified Claude experience, including the part that ran
 <Note>
   **Build forward-compatible handlers.** Pass through unrecognized `status` and `product_surface` values, and ignore fields your handler does not expect, so your integration keeps working as new statuses and product surfaces ship.
 </Note>
+
+### Tags on a remote session
+
+Users can set tags, such as a cost code, on a session that they own and that isn’t in a project. Tags are available in beta to [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+
+Both remote session endpoints return the session’s tags in a `tags` object. The object has the same format as a [chat’s `tags` object](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat). If the API can’t read one session’s tags, the whole request returns a 503 error. Retry it with backoff, as [500 Internal Server Error](https://platform.claude.com/docs/en/manage-claude/compliance-errors#500-internal-server-error) describes.
+
+A session with no tags has `{}`. A session can also have `{}` in cases such as these:
+
+* The session is in a project.
+* The session is stored under a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek).
+* The session’s organization isn’t eligible for tags.
+
+To get one session’s current tags, read `session.tags` in its [transcript response](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-a-remote-session-transcript). In that response, `claude_project_id` is always `null`. If `tags` is `{}`, use the list endpoint to see whether the session is in a project.
+
+Polling by `updated_at` can miss a tag change. To follow tag changes, read the `ccr_session_tags_updated` activity in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). This activity has the following limits:
+
+* The activity lists the IDs of the tag keys that changed, never a tag key’s text or a value. To read a tag key’s text, see [Tags on a chat](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat).
+* Moving the session into or out of a project doesn’t record the activity.
+* When a chat continues in a session, a tag change on that session records `claude_chat_tags_updated` instead.
 
 ### List a project’s sessions
 
@@ -436,7 +481,8 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-12-01T16:42:57Z",
       "product_surface": "claude_projects",
       "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy",
-      "scheduled_task_id": null
+      "scheduled_task_id": null,
+      "tags": {}
     }
   ],
   "next_page": null
@@ -504,7 +550,8 @@ curl --fail-with-body -sS \
     "updated_at": "2026-07-01T18:00:41Z",
     "product_surface": "cowork_remote",
     "claude_project_id": null,
-    "scheduled_task_id": null
+    "scheduled_task_id": null,
+    "tags": {}
   },
   "data": [
     {
@@ -583,6 +630,17 @@ In any remote session, Anthropic’s servers can add text for Claude to a `user`
 The transcript can leave out some or all of the text between tags that Anthropic added, and no field marks the omission. The tags stay, so a transcript can show an empty pair, such as `<system-note></system-note>`.
 
 A person can also type these tags into a message, so the tags alone don’t prove who wrote the text. Nor does an empty pair prove that text was left out. When you scan or review a transcript, include the text between the tags.
+
+## Claude Duet sessions
+
+The [remote session endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions) return Claude Duet sessions, in beta, with `product_surface` set to `claude_duet`. Their transcripts leave out some content, including the following:
+
+* Claude’s side of voice calls
+* Memory, internal tools, and many other tools’ inputs and results
+* Helpline and election information banners
+* Claude’s earlier turns in a session that was moved from another product
+
+A Claude Duet session can gain messages without its `updated_at` changing, so refetch its transcript periodically.
 
 ## Retention and deletion
 

@@ -105,6 +105,25 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("How does AI work?"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -251,6 +270,29 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("How does AI work?"),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.High,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -377,6 +419,26 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    SystemInstruction = "You are a cat. Your name is Neko.",
+    Input = InteractionsInput.CreateStr("Hello there"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -516,6 +578,29 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Explain how AI works"),
+    GenerationConfig = new GenerationConfig
+    {
+        MaxOutputTokens = 500,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -700,6 +785,35 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync("path/to/organ.jpg");
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Tell me about this instrument" }),
+        Content.CreateImage(new ImageContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = ImageContentMimeType.Of(uploadedFile.MimeType ?? "image/jpeg"),
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -877,6 +991,36 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Explain how AI works"),
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+        if (textDelta != null)
+        {
+            Console.Write(textDelta.Text);
+        }
+    }
+}
+```
+
 REST
 
 ```shell
@@ -1042,6 +1186,32 @@ func main() {
         fmt.Printf("Model: %s\n", *turn2.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("I have 2 dogs in my house."),
+});
+Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
+
+var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("How many paws are in my house?"),
+    PreviousInteractionId = response1.Interaction?.Id,
+});
+Console.WriteLine($"Response 2: {response2.Interaction?.OutputText}");
 ```
 
 REST
@@ -1245,6 +1415,44 @@ func main() {
     }
     if err := stream.Err(); err != nil {
         log.Fatal(err)
+    }
+}
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("I have 2 dogs in my house."),
+});
+Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
+
+var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("How many paws are in my house?"),
+    PreviousInteractionId = response1.Interaction?.Id,
+    Stream = true,
+});
+
+if (response2.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response2.InteractionSSEStreamEvent)
+    {
+        var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+        if (textDelta != null)
+        {
+            Console.Write(textDelta.Text);
+        }
     }
 }
 ```
@@ -1482,6 +1690,57 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var history = new List<Step>
+{
+    Step.CreateUserInput(new UserInputStep
+    {
+        Content = new List<Content>
+        {
+            Content.CreateText(new TextContent { Text = "I have 2 dogs in my house." }),
+        },
+    }),
+};
+
+var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Store = false,
+    Input = InteractionsInput.CreateArrayOfStep(history),
+});
+Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
+
+if (response1.Interaction?.Steps != null)
+{
+    history.AddRange(response1.Interaction.Steps);
+}
+
+history.Add(Step.CreateUserInput(new UserInputStep
+{
+    Content = new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "How many paws are in my house?" }),
+    },
+}));
+
+var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Store = false,
+    Input = InteractionsInput.CreateArrayOfStep(history),
+});
+Console.WriteLine($"Response 2: {response2.Interaction?.OutputText}");
 ```
 
 REST

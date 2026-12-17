@@ -5,7 +5,7 @@ description: "Browse GreenPT model IDs, capabilities, context windows, and prici
 
 # [GreenPT logo]GreenPT
 
-Access 43 GreenPT models through Mastra's model router. Authentication is handled automatically using the `GREENPT_API_KEY` environment variable.
+Access 44 GreenPT models through Mastra's model router. Authentication is handled automatically using the `GREENPT_API_KEY` environment variable.
 
 Learn more in the [GreenPT documentation](https://docs.greenpt.ai).
 
@@ -74,6 +74,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 262144,
     "inputCost": 0.402192,
     "outputCost": 1.61994
+  },
+  {
+    "model": "greenpt/deepseek-v4.1-flash-1214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": 0.364922,
+    "outputCost": 1.438222
   },
   {
     "model": "greenpt/gemma4",
@@ -374,18 +386,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 16384,
     "inputCost": 1.254,
     "outputCost": 1.254
-  },
-  {
-    "model": "greenpt/minimax-m2.5",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 524288,
-    "inputCost": 0.49346,
-    "outputCost": 2.4673
   },
   {
     "model": "greenpt/minimax-m3",

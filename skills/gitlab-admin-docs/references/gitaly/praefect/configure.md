@@ -961,6 +961,12 @@ Clients can distribute requests to IP addresses in a round-robin fashion.
 Before updating client configuration, ensure that DNS service discovery works
 correctly. It should return the list of IP addresses correctly. `dig` is a good
 tool to use to verify.
+If the `dig` command is not installed, install the package for your
+operating system:
+
+- On Red Hat Enterprise Linux, AlmaLinux, Oracle Linux, or Amazon Linux 2023,
+  install `bind-utils`.
+- On Debian or Ubuntu, install `bind9-dnsutils`.
 
 ```console
 ❯ dig A praefect.service.consul @127.0.0.1
@@ -1461,17 +1467,9 @@ Particular attention should be shown to:
      1. Edit `/etc/gitlab/gitlab.rb`.
      1. Replace `GITLAB_SHELL_SECRET_TOKEN` with the real secret:
 
-        - GitLab 17.5 and later:
-
-          ```ruby
-          gitaly['gitlab_secret'] = 'GITLAB_SHELL_SECRET_TOKEN'
-          ```
-
-        - GitLab 17.4 and earlier:
-
-          ```ruby
-          gitlab_shell['secret_token'] = 'GITLAB_SHELL_SECRET_TOKEN'
-          ```
+        ```ruby
+        gitlab_shell['secret_token'] = 'GITLAB_SHELL_SECRET_TOKEN'
+        ```
 
 1. Add Prometheus monitoring settings by editing `/etc/gitlab/gitlab.rb`. If Prometheus
    is enabled on a different node, make edits on that node instead.

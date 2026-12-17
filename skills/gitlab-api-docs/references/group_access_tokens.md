@@ -87,7 +87,8 @@ curl --request GET \
 >   this token. When the limit is reached, the oldest IP address is removed. The list updates once
 >   per minute per token.
 > - The `role` attribute is the name of the token's role. If the token's bot user has a
->   [custom role](../user/custom_roles/_index.md), `role` is the custom role name.
+>   [custom role](../user/custom_roles/_index.md), `role` is the custom role name. If the bot user has
+>   no membership, `role` is `null`.
 
 ## Retrieve details on a group access token
 

@@ -165,7 +165,7 @@ See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration 
 **What's new:**
 
 * **Deployment model names and traffic weights:** `client.beta.jig.deploy()` and `client.beta.jig.update()` take `model_name` and `traffic_weight`, so any number of deployments in a project can share one model and split its traffic. `model_name` sets the model a deployment handles traffic for, and defaults to the deployment's name. `traffic_weight` sets the deployment's share of that model's traffic, relative to the model's other deployments. The returned `Deployment` reports them as `api_model_name` and `traffic_weight`.
-* **Video completion estimates:** When you create a video, the returned job can include `estimated_done_at`, a Unix timestamp in seconds for when the job is expected to finish. It's only an estimate, so keep [polling the job](https://docs.together.ai/docs/inference/videos/overview.md) for its status.
+* **Video completion estimates:** When you create a video, the returned job can include `estimated_done_at`, a Unix timestamp in seconds for when the job is expected to finish. It's only an estimate, so keep polling the job for its status.
 
 **Bug fixes:**
 
@@ -2009,8 +2009,6 @@ Pricing for the higher tiers (per second of output):
 * 1080p: \$0.40 (text/image-to-video), from \$0.48 (video-to-video).
 * 4K: \$0.836 (text/image-to-video), from \$1.050 (video-to-video).
 
-See [Seedance 2.0](https://docs.together.ai/docs/seedance2.5-quickstart.md) for details.
-
 **June 24, 2026**
 
 ## Automatic node repair for GPU clusters
@@ -2250,7 +2248,7 @@ The following models are now available for deployment on [dedicated endpoints](h
 
 ## Seedance 2.0 quickstart
 
-A quickstart is now available for [Seedance 2.0](https://docs.together.ai/docs/seedance2.5-quickstart.md), ByteDance's unified multimodal audio-video generation model. The guide covers text-to-video, image-to-video, video extension, and instruction-based editing.
+A quickstart is now available for Seedance 2.0, ByteDance's unified multimodal audio-video generation model. The guide covers text-to-video, image-to-video, video extension, and instruction-based editing.
 
 **May 22, 2026**
 

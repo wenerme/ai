@@ -87,7 +87,7 @@ To give one file a different value from the rule that already covers it, [detach
 
 ### Detach a header
 
-You may wish to remove a default header or a header which has been added by a more pervasive rule. This can be done by prepending the header name with an exclamation mark and space (`!` ).
+You may wish to remove a default header or a header which has been added by a more pervasive rule. Prepend the header name with an exclamation mark followed by a single space (`!` ). A single space after `!` is required (`! Header-Name`, not `!Header-Name`).
 
 Because rules are applied in file order, `!` removes only what earlier rules have already added. A detach placed above the rule it is meant to override has no effect, so put the narrower rule after the broader one.
 
@@ -151,7 +151,7 @@ https://:project.pages.dev/*
 	Access-Control-Allow-Origin: https://staging.:project.pages.dev/
 ```
 
-##### Prevent your workers.dev URLs showing in search results
+##### Prevent your `pages.dev` URLs showing in search results
 
 [Google ↗︎](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) and other search engines often support the `X-Robots-Tag` header to instruct its crawlers how your website should be indexed.
 
@@ -208,5 +208,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/configuration/headers/#page","headline":"Headers","description":"Set custom HTTP response headers for your Cloudflare Pages site using a _headers file.","url":"https://developers.cloudflare.com/pages/configuration/headers/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/configuration/headers/og.png?v=0a4338c45fff84d6","dateModified":"2026-11-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/configuration/headers/#page","headline":"Headers","description":"Set custom HTTP response headers for your Cloudflare Pages site using a _headers file.","url":"https://developers.cloudflare.com/pages/configuration/headers/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/configuration/headers/og.png?v=0a4338c45fff84d6","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

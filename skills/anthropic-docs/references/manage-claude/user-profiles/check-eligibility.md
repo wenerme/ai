@@ -52,7 +52,7 @@ First, [find the newest version](https://platform.claude.com/docs/en/api/beta/us
 
 <CodeGroup>
   <CodeGroupItem>
-    The cURL samples on this page get an access token from [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). A workload sends its [federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) instead, and a key holder sends a Developer API key in the `x-api-key` header.
+    The cURL samples on this page get an access token from [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). A workload, such as a server, sends its [federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) in the `Authorization` header instead.
 
     ```bash cURL
     curl "https://api.anthropic.com/v1/user_profiles/eligibility_lists?policy=efs_edc_20261119&limit=1" \

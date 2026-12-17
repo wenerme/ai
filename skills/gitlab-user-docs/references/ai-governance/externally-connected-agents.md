@@ -59,6 +59,9 @@ Sessions in folders without such a remote are not sent.
 - [AI Governance turned on](#turn-on-ai-governance) for the group. It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled,
   which it is not by default.
+-  [turned on](#turn-on-ai-governance)
+  for the group. It is off by default.
+  This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
 - On GitLab.com, a project in a group. Sessions for projects in a personal namespace are not recorded.
 - [**Store AI audit events**](ai-audit-events.md#enable-ai-audit-event-storage) turned on
   for the group or project.
@@ -70,6 +73,7 @@ Sessions in folders without such a remote are not sent.
 
 - The `ai_governance_enabled` requirement [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261994) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
 - The **Connected agents** tab [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/635619) in GitLab 19.7 to require AI Governance [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
+- The  requirement [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
 
 > [!flag]
 > The availability of this prerequisite is controlled by a feature flag.
@@ -78,9 +82,10 @@ Sessions in folders without such a remote are not sent.
 > and you do not need to turn on AI Governance to capture sessions.
 
 AI Governance is off by default. When the `ai_governance_session_gate` feature flag is enabled,
-GitLab rejects the sessions that `glab` sends until AI Governance is turned on.
+GitLab rejects the sessions that `glab` sends until AI Governance and
+ are turned on.
 
-Turn it on for a group. The setting is applied to all its subgroups and projects
+Turn them on for a group. The settings are applied to all its subgroups and projects
 in the background, which can take a few minutes.
 On GitLab.com, projects in a personal namespace are not supported.
 
@@ -89,16 +94,19 @@ Prerequisites:
 - The Owner role for the group.
 
 Use the [groups API](../../api/groups.md#update-group-attributes) to set
-`ai_governance_enabled` to `true`:
+`ai_governance_enabled` and `ai_governance_external_agents_dashboard_enabled` to `true`.
+The groups API accepts `ai_governance_external_agents_dashboard_enabled` only when the
+`ai_governance_settings_page` feature flag is enabled.
 
 ```shell
 curl --request PUT \
   --header "PRIVATE-TOKEN: <your_access_token>" \
-  --data "ai_governance_enabled=true" \
+  --data "ai_governance_enabled=true&ai_governance_external_agents_dashboard_enabled=true" \
   --url "https://gitlab.example.com/api/v4/groups/<group_id>"
 ```
 
-To stop subgroup Owners from turning it off, also set `lock_ai_governance_enabled` to `true`.
+To stop subgroup Owners from turning them off, also set `lock_ai_governance_enabled`
+and `lock_ai_governance_external_agents_dashboard_enabled` to `true`.
 
 ## Set up session capture
 
@@ -341,7 +349,7 @@ Sessions already sent to GitLab stay on the dashboard.
 | Problem | Cause | Resolution |
 |---------|-------|------------|
 | `glab minder doctor` reports a failed check. | The setup on this computer is incomplete. | Follow the fix that the check prints. |
-| The last-run line of `glab minder doctor` says governance is not enabled for a project. | [AI Governance](#turn-on-ai-governance) is not turned on for the group or project, or the project is in a personal namespace on GitLab.com. GitLab reports this only when the `ai_governance_session_gate` feature flag is enabled. | Ask a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator to turn it on. Projects in a personal namespace on GitLab.com are not supported. |
+| The last-run line of `glab minder doctor` says governance is not enabled for a project. | [AI Governance](#turn-on-ai-governance) or  is not turned on for the group, or the project is in a personal namespace on GitLab.com. GitLab reports this only when the `ai_governance_session_gate` feature flag is enabled. | Ask a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator to turn both settings on. Projects in a personal namespace on GitLab.com are not supported. |
 | `glab minder audit sync --all` prints a `403 Forbidden` warning, or `glab minder doctor` shows it as the last run's error. | Your role on the project is below Developer, the group does not have GitLab Duo Agent Platform,  is turned off for the top-level group or the project is in a personal namespace on GitLab.com (both when the `ai_governance_session_gate` feature flag is disabled), or a group Owner revoked this computer's agent identity. For Claude Code and OpenCode in a fork checkout, the session went to the upstream project. | Check the role and the settings with a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator. In a fork checkout, run `glab repo set-default` and choose the project the sessions should go to. |
 | A session appears, but has no events or tool calls. | **Store AI audit events** is turned off for the group or project. | Turn the setting on. You need the Owner or Security Manager role. Events from before the change are not recorded. |
 | A session was sent, but is not on the dashboard. | The dashboard reads data that is processed in the background, or the filters exclude the session. | Set  to  or , check the date range, then wait a few minutes and reload the page. |

@@ -742,8 +742,7 @@ Tier 3
 
 [`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1) (released on `v1beta`)
 enforces tiered concurrent-session and rate limits on the
-[Live Interactions API](/docs/live-api/live-interactions) (Google AI Studio
-currently requires a paid API key for this model). Exceeding a
+[Live Interactions API](/docs/live-api/live-interactions). Exceeding a
 concurrent-session or token limit returns a `RESOURCE_EXHAUSTED` error (HTTP
 `429` on REST and WebRTC handshakes, WebSocket close code `1011`, or a JSON
 `error` event with code `rate_limit_exceeded`, `quota_exceeded`, or

@@ -9,7 +9,7 @@ Reference for the GitLab MCP server CI/CD tools.
 > To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
 
 These tools are part of the `ci` [toolset](mcp_server.md#select-tool-groups-toolsets).
-Use them to read pipelines, jobs, job artifacts, and pipeline schedules.
+Use them to read pipelines, jobs, job artifacts, pipeline schedules, environments, and deployments.
 You can also run, retry, cancel, rename, and delete pipelines, and play manual jobs.
 
 For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
@@ -252,6 +252,107 @@ The response includes `inputs` only for the schedule owner and users with the Ma
 Example:
 
 > List active pipeline schedules for project `gitlab-org/gitlab`
+
+## `list_environments`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631983) in GitLab 19.8.
+
+Lists environments in a project. Each item includes the environment ID, name, state, tier,
+external URL, and last update time.
+
+| Parameter  | Type    | Required | Description |
+|------------|---------|----------|-------------|
+| `id`       | string  | Yes      | ID or full path of the project. |
+| `name`     | string  | No       | Exact environment name. |
+| `search`   | string  | No       | Search term for the environment name. Must have at least three characters. Use either `name` or `search`. |
+| `states`   | string  | No       | Environment state, such as `available` or `stopped`. |
+| `page`     | integer | No       | Page number. Default is `1`. |
+| `per_page` | integer | No       | Number of items per page. Default is `20`. |
+
+For this tool, `metadata.has_more` is always `false`.
+To retrieve all results, increment `page` until a successful response has an
+empty `structuredContent.items` list.
+
+For an exact lookup, call `list_environments` with `name` set to the full environment name.
+Use the returned environment ID with [`get_environment`](#get_environment) to get the last successful deployment.
+
+Example:
+
+> Find the environment named production in project `gitlab-org/gitlab`
+
+## `get_environment`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631983) in GitLab 19.8.
+
+Retrieves an environment by ID. The response includes the fields from [`list_environments`](#list_environments)
+and the last successful deployment's ID, internal ID (IID), ref, commit SHA, status, and last update time.
+If the environment has no successful deployment, `last_deployment` is `null`.
+
+| Parameter        | Type    | Required | Description |
+|------------------|---------|----------|-------------|
+| `id`             | string  | Yes      | ID or full path of the project. |
+| `environment_id` | integer | Yes      | ID of the environment. |
+
+Example:
+
+> Show the last successful deployment for environment 42 in project `gitlab-org/gitlab`
+
+## `list_deployments`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631983) in GitLab 19.8.
+
+Lists deployments in a project. Each item includes the deployment ID, IID, ref, commit SHA, status,
+creation time, and last update time. It also includes the deploying user's username, the environment
+ID and name, and the job's ID, name, status, and pipeline ID.
+
+| Parameter         | Type    | Required | Description |
+|-------------------|---------|----------|-------------|
+| `id`              | string  | Yes      | ID or full path of the project. |
+| `environment`     | string  | No       | Environment name to filter by. |
+| `status`          | string  | No       | Deployment status, such as `success` or `failed`. |
+| `order_by`        | string  | No       | Field to sort by: `id`, `iid`, `created_at`, `updated_at`, or `finished_at`. Default is `id`. |
+| `sort`            | string  | No       | Sort direction, `asc` or `desc`. Default is `asc`. |
+| `updated_after`   | string  | No       | Returns deployments updated after the specified time (ISO 8601). Requires `order_by: updated_at`. |
+| `updated_before`  | string  | No       | Returns deployments updated before the specified time (ISO 8601). Requires `order_by: updated_at`. |
+| `finished_after`  | string  | No       | Returns deployments finished after the specified time (ISO 8601). Requires `order_by: finished_at` and `status: success`. |
+| `finished_before` | string  | No       | Returns deployments finished before the specified time (ISO 8601). Requires `order_by: finished_at` and `status: success`. |
+| `page`            | integer | No       | Page number. Default is `1`. |
+| `per_page`        | integer | No       | Number of items per page. Default is `20`. |
+
+For this tool, `metadata.has_more` is always `false`.
+To retrieve all results, increment `page` until a successful response has an
+empty `structuredContent.items` list.
+
+The tool returns a validation error in these cases:
+
+- You set `updated_after` or `updated_before` without `order_by: updated_at`.
+- You set `finished_after` or `finished_before` without both `order_by: finished_at` and `status: success`.
+- You set `order_by: finished_at` and provide neither a finish-time filter nor a status of `success`, `failed`, or `canceled`.
+- You combine an update-time filter with a finish-time filter.
+
+Example:
+
+> List failed deployments to production in project `gitlab-org/gitlab`, newest first by creation time
+
+## `get_deployment`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631983) in GitLab 19.8.
+
+Retrieves a deployment by ID. The response includes the fields from [`list_deployments`](#list_deployments).
+
+GitLab Enterprise Edition returns `pending_approval_count` and `approval_summary` on all tiers.
+If the environment has no [deployment approval rules](../../ci/environments/deployment_approvals.md),
+`pending_approval_count` is `0` and `approval_summary.rules` is an empty list.
+GitLab Community Edition omits both approval fields.
+
+| Parameter       | Type    | Required | Description |
+|-----------------|---------|----------|-------------|
+| `id`            | string  | Yes      | ID or full path of the project. |
+| `deployment_id` | integer | Yes      | ID of the deployment. |
+
+Example:
+
+> Show deployment ID 123 in project `gitlab-org/gitlab`, including any pending approvals
 
 ## `save_pipeline`
 
