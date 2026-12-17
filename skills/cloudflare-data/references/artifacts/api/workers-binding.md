@@ -40,7 +40,7 @@ export default defineConfig({
   	name: "artifacts-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-17",
   	env: {
   		ARTIFACTS: bindings.artifacts({
   			namespace: "default", // replace with your Artifacts namespace
@@ -453,12 +453,59 @@ async function readCommitHistory(artifacts: Artifacts) {
 }
 ```
 
+### `listRefs(opts?)`
+
+- `opts.prefix` `string` optional — Filter refs by full ref prefix starting with `refs/` (for example, `refs/heads/` or `refs/tags/`), up to 256 UTF-8 bytes.
+- `opts.limit` `number` optional (default: 100, maximum: 100)
+- `opts.cursor` `Cursor` optional — Pagination cursor returned by a previous `listRefs()` call. Must be paired with the same `prefix`.
+- Returns `Promise<ArtifactsListRefsResult>`
+
+`listRefs()` returns `head` (the symbolic `HEAD` target and its current SHA-1 hash, or `null` for an unborn repository) and `refs` in ascending UTF-8 order. Annotated tags that peel to a commit include `peeledHash`.
+
+```js
+async function listBranches(artifacts) {
+	using repo = await artifacts.get("starter-repo");
+	const result = await repo.listRefs({
+		prefix: "refs/heads/",
+		limit: 50,
+	});
+
+	return {
+		head: result.head,
+		branches: result.refs.map((ref) => ({
+			name: ref.shortName,
+			hash: ref.hash,
+		})),
+		nextCursor: result.cursor ?? null,
+	};
+}
+```
+
+```ts
+async function listBranches(artifacts: Artifacts) {
+	using repo = await artifacts.get("starter-repo");
+	const result = await repo.listRefs({
+		prefix: "refs/heads/",
+		limit: 50,
+	});
+
+	return {
+		head: result.head,
+		branches: result.refs.map((ref) => ({
+			name: ref.shortName,
+			hash: ref.hash,
+		})),
+		nextCursor: result.cursor ?? null,
+	};
+}
+```
+
 ### `readCommit(hash)`
 
 - `hash` `string` required — Commit SHA-1 hash.
 - Returns `Promise<ArtifactsCommitMetadata | null>`
 
-`readCommit()` returns `null` if the commit does not exist.
+`readCommit()` returns `null` if the object does not exist or is not a commit (for example, a tree, blob, or tag).
 
 ```js
 async function readCommit(artifacts, hash) {
@@ -474,22 +521,77 @@ async function readCommit(artifacts: Artifacts, hash: string) {
 }
 ```
 
-### `readTree(hash)`
+### `readTree(opts?)` / `readTree(hash)`
 
-- `hash` `string` required — Tree SHA-1 hash.
-- Returns `Promise<ArtifactsTreeEntry[] | null>`
+`readTree()` has two overloads:
 
-`readTree()` returns only the tree's immediate children. It returns `null` if the tree does not exist.
+- **Path and ref lookup ( `readTree(opts?)`)**: resolves a directory at a ref and optional path, with optional recursion, depth bounds, blob sizes, and cursor pagination.
+  - `opts.ref` `string` optional (default: "HEAD") — Branch, tag, or commit SHA-1.
+  - `opts.path` `string` optional (default: "") — Repository-relative directory path.
+  - `opts.recursive` `boolean` optional (default: false) — Descend into subdirectories.
+  - `opts.limit` `number` optional (default: 1000, maximum: 1000)
+  - `opts.maxDepth` `number` optional (default: 64, maximum: 64) — Maximum directory depth when `recursive` is `true`.
+  - `opts.cursor` `Cursor` optional — Pagination cursor pinned to the resolved `treeHash` from the first page.
+  - Returns `Promise<ArtifactsTreeListing | null>` — Returns `null` if the ref or path does not exist, or if `path` points to a non-directory entry. File entries ( `blob`, `exec`, `symlink`) include uncompressed byte `size` when available.
+- **Direct object lookup ( `readTree(hash)`)**: lists immediate entries of a Git tree or commit object.
+  - `hash` `string` required — Lowercase, 40-character tree or commit SHA-1 hash. Commit hashes resolve to the commit's root tree.
+  - Returns `Promise<ArtifactsTreeEntry[] | null>` — Returns `null` if the object does not exist. Throws `INVALID_INPUT` if `hash` identifies a blob or tag.
 
 ```js
-async function readTree(artifacts, hash) {
+async function listDirectory(artifacts) {
+	using repo = await artifacts.get("starter-repo");
+
+	// List files under src/ at main recursively
+	const listing = await repo.readTree({
+		ref: "main",
+		path: "src",
+		recursive: true,
+		limit: 100,
+	});
+
+	if (listing === null) {
+		return null;
+	}
+
+	return {
+		treeHash: listing.treeHash,
+		truncated: listing.truncated,
+		entries: listing.entries,
+		nextCursor: listing.cursor ?? null,
+	};
+}
+
+async function readTreeByHash(artifacts, hash) {
 	using repo = await artifacts.get("starter-repo");
 	return await repo.readTree(hash);
 }
 ```
 
 ```ts
-async function readTree(artifacts: Artifacts, hash: string) {
+async function listDirectory(artifacts: Artifacts) {
+	using repo = await artifacts.get("starter-repo");
+
+	// List files under src/ at main recursively
+	const listing = await repo.readTree({
+		ref: "main",
+		path: "src",
+		recursive: true,
+		limit: 100,
+	});
+
+	if (listing === null) {
+		return null;
+	}
+
+	return {
+		treeHash: listing.treeHash,
+		truncated: listing.truncated,
+		entries: listing.entries,
+		nextCursor: listing.cursor ?? null,
+	};
+}
+
+async function readTreeByHash(artifacts: Artifacts, hash: string) {
 	using repo = await artifacts.get("starter-repo");
 	return await repo.readTree(hash);
 }
@@ -709,5 +811,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/workers-binding/#page","headline":"Workers binding","description":"Call Artifacts from a Worker binding.","url":"https://developers.cloudflare.com/artifacts/api/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/workers-binding/og.png?v=8f6f94f63f1b3c24","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/workers-binding/#page","headline":"Workers binding","description":"Call Artifacts from a Worker binding.","url":"https://developers.cloudflare.com/artifacts/api/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/workers-binding/og.png?v=8f6f94f63f1b3c24","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

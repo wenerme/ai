@@ -1,7 +1,7 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 513 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 546 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> List of all 515 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 548 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
 > [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
@@ -47,7 +47,7 @@
 | alibaba/wan-v2.7-t2v | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video |
 | alibaba/wan-v3.0-video | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video, image-to-video, reference-to-video, audio-generation, vision, video-input, audio-input |
 | alibaba/wan-v3.0-video-prime | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video, image-to-video, reference-to-video, audio-generation, vision, video-input, audio-input |
-| amazon/ergo-1.0 | chat | 1.0M | $0.77/1M | $2.29/1M | bedrock, morph, inference-net, boundless, pareto, wafer, relace | explicit-caching, implicit-caching, reasoning, structured-output, tool-use, open-weights |
+| amazon/ergo-1.0 | chat | 1.0M | $0.77/1M | $2.29/1M | bedrock, morph, inference-net, boundless, wafer, relace | explicit-caching, implicit-caching, reasoning, structured-output, tool-use, open-weights |
 | amazon/nova-2-lite | chat | 1M | $0.33/1M | $2.75/1M | bedrock | file-input, reasoning, tool-use, vision, structured-output |
 | amazon/nova-lite | chat | 300K | $0.06/1M | $0.24/1M | bedrock | file-input, tool-use, vision, structured-output |
 | amazon/nova-micro | chat | 128K | $0.04/1M | $0.14/1M | bedrock | tool-use, structured-output |
@@ -288,6 +288,8 @@
 | mistral/ministral-14b | chat | 262.1K | $0.20/1M | $0.20/1M | mistral | file-input, tool-use, vision, structured-output, open-weights |
 | mistral/ministral-3b | chat | 131.1K | $0.10/1M | $0.10/1M | mistral | tool-use, vision, open-weights |
 | mistral/ministral-8b | chat | 262.1K | $0.15/1M | $0.15/1M | mistral | tool-use, vision, structured-output, open-weights |
+| mistral/mistral-5-flash | chat | 1.0M | $0.21/1M | $0.60/1M | mistral | file-input, implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| mistral/mistral-5-nano | chat | 1.0M | $0.10/1M | $0.30/1M | mistral | file-input, implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | mistral/mistral-embed | embedding | 0 | $0.10/1M | $0.00/1M | mistral |  |
 | mistral/mistral-large-3 | chat | 262.1K | $0.50/1M | $1.50/1M | mistral | tool-use, vision, structured-output, open-weights |
 | mistral/mistral-large-4 | chat | 1.0M | $0.70/1M | $2.10/1M | mistral | reasoning, structured-output, tool-use, vision |
@@ -375,7 +377,7 @@
 | openai/gpt-6.2-astra-fast | chat | 1.1M | $16.00/1M | $80.00/1M | openai | explicit-caching, file-input, implicit-caching, reasoning, structured-output, tool-use, vision, web-search |
 | openai/gpt-6.2-sol | chat | 1.1M | $2.00/1M | $10.00/1M | openai, bedrock, azure | explicit-caching, fast, file-input, implicit-caching, reasoning, structured-output, tool-use, vision, web-search |
 | openai/gpt-6.2-sol-fast | chat | 1.1M | $4.00/1M | $20.00/1M | openai | explicit-caching, file-input, implicit-caching, reasoning, structured-output, tool-use, vision, web-search |
-| openai/gpt-6.3-astra | chat | 1.1M | $8.00/1M | $40.00/1M | openai, bedrock | explicit-caching, fast, file-input, implicit-caching, reasoning, structured-output, tool-use, vision, web-search |
+| openai/gpt-6.3-astra | chat | 1.1M | $8.00/1M | $40.00/1M | openai, bedrock, azure | explicit-caching, fast, file-input, implicit-caching, reasoning, structured-output, tool-use, vision, web-search |
 | openai/gpt-6.3-astra-fast | chat | 1.1M | $16.00/1M | $80.00/1M | openai | explicit-caching, file-input, implicit-caching, reasoning, structured-output, tool-use, vision, web-search |
 | openai/gpt-image-2 | image | 0 | $5.00/1M | $30.00/1M | openai | image-generation, implicit-caching |
 | openai/gpt-image-2.5-flare | image | 0 | $5.00/1M | $30.00/1M | openai | image-generation, implicit-caching |
@@ -475,7 +477,7 @@
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
 | thinkingmachines/inkling | chat | 256K | $1.00/1M | $4.05/1M | thinkingmachines | reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | thinkingmachines/inkling-2-mini | chat | 1.0M | $0.03/1M | $0.14/1M | deepinfra, fireworks, boundless | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| thinkingmachines/inkling-2-small | chat | 1.0M | $0.27/1M | $0.90/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| thinkingmachines/inkling-2-small | chat | 1.0M | $0.30/1M | $1.00/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-small | chat | 1M | $0.30/1M | $1.20/1M | deepinfra, thinkingmachines | reasoning, tool-use, vision, file-input, implicit-caching, structured-output, open-weights |
 | topaz/proteus | video | 0 | $0.00/1M | $0.00/1M | topaz | video-editing |
 | topaz/starlight-precise-2.6 | video | 0 | $0.00/1M | $0.00/1M | topaz | video-editing |
@@ -2821,6 +2823,24 @@ A more powerful model with faster, memory-efficient inference, ideal for complex
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/mistral/ministral-8b>
 
+### mistral/mistral-5-flash
+
+Mistral 5 Flash is a mixture-of-experts model from Mistral with 422B total and 24B active parameters, in preview. It always reasons, with low, high, or max effort, and supports a 1M-token context window, image and PDF input, tool calling, structured outputs, and prompt caching.
+
+- **Max output tokens:** 262.1K
+- **Cached input cost:** $0.03/1M
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/mistral/mistral-5-flash>
+
+### mistral/mistral-5-nano
+
+Mistral 5 Nano is a compact mixture-of-experts model from Mistral with 95B total and 7B active parameters, in preview. It always reasons, with low, high, or max effort, and supports a 1M-token context window, image and PDF input, tool calling, structured outputs, and prompt caching.
+
+- **Max output tokens:** 262.1K
+- **Cached input cost:** $0.01/1M
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/mistral/mistral-5-nano>
+
 ### mistral/mistral-embed
 
 General-purpose text embedding model for semantic search, similarity, clustering, and RAG workflows.
@@ -4712,7 +4732,7 @@ Fast version of GLM 5.2 with 120-250 TPS.
 GLM 5.3 delivers comprehensive advancements in complex software engineering and agent capabilities. It uses the same base model as GLM-5.2, with all improvements driven by post-training.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.06/1M
+- **Cached input cost:** $0.09/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Token Pass:** included

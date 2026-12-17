@@ -673,7 +673,7 @@ print(completion.choices[0].message.content)
 |严格模式 |支持 |不涉及 | \
 |> 严格按照定义的结构生成回复。 |通过设置 **strict** 为 `true` 生效。 | | \
 | | | | \
-| |* 遵循语法 [附1. JSON Schema 语法支持说明](https://ark.volcengine.com/docs/structured-output-beta#07ec5656)，若有不支持的结构会显示报错。 | |
+| |遵循语法 [附1. JSON Schema 语法支持说明](https://ark.volcengine.com/docs/structured-output-beta#07ec5656)，若有不支持的结构会显示报错。 | |
 |配置方式 |..., | ..., | \
 | |"response_format": {  |"response_format": {  | \
 | |  "type": "json_schema",  |  "type": "json_object" | \

@@ -400,7 +400,7 @@ Timestamp at which the edge received request from the client.
 
 Type: `int`
 
-Total view of Time To First Byte as measured at Cloudflare's edge. Starts after a TCP connection is established and ends when Cloudflare begins returning the first byte of a response to eyeballs. Includes TLS handshake time (for new connections) and origin response time.
+Time To First Byte as measured at Cloudflare's edge. Starts when Cloudflare begins receiving the request headers and ends when Cloudflare begins returning the first byte of the response to the client. Can include the time the client takes to finish sending the request headers, and includes origin response time. Does not include the TCP or TLS handshake, or idle time on the connection before the request.
 
 ## FirewallForAIInjectionScore (deprecated)
 

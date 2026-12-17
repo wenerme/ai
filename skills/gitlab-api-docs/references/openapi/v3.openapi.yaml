@@ -15,7 +15,7 @@ info:
   title: GitLab REST API
   description: GitLab REST API used to interact with a GitLab installation.
   termsOfService: https://handbook.gitlab.com/handbook/legal/api-terms/
-  version: '19.7'
+  version: '19.8'
   license:
     name: CC BY-SA 4.0
     url: https://gitlab.com/gitlab-org/gitlab/-/blob/master/LICENSE
@@ -79555,9 +79555,11 @@ paths:
         in: query
       - name: search
         required: false
-        description: Return a list of environments matching the search criteria. Must
-          be at least 3 characters. Cannot be used with `name`. Mutually exclusive
-          with `name`.
+        description: Return environments with a name that starts with this value.
+          The match is case-insensitive. For environments in a folder, also match
+          the name without the folder prefix. Characters such as `%`, `_`, and `*`
+          match only themselves. Must be at least 3 characters. Cannot be used with
+          `name`. Mutually exclusive with `name`.
         schema:
           type: string
           nullable: true
@@ -128032,6 +128034,9 @@ components:
         conan_max_file_size:
           type: integer
           example: 3221225472
+        dap_concurrent_sessions:
+          type: integer
+          example: 0
         dotenv_variables:
           type: integer
           example: 20
@@ -136267,9 +136272,11 @@ components:
         authn_data_retention_cleanup_enabled:
           type: boolean
           description: If `true`, runs cleanup workers that permanently delete authentication
-            login history older than one year, and previously revoked OAuth access
-            tokens and grants older than one month. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002)
-            in GitLab 18.7.
+            login history older than one year, previously revoked OAuth access tokens
+            and grants older than one month, and delivered IAM outbox rows older than
+            seven days. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002)
+            in GitLab 18.7. Deletion of delivered IAM outbox rows [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/648627)
+            in GitLab 19.8.
           nullable: true
         container_registry_token_expire_delay:
           type: integer
@@ -167261,6 +167268,13 @@ components:
         conan_max_file_size:
           type: integer
           description: Maximum Conan package file size in bytes.
+          nullable: true
+        dap_concurrent_sessions:
+          type: integer
+          description: Maximum number of active GitLab Duo Agent Platform sessions
+            per top-level namespace. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281067)
+            in GitLab 19.8. This parameter is in beta and might be changed or removed
+            without notice.
           nullable: true
         dotenv_size:
           type: integer

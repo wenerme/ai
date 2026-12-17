@@ -133,6 +133,8 @@ let message = stream.final_message().await?;
 println!("\n{} output tokens", message.usage.output_tokens);
 ```
 
+To cancel a stream, or any other request that hasn’t finished, drop it.
+
 Use streaming for replies with a large `max_tokens` value, because the SDK returns an error if they aren’t streamed. To get only the finished message, skip the loop:
 
 ```rust

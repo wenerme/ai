@@ -127,10 +127,10 @@ Next, provision the users:
 1. Under **Attribute Mappings**, configure mappings to match
    the configured attribute mappings:
    1. Optional. In the **customappsso Attribute** column, find `externalId` and delete it.
-   1. Edit the first attribute to have a:
-      - **source attribute** of `objectId`
-      - **target attribute** of `externalId`
-      - **matching precedence** of `1`
+   1. Edit the first attribute to have the following:
+      - A source attribute that matches your SAML `NameID` or, if you use the [recommended SAML settings](_index.md#azure), `objectId`
+      - A target attribute of `externalId`
+      - A matching precedence of `1`
    1. Update the existing **customappsso** attributes to match the
       configured attribute mappings.
    1. Delete any additional attributes that are not present in the following table. They do not cause problems if they are
@@ -168,10 +168,10 @@ The following table provides attribute mappings that are required for GitLab.
 
 | Source attribute                                                           | Target attribute               | Matching precedence |
 |:---------------------------------------------------------------------------|:-------------------------------|:--------------------|
-| `objectId`                                                                 | `externalId`                   | 1                   |
-| `userPrincipalName` OR `mail`[^mail-source-attribute]                                 | `emails[type eq "work"].value` |                     |
+| `objectId` or the attribute used for SAML `NameID`                    | `externalId`                   | 1                   |
+| `userPrincipalName` or `mail`[^mail-source-attribute]                                 | `emails[type eq "work"].value` |                     |
 | `mailNickname`                                                             | `userName`                     |                     |
-| `displayName` OR `Join(" ", [givenName], [surname])`[^join-expression]          | `name.formatted`               |                     |
+| `displayName` or `Join(" ", [givenName], [surname])`[^join-expression]          | `name.formatted`               |                     |
 | `Switch([IsSoftDeleted], , "False", "True", "True", "False")`[^expression-mapping] | `active`                       |                     |
 
 [^mail-source-attribute]: Use `mail` as a source attribute when the `userPrincipalName` is not an email address or is not deliverable.
@@ -191,9 +191,13 @@ For each attribute:
 1. Select **Ok**.
 1. Select **Save**.
 
-If your SAML configuration differs from [the recommended SAML settings](_index.md#azure), select the mapping
-attributes and modify them accordingly. The source attribute that you map to the `externalId`
-target attribute must match the attribute used for the SAML `NameID`.
+The source attribute you map to the `externalId` target attribute must match the attribute used for SAML `NameID`.
+If your SAML configuration uses an attribute other than `objectId` for `NameID`, change only the `externalId` row before you start provisioning.
+If users are already provisioned, see [mismatched SCIM `extern_uid` and SAML `NameId`](troubleshooting_scim.md#mismatched-scim-extern_uid-and-saml-nameid).
+The other mappings, including `userName`, do not depend on `NameID`.
+GitLab uses the `userName` value to create the username of new users.
+
+To use the recommended `NameID` instead, see [change user `NameID`](_index.md#change-user-nameid).
 
 If a mapping is not listed in the table, use the Microsoft Entra ID defaults. For a list of required attributes,
 refer to the [internal group SCIM API](../../../development/internal_api/_index.md#group-scim-api) documentation.

@@ -627,7 +627,7 @@ to extend your CI/CD workflow.
 Anyone can [create a component project](#create-a-component-project) and add it to
 the CI/CD Catalog, or contribute to an existing project to improve the available components.
 
-For a click-through demo, see [the CI/CD Catalog beta Product Tour](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/cicd-catalog/).
+For a click-through demo, see [CI/CD Catalog](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/cicd-catalog/).
 
 ### View the CI/CD Catalog
 

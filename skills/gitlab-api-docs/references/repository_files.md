@@ -336,7 +336,7 @@ Supported attributes:
 
 | Attribute          | Type              | Required | Description |
 |--------------------|-------------------|----------|-------------|
-| `branch`           | string            | Yes      | Name of the branch to create. The commit is added to this branch. |
+| `branch`           | string            | Yes      | Name of the branch to commit into. To create a new branch, also provide `start_branch`. |
 | `commit_message`   | string            | Yes      | Commit message. |
 | `content`          | string            | Yes      | The file's content. |
 | `file_path`        | string            | Yes      | URL-encoded full path to the file. For example: `lib%2Fclass%2Erb`. |
@@ -392,7 +392,7 @@ Supported attributes:
 
 | Attribute        | Type              | Required | Description |
 | ---------------- | ----------------- | -------- | ----------- |
-| `branch`         | string            | Yes      | Name of the branch to create. The commit is added to this branch. |
+| `branch`         | string            | Yes      | Name of the branch to commit into. To create a new branch, also provide `start_branch`. |
 | `commit_message` | string            | Yes      | Commit message. |
 | `content`        | string            | Yes      | File's content. |
 | `file_path`      | string            | Yes      | URL-encoded full path to the file. For example: `lib%2Fclass%2Erb`. |
@@ -453,7 +453,7 @@ Supported attributes:
 
 | Attribute        | Type              | Required | Description |
 |------------------|-------------------|----------|-------------|
-| `branch`         | string            | Yes      | Name of the branch to create. The commit is added to this branch. |
+| `branch`         | string            | Yes      | Name of the branch to commit the deletion into. To create a new branch, also provide `start_branch`. |
 | `commit_message` | string            | Yes      | Commit message. |
 | `file_path`      | string            | Yes      | URL-encoded full path to the file. For example: `lib%2Fclass%2Erb`. |
 | `id`             | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |

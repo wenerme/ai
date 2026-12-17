@@ -52,6 +52,17 @@ GitLab replaces the assignees of issues and merge requests with the GitHub assig
 An assignee removed on GitHub is removed in GitLab.
 Issues and merge requests keep one assignee unless your license allows several.
 
+## Skipped GitHub objects
+
+If GitLab can't save a GitHub object, updates skip that object and continue with the others.
+For example, GitLab can't save a release with a name longer than 255 characters.
+The  section then shows how many objects were skipped.
+If you have the Owner role for the project, select
+to see the objects that GitLab couldn't save and why.
+The list also includes objects that failed during the initial import.
+
+GitLab tries again when the object changes on GitHub.
+
 ## Reconnect GitHub
 
 If GitHub rejects the token five times in a row, GitLab disconnects the project from GitHub.
@@ -107,4 +118,4 @@ When updates are stopped, you can make changes in GitLab.
 - Review requests for teams on GitHub are not copied to merge requests.
   Only requests for individual users are copied.
 - A reviewer who already reviewed keeps their review state if GitHub requests their review again.
-- If GitLab rejects a GitHub object, the sync pass stops.
+- The count of [skipped GitHub objects](#skipped-github-objects) includes objects that GitLab saved later.

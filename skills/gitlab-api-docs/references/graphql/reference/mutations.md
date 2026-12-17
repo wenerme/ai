@@ -1180,6 +1180,55 @@ Updates or creates settings for AI features for a namespace.
 | `aiFeatureSettings` | [`[AiModelSelectionNamespaceFeatureSetting!]!`](objects.md#aimodelselectionnamespacefeaturesetting) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.1.List of AI feature settings after mutation. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
+## `aiProjectMemoryDelete`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Deletes a project-level AI memory entry of the current user.
+
+**Input type:** `AiProjectMemoryDeleteInput`
+
+### `aiProjectMemoryDelete` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`String!`](scalars.md#string) | Opaque ID of the entry to delete. |
+| `projectPath` | [`ID!`](scalars.md#id) | Full path of the project the entry belongs to. |
+
+### `aiProjectMemoryDelete` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
+## `aiProjectMemorySave`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Saves a project-level AI memory entry for the current user.
+
+**Input type:** `AiProjectMemorySaveInput`
+
+### `aiProjectMemorySave` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `content` | [`String!`](scalars.md#string) | Content of the entry, at most 2048 characters. |
+| `projectPath` | [`ID!`](scalars.md#id) | Full path of the project the entry belongs to. |
+| `replaces` | [`[String!]`](scalars.md#string) | Opaque IDs of the entries this entry replaces. They are deleted in the same transaction. Interactive sessions only, at most 50 IDs. |
+| `summary` | [`String!`](scalars.md#string) | Summary of the entry, at most 200 characters. |
+
+### `aiProjectMemorySave` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `memory` | [`AiProjectMemory`](objects.md#aiprojectmemory) | Saved entry. |
+
 ## `aiSelfHostedModelConnectionCheck`
 
 - Status: Experiment

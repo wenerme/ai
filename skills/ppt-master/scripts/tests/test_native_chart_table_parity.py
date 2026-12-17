@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -14,6 +15,8 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from svg_to_pptx.drawingml.converter import convert_svg_to_slide_shapes  # noqa: E402
+from svg_to_pptx.drawingml.theme_fonts import ThemeFontFace, ThemeFontSpec  # noqa: E402
 from svg_to_pptx.native_objects.chartex import (  # noqa: E402
     _chart_ex_series_xml,
     _chart_ex_xml,
@@ -26,7 +29,7 @@ from svg_to_pptx.native_objects.table import (  # noqa: E402
     _table_border_xml,
     _validate_table_payload,
 )
-from semantic_table import expand_semantic_table_payload  # noqa: E402
+from semantic_table import compact_semantic_table_payload, expand_semantic_table_payload  # noqa: E402
 from svg_to_pptx.pptx_package.cli import (  # noqa: E402
     _native_object_preflight_findings,
 )
@@ -46,6 +49,97 @@ def _fixture_marker(filename: str) -> ET.Element:
         for elem in _fixture_root(filename).iter()
         if elem.get("data-pptx-replace-with") in {"chart", "table"}
     )
+
+
+class NativeThemeFontTests(unittest.TestCase):
+    NS = {
+        "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+        "c": "http://schemas.openxmlformats.org/drawingml/2006/chart",
+    }
+    THEME = ThemeFontSpec(
+        major=ThemeFontFace("Cambria", "SimSun", "Cambria"),
+        minor=ThemeFontFace("Arial", "Microsoft YaHei", "Arial"),
+        major_family="Cambria, SimSun",
+        minor_family="Arial, Microsoft YaHei",
+    )
+    MAJOR = ("+mj-lt", "+mj-ea", "+mj-cs")
+    MINOR = ("+mn-lt", "+mn-ea", "+mn-cs")
+    CHART = {"type": "column", "categories": ["A"], "series": [{"name": "S", "values": [1]}]}
+
+    def _export(self, kind: str, payload: dict, *, imported: bool = False) -> tuple:
+        svg = ET.Element("svg", {"xmlns": "http://www.w3.org/2000/svg", "viewBox": "0 0 1280 720"})
+        marker = ET.SubElement(svg, "g", {
+            "id": kind, "data-pptx-replace-with": kind, "data-pptx-native-authority": "json",
+        })
+        if imported:
+            marker.set("data-pptx-import-source", "pptx")
+        ET.SubElement(marker, "metadata", {"type": "application/json"}).text = json.dumps({
+            "x": 0, "y": 0, "width": 400, "height": 200,
+            "style": {"font_family": self.THEME.minor_family}, **payload,
+        })
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "slide.svg"
+            path.write_bytes(ET.tostring(svg))
+            slide, _, _, _, parts, _ = convert_svg_to_slide_shapes(
+                path, resource_root=path.parent, native_objects=True, theme_font_spec=self.THEME,
+            )
+        chart = next((data for name, data in parts.items() if name.startswith("ppt/charts/chart")), None)
+        return ET.fromstring(slide), ET.fromstring(chart) if chart else None
+
+    def _slots(self, props: ET.Element) -> tuple:
+        return tuple(props.find(f"a:{slot}", self.NS).get("typeface") for slot in ("latin", "ea", "cs"))
+
+    def test_table_theme_and_literal_run_faces(self) -> None:
+        payload = {
+            "schema": "ppt-master.semantic-table.v2",
+            "rows": [["A", {"paragraphs": ["B", {"runs": [
+                {"text": "C"}, {"text": "D", "font_family": "Arial"},
+            ]}]}]],
+        }
+        for family, expected in (
+            (self.THEME.major_family, self.MAJOR),
+            (self.THEME.minor_family, self.MINOR),
+            ("Arial, SimSun", ("Arial", "SimSun", "Arial")),
+        ):
+            with self.subTest(family=family):
+                slide, _ = self._export("table", {**payload, "style": {"font_family": family}})
+                runs = slide.findall(".//a:tbl//a:rPr", self.NS)
+                self.assertEqual([self._slots(r) for r in runs], [expected] * 3 + [("Arial",) * 3])
+
+    def test_classic_chart_defaults_and_local_overrides(self) -> None:
+        slide, chart = self._export("chart", {
+            **self.CHART, "show_legend": True, "note": "Companion",
+            "title": {"text": "Trend", "font_family": self.THEME.major_family},
+            "axes": {"value": {"font_family": "Georgia, SimSun"}},
+            "axis_titles": {"value": {"text": "Value", "font_family": "Arial, Microsoft YaHei, +mj-cs"}},
+            "data_labels": {"points": [{"idx": 0, "text": "Top", "font_family": self.THEME.major_family}]},
+        })
+        self.assertEqual(self._slots(slide.find(".//a:rPr", self.NS)), self.MINOR)
+        for path, expected in (
+            ("c:txPr//a:defRPr", self.MINOR),
+            (".//c:legend//a:defRPr", self.MINOR),
+            (".//c:catAx/c:txPr//a:defRPr", self.MINOR),
+            ("c:chart/c:title//a:rPr", self.MAJOR),
+            (".//c:dLbl//a:rPr", self.MAJOR),
+            (".//c:dLbl//a:defRPr", self.MAJOR),
+            (".//c:valAx/c:txPr//a:defRPr", ("Georgia", "SimSun", "Georgia")),
+            (".//c:valAx/c:title//a:rPr", ("Arial", "Microsoft YaHei", "+mj-cs")),
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self._slots(chart.find(path, self.NS)), expected)
+
+    def test_imported_objects_and_chartex_keep_concrete_faces(self) -> None:
+        expected = ("Arial", "Microsoft YaHei", "Arial")
+        table, _ = self._export("table", {
+            "schema": "ppt-master.semantic-table.v2", "rows": [["A"]],
+        }, imported=True)
+        self.assertEqual(self._slots(table.find(".//a:tbl//a:rPr", self.NS)), expected)
+        _, chart = self._export("chart", self.CHART, imported=True)
+        self.assertEqual(self._slots(chart.find("c:txPr//a:defRPr", self.NS)), expected)
+        slide, _ = self._export("chart", {
+            "type": "treemap", "values": [1], "levels": [["A"]], "title": "Title",
+        })
+        self.assertEqual(self._slots(slide.find(".//a:rPr", self.NS)), expected)
 
 
 class GeneratedTableDefaultsTests(unittest.TestCase):
@@ -532,6 +626,35 @@ class NativeProjectionCheckerTests(unittest.TestCase):
 
 
 class NativeTablePayloadRoundTripTest(unittest.TestCase):
+    def test_compaction_keeps_partial_run_styles_off_plain_cells(self) -> None:
+        detail = {"color": "#66625B", "font_size": 11, "bold": False, "italic": True}
+        payload = {
+            "schema": "ppt-master.semantic-table.v2",
+            "style": {"header_text": "#F3EFE8", "body_text": "#262A2E", "font_size": 13},
+            "columns": [{"text": "Work", "bold": True}, {"text": "Details", "bold": True}],
+            "rows": [
+                ["Museum", {"paragraphs": ["Architect", {"runs": [{"text": "1995", **detail}]}]}],
+                [{"text": "Library", "color": "#181C20"},
+                 {"paragraphs": ["Location", {"runs": [{"text": "2026", **detail}]}]}],
+            ],
+        }
+        expected = expand_semantic_table_payload(payload)
+        compact = compact_semantic_table_payload(payload)
+        self.assertEqual(expand_semantic_table_payload(compact), expected)
+        self.assertEqual(compact["defaults"]["run"], {"italic": True})
+
+    def test_compaction_falls_back_when_padding_inherits_an_extra_side(self) -> None:
+        # Padding objects merge by side. A shared left inset must not reach the last cell.
+        rows = [[
+            {"text": "A", "padding": {"left": 10, "right": 8}},
+            {"text": "B", "padding": {"left": 10, "right": 8}},
+            {"text": "C", "padding": {"right": 4}},
+        ]]
+        expected = {"schema": "ppt-master.semantic-table.v2", "rows": rows}
+        for payload in (expected, {"rows": rows}):
+            with self.subTest(imported="schema" not in payload):
+                self.assertEqual(compact_semantic_table_payload(payload), expected)
+
     def test_marker_validation_keeps_original_table_payload(self):
         """The converter re-expands the payload; validation must not hand back an expanded copy."""
         import xml.etree.ElementTree as ET

@@ -190,6 +190,7 @@ Example:
 ## `save_work_item_saved_view`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269309) in GitLab 19.7.
+- `filters` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265188) in GitLab 19.8.
 
 Creates a work item saved view in a project or group.
 A saved view stores the filters, sort, and layout of the work items list.
@@ -198,6 +199,8 @@ The response includes the numeric `id` of the saved view.
 To get the work items in the saved view, pass its `id` to [`get_saved_view_work_items`](#get_saved_view_work_items).
 Creating a saved view also subscribes you to it.
 If you are at the subscribed view limit for the namespace, the last view in your subscribed list in that namespace is unsubscribed.
+If a filter value matches nothing, such as an unknown label, that value is not saved.
+The response lists each filter that lost some or all of its values in `filterWarnings`.
 
 | Parameter          | Type    | Required | Description |
 |--------------------|---------|----------|-------------|
@@ -206,13 +209,14 @@ If you are at the subscribed view limit for the namespace, the last view in your
 | `project_id`       | string  | No       | ID or path of the project. |
 | `name`             | string  | Yes      | Name of the saved view. |
 | `description`      | string  | No       | Description of the saved view. |
+| `filters`          | object  | No       | Work item filters, for example `{"state": "opened", "label_name": ["bug"]}`. Use `not` for negated filters and `or` for unioned filters. `or` uses plural keys: `assignee_usernames`, `author_usernames`, and `label_names`. On GitLab Premium and Ultimate, pass `status` by name, for example `{"status": {"name": "In progress"}}`. On GitLab Ultimate, pass `health_status_filter` as `onTrack`, `needsAttention`, or `atRisk`. |
 | `display_settings` | object  | No       | Display settings, for example `{"viewMode": "board"}`. Supported keys are `viewMode` (`list`, `board`, or `table`), `hiddenMetadataKeys`, `showEmptyGroups`, and `groupSort` (`asc` or `desc`). |
 | `sort`             | string  | No       | Sort order for the work items. Default is `CREATED_DESC`. |
 | `is_private`       | boolean | No       | If `true`, only you can see the saved view. Default is `true`. |
 
 Example:
 
-> Create a saved view in group `gitlab-org` called "Board view" that shows work items on a board
+> Create a saved view in group `gitlab-org` called "Open bugs" that shows open issues with the bug label on a board
 
 ## `save_work_item`
 

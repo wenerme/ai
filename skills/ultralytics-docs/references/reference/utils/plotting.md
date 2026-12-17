@@ -30,11 +30,7 @@ keywords: ultralytics, plotting, utilities, documentation, data visualization, a
 
 <hr>
 
-## ::: ultralytics.utils.plotting._text_mask
-
-<hr>
-
-## ::: ultralytics.utils.plotting._label_patch
+## ::: ultralytics.utils.plotting._text_patch
 
 <hr>
 

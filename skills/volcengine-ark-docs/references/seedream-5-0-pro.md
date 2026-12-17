@@ -273,7 +273,7 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持将单张输入图片中的主�
 
 使用图层拆分功能，推荐采用以下三种输入方式：
 
-|使用目标 |`prompt` 写法 |
+|使用目标 |**prompt** 写法 |
 |---|---|
 |自动拆出主要元素 |不传入 `prompt`。模型自动识别图片中的主体、文字、背景、装饰元素等主要内容，并逐一拆分为独立图层。 |
 |指定拆分对象 |在 `prompt` 中用自然语言描述待拆分的元素，例如“拆出人物、标题文字和右下角装饰图标”。可配合在输入图上标记（涂鸦、圈选等）辅助定位。 |
@@ -283,7 +283,7 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持将单张输入图片中的主�
 
 如需让模型自动识别并拆分图片中的主要元素，可不传入 `prompt`，只传入待拆分图片并设置`layer_decomposition=true`。
 
-|1 张输入图（不传 `prompt`） |输出底图 |输出图层 |||
+|1 张输入图（不传 **prompt**） |输出底图 |输出图层 |||
 |---|---|---|---|---|
 |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_0_base.jpeg) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_1.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_2.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_3.png) |
 |^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_4.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_5.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_6.png) |

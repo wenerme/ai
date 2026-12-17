@@ -1047,11 +1047,30 @@ func main() {
     imageResponse, err := client.Models.GenerateContent(
         ctx,
         "gemini-nano-banana-3",
-        prompt,
-        nil, // GenerateImagesConfig
+        genai.Text(prompt),
+        &genai.GenerateContentConfig{
+            ResponseModalities: []string{"IMAGE"},
+        },
     )
     if err != nil {
         log.Fatal(err)
+    }
+
+    if len(imageResponse.Candidates) == 0 || imageResponse.Candidates[0].Content == nil {
+        log.Fatal("No image generated")
+    }
+    var generatedImage *genai.Image
+    for _, part := range imageResponse.Candidates[0].Content.Parts {
+        if part.InlineData != nil {
+            generatedImage = &genai.Image{
+                ImageBytes: part.InlineData.Data,
+                MIMEType:   part.InlineData.MIMEType,
+            }
+            break
+        }
+    }
+    if generatedImage == nil {
+        log.Fatal("No inline image data found in response")
     }
 
     // Step 2: Generate video with Veo 3.1 using the image.
@@ -1059,7 +1078,7 @@ func main() {
         ctx,
         "veo-3.1-generate-preview",
         prompt,
-        imageResponse.GeneratedImages[0].Image,
+        generatedImage,
         nil, // GenerateVideosConfig
     )
     if err != nil {
@@ -1684,17 +1703,21 @@ func main() {
   // available as a *genai.Video object.
   var butterflyVideo *genai.Video
 
-    operation, _ := client.Models.GenerateVideos(
+    operation, err := client.Models.GenerateVideosFromSource(
         ctx,
         "veo-3.1-generate-preview",
-        prompt,
-    nil, // image
-    butterflyVideo,
+        &genai.GenerateVideosSource{
+            Prompt: prompt,
+            Video:  butterflyVideo,
+        },
         &genai.GenerateVideosConfig{
-      NumberOfVideos: 1,
-      Resolution: "720p",
-    },
+            NumberOfVideos: 1,
+            Resolution:     "720p",
+        },
     )
+    if err != nil {
+        log.Fatal(err)
+    }
 
     // Poll the operation status until the video is ready.
     for !operation.Done {

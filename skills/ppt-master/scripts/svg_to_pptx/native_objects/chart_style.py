@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import re
 from collections import defaultdict, deque
+from decimal import Decimal
 from itertools import combinations
 from typing import Any
 from xml.etree import ElementTree as ET
@@ -12,6 +13,7 @@ from xml.etree import ElementTree as ET
 from .marker_attributes import native_import_source, native_json_is_authoritative
 
 from ..drawingml.context import ConvertContext, ShapeResult
+from ..drawingml.theme_fonts import ThemeFontSpec, theme_font_tokens
 from ..drawingml.utils import (
     _xml_escape,
     ctx_x,
@@ -419,9 +421,30 @@ def _major_gridlines_xml(color: str | None) -> str:
 _THEME_FONT_TOKEN = re.compile(r"^\+(mn|mj)-(lt|ea|cs)$")
 
 
-def _font_face_xml(font_face: str | None, language: str | None = None) -> str:
+def _font_face_xml(
+    font_face: str | None,
+    language: str | None = None,
+    theme_font_spec: ThemeFontSpec | None = None,
+    *,
+    exact_font_face: bool = False,
+) -> str:
     if not font_face:
         return ""
+    if exact_font_face:
+        # A rich table run names one literal face for all three slots.
+        fonts = dict.fromkeys(("latin", "ea", "cs"), font_face)
+    else:
+        fonts = _font_stack_slots(font_face, language)
+    # Mixed explicit tokens (including a CS-only override) own their slots.
+    if theme_font_spec and not any(_THEME_FONT_TOKEN.match(face) for face in fonts.values()):
+        fonts = theme_font_tokens(fonts, theme_font_spec) or fonts
+    return "".join(
+        f'<a:{slot} typeface="{_xml_escape(fonts[slot])}"/>'
+        for slot in ("latin", "ea", "cs")
+    )
+
+
+def _font_stack_slots(font_face: str, language: str | None) -> dict[str, str]:
     # Imported charts keep theme font tokens such as ``+mn-lt, +mn-ea``;
     # each token owns its own slot and named faces fill the rest.
     tokens: dict[str, str] = {}
@@ -443,11 +466,7 @@ def _font_face_xml(font_face: str | None, language: str | None = None) -> str:
     cs_font = tokens.get("cs") or (
         latin_font.replace("-lt", "-cs") if _THEME_FONT_TOKEN.match(latin_font) else latin_font
     )
-    return (
-        f'<a:latin typeface="{_xml_escape(latin_font)}"/>'
-        f'<a:ea typeface="{_xml_escape(ea_font)}"/>'
-        f'<a:cs typeface="{_xml_escape(cs_font)}"/>'
-    )
+    return {"latin": latin_font, "ea": ea_font, "cs": cs_font}
 
 
 def _chart_tx_pr_xml(
@@ -457,6 +476,7 @@ def _chart_tx_pr_xml(
     bold: bool = False,
     font_face: str | None = None,
     language: str | None = None,
+    theme_font_spec: ThemeFontSpec | None = None,
 ) -> str:
     fill_xml = (
         f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill>'
@@ -468,7 +488,7 @@ def _chart_tx_pr_xml(
     return (
         f"<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr{rtl_attr}>"
         f'<a:defRPr lang="{resolved_language}" sz="{font_size}"{bold_attr}>'
-        f'{fill_xml}{_font_face_xml(font_face, language)}</a:defRPr>'
+        f'{fill_xml}{_font_face_xml(font_face, language, theme_font_spec)}</a:defRPr>'
         f'</a:pPr><a:endParaRPr lang="{resolved_language}"/></a:p></c:txPr>'
     )
 
@@ -541,11 +561,13 @@ def _axis_title_xml(
     color: str | None = None,
     font_face: str | None = None,
     primary_language: str | None = None,
+    theme_font_spec: ThemeFontSpec | None = None,
 ) -> str:
     entry = _chart_text_entry(title)
     if entry is None:
         return ""
     text, item = entry
+    font_face = _chart_text_entry_font_face(item, font_face)
     text_color = _chart_text_entry_color(item, color)
     fill_xml = (
         f'<a:solidFill><a:srgbClr val="{text_color}"/></a:solidFill>'
@@ -562,7 +584,7 @@ def _axis_title_xml(
         "<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/>"
         f'<a:p><a:pPr{rtl_attr}/><a:r><a:rPr lang="{lang}" '
         f'sz="{_chart_text_entry_font_size(item, font_size)}">'
-        f"{fill_xml}{_font_face_xml(_chart_text_entry_font_face(item, font_face), primary_language)}"
+        f"{fill_xml}{_font_face_xml(font_face, primary_language, theme_font_spec)}"
         f"{run_rtl}</a:rPr>"
         f"<a:t>{_xml_escape(text)}</a:t></a:r></a:p>"
         "</c:rich></c:tx><c:layout/><c:overlay val=\"0\"/></c:title>"
@@ -1280,7 +1302,9 @@ def _format_number_like_excel(number: float, number_format: str) -> str | None:
     prefix = match.group("prefix") or ""
     suffix = match.group("suffix") or ""
     grouping, _integers, decimals, percent = match.groups()[1:5]
-    value = number * 100 if percent else number
+    value = Decimal(str(number))
+    if percent:
+        value *= 100
     digits = len(decimals or "")
     text = f"{value:,.{digits}f}" if grouping == "#,##" else f"{value:.{digits}f}"
     return f"{prefix}{text}{'%' if percent else ''}{suffix}"
@@ -1318,6 +1342,19 @@ def _chart_number_formats(chart_data: dict[str, Any]) -> list[str]:
     for axis in (chart_data.get("axes") or {}).values():
         add(axis)
     return formats
+
+
+def _axis_ticks(config):
+    """Project the decimal step written to OOXML without a fixed rounding cutoff."""
+    limits = [_maybe_number(config.get(key)) for key in ("minimum", "maximum", "major_unit")]
+    if None in limits or limits[2] <= 0:
+        return
+    minimum, maximum, step = (Decimal(str(n)) for n in limits)
+    for index in range(1000):
+        value = minimum + index * step
+        if value > maximum + step * Decimal("1e-6"):
+            break
+        yield float(value)
 
 
 def _chart_projected_texts(
@@ -1415,20 +1452,7 @@ def _chart_projected_texts(
         if not isinstance(config, dict) or not visible_axis(role):
             continue
         axis_fmt = _extract_number_format(config)
-        minimum = _maybe_number(config.get("minimum"))
-        maximum = _maybe_number(config.get("maximum"))
-        major_unit = _maybe_number(config.get("major_unit"))
-        if (
-            minimum is None
-            or maximum is None
-            or major_unit is None
-            or major_unit <= 0
-        ):
-            continue
-        for index in range(1000):
-            value = round(minimum + index * major_unit, 10)
-            if value > maximum + major_unit * 1e-6:
-                break
+        for value in _axis_ticks(config):
             add_plain(value, axis_fmt)
     return projected
 
@@ -1892,15 +1916,8 @@ def _native_chart_data_attribution_warnings(
     for cfg in axes.values():
         if not isinstance(cfg, dict):
             continue
-        mn = _maybe_number(cfg.get("minimum"))
-        mx = _maybe_number(cfg.get("maximum"))
-        step = _maybe_number(cfg.get("major_unit"))
-        if mn is not None and mx is not None and step is not None and step > 0:
-            for step_i in range(1000):
-                val = round(mn + step_i * step, 10)
-                if val > mx + step * 1e-6:
-                    break
-                tick_texts.update(_chart_value_variants(val, number_formats))
+        for val in _axis_ticks(cfg):
+            tick_texts.update(_chart_value_variants(val, number_formats))
 
     sorted_centers = sorted(slot_centers.values()) if len(slot_centers) == len(categories) else []
     min_center = sorted_centers[0] if sorted_centers else 0.0
@@ -2172,6 +2189,7 @@ def _text_box_xml(
     align: str = "l",
     bold: bool = False,
     font_face: str | None = None,
+    theme_font_spec: ThemeFontSpec | None = None,
     anchor: str = "t",
 ) -> str:
     shape_id = ctx.next_id()
@@ -2194,7 +2212,7 @@ def _text_box_xml(
     lang = detect_text_lang(text, ctx.primary_language)
     run_rtl = '<a:rtl val="1"/>' if text_has_rtl_characters(text) else ''
     run_properties_xml = (
-        f'{fill_xml}{_font_face_xml(font_face, ctx.primary_language)}'
+        f'{fill_xml}{_font_face_xml(font_face, ctx.primary_language, theme_font_spec)}'
         f'{run_rtl}'
     )
     rtl_attr = (
@@ -2293,11 +2311,12 @@ def _chart_companion_shapes(
     is_chartex: bool,
     text_sizes: dict[str, int],
     chart_style: dict[str, str | None] | None = None,
+    theme_font_spec: ThemeFontSpec | None = None,
     check_viewport: bool = True,
 ) -> list[ShapeResult]:
     """Resolve identical boxes in preflight and export. Only export supplies paint.
 
-    Pair repeated labels in document order. Bottom anchoring puts the text
+    Disambiguate repeated labels by box position when available. Bottom anchoring puts the text
     baseline a quarter em above the box edge regardless of font ascent.
     """
     title_bounded = _chart_title_is_bounded(payload)
@@ -2357,15 +2376,23 @@ def _chart_companion_shapes(
         anchor = "t"
         matches = fallback_texts[_normalized_fallback_text(text)]
         if matches:
-            record = matches.popleft()
             font_px = font_size / 100 / 0.75
-            anchor_x = ctx_x(record.x, ctx)
-            baseline_y = ctx_y(record.y, ctx)
             width_px = ext_cx / px_to_emu(1)
-            left_px = {
-                "middle": anchor_x - width_px / 2,
-                "end": anchor_x - width_px,
-            }.get(record.anchor, anchor_x)
+
+            def left_edge(candidate):
+                shift = {"middle": width_px / 2, "end": width_px}.get(candidate.anchor, 0)
+                return ctx_x(candidate.x, ctx) - shift
+
+            if explicit_box is not None and len(matches) > 1:
+                # A numeric point label can share its text with both axis ticks.
+                x = off_x / px_to_emu(1)
+                y = (off_y + ext_cy / 2) / px_to_emu(1) + font_px * 0.25
+                record = min(matches, key=lambda r: math.hypot(left_edge(r) - x, ctx_y(r.y, ctx) - y))
+                matches.remove(record)
+            else:
+                record = matches.popleft()
+            left_px = left_edge(record)
+            baseline_y = ctx_y(record.y, ctx)
             bottom_px = baseline_y + font_px * 0.25
             off_x = _powerpoint_emu_value(px_to_emu(left_px), "companion text x")
             off_y = _powerpoint_emu_value(px_to_emu(bottom_px - font_px * 1.6), "companion text y")
@@ -2397,6 +2424,7 @@ def _chart_companion_shapes(
             align=align,
             bold=bold,
             font_face=font_face,
+            theme_font_spec=theme_font_spec,
             anchor=anchor,
         )
         shapes.append(ShapeResult(

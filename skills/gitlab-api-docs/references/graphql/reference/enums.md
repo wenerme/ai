@@ -2687,6 +2687,15 @@ Type of a dependency firewall policy rule.
 | `PACKAGE_VERSION` | Rule matching on a package name and a version: exact, wildcard, or range. |
 | `RISK_SEVERITY` | Rule matching on vulnerability counts per severity level. |
 
+## `DependencyFirewallStatus`
+
+Whether the dependency firewall is turned on for a top-level group.
+
+| Value | Description |
+| ----- | ----------- |
+| `OFF` | Dependency firewall is turned off. |
+| `ON` | Dependency firewall is turned on. |
+
 ## `DependencyProxyManifestStatus`
 
 | Value | Description |

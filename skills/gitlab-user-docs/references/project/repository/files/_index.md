@@ -102,11 +102,7 @@ To render an OpenAPI file:
 
 ## Print a Markdown file as PDF
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/414692) in GitLab 19.1 [with a feature flag](../../../../administration/feature_flags/_index.md) named `blob_markdown_pdf_download`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/414692) in GitLab 19.1.
 
 Print a Markdown file as a PDF to save its rendered content for sharing or archiving.
 When you view a Markdown file, the  action is a dropdown list with two options:

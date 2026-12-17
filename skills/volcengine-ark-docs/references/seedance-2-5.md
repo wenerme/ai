@@ -33,9 +33,9 @@ Seedance-2.5 系列模型会根据输入素材和提示词意图判断任务类�
 |首帧/首尾帧生视频 ||`content.role` 设置为 `first_frame` / `last_frame` |`ratio` 必须为 `adaptive` | \
 | | | |<blockquote>模型自动保持输出视频宽高比和 `first_frame` 指定的首帧图片一致</blockquote> |
 |全模态生视频任务 |参考生视频 |`content` 中至少包含一个 `role` 为 `reference_image`、`reference_video` 或 `reference_audio` 的参考素材 |`ratio` / `duration` 无特殊限制 |
-|^^ |视频编辑 |`content` 中至少包含一个 `role` 为 `reference_video` 的参考视频，并通过提示词表达编辑意图 |* `ratio` 必须为 `adaptive`、`duration` 必须为 `-1`  | \
+|^^ |视频编辑 |`content` 中至少包含一个 `role` 为 `reference_video` 的参考视频，并通过提示词表达编辑意图 |`ratio` 必须为 `adaptive`、`duration` 必须为 `-1` | \
 | | | |<blockquote>模型根据提示词意图选定待编辑视频，并自动保持输出视频宽高比、时长和待编辑视频一致</blockquote> | \
-| | | |* 待编辑视频时长必须为 4-30 秒 |
+| | | |待编辑视频时长必须为 4-30 秒 |
 |^^ |视频延长 |`content` 中至少包含一个 `role` 为 `reference_video` 的参考视频，并通过提示词表达延长意图 |`ratio` 必须为 `adaptive` | \
 | | | |<blockquote>模型根据提示词意图选定待延长视频，并自动保持输出视频宽高比和待延长视频一致</blockquote> |
 
@@ -209,9 +209,9 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 |**[延长视频](#2.5_extend)** |◉ |◉ |◉ |◉ |◉ |
 |**[原生多语言视频](#2.5_multi_language)** |◉ |◉ |◉ |◉ |◉ |
 |**参考素材数量上限** |50 |20 |15 |15 |15 | \
-| |* 30 张图 |* 10 张图 |* 9 张图 |* 9 张图 |* 9 张图 | \
-| |* 10 个视频 |* 5 个视频 |* 3 个视频 |* 3 个视频 |* 3 个视频 | \
-| |* 10 个音频 |* 5 个音频 |* 3 个音频 |* 3 个音频 |* 3 个音频 |
+| |30 张图 |10 张图 |9 张图 |9 张图 |9 张图 | \
+| |10 个视频 |5 个视频 |3 个视频 |3 个视频 |3 个视频 | \
+| |10 个音频 |5 个音频 |3 个音频 |3 个音频 |3 个音频 |
 |**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)** |◉ |◉ |◉ |◉ |◉ |
 |**[样片模式](#2.5_draft_mode)** |◉ |◯ |◯ |◯ |◯ |
 |**[返回尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |◉ |◉ |
@@ -3076,24 +3076,24 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 | 类型 | 参数 | 规则 |
 | --- | --- | --- |
-| 取值固定参数 | * 模型 ID（`model`） | * `model` 必须与创建 Draft 任务时使用的一致。 | \
-| | * 样片模式（`draft`） | * `draft` 可不传入或设置为 `false`。 |
-| 自动复用参数 | * 提示词（`content.text`） | * 模型自动复用创建 Draft 任务时使用的参数取值。 | \
-| | * 参考图片/视频/音频（`content.image_url`、`content.video_url`、`content.audio_url`） | * **禁止传入。即使传入值与 Draft 阶段使用的一致，也会触发报错**。 | \
-| | * 时长（`duration`） | | \
-| | * 宽高比（`ratio`） | | \
-| | * 是否生成有声视频（`generate_audio`） | | \
-| | * 任务类型（`omni_reference_task_type`） | |
-| 可重新指定参数 | * 分辨率（`resolution`） | * `resolution` 必须传入，支持设置为 `1080p` 或 `4k`。 | \
-| | * 返回尾帧（`return_last_frame`） | * 其余参数不传入时，自动使用模型默认值，不会沿用 Draft 视频的实际取值。 | \
-| | | * 参数取值需满足 Seedance-2.5 模型对应的限制，详见 [创建视频生成任务 API](https://ark.volcengine.com/docs/create-video-generation-task-api)。 | \
-| | * 输出格式（`output_format`） | | \
-| | * 水印（`watermark`） | | \
-| | * 服务等级（`service_tier`） | | \
-| | * 任务超时阈值（`execution_expires_after`） | | \
-| | * 执行优先级（`priority`） | | \
-| | * 回调地址（`callback_url`） | | \
-| | * 用户标识（`safety_identifier`） | |
+| 取值固定参数 | 模型 ID（`model`） | `model` 必须与创建 Draft 任务时使用的一致。 | \
+| | 样片模式（`draft`） | `draft` 可不传入或设置为 `false`。 |
+| 自动复用参数 | 提示词（`content.text`） | 模型自动复用创建 Draft 任务时使用的参数取值。 | \
+| | 参考图片/视频/音频（`content.image_url`、`content.video_url`、`content.audio_url`） | **禁止传入。即使传入值与 Draft 阶段使用的一致，也会触发报错**。 | \
+| | 时长（`duration`） | | \
+| | 宽高比（`ratio`） | | \
+| | 是否生成有声视频（`generate_audio`） | | \
+| | 任务类型（`omni_reference_task_type`） | |
+| 可重新指定参数 | 分辨率（`resolution`） | `resolution` 必须传入，支持设置为 `1080p` 或 `4k`。 | \
+| | 返回尾帧（`return_last_frame`） | 其余参数不传入时，自动使用模型默认值，不会沿用 Draft 视频的实际取值。 | \
+| | | 参数取值需满足 Seedance-2.5 模型对应的限制，详见 [创建视频生成任务 API](https://ark.volcengine.com/docs/create-video-generation-task-api)。 | \
+| | 输出格式（`output_format`） | | \
+| | 水印（`watermark`） | | \
+| | 服务等级（`service_tier`） | | \
+| | 任务超时阈值（`execution_expires_after`） | | \
+| | 执行优先级（`priority`） | | \
+| | 回调地址（`callback_url`） | | \
+| | 用户标识（`safety_identifier`） | |
 
 **选项：Curl**
 

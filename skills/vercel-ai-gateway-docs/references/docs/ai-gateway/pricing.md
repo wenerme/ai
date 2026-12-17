@@ -2,7 +2,7 @@
 title: AI Gateway Pricing
 description: Understand AI Gateway token pricing, free and paid credits, BYOK costs, add-on charges, and payment fees. Manage credit top-ups and spending budgets.
 url: "https://vercel.com/docs/ai-gateway/pricing"
-last_updated: 2026-11-13
+last_updated: 2026-12-16
 related:
   - /docs/ai-gateway/rate-limits
   - /docs/ai-gateway/observability-and-spend/budgets

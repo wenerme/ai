@@ -237,6 +237,7 @@ If successful, returns `200` and the following response attributes:
 | `state`                 | string  | Which side owns the repository. After a restore, this is the state the repository had before it was disconnected, usually `provider_canonical`. |
 | `read_only`             | boolean | If `true`, the project is read-only because GitHub is the source of truth. |
 | `final_pass_incomplete` | boolean | If `true`, a stop finished without every data type being current. |
+| `skipped_objects_count` | integer | Number of GitHub objects that GitHub updates skipped because GitLab couldn't save them. Includes objects that were saved later. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644561) in GitLab 19.8. |
 | `data`                  | object  | Update status for each type of data, keyed by the type. |
 | `data.<type>.state`     | string  | State of the updates for this type of data. |
 | `data.<type>.last_updated_at` | string | Time of the last successful update, in ISO 8601 format. |
@@ -250,6 +251,7 @@ Example response:
     "state": "provider_canonical",
     "read_only": true,
     "final_pass_incomplete": false,
+    "skipped_objects_count": 0,
     "data": {
         "source": {
             "state": "current",

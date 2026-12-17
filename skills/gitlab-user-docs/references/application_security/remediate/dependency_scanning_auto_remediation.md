@@ -209,9 +209,12 @@ GitLab updates it, if the default branch then follows the convention.
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/603257) in GitLab 19.7
   [with a feature flag](../../../administration/feature_flags/_index.md) named
   `dependency_management_batch_updates`. Disabled by default.
+- Requirement for the `dependency_management_exact_version_dismissals` feature flag
+  [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/635920) in GitLab 19.8. Disabled by default.
 
 > [!flag]
-> The availability of batch updates is controlled by a feature flag.
+> The availability of batch updates is controlled by feature flags.
+> Both flags must be enabled.
 > For more information, see the history.
 > This feature is available for testing, but not ready for production use.
 
@@ -274,7 +277,7 @@ The automated triage and remediation profile accepts the same fields under
 The profile has these batch settings:
 
 | Setting              | Type    | Default | Description |
-|----------------------|---------|---------|-------------|
+|:---------------------|:--------|:--------|:------------|
 | `batchUpdates`       | Boolean | `false` | Group the updates for each lockfile into one merge request. |
 | `maxUpdatesPerBatch` | Integer | `10`    | Maximum number of dependencies in one batch merge request, from 1 to 30. |
 
@@ -292,7 +295,8 @@ For more information, see [merge request titles and commit messages](#merge-requ
 The branch name starts with `dependency-management/batch/`, so protected branch rules
 that match `dependency-management/*` apply to it.
 
-The merge request description has a table with one row for each dependency in the batch:
+The merge request description has a table with one row for each installed version
+of a dependency in the batch:
 
 - The package, its current version, and the proposed version.
 - The update type: `major`, `minor`, or `patch`.
@@ -301,7 +305,7 @@ The merge request description has a table with one row for each dependency in th
   - `Updated`: The commit updates the dependency.
   - `Not updated`: The updater did not propose a version for the dependency.
   - `Failed`: The update failed. The status gives the reason, like
-    `No fixed version is available yet.`
+    `The package manager could not resolve the dependencies with this update.`
   - `Updated to a version closed earlier`: The commit updates the dependency to a version
     that someone closed in an earlier merge request.
 
@@ -355,6 +359,9 @@ The description then marks the dependency as `Updated to a version closed earlie
 and names the merge request where it was closed.
 
 To let GitLab propose the closed versions again, reopen the merge request.
+If another batch merge request for the same lockfile is open, close it first,
+because each lockfile has one batch branch.
+Closing it records the versions it proposes as closed.
 
 ## Enable agentic breaking-change resolution
 

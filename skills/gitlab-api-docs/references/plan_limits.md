@@ -56,6 +56,7 @@ Example response:
   "dotenv_variables": 20,
   "cargo_max_file_size": 5368709120,
   "conan_max_file_size": 3221225472,
+  "dap_concurrent_sessions": 0,
   "draft_notes_per_merge_request": 200,
   "enforcement_limit": 10000,
   "generic_packages_max_file_size": 5368709120,
@@ -110,6 +111,7 @@ PUT /application/plan_limits
 | `dotenv_variables`                | integer | no       | Maximum number of variables in a dotenv artifact. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/432529) in GitLab 17.1. |
 | `cargo_max_file_size`             | integer | no       | Maximum Cargo package file size in bytes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/33060) in GitLab 19.3. |
 | `conan_max_file_size`             | integer | no       | Maximum Conan package file size in bytes. |
+| `dap_concurrent_sessions`         | integer | no       | Maximum number of active GitLab Duo Agent Platform sessions per top-level namespace. Set to `0` for unlimited. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281067) in GitLab 19.8. This attribute is in [beta](../policy/development_stages_support.md#beta) and might be changed or removed without notice. |
 | `draft_notes_per_merge_request`   | integer | no       | Maximum number of draft notes one user can have on a merge request. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267480) in GitLab 19.6. |
 | `enforcement_limit`               | integer | no       | Maximum storage size for root namespace limit enforcement in MiB. |
 | `generic_packages_max_file_size`  | integer | no       | Maximum generic package file size in bytes. |
@@ -162,6 +164,7 @@ Example response:
   "ci_registered_project_runners": 1000,
   "cargo_max_file_size": 5368709120,
   "conan_max_file_size": 3221225472,
+  "dap_concurrent_sessions": 0,
   "dotenv_variables": 20,
   "dotenv_size": 5120,
   "draft_notes_per_merge_request": 200,

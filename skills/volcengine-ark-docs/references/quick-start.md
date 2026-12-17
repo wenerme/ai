@@ -199,8 +199,8 @@ import "github.com/volcengine/ark-runtime-go/arkruntime"
 传入文本类信息给模型，进行问答、分析、改写、摘要、编程、翻译等任务，并返回文本结果。
 |输入 |输出预览 |
 | --- | --- |
-|Hello |* 思考：Got it, let\'s see. The user said "hello". I need to respond in a friendly and welcoming way. Since the system prompt mentions a professional but friendly tone, I should keep it natural. Maybe something like "Hello! How can I assist you today?" That\'s simple, polite, and open-ended to encourage the user to share what they need help with. | \
-| |* 回答：Hello! How can I assist you today? Whether you have a question, need help with something specific, or just want to chat, feel free to let me know. 😊 |
+|Hello |思考：Got it, let\'s see. The user said "hello". I need to respond in a friendly and welcoming way. Since the system prompt mentions a professional but friendly tone, I should keep it natural. Maybe something like "Hello! How can I assist you today?" That\'s simple, polite, and open-ended to encourage the user to share what they need help with. | \
+| |回答：Hello! How can I assist you today? Whether you have a question, need help with something specific, or just want to chat, feel free to let me know. 😊 |
 
 **选项：Python**
 
@@ -336,8 +336,8 @@ for item in response.output:
 
 |输入 |输出预览 |
 | --- | --- |
-|![](https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png) |* 思考：表格列出了水星、金星、地球、火星、木星、土星、天王星和海王星，共 8 颗行星。地球位于第 3 个数据行。 | \
-| |* 回答：表格中列出了 8 颗行星。地球位于第 3 个数据行；如果把表头算作第 1 行，则地球位于第 4 行。 | \
+|![](https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png) |思考：表格列出了水星、金星、地球、火星、木星、土星、天王星和海王星，共 8 颗行星。地球位于第 3 个数据行。 | \
+| |回答：表格中列出了 8 颗行星。地球位于第 3 个数据行；如果把表头算作第 1 行，则地球位于第 4 行。 | \
 |> 根据图片，表格中列出了多少颗行星，地球位于哪一行？ | |
 
 **选项：Python**

@@ -44,7 +44,8 @@ With notes disabled, all required meaning stays on the slide or confirmed presen
 - **Per-block expression**: semantic relationship chooses the form — prose for argument, cause, and continuity; bullets/numbers only for genuinely parallel or ordered items, never to make layout easier or fill a template list slot. Default §IX at `complete` depth writes usable phrasing; `brief` depth writes one compact bullet per block with every claim, fact, relationship, and qualifier intact (neither is a skeleton).
 - **Information model, not source object type**:
   - Qualitative `order` / `link` / `parent` / `membership` / `contrast` / `overlap` → record units and source-stated relationship (or `none`) on the page's `Relationships` line; no shapes, coordinates, or named models (Executor decides topology at runtime).
-  - Values/dates/durations determining mark geometry → **Chart**; row × column header matrix → **Table**.
+  - Values/dates/durations determining mark geometry → **Chart** (prefer native Excel). Row × column header matrix → **Table** (prefer native).
+  - Use structured infographics whenever a slide's core meaning is a multi-unit relationship readers should trace visually (processes, funnels, architectures, hierarchies, mindmaps, comparisons, quadrants, cycles, roadmaps, networks, word clouds). Favor bespoke editorial SVG for covers, thesis arguments, and closings, and photography for visible subjects. Vary diagram structures across slides so adjacent pages never repeat the same shape pattern.
 - **Math & Hyperlinks**: record exact source equations on `Mathematical content` as delimiter-free LaTeX (no `$`, `$$`, `\(`, `\[`; never in §VIII or lock — Executor picks text vs native marker). Record explicit/source links on `Hyperlinks` as linked text/object + exact absolute URI or `#slide-N` (never guessed; authored under [`native-hyperlinks.md`](./native-hyperlinks.md)).
 
 ## 4. Roster and Rhythm
