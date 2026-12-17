@@ -30,9 +30,10 @@ The following table compares the authentication path for each Artifacts interfac
 | Workers binding | Configured `artifacts` binding | Local simulation needs no Cloudflare credentials. Remote development and deployment require Cloudflare CLI (`cf`) or Wrangler authentication. | Worker code that calls `env.ARTIFACTS` |
 | CLI (`cf` or Wrangler) | `cf auth login`, `wrangler login`, or `CLOUDFLARE_API_TOKEN` | **Artifacts** > **Read** for read commands and **Artifacts** > **Edit** for write commands. | Control-plane CLI operations |
 | REST API | Cloudflare API token in `Authorization: Bearer ...` | **Artifacts** > **Read** for read routes and **Artifacts** > **Edit** for write routes. | Control-plane HTTP requests |
+| REST API (browser `/content` routes) | Repo-scoped Artifacts token in `Authorization: Bearer ...` | `read` or `write` (attenuated to read-only) | Browser and client-side read-only HTTP requests with CORS |
 | Git protocol | Repo-scoped Artifacts token | `read` for clone, fetch, and pull. `write` for push. | Standard Git over HTTPS |
 
-Cloudflare API tokens authenticate control-plane access. Repo-scoped Artifacts tokens authenticate Git access.
+Cloudflare API tokens authenticate control-plane access. Repo-scoped Artifacts tokens authenticate Git and [browser `/content`](https://developers.cloudflare.com/artifacts/api/rest-api/#browser-and-cors-access) access.
 
 ## Authenticate the Workers binding
 
@@ -55,7 +56,7 @@ worker: {
 	name: "artifacts-worker",
 	entrypoint,
 	// Set this to today's date
-	compatibilityDate: "2026-12-08",
+	compatibilityDate: "2026-12-17",
 	env: {
 		ARTIFACTS: bindings.artifacts({ namespace: "default" }),
 	},
@@ -72,7 +73,7 @@ Wrangler
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-12-08",
+  "compatibility_date": "2026-12-17",
   "artifacts": [
     {
       "binding": "ARTIFACTS",
@@ -87,7 +88,7 @@ name = "artifacts-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-17"
 
 [[artifacts]]
 binding = "ARTIFACTS"
@@ -175,5 +176,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/authentication/#page","headline":"Authentication","description":"Choose auth for bindings, API calls, and Git.","url":"https://developers.cloudflare.com/artifacts/guides/authentication/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/authentication/og.png?v=5e103971d5cf365b","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/authentication/#page","headline":"Authentication","description":"Choose auth for bindings, API calls, and Git.","url":"https://developers.cloudflare.com/artifacts/guides/authentication/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/authentication/og.png?v=5e103971d5cf365b","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

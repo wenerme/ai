@@ -291,15 +291,15 @@ data: {"type": "session.error", "id": "sevt-...", "processed_at": "2026-07-17T15
 |billing_error |`SessionError` 专属 variant。计费相关错误（余额不足或已达支出上限）。 |
 |credential_host_unreachable_error |`environment_variable` 凭证的 `allowed_hosts` 包含被网络策略拒绝的 host。请调整凭证的 `allowed_hosts` 或网络策略。 |
 |unknown_error |尚未收敛到 typed 分支的多种致命场景当前统一落此 type，需结合上下文与日志进一步定位。可能触发的场景包括： | \
-| | * Provider snapshot 或 provider HTTP 调用失败，且 runtime 重试用尽后进入 `RunFailed`； | \
-| | * Tool Service 执行期出现回合级致命错误（如 exec 无响应、2xx 响应解码失败、前台 bash 流异常终止等）；exec 期 HTTP 非 2xx 通常作为模型可见的 tool error 由模型处理，**不进入 `session.error` 通道**； | \
-| | * MCP 工具执行期发生致命错误； | \
-| | * 命令进入 runtime 后请求非法（POST 阶段的校验规则不适用于此阶段，不要复用同名码的判定规则）； | \
-| | * Runtime 协议不匹配； | \
-| | * 回合被其他操作占用； | \
-| | * Runtime 内部错误； | \
-| | * SSE resume 位点超出保留窗口——属于 stream 自身错误，与 runtime / Tool / provider 均无关； | \
-| | * 订阅端消费滞后被服务端主动断开——属于 stream 自身错误。 |
+| | Provider snapshot 或 provider HTTP 调用失败，且 runtime 重试用尽后进入 `RunFailed`； | \
+| | Tool Service 执行期出现回合级致命错误（如 exec 无响应、2xx 响应解码失败、前台 bash 流异常终止等）；exec 期 HTTP 非 2xx 通常作为模型可见的 tool error 由模型处理，**不进入 `session.error` 通道**； | \
+| | MCP 工具执行期发生致命错误； | \
+| | 命令进入 runtime 后请求非法（POST 阶段的校验规则不适用于此阶段，不要复用同名码的判定规则）； | \
+| | Runtime 协议不匹配； | \
+| | 回合被其他操作占用； | \
+| | Runtime 内部错误； | \
+| | SSE resume 位点超出保留窗口——属于 stream 自身错误，与 runtime / Tool / provider 均无关； | \
+| | 订阅端消费滞后被服务端主动断开——属于 stream 自身错误。 |
 
 **retry_status.type 取值**：
 

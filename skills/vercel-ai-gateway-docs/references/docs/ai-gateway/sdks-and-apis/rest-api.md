@@ -2,7 +2,7 @@
 title: AI Gateway REST API Reference
 description: "Reference for Vercel AI Gateway REST API endpoints: list models and availability, inspect generations, query usage and spend reports, and check..."
 url: "https://vercel.com/docs/ai-gateway/sdks-and-apis/rest-api"
-last_updated: 2026-12-03
+last_updated: 2026-12-17
 related:
   - /docs/ai-gateway/sdks-and-apis/ai-sdk
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/chat-completions

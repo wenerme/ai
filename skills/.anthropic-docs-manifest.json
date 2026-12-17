@@ -2258,8 +2258,8 @@
   "anthropic-docs/cli-sdks-libraries/cli/apply.md": {
     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply",
     "skill": "anthropic-docs",
-    "size": 19341,
-    "updatedAt": "2026-12-11T03:19:15.262Z"
+    "size": 20203,
+    "updatedAt": "2026-12-17T16:32:52.705Z"
   },
   "anthropic-docs/cli-sdks-libraries/cli/sessions-connect.md": {
     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect",
@@ -2314,6 +2314,12 @@
     "skill": "anthropic-docs",
     "size": 17350,
     "updatedAt": "2026-12-12T03:14:50.094Z"
+  },
+  "anthropic-docs/cli-sdks-libraries/sdks/rust.md": {
+    "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust",
+    "skill": "anthropic-docs",
+    "size": 16548,
+    "updatedAt": "2026-12-17T16:32:56.488Z"
   },
   "anthropic-docs/cli-sdks-libraries/libraries/apple-foundation-models.md": {
     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models",
@@ -7108,12 +7114,6 @@
     "skill": "anthropic-docs",
     "size": 8517,
     "updatedAt": "2026-12-12T03:18:31.386Z"
-  },
-  "anthropic-docs/cli-sdks-libraries/sdks/rust.md": {
-    "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust",
-    "skill": "anthropic-docs",
-    "size": 16475,
-    "updatedAt": "2026-12-16T19:59:42.186Z"
   },
   "anthropic-docs/cli-sdks-libraries/sdks/terraform.md": {
     "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform",

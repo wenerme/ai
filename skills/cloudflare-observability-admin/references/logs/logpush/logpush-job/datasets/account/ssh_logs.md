@@ -37,6 +37,18 @@ Type: `int or string`
 
 The timestamp in UTC of when this message is being sent.
 
+## DestinationHost
+
+Type: `string`
+
+The destination host of a port forward, as requested by the SSH client. Set only when ProgramType is 'direct-tcpip'. Empty for other program types.
+
+## DestinationPort
+
+Type: `int`
+
+The destination port of a port forward, as requested by the SSH client. Set only when ProgramType is 'direct-tcpip'. 0 for other program types.
+
 ## Error
 
 Type: `string`

@@ -532,35 +532,35 @@ print(response)
 
 | 支持模型 | 默认取值 | 兼容映射 |
 | --- | --- | --- |
-|* `doubao-seed-evolving` | `high` |* 传入 `minimal`：将关闭思考 | \
-|* `doubao-seed-2-2-turbo-261215` | |* 传入 `medium`：将映射为 `high` | \
-|* `coze-2-2-turbo-261215` | |* 传入 `xhigh`：将映射为 `max` |
-|* `doubao-seed-2-1-pro-260915` | `high` |* 传入 `minimal`：将关闭思考 | \
-|* `doubao-seed-2-1-lite-260915` | |* 传入 `none`：将映射为 `minimal` | \
-|* `doubao-seed-2-1-pro-260628` | |* 传入 `xhigh` / `max`：将映射为 `high` | \
-|* `doubao-seed-2-1-turbo-260628` | | |
-|* `doubao-seed-2-0-lite-260428` | `medium` |* 传入 `minimal`：将关闭思考 | \
-|* `doubao-seed-2-0-mini-260428` | |* 传入 `none`：将映射为 `minimal` | \
-|* `doubao-seed-2-0-pro-260215` | |* 传入 `xhigh` / `max`：将映射为 `high` | \
-|* `doubao-seed-character-260628` | | |
-| `glm-5-4-261123` | `max` |* 传入 `none` / `minimal` / `low`：将映射为 `low` | \
-| `glm-5-3-flash-260828` | |* 传入 `medium` / `high`：将映射为 `high` | \
-| | |* 传入 `xhigh` / `max`：将映射为 `max` |
-| `glm-5-2-260617` | `max` |* 传入 `none` / `minimal`：将关闭思考 | \
-| | |* 传入 `low` / `medium`：将映射为 `high` | \
-| | |* 传入 `xhigh`：将映射为 `max` |
-|* `deepseek-v4-1-flash-261017` | `high` |* 传入 `none`：将关闭思考 | \
-|* `deepseek-v4-1-flash-260910` | |* 传入 `minimal`：将映射为 `low` | \
-|* `deepseek-v4-1-flash-economy-261017` | |* 传入 `medium` / `xhigh`：将映射为 `high` | \
-|* `deepseek-v4-1-flash-261214` | | | \
-|* `deepseek-v4-1-flash-economy-261214` | | |
-|* `kimi-k3-1-pro-261024` | `max` | | \
-| > 始终开启思考，不使用 **thinking** 参数。 | |* 传入 `low` / `medium`：将映射为 `low` | \
-| | |* 传入 `high`：将映射为 `high` | \
-| | |* 传入 `xhigh` / `max`：将映射为 `max` |
-|* `deepseek-v4-pro-ga-260813` | `high` |* 传入 `none` / `minimal`：将关闭思考 | \
-|* `deepseek-v4-flash-ga-260731` | |* 传入 `medium`：将映射为 `low` | \
-| | |* 传入 `xhigh`：将映射为 `high` |
+|`doubao-seed-evolving` | `high` |传入 `minimal`：将关闭思考 | \
+|`doubao-seed-2-2-turbo-261215` | |传入 `medium`：将映射为 `high` | \
+|`coze-2-2-turbo-261215` | |传入 `xhigh`：将映射为 `max` |
+|`doubao-seed-2-1-pro-260915` | `high` |传入 `minimal`：将关闭思考 | \
+|`doubao-seed-2-1-lite-260915` | |传入 `none`：将映射为 `minimal` | \
+|`doubao-seed-2-1-pro-260628` | |传入 `xhigh` / `max`：将映射为 `high` | \
+|`doubao-seed-2-1-turbo-260628` | | |
+|`doubao-seed-2-0-lite-260428` | `medium` |传入 `minimal`：将关闭思考 | \
+|`doubao-seed-2-0-mini-260428` | |传入 `none`：将映射为 `minimal` | \
+|`doubao-seed-2-0-pro-260215` | |传入 `xhigh` / `max`：将映射为 `high` | \
+|`doubao-seed-character-260628` | | |
+| `glm-5-4-261123` | `max` |传入 `none` / `minimal` / `low`：将映射为 `low` | \
+| `glm-5-3-flash-260828` | |传入 `medium` / `high`：将映射为 `high` | \
+| | |传入 `xhigh` / `max`：将映射为 `max` |
+| `glm-5-2-260617` | `max` |传入 `none` / `minimal`：将关闭思考 | \
+| | |传入 `low` / `medium`：将映射为 `high` | \
+| | |传入 `xhigh`：将映射为 `max` |
+|`deepseek-v4-1-flash-261017` | `high` |传入 `none`：将关闭思考 | \
+|`deepseek-v4-1-flash-260910` | |传入 `minimal`：将映射为 `low` | \
+|`deepseek-v4-1-flash-economy-261017` | |传入 `medium` / `xhigh`：将映射为 `high` | \
+|`deepseek-v4-1-flash-261214` | | | \
+|`deepseek-v4-1-flash-economy-261214` | | |
+|`kimi-k3-1-pro-261024` | `max` | | \
+|> 始终开启思考，不使用 **thinking** 参数。 | |传入 `low` / `medium`：将映射为 `low` | \
+| | |传入 `high`：将映射为 `high` | \
+| | |传入 `xhigh` / `max`：将映射为 `max` |
+|`deepseek-v4-pro-ga-260813` | `high` |传入 `none` / `minimal`：将关闭思考 | \
+|`deepseek-v4-flash-ga-260731` | |传入 `medium`：将映射为 `low` | \
+| | |传入 `xhigh`：将映射为 `high` |
 
 关于 **thinking.type**、**reasoning.effort** 的使用说明如下：
 
@@ -892,8 +892,8 @@ print(response)
 
   |流程图 |说明 |
   | --- | --- |
-  |![deep-thinking-01.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |* 在每一轮对话过程中，深度思考模型会输出思维链内容（CoT）和最终回答（Answer）。 | \
-  | |* 在下一轮对话中，之前输出的思维链内容不会被拼接到上下文中。 | \
+  |![deep-thinking-01.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |在每一轮对话过程中，深度思考模型会输出思维链内容（CoT）和最终回答（Answer）。 | \
+  | |在下一轮对话中，之前输出的思维链内容不会被拼接到上下文中。 | \
   | |> 思维链内容展现的是模型处理问题的过程，包括将问题拆分为多个问题进行处理，生成多种回复综合得出更好回答等过程。 |
 
 * 工具调用场景
@@ -902,8 +902,8 @@ print(response)
 
   |流程图 |说明 |
   | --- | --- |
-  |![deep-thinking-02.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |* 回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
-  | |* 开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
+  |![deep-thinking-02.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
+  | |开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
 
 <span id="d3e6f353"></span>
 ## QPS 限流

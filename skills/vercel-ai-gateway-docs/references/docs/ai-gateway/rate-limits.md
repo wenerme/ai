@@ -2,7 +2,7 @@
 title: AI Gateway Rate Limits
 description: Learn how AI Gateway rate limits work on the free and paid tiers, what the 429 response looks like, and how to retry a rate-limited request.
 url: "https://vercel.com/docs/ai-gateway/rate-limits"
-last_updated: 2026-11-18
+last_updated: 2026-12-13
 related:
   - /docs/ai-gateway/pricing
   - /docs/ai-gateway/observability-and-spend/budgets

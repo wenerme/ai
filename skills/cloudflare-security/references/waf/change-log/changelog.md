@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: This release introduces new detections and updates to existing production rules (metadata update to older production rules).
+description: This release introduces a new detection in the Cloudflare Managed Ruleset.
 title: Changelog
 image: https://developers.cloudflare.com/og-docs.png
 ---
@@ -14,6 +14,17 @@ image: https://developers.cloudflare.com/og-docs.png
 # Changelog
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/waf.xml)
+
+## 2026-12-17
+
+
+**WAF Emergency Release - 2026-12-17**
+
+This release introduces a new detection in the Cloudflare Managed Ruleset.
+
+| Ruleset | Rule ID | Description | Previous Action | New Action | Comments |
+| --- | --- | --- | --- | --- | --- |
+| Cloudflare Managed Ruleset | ...79d4c0a8 | Generic Rules - Information Disclosure | N/A | Block | This is a new detection. |
 
 ## 2026-12-15
 
@@ -388,27 +399,8 @@ This emergency release updates the names and metadata of seven existing rules in
 
 For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
 
-## 2026-10-21
-
-
-**WAF Release - 2026-10-21 - Emergency - Cloudflare Managed Ruleset**
-
-This emergency release adds seven rules to the Cloudflare Managed Ruleset to detect anomalous request patterns.
-
-| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cloudflare Managed Ruleset | ...c438d5dd | N/A | Generic Rules - Anomalous Execution - 1 | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...0a0c2f64 | N/A | Generic Rules - Anomalous Execution - 2 | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...545d163c | N/A | Generic Rules - Anomalous Execution - 3 | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...212afcc9 | N/A | Generic Rules - Anomalous Execution - 4 | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...1867b12e | N/A | Generic Rules - Anomalous Execution - 5 | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...9d9c073d | N/A | Generic Rules - Anomalous Execution - 6 | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...48143645 | N/A | Generic Rules - Anomalous Execution - 7 | N/A | Block | This is a new detection. |
-
-For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
-
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new detections and updates to existing production rules (metadata update to older production rules).","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces a new detection in the Cloudflare Managed Ruleset.","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

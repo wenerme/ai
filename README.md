@@ -1759,7 +1759,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 158 skills, 62568 files, 675 MiB total
+> 158 skills, 62623 files, 675 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1795,7 +1795,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 169 | 9.1 MiB |
 | [clickhouse-docs](./skills/clickhouse-docs/SKILL.md) | 1105 | 10 MiB |
 | [cloudflare-ai](./skills/cloudflare-ai/SKILL.md) | 1778 | 16 MiB |
-| [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 335 | 3.3 MiB |
+| [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 336 | 3.3 MiB |
 | [cloudflare-docs](./skills/cloudflare-docs/SKILL.md) | 3 | 39 KiB |
 | [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 849 | 6.1 MiB |
 | [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1464 | 11 MiB |
@@ -1851,7 +1851,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 601 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 604 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
@@ -1880,7 +1880,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 163 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13137 | 39 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13191 | 40 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 327 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1904,7 +1904,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 90 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 545 | 5.7 MiB |
-| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 376 KiB |
+| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 377 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 258 | 1.6 MiB |

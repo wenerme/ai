@@ -79,20 +79,26 @@ Mark my to-dos on merge request 42 in project gitlab-org/gitlab as done
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/640199) to return the suggestions on each note in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/636668) to return `diffsOverflow` and a `system_instruction` when the merge request diff exceeds the diff size limits in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646016) to return `mergeAfter` in the base response in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/632849) to return `milestone` in the base response and accept at most six `include` facets in one call, in GitLab 19.8.
 
 Retrieves a merge request and, optionally, its diffs, commits, notes, pipelines, discussions, approvals, or
 conflicts.
-The base response includes reviewers, labels, `diffHeadSha`, `detailedMergeStatus`, and `mergeAfter`.
+The base response includes reviewers, labels, milestone, `diffHeadSha`, `detailedMergeStatus`, and `mergeAfter`.
 Labels retain the raw GraphQL connection shape, with `nodes` containing each label's `id`
 and `title`. In contrast, `list_merge_requests` returns labels as a flat list of titles.
 Additional associated data is returned when you request it with the `include` parameter.
+
+With a fine-grained personal access token, `milestone` requires the Read permission of the
+[Work Item resource](../../auth/tokens/fine_grained_access_tokens_graphql.md#work-item) for the
+milestone's project or group.
+Without that permission, the tool succeeds and returns `milestone: null`.
 
 | Parameter           | Type    | Required | Description |
 |---------------------|---------|----------|-------------|
 | `url`               | string  | No       | GitLab URL of the merge request. Provide this, or `project_id` and `merge_request_iid`. |
 | `project_id`        | string  | No       | ID or full path of the project. Required if `url` is missing. |
 | `merge_request_iid` | integer | No       | Internal ID of the merge request. Required if `url` is missing. |
-| `include`           | array   | No       | Associated facets to return with the merge request. Any of `diffs`, `commits`, `notes`, `pipelines`, `discussions`, `approvals`, or `conflicts`. You can request several facets in one call. |
+| `include`           | array   | No       | Associated facets to return with the merge request. Any of `diffs`, `commits`, `notes`, `pipelines`, `discussions`, `approvals`, or `conflicts`. You can request up to six facets in one call. |
 | `detail`            | string  | No       | Level of diff detail. One of `none` for summary counts only, `stats` for per-file additions and deletions, or `full_patch` for per-file patch text plus the per-file stats. Default is `stats`. Applies only when `include` contains `diffs`. Cannot be `full_patch` when `include` has other facets. |
 | `diffs_after`       | string  | No       | Cursor for forward pagination of files. Applies only when `include` contains `diffs` and `detail` is `full_patch`. |
 | `diffs_first`       | integer | No       | Number of files to return after the cursor, up to 100. Applies only when `include` contains `diffs` and `detail` is `full_patch`. |

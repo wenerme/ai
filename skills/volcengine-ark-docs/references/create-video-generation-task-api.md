@@ -469,7 +469,7 @@ Seedance-2.5 系列的**全模态参考生视频任务**包括参考生视频、
 
 当 `duration` 设置为 `-1` 时，实际生成视频的时长可通过 [查询视频生成任务 API](https://ark.volcengine.com/docs/get-video-generation-task-api) 返回的 `duration` 字段获取。视频时长与计费相关，请谨慎设置。
 
-| 模型 | `duration = -1`取值规则 |
+| 模型 | **duration** = `-1` 取值规则 |
 | --- | --- |
 | Seedance-2.0 系列 | 模型在 `duration` 的有效取值范围内，自主选择合适的视频长度（整数秒）。 |
 | Seedance-2.5 系列（视频编辑任务） | 模型根据提示词意图选定待编辑视频，并自动保持输出视频时长和待编辑视频基本一致，不支持另行设置。 | \

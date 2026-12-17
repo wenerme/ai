@@ -21,7 +21,7 @@ GET /projects/:id/environments
 |-----------|----------------|----------|-------------|
 | `id`      | integer or string | yes      | The ID or [URL-encoded](rest/_index.md#namespaced-paths) path of the project. |
 | `name`    | string         | no       | Return the environment with this name. Mutually exclusive with `search`. |
-| `search`  | string         | no       | Return list of environments matching the search criteria. Mutually exclusive with `name`. Must be at least 3 characters long. |
+| `search`  | string         | no       | Return environments with a name that starts with this value. The match is case-insensitive. For environments in a folder, also match the name without the folder prefix. Characters such as `%`, `_`, and `*` match only themselves. Mutually exclusive with `name`. Must be at least 3 characters long. |
 | `states`  | string         | no       | List all environments that match a specific state. Accepted values: `available`, `stopping`, or `stopped`. If no state value given, returns all environments. |
 
 ```shell

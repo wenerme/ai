@@ -830,6 +830,10 @@ incoming_email:
 GitLab can read incoming email using the Microsoft Graph API instead of
 IMAP. Because Microsoft has turned off Basic authentication for IMAP in Exchange Online, the Microsoft Graph API is required for Exchange Online mailboxes.
 
+Microsoft Graph replaces only the way GitLab reads the mailbox. The mailbox must still use
+one of the strategies in [requirements](#requirements): email sub-addressing,
+a catch-all mailbox, or a dedicated email address.
+
 To configure GitLab for Microsoft Graph, you need to register an
 OAuth 2.0 application in your Azure Active Directory that has the
 `Mail.ReadWrite` permission for all mailboxes. See the [MailRoom step-by-step guide](https://github.com/tpitale/mail_room/#microsoft-graph-configuration)

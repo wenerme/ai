@@ -110,10 +110,7 @@ You can also set these limits by using the [Plan limits API](../../api/plan_limi
 ## Limit pipeline schedule variables
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557) in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `ci_pipeline_schedule_variable_limits`. Enabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/640715) in GitLab 19.8. Feature flag `ci_pipeline_schedule_variable_limits` removed.
 
 You can limit the number of
 [pipeline schedule variables](../../ci/pipelines/schedules.md#pipeline-schedule-variable-limits)
@@ -310,10 +307,7 @@ You can also set this limit by using the [Plan limits API](../../api/plan_limits
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254701) in GitLab 19.6.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271800) in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `ci_job_variable_limits`. Enabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/640709) in GitLab 19.8. Feature flag `ci_job_variable_limits` removed.
 
 You can limit the number of [job variables](../../ci/jobs/job_control.md#job-variable-limits)
 in a job. This limit is checked every time a user runs or retries a manual job with variables.

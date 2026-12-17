@@ -49,6 +49,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [DeepSeek V4.1 Flash 1017 Ultra-fast](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$1.20 / \$0.024 / \$4.80 | — | — |
 | [DeepSeek V4.1 Flash 1017 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.45 / \$0.009 / \$1.80 | \$0.5625 / \$0.01125 / \$2.25 | \$0.225 / \$0.0045 / \$0.90 |
 | [DeepSeek V4.1 Flash 1214](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.15 / \$0.003 / \$0.60 | \$0.1875 / \$0.00375 / \$0.75 | — |
+| [DeepSeek V4.1 Flash 1214 Flex](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.075 / \$0.00 / \$0.60 | — | — |
 | [DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.375 / \$0.0075 / \$1.50 | — | — |
 | [DeepSeek V4.1 Flash 1214 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.1875 / \$0.00375 / \$0.75 | \$0.234375 / \$0.0046875 / \$0.9375 | — |
 | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | \$0.075 / \$0.015 / \$0.25 |

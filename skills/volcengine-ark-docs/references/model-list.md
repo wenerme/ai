@@ -233,8 +233,8 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 128K | | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | | \
-| |* `json_object` | | | \
-| |* `json_schema`（仅 Responses API 支持） | | |
+| |`json_object` | | | \
+| |`json_schema`（仅 Responses API 支持） | | |
 |[glm-5-2-260617](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=glm-5-2) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
 | |工具调用 |最大输出: 128K | | \
@@ -343,8 +343,8 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 128K | | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | | \
-| |* `json_object` | | | \
-| |* `json_schema`（仅 Responses API 支持） | | |
+| |`json_object` | | | \
+| |`json_schema`（仅 Responses API 支持） | | |
 |[kimi-k3-1-pro-261024](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-1-pro) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
 | | | |最大并发（每 1M TPM）: 10 | \
@@ -721,8 +721,8 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 128K | | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | | \
-| |* `json_object` | | | \
-| |* `json_schema`（仅 Responses API 支持） | | |
+| |`json_object` | | | \
+| |`json_schema`（仅 Responses API 支持） | | |
 |[kimi-k3-1-pro-261024](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-1-pro) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
 | | | |最大并发（每 1M TPM）: 10 | \
@@ -761,66 +761,66 @@ low/medium/high/minimal
 教程: [Doubao-Seedance-2.0 系列教程](https://ark.volcengine.com/docs/seedance-2-0) | API: [Video Generation API](https://ark.volcengine.com/docs/create-video-generation-task-api)
 |**模型 ID（Model ID）** |**模型能力** |**输出视频格式** |  在线推理限流 |
 |---|---|---|---|
-|[doubao-seedance-2-5-260628](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5) |* 全模态参考生视频  |* 分辨率:  |非 4K 分辨率： | \
-| |   * 参考生视频  |   * 480p（8bit 位深）  |* 最大 RPM: | \
-| | |   * 720p（8bit 位深） | | \
-| | |   * 1080p（10bit 位深） | | \
-| | |   * 4K（10bit 位深） | | \
-| |   * 编辑视频  |* 帧率: 24 fps  |   * 企业用户: 600 | \
-| |   * 延长视频  |* 时长: 4~30 秒  |   * 个人用户: 180 | \
-| |* 首尾帧生视频  |* 视频格式: mp4, mov  |* 最大并发: | \
-| |* 首帧生视频  | |   * 企业用户: 10 | \
-| |* 文生视频  | |   * 个人用户: 3 | \
+|[doubao-seedance-2-5-260628](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5) |全模态参考生视频 |分辨率: |非 4K 分辨率： | \
+| |   - 参考生视频 |   - 480p（8bit 位深） |最大 RPM: | \
+| | |   - 720p（8bit 位深） | | \
+| | |   - 1080p（10bit 位深） | | \
+| | |   - 4K（10bit 位深） | | \
+| |   - 编辑视频 |帧率: 24 fps |   - 企业用户: 600 | \
+| |   - 延长视频 |时长: 4~30 秒 |   - 个人用户: 180 | \
+| |首尾帧生视频 |视频格式: mp4, mov |最大并发: | \
+| |首帧生视频 | |   - 企业用户: 10 | \
+| |文生视频 | |   - 个人用户: 3 | \
 | | | | | \
 | | | |4K 分辨率： | \
-| | | |* 最大 RPM | \
-| | | |   * 企业用户：15 | \
-| | | |   * 个人用户：15 | \
-| | | |* 最大并发 | \
-| | | |   * 企业用户：1 | \
-| | | |   * 个人用户：1 |
-|[doubao-seedance-2-5-flash-261115](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash) |* 全模态参考生视频  |* 分辨率:  |* 最大 RPM: | \
-| |   * 参考生视频  |   * 480p（8bit 位深）  |   * 企业用户: 600 | \
-| |   * 编辑视频  |   * 720p（8bit 位深） | | \
-| |   * 延长视频  |* 帧率: 24 fps  |   * 个人用户: 180 | \
-| |* 首尾帧生视频  |* 时长: 4~30 秒  |* 最大并发: | \
-| |* 首帧生视频  |* 视频格式: mp4, mov  |   * 企业用户: 10 | \
-| | | |   * 个人用户: 3 | \
-| |* 文生视频  | | |
-|[doubao-seedance-2-0-260128](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |* 全模态参考生视频  |* 分辨率:  |非 4K 分辨率：  | \
-| |   * 参考生视频  |   * 480p（8bit 位深） |* 最大 RPM: | \
-| | |   * 720p（8bit 位深） | | \
-| | |   * 1080p（8bit 位深） | | \
-| | |   * 4K（10bit 位深） | | \
-| |   * 编辑视频  |* 帧率: 24 fps  |   * 企业用户: 600 | \
-| |   * 延长视频  |* 时长: 4~15 秒  |   * 个人用户: 180 | \
-| |* 首尾帧生视频  |* 视频格式: mp4  |* 最大并发: | \
-| |* 首帧生视频  | |   * 企业用户: 10 | \
-| |* 文生视频  | |   * 个人用户: 3 | \
+| | | |最大 RPM | \
+| | | |   - 企业用户：15 | \
+| | | |   - 个人用户：15 | \
+| | | |最大并发 | \
+| | | |   - 企业用户：1 | \
+| | | |   - 个人用户：1 |
+|[doubao-seedance-2-5-flash-261115](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash) |全模态参考生视频 |分辨率: |最大 RPM: | \
+| |   - 参考生视频 |   - 480p（8bit 位深） |   - 企业用户: 600 | \
+| |   - 编辑视频 |   - 720p（8bit 位深） | | \
+| |   - 延长视频 |帧率: 24 fps |   - 个人用户: 180 | \
+| |首尾帧生视频 |时长: 4~30 秒 |最大并发: | \
+| |首帧生视频 |视频格式: mp4, mov |   - 企业用户: 10 | \
+| | | |   - 个人用户: 3 | \
+| |文生视频 | | |
+|[doubao-seedance-2-0-260128](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |全模态参考生视频 |分辨率: |非 4K 分辨率： | \
+| |   - 参考生视频 |   - 480p（8bit 位深） |最大 RPM: | \
+| | |   - 720p（8bit 位深） | | \
+| | |   - 1080p（8bit 位深） | | \
+| | |   - 4K（10bit 位深） | | \
+| |   - 编辑视频 |帧率: 24 fps |   - 企业用户: 600 | \
+| |   - 延长视频 |时长: 4~15 秒 |   - 个人用户: 180 | \
+| |首尾帧生视频 |视频格式: mp4 |最大并发: | \
+| |首帧生视频 | |   - 企业用户: 10 | \
+| |文生视频 | |   - 个人用户: 3 | \
 | | | | | \
 | | | |4K 分辨率： | \
-| | | |* 最大 RPM | \
-| | | |   * 企业用户：15 | \
-| | | |   * 个人用户：15 | \
-| | | |* 最大并发 | \
-| | | |   * 企业用户：1 | \
-| | | |   * 个人用户：1 |
-|[doubao-seedance-2-0-fast-260128](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast) |* 全模态参考生视频  |* 分辨率:  |* 最大 RPM: | \
-| |   * 参考生视频  |   * 480p（8bit 位深）  |   * 企业用户: 600 | \
-| | |   * 720p（8bit 位深） | | \
-| |   * 编辑视频  |* 帧率: 24 fps  |   * 个人用户: 180 | \
-| |   * 延长视频  |* 时长: 4~15 秒  |* 最大并发: | \
-| |* 首尾帧生视频  |* 视频格式: mp4  |   * 企业用户: 10 | \
-| |* 首帧生视频  | |   * 个人用户: 3 | \
-| |* 文生视频  | | |
-|[doubao-seedance-2-0-mini-260615](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini) |* 全模态参考生视频  |* 分辨率:  |* 最大 RPM: | \
-| |   * 参考生视频  |   * 480p（8bit 位深）  |   * 企业用户: 600 | \
-| | |   * 720p（8bit 位深） | | \
-| |   * 编辑视频  |* 帧率: 24 fps  |   * 个人用户: 180 | \
-| |   * 延长视频  |* 时长: 4~15 秒  |* 最大并发: | \
-| |* 首尾帧生视频  |* 视频格式: mp4  |   * 企业用户: 10 | \
-| |* 首帧生视频  | |   * 个人用户: 3 | \
-| |* 文生视频  | | |
+| | | |最大 RPM | \
+| | | |   - 企业用户：15 | \
+| | | |   - 个人用户：15 | \
+| | | |最大并发 | \
+| | | |   - 企业用户：1 | \
+| | | |   - 个人用户：1 |
+|[doubao-seedance-2-0-fast-260128](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast) |全模态参考生视频 |分辨率: |最大 RPM: | \
+| |   - 参考生视频 |   - 480p（8bit 位深） |   - 企业用户: 600 | \
+| | |   - 720p（8bit 位深） | | \
+| |   - 编辑视频 |帧率: 24 fps |   - 个人用户: 180 | \
+| |   - 延长视频 |时长: 4~15 秒 |最大并发: | \
+| |首尾帧生视频 |视频格式: mp4 |   - 企业用户: 10 | \
+| |首帧生视频 | |   - 个人用户: 3 | \
+| |文生视频 | | |
+|[doubao-seedance-2-0-mini-260615](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini) |全模态参考生视频 |分辨率: |最大 RPM: | \
+| |   - 参考生视频 |   - 480p（8bit 位深） |   - 企业用户: 600 | \
+| | |   - 720p（8bit 位深） | | \
+| |   - 编辑视频 |帧率: 24 fps |   - 个人用户: 180 | \
+| |   - 延长视频 |时长: 4~15 秒 |最大并发: | \
+| |首尾帧生视频 |视频格式: mp4 |   - 企业用户: 10 | \
+| |首帧生视频 | |   - 个人用户: 3 | \
+| |文生视频 | | |
 
 <span id="image-generation"></span>
 ## 图片生成能力
@@ -834,44 +834,44 @@ low/medium/high/minimal
 |[doubao-seedream-5-5-261028](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) |**交互编辑** |最大 IPM：50 | \
 | | |<Tip title="限流调整说明"> | \
 | | |（以下时间采用 UTC+8 时区） | \
-| | |* **2026 年 11 月 30 日 21:00 起开通该模型的账户**，默认限流为 50 IPM。 | \
-| | |* **此前已开通该模型的账户**，2026 年 12 月 4 日（含）前维持原有限流；2026 年 12 月 5 日起限流统一调整为 50 IPM。 | \
+| | |**2026 年 11 月 30 日 21:00 起开通该模型的账户**，默认限流为 50 IPM。 | \
+| | |**此前已开通该模型的账户**，2026 年 12 月 4 日（含）前维持原有限流；2026 年 12 月 5 日起限流统一调整为 50 IPM。 | \
 | | |</Tip> | \
-| |* 支持多轮连续编辑，保持未编辑区域的像素一致性 | | \
-| |* 支持通过坐标、框选、箭头等方式定位并精准编辑局部区域 | | \
+| |支持多轮连续编辑，保持未编辑区域的像素一致性 | | \
+| |支持通过坐标、框选、箭头等方式定位并精准编辑局部区域 | | \
 | | | | \
 | |**原生 RGBA 图片生成** | | \
-| |* 直接生成透明或半透明图片，精细呈现轮廓边缘 | | \
+| |直接生成透明或半透明图片，精细呈现轮廓边缘 | | \
 | | | | \
 | |**图层拆分** | | \
-| |* 1 张底图 + 最多 99 个图层（支持富文本 OCR） | | \
+| |1 张底图 + 最多 99 个图层（支持富文本 OCR） | | \
 | | | | \
 | |**单图生成** | | \
-| |* 文生图、单图生图、多参考图生图 | | \
+| |文生图、单图生图、多参考图生图 | | \
 | | | |
 |[doubao-seedream-5-0-pro-260628](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |**交互编辑** |最大 IPM：500 | \
-| |* 支持通过坐标、框选、箭头等方式定位并精准编辑局部区域 | | \
+| |支持通过坐标、框选、箭头等方式定位并精准编辑局部区域 | | \
 | | | | \
 | |**图层拆分** | | \
-| |* 1 张底图 + 最多 16 个图层 | | \
+| |1 张底图 + 最多 16 个图层 | | \
 | | | | \
 | |**单图生成** | | \
-| |* 文生图、单图生图、多参考图生图 | | \
+| |文生图、单图生图、多参考图生图 | | \
 | | | |
 |[doubao-seedream-5-0-flash-260915](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |**交互编辑** |最大 IPM：500 | \
-| |* 支持通过坐标、框选、箭头等方式定位并精准编辑局部区域 | | \
+| |支持通过坐标、框选、箭头等方式定位并精准编辑局部区域 | | \
 | | | | \
 | |**图层拆分** | | \
-| |* 1 张底图 + 最多 16 个图层 | | \
+| |1 张底图 + 最多 16 个图层 | | \
 | | | | \
 | |**单图生成** | | \
-| |* 文生图、单图生图、多参考图生图 | | \
+| |文生图、单图生图、多参考图生图 | | \
 | | | |
 |[doubao-seedream-4-0-260415](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-4-0) |**组图生成** |最大 IPM：500 | \
-|（同时支持：doubao-seedream-4-0-20260415） |* 文生组图、单图生组图、多参考图生组图 | | \
+|（同时支持：doubao-seedream-4-0-20260415） |文生组图、单图生组图、多参考图生组图 | | \
 | | | | \
 | |**单图生成** | | \
-| |* 文生图、单图生图、多参考图生图 | | \
+| |文生图、单图生图、多参考图生图 | | \
 | | | |
 
 <span id="world-models"></span>
@@ -886,13 +886,13 @@ low/medium/high/minimal
 |模型 ID (Model ID) |能力支持 |输出规格 |限流 |
 |---|---|---|---|
 |[doubao-seed-world-1-0-preview-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-world-1-0-preview) |**创建世界**：输入文本、一张首帧图，或同时提供两者。 |**交互时**：输出实时视频流，单次交互最长 60 秒。 |**创建世界** | \
-| |**实时交互** |**交互结束后** |* 最大 RPM：3 | \
-| |* 键鼠操作：用键盘移动，用鼠标调整视角。 |* 录制视频：mp4 格式，720p，16:9，24 fps。 |* 最大并发数：1 | \
-| |* 文本指令：描述想要的场景变化。 |* 交互事件记录：jsonl 格式。 |**创建会话** | \
-| |* 拖拽控制：绘制角色或物体的运动轨迹。 | |* 最大 RPM：2 | \
-| |* 系统建议：选择一项建议继续互动。 | |* 最大并发数：1 | \
+| |**实时交互** |**交互结束后** |最大 RPM：3 | \
+| |键鼠操作：用键盘移动，用鼠标调整视角。 |录制视频：mp4 格式，720p，16:9，24 fps。 |最大并发数：1 | \
+| |文本指令：描述想要的场景变化。 |交互事件记录：jsonl 格式。 |**创建会话** | \
+| |拖拽控制：绘制角色或物体的运动轨迹。 | |最大 RPM：2 | \
+| |系统建议：选择一项建议继续互动。 | |最大并发数：1 | \
 | | | |**实时交互** | \
-| | | |* 最大并发数：1（按活跃会话数计） |
+| | | |最大并发数：1（按活跃会话数计） |
 
 <span id="audio-generation"></span>
 ## 音频生成能力
@@ -901,10 +901,10 @@ low/medium/high/minimal
 
 |模型 ID (Model ID) |**能力支持** |**输出规格** | 限流 |
 |---|---|---|---|
-|[doubao-seed-audio-1-5-261128](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-audio-1-5) |* 文生音频 |* 音频时长：≤ 6 min |* 最大 RPM：120 | \
-| |* 多模态参考生音频 |* （可选）视频时长：≤ 6 min |* 最大并发：5 | \
-| |* 音频分轨 |* 音频文件格式：wav，mp3 | | \
-| |* 视频翻配 |* 字幕文件格式：srt，jsonl | |
+|[doubao-seed-audio-1-5-261128](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-audio-1-5) |文生音频 |音频时长：≤ 6 min |最大 RPM：120 | \
+| |多模态参考生音频 |（可选）视频时长：≤ 6 min |最大并发：5 | \
+| |音频分轨 |音频文件格式：wav，mp3 | | \
+| |视频翻配 |字幕文件格式：srt，jsonl | |
 
 <span id="3d-generation"></span>
 ## 3D 生成能力
@@ -915,30 +915,30 @@ low/medium/high/minimal
 |---|---|---|---|
 |[doubao-seed3d-2-0-260328](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed3d-2-0) |图生3D |产物面数 |最大 RPM: 300 | \
 | | | |最大并发: 5 | \
-| |* 生成带纹理和 PBR 材质的3D 文件 |* 100000 | | \
-| | |* 500000 | | \
-| | |* 1000000 | | \
+| |生成带纹理和 PBR 材质的3D 文件 |100000 | | \
+| | |500000 | | \
+| | |1000000 | | \
 | | | | | \
 | | |产物格式 | | \
-| | |* glb, obj, usd, usdz | | \
+| | |glb, obj, usd, usdz | | \
 | | | | |
 |[hyper3d-gen2-260112](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=hyper3d-gen2) |文生3D、图生3D |产物面数 |最大 RPM: 60 | \
 | | | |最大并发: 3 | \
-| |* 白模 |* 三角面模型：[500, 1,000,000] | | \
-| |* 带纹理模型 |* 四边面模型：[1,000, 200,000] | | \
-| |* PBR 材质模型 | | | \
-| |* 带纹理 + PBR 材质模型 |产物格式 | | \
-| | |* glb, obj, stl, fbx, usdz | | \
+| |白模 |三角面模型：[500, 1,000,000] | | \
+| |带纹理模型 |四边面模型：[1,000, 200,000] | | \
+| |PBR 材质模型 | | | \
+| |带纹理 + PBR 材质模型 |产物格式 | | \
+| | |glb, obj, stl, fbx, usdz | | \
 | | | | |
 |[hitem3d-2-0-251223](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=hitem3d-2-0) |图生3D |产物面数 |最大 RPM: 600 | \
 | | | |最大并发: 30 | \
-| |* 标准白模 |* [100000, 2000000] | | \
-| |* 标准纹理模型 | | | \
-| |* 高精白模 |产物格式 | | \
-| |* 高精纹理模型 |* glb, obj, stl, fbx, usdz | | \
+| |标准白模 |[100000, 2000000] | | \
+| |标准纹理模型 | | | \
+| |高精白模 |产物格式 | | \
+| |高精纹理模型 |glb, obj, stl, fbx, usdz | | \
 | | | | | \
 | | |产物分辨率 | | \
-| | |* 1536、1536 pro | | \
+| | |1536、1536 pro | | \
 | | | | |
 
 <span id="embedding"></span>

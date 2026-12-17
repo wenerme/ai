@@ -2,7 +2,7 @@
 title: "Vercel AI Gateway: Models, Routing, and Observability"
 description: A hosted AI gateway for any cloud or language. Centralize credentials, request logs, cost tracking, budgets, prompt caching, and provider failover.
 url: "https://vercel.com/docs/ai-gateway"
-last_updated: 2026-11-25
+last_updated: 2026-12-16
 related:
   - /docs/ai-gateway/modalities
   - /docs/ai-gateway/inputs-and-tools

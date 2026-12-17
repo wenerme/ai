@@ -8,6 +8,14 @@ agent:
 
 # Changelog
 
+**December 16, 2026**
+
+## Post-training: Qwen4 35B A3B
+
+`Qwen/Qwen4-35B-A3B` is available for [post-training](https://docs.together.ai/docs/post-training/overview.md): low-rank adapter (LoRA) training on `B200-SXM`, 262,144-token training and generator contexts, rank up to 64, and up to three adapter sessions per resource. It trains and samples on text only. The [cookbook](https://docs.together.ai/docs/post-training/cookbook.md) renders it with `Qwen4Codec`, which accepts `thinking_effort` values of `low`, `high` (the default), and `xhigh`.
+
+See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
+
 **December 15, 2026**
 
 ## New serverless models

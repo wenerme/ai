@@ -40,8 +40,10 @@ To view the security dashboard for a project, a group, or an organization, you m
 - [Advanced vulnerability management](../vulnerability_report/_index.md#advanced-vulnerability-management) with [Advanced search](../../search/advanced_search.md) enabled.
 
 > [!note]
-> The security dashboards show results of scans from the most recently completed pipeline on the
-> [default branch](../../project/repository/branches/default.md). Dashboards are updated with the results of completed pipelines run on the default branch. They do not include vulnerabilities discovered in pipelines from other un-merged branches.
+> The security dashboards show data from the vulnerability records of the
+> [default branch](../../project/repository/branches/default.md). These records are updated when a
+> pipeline on the default branch completes. The dashboards do not include findings from pipelines
+> on other branches.
 
 ### Viewing the security dashboard
 
@@ -78,6 +80,23 @@ To view the organization security dashboard:
 
 1. In the top bar, select **Search or go to** and find your organization.
 1. In the left sidebar, select **Secure** > **Security dashboard**.
+
+### Security dashboard and vulnerability report
+
+The security dashboard and the [vulnerability report](../vulnerability_report/_index.md) use the
+same vulnerability records from the default branch:
+
+- The security dashboard shows aggregated data, like counts and trends.
+- The vulnerability report lists each vulnerability record.
+
+A vulnerability record stays until it is [archived](../vulnerability_archival/_index.md),
+even when the latest scan no longer detects it. Most dashboard charts, and the vulnerability report by default, show only vulnerabilities
+that are still detected. To find records that are no longer detected, in the vulnerability report,
+use the  filter.
+
+A vulnerability you fixed in a branch still appears until you merge the fix and a pipeline on the
+default branch completes. To see the results of a single pipeline, use the
+[pipeline security report](../detect/security_scanning_results.md#pipeline-security-report).
 
 ### Project security dashboard
 

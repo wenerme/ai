@@ -114,10 +114,7 @@ To view the active pipeline schedules that you own across all your projects:
 ## Pipeline schedule variable limits
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_pipeline_schedule_variable_limits`. Enabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/640715) in GitLab 19.8. Feature flag `ci_pipeline_schedule_variable_limits` removed.
 
 Pipeline schedule variables have
 [limits](../../administration/cicd/limits.md#limit-pipeline-schedule-variables).
