@@ -1,21 +1,14 @@
 # Video Generation Models
 
-> Last verified: 2026-07-16. This is a manual snapshot. Video APIs and weights have model-specific duration, resolution, audio, editing, safety, pricing, and license constraints.
+> Last verified: 2026-07-16 (full page). Dated sections have been checked separately. Video APIs and weights have model-specific duration, resolution, audio, editing, safety, pricing, and license constraints.
 
 ## Hosted APIs
 
-### OpenAI Sora 2
+### OpenAI Sora 2 (Retired)
 
-The OpenAI Videos API and all listed Sora 2 IDs are deprecated and scheduled to shut down on **2026-09-24**.
+Checked 2026-12-18. OpenAI shut down the Videos API and Sora 2 models on **2026-09-24**. The retired IDs include `sora-2`, `sora-2-pro`, `sora-2-2025-12-08`, `sora-2-2025-10-06`, and `sora-2-pro-2025-10-06`. Remove these from active fallback routes. OpenAI lists no one-to-one replacement.
 
-| Exact API ID | Capability | Standard price |
-| --- | --- | ---: |
-| `sora-2`; snapshots `sora-2-2025-12-08`, `sora-2-2025-10-06` | Text or first-frame image input; video with synchronized audio; documented 8/16/20-second workflows | 720p $0.10/second |
-| `sora-2-pro`; snapshot `sora-2-pro-2025-10-06` | Higher-resolution generation, reference/character assets, extension and editing | 720p $0.30/s; 1024-class $0.50/s; 1080p $0.70/s |
-
-Do not adopt Sora 2 as a new long-term dependency without a migration plan.
-
-Official sources: <https://developers.openai.com/api/docs/guides/video-generation>, <https://developers.openai.com/api/docs/models/sora-2>, <https://developers.openai.com/api/docs/models/sora-2-pro>, <https://developers.openai.com/api/docs/deprecations>.
+Official sources: [Sora 2 model page](https://developers.openai.com/api/docs/models/sora-2), [shutdown notice](https://developers.openai.com/api/docs/deprecations#2026-03-24-sora-2-video-generation-models-and-videos-api).
 
 ### Google Veo And Gemini Omni
 
@@ -29,6 +22,33 @@ Official sources: <https://developers.openai.com/api/docs/guides/video-generatio
 Check the Veo page for exact aspect ratio, resolution, reference-image, duration, audio, and safety constraints. Preview IDs can change.
 
 Official sources: <https://ai.google.dev/gemini-api/docs/veo>, <https://ai.google.dev/gemini-api/docs/models/veo-3.1-generate-preview>, <https://ai.google.dev/gemini-api/docs/pricing>, <https://ai.google.dev/gemini-api/docs/deprecations>.
+
+### BytePlus ModelArk Seedance
+
+Checked 2026-12-18 for the Singapore region (`ap-southeast-1`). The direct API lists `dreamina-seedance-2-5-260628` and `dreamina-seedance-2-5-flash-261115` as available, with 4–30 second output and model-specific reference and resolution limits. Seedance 2.6 and 2.6 Flash have public model pages, but the API reference still says both online trials and API access are coming soon. Do not use the model page IDs as callable routes yet.
+
+Official sources: [Seedance 2.5 and Flash](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5), [video API and availability](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api), [ModelArk pricing](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing).
+
+### Alibaba Cloud Model Studio (Bailian)
+
+Checked 2026-12-18. HappyWan and Wan 3.0 are separate product lines with distinct model IDs. The official API examples use the Beijing region. Verify the model, endpoint, and credentials for your region before switching.
+
+| Exact model IDs | Routing and output constraints |
+| --- | --- |
+| `happywan`, `happywan-prime`, `happywan-prime-us` | HappyWan can generate up to 45 seconds and supports multimodal references. Use a workspace-specific endpoint, not the generic DashScope host. `happywan-prime` supports 4K and HDR; check availability and supported modes per ID. |
+| `wan3.0-video`, `wan3.0-video-prime` | Wan 3.0 supports up to 30 seconds; when a reference video is supplied, input plus output video must fit within that limit. Prime may run at standard speed under load, in which case `usage.served_model` identifies the standard billing tier. |
+
+Official sources: [HappyWan API](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference), [Wan 3.0 API](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference), [Model Studio pricing](https://help.aliyun.com/zh/model-studio/model-pricing).
+
+### Kling 4.5 Preview (Direct Overseas API)
+
+Checked 2026-12-18. The overseas Kling API launched `kling-4.5-preview` in beta on December 15. Text-to-video and image-to-video support 3–45 seconds at 480p or 1080p. Draft mode makes a 480p draft first, then uses its unexpired `draft_id` for a 1080p finish; those steps are billed separately. Use the direct API's model path and pricing, not the Comfy Router model ID or Comfy credits.
+
+Official sources: [Kling API updates](https://kling.ai/document-api/updates/api.md), [video pricing](https://kling.ai/document-api/pricing/base/video.md).
+
+### Together AI Serverless (Scheduled Removals)
+
+Checked 2026-12-18. Together lists December 18 as the removal date for video routes including `Wan-AI/wan2.7-t2v`, `Wan-AI/wan2.7-i2v`, `Wan-AI/wan2.7-r2v`, `Wan-AI/wan2.7-videoedit`, `ByteDance/Seedance-2.5`, `google/veo-3.1`, and `google/veo-3.1-lite`. The table also lists HappyHorse routes, which are not Bailian's HappyWan routes. Together does not give a cutoff time or list on-demand dedicated support for these video IDs. Check the [full removal list](https://docs.together.ai/docs/deprecations#scheduled-deprecations) for each active or fallback ID. The notice does not retire the corresponding direct provider APIs.
 
 ## Current Open Weights
 
