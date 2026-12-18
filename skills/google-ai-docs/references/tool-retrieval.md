@@ -992,6 +992,7 @@ Tool retrieval is supported on the following models:
 
 *   [`gemini-4-carbon`](/docs/models/gemini-4-carbon)
 *   [`gemini-4-neon`](/docs/models/gemini-4-neon)
+*   [`gemini-helium`](/docs/models/gemini-helium)
 *   [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)
 *   [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)
 *   [`gemini-3.6-flash`](/docs/models/gemini-3.6-flash)

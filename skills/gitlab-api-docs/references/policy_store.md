@@ -20,6 +20,7 @@ REST API to manage security policies stored in the policy store for organization
   - `policy_rego` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/616505) in GitLab 19.4.
   - `scope_dimensions` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/623359) in GitLab 19.4.
   - `violation_details` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.7.
+- `policy_id` path attribute [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644744) from an integer to a string in GitLab 19.8.
 - `lifecycle_state` filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253089) in GitLab 19.4.
 - List policy endpoints [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277753) in GitLab 19.7 to paginate with the `page_token` parameter and the `x-next-page-token` response header instead of the `page` parameter, and to reject a `per_page` value outside the allowed range.
 - Create and update policy endpoints:
@@ -525,7 +526,7 @@ Supported attributes:
 | Attribute   | Type    | Required | Description |
 | ----------- | ------- | -------- | ----------- |
 | `id`        | integer | Yes      | ID of the organization. |
-| `policy_id` | integer | Yes      | ID of the policy. |
+| `policy_id` | string  | Yes      | ID of the policy. |
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the
 [policy attributes](#response-attributes).
@@ -666,7 +667,7 @@ Supported attributes:
 | Attribute         | Type    | Required | Description |
 | ----------------- | ------- | -------- | ----------- |
 | `id`              | integer | Yes      | ID of the organization. |
-| `policy_id`       | integer | Yes      | ID of the policy. |
+| `policy_id`       | string  | Yes      | ID of the policy. |
 | `actions`         | array   | No       | Actions the policy takes. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored actions, up to 5 entries. Each entry must serialize to at most 4096 bytes. |
 | `description`     | string  | No       | Description of the policy. Maximum 4096 characters. |
 | `lifecycle_state` | string  | No       | Either `active` or `disabled`. |
@@ -750,7 +751,7 @@ Supported attributes:
 | Attribute   | Type    | Required | Description |
 | ----------- | ------- | -------- | ----------- |
 | `id`        | integer | Yes      | ID of the organization. |
-| `policy_id` | integer | Yes      | ID of the policy. |
+| `policy_id` | string  | Yes      | ID of the policy. |
 
 If successful, returns [`204 No Content`](rest/troubleshooting.md#status-codes).
 On GitLab.com, the default organization returns `404 Not Found` for every policy. Each customer
@@ -855,7 +856,7 @@ Supported attributes:
 | Attribute   | Type              | Required | Description |
 | ----------- | ----------------- | -------- | ----------- |
 | `id`        | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
-| `policy_id` | integer           | Yes      | ID of the policy. |
+| `policy_id` | string            | Yes      | ID of the policy. |
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the
 [policy attributes](#response-attributes).
@@ -991,7 +992,7 @@ Supported attributes:
 | Attribute         | Type              | Required | Description |
 | ----------------- | ----------------- | -------- | ----------- |
 | `id`              | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
-| `policy_id`       | integer           | Yes      | ID of the policy. |
+| `policy_id`       | string            | Yes      | ID of the policy. |
 | `actions`         | array             | No       | Actions the policy takes. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored actions, up to 5 entries. Each entry must serialize to at most 4096 bytes. |
 | `description`     | string            | No       | Description of the policy. Maximum 4096 characters. |
 | `lifecycle_state` | string            | No       | Either `active` or `disabled`. |
@@ -1074,7 +1075,7 @@ Supported attributes:
 | Attribute   | Type              | Required | Description |
 | ----------- | ----------------- | -------- | ----------- |
 | `id`        | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
-| `policy_id` | integer           | Yes      | ID of the policy. |
+| `policy_id` | string            | Yes      | ID of the policy. |
 
 If successful, returns [`204 No Content`](rest/troubleshooting.md#status-codes).
 

@@ -11,6 +11,7 @@ Business logic scanning uses an AI agent, the Business Logic Security Analyzer (
 - [Available on GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262270) for instances that GitLab enables in GitLab 19.6.
 - [Available on GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269040) in GitLab 19.6.
 - [Enabled on GitLab.com and GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270207) in GitLab 19.6. Feature flags `bl_security_analyzer` and `agentic_analyzer_security_ingestion` enabled by default.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282109) in GitLab 19.8 so that GitLab Self-Managed and GitLab Dedicated no longer need GitLab to enable the instance.
 - Claude Fable 5.2 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8189) as a supported model on December 1, 2026.
 - Scan effort tiers [changed](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8602) on December 8, 2026. The previous `low` and `standard` file group limits now apply to `standard` and `high`, and no tier reviews 400 file groups.
 
@@ -79,7 +80,6 @@ Prerequisites:
     in the GitLab Duo settings of the top-level group.
 - On GitLab Self-Managed and GitLab Dedicated:
   - Experiment and beta features turned on for the instance.
-  - GitLab must turn on business logic scanning for your instance. Contact your account team.
 - On GitLab Dedicated, scans run on GitLab-hosted runners. You do not configure a runner.
 - On GitLab Self-Managed:
   - GitLab Duo Agent Platform turned on for the instance.

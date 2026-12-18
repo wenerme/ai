@@ -108,7 +108,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Tell me a short story about a time-traveling lighthouse."
 )
 
@@ -123,7 +123,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI();
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Tell me a short story about a time-traveling lighthouse.",
 });
 
@@ -149,7 +149,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Tell me a short story about a time-traveling lighthouse."))
         .build();
 
@@ -191,7 +191,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse.")),
         }),
     })
@@ -220,7 +220,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Tell me a short story about a time-traveling lighthouse."),
 });
 
@@ -234,7 +234,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Tell me a short story about a time-traveling lighthouse."
   }'
 ```
@@ -261,13 +261,13 @@ client = genai.Client()
 
 # 1. First turn
 turn1 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hi, my name is Phil."
 )
 
 # 2. Second turn (chained using previous_interaction_id)
 turn2 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What is my name?",
     previous_interaction_id=turn1.id
 )
@@ -284,13 +284,13 @@ const client = new GoogleGenAI();
 
 // 1. First turn
 const turn1 = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Hi, my name is Phil.",
 });
 
 // 2. Second turn (chained using previous_interaction_id)
 const turn2 = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "What is my name?",
   previous_interaction_id: turn1.id,
 });
@@ -322,7 +322,7 @@ Interaction turn1 =
         .create(
             CreateInteractionRequestBody.of(
                 CreateModelInteraction.builder()
-                    .model(Model.of("gemini-4-hydrogen"))
+                    .model(Model.of("gemini-helium"))
                     .input(InteractionsInput.of("Hi, my name is Phil."))
                     .build()))
         .interaction()
@@ -335,7 +335,7 @@ Interaction turn2 =
         .create(
             CreateInteractionRequestBody.of(
                 CreateModelInteraction.builder()
-                    .model(Model.of("gemini-4-hydrogen"))
+                    .model(Model.of("gemini-helium"))
                     .input(InteractionsInput.of("What is my name?"))
                     .previousInteractionId(turn1.id().get())
                     .build()))
@@ -378,7 +378,7 @@ func main() {
     // 1. First turn
     turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput("Hi, my name is Phil.")),
         }),
     })
@@ -389,7 +389,7 @@ func main() {
     // 2. Second turn (chained using PreviousInteractionID)
     turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:                 interactions.Model("gemini-4-hydrogen"),
+            Model:                 interactions.Model("gemini-helium"),
             Input:                 genai.Ptr(interactions.NewInteractionsInput("What is my name?")),
             PreviousInteractionID: turn1.Interaction.ID,
         }),
@@ -420,14 +420,14 @@ var client = new Client();
 // 1. First turn
 var turn1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Hi, my name is Phil."),
 })).Interaction!;
 
 // 2. Second turn (chained using PreviousInteractionId)
 var turn2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What is my name?"),
     PreviousInteractionId = turn1.Id,
 })).Interaction!;
@@ -443,7 +443,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is my name?",
     "previous_interaction_id": "PREVIOUS_INTERACTION_ID"
   }'
@@ -520,7 +520,9 @@ guide](/docs/logs-datasets) for more.
     specialized agent, like the Deep Research agent, for initial data
     collection, and then use a standard Gemini model for follow-up tasks such as
     summarizing or reformatting, linking these steps with the
-    `previous_interaction_id`.
+    `previous_interaction_id`. See [Pair models in multi-step
+    workflows](/docs/choosing-a-model#pair-models) for modality compatibility
+    when switching models across turns.
 
 ## Supported models & agents {#supported-models-agents}
 
@@ -528,6 +530,7 @@ guide](/docs/logs-datasets) for more.
 | :--- | :--- | :--- |
 | Gemini 4 Carbon | Model | `gemini-4-carbon` |
 | Gemini 4 Neon | Model | `gemini-4-neon` |
+| Gemini Helium | Model | `gemini-helium` |
 | Gemini 4 Hydrogen | Model | `gemini-4-hydrogen` |
 | Gemini 3.8 Flash | Model | `gemini-3.8-flash` |
 | Gemini 3.6 Flash | Model | `gemini-3.6-flash` |
@@ -574,25 +577,9 @@ page.
 
 ## Limitations {#limitations}
 
-*   **Remote MCP**: Gemini 3 does not support remote MCP, this is coming soon.
-*   **Multi-turn model compatibility**: When mixing different models in a
-    conversation (either stateful or stateless), subsequent models must support
-    the output modalities of the previous models as input. For example, if you
-    generate an image using `gemini-nano-banana-3`, you cannot continue that
-    conversation with a model that doesn't accept image inputs (such as a
-    text-only model or a music-generation model like Lyria).
-
-The following features are supported by the
-[`generateContent`](/docs/text-generation?generate-content=true) API but are **not
-yet available** in the Interactions API:
-
-*   **[Batch API](/docs/batch-api)**
-*   **[Automatic function calling
-    (Python)](/docs/function-calling?example=meeting&generate-content=true#automatic_function_calling_python_only)**
-    *   **[Explicit caching](/docs/caching)**: Note that server-side implicit
-        caching is available in the Interactions API via
-        `previous_interaction_id`.
-
+The Interactions API does not yet support batch requests. Use the [Batch
+API](/docs/batch-api) with the
+[`generateContent`](/docs/text-generation?generate-content=true) API instead.
 
 ## Feedback {#feedback}
 

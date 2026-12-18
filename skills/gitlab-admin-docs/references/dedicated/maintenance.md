@@ -11,8 +11,9 @@ reliability, and optimal performance during scheduled weekly windows.
 ## Maintenance windows
 
 Maintenance is performed during scheduled weekly windows outside standard working hours.
-You choose your maintenance window during onboarding, and it cannot be changed after
+You choose your maintenance window during onboarding, and you cannot change the window after
 your instance is created.
+The EU Option 2 and EU Option 3 windows are not available during onboarding.
 
 ### Maintenance window schedule
 
@@ -20,12 +21,14 @@ your instance is created.
 
 The following maintenance windows are listed in chronological order:
 
-| Region                          | Day           | Time (UTC)        |
-| ------------------------------- | ------------- | ----------------- |
-| Europe, Middle East, and Africa | Tuesday       | 1:00 AM-5:00 AM   |
-| Americas (Option 1)             | Tuesday       | 7:00 AM-11:00 AM  |
-| Asia Pacific                    | Wednesday     | 1:00 PM-5:00 PM   |
-| Americas (Option 2)             | Sunday-Monday | 9:00 PM-1:00 AM   |
+| Window name   | Day           | Time (UTC)       |
+| ------------- | ------------- | ---------------- |
+| EU            | Tuesday       | 1:00 AM-5:00 AM  |
+| AMER Option 1 | Tuesday       | 7:00 AM-11:00 AM |
+| EU Option 2   | Wednesday     | 1:00 AM-5:00 AM  |
+| APAC          | Wednesday     | 1:00 PM-5:00 PM  |
+| EU Option 3   | Thursday      | 1:00 AM-5:00 AM  |
+| AMER Option 2 | Sunday-Monday | 9:00 PM-1:00 AM  |
 
 To view your assigned maintenance window, go to [Switchboard](tenant_overview.md).
 

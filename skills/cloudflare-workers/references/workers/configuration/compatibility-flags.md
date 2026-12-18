@@ -178,6 +178,24 @@ assert.deepEqual({ a: 1 }, { a: "1" }); // passes with the flag, throws without 
 
 To keep the strict behavior after the compatibility date, set the `no_node_assert_loose_equality` flag.
 
+### WebSocket send() converts strings to USVString
+
+| **Default as of** | 2027-01-26 |
+| --- | --- |
+| **Flag to enable** | `websocket_send_usv_string` |
+| **Flag to disable** | `websocket_send_legacy_string` |
+
+When `websocket_send_usv_string` is enabled, `WebSocket.send()` converts a string message to a USVString, as the [WHATWG WebSockets Standard ↗︎](https://websockets.spec.whatwg.org/#dom-websocket-send) requires. Each unpaired surrogate in the string is sent as U+FFFD (the replacement character).
+
+Without the flag, an unpaired surrogate is sent as its raw WTF-8 bytes. That makes the text frame invalid UTF-8, and a compliant peer closes the connection.
+
+```js
+// Sent as "a�b" with the flag, which the peer accepts.
+ws.send("a\uD800b");
+```
+
+This flag is also implied by `pedantic_wpt` from the same date.
+
 ### Encode `node:zlib` string input as UTF-8
 
 | **Default as of** | 2027-01-19 |

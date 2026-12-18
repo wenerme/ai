@@ -77,6 +77,7 @@ Features available on the Free tier require the purchase of [GitLab Credits](../
 | [Resolve merge conflicts](../project/merge_requests/conflicts.md#resolve-conflicts-with-gitlab-duo)  Autonomously analyze merge conflicts, edit conflicting files, and push a resolution commit. | No | Yes | Yes |
 | [Recommend Reviewers Flow](../project/merge_requests/reviews/automatic_reviewer_assignment.md#recommend-reviewers-flow)  Recommend the reviewers best suited to review a merge request. | No | Yes | Yes |
 | [Flow Creator Agent](agents/foundational_agents/flow_creator.md)  Create custom flows for the AI Catalog. | No | Yes  | Yes |
+| [Onboarding Agent](agents/foundational_agents/onboarding_guide.md)  Get personalized, tier-aware guidance for setting up and adopting GitLab.[^onboarding-agent-availability] | No | Yes | Yes |
 | [Resolve review discussions](../project/merge_requests/duo_in_merge_requests.md#resolve-a-discussion-with-gitlab-duo)  Autonomously analyze a review discussion, push the requested changes, and resolve the thread. | No | Yes | Yes |
 | [GitLab for Slack app](../project/integrations/gitlab_slack_application.md#gitlab-duo)  Interact with GitLab Duo from Slack. | No | Yes | Yes |
 | [SAST False Positive Detection Flow](../application_security/vulnerabilities/false_positive_detection.md)  Automatically identify and filter out false positives in SAST security scans. | No | No  | Yes |
@@ -86,6 +87,7 @@ Features available on the Free tier require the purchase of [GitLab Credits](../
 | [MCP server](../model_context_protocol/mcp_server.md)  Securely connect AI tools and applications to your GitLab instance. | Yes | Yes | Yes |
 
 [^mcp-clients-consume]: MCP clients do not consume credits directly. However, any Agent Platform usage, such as model requests made through an MCP client, might consume credits.
+[^onboarding-agent-availability]: The Onboarding Agent is in [limited availability](../../policy/development_stages_support.md#limited-availability) on GitLab.com only.
 
 ## Beta and experimental features that consume credits
 
@@ -116,4 +118,5 @@ but you require credits in your monthly commitment pool to access them.
 | [External MCP servers](../gitlab_duo/model_context_protocol/ai_catalog_mcp_servers.md)  Connect custom agents to external data sources and third-party services using MCP servers. | No | Yes | Yes |
 | [Generate Workplan Flow](../work_items/workplan.md)  Draft a workplan for a work item and add it to the Implementation widget. | No | Yes | Yes |
 | [Agentic Breaking Change Resolution Flow](../application_security/dependency_scanning/agentic-breaking-change-resolution.md)  Analyze pipeline failures on dependency bump merge requests and create code fixes to resolve breaking changes introduced by the dependency update. | No | No | Yes |
+| [Skill Analyzer](../ai-governance/governance-dashboard.md#most-vulnerable-skills)  Find malicious and risky AI agent skills in your groups and projects. | No | No | Yes |
 | [Support Assistant](agents/foundational_agents/support_assistant.md)  Diagnose and resolve GitLab product problems. | No | Yes | Yes |

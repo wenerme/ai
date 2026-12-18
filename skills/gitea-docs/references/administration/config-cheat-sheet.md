@@ -938,6 +938,11 @@ Default templates for project board view:
 - `PROJECT_BOARD_BASIC_KANBAN_TYPE`: **To Do, In Progress, Done**
 - `PROJECT_BOARD_BUG_TRIAGE_TYPE`: **Needs Triage, High Priority, Low Priority, Closed**
 
+## WebSocket (`websocket`)
+
+- `PUBSUB_TYPE`: **memory**: Backend used to fan out websocket events. `memory` works for a single process, use `redis` when running multiple Gitea processes.
+- `PUBSUB_CONN_STR`: **_empty_**: Redis connection string, used when `PUBSUB_TYPE` is `redis`, e.g. `redis://127.0.0.1:6379/0`. When this is left empty, it falls back to the shared `[redis]` `CONN_STR`.
+
 ## Issue, pull-request and release attachments (`attachment`)
 
 ALLOWED_TYPES/MAX_SIZE/MAX_FILES in this section only affect issue and pull-request attachments, not release attachments.
@@ -1294,7 +1299,7 @@ Deletes audit events older than the retention period. The task is only registere
 - `MAX_GIT_DIFF_LINES`: **1000**: Max number of lines allowed of a single file in diff view.
 - `MAX_GIT_DIFF_LINE_CHARACTERS`: **5000**: Max character count per line highlighted in diff view.
 - `MAX_GIT_DIFF_FILES`: **100**: Max number of files shown in diff view.
-- `COMMITS_RANGE_SIZE`: **50**: Set the default commits range size
+- `COMMITS_RANGE_SIZE`: **50**: Default number of commits per page and maximum value of ?limit= on the commits page
 - `BRANCHES_RANGE_SIZE`: **20**: Set the default branches range size
 - `GC_ARGS`: **_empty_**: Arguments for command `git gc`, e.g. `--aggressive --auto`. See more on http://git-scm.com/docs/git-gc/
 - `PULL_REQUEST_PUSH_MESSAGE`: **true**: Respond to pushes to a non-default branch with a URL for creating a Pull Request (if the repository has them enabled)

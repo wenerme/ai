@@ -308,8 +308,13 @@ After a user is removed or deactivated through SCIM, you can reactivate that use
 adding them to the SCIM identity provider.
 
 After the identity provider performs a sync based on its configured schedule,
-the user's SCIM identity is reactivated and their group memberships are restored.
+the user's SCIM identity is reactivated.
+The user is added back to the top-level group with the [default membership role](_index.md#configure-gitlab).
+If restricted access is enabled and no subscription seats are available, the user gets the Minimal Access role instead.
 Because the linked SAML identity is retained during deprovisioning, users can immediately sign in using SSO.
+
+Reactivation does not restore the user's earlier role, or their memberships in subgroups and projects.
+To assign roles and memberships automatically when users sign in, use [SAML Group Sync](group_sync.md).
 
 GitLab processes SCIM deprovisioning asynchronously.
 If you reactivate a user before the process completes, the reactivation request fails.

@@ -36,7 +36,7 @@ worker: {
 	name: "browser-binding-example",
 	entrypoint,
 	// Set this to today's date
-	compatibilityDate: "2026-12-15",
+	compatibilityDate: "2026-12-18",
 	compatibilityFlags: ["nodejs_compat"],
 	env: {
 		BROWSER: bindings.browser(),
@@ -54,7 +54,7 @@ Wrangler
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-12-15",
+  "compatibility_date": "2026-12-18",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -69,7 +69,7 @@ name = "browser-binding-example"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-18"
 compatibility_flags = ["nodejs_compat"]
 
 [browser]
@@ -94,11 +94,24 @@ binding = "BROWSER"
 
 ## Acquire and connect to a session
 
-`acquire()` returns session metadata. Use `connectSession()` to get a session-pinned Fetcher, then open a WebSocket upgrade and send Chrome DevTools Protocol (CDP) commands.
+`acquire()` returns session metadata. Use `connectSession()` to get a session-pinned Fetcher, then open a WebSocket upgrade and send Chrome DevTools Protocol (CDP) commands. The upgrade request can use any URL, because Browser Run routes it by session, not by hostname.
 
 *src/index.jsjs*
 
 ```js
+// Browser Run ignores the URL. The Fetcher is already tied to the session.
+async function openCdpSocket(webSocket) {
+	const response = await webSocket.fetch("http://host", {
+		headers: { Upgrade: "websocket" },
+	});
+	if (!response.webSocket) {
+		throw new Error("Browser Run did not return a WebSocket");
+	}
+
+	response.webSocket.accept();
+	return response.webSocket;
+}
+
 let nextCdpCommandId = 0;
 
 function sendCdpCommand(socket, method, params = {}) {
@@ -147,16 +160,7 @@ export default {
 	async fetch(request, env) {
 		const session = await env.BROWSER.acquire({ targets: true });
 		const connection = await env.BROWSER.connectSession(session.sessionId);
-		const response = await connection.webSocket.fetch(
-			"https://browser-binding.invalid",
-			{ headers: { Upgrade: "websocket" } },
-		);
-		if (!response.webSocket) {
-			throw new Error("Browser Run did not return a WebSocket");
-		}
-
-		const socket = response.webSocket;
-		socket.accept();
+		const socket = await openCdpSocket(connection.webSocket);
 
 		try {
 			await sendCdpCommand(socket, "Page.navigate", {
@@ -177,6 +181,19 @@ export default {
 ```ts
 interface Env {
 	BROWSER: BrowserRun;
+}
+
+// Browser Run ignores the URL. The Fetcher is already tied to the session.
+async function openCdpSocket(webSocket: Fetcher): Promise<WebSocket> {
+	const response = await webSocket.fetch("http://host", {
+		headers: { Upgrade: "websocket" },
+	});
+	if (!response.webSocket) {
+		throw new Error("Browser Run did not return a WebSocket");
+	}
+
+	response.webSocket.accept();
+	return response.webSocket;
 }
 
 type CdpResponse = {
@@ -237,16 +254,7 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const session = await env.BROWSER.acquire({ targets: true });
 		const connection = await env.BROWSER.connectSession(session.sessionId);
-		const response = await connection.webSocket.fetch(
-			"https://browser-binding.invalid",
-			{ headers: { Upgrade: "websocket" } },
-		);
-		if (!response.webSocket) {
-			throw new Error("Browser Run did not return a WebSocket");
-		}
-
-		const socket = response.webSocket;
-		socket.accept();
+		const socket = await openCdpSocket(connection.webSocket);
 
 		try {
 			await sendCdpCommand(socket, "Page.navigate", {
@@ -262,21 +270,12 @@ export default {
 };
 ```
 
-Use `launch()` when you do not need to separate acquisition from connection:
+Use `launch()` when you do not need to separate acquisition from connection. This example reuses `openCdpSocket()` and `sendCdpCommand()` from the previous example:
 
 ```js
 async function useLaunch(env) {
 	const session = await env.BROWSER.launch();
-	const response = await session.webSocket.fetch(
-		"https://browser-binding.invalid",
-		{ headers: { Upgrade: "websocket" } },
-	);
-	if (!response.webSocket) {
-		throw new Error("Browser Run did not return a WebSocket");
-	}
-
-	const socket = response.webSocket;
-	socket.accept();
+	const socket = await openCdpSocket(session.webSocket);
 
 	try {
 		return await sendCdpCommand(socket, "Browser.getVersion");
@@ -294,16 +293,7 @@ interface Env {
 
 async function useLaunch(env: Env): Promise<unknown> {
 	const session = await env.BROWSER.launch();
-	const response = await session.webSocket.fetch(
-		"https://browser-binding.invalid",
-		{ headers: { Upgrade: "websocket" } },
-	);
-	if (!response.webSocket) {
-		throw new Error("Browser Run did not return a WebSocket");
-	}
-
-	const socket = response.webSocket;
-	socket.accept();
+	const socket = await openCdpSocket(session.webSocket);
 
 	try {
 		return await sendCdpCommand(socket, "Browser.getVersion");
@@ -407,5 +397,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/#page","headline":"Browser binding API","description":"Acquire, connect to, inspect, and manage Browser Run sessions from a Cloudflare Worker with typed browser binding methods.","url":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/og.png?v=e9c335d27adebcf9","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/#page","headline":"Browser binding API","description":"Acquire, connect to, inspect, and manage Browser Run sessions from a Cloudflare Worker with typed browser binding methods.","url":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/og.png?v=e9c335d27adebcf9","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -91,7 +91,7 @@ with higher rate limits.
 | Usage tier | [Prepay](/docs/billing#prepay) qualification | [Postpay](/docs/billing#postpay) qualification | [Billing tier cap](/docs/billing#tier-spend-caps) |
 | :--- | :--- | :--- | :--- |
 | **Free** | [Active project](/docs/api-key#google-cloud-projects) or free trial; some projects need [verification](/docs/verification) | Same as Prepay | N/A |
-| **Tier 1** | [Set up billing](/docs/billing#setup-billing) and add at least $5 to your Prepay balance | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
+| **Tier 1** | [Set up billing](/docs/billing#setup-billing) and make the [minimum Prepay purchase](/docs/billing#buy-credits) (usually $5) | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
 | **Tier 2** | Add $100 total to your Prepay balance (no waiting period) | Paid $100 + 3 days from first successful payment | $2,000 |
 | **Tier 3** | Add $1,000 total to your Prepay balance (no waiting period) | Paid $1,000 + 30 days from first successful payment | $20,000 - $100,000+ |
 
@@ -1652,6 +1652,18 @@ Gemini 4 Neon
 <tr>
 <td>
 
+Gemini Helium
+
+</td>
+<td>
+
+3,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
 Gemini 4 Hydrogen
 
 </td>
@@ -1937,6 +1949,18 @@ Gemini 4 Neon
 <tr>
 <td>
 
+Gemini Helium
+
+</td>
+<td>
+
+400,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
 Gemini 4 Hydrogen
 
 </td>
@@ -2211,6 +2235,18 @@ Gemini 4 Carbon
 <td>
 
 Gemini 4 Neon
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini Helium
 
 </td>
 <td>

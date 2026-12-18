@@ -5,7 +5,7 @@ description: "Browse Mistral model IDs, capabilities, context windows, and prici
 
 # [Mistral logo]Mistral
 
-Access 25 Mistral models through Mastra's model router. Authentication is handled automatically using the `MISTRAL_API_KEY` environment variable.
+Access 27 Mistral models through Mastra's model router. Authentication is handled automatically using the `MISTRAL_API_KEY` environment variable.
 
 Learn more in the [Mistral documentation](https://docs.mistral.ai/getting-started/models/).
 
@@ -120,6 +120,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 262144,
     "inputCost": 0.15,
     "outputCost": 0.15
+  },
+  {
+    "model": "mistral/mistral-5-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.21,
+    "outputCost": 0.6
+  },
+  {
+    "model": "mistral/mistral-5-nano",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.105,
+    "outputCost": 0.3
   },
   {
     "model": "mistral/mistral-embed",

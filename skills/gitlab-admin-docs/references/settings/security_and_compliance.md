@@ -2,10 +2,12 @@
 
 Configure security and compliance administration settings, including which package repositories are synchronized.
 
-- Tier: Ultimate
+- Tier: Premium, Ultimate
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
 ## Dependency scanning
+
+- Tier: Ultimate
 
 ### SBOM Scan API limits
 
@@ -28,7 +30,12 @@ To configure different values for these limits:
 
 ### Choose package registry metadata to sync
 
-To choose the packages you want to synchronize with the GitLab Package Metadata Database (PMDB) for [license compliance](../../user/compliance/license_scanning_of_cyclonedx_files/_index.md) and [continuous vulnerability scanning](../../user/application_security/continuous_vulnerability_scanning/_index.md):
+Prerequisites:
+
+- Administrator access.
+- On GitLab Premium, the dependency firewall must be available.
+
+To choose the package registries to sync with the GitLab Package Metadata Database (PMDB) for [license compliance](../../user/compliance/license_scanning_of_cyclonedx_files/_index.md), [continuous vulnerability scanning](../../user/application_security/continuous_vulnerability_scanning/_index.md), and the [dependency firewall](../../user/application_security/dependency_firewall/_index.md):
 
 1. In the upper-right corner, select **Admin**.
 1. In the left sidebar, select **Settings** > **Security and compliance**.
@@ -48,6 +55,8 @@ GitLab instances sync data from the public buckets, perform schema validation,
 and then upsert the validated data into the GitLab database.
 
 ## Security scans
+
+- Tier: Ultimate
 
 Configure how GitLab stores and retains security scan data.
 

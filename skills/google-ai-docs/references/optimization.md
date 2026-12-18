@@ -84,7 +84,7 @@ conversation history.
 
 * **Implicit caching:** Enabled by default on Gemini 2.5 and newer models with
   no setup calls or storage fees. Matching prefixes of at least 4,096 tokens on
-  Gemini 4 (`gemini-4-carbon`, `gemini-4-neon`, and
+  Gemini 4 (`gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, and
   `gemini-4-hydrogen`) receive a 95% input discount. Gemini 3 (4,096-token
   minimum) and Gemini 2.5 (2,048-token minimum) receive a 90% discount. See
   [Prompt-prefix engineering for Gemini 4](/docs/caching#prompt-prefix-engineering)
@@ -105,14 +105,13 @@ conversation history.
 
 ## Reduce video input costs with agentic processing {#agentic-video-processing}
 
-For long-form video content (over 5–10 minutes) or targeted queries, agentic processing can reduce input token costs by
-up to 88% while improving response quality. By default, all models (including Gemini 4) use [static processing](/docs/video-understanding#agentic-video-understanding) to extract frames at 1 FPS. With agentic video understanding, the model inspects the video transcript first and dynamically loads visual segments at higher frame rates and resolutions only where needed. For
-short clips (under 5 minutes) or broad full-video summaries, keep the default static processing mode
-for a faster Time to First Token (TTFT) and lower token overhead. Agentic mode incurs internal reasoning (`total_thought_tokens`) and tool round-trips (`total_tool_use_tokens`) during timeline navigation.
+For long-form video content or targeted queries, agentic processing can reduce input token costs by
+up to 88% while improving response quality. [Gemini Helium](/docs/models/gemini-helium) defaults to [auto processing](/docs/video-understanding#agentic-video-understanding) (routing short clips statically and long videos agentically), while earlier models default to static processing (extracting frames at 1 FPS). With agentic video understanding, the model inspects the video transcript first and dynamically loads visual segments at higher frame rates and resolutions only where needed. For
+short clips or broad full-video summaries, static processing avoids the internal reasoning (`total_thought_tokens`) and tool round-trips (`total_tool_use_tokens`) of timeline navigation for a faster Time to First Token (TTFT) and lower token overhead.
 
-To use agentic processing with Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
-set `processing: "agentic"` (Interactions API) or
-`media_processing: "AGENTIC"` (GenerateContent API) on your video input. If the
+To use auto or agentic processing with Gemini 4 Carbon, Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
+set `processing: "auto"` or `"agentic"` (Interactions API) or
+`media_processing: "AUTO"` or `"AGENTIC"` (GenerateContent API) on your video input. If the
 model does not support agentic processing, it will return an error.
 
 For more information, see

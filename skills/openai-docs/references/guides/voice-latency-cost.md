@@ -13,6 +13,8 @@ GPT-Live separates the voice conversation from the backend that reasons and
 runs tools. Estimate these two costs separately: the voice session depends on
 duration, while backend costs depend on the models and tools you use.
 
+When a caller [stops sharing video](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video), the voice session stays open. Check [GPT-Live pricing](https://developers.openai.com/api/docs/pricing.md#live-session-duration) for the rates that apply to your model.
+
 ### Voice session costs
 
 GPT-Live voice sessions accrue charges per second at the [active and standby rates](https://developers.openai.com/api/docs/pricing.md#live-session-duration).
@@ -31,6 +33,8 @@ See [API pricing](https://developers.openai.com/api/docs/pricing.md) for backend
 With the default startup behavior, creating a WebRTC session with `POST /v1/live/sessions` bills 15 seconds of voice duration while the session initializes. That amount is credited against duration charges once the session starts running. Don't add another 15 seconds to the running session's duration when estimating its cost.
 
 For example, a 90-second active session already includes the 15 seconds billed at initialization. Account for session-creation charges when evaluating reconnects or applications that create sessions before the user is ready to speak.
+
+Preparing or refreshing an [Instant Connect ticket](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect) doesn't incur voice duration charges. With automatic startup or a direct `session.start` from your server, the same 15-second charge applies during initialization. If your server [sends `session.warm` first](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#start-an-instant-connect-session-from-your-server), the charge applies at `session.started`. In both cases, those 15 seconds count toward the session's duration.
 
 ### Backend costs
 
@@ -51,12 +55,14 @@ reliably the assistant completes the task.
 
 ### Estimate conversation costs
 
-Estimate voice cost by multiplying active minutes by the active rate and
+For a voice-only session, multiply active minutes by the active rate and
 standby minutes by the standby rate. For example, if a call spends 60 seconds
 active and 30 seconds on standby, add one minute at the active rate and half a
 minute at the standby rate. Add backend model and tool charges to get the total
 cost. If a task spans multiple sessions, include backend work performed between
 sessions.
+
+For `gpt-live-1.2`, add $0.02 for each minute the caller shares video. A two-minute active call with one minute of video costs $0.12 before backend model and tool charges ($0.10 for audio plus $0.02 for video).
 
 ### Optimization strategies
 
@@ -74,6 +80,10 @@ Keep this context current and focused on the task. Give the voice model the
 information it needs for the conversation; keep detailed records and workflows
 in the backend. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#session-configuration)
 and [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md).
+
+#### Measure when replies begin
+
+If callers wait too long after a question, compare [speech eagerness settings](https://developers.openai.com/api/docs/guides/live-conversations.md#choose-when-to-start-a-reply) in two sessions with the same voice. Measure the time from the end of the question to the first spoken reply. Also count how often the assistant interrupts a caller who pauses mid-sentence. Measure tool completion time separately.
 
 #### Reduce time spent waiting for tools
 

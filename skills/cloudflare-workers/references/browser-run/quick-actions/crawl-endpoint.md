@@ -276,6 +276,7 @@ When `render` is `true` (the default), crawl jobs also support all standard Brow
 | `options.excludePatterns` | Array of strings | Does not visit URLs that match any of these wildcard patterns. Use `*` to match any characters except `/`, or `**` to match any characters including `/`. |
 | `crawlPurposes` | Array of strings | Declares the intended use of crawled content for [Content Signals ↗︎](https://contentsignals.org/) enforcement. Allowed values: `search`, `ai-input`, `ai-train`. Default is `["search", "ai-input", "ai-train"]`. If a target site's `robots.txt` includes a `Content-Signal` directive that sets any of your declared purposes to `no`, the crawl request will be rejected with a `400` error. Refer to [Content Signals](#content-signals) for details. |
 | `contentUse` | String | Declares the intended content use level for the `use` [Content Signals ↗︎](https://contentsignals.org/) directive. Allowed values, from least to most permissive: `reference`, `full`. Default is `full`. If a target site sets a `use` directive more restrictive than your declared level, the crawl request will be rejected with a `400` error. Refer to [Content Signals](#content-signals) for details. |
+| `ownedZoneCrawl` | Boolean | If true, crawls a site on a Cloudflare zone that your account owns faster. The crawler ignores `crawl-delay` and fetches up to ten pages at once. The starting URL must be on an active zone in your account, or the request fails with a `400` error. Default is `false`. Refer to [Crawl your own site faster](#crawl-your-own-site-faster). |
 
 ### Pattern behavior
 
@@ -511,7 +512,7 @@ Use the `source` parameter to customize which sources the crawler uses. The avai
 
 ### robots.txt and bot protection
 
-The `/crawl` endpoint respects the directives of `robots.txt` files, including `crawl-delay`. If a site does not specify a `crawl-delay` in its `robots.txt`, the crawler uses a default delay of 0.5 seconds between requests to the same domain to avoid overwhelming the origin server. All URLs that `/crawl` is directed not to crawl are listed in the response with `"status": "disallowed"`. For guidance on configuring `robots.txt` and sitemaps for sites you plan to crawl, refer to [robots.txt and sitemaps](https://developers.cloudflare.com/browser-run/reference/robots-txt/). If you want to block the `/crawl` endpoint from accessing your site, refer to [Blocking crawlers with robots.txt](https://developers.cloudflare.com/browser-run/reference/robots-txt/#blocking-crawlers-with-robotstxt).
+The `/crawl` endpoint respects the directives of `robots.txt` files, including `crawl-delay`. The exception is [crawls of your own site](#crawl-your-own-site-faster), which ignore `crawl-delay`. If a site does not specify a `crawl-delay` in its `robots.txt`, the crawler uses a default delay of 0.5 seconds between requests to the same domain to avoid overwhelming the origin server. All URLs that `/crawl` is directed not to crawl are listed in the response with `"status": "disallowed"`. For guidance on configuring `robots.txt` and sitemaps for sites you plan to crawl, refer to [robots.txt and sitemaps](https://developers.cloudflare.com/browser-run/reference/robots-txt/). If you want to block the `/crawl` endpoint from accessing your site, refer to [Blocking crawlers with robots.txt](https://developers.cloudflare.com/browser-run/reference/robots-txt/#blocking-crawlers-with-robotstxt).
 
 Bot protection may block crawling
 
@@ -523,7 +524,54 @@ If you are crawling your own site and want Browser Run to access it freely, you 
 
 The `/crawl` endpoint uses `CloudflareBrowserRenderingCrawler/1.0` as its User-Agent, which is different from other [Quick Actions](https://developers.cloudflare.com/browser-run/quick-actions/) endpoints. This User-Agent is not customizable. Unlike other Quick Actions endpoints, the `userAgent` parameter is not supported on the `/crawl` endpoint.
 
+When you [crawl your own site](#crawl-your-own-site-faster), requests to hostnames your account owns use this User-Agent instead:
+
+```txt
+CloudflareBrowserRenderingCrawler/1.0 (owned-zone; +https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/)
+```
+
+It starts with the same product token, so `robots.txt` rules for `CloudflareBrowserRenderingCrawler` apply to it. Requests to other sites, such as third-party images and iframes on your pages, keep the standard User-Agent.
+
+Update WAF rules that match the exact User-Agent
+
+If a WAF rule on your site matches the User-Agent `CloudflareBrowserRenderingCrawler/1.0` exactly, it does not match the owned-zone User-Agent. Change the rule to check whether the User-Agent contains `CloudflareBrowserRenderingCrawler`, or match on the [bot detection ID](https://developers.cloudflare.com/browser-run/reference/automatic-request-headers/#bot-detection) `128292352`.
+
 For a full list of default User-Agent strings, refer to [Automatic request headers](https://developers.cloudflare.com/browser-run/reference/automatic-request-headers/#user-agent).
+
+### Crawl your own site faster
+
+To crawl a site on a Cloudflare zone that your account owns, set `ownedZoneCrawl` to `true`. The crawler then ignores the `crawl-delay` in the site's `robots.txt`.
+
+```bash
+curl -X POST 'https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/crawl' \
+  -H 'Authorization: Bearer <apiToken>' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "url": "https://www.example.com/",
+    "ownedZoneCrawl": true,
+    "limit": 500
+  }'
+```
+
+The starting URL's hostname must be on an active zone in the same account as your API token. Hostnames on your account's `workers.dev` subdomain also qualify. If the zone belongs to another account, is not active, or does not exist, the request fails with a `400` error. If Cloudflare cannot check ownership, the request fails with a `503` error and a `Retry-After` header.
+
+#### What changes for your site
+
+On hostnames your account owns, the crawler works differently:
+
+- **No crawl delay** — The crawler ignores `crawl-delay` and the default delay between requests.
+- **Parallel fetches** — The crawler fetches up to ten pages of the site at once. It starts with two and adds more while your origin responds normally.
+- **Backoff** — When your origin returns a `5xx` error or times out, the crawler fetches fewer pages at once and waits longer between them.
+- **`Retry-After`** — When your origin returns a `429` error, the crawler pauses for the time in its `Retry-After` header, up to one hour.
+- **User-Agent** — Requests to your site use the [owned-zone User-Agent](#user-agent).
+
+`robots.txt` `Allow` and `Disallow` rules and [Content Signals](#content-signals) still apply. Your account's [limits](https://developers.cloudflare.com/browser-run/limits/) also still apply, and crawl jobs from your account to the same site share one set of parallel fetches.
+
+Owning the zone does not bypass your site's bot protection. WAF and Bot Management rules apply to these requests as to any other crawl. To let the crawler through, refer to [Can I allowlist Browser Run on my own website?](https://developers.cloudflare.com/browser-run/faq/#can-i-allowlist-browser-run-on-my-own-website).
+
+#### Other sites in the same crawl
+
+The crawler checks each new hostname it reaches, such as a subdomain or a redirect target. Hostnames on zones your account owns get the faster crawl. Other sites are crawled normally, with their `crawl-delay` and the standard User-Agent.
 
 ### Content Signals
 
@@ -643,7 +691,7 @@ Refer to [Content Signals](#content-signals) for details.
 If a crawl job remains in `running` status for an extended period:
 
 - **Slow page loads** — Pages with heavy JavaScript take longer to render. Use `render: false` if the content you need is in the initial HTML.
-- **Rate limiting** — The crawler enforces a per-domain rate limit to avoid overwhelming origin servers. If a site specifies a `crawl-delay` in its `robots.txt`, the crawler respects it. Otherwise, the crawler uses a default delay of 0.5 seconds between requests to the same domain. If you run multiple crawl jobs targeting the same domain, they share the same per-domain rate limit, which can cause all jobs to take longer than if each ran individually.
+- **Rate limiting** — The crawler enforces a per-domain rate limit to avoid overwhelming origin servers. If a site specifies a `crawl-delay` in its `robots.txt`, the crawler respects it. Otherwise, the crawler uses a default delay of 0.5 seconds between requests to the same domain. If you run multiple crawl jobs targeting the same domain, they share the same per-domain rate limit, which can cause all jobs to take longer than if each ran individually. If you are crawling a site on a zone your account owns, set [`ownedZoneCrawl`](#crawl-your-own-site-faster) to remove the delay between requests and fetch pages in parallel.
 - **Unnecessary resources** — Block resources that are not needed for content extraction using `rejectResourceTypes` (for example, `image`, `media`, `font`).
 
 ### Crawl job cancelled due to limits
@@ -678,5 +726,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/#page","headline":"/crawl - Crawl web content","description":"Scrape and follow links across a website using the Browser Run /crawl endpoint, with configurable depth and output formats.","url":"https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/og.png?v=0071d0f11e705093","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/#page","headline":"/crawl - Crawl web content","description":"Scrape and follow links across a website using the Browser Run /crawl endpoint, with configurable depth and output formats.","url":"https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/og.png?v=0071d0f11e705093","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

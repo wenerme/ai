@@ -466,6 +466,7 @@ The five minutes also allow for a difference between the clocks of your computer
 ## Activity events for external agents connected with the GitLab CLI
 
 - `approval_source`, `approval_scope`, and `destructive_command` fields [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279941) in GitLab 19.8.
+- `preapproved_subcommands` value for `approval_source` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284137) in GitLab 19.8 and GitLab CLI 1.141.0.
 
 Besides the session events, `glab` sends the activity of each session as AI audit events:
 
@@ -494,7 +495,7 @@ For the differences between agents, see [data that is sent](externally-connected
 | `tool_namespace` | Tool events | Codex only. The group of the tool, as Codex records it. For example, the MCP server that provides it. |
 | `tool_call_id` | Tool events | The ID of the tool call. The result of a call has the same ID as the call. |
 | `tool_args` | `ai_tool_invoked` | The arguments of the tool call. Arguments that are not a JSON object are sent as `{"input": <arguments>}`. Arguments over 8 KB, arguments that are not valid JSON, and arguments in an event that would otherwise exceed the size limit are replaced with `{"omitted": "arguments exceeded size limit"}`. |
-| `approval_source` | `ai_tool_invoked` | Claude Code only. How the call was approved: `preapproved_config` for a permission rule in the settings files or on the command line, `user_explicit` for a person at the approval prompt, or `auto_mode` for auto mode. Not set when Claude Code does not record which rule or mode allowed the call. |
+| `approval_source` | `ai_tool_invoked` | Claude Code only. How the call was approved: `preapproved_config` for a permission rule in the settings files or on the command line, `preapproved_subcommands` (GitLab CLI 1.141.0 or later) for a Bash call whose commands Claude Code allowed one by one without asking, by a prefix rule or because they are read-only, `user_explicit` for a person at the approval prompt, or `auto_mode` for auto mode. Not set when Claude Code does not record which rule or mode allowed the call. |
 | `approval_scope` | `ai_tool_invoked` | Claude Code only. For `user_explicit`, `once` for this call only, or `session` for a rule the person added for the session. |
 | `destructive_command` | `ai_tool_invoked` | Set by GitLab, not `glab`, for a call to the agent's shell tool, such as the Bash tool of Claude Code, when `tool_args` has the command. `true` when the command deletes something, such as `rm` or `git push --force`. GitLab keeps this field when it removes `tool_args`. Set only when the `ai_compliance_violation_detection` feature flag is on and the command is 8 KB or less. |
 | `agent_initiated` | Tool events | Always `true`. |
@@ -516,6 +517,31 @@ For the differences between agents, see [data that is sent](externally-connected
 When a top-level group keeps only the metadata of these events, GitLab removes `content`,
 `tool_args`, `response_content`, and `error_message` before it stores or streams them.
 Events that GitLab stored or streamed before the group changed the setting keep their content.
+
+## Authentication method for GitLab Duo sessions
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646292) in GitLab 19.8.
+
+When a user creates a GitLab Duo Agent Platform session, for example from the GitLab Duo CLI,
+GitLab records a `duo_session_created` audit event.
+To check which credential started a session, use the following fields in the event details.
+For example, use `token_type` to find sessions started with a personal access token.
+
+| Field                    | Description |
+|--------------------------|-------------|
+| `token_type`             | `PersonalAccessToken` or `OauthAccessToken`. |
+| `token_id`               | The ID of the token the user authenticated with. |
+| `oauth_application_id`   | The ID of the OAuth application that issued the token. Omitted for a personal access token. |
+| `oauth_application_name` | The name of the OAuth application, exactly as stored. Omitted for a personal access token, and when the application no longer exists. |
+| `via`                    | `duo_agent_platform` when the token was issued to GitLab Duo Agent Platform, for example when an agent starts another session. The token is not the credential the user signed in with. |
+
+GitLab omits these fields when:
+
+- The user created the session in the GitLab UI.
+- A background job started the session, for example a flow trigger from a mention in a comment.
+- A flow trigger started the session as its service account.
+- The request used another type of token, such as a CI/CD job token.
+- The request used a token that belongs to a different user than the session author.
 
 ## Event attribution with composite identity
 

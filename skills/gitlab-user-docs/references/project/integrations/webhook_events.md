@@ -1163,6 +1163,8 @@ The `reviewers` array in merge request webhook payloads includes a `state` field
 - `requested_changes`: Reviewer has requested changes to be made
 - `approved`: Reviewer has approved the merge request
 - `unapproved`: Reviewer had previously approved but their approval was removed
+- `review_failed`: GitLab Duo Code Review failed to complete its review
+  (only the GitLab Duo Code Review bot can have this state)
 
 The following example shows a reviewers array (partial payload):
 
@@ -3152,7 +3154,7 @@ GitLab sends the following events:
 |------------------|---------|
 | `flow.started`   | The agent begins work on the flow. |
 | `flow.progress`  | The agent updates its to-do list or writes a message while the flow runs. For more information, see [progress events](#progress-events). |
-| `flow.completed` | The flow finishes and produces a final message. |
+| `flow.completed` | The agent produces a final message. The flow ends, or stays at the `idle` status and can be continued. |
 | `flow.failed`    | The flow fails, or finishes without a final message. |
 
 Payload example for `flow.completed`:
@@ -3221,7 +3223,7 @@ Payload attributes:
 | `version`          | string  | Version of the payload structure. Always `1`. |
 | `workflow`         | object  | The flow. |
 | `workflow.id`      | integer | ID of the flow. |
-| `workflow.status`  | string  | Status of the flow when GitLab sent the event. |
+| `workflow.status`  | string  | Status of the flow when GitLab sent the event, in lowercase. For the possible values, see [`DuoWorkflowStatus`](../../../api/graphql/reference/enums.md#duoworkflowstatus). |
 | `workflow.web_url` | string  | URL of the flow session in GitLab. Omitted for a flow that ran in a group. |
 
 GitLab omits a top-level attribute that has no value rather than sending it as `null`.

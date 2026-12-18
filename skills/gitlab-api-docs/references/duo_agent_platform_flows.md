@@ -76,7 +76,7 @@ Supported attributes:
 | `environment` | string | No | Execution environment. One of: `ide`, `web`, `chat_partial`, `chat`, `ambient`. |
 | `goal` | string | No | Description of the task for the agent to complete. Example: `Fix the failing pipeline`. |
 | `image` | string | No | Container image to use for the flow. Applies only when the flow runs in a CI pipeline. Must meet the [custom image requirements](../user/duo_agent_platform/flows/execution/images.md#use-a-custom-image). Example: `registry.gitlab.com/gitlab-org/duo-workflow/custom-image:latest`. |
-| `issue_id` | integer | No | IID of the issue to associate the flow with. Requires `project_id`. |
+| `issue_id` | integer | No | IID of the issue to associate the flow with. Requires `project_id`, or `namespace_id` of a group for a work item of that group, such as an epic. |
 | `merge_request_id` | integer | No | IID of the merge request to associate the flow with. Requires `project_id`. |
 | `namespace_id` | string | No | ID or path of the namespace to associate the flow with. |
 | `pre_approved_agent_privileges` | integer array | No | Privilege IDs the agent can use without asking for user approval. Must be a subset of `agent_privileges`. |
@@ -105,7 +105,7 @@ attributes:
 | `pre_approved_agent_privileges_names` | string array | Names corresponding to `pre_approved_agent_privileges`. |
 | `project_id` | integer | ID of the associated project. `null` if not set. |
 | `service_account_id` | integer | ID of the service account the flow runs as. `null` if not set. |
-| `status` | string | Current flow status. One of `created`, `running`, `paused`, `finished`, `failed`, `stopped`, `input_required`, `plan_approval_required`, `tool_call_approval_required`, or `idle`. GitLab might add new values. |
+| `status` | string | Current flow status, in lowercase. For the possible values, see [`DuoWorkflowStatus`](graphql/reference/enums.md#duoworkflowstatus). GitLab might add new values. |
 | `summary` | string | Short text summary of the workflow. |
 | `title` | string | Title of the session. |
 | `web_url` | string | URL of the session in the GitLab UI. `null` if the session is not for a project. |
@@ -364,6 +364,8 @@ To let the flow call an external service, add the service's domain to the
 
 ### Check the status of a flow
 
+- `IDLE` status [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262822) in GitLab 19.6.
+
 To check the status of a flow after you trigger it, use the
 [`duoWorkflowWorkflows`](graphql/reference/queries.md#duoworkflowworkflows) GraphQL query:
 
@@ -372,6 +374,7 @@ query {
   duoWorkflowWorkflows(workflowId: "gid://gitlab/Ai::DuoWorkflows::Workflow/<flow_id>") {
     nodes {
       status
+      statusGroup
       webUrl
     }
   }
@@ -380,18 +383,12 @@ query {
 
 Replace `<flow_id>` with the `id` from the response.
 
-When the flow ends, the `status` can be any of the following:
+For what each status means, see the `DuoWorkflowStatus` enum in the table of response attributes.
+GitLab might add new statuses.
 
-- `FINISHED`
-- `FAILED`
-- `STOPPED`.
-
-The following statuses mean that the flow is waiting for a user:
-
-- `PAUSED`
-- `INPUT_REQUIRED`
-- `PLAN_APPROVAL_REQUIRED`
-- `TOOL_CALL_APPROVAL_REQUIRED`
+To wait for the agent, poll while `statusGroup` is `ACTIVE`.
+Any other status group means that the agent is not working on the flow.
+For the statuses in each group, see [`DuoWorkflowStatusGroup`](graphql/reference/enums.md#duoworkflowstatusgroup).
 
 To receive lifecycle events instead of polling, use
 [webhook callbacks](../user/duo_agent_platform/flows/webhook_callbacks.md).

@@ -1433,7 +1433,11 @@ Configuration for a secret detection scan profile.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `enableGss` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Whether to run the GitLab Secret Scanning analyzer instead of the default analyzer. |
 | `excludedPaths` | [`[String!]`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Glob paths excluded from the scan. |
+| `gssAnalyzerVersion` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Version tag of the GitLab Secret Scanning analyzer image. |
+| `gssEnableGenericSecrets` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Whether GitLab Secret Scanning detects generic secrets. |
+| `gssMinConfidence` | [`SecurityScanProfileGssMinConfidence`](enums.md#securityscanprofilegssminconfidence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Minimum confidence level of findings reported by GitLab Secret Scanning. |
 | `historicScan` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Whether to scan the full git history instead of only the current state. |
 | `imageSuffix` | [`SecurityScanProfileImageSuffix`](enums.md#securityscanprofileimagesuffix) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Suffix appended to the analyzer image name. |
 | `logOptions` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Options passed to git log to control the commit range scanned. |

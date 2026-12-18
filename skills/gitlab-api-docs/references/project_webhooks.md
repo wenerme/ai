@@ -371,7 +371,9 @@ Example response:
 - Configurable rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/587887) in GitLab 19.3. Feature flag `web_hook_event_resend_api_endpoint_rate_limit` removed.
 
 Resend a specific project webhook event from the past seven days.
-You can't resend an event whose `request_data` is not a JSON object.
+GitLab resends the event with its logged `request_data`. GitLab replaces any value that is only an email address with `[REDACTED]`, so the resent body can differ from the original.
+You can't resend an event whose request body was not logged. For these events, `request_data` is
+`{"oversize": true}` or `{"non_object": true}`, or `request_data` is `{}` and `response_status` is `internal error`.
 
 This endpoint has a rate limit of five requests per minute for each authenticated user for a given project.
 All webhooks in the same project share the limit. On GitLab Self-Managed and GitLab Dedicated,

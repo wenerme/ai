@@ -346,6 +346,21 @@ Type of domain setting to retrieve for AI features.
 | `DENIED` | Domains that are denied. |
 | `WEB_SEARCH_DENIED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Domains that GitLab Duo web search does not search or read. |
 
+## `AiDuoChatUnavailableReason`
+
+Reason GitLab Duo Chat is unavailable to the current user.
+
+| Value | Description |
+| ----- | ----------- |
+| `ACCESS_DENIED` | User has no access to GitLab Duo Chat. |
+| `DEFAULT_NAMESPACE_MISSING` | No project or group was given and the user has no default GitLab Duo namespace. GitLab.com only. |
+| `DUO_TURNED_OFF` | GitLab Duo is turned off for the project, the group, or the instance. |
+| `IDENTITY_VERIFICATION_REQUIRED` | User must verify their identity before they can use GitLab Duo. |
+| `NONE` | No reason applies. GitLab Duo Chat is available to the user. |
+| `SUBSCRIPTION_EXPIRED` | Subscription of the top-level group or the instance has expired. |
+| `TRIAL_EXPIRED` | Trial of the top-level group or the instance has ended. |
+| `TRIAL_PENDING` | Trial for the top-level group is being set up. GitLab.com only. |
+
 ## `AiExternalAgentType`
 
 Type of an external agent connected to GitLab through the GitLab CLI.
@@ -1169,6 +1184,17 @@ The kind of an approval rule.
 | `CODE_OWNER` | A `code_owner` approval rule. |
 | `REGULAR` | A `regular` approval rule. |
 | `REPORT_APPROVER` | A `report_approver` approval rule. |
+
+## `ArtifactCentralArtifactFilter`
+
+Filter on the packages or images list of an Artifact Central repository.
+
+| Value | Description |
+| ----- | ----------- |
+| `LAST_DOWNLOADED` | Last download cutoff, sent as `lastDownloadedBefore`. |
+| `NAME` | Name search, sent as `search`. |
+| `PUBLISHED` | Publish date range, sent as `createdAfter` and `createdBefore`. |
+| `SIZE` | Size range, sent as `sizeMin` and `sizeMax`. Packages only. |
 
 ## `ArtifactCentralDebianSigningKeyAlgorithm`
 
@@ -2541,6 +2567,16 @@ Outcome of a Sync of a DAP Software Factory configuration.
 | `PARTIAL` | Some stages could not be applied. |
 | `SYNCED` | Every stage was applied. |
 
+## `DapFactoryTriggersBuildStatus`
+
+Outcome of a triggers build of a Software Factory enabled in a project.
+
+| Value | Description |
+| ----- | ----------- |
+| `APPLIED` | Every trigger was built. |
+| `FAILED` | Stopped before building any trigger. |
+| `PARTIAL` | Some triggers could not be built. |
+
 ## `DastPreScanVerificationCheckType`
 
 Check type of the pre scan verification step.
@@ -2807,6 +2843,7 @@ Detailed representation of whether a GitLab merge request can be merged.
 | `LOCKED_PATHS` | Merge request includes locked paths. |
 | `MERGEABLE` | Branch can be merged. |
 | `MERGE_TIME` | Merge request may not be merged outside the specified time frame. |
+| `MISSING_LINKED_WORK_ITEM` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Merge request must have a Closes or Related link to a work item. |
 | `NEED_REBASE` | Merge request needs to be rebased. |
 | `NOT_APPROVED` | Merge request must be approved before merging. |
 | `NOT_OPEN` | Merge request must be open before merging. |
@@ -2992,16 +3029,16 @@ The status of the workflow.
 
 | Value | Description |
 | ----- | ----------- |
-| `CREATED` | The workflow is created. |
-| `FAILED` | The workflow is failed. |
-| `FINISHED` | The workflow is finished. |
-| `IDLE` | The workflow is idle. |
-| `INPUT_REQUIRED` | The workflow is input_required. |
-| `PAUSED` | The workflow is paused. |
-| `PLAN_APPROVAL_REQUIRED` | The workflow is plan_approval_required. |
-| `RUNNING` | The workflow is running. |
-| `STOPPED` | The workflow is stopped. |
-| `TOOL_CALL_APPROVAL_REQUIRED` | The workflow is tool_call_approval_required. |
+| `CREATED` | Session is created, and the agent has not started yet. |
+| `FAILED` | Session ended with an error. |
+| `FINISHED` | Agent completed its work, and the session ended. |
+| `IDLE` | Agent answered, and the session can be continued. The session did not end, is not waiting for a user, and has no error. |
+| `INPUT_REQUIRED` | Agent waits for a message from a user: the answer to its question, or the next message in a chat. |
+| `PAUSED` | Session is paused, and does not continue until it is resumed. |
+| `PLAN_APPROVAL_REQUIRED` | Agent waits for a user to approve its plan. |
+| `RUNNING` | Agent is working. |
+| `STOPPED` | Session was stopped before it finished, for example because a user canceled it. |
+| `TOOL_CALL_APPROVAL_REQUIRED` | Agent waits for a user to approve a tool call. |
 
 ## `DuoWorkflowStatusGroup`
 
@@ -3009,12 +3046,12 @@ The status group of the flow session.
 
 | Value | Description |
 | ----- | ----------- |
-| `ACTIVE` | Flow sessions with a status group of active. |
-| `AWAITING_INPUT` | Flow sessions with a status group of awaiting_input. |
-| `CANCELED` | Flow sessions with a status group of canceled. |
-| `COMPLETED` | Flow sessions with a status group of completed. |
-| `FAILED` | Flow sessions with a status group of failed. |
-| `PAUSED` | Flow sessions with a status group of paused. |
+| `ACTIVE` | Agent is working, or is about to start. Statuses: `CREATED` and `RUNNING`. |
+| `AWAITING_INPUT` | Session waits for a user to answer or approve. Statuses: `INPUT_REQUIRED`, `PLAN_APPROVAL_REQUIRED`, and `TOOL_CALL_APPROVAL_REQUIRED`. |
+| `CANCELED` | Session was stopped before it finished. Status: `STOPPED`. |
+| `COMPLETED` | Agent answered or completed its work. Statuses: `FINISHED` and `IDLE`. |
+| `FAILED` | Session ended with an error. Status: `FAILED`. |
+| `PAUSED` | Session is paused. Status: `PAUSED`. |
 
 ## `DuoWorkflowToolCallApprovalMatchType`
 
@@ -3311,6 +3348,7 @@ Geo registry class.
 | `DEPENDENCY_PROXY_MANIFEST_REGISTRY` | Geo::DependencyProxyManifestRegistry registry class. |
 | `DESIGN_MANAGEMENT_ACTION_UPLOAD_REGISTRY` | Geo::DesignManagementActionUploadRegistry registry class. |
 | `DESIGN_MANAGEMENT_REPOSITORY_REGISTRY` | Geo::DesignManagementRepositoryRegistry registry class. |
+| `DUO_WORKFLOWS_SESSION_FILE_REGISTRY` | Geo::DuoWorkflowsSessionFileRegistry registry class. |
 | `GROUP_UPLOAD_REGISTRY` | Geo::GroupUploadRegistry registry class. |
 | `GROUP_WIKI_REPOSITORY_REGISTRY` | Geo::GroupWikiRepositoryRegistry registry class. |
 | `IMPORT_EXPORT_UPLOAD_UPLOAD_REGISTRY` | Geo::ImportExportUploadUploadRegistry registry class. |
@@ -4159,6 +4197,7 @@ Licensed features that can be checked for availability on a namespace or project
 | `VULNERABILITY_FINDING_SIGNATURES` | Vulnerability finding signatures feature. |
 | `WIP_LIMITS` | Wip limits feature. |
 | `WORKFORCE_HIERARCHIES` | Workforce hierarchies feature. |
+| `WORK_ITEM_ASSOCIATION_ENFORCEMENT` | Work item association enforcement feature. |
 | `WORK_ITEM_STATUS` | Work item status feature. |
 | `ZENTAO_ISSUES_INTEGRATION` | Zentao issues integration feature. |
 
@@ -4456,6 +4495,7 @@ State of a review of a GitLab merge request.
 | `APPROVED` | Merge request reviewer has approved the changes. |
 | `REQUESTED_CHANGES` | Merge request reviewer has requested changes. |
 | `REVIEWED` | Merge request reviewer has reviewed. |
+| `REVIEW_FAILED` | GitLab Duo Code Review failed to complete its review. Only the GitLab Duo Code Review bot can have this state. |
 | `REVIEW_STARTED` | Merge request reviewer has started a review. |
 | `UNAPPROVED` | Merge request reviewer removed their approval of the changes. |
 | `UNREVIEWED` | Awaiting review from merge request reviewer. |
@@ -4613,6 +4653,7 @@ Representation of mergeability check identifier.
 | `LOCKED_PATHS` | Checks whether the merge request contains locked paths. |
 | `MERGE_REQUEST_BLOCKED` | Checks whether the merge request is blocked. |
 | `MERGE_TIME` | Checks whether the merge is blocked due to a scheduled merge time. |
+| `MISSING_LINKED_WORK_ITEM` | Checks whether the merge request has a Closes or Related link to a work item. |
 | `NEED_REBASE` | Checks whether the merge request needs to be rebased. |
 | `NOT_APPROVED` | Checks whether the merge request is approved. |
 | `NOT_OPEN` | Checks whether the merge request is open. |
@@ -4831,6 +4872,14 @@ Access state of a group for Orbit.
 | `TRIAL_NOT_ELIGIBLE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Group is not eligible for an Orbit trial. |
 | `TRIAL_STATUS_UNAVAILABLE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Trial status could not be read from CustomersDot. |
 | `UNLICENSED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Group has no Orbit access; see reason for the cause. |
+
+## `OrbitDiscoveryCardPage`
+
+Pages that can show the Orbit discovery card.
+
+| Value | Description |
+| ----- | ----------- |
+| `PROJECT_OVERVIEW` | Overview page of a project. The card is shown on this page only when the `orbit_discovery_card_project_overview` feature flag is enabled. |
 
 ## `OrbitIndexingPhase`
 
@@ -5930,6 +5979,16 @@ False positive assessment a finding must carry to be acted on.
 | `LIKELY_FALSE_POSITIVE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Restrict to findings assessed as likely false positives. |
 | `LIKELY_NOT_FALSE_POSITIVE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Restrict to findings assessed as likely not false positives. |
 
+## `SecurityScanProfileGssMinConfidence`
+
+Minimum confidence level of findings reported by GitLab Secret Scanning.
+
+| Value | Description |
+| ----- | ----------- |
+| `HIGH` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Report only findings of high confidence. |
+| `LOW` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Report findings of any confidence. |
+| `MEDIUM` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Report findings of medium or high confidence. |
+
 ## `SecurityScanProfileImageSuffix`
 
 Suffix appended to the analyzer image name.
@@ -5966,13 +6025,13 @@ Scan profile type.
 
 | Value | Description |
 | ----- | ----------- |
-| `BUSINESS_LOGIC` | Business logic. Available only when the Experiment and beta features setting and the `bl_security_analyzer` feature flag are enabled for the top-level group. On GitLab Self-Managed, GitLab must also enable it for the instance. On GitLab Dedicated, GitLab enabling it for the instance replaces the feature flag. Otherwise, scan profiles are hidden and cannot be created or updated. |
+| `BUSINESS_LOGIC` | Business logic. Available only when the Experiment and beta features setting and the `bl_security_analyzer` feature flag are enabled for the top-level group. On GitLab Self-Managed and GitLab Dedicated, the instance-level setting applies instead of the group setting. Otherwise, scan profiles are hidden and cannot be created or updated. |
 | `CONTAINER_SCANNING` | Container scanning. |
 | `DEPENDENCY_SCANNING` | Dependency scanning. |
 | `DEPENDENCY_SCANNING_POST_PROCESSING` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Dependency scanning post processing. |
 | `SAST` | Sast. |
 | `SECRET_DETECTION` | Secret detection. |
-| `SKILLGUARD` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.SkillGuard. |
+| `SKILL_ANALYZER` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Skill Analyzer. |
 | `TRIAGE_AND_REMEDIATION` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Triage and remediation. |
 
 ## `SecurityScanProfileUpgradePolicy`
@@ -6458,6 +6517,7 @@ Name of the feature that the callout is for.
 | `NAMESPACE_STORAGE_PRE_ENFORCEMENT_BANNER` | Callout feature name for namespace_storage_pre_enforcement_banner. |
 | `NEW_USER_SIGNUPS_CAP_REACHED` | Callout feature name for new_user_signups_cap_reached. |
 | `OPENSSL_CALLOUT` | Callout feature name for openssl_callout. |
+| `ORBIT_DISCOVERY_CARD` | Callout feature name for orbit_discovery_card. |
 | `ORGANIZATION_ROLLOUT_CALLOUT` | Callout feature name for organization_rollout_callout. |
 | `PERIOD_IN_TERRAFORM_STATE_NAME_ALERT` | Callout feature name for period_in_terraform_state_name_alert. |
 | `PERSONAL_ACCESS_TOKEN_EXPIRY` | Callout feature name for personal_access_token_expiry. |

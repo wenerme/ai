@@ -70,6 +70,46 @@ $ sudo gitlab-rake gitlab:cleanup:orphan_lfs_files
 I, [2020-01-08T20:51:17.148765 #43765]  INFO -- : Removed unreferenced LFS files: 12
 ```
 
+### Remove untracked LFS objects from object storage
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/391317) in GitLab 19.8.
+
+The `gitlab:cleanup:orphan_lfs_files` task removes only unreferenced `lfs_objects` database records
+and their associated files.
+To clean up untracked files in object storage,
+which are files with no matching `lfs_objects` database record,
+run `gitlab:cleanup:untracked_object_storage_files` with `BUCKETS=lfs`.
+
+Prerequisites:
+
+- Object storage enabled for LFS, with no bucket prefix.
+
+To find untracked files without changing object storage,
+run the task in dry-run mode, which is the default:
+
+### Linux package (Omnibus)
+
+```shell
+sudo gitlab-rake gitlab:cleanup:untracked_object_storage_files BUCKETS=lfs
+```
+
+### Self-compiled (source)
+
+```shell
+bundle exec rake gitlab:cleanup:untracked_object_storage_files BUCKETS=lfs RAILS_ENV=production
+```
+
+For the `lfs` bucket, the task skips objects modified in the last 24 hours or without a modification time.
+This protects LFS uploads that are still in progress.
+Other buckets have no such skip, so keep `BUCKETS=lfs` in the command.
+
+To change object storage, add one of these options to the command:
+
+- Set `DRY_RUN=false` to move untracked files to the `lost_and_found` directory in the bucket.
+- Set `DRY_RUN=false DELETE=true` to permanently delete untracked files instead of moving them to `lost_and_found`.
+
+If you omit `BUCKETS`, the task processes all supported buckets and lists them in its output.
+
 ## Clean up project upload files
 
 Clean up project upload files if they don't exist in GitLab database.

@@ -474,6 +474,7 @@ Example response:
 - `String` items in `List` parameters [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/541) in GitLab 19.5.
 - `dimensions` and `metrics` [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/591) from string arrays to object arrays with a `name` and, for metrics, `requires_dimension` in GitLab 19.7.
 - `description` for each entry in `dimensions` and `metrics` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273654) in GitLab 19.7.
+- `or_filter_with_both_bounds` metric attribute [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/625) in GitLab 19.8.
 
 Retrieves the GLQL schema: the available data sources with their filter, display, and sort
 fields, the operator, value kind, and reference type vocabularies, the available functions, and
@@ -552,11 +553,12 @@ Response attributes for `sources[].modes[].dimensions[]`:
 
 Response attributes for `sources[].modes[].metrics[]`:
 
-| Attribute            | Type   | Description |
-|----------------------|--------|-------------|
-| `description`        | string | What the metric computes. Absent on GitLab Community Edition. |
-| `name`               | string | The name to use in `metrics`. |
-| `requires_dimension` | string | Name of the dimension the query must also group by, such as a date for a metric that compares with the previous period. Present only where one is required. |
+| Attribute                    | Type   | Description |
+|------------------------------|--------|-------------|
+| `description`                | string | What the metric computes. Absent on GitLab Community Edition. |
+| `name`                       | string | The name to use in `metrics`. |
+| `or_filter_with_both_bounds` | string | Name of a filter that can stand in for `requires_dimension`: the metric also compiles without that dimension when the query filters on this field with both a lower and an upper bound, or with `=`. A one-sided range, such as `date >= -30d`, does not count. Present only alongside `requires_dimension`. |
+| `requires_dimension`         | string | Name of the dimension the query must also group by, such as a date for a metric that compares with the previous period. Present only where one is required. |
 
 Response attributes for `sources[].modes[].filter_fields[].value_types[]`:
 
@@ -655,7 +657,7 @@ Example response, truncated:
   "functions": [
     { "name": "today", "kind": "value", "description": "Today's date at 00:00 UTC.", "args": [], "returns": "Date" }
   ],
-  "version": "0.44.0"
+  "version": "0.45.0"
 }
 ```
 

@@ -8,7 +8,7 @@ Choose your API to see its connection steps and session events.
 
 ## Control a GPT-Live session from your server
 
-Attach your application server to an existing GPT-Live WebRTC or SIP session when the server needs to receive conversation events, execute private tools, or update the conversation. This second connection is called a **sideband WebSocket**. Both connections share one session while WebRTC or SIP carries the primary audio.
+Attach your application server to a GPT-Live WebRTC or SIP session when the server needs to receive conversation events, execute private tools, or update the conversation. This second connection is called a **sideband WebSocket**. Both connections share one session while WebRTC or SIP carries the primary audio.
 
 The sideband carries events and commands. Your application supplies the tool execution, authorization checks, and business rules. Keep API keys and tool credentials on your server.
 
@@ -20,18 +20,39 @@ If your backend streams audio over the primary [WebSocket connection](https://de
 
 [Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md) also works without a sideband. The browser can forward function-call events from its data channel to an authenticated backend for execution. OpenAI-hosted tools run through the delegated backend without an application tool executor.
 
+With [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect), a sideband is optional if you supply `session` when preparing the connection. If you omit `session`, your server must [start the session over the sideband](#start-an-instant-connect-session-from-your-server).
+
 ### Attach to the existing session
 
-1. Save the ID of the session your backend will control. For WebRTC or an [outbound SIP call](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live#place-an-outbound-call), use `session.id` from the JSON response to `POST /v1/live/sessions`. For inbound SIP, [accept the incoming call](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live#accept-or-reject-the-call) first, then use `data.session_id` from its webhook. Keep the ID alongside the application's user and conversation record.
+1. Save the session ID alongside your application's user and conversation record.
+   - If you create a WebRTC session or place an [outbound SIP call](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live#place-an-outbound-call) with `POST /v1/live/sessions`, use `session.id` from the response.
+   - For Instant Connect, use `data.session_id` from the `live.transport.connected` webhook if your project subscribes to it. With automatic startup, the browser can also read `session.id` if it receives `session.started`. The ticket's `id` is only for refreshes.
+   - For inbound SIP, [accept the incoming call](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live#accept-or-reject-the-call) first, then use `data.session_id` from its webhook.
 2. Open a WebSocket from your server at the following URL, substituting the saved ID unchanged. Authenticate with `Authorization: Bearer $OPENAI_API_KEY` using the project authentication that created or accepted the session. Include the same connection headers required when creating the session.
 
 ```text
    wss://api.openai.com/v1/live/sessions/{session_id}/attach
 ```
 
-3. Receive events and send commands on the attached socket. The session is already running; do not send `session.start` again.
+3. If you prepared the connection without `session`, [start the session over the sideband](#start-an-instant-connect-session-from-your-server). Otherwise, use the attached socket to receive events and send commands without sending `session.start`.
 
 Use the session ID unchanged, including its prefix, and verify that your application has authorized access to that session.
+
+### Start an Instant Connect session from your server
+
+Use this flow to load private history after the user connects. The webhook provides the session ID. The `session.started` event signals readiness.
+
+1. **Subscribe to the event.** [Create a project webhook endpoint](https://developers.openai.com/api/docs/guides/webhooks.md#creating-webhook-endpoints) for `live.transport.connected`. OpenAI sends this event when a client activates a ticket or you create a WebRTC session with `POST /v1/live/sessions`. Preparing or refreshing a ticket doesn't trigger it.
+2. **Prepare the ticket.** Use a project key with Live API write access and omit `session` entirely. On your server, link a unique reference to the user, conversation, and startup mode. Send it in the optional `app` object when you create or refresh the ticket, for example `"app": {"ref": "attempt_42"}`.
+3. **Match the webhook.** [Verify the signature](https://developers.openai.com/api/docs/guides/webhooks.md#verifying-webhook-signatures), deduplicate deliveries, and acknowledge promptly. The event includes `data.session_id`, `data.type` (`"webrtc"`), and any metadata in `data.app`. In this example, look up `data.app.ref`. Continue only if the attempt is still authorized and your server needs to start the session.
+4. **[Open the sideband](#attach-to-the-existing-session)** using `data.session_id` and a key with Live API write access from the same project. If you get `503`, retry briefly with backoff. Listen for [errors and disconnects](https://developers.openai.com/api/docs/guides/live-conversations.md#recover-from-a-failed-connection) before sending commands.
+
+Choose one of these sequences on the sideband. You have up to 30 seconds from the start of initialization to supply the [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-a-session) and history. Receiving `session.warmed` doesn't reset the timer.
+
+- **History is ready.** Send one `session.start` with your model and settings in `session`. Include any history in `session.input`.
+- **History is still loading.** First send `session.warm`. In `session`, include the model and other startup settings, such as voice, delegation, and [standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby). Omit `session.input`, even if it's empty. Wait for `session.warmed`, then send `session.start` with a `session` object containing only the optional `input` and `instructions` fields.
+
+In both cases, only the sideband receives `session.started` and `session.closed`. Relay the status to your application without forwarding the history. When your server receives `session.closed`, tell the application to close the peer connection.
 
 ### Replay on attachment
 

@@ -243,6 +243,7 @@ Represents specific policy types. Its fields depend on the policy type.
 - [`DependencyProxyManifestRegistry`](objects.md#dependencyproxymanifestregistry)
 - [`DesignManagementActionUploadRegistry`](objects.md#designmanagementactionuploadregistry)
 - [`DesignManagementRepositoryRegistry`](objects.md#designmanagementrepositoryregistry)
+- [`DuoWorkflowsSessionFileRegistry`](objects.md#duoworkflowssessionfileregistry)
 - [`GroupUploadRegistry`](objects.md#groupuploadregistry)
 - [`GroupWikiRepositoryRegistry`](objects.md#groupwikirepositoryregistry)
 - [`ImportExportUploadUploadRegistry`](objects.md#importexportuploaduploadregistry)

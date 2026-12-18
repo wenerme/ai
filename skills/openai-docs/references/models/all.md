@@ -28,6 +28,7 @@ Models for image generation and editing.
 
 Models for realtime, speech, and audio workflows.
 
+- [GPT-Live-1.2](/api/docs/models/gpt-live-1.2.md): Full-duplex voice model with live video input.
 - [GPT-Live-1.1](/api/docs/models/gpt-live-1.1.md): Full-duplex voice model for multilingual conversations.
 - [GPT-Realtime-2.1](/api/docs/models/gpt-realtime-2.1.md): Reasoning model with tool use
 - [GPT-Realtime-2.1 mini](/api/docs/models/gpt-realtime-2.1-mini.md): Reasoning model with tool use

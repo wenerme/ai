@@ -39,6 +39,7 @@ The right sidebar shows the list of reviewers, and (if they follow the review fl
 -  Reviewed, requested changes, and
   [blocked this merge request](#prevent-merge-when-you-request-changes) until changes are made.
   This block [can be bypassed](#prevent-merge-when-you-request-changes).
+-  GitLab Duo Code Review failed to complete the review.
 
 <i class="fa-youtube-play" aria-hidden="true"></i>
 For an overview, see the [merge request review](https://www.youtube.com/watch?v=2MayfXKpU08&list=PLFGfElNsQthYDx0A_FaNNfUm9NHsK6zED&index=183) video.
@@ -270,6 +271,8 @@ To remove your change request without submitting a new review:
 
 ### Bypass a request for changes
 
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646489) in GitLab 19.8 so that a later request for changes removes the bypass.
+
 If the user who requested changes is unavailable to re-review or approve,
 another user with permission to merge the merge request can override this check:
 
@@ -287,6 +290,10 @@ another user with permission to merge the merge request can override this check:
    author bypassed **Change requests must be approved by the requesting user**:
 
    [This merge request contains a bypassed check, and should be merged with caution.]
+
+A bypass applies only to the requests for changes that exist when you select .
+A later request for changes from any user, including GitLab Duo, removes the bypass
+and blocks the merge request again.
 
 ## Download merge request changes
 

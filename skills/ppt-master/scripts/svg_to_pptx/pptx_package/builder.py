@@ -93,6 +93,7 @@ from ..animation_config import (
     resolve_morph_pairs,
     resolve_slide_animation_config,
 )
+from ..canvas_contract import slide_size_type as _slide_size_type
 from ..drawingml.context import resolve_text_flow
 from ..drawingml.converter import convert_svg_to_slide_shapes
 from ..drawingml.theme_colors import (
@@ -177,19 +178,6 @@ THEME_REL_TYPE = (
 )
 THEME_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.theme+xml"
 PML_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
-
-# ST_SlideSizeType tokens for the standard screen ratios; every other canvas
-# (portrait story, banner, print) is ``custom``. python-pptx's default
-# template says ``screen4x3`` whatever cx/cy are set to afterwards.
-_SLIDE_SIZE_TYPES = ((4, 3, "screen4x3"), (16, 9, "screen16x9"), (16, 10, "screen16x10"))
-
-
-def _slide_size_type(width_emu: int, height_emu: int) -> str:
-    """Return the ``p:sldSz type`` token matching a slide size."""
-    for ratio_w, ratio_h, token in _SLIDE_SIZE_TYPES:
-        if abs(width_emu * ratio_h - height_emu * ratio_w) <= max(width_emu, height_emu) // 200:
-            return token
-    return "custom"
 
 
 def _set_slide_size_type(presentation, width_emu: int, height_emu: int) -> None:
@@ -825,6 +813,20 @@ def _timing_shape_ids(root: ET.Element) -> set[str]:
         for elem in root.findall(f".//{{{PML_NS}}}timing//{{{PML_NS}}}spTgt")
         if elem.attrib.get("spid")
     }
+
+
+def _slide_local_shape_ids(root: ET.Element) -> set[str]:
+    """Keep connected shapes and their enclosing groups off shared masters and layouts."""
+    local = _timing_shape_ids(root)
+    targets = {node.get("id") for tag in ("stCxn", "endCxn")
+               for node in root.iter(f"{{{DML_NS}}}{tag}")}
+    if targets:
+        for shape_id, shape in _top_level_shapes_by_id(root).items():
+            if targets.intersection(_shape_ids_in_element(shape)) or any(
+                shape.find(f".//{{{DML_NS}}}{tag}") is not None for tag in ("stCxn", "endCxn")
+            ):
+                local.add(shape_id)
+    return local
 
 
 def _relationship_ids_in_shape(elem: ET.Element) -> set[str]:
@@ -2982,7 +2984,7 @@ def _promote_common_chrome_shapes_to_layouts(
                 "rels": _read_relationships(rels_path),
                 "root": root,
                 "shapes": _top_level_shapes_by_id(root),
-                "timing_shape_ids": _timing_shape_ids(root),
+                "local_shape_ids": _slide_local_shape_ids(root),
                 "tokens": _trace_chrome_shape_ids(trace_by_slide.get(slide_num)),
                 "tree": tree,
             }
@@ -3003,7 +3005,7 @@ def _promote_common_chrome_shapes_to_layouts(
                     break
                 shape_id = shape_ids[0]
                 shape = state["shapes"].get(shape_id)
-                if shape is None or shape_id in state["timing_shape_ids"]:
+                if shape is None or shape_id in state["local_shape_ids"]:
                     break
                 if not _shape_relationships_supported(shape, state["rels"]):
                     break
@@ -3653,10 +3655,10 @@ def _move_template_static_shape(
         )
     for state, shape in zip(states, resolved_shapes):
         shape_id = _shape_id(shape)
-        if shape_id and shape_id in _timing_shape_ids(state.root):
+        if shape_id and shape_id in _slide_local_shape_ids(state.root):
             raise TemplateStructureError(
                 f"{state.spec.svg_path.name}: structure element {item.element_id!r} "
-                "is referenced by slide timing"
+                "is referenced by slide timing or a connector"
             )
         if not _shape_relationships_supported(shape, state.rels):
             raise TemplateStructureError(
@@ -4586,7 +4588,7 @@ def _promote_common_chrome_shapes_to_masters(
                 "rels": _read_relationships(rels_path),
                 "root": root,
                 "shapes": _top_level_shapes_by_id(root),
-                "timing_shape_ids": _timing_shape_ids(root),
+                "local_shape_ids": _slide_local_shape_ids(root),
                 "tokens": _trace_chrome_shape_ids(trace_by_slide.get(slide_num)),
                 "tree": tree,
             }
@@ -4611,7 +4613,7 @@ def _promote_common_chrome_shapes_to_masters(
                 shape = state["shapes"].get(shape_id)
                 if shape is None:
                     continue
-                if shape_id in state["timing_shape_ids"]:
+                if shape_id in state["local_shape_ids"]:
                     continue
                 if not _shape_relationships_supported(shape, state["rels"]):
                     continue

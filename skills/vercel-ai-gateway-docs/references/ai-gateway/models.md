@@ -421,7 +421,7 @@
 | perplexity/sonar | chat | 127K | $0.25/1M | $2.50/1M | perplexity | vision, structured-output, reasoning, web-search |
 | quiverai/arrow-2 | chat | 131.1K | $4.00/1M | $20.00/1M | quiverai | tool-use, reasoning, vision, image-generation, implicit-caching |
 | quiverai/arrow-2-telos | chat | 131.1K | $6.00/1M | $30.00/1M | quiverai | tool-use, reasoning, vision, image-generation, implicit-caching |
-| quiverai/arrow-2.5 | chat | 131.1K | Free | Free | quiverai | tool-use, vision, implicit-caching, reasoning, free |
+| quiverai/arrow-2.5 | chat | 131.1K | $4.00/1M | $20.00/1M | quiverai | tool-use, vision, implicit-caching, reasoning |
 | quiverai/arrow-2.5-telos | chat | 131.1K | $6.00/1M | $30.00/1M | quiverai | tool-use, vision, reasoning, implicit-caching |
 | recraft/recraft-v2 | image | 0 | $0.00/1M | $0.00/1M | recraft | image-generation |
 | recraft/recraft-v3 | image | 0 | $0.00/1M | $0.00/1M | recraft | image-generation |
@@ -4002,6 +4002,7 @@ Higher-refinement Arrow 2 variant combining Arrow's speed with frontier-model re
 Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, image or SVG input.
 
 - **Max output tokens:** 65.5K
+- **Cached input cost:** $0.40/1M
 - **Details:** <https://vercel.com/ai-gateway/models/quiverai/arrow-2.5>
 
 ### quiverai/arrow-2.5-telos

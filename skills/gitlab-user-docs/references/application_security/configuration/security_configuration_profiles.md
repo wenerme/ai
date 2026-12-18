@@ -21,7 +21,7 @@ For an overview, see [Introducing security configuration profiles](https://www.y
 When you apply a profile to a group, GitLab applies it to each project in the group and its subgroups.
 Profiles are not attached to the group itself, so projects that you add to the group later do not get the profile.
 To cover them, [apply the profile](#apply-profiles) again.
-For dependency scanning, SAST, secret detection, business logic, and SkillGuard profiles,
+For dependency scanning, SAST, secret detection, business logic, and Skill Analyzer profiles,
 you can also use the [Scanner Enablement Wizard](scanner_enablement_wizard.md#quick-setup).
 
 You can use two kinds of profiles:
@@ -178,7 +178,7 @@ For a group or subgroup, GitLab applies the profile to its projects in the backg
 Use the [Scanner Enablement Wizard](scanner_enablement_wizard.md) to apply profiles to projects that lack scanner
 coverage. The wizard configures dependency scanning, SAST, and secret detection, and updates the coverage shown in
 the [security inventory](../security_inventory/_index.md). When the [business logic profile](#business-logic-profile)
-or the [SkillGuard profile](#skillguard-profile) is available for the top-level group, the wizard also offers those
+or the [Skill Analyzer profile](#skill-analyzer-profile) is available for the top-level group, the wizard also offers those
 profiles, and Quick setup selects them by default.
 
 ### Apply profiles with the GitLab CLI
@@ -238,6 +238,26 @@ automated triage and remediation.
 To remove a profile, use the
 [`securityScanProfileDetach`](../../../api/graphql/reference/mutations.md#securityscanprofiledetach) mutation.
 
+## Profiles and transfers
+
+Profiles belong to a top-level group.
+When you [transfer a project](../../project/working_with_projects.md#transfer-a-project) or [transfer a group](../../group/manage.md#transfer-a-group), the effect on profiles depends on the destination:
+
+- A project or subgroup that stays in the same top-level group keeps its profiles.
+- A project or subgroup transferred to a different top-level group loses the original top-level group's profiles.
+  The profiles stay in the original top-level group.
+- A project transferred to a personal namespace loses its profiles.
+  Projects in a personal namespace cannot use profiles.
+- A subgroup that becomes a top-level group loses the original top-level group's profiles.
+- A top-level group that becomes a subgroup loses its profiles.
+  GitLab deletes the group's profiles, including its custom profiles.
+
+> [!warning]
+> Before you convert a top-level group into a subgroup, record the settings of its custom profiles.
+> To keep them, create them again in the top-level group that now contains the converted group.
+
+After a transfer to a different top-level group, [apply profiles](#apply-profiles) from the new top-level group to the projects to restore scanning.
+
 ## Default profiles
 
 GitLab provides default profiles that are preconfigured so you can enable security scanning,
@@ -252,7 +272,7 @@ triage, and remediation with minimal configuration.
 | [Automated triage and remediation](#automated-triage-and-remediation-profile) | Turns on GitLab Duo triage flows and dependency scanning auto-remediation. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-an-automated-triage-and-remediation-profile-with-the-triage-and-remediation-wizard), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
 | [Business logic](#business-logic-profile) | Uses an AI agent to find business logic vulnerabilities. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
 | [Security Review](#security-review-profile) | Posts review threads on merge requests instead of running the business logic scan. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [API](#apply-profiles-with-the-graphql-api) |
-| [SkillGuard](#skillguard-profile) | Uses an AI agent to find security risks in AI agent skill files. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [API](#apply-profiles-with-the-graphql-api) |
+| [Skill Analyzer](#skill-analyzer-profile) | Uses an AI agent to find security risks in AI agent skill files. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [API](#apply-profiles-with-the-graphql-api) |
 
 ### Secret detection profile
 
@@ -567,8 +587,9 @@ Prerequisites:
 - Meet the [business logic profile prerequisites](#business-logic-profile).
 - Turn on [Security Review Flow](../security_review.md#prerequisites) for the top-level group.
 
-### SkillGuard profile
+### Skill Analyzer profile
 
+- Offering: GitLab.com
 - Status: Experiment
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/634364) in GitLab 19.6 [with feature flags](../../../administration/feature_flags/_index.md) named `skillguard_analyzer` and `skillguard_scan_flow`. Disabled by default.
@@ -577,15 +598,15 @@ Prerequisites:
 > The availability of this feature is controlled by feature flags. For more information, see the
 > history.
 
-The SkillGuard profile uses an AI agent to find security risks in the AI agent skill files
+The Skill Analyzer profile uses an AI agent to find security risks in the AI agent skill files
 (`SKILL.md`) in your repository.
-SkillGuard reports risks like prompt injection, credential exfiltration, and unsafe command execution.
+Skill Analyzer reports risks like prompt injection, credential exfiltration, and unsafe command execution.
 When you apply the profile to a project, the scan turns on for that project.
 
 The scan runs when a default branch pipeline succeeds.
 If the project has no CI/CD pipelines, no scans run.
 
-SkillGuard publishes its findings as a SAST report, so they appear in the vulnerability report
+Skill Analyzer publishes its findings as a SAST report, so they appear in the vulnerability report
 alongside other scanners' findings.
 
 Prerequisites:
@@ -601,9 +622,11 @@ Prerequisites:
 - SAST scan profile configuration [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/617070) in GitLab 19.4 as an [experiment](../../../policy/development_stages_support.md), available through the GraphQL API only.
 - Custom profiles in the UI [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/624191) in GitLab 19.4 [with a feature flag](../../../administration/feature_flags/_index.md) named `custom_scan_profiles_ui`. Disabled by default.
 - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/259962) in GitLab 19.5.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/629160) in GitLab 19.8. Feature flag `custom_scan_profiles_ui` removed.
 - Dependency scanning scan profile configuration [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/629403) in GitLab 19.5 as an [experiment](../../../policy/development_stages_support.md#experiment), available through the GraphQL API only.
 - Dependency scanning custom profiles in the UI [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634032) in GitLab 19.6.
 - `runnerTags` setting for SAST, dependency scanning, and secret detection profiles [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/636166) in GitLab 19.7 as an [experiment](../../../policy/development_stages_support.md#experiment).
+- GitLab Secret Scanning settings for secret detection profiles [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/647138) in GitLab 19.8 as an [experiment](../../../policy/development_stages_support.md#experiment).
 
 Custom profiles override the configuration a scanner uses when it runs.
 Most settings map to an existing CI/CD variable for that scanner.
@@ -634,10 +657,6 @@ To create an automated triage and remediation profile, see
 [create a custom automated triage and remediation profile](#create-a-custom-automated-triage-and-remediation-profile).
 
 ### Create a custom profile in the UI
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag. For more information, see the
-> history.
 
 Prerequisites:
 
@@ -694,7 +713,19 @@ For more information about each setting, see [secret detection](../secret_detect
 | `logOptions` | **Log options** | Options passed to `git log` to control the commit range scanned. | `SECRET_DETECTION_LOG_OPTIONS` |
 | `excludedPaths` | **Paths to exclude** | Glob paths excluded from the scan. | `SECRET_DETECTION_EXCLUDED_PATHS` |
 | `rulesetGitReference` | **Ruleset Git reference** | Git reference of the remote ruleset configuration to use. | `SECRET_DETECTION_RULESET_GIT_REFERENCE` |
+| `enableGss` | **GitLab Secret Scanning** | Run the [GitLab Secret Scanning analyzer](../secret_detection/gitlab_secret_scanner/_index.md) instead of the default analyzer. | `SECRET_DETECTION_ENABLE_GSS` |
+| `gssEnableGenericSecrets` | **Generic secrets** | Detect generic secrets with GitLab Secret Scanning. Requires `enableGss`. | `SECRET_DETECTION_GSS_ENABLE_GENERIC_SECRETS` |
+| `gssMinConfidence` | **Minimum confidence** (Low and above, Medium and above, High only) | Minimum confidence of findings that GitLab Secret Scanning reports. Set to `LOW`, `MEDIUM`, or `HIGH`. Requires `enableGss`. | `SECRET_DETECTION_GSS_MIN_CONFIDENCE` |
+| `gssAnalyzerVersion` | **GitLab Secret Scanning analyzer version** | Version tag of the GitLab Secret Scanning analyzer image. Requires `enableGss`. | `GSS_ANALYZER_VERSION` |
 | `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). Up to 20 tags, each up to 255 characters. Tags cannot contain commas or CI/CD variables. | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
+
+> [!warning]
+> If your `.gitlab-ci.yml` file includes the Secret Detection template or defines a `secret_detection` job,
+> and you also apply a secret detection profile, pipelines run two secret detection jobs.
+> The profile adds its own `secret-detection-profile-<N>` job and does not replace the existing job,
+> so you get duplicate findings.
+> To use GitLab Secret Scanning with a profile, remove the Secret Detection template and any
+> `secret_detection` job from your CI/CD configuration, and set the GitLab Secret Scanning fields in the profile.
 
 For example, to create a secret detection profile with a customized merge request pipeline trigger:
 
@@ -844,6 +875,20 @@ mutation {
 ## Troubleshooting
 
 When working with security configuration profiles, you might encounter the following issues.
+
+### Profiles missing after a project or group transfer
+
+After a transfer, the affected projects no longer have the profiles they had before.
+Profiles belong to a top-level group.
+After a transfer, a project loses them if its top-level group changes or if it moves to a personal namespace.
+For details, see [profiles and transfers](#profiles-and-transfers).
+
+To resolve this issue:
+
+- For a project in a group, create any custom profiles you need in the new top-level group,
+  then apply profiles to the project.
+- For a project in a personal namespace, transfer the project to a group.
+  Projects in a personal namespace cannot use profiles.
 
 ### Scanner status is active in the dashboard but not enabled in inventory tooltip
 

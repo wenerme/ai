@@ -96,16 +96,17 @@ To create an agent:
    1. In **Display name**, enter a name for the agent.
    1. In **Description**, enter a description for the agent.
 1. Under **Visibility & access**, for **Visibility**, select **Private**, **Restricted**, or **Public**.
-1. Under **Prompts**, in **System prompt**, enter a prompt to define
-   the agent's personality, expertise, and behavior.
-1. Optional. Under **Available tools**, from the **Tools** dropdown list,
-   select which tools the agent can access.
-   For example, for the agent to create issues automatically, select **Create issue**.
+1. Under :
+   1. Optional. From the  dropdown list,
+      select which tools the agent can access.
+      For example, for the agent to create issues automatically, select **Create issue**.
 
-   > [!note]
-   > Some tools require the IDE extension and are not available in the GitLab UI,
-   > and some tools do not appear in the **Tools** dropdown list.
-   > For more information, see the list of [agent tools](tools.md).
+      > [!note]
+      > Some tools require the IDE extension and are not available in the GitLab UI,
+      > and some tools do not appear in the  dropdown list.
+      > For more information, see the list of [agent tools](tools.md).
+   1. In , enter a prompt to define
+      the personality, expertise, and behavior of the agent.
 1. Select **Create agent**.
 
 ### From the AI Catalog
@@ -121,16 +122,17 @@ To create an agent:
 1. Under **Visibility & access**:
    1. From the **Managed by** dropdown list, select a project for the agent.
    1. For **Visibility**, select **Private** or **Public**.
-1. Under **Prompts**, in **System prompt**, enter a prompt to define
-   the agent's personality, expertise, and behavior.
-1. Optional. Under **Available tools**, from the **Tools** dropdown list,
-   select which tools the agent can access.
-   For example, for the agent to create issues automatically, select **Create issue**.
+1. Under :
+   1. Optional. From the  dropdown list,
+      select which tools the agent can access.
+      For example, for the agent to create issues automatically, select **Create issue**.
 
-   > [!note]
-   > Some tools require the IDE extension and are not available in the GitLab UI,
-   > and some tools do not appear in the **Tools** dropdown list.
-   > For more information, see the list of [agent tools](tools.md).
+      > [!note]
+      > Some tools require the IDE extension and are not available in the GitLab UI,
+      > and some tools do not appear in the  dropdown list.
+      > For more information, see the list of [agent tools](tools.md).
+   1. In , enter a prompt to define
+      the agent's personality, expertise, and behavior.
 1. Select **Create agent**.
 
 The agent appears in the AI Catalog. To use the agent with Chat, you must turn it on.

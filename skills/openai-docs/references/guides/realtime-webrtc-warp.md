@@ -83,6 +83,8 @@ The `transport.dcid` field enables the pre-negotiated channel; omit it when usin
 
 Apply the returned `transport.sdp` as the remote answer and wait for `session.started` before sending application commands. The HTTP request starts the session; don't send `session.start` on the data channel.
 
+With [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect), include the same `transport.dcid` when you prepare a connection or refresh its ticket. Use an integer from `0` through `65534` that matches the ID of the channel you created before the offer. Wait until the user starts the conversation to apply the answer. Changing the channel ID or switching to a standard channel on refresh creates a replacement ticket.
+
 If your SDK doesn't expose `transport.dcid`, keep the standard data-channel
   setup from the GPT-Live quickstart. You can still enable the individual
   transport optimizations supported by your client.

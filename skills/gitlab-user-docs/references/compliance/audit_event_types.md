@@ -473,6 +473,7 @@ Audit event types belong to the following product categories.
 | [`ai_user_output_displayed`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/4713) | AI agent output was displayed to the user. | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/issues/591588) | Project, Group |
 | [`ai_web_fetch_invoked`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258921) | A web page was fetched by an AI agent in GitLab Duo Chat. | Yes | GitLab [19.5](https://gitlab.com/gitlab-org/gitlab/-/work_items/604065) | Project, Group |
 | [`ai_web_search_invoked`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258090) | A web search was invoked by an AI agent in GitLab Duo Chat. | Yes | GitLab [19.5](https://gitlab.com/gitlab-org/gitlab/-/work_items/604065) | Project, Group |
+| [`auto_mode_classifier_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281681) | In a group, the auto mode tool-approval classifier setting for GitLab Duo is changed | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/647520) | Group |
 | [`autonomous_oauth_token_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/247640) | An autonomous OAuth token was created for a Duo workflow without composite identity | Yes | GitLab [19.3](https://gitlab.com/gitlab-org/gitlab/-/work_items/605895) | Group, Project, User |
 | [`composite_oauth_token_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231162) | A composite OAuth token was created for a Duo workflow | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/work_items/593023) | Group, Project, User |
 | [`duo_agent_platform_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/232180) | Duo Agent Platform enabled setting on group changed | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/work_items/593025) | Group |
@@ -732,8 +733,9 @@ Audit event types belong to the following product categories.
 | [`custom_admin_role_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/188367) | A custom admin role is deleted | Yes | GitLab [18.0](https://gitlab.com/gitlab-org/gitlab/-/issues/536131) | Instance |
 | [`custom_admin_role_unassigned_from_user`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/186570) | A custom admin role is unassigned from a user | Yes | GitLab [18.0](https://gitlab.com/gitlab-org/gitlab/-/issues/507958) | User |
 | [`custom_admin_role_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/188367) | A custom admin role is updated | Yes | GitLab [18.0](https://gitlab.com/gitlab-org/gitlab/-/issues/536131) | Instance |
-| [`member_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/109711) | A member is added and assigned a default or custom role | Yes | GitLab [15.9](https://gitlab.com/gitlab-org/gitlab/-/issues/374112) | Group, Project |
+| [`member_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/109711) | A member is added, or invited by email, and assigned a default or custom role | Yes | GitLab [15.9](https://gitlab.com/gitlab-org/gitlab/-/issues/374112) | Group, Project |
 | [`member_destroyed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/109711) | A member is removed | Yes | GitLab [15.9](https://gitlab.com/gitlab-org/gitlab/-/issues/374112) | Group, Project |
+| [`member_invite_accepted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278019) | An email invitation is accepted and the invited user becomes a member | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/377612) | Group, Project |
 | [`member_role_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/137087) | A custom role is created | Yes | GitLab [16.7](https://gitlab.com/gitlab-org/gitlab/-/issues/388934) | Group, Instance |
 | [`member_role_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/141630) | A custom role is deleted | Yes | GitLab [16.9](https://gitlab.com/gitlab-org/gitlab/-/issues/437672) | Group, Instance |
 | [`member_role_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/141630) | A custom role is updated | Yes | GitLab [16.9](https://gitlab.com/gitlab-org/gitlab/-/issues/437672) | Group, Instance |
@@ -765,6 +767,14 @@ Audit event types belong to the following product categories.
 | [`test_case_closed_by_project_bot`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/121485) | A test case is closed using a project access token | Yes | GitLab [16.1](https://gitlab.com/gitlab-org/gitlab/-/issues/323299) | Project |
 | [`test_case_created_by_project_bot`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/121485) | A test case is created using a project access token | Yes | GitLab [16.1](https://gitlab.com/gitlab-org/gitlab/-/issues/323299) | Project |
 | [`test_case_reopened_by_project_bot`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/121485) | A test case is reopened using a project access token | Yes | GitLab [16.1](https://gitlab.com/gitlab-org/gitlab/-/issues/323299) | Project |
+
+### Repository services
+
+| Type name | Event triggered when | Saved to database | Introduced in | Scope |
+|:----------|:---------------------|:------------------|:--------------|:------|
+| [`pull_mirror_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278033) | A pull mirror is created for a project | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/638485) | Project |
+| [`pull_mirror_destroyed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278033) | A pull mirror is deleted from a project | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/638485) | Project |
+| [`pull_mirror_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278033) | The URL, authentication, or settings of a pull mirror are updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/638485) | Project |
 
 ### Runner
 
@@ -982,6 +992,9 @@ Audit event types belong to the following product categories.
 | [`protected_branch_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/92074) | A protected branch is created | Yes | GitLab [15.2](https://gitlab.com/gitlab-org/gitlab/-/issues/363091) | Project |
 | [`protected_branch_removed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/92074) | A protected branch is removed | Yes | GitLab [15.2](https://gitlab.com/gitlab-org/gitlab/-/issues/363091) | Project |
 | [`protected_branch_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/107530) | The setting for protected branches is updated | Yes | GitLab [15.8](https://gitlab.com/gitlab-org/gitlab/-/issues/369318) | Project |
+| [`protected_tag_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278016) | A protected tag is created | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/268122) | Project |
+| [`protected_tag_removed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278016) | A protected tag is removed | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/268122) | Project |
+| [`protected_tag_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278016) | The name of a protected tag, or who is allowed to create it, is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/268122) | Project |
 | [`repository_git_operation`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/76719) | Authenticated users push, pull, or clone a project using SSH, HTTP(S), or the UI | No | GitLab [14.9](https://gitlab.com/gitlab-org/gitlab/-/issues/373950) | Project |
 | [`require_reauthentication_to_approve_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/150710) | The setting for requiring reauthentication for merge request approvals is updated | Yes | GitLab [17.1](https://gitlab.com/gitlab-org/gitlab/-/issues/431346) | Group, Project |
 | [`squash_commit_template_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/107533) | The merge request squash commit template for a project is updated | Yes | GitLab [15.8](https://gitlab.com/gitlab-org/gitlab/-/issues/369314) | Project |

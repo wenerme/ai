@@ -180,14 +180,14 @@ Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completi
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon)
 
-Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a shared 1M context window and long decodes up to 1M tokens.
+Gemini Helium — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 
-*   *Model code* **gemini-4-hydrogen**
+*   *Model code* **gemini-helium**
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
-[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium)
 
 Gemini Decision — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
 
@@ -538,7 +538,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Find the flaw in this distributed lock protocol and fix it.",
     generation_config={
         "thinking_level": "high",
@@ -561,7 +561,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({});
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Find the flaw in this distributed lock protocol and fix it.",
   generation_config: {
     thinking_level: "high",
@@ -603,7 +603,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Who won the latest F1 Grand Prix and what were the lap times?",
     tools=[{"type": "google_search"}, {"type": "code_execution"}],
 )
@@ -619,7 +619,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({});
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Who won the latest F1 Grand Prix and what were the lap times?",
   tools: [{ type: "google_search" }, { type: "code_execution" }],
 });
@@ -656,7 +656,7 @@ class FeedbackAnalysis(BaseModel):
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="The new dashboard is fast, but exporting CSVs fails on mobile.",
     response_format={
         "type": "text",
@@ -683,7 +683,7 @@ const FeedbackSchema = z.object({
 const ai = new GoogleGenAI({});
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "The new dashboard is fast, but exporting CSVs fails on mobile.",
   response_format: {
     type: "text",
@@ -720,7 +720,7 @@ client = genai.Client()
 uploaded_file = client.files.upload(file="full_codebase_archive.txt")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "document",
@@ -750,7 +750,7 @@ const uploadedFile = await ai.files.upload({
 });
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "document",
@@ -807,7 +807,7 @@ schedule_meeting = {
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
     tools=[schedule_meeting],
 )
@@ -841,7 +841,7 @@ const scheduleMeeting = {
 };
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
   tools: [scheduleMeeting],
 });
@@ -880,7 +880,7 @@ with open("financial_report.pdf", "rb") as f:
     pdf_base64 = base64.b64encode(f.read()).decode("utf-8")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "document",
@@ -910,7 +910,7 @@ const pdfData = fs.readFileSync("financial_report.pdf", {
 });
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "document",

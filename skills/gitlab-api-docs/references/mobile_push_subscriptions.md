@@ -12,6 +12,7 @@ REST API to register and unregister mobile devices for push notifications.
 - Notifications for subscriptions without a `content_key` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274499) to carry identifiers only in GitLab 19.7. Clear-text content for these subscriptions is behind a [flag](../administration/feature_flags/_index.md) named `mobile_push_clear_text_without_content_key`. Disabled by default.
 - Feature flag `mobile_push_notifications` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607603) in GitLab 19.6.
 - Feature flag `mobile_push_clear_text_without_content_key` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282974) in GitLab 19.8. Subscriptions without a `content_key` always get identifiers only.
+- Notification preview [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283232) in GitLab 19.8 [with a flag](../administration/feature_flags/_index.md) named `mobile_push_preview`. Disabled by default.
 
 Register mobile devices to receive push notifications for the authenticated
 user's [to-do items](todos.md). Every push notification corresponds to a
@@ -117,6 +118,21 @@ ciphertext and the 16-byte tag, sealed with the additional authenticated data
 JSON object with `title`, `subtitle`, `body`, `thread_id` and the `gitlab` object a
 `full` payload carries. The device refuses an envelope whose `iat` is older than
 3900 seconds.
+
+When the `mobile_push_preview` feature flag is enabled, the sealed `gitlab` object can also
+carry a `preview` object, which the app shows when the notification is expanded:
+
+- For a failed pipeline: the stages, up to three failed jobs, the number of failed jobs
+  (`failed_jobs_count`, at most 50, so 50 means 50 or more), and the last lines of one
+  failed job's log.
+- For a review request: the branches, the number of changed lines, files, and commits,
+  the largest files, and the status of the head pipeline. The number of changed lines and
+  files and the largest files are left out when the changes exceed the
+  [diff limits](../administration/diff_limits.md).
+
+The preview holds only what the recipient can read. It is never sent in clear text.
+When the content does not fit in the push payload, the log lines are left out first,
+and then the whole preview.
 
 ### What the encryption protects
 

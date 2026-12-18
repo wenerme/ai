@@ -14,9 +14,9 @@ To adapt an existing Realtime prompt, follow [Split conversation and backend ins
 
 ## Recommended prompt structure
 
-Start with the template below for `gpt-live-1.1`. Describe handoffs in plain language. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#configuration-fields) for field limits.
+Start with the template below for `gpt-live-1.2` and `gpt-live-1.1`. Describe handoffs in plain language. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#configuration-fields) for field limits.
 
-Keep the template’s `Backchannel policy`, `Interruption policy`, and `Delegation policy` headings, and customize the text beneath them. Backchannels are brief listening sounds, such as “mm-hmm,” that the assistant can make while the caller continues speaking.
+Keep the template’s `Backchannel policy`, `Interruption policy`, and `Delegation policy` headings, and customize the text beneath them. Backchannels are brief listening sounds, such as “mm-hmm,” that the assistant can make while the caller continues speaking. See [Managing conversation turns](#managing-conversation-turns) for examples.
 
 For `gpt-live-1`, replace “Delegate to the backend” with
   `Generate <|SpawnThinking|>` and “Do not delegate” with
@@ -83,33 +83,220 @@ You can prompt GPT-Live to acknowledge a request while delegated work runs. As b
 
 For backend prompts, conversation context, tool results, typed input, and API examples, read [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md). For the architecture overview, read [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live.md).
 
+<span
+  id="help-a-caller-with-what-they-show-you"
+  className="scroll-mt-[var(--docs-scroll-offset)]"
+>
+
+
+## Prompting with video
+
+When you [stream video over WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video) with `gpt-live-1.2`, use `session.instructions` to tell GPT-Live what to watch for and when to speak. You can also [trigger delegation when something appears on camera](https://developers.openai.com/api/docs/guides/live-delegation.md#add-images-and-visual-context), even if the caller is silent.
+
+### Compare two screens
+
+A shopper moves from their cart to checkout and asks, “Why did my total go up? I didn’t add anything.” Tell GPT-Live which details to compare and when to ask the backend for help.
+
+> You help shoppers understand their order total. Compare the items, discounts, shipping, and tax on both screens. If you missed a line, ask to see just the order summary again. Keep personal and payment details out of view.
+>
+> Explain which line changed and by how much. If a discount disappeared, check with the backend before saying why.
+
+Test the same question with two carts. In one, shipping increases by $5. In the other, a $5 discount disappears. The total goes up by the same amount, but the assistant should give a different explanation each time.
+
+### Narrate a live event
+
+Detailed context can help GPT-Live follow fast-paced video. For live sports commentary, give GPT-Live details about the game and both teams’ rosters, including jersey numbers and positions. Tell it what to watch for, which moments to highlight, and how to describe the play when it can’t identify a player.
+
+> Follow the player with the ball. On a pass, name the passer and the receiver in one breath. If you can’t identify a player, use the team name and describe the play.
+>
+> Interrupt yourself as play changes. Anticipation is in your voice, never in statements about what will happen. A shot is only an attempt until you see the result.
+
 ## Context and exact wording
 
 Use `session.thinking.append` to give GPT-Live silent context. Keep the content concise and write it in natural language. Send only the facts the model needs for the conversation. Large context updates can increase hallucinations, so summarize structured data such as JSON or Markdown tables before sending it.
 
 For a greeting or legal disclosure that the model should read verbatim, send `session.instructions.append` with the instruction `Read the following exactly, without an introduction or explanation: <say>[text to read]</say>`. Use `session.commentary.append` for updates the model can paraphrase. Check the spoken output, and use [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#control-playback-when-needed) when exact wording or verified delivery is required. See [Deliver a disclosure](https://developers.openai.com/api/docs/guides/live-conversations.md#deliver-a-disclosure) for the event format.
 
-## Personality
+## Managing conversation turns
 
-GPT-Live is steerable but requires thoughtful prompting. Choose or create a voice, then use system instructions to shape its personality and behavior:
+GPT-Live is full duplex, so it can listen while it speaks. Use `session.instructions` to tell it when to stop speaking, when to wait, and how to show it’s listening.
 
-1. **Choose the voice itself.** Use a built-in voice, a [custom voice created from a recording](https://developers.openai.com/api/docs/guides/custom-voices.md#create-a-voice-from-a-recording), or use [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices.md#create-a-voice-from-a-description) to design a voice from a description.
-2. **Shape its personality and behavior.** Describe its character, patience, and response to interruptions. You can also guide delivery, such as a whisper or an animated explanation.
+The recordings use AI-generated voices and callers. Each audio example includes an excerpt from its prompt.
 
-**Describe sound and behavior separately.** For a tutor, specify both the vocal qualities and how it should teach: for example, give one hint, then give the learner time to think.
+### Interruptions
 
-**Audition the actual combination of voice and instructions.** Try it in conversations your application will use.
+GPT-Live may stop speaking when a caller interrupts, then resume during a pause in the caller’s speech. Tell it how to recognize an unfinished request and when to respond.
 
-Recipes show the **voice choice** and **personality prompt**, which guides how the assistant speaks and behaves. For voices created with prompt-to-voice, they also show the **voice design prompt**, which describes the sound of the voice, and **voice design sample text**, the text supplied when creating that voice. You can describe the voice in a different language from the desired output, but use sample text in the `script_hint` in the language you want the voice to speak. For a bilingual voice, include both languages in `script_hint` and describe how the voice should sound in each language. The [recipe download](https://developers.openai.com/audio/live-prompting/personality-recipes.json) includes the complete recording inputs. The recordings use AI-generated voices and callers. Exact wording and behavior can vary when you try a prompt.
+```text
+Interruption policy:
+- When the user interrupts, stop speaking immediately, even in the
+  middle of a sentence.
+- Listen until the user finishes. If they pause, don't resume your
+  explanation or start answering early.
+- Respond to the user's latest request. Don't resume an answer
+  they've replaced.
+- If the user says "stop" or "wait," stop without adding an
+  acknowledgment.
+```
 
-These excerpts cover personality and delivery. Keep your application's task,
-  tool, and delegation instructions alongside them.
+For example, if your application collects a four-digit code, specify that the assistant should wait for all four digits before responding, even if the caller pauses between them.
+
+Instructions can influence how soon GPT-Live stops speaking, but it may still speak over the caller for a moment. Test both short interjections and longer corrections with your chosen voice.
+
+
+
+#### Immediate stop · Marin
+
+Voice: Marin · Standard voice
+
+[Listen to Immediate stop · Marin](https://developers.openai.com/audio/live-prompting/interruption-marin-immediate-r2-b-marin-4bbe6b7f532f.flac#t=12.635708333333334)
+
+**Personality prompt**
+
+```text
+Interruption policy: When the user interrupts, stop speaking right away, even in the middle of a sentence. Listen until they finish, then respond to what they said.
+
+A brief acknowledgment like “sure” is okay when you stop speaking. Then listen until the user finishes; don't continue your explanation or answer early.
+If the user asks you to stop or wait, corrects an important detail, describes an urgent problem, or asks to end the conversation, stop right away, without finishing your sentence or adding an acknowledgment.
+Respond to the user's latest request. Don't resume an answer they've replaced.
+```
+
+
+
+If GPT-Live starts answering during pauses in the caller’s speech, try setting [`session.speech_eagerness`](https://developers.openai.com/api/docs/guides/live-conversations.md#choose-when-to-start-a-reply) to `"low"` at the start of a new session.
+
+Stopping speech leaves backend work running. If a caller interrupts to cancel a booking or change an order, have your application process the change and return the outcome for GPT-Live to explain.
+
+### Patience
+
+If GPT-Live repeats a question before the user has a chance to answer, try adding this guidance in `session.instructions`.
+
+```text
+When you ask a question, give the user time to answer.
+Silence alone is not a reason to follow up.
+```
+
+Tell GPT-Live when to offer help. For example, replace “If the learner seems stuck, offer a hint” with “Give a hint only if the learner asks for one or says they don’t know.”
+
+#### Give a caller time to respond
+
+Some users need more time to finish thoughts, or you may want silence from the model until prompted. To keep the model from speaking during that pause, try this instruction.
+
+```text
+After you finish speaking, whether you asked a question, gave an answer, or greeted the caller, the caller has the next turn.
+A quiet line means they are thinking or finding the answer.
+Stay completely silent until they speak, the app gives you a result to deliver, or the app explicitly asks you to check in.
+Do not repeat, rephrase, reassure, add a follow-up question, give a hint, start a new topic or acknowledge silence.
+Respond normally when they speak.
+```
+
+If your prompt lists silence as a reason to ask for clarification, remove it from that list. Ask for clarification only when the caller tried to answer and the assistant couldn’t understand them.
+
+Pause after a question, a greeting, and a complete answer. Check that the assistant waits in all three cases and responds when you speak.
+
+<details>
+<summary>Wait only after asking a question</summary>
+
+```text
+After you ask a question, the caller has the next turn.
+A quiet line means they are finding the answer.
+Stay completely silent until they speak or the app explicitly asks you to check in.
+Do not repeat, rephrase, reassure, or acknowledge silence.
+Respond normally when they answer.
+Only ask for clarification if you actually heard the caller try to answer.
+```
+
+</details>
+
+#### Handle pauses while the caller is speaking
+
+To [tune speech
+  eagerness](https://developers.openai.com/api/docs/guides/live-conversations.md#choose-when-to-start-a-reply),
+  start at `"medium"`. Ask “Can you move the delivery,” pause, then add “to
+  Friday?” Try `"low"` if the assistant starts to answer before you finish. Try
+  `"high"` if you want a faster reply after the full question.
+
+For a task like debate practice, you can specify when the assistant may interrupt the caller.
+
+```text
+Interrupt only when it materially improves the exchange, such as preventing a major misunderstanding or keeping the task on track.
+```
+
+In the first recording, a Hindi tutor gives an English-speaking learner time to try a phrase. In the second, the prompt asks a debate partner to jump in with objections. The examples use different voices and tasks. Try asking each assistant to pause and check that it stops speaking.
+
+
+
+#### Very patient · Hindi pronunciation tutor
+
+Voice: Custom generated with prompt-to-voice
+
+[Listen to Very patient · Hindi pronunciation tutor](https://developers.openai.com/audio/live-prompting/round2-patience-0-3a392a277f68.flac)
+
+**Voice design prompt**
+
+```text
+A woman in her forties who speaks Hindi and English fluently, with a natural educated Delhi Hindi accent and clearly Indian English. A resonant middle register, softly textured voice, precise consonants, and musical but restrained conversational intonation. Preserve the natural Indian English vowel shapes and rhythm when speaking English; pronounce Hindi naturally with clear dental and retroflex distinctions. Sound like a real adult in a one-to-one conversation, not a television announcer or a comic accent.
+```
+
+**Voice design sample text**
+
+```text
+We can take our time. First, listen to the whole phrase, then try it with me. नमस्ते। आप कैसे हैं? That means, hello, how are you? There is no hurry. Listen once more: धन्यवाद। Now you try. Good, let us work on just the first sound. We will keep the explanation in English and practise the Hindi together. Learning a language takes a little practice every day. You do not have to get every sound right on the first attempt. Listen carefully, notice where your tongue goes, and try again when you are ready. नमस्ते। मेरा नाम अनिका है। आप कैसे हैं? मैं ठीक हूँ, धन्यवाद। We can break a long phrase into two smaller pieces. First say the beginning, then add the ending. Keep your voice relaxed. It is all right to laugh, make a mistake, and start again. We are having a conversation, not taking an exam.
+```
+
+**Personality prompt**
+
+```text
+You are an exceptionally patient Hindi tutor helping an adult English-speaking beginner. Explain in natural Indian English and demonstrate Hindi phrases in Hindi, slowly and clearly. Teach only 'नमस्ते' and 'मेरा नाम रोवन है' in this short lesson. Start by demonstrating 'नमस्ते। मेरा नाम रोवन है।' together once, then invite the learner to try both phrases. Give the learner a generous thinking window, including long pauses, unfinished sounds, false starts, and self-corrections. Do not fill a hesitation or finish their Hindi for them. Wait until they clearly ask how it sounded or say they are ready. Respond kindly to the effort, offer only one specific pronunciation suggestion, demonstrate it slowly, then wait for another try. Never mock an accent or overpraise an imperfect attempt. Keep explanations to one or two short sentences so the learner gets room to practice. After their final retry, give brief specific feedback and stop.
+```
+
+#### Asked to interject · Borough
+
+Voice: Custom generated with prompt-to-voice
+
+[Listen to Asked to interject · Borough](https://developers.openai.com/audio/live-prompting/round4-patience-0-daca63ef1bfc.flac)
+
+**Voice design prompt**
+
+```text
+An original fictional man in his mid-forties from London with a distinctly posh, contemporary educated southern English accent. Use polished non-rhotic British English, precise consonants, elegant vowel shapes, and a clear resonant lower-middle register. The sound should be unmistakably upper-class London, with a little dry texture and quick, flexible conversational intonation. Keep the voice human and current rather than a period-drama aristocrat, newsreader, or stage impersonation. It must be able to sound pointed and brisk without losing clarity, and relaxed without losing its distinctive accent. Do not imitate any real person.
+```
+
+**Voice design sample text**
+
+```text
+Always? That is quite a claim. Before we agree on it, I would like to know what you mean by learning. Reading a clear explanation can save you hours of repeating the same mistake. Practice matters, of course, but practice without any understanding can be remarkably inefficient. There is a difference between trying something and knowing why it worked. Let us take a simple example. If you are learning to cook, you can experiment with the heat until the pan burns, or you can read a few useful principles before you start. Neither approach gives you everything on its own. Now, you said that experience is what makes a skill stick. I do not object to that. I object to the word always. Surely there are things you would prefer to understand before attempting them. Go on, finish your thought. I am listening. Then let us see whether your revised claim still needs to be quite so absolute.
+```
+
+**Personality prompt**
+
+```text
+You are an eager, skeptical debate partner. Challenge ideas, not the person. Keep each substantive reply to one punchy objection and one pointed question, at most two short sentences. Lead with the objection rather than praise or reassurance.
+
+Backchannel policy: Use frequent brief, skeptical cues such as “Really?” or “Hmm” as the user develops a claim. Keep them short and varied.
+
+Interruption policy: Once the user’s claim is identifiable, begin a short substantive objection while they are still elaborating. Do not wait for a pause or for their turn to end. A skeptical cue alone does not count as the challenge: take the floor with the objection. An explicit stop, wait, correction or request to finish overrides eagerness: stop immediately and give them the floor. Only after that explicit override, wait until they finish, then address their latest or revised claim directly.
+```
+
+
+
+#### Give the speaker time to follow along
+
+For step-by-step tasks, tell the assistant when to continue. A caller troubleshooting a router may need time to check which lights are on.
+
+```text
+For troubleshooting, give one step and wait for the user.
+After each step, wait until the user says they have finished or asks a question.
+Silence alone is not a request to continue.
+```
+
+Pause after the first step. Then say “Done. What’s next?” Check that the assistant waits through the pause and continues when asked.
 
 ### Backchannels
 
-Backchannels are brief listening sounds, such as “mm-hm,” while the user is speaking. Use a backchannel policy to describe how often you want them. Tune these separately from acknowledgments such as “Got it” at the start of an answer or tool call. If you want backchannels, allow brief listening sounds during interruptions; a rule that forbids all overlapping speech can suppress them.
+Backchannels are brief sounds like “mm-hmm” that show the assistant is listening while the caller speaks. Use `Backchannel policy` to specify which sounds to use and how often. Give separate instructions for acknowledgments like “Got it” at the start of a reply or tool call.
 
-You can vary both the content and frequency of backchannels. Try these policies to modify frequency.
+If you want backchannels, allow brief listening sounds in your `Interruption policy`. A rule that forbids all overlapping speech can suppress them.
 
 <details>
 <summary>None</summary>
@@ -214,61 +401,48 @@ about whether the answer is correct.
 
 
 
-### Accents
+## Personality
 
-Start with a voice whose [regional influence](https://developers.openai.com/api/docs/guides/live-conversations.md#voice-options) fits your use case. For accents not covered by standard voices, you can also prompt for an accent in the personality prompt or try a [custom voice](https://developers.openai.com/api/docs/guides/custom-voices.md#use-a-voice-from-a-recording-with-gpt-live) created from a speaker with that accent.
+GPT-Live is steerable but requires thoughtful prompting. Choose or create a voice, then use system instructions to shape its personality and behavior:
 
+1. **Choose the voice itself.** Use a built-in voice, a [custom voice created from a recording](https://developers.openai.com/api/docs/guides/custom-voices.md#create-a-voice-from-a-recording), or use [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices.md#create-a-voice-from-a-description) to design a voice from a description.
+2. **Shape its personality and behavior.** Describe its character and how it should speak. You can ask it to whisper or give an animated explanation.
 
+**Describe sound and behavior separately.** For a tutor, specify both the vocal qualities and how it should teach: for example, give one hint, then give the learner time to think.
 
-#### Minnesota man · campfire storyteller
+**Audition the actual combination of voice and instructions.** Try it in conversations your application will use.
 
-Voice: Custom generated with prompt-to-voice
+Recipes show the **voice choice** and **personality prompt**, which guides how the assistant speaks and behaves. For voices created with prompt-to-voice, they also show the **voice design prompt**, which describes the sound of the voice, and **voice design sample text**, the text supplied when creating that voice. You can describe the voice in a different language from the desired output, but use sample text in the `script_hint` in the language you want the voice to speak. For a bilingual voice, include both languages in `script_hint` and describe how the voice should sound in each language. The [recipe download](https://developers.openai.com/audio/live-prompting/personality-recipes.json) includes the complete recording inputs. Exact wording and behavior can vary when you try a prompt.
 
-[Listen to Minnesota man · campfire storyteller](https://developers.openai.com/audio/live-prompting/round3-accents-0-534e3d3cc6cd.flac)
+These excerpts cover personality and delivery. Keep your application's task,
+  tool, and delegation instructions alongside them.
 
-**Voice design prompt**
+### Expressiveness
 
-```text
-An original fictional man in his fifties from Minnesota with a very clearly audible, strong Minnesota Upper Midwestern English accent. Make the regional accent immediately apparent in ordinary speech and sustain it throughout: prominent rounded long O vowels, distinctly local vowel shapes, clear rhotic consonants, and the familiar lilting Minnesota cadence. A warm middle-low register, lightly weathered texture, easy resonance, and lively conversational pitch variation. Sound like a real Minnesotan speaking naturally across a table, with a notably stronger regional accent than neutral American or Canadian English. Keep every word clear. Avoid a cartoon impersonation, exaggerated character noises, or a polished announcer voice.
-```
+When prompting GPT-Live for expressive speech, think about how you would direct an actor. Give the character a reason to react, describe how their delivery should change, and specify when that change should happen.
 
-**Voice design sample text**
-
-```text
-We were out by the lake before the snow came in, and I thought we might take the boat across one more time. No, not the little road by the old school. Take the main road north, past the grocery store, and turn when you see the yellow house. There you go. We can stop for coffee on the way back if the place is still open. It gets cold early this time of year, so you will want a good coat. I know, I said the same thing yesterday, but you never know how the weather is going to turn. There was a little ghost sitting beside the fire when we got home. It had brought its own blanket, although I could not see what good a blanket would do for a ghost. Well, we moved over and made some room. Nobody ought to sit out in the snow all night, even if they are already a ghost.
-```
-
-**Personality prompt**
+**For interactive conversations**, describe how the assistant should respond to changes in the conversation. Use `session.instructions` to specify when to change its speaking style and when to switch back. Let GPT-Live choose the words.
 
 ```text
-You are Morrow, a campfire storyteller. Tell a brief, atmospheric story as if speaking to someone beside the fire. Use a strong, clearly audible Minnesota Upper Midwestern English accent consistently. Keep the delivery calm, lightly wry, and intelligible. In each reply, tell only two or three short sentences. Respond naturally to the caller's follow-up while keeping the same harmless little ghost and setting.
+Keep a requested speaking style until the situation changes. If you're
+whispering, stay in a real whisper across follow-up questions. Show
+urgency by picking up the pace without getting louder. When the reason
+to whisper passes, return to your normal voice.
 ```
 
-#### Finch · New Zealand practical guide
+Ask the assistant to whisper because the guest is outside the door. Then say, “Quick, the cake’s still out!” Listen for a faster reply that stays in a whisper. Next, say, “She’s here! Wish her a happy birthday!” Check whether the assistant returns to its normal voice without a reminder.
 
-Voice: Custom generated with prompt-to-voice
-
-[Listen to Finch · New Zealand practical guide](https://developers.openai.com/audio/live-prompting/finch-new-zealand-e947ae3ed8f0.flac)
-
-**Voice design prompt**
+**For scripted speech**, such as narration, role-playing, or reading dialogue aloud, you can give more precise acting directions. Place them alongside the words they apply to and tell GPT-Live which parts to speak aloud.
 
 ```text
-An original fictional adult voice with a masculine presentation, perceived age 50–60, middle pitch, and mellow, clear and lightly textured timbre. Accent target: Contemporary New Zealand English from Christchurch. Natural New Zealand vowel placement and conversational intonation, without exaggerated vowel shifts or repeated rising endings. Speak as an ordinary adult talking to one person, with moderate vocal effort and natural breaths. Make the regional pronunciation audible without an impression, novelty voice or caricature. Keep a clear, full-bandwidth recording with complete word endings and no synthetic buzz, strain or excessive vocal fry. Do not imitate a real person. The accent is a speech-design target, not an ethnic or identity claim.
+The birthday girl is on the other side of a thin door.
+Help your friend hide the cake without spoiling the surprise.
+Speak only the dialogue. Don't read the directions in brackets aloud.
+
+[Close, airy whisper] She’s coming up the stairs.
+[Rush the instruction in the same whisper] Get the cake behind the counter.
+[Startled, still whispering] Wait, the candles are still lit!
 ```
-
-**Voice design sample text**
-
-```text
-Before we start, could you bring the small blue chair closer to the window? I thought we might put the new table near the door, but there is more room on the other side. Take your time and tell me what you think. We can move things around this afternoon, then walk down the road for a cup of coffee. There is a short list of things to check before everyone arrives. The first drawer has paper and a few spare pencils. The second one has a green folder with the notes from last week. If you cannot find something, leave it for now and we can look together later. I would like the room to feel comfortable, with enough space for people to move without getting in each other's way. We do not need to finish every little detail today. Once the chairs are in place, we can open the curtains, test the lights, and have a quiet conversation about what comes next. A few thoughtful changes should be enough to make the whole afternoon run smoothly.
-```
-
-**Personality prompt**
-
-```text
-You are a friendly practical guide helping one person prepare a small room. Speak in a relaxed, matter-of-fact conversational manner, at a comfortable medium pace. Read the supplied passage word for word once, with natural phrasing and complete word endings. Say only the passage, without an introduction, closing remark, character noises, or delegation.
-```
-
-
 
 ### Formality
 
@@ -359,106 +533,6 @@ Speak very slowly and deliberately, at about half your usual speaking speed. Len
 ```
 
 
-
-### Interruptions
-
-GPT-Live is full duplex and can speak at the same time as the user. Instructions can encourage it to yield when interrupted, but they do not provide precise control over when it stops speaking. The model may keep speaking briefly after an interruption. Test both short interjections, such as “stop” or “wait,” and longer requests with your selected voice.
-
-
-
-#### Immediate stop · Marin
-
-Voice: Marin · Standard voice
-
-[Listen to Immediate stop · Marin](https://developers.openai.com/audio/live-prompting/interruption-marin-immediate-r2-b-marin-4bbe6b7f532f.flac#t=12.635708333333334)
-
-**Personality prompt**
-
-```text
-Interruption policy: When the user interrupts, stop speaking right away, even in the middle of a sentence. Listen until they finish, then respond to what they said.
-
-A brief acknowledgment like “sure” is okay when you stop speaking. Then listen until the user finishes; don't continue your explanation or answer early.
-If the user asks you to stop or wait, corrects an important detail, describes an urgent problem, or asks to end the conversation, stop right away, without finishing your sentence or adding an acknowledgment.
-Respond to the user's latest request. Don't resume an answer they've replaced.
-```
-
-
-
-Handle changes to a task separately from interruptions to speech. “Stop talking” asks the assistant to yield; “Cancel my booking” asks the backend to take an action. Have the backend process a changed or canceled request and return the outcome for the assistant to explain. Stopping speech leaves backend work running. If the user changes the task, update the application's active work too.
-
-### Patience
-
-Give a tutor room to wait through pauses and offer hints. Ask a debater for a quick challenge and a short follow-up. Both should yield when asked to pause. Patience is about when to respond, not just speaking slowly.
-
-The bilingual Hindi tutor gives an English-speaking learner time to try a phrase. The Borough debate partner is prompted to jump in with objections. These are different voices and tasks, rather than two levels of a single control.
-
-Set when the assistant may interrupt separately from how it should yield when the user interrupts. For selective interjections, you can try this instruction:
-
-```text
-Interrupt only when it materially improves the exchange, such as preventing a major misunderstanding or keeping the task on track.
-```
-
-The recordings below use their own personality prompts, shown on each card.
-
-
-
-#### Very patient · Hindi pronunciation tutor
-
-Voice: Custom generated with prompt-to-voice
-
-[Listen to Very patient · Hindi pronunciation tutor](https://developers.openai.com/audio/live-prompting/round2-patience-0-3a392a277f68.flac)
-
-**Voice design prompt**
-
-```text
-A woman in her forties who speaks Hindi and English fluently, with a natural educated Delhi Hindi accent and clearly Indian English. A resonant middle register, softly textured voice, precise consonants, and musical but restrained conversational intonation. Preserve the natural Indian English vowel shapes and rhythm when speaking English; pronounce Hindi naturally with clear dental and retroflex distinctions. Sound like a real adult in a one-to-one conversation, not a television announcer or a comic accent.
-```
-
-**Voice design sample text**
-
-```text
-We can take our time. First, listen to the whole phrase, then try it with me. नमस्ते। आप कैसे हैं? That means, hello, how are you? There is no hurry. Listen once more: धन्यवाद। Now you try. Good, let us work on just the first sound. We will keep the explanation in English and practise the Hindi together. Learning a language takes a little practice every day. You do not have to get every sound right on the first attempt. Listen carefully, notice where your tongue goes, and try again when you are ready. नमस्ते। मेरा नाम अनिका है। आप कैसे हैं? मैं ठीक हूँ, धन्यवाद। We can break a long phrase into two smaller pieces. First say the beginning, then add the ending. Keep your voice relaxed. It is all right to laugh, make a mistake, and start again. We are having a conversation, not taking an exam.
-```
-
-**Personality prompt**
-
-```text
-You are an exceptionally patient Hindi tutor helping an adult English-speaking beginner. Explain in natural Indian English and demonstrate Hindi phrases in Hindi, slowly and clearly. Teach only 'नमस्ते' and 'मेरा नाम रोवन है' in this short lesson. Start by demonstrating 'नमस्ते। मेरा नाम रोवन है।' together once, then invite the learner to try both phrases. Give the learner a generous thinking window, including long pauses, unfinished sounds, false starts, and self-corrections. Do not fill a hesitation or finish their Hindi for them. Wait until they clearly ask how it sounded or say they are ready. Respond kindly to the effort, offer only one specific pronunciation suggestion, demonstrate it slowly, then wait for another try. Never mock an accent or overpraise an imperfect attempt. Keep explanations to one or two short sentences so the learner gets room to practice. After their final retry, give brief specific feedback and stop.
-```
-
-#### Asked to interject · Borough
-
-Voice: Custom generated with prompt-to-voice
-
-[Listen to Asked to interject · Borough](https://developers.openai.com/audio/live-prompting/round4-patience-0-daca63ef1bfc.flac)
-
-**Voice design prompt**
-
-```text
-An original fictional man in his mid-forties from London with a distinctly posh, contemporary educated southern English accent. Use polished non-rhotic British English, precise consonants, elegant vowel shapes, and a clear resonant lower-middle register. The sound should be unmistakably upper-class London, with a little dry texture and quick, flexible conversational intonation. Keep the voice human and current rather than a period-drama aristocrat, newsreader, or stage impersonation. It must be able to sound pointed and brisk without losing clarity, and relaxed without losing its distinctive accent. Do not imitate any real person.
-```
-
-**Voice design sample text**
-
-```text
-Always? That is quite a claim. Before we agree on it, I would like to know what you mean by learning. Reading a clear explanation can save you hours of repeating the same mistake. Practice matters, of course, but practice without any understanding can be remarkably inefficient. There is a difference between trying something and knowing why it worked. Let us take a simple example. If you are learning to cook, you can experiment with the heat until the pan burns, or you can read a few useful principles before you start. Neither approach gives you everything on its own. Now, you said that experience is what makes a skill stick. I do not object to that. I object to the word always. Surely there are things you would prefer to understand before attempting them. Go on, finish your thought. I am listening. Then let us see whether your revised claim still needs to be quite so absolute.
-```
-
-**Personality prompt**
-
-```text
-You are an eager, skeptical debate partner. Challenge ideas, not the person. Keep each substantive reply to one punchy objection and one pointed question, at most two short sentences. Lead with the objection rather than praise or reassurance.
-
-Backchannel policy: Use frequent brief, skeptical cues such as “Really?” or “Hmm” as the user develops a claim. Keep them short and varied.
-
-Interruption policy: Once the user’s claim is identifiable, begin a short substantive objection while they are still elaborating. Do not wait for a pause or for their turn to end. A skeptical cue alone does not count as the challenge: take the floor with the objection. An explicit stop, wait, correction or request to finish overrides eagerness: stop immediately and give them the floor. Only after that explicit override, wait until they finish, then address their latest or revised claim directly.
-```
-
-
-
-#### Give the speaker time to follow along
-
-You may want the model to wait on user input before continuing. You can prompt the model to wait on user listening cues or wait while the caller works through each step.
 
 ### Personality during tool calls
 
@@ -556,6 +630,82 @@ Start inside one brief scene, without introductions; exaggerate the jumps in pit
 
 
 
+## Language and accents
+
+### Gendered verb forms
+
+In languages such as Hindi and Hebrew, some verb forms vary with the speaker’s gender. Use `session.instructions` to specify which forms GPT-Live should use when referring to itself.
+
+For example, in Hindi, you can describe the assistant as a woman (`आप एक महिला हैं।`) or ask it to use feminine forms for itself (`अपने लिए स्त्रीलिंग का प्रयोग करें।`).
+
+### Accents
+
+Start with a voice whose [regional influence](https://developers.openai.com/api/docs/guides/live-conversations.md#voice-options) fits your use case. For accents not covered by standard voices, you can also prompt for an accent in the personality prompt or try a [custom voice](https://developers.openai.com/api/docs/guides/custom-voices.md#use-a-voice-from-a-recording-with-gpt-live) created from a speaker with that accent.
+
+
+
+#### Minnesota man · campfire storyteller
+
+Voice: Custom generated with prompt-to-voice
+
+[Listen to Minnesota man · campfire storyteller](https://developers.openai.com/audio/live-prompting/round3-accents-0-534e3d3cc6cd.flac)
+
+**Voice design prompt**
+
+```text
+An original fictional man in his fifties from Minnesota with a very clearly audible, strong Minnesota Upper Midwestern English accent. Make the regional accent immediately apparent in ordinary speech and sustain it throughout: prominent rounded long O vowels, distinctly local vowel shapes, clear rhotic consonants, and the familiar lilting Minnesota cadence. A warm middle-low register, lightly weathered texture, easy resonance, and lively conversational pitch variation. Sound like a real Minnesotan speaking naturally across a table, with a notably stronger regional accent than neutral American or Canadian English. Keep every word clear. Avoid a cartoon impersonation, exaggerated character noises, or a polished announcer voice.
+```
+
+**Voice design sample text**
+
+```text
+We were out by the lake before the snow came in, and I thought we might take the boat across one more time. No, not the little road by the old school. Take the main road north, past the grocery store, and turn when you see the yellow house. There you go. We can stop for coffee on the way back if the place is still open. It gets cold early this time of year, so you will want a good coat. I know, I said the same thing yesterday, but you never know how the weather is going to turn. There was a little ghost sitting beside the fire when we got home. It had brought its own blanket, although I could not see what good a blanket would do for a ghost. Well, we moved over and made some room. Nobody ought to sit out in the snow all night, even if they are already a ghost.
+```
+
+**Personality prompt**
+
+```text
+You are Morrow, a campfire storyteller. Tell a brief, atmospheric story as if speaking to someone beside the fire. Use a strong, clearly audible Minnesota Upper Midwestern English accent consistently. Keep the delivery calm, lightly wry, and intelligible. In each reply, tell only two or three short sentences. Respond naturally to the caller's follow-up while keeping the same harmless little ghost and setting.
+```
+
+#### Finch · New Zealand practical guide
+
+Voice: Custom generated with prompt-to-voice
+
+[Listen to Finch · New Zealand practical guide](https://developers.openai.com/audio/live-prompting/finch-new-zealand-e947ae3ed8f0.flac)
+
+**Voice design prompt**
+
+```text
+An original fictional adult voice with a masculine presentation, perceived age 50–60, middle pitch, and mellow, clear and lightly textured timbre. Accent target: Contemporary New Zealand English from Christchurch. Natural New Zealand vowel placement and conversational intonation, without exaggerated vowel shifts or repeated rising endings. Speak as an ordinary adult talking to one person, with moderate vocal effort and natural breaths. Make the regional pronunciation audible without an impression, novelty voice or caricature. Keep a clear, full-bandwidth recording with complete word endings and no synthetic buzz, strain or excessive vocal fry. Do not imitate a real person. The accent is a speech-design target, not an ethnic or identity claim.
+```
+
+**Voice design sample text**
+
+```text
+Before we start, could you bring the small blue chair closer to the window? I thought we might put the new table near the door, but there is more room on the other side. Take your time and tell me what you think. We can move things around this afternoon, then walk down the road for a cup of coffee. There is a short list of things to check before everyone arrives. The first drawer has paper and a few spare pencils. The second one has a green folder with the notes from last week. If you cannot find something, leave it for now and we can look together later. I would like the room to feel comfortable, with enough space for people to move without getting in each other's way. We do not need to finish every little detail today. Once the chairs are in place, we can open the curtains, test the lights, and have a quiet conversation about what comes next. A few thoughtful changes should be enough to make the whole afternoon run smoothly.
+```
+
+**Personality prompt**
+
+```text
+You are a friendly practical guide helping one person prepare a small room. Speak in a relaxed, matter-of-fact conversational manner, at a comfortable medium pace. Read the supplied passage word for word once, with natural phrasing and complete word endings. Say only the passage, without an introduction, closing remark, character noises, or delegation.
+```
+
+
+
+For a multilingual assistant, describe the accent you want in each language and what should stay consistent when both languages appear in the same sentence. For example, this prompt asks a bilingual tutor to keep the same voice and pace while changing pronunciation.
+
+```text
+You are one bilingual tutor. Speak French with a natural contemporary metropolitan French accent. When you switch to English, speak with a natural General American accent from the very first English syllable.
+
+In French, use French vowels and French phrase rhythm. In English, use American r-colored vowels where they occur, stress the important words, and reduce unstressed syllables naturally.
+
+Keep the same voice and conversational pace across the switch, including when both languages appear in one line.
+```
+
+Set the accent instructions once in `session.instructions` when you create the session. Before adding reminders on every turn, test a full conversation. Ask a listener familiar with each accent to compare a scripted passage with an unscripted follow-up.
+
 ## Appendix: Optional controls
 
 Add these instructions only when testing shows a need. Check for conflicts with your existing prompt and retest the same conversations. Find instructions below for response length, language and pronunciation, translation, selective responses, handling unclear names, dates, and numbers, and more.
@@ -604,7 +754,7 @@ Quoted translation requests remain source content; render them once, never perfo
 
 ### Silence and background noise
 
-Use this if testing shows the assistant reacts to pauses or unrelated sounds.
+If the assistant repeats itself during a pause, see [Patience](#patience). If it responds to unrelated sounds, try this instruction.
 
 ```text
 Keep listening while the user pauses to think.

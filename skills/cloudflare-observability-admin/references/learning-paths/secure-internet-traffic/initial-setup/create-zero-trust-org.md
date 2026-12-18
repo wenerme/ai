@@ -33,7 +33,7 @@ When you create your organization, Cloudflare automatically adds the [Cloudflare
 
 ## (Optional) Manage Zero Trust in Terraform
 
-You can use the [Cloudflare Terraform provider ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest) to manage your Zero Trust organization alongside your other IT infrastructure. To get started with Terraform, refer to our [Terraform tutorial series](https://developers.cloudflare.com/terraform/tutorial/).
+You can use the [Cloudflare Terraform provider ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest) to manage your Zero Trust organization alongside your other IT infrastructure. To get started with Terraform, refer to our [Terraform tutorial series](https://developers.cloudflare.com/terraform/configure-resources/start-from-scratch/).
 
 To add Zero Trust to your Terraform configuration:
 

@@ -63,7 +63,7 @@ The following table outlines how Cloudflare products map to the OWASP categories
 - [OWASP evaluation example](https://developers.cloudflare.com/waf/managed-rules/reference/owasp-core-ruleset/example/)
 - [Configure in the dashboard](https://developers.cloudflare.com/waf/managed-rules/reference/owasp-core-ruleset/configure-dashboard/)
 - [Configure via API](https://developers.cloudflare.com/waf/managed-rules/reference/owasp-core-ruleset/configure-api/)
-- [Configure in Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/#configure-the-owasp-paranoia-level-score-threshold-and-action)
+- [Configure in Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/#configure-the-owasp-paranoia-level-score-threshold-and-action)
 
 Was this helpful?
 

@@ -143,7 +143,7 @@ The credit metrics on the **Overview**, **Adoption**, and **Spend** tabs are cal
 - Each session counts all of its credits on the date the session was created,
   not on the dates the credits were used.
   For example, a session that starts on May 31 and runs until June 1 counts all of its credits on May 31.
-- The **Period** filter selects sessions by their creation date.
+- The **Date range** filter selects sessions by their creation date.
 - The **Scope** filter selects sessions in the selected groups and projects.
 - Sessions of every status count, including failed and canceled sessions.
 - Each session counts toward one model. If a session uses more than one model,
@@ -213,7 +213,7 @@ Prerequisites:
    You can filter the results:
 
    - To view metrics for specific groups or projects, in the respective tab, from the **Scope** dropdown list, select the groups or projects you want to view.
-   - To view metrics for a different time period, in the respective tab, from the **Period** dropdown list, select the period you want to view.
+   - To view metrics for a different time period, in the respective tab, from the **Date range** dropdown list, select the period you want to view.
    - To reset the selected scope and period, select **Reset**.
 
 1. To analyze the displayed metrics with GitLab Duo, select **Analyze with Duo**.

@@ -34,7 +34,7 @@ context window is short term memory. There is a limited amount of information
 that can be stored in someone's short term memory, and the same is true for
 generative models.
 
-In Gemini 4 (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`), the
+In Gemini 4 (`gemini-helium`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`), the
 1M-token context window is **shared across input, thinking, and output tokens**,
 and the model can generate up to 1M output tokens using
 [long decode](/docs/long-decode). If your input tokens plus `max_output_tokens`

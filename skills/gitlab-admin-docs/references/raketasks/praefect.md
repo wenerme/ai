@@ -15,6 +15,20 @@ Rake tasks are available for projects that have been created on Praefect storage
 
 You can check replicas for a specific project or for all projects.
 
+The output has one row for each project. The columns are:
+
+- The project ID.
+- The project path.
+- One checksum column for each Gitaly node, with the primary node first.
+
+For example:
+
+```plaintext
+Project ID | Project path     | gitaly-2 (primary)                       | gitaly-1                                 | gitaly-3
+-----------------------------------------------------------------------------------------------------------------------------------------
+42         | my-group/my-repo | 23c4422629234d62b62adacafd0a33a8364e8619 | 23c4422629234d62b62adacafd0a33a8364e8619 | 23c4422629234d62b62adacafd0a33a8364e8619
+```
+
 Run this Rake task on the node on which GitLab is installed and not on the node on which Praefect is installed.
 
 ### Check replicas for a specific project

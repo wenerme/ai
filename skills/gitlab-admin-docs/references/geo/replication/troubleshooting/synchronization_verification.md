@@ -376,14 +376,14 @@ delete_orphaned_uploads(dry_run: false)
 
 ### Orphaned exclusive lease keys blocking repository sync
 
-Repository synchronization may be blocked when an exclusive lease key is orphaned, preventing sync operations for up to 8 hours.
+Repository synchronization may be blocked when an exclusive lease key is orphaned, preventing sync operations for up to 3 hours.
 
 **Symptoms:**
 
 - Repository sync blocked: the replication state of the affected repository alternates between `pending` and `failed` states.
 - Increased count of log lines with "Cannot obtain an exclusive lease" message in `geo.log`.
 - No active sync job running for the affected repository.
-- Affects a single repository for up to 8 hours until the lease expires.
+- Affects a single repository for up to 3 hours until the lease expires.
 
 **Diagnosis:**
 
@@ -402,7 +402,7 @@ Repository synchronization may be blocked when an exclusive lease key is orphane
 **Workaround:**
 
 > [!warning]
-> The recommended approach is to wait for the 8-hour lease expiration. Manual lease release should only be used when
+> The recommended approach is to wait for the 3-hour lease expiration. Manual lease release should only be used when
 > immediate sync is critical and you have confirmed no sync job is actively running.
 
 To manually release an orphaned lease key:

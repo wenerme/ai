@@ -30,14 +30,14 @@ Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completi
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon)
 
-Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
+Gemini Helium — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 
-*   *Model code* **gemini-4-hydrogen**
+*   *Model code* **gemini-helium**
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
-[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium)
 
 Gemini Live 1 — Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking and WebRTC support.
 
@@ -121,6 +121,18 @@ Endpoint
 <td>
 
 `gemini-4-neon`
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Gemini Helium](/docs/models/gemini-helium)
+
+</td>
+<td>
+
+`gemini-helium`
 
 </td>
 </tr>
@@ -595,7 +607,7 @@ and pacing.
 > limiting access to the 2.5 models to users who have actively used them in the
 > past. `gemini-2.5-flash-lite` is not deprecated and will continue to be served
 > until further notice through the API. For any new projects, use our latest
-> models: Gemini 4 Hydrogen or 3.5 Flash-Lite. This helps us maintain sufficient
+> models: Gemini Helium or 3.5 Flash-Lite. This helps us maintain sufficient
 > capacity for both ongoing legacy workflows and new applications.
 
 <table>

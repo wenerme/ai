@@ -212,6 +212,10 @@ Prerequisites:
 - The group must be a top-level group.
 - GitLab Duo Code Suggestions must be enabled.
 - For GitLab Self-Managed, [ClickHouse for contribution analytics](../group/contribution_analytics/_index.md#contribution-analytics-with-clickhouse) must be configured.
+- For GitLab Self-Managed, to view the  metric and the
+  **Pipelines using GitLab Duo Agent Platform over time** chart,
+  [Siphon data replication](https://docs.gitlab.com/orbit/self-managed/data-replication/) must be set up.
+  Without Siphon, these two panels don't show data. The other panels work as usual.
 
 1. In the top bar, select **Search or go to** > **Explore**.
 1. In the left sidebar, select **GitLab Intelligence**.

@@ -80,10 +80,13 @@ Mark my to-dos on merge request 42 in project gitlab-org/gitlab as done
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/636668) to return `diffsOverflow` and a `system_instruction` when the merge request diff exceeds the diff size limits in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646016) to return `mergeAfter` in the base response in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/632849) to return `milestone` in the base response and accept at most six `include` facets in one call, in GitLab 19.8.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282297) to return `assignees` when no facets are requested in GitLab 19.8.
 
 Retrieves a merge request and, optionally, its diffs, commits, notes, pipelines, discussions, approvals, or
 conflicts.
 The base response includes reviewers, labels, milestone, `diffHeadSha`, `detailedMergeStatus`, and `mergeAfter`.
+If you omit `include` or pass an empty array, the response also includes `assignees`.
+Responses that include facets omit `assignees`.
 Labels retain the raw GraphQL connection shape, with `nodes` containing each label's `id`
 and `title`. In contrast, `list_merge_requests` returns labels as a flat list of titles.
 Additional associated data is returned when you request it with the `include` parameter.

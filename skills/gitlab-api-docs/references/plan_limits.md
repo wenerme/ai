@@ -116,7 +116,7 @@ PUT /application/plan_limits
 | `enforcement_limit`               | integer | no       | Maximum storage size for root namespace limit enforcement in MiB. |
 | `generic_packages_max_file_size`  | integer | no       | Maximum generic package file size in bytes. |
 | `git_egress_bytes_per_month`      | integer | no       | Maximum number of bytes a top-level group or personal namespace can fetch through Gitway each month. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. |
-| `git_egress_limit_mode`           | string  | no       | What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. |
+| `git_egress_limit_mode`           | string  | no       | What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `throttle` allows them and slows down clones and fetches over HTTPS and SSH at a rate that Gitway sets. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8. |
 | `helm_max_file_size`              | integer | no       | Maximum Helm chart file size in bytes. |
 | `maven_max_file_size`             | integer | no       | Maximum Maven package file size in bytes. |
 | `notification_limit`              | integer | no       | Maximum storage size for root namespace limit notifications in MiB. |

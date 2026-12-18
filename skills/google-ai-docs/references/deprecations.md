@@ -68,12 +68,12 @@ Recommended replacement
 <tr>
 <th>
 
-`gemini-4-live`
+`gemini-helium`
 
 </th>
 <th>
 
-December 2, 2026
+December 18, 2026
 
 </th>
 <th>
@@ -82,6 +82,24 @@ No shutdown date announced
 
 </th>
 <th></th>
+</tr>
+<tr>
+<td>
+
+`gemini-4-live`
+
+</td>
+<td>
+
+December 2, 2026
+
+</td>
+<td>
+
+No shutdown date announced
+
+</td>
+<td></td>
 </tr>
 <tr>
 <td>

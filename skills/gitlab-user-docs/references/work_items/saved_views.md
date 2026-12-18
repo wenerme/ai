@@ -151,7 +151,7 @@ To change the view mode of a saved view:
 1. In the top bar, select  and find your project or group.
 1. In the left sidebar, select  > .
 1. Select the saved view.
-1. To the right of the filter bar, select  or .
+1. To the right of the filter bar, select  () or  ().
 1. Select .
 
 ## Saved view limits

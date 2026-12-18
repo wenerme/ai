@@ -10,7 +10,7 @@ Use the Scanner Enablement Wizard to apply [security configuration profiles](sec
 to projects in a group. The wizard configures dependency scanning, SAST, and secret
 detection, and updates the coverage shown in the [security inventory](../security_inventory/_index.md).
 When the [business logic profile](security_configuration_profiles.md#business-logic-profile) or the
-[SkillGuard profile](security_configuration_profiles.md#skillguard-profile) is available for the top-level group,
+[Skill Analyzer profile](security_configuration_profiles.md#skill-analyzer-profile) is available for the top-level group,
 the wizard also offers those profiles, and Quick setup selects them by default.
 
 Prerequisites:

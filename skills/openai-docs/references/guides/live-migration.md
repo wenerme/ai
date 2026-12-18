@@ -6,12 +6,20 @@ GPT-Live handles listening and speaking. A backend decides how to complete tasks
 
 This guide uses an appointment assistant: check availability, ask the user to confirm a slot, then book it. Start with a connected session from [Getting started](https://developers.openai.com/api/docs/guides/live.md), and keep representative conversations from your existing application for comparison.
 
+## Upgrade from GPT-Live-1.1
+
+Set `session.model` to `gpt-live-1.2` when you start a new session. Keep your current backend model and tools. An audio-only app can keep its existing media setup.
+
+- For video input, [add a send-only video transceiver before creating the WebRTC offer](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video). Open the camera when the caller chooses to share.
+- To let a Responses model hear tone and emphasis, [include audio from the latest caller turn](https://developers.openai.com/api/docs/guides/live-delegation.md#include-the-callers-audio) alongside the transcript.
+- To give callers more time to finish, [set speech eagerness](https://developers.openai.com/api/docs/guides/live-conversations.md#choose-when-to-start-a-reply) to `"low"` at startup. Use `"high"` for earlier replies or omit the field to keep the default, `"medium"`.
+
 ## Before you migrate
 
 Record the requirements your migrated application must preserve:
 
 - **Tools and business rules:** List your existing prompts, tools, and workflows, including the conditions for each action.
-- **Input types:** Identify where audio, typed text, and images enter your application and which backend needs them. See [Add images and visual context](https://developers.openai.com/api/docs/guides/live-delegation.md#add-images-and-visual-context).
+- **Input types:** Identify where audio, typed text, images, and video enter your application and which parts of the application need them. See [Add images and visual context](https://developers.openai.com/api/docs/guides/live-delegation.md#add-images-and-visual-context).
 - **Decisions that depend on audio:** Identify decisions that need the original sound, beyond the words in a transcript. See [Preserve decisions that depend on audio](https://developers.openai.com/api/docs/guides/live-migration.md?migration-path=realtime#preserve-decisions-that-depend-on-audio).
 - **Speech and playback:** Specify when speech may start, when it must stop, and which checks must finish before audio plays.
 - **Permissions and guardrails:** List authorization, confirmation, and input/output checks, and where your application enforces them. See [Adapt your guardrails](#adapt-your-guardrails).
@@ -412,13 +420,13 @@ If the Thursday booking already succeeded, check its current status and handle t
 
 Keep each transcript fragment exactly as received, along with its speaker, `start_ms`, and `end_ms`. Use that information to update the appropriate caller or assistant caption or chat bubble, including when a fragment arrives late or both people speak at once. Choose message boundaries in your application and track audio playback in your player; the transcript timestamps do not identify exact word playback times. Clarify important dates, names, and numbers when intent is uncertain. See [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations.md) for transcript and context handling.
 
-**Images and screen context:** If your Realtime application accepts images, route them to a vision-capable backend and return relevant text to GPT-Live. Both client and Responses delegation support this pattern. See [Add images and visual context](https://developers.openai.com/api/docs/guides/live-delegation.md#add-images-and-visual-context).
+**Images and screen context:** For a changing view, [add a video track to a GPT-Live-1.2 WebRTC session](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video). If a backend task needs a specific image, keep sending that image to a vision-capable backend through [Responses or client delegation](https://developers.openai.com/api/docs/guides/live-delegation.md#add-images-and-visual-context).
 
 ### Preserve decisions that depend on audio
 
-Some decisions require the sound itself, such as detecting a voicemail beep or recognizing a recorded greeting from its timing. GPT-Live hears the call, but delegation does not automatically send audio to your backend. In client mode, `session.delegation.created` contains an ID and timing information; your application supplies the request context and any audio the backend needs.
+For tasks that depend on tone or emphasis, [include the caller’s audio in Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md#include-the-callers-audio). In client mode, `session.delegation.created` contains an ID and timing information. Your application supplies the request context and audio.
 
-For answering-machine detection, explicitly route incoming audio to an audio-capable detector. One application-managed architecture to evaluate runs a separate Realtime session alongside GPT-Live for part of the call:
+To detect a voicemail beep or a recorded greeting, route incoming audio directly to an audio-capable detector. One application-managed architecture to evaluate runs a separate Realtime session alongside GPT-Live for part of the call:
 
 1. Send a copy of the incoming call audio to both sessions.
 2. Have the detector report its classification through a structured function call. Check each result against your schema, reject stale results, and keep an unknown state when evidence is insufficient. Allow later evidence to revise the decision.

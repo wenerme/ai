@@ -1038,6 +1038,23 @@ Get configured DevOps adoption namespaces. **Status**: Beta. This endpoint is su
 | ---- | ---- | ----------- |
 | `displayNamespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Filter by display namespace. |
 
+## `duoChatUnavailableReason`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Reason GitLab Duo Chat is unavailable to the current user in the given project or group. Without a project or group, only the default GitLab Duo namespace of the user is taken into account, and identity verification is not checked. Returns `NONE` when no reason applies, and null when the caller is not allowed to read it.
+
+**Returns:** [`AiDuoChatUnavailableReason`](enums.md#aiduochatunavailablereason)
+
+### `duoChatUnavailableReason` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `groupId` | [`GroupID`](scalars.md#groupid) | Global ID of the group the user wants to use GitLab Duo Chat in. |
+| `projectId` | [`ProjectID`](scalars.md#projectid) | Global ID of the project the user wants to use GitLab Duo Chat in. |
+
 ## `duoDefaultNamespaceCandidates`
 
 - Status: Experiment
@@ -1117,6 +1134,7 @@ List the workflows owned by the current user. This field is a [connection](objec
 | `excludeTypes` | [`[String!]`](scalars.md#string) | Types of flows to exclude (for example, ["software_development", "chat"]). |  |
 | `ids` | [`[AiDuoWorkflowsWorkflowID!]`](scalars.md#aiduoworkflowsworkflowid) | Filter flows by a list of IDs. |  |
 | `mergeRequestIid` | [`String`](scalars.md#string) | IID of a merge request to filter flows by. Requires `projectId` or `projectPath` outside a project. |  |
+| `namespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Global ID of the namespace the flows were created in without a project, for example a chat started from an epic. Flows of its projects and subgroups are not included. Not supported on a project. |  |
 | `projectId` | [`ProjectID`](scalars.md#projectid) | Global ID of the project that contains the flows. |  |
 | `projectPath` | [`ID`](scalars.md#id) | Full path of the project that contains the flows. |  |
 | `search` | [`String`](scalars.md#string) | Flow title or goal to search for. Words shorter than 3 characters are ignored and at most 10 words are matched. If every word is shorter than 3 characters, the whole term must match the title or goal exactly. Searches also only match sessions created in the last 30 days, unless the search is only session IDs. |  |
@@ -1125,7 +1143,7 @@ List the workflows owned by the current user. This field is a [connection](objec
 | `statuses` | [`[DuoWorkflowStatus!]`](enums.md#duoworkflowstatus) | Exact statuses to filter flow sessions by. Cannot be combined with statusGroup. |  |
 | `type` | [`String`](scalars.md#string) | Type of flow to filter by (for example, software_development or foundational_chat_agents). |  |
 | `updatedAfter` | [`ISO8601DateTime`](scalars.md#iso8601datetime) | Filters flows updated after a given date. |  |
-| `workItemIid` | [`String`](scalars.md#string) | IID of a work item to filter flows by. Requires `projectId` or `projectPath` outside a project. |  |
+| `workItemIid` | [`String`](scalars.md#string) | IID of a work item to filter flows by. Outside a project, requires `projectId` or `projectPath`, or `namespaceId` for a work item of the namespace itself, such as an epic. |  |
 | `workflowId` | [`AiDuoWorkflowsWorkflowID`](scalars.md#aiduoworkflowsworkflowid) | Flow ID to filter by. |  |
 
 ## `echo`

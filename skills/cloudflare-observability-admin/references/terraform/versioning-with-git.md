@@ -1,0 +1,97 @@
+---
+agent:
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+  endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+description: Manage your Cloudflare configuration in Terraform with Git, merge requests, and pipelines.
+title: Versioning with Git
+image: https://developers.cloudflare.com/terraform/versioning-with-git/og.png?v=f3f766384826a8a9
+---
+
+[Skip to content](#main-content)
+
+> Documentation Index
+> Fetch the complete documentation index at: https://developers.cloudflare.com/terraform/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Versioning with Git
+
+With your Cloudflare configuration in Terraform files, you can manage it the same way you manage code: keep every version in Git, review each change before it is applied, and roll back when you need to.
+
+Cloudflare provides a [recommended workflow](https://developers.cloudflare.com/terraform/versioning-with-git/recommended-workflow/) that you can copy or adapt. You can adopt it in two stages:
+
+1. [Store your configuration in Git](https://developers.cloudflare.com/terraform/versioning-with-git/track-history/) to track history, review changes, and roll back.
+2. [Add a CI/CD pipeline](https://developers.cloudflare.com/terraform/versioning-with-git/recommended-workflow/) that plans and applies changes for you.
+
+The examples use GitLab, but the workflow works with any Git service and CI/CD system.
+
+## How it works
+
+In this example, a team edits a Terraform file (`rules.tf`) to increase a rate limit from 100 to 200 requests per minute, then rolls back the change. The team reviews changes through merge requests (called pull requests on GitHub).
+
+```
+block-beta
+  columns 4
+  s["Your actions"] g["Version control (Git)"] t["<b>Terraform</b><br/><i>Can run automatically via CI/CD</i>"] c["Cloudflare"]
+  s1["<b>Initial configuration</b><br/>Start on the main branch"]
+  v1["<b>v1 · Current</b><br/>rules.tf<br/>requests_per_period = 100"]
+  space
+  l1["<b>Live</b><br/>100 requests/min"]
+  s2["<b>Draft a change</b><br/>Create a branch and<br/>open a merge request"]
+  v2["<b>v2 · Draft</b><br/>rules.tf<br/>requests_per_period = 200"]
+  p["<b>Preview changes</b><br/>100 → 200"]
+  l2["<b>Unchanged</b><br/>100 requests/min"]
+  s3["<b>Review and approve</b><br/>Merge into main"]
+  v3["<b>v2 · Approved</b><br/>rules.tf<br/>requests_per_period = 200"]
+  a["<b>Apply changes →</b>"]
+  l3["<b>Updated</b><br/>200 requests/min"]
+  s4["<b>Roll back</b><br/>Revert the merge and<br/>merge the revert"]
+  v4["<b>v3 · Revert v2</b><br/>rules.tf<br/>requests_per_period = 100"]
+  r["<b>Apply changes →</b>"]
+  l4["<b>Restored</b><br/>100 requests/min"]
+  classDef heading fill:#334155,color:#fff,stroke:none
+  classDef step fill:transparent,stroke:none
+  classDef draft stroke-dasharray:5 4
+  classDef cf stroke:#f6821f,stroke-width:2px
+  class s,g,t,c heading
+  class s1,s2,s3,s4 step
+  class v2,p draft
+  class l1,l2,l3,l4 cf
+
+```
+
+Changes to your Terraform files do not affect your live configuration until Terraform applies them. Reverting a change creates a new version in Git, preserving the change history. The rule in this example uses a `period` of 60 seconds, and the version numbers are illustrative labels for Git revisions.
+
+You can run Terraform manually or use the [recommended CI/CD workflow](https://developers.cloudflare.com/terraform/versioning-with-git/recommended-workflow/) to automatically preview and apply changes as part of your Git workflow.
+
+## What a CI/CD pipeline adds
+
+A pipeline can add:
+
+- **A plan in every merge request**: the pipeline runs `terraform plan`, so reviewers see what will change in Cloudflare, not only the changed files.
+- **Controlled access**: only the pipeline holds the token that applies changes, so nobody applies changes from their own computer.
+- **Consistent applies**: after you merge, the pipeline runs `terraform apply` from the main branch, one change at a time.
+- **Drift detection**: a scheduled check tells you when someone changes Cloudflare outside Git.
+
+If you use a different Git service or CI/CD system, refer to [Use your own pipeline](https://developers.cloudflare.com/terraform/versioning-with-git/recommended-workflow/#use-your-own-pipeline).
+
+- [Track your history](https://developers.cloudflare.com/terraform/versioning-with-git/track-history/)
+- [Store state remotely](https://developers.cloudflare.com/terraform/versioning-with-git/store-state-remotely/)
+- [Recommended workflow](https://developers.cloudflare.com/terraform/versioning-with-git/recommended-workflow/)
+- [Make, review and undo a change](https://developers.cloudflare.com/terraform/versioning-with-git/make-review-and-undo-a-change/)
+- [Roll out rule changes gradually](https://developers.cloudflare.com/terraform/versioning-with-git/roll-out-rule-changes-gradually/)
+- [See what a change removes](https://developers.cloudflare.com/terraform/versioning-with-git/see-what-a-change-removes/)
+- [Spot changes made in the dashboard](https://developers.cloudflare.com/terraform/versioning-with-git/spot-changes-made-in-the-dashboard/)
+
+Was this helpful?
+
+YesNo
+
+## On this page
+
+[![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
+
+```json
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/terraform/versioning-with-git/#page","headline":"Versioning with Git","description":"Manage your Cloudflare configuration in Terraform with Git, merge requests, and pipelines.","url":"https://developers.cloudflare.com/terraform/versioning-with-git/","inLanguage":"en","image":"https://developers.cloudflare.com/terraform/versioning-with-git/og.png?v=f3f766384826a8a9","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+```

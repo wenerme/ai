@@ -385,13 +385,11 @@ To configure your own runner for flows:
    - When you create the runner, in the **Tags** field, enter `gitlab--duo`.
    - For an existing runner, [edit the jobs the runner can run](../../../../ci/runners/configure_runners.md#control-jobs-that-a-runner-can-run)
      and enter `gitlab--duo` in the **Tags** field.
-   - If you configure runners with a `config.toml` file, add the tag to the `[[runners]]` section:
-
-     ```toml
-     [[runners]]
-       executor = "docker"
-       tags = ["gitlab--duo"]
-     ```
+   - If you create or update runners with the API, include `gitlab--duo` in the `tag_list` attribute.
+     When you update a runner, `tag_list` replaces the existing tags,
+     so also list any tags the runner already has.
+     For more information, see [create a runner linked to a user](../../../../api/users.md#create-a-runner-linked-to-a-user)
+     and [update runner's details](../../../../api/runners.md#update-runners-details).
 
 1. Configure the runner to use an [executor](https://docs.gitlab.com/runner/executors/) that
    supports Docker images, like `docker`, `docker-autoscaler`, or `kubernetes`.
@@ -470,7 +468,6 @@ For example:
 ```toml
 [[runners]]
   executor = "docker"
-  tags = ["gitlab--duo"]
   [runners.docker]
     privileged = true
 ```

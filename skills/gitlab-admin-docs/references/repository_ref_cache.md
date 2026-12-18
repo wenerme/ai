@@ -95,6 +95,8 @@ To count every hit, use the `gitlab_ref_cache_operations_total` metric instead.
 
 ### Disable the cache
 
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280409) in GitLab 19.8 to expire both caches whenever GitLab expires cached branch or tag names.
+
 To stop using the cache, disable the feature flag:
 
 ```ruby
@@ -103,9 +105,18 @@ Feature.disable(:ref_cache_with_rebuild_queue)
 
 GitLab then uses the cache it used before you enabled the flag, which discards the cached names
 on every push.
-That cache is not updated while the flag is enabled.
-A project might show the branches and tags it had when you enabled the flag.
-The branch list stays out of date until the next branch push, and the tag list until the next tag push.
+In GitLab 19.8 and later, GitLab also clears the cache that is not in use
+whenever it expires cached branch and tag names.
+The names then stay current when you disable or enable the flag.
+
+If you enabled the flag before GitLab 19.8, GitLab did not update the cache that is not in use
+while the flag was enabled.
+Redis deletes that cache at most two weeks after you enable the flag.
+If you disable the flag less than two weeks after you enabled it, a project might show the
+branches and tags it had when you enabled the flag.
+The branch list stays out of date until the first branch push after you disable the flag or
+upgrade to GitLab 19.8, whichever is earlier.
+The tag list stays out of date until the first tag push after that point.
 This affects every repository that used the cache, including project wiki, project snippet, and
 design repositories.
 
@@ -124,6 +135,6 @@ repository.expire_tags_cache
 These commands do not expire the cache for the wiki, snippet, or design repositories of the project.
 To expire the cache for those repositories too, use the `cache:clear` Rake task.
 
-If you enable the flag again less than 7 hours after you disable it, the cache might return
-names from before you disabled it.
+If you disabled the flag before GitLab 19.8 and enable it again less than 7 hours later,
+the cache might return names from before you disabled it.
 To prevent this, wait 7 hours before you enable it again.

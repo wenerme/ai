@@ -1,15 +1,18 @@
 # Onboarding Agent
 
 - Tier: Premium, Ultimate
-- Add-on: GitLab Duo
-- Offering: GitLab.com, GitLab Self-Managed
-- Status: Experiment
+- Offering: GitLab.com
+- Status: Limited availability
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245452) in GitLab 19.4 as an [experiment](../../../../policy/development_stages_support.md#experiment)
   [with a feature flag](../../../../administration/feature_flags/_index.md) named `onboarding_guide_agent`.
   Disabled by default.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/612244) to [limited availability](../../../../policy/development_stages_support.md#limited-availability)
+  and enabled on GitLab.com in GitLab 19.7.
+  On GitLab Self-Managed, this feature is still an experiment.
 
-The Onboarding Agent helps you set up the GitLab DevSecOps platform. The agent reads your project context and subscription tier, then
+The Onboarding Agent helps you set up the GitLab DevSecOps platform. The agent reads your project context and tailors its guidance to your subscription tier.
+If the agent can't determine your tier, it asks. The agent then
 explains features, recommends the next adoption step, and provides configuration examples (for example, a `.gitlab-ci.yml`).
 
 The Onboarding Agent only provides responses in GitLab Duo Chat. It does not modify your files, pipelines, or project settings. The agent can create and update work items, issues, and epics, and add comments to issues and work items. Before each action, the agent shows you the exact content and waits for your approval.
@@ -26,7 +29,10 @@ Use the Onboarding Agent when you need to:
 Before you can use the Onboarding Agent:
 
 - [Turn on](_index.md#turn-foundational-agents-on-or-off) foundational agents.
-- [Turn on beta and experimental features](../../turn_on_off.md#turn-on-beta-and-experimental-features)
+  If your group turned off foundational agents or the Onboarding Agent,
+  a user with the Owner role must turn it on.
+- Have GitLab Credits available. For more information, see
+  [GitLab Credits and the Onboarding Agent](#gitlab-credits-and-the-onboarding-agent).
 
 ## Use the Onboarding Agent
 
@@ -41,6 +47,21 @@ Before you can use the Onboarding Agent:
    - Review configuration suggestions from the agent before you apply it to your own project.
 
 The agent gathers context from your current project and tier before it responds, and provides context-specific instructions.
+
+## GitLab Credits and the Onboarding Agent
+
+The Onboarding Agent runs on the GitLab Duo Agent Platform and uses
+[GitLab Credits](../../../../subscriptions/gitlab_credits.md).
+
+Eligible new Premium and Ultimate subscriptions on GitLab.com include trial credits
+for the Onboarding Agent. When trial credits are added to your subscription, the subscription
+contact receives an email with the amount and the expiry date.
+
+The agent uses trial credits first. When the trial credits are used up or expire,
+the agent uses the GitLab Credits included with your subscription.
+Usage beyond that draws on your monthly commitment pool or on-demand credits,
+if your subscription has them. Otherwise, the agent stops when credits run out
+and you are not charged.
 
 ## Example prompts
 
@@ -66,7 +87,7 @@ Use these prompts to get started:
 
 ## Give feedback
 
-This agent is an experiment, and your feedback helps us improve it.
+Your feedback helps us improve the Onboarding Agent.
 To share your experience or report a problem, add a comment to
 [issue 606350](https://gitlab.com/gitlab-org/gitlab/-/issues/606350).
 

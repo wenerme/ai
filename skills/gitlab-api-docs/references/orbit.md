@@ -13,6 +13,7 @@ REST API to run queries, search entities, and retrieve context and skills for Or
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/259054) in GitLab 19.5.
 - GQL mode [enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265010) in GitLab 19.6.
 - Feature flag `orbit_gql_queries` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261947) in GitLab 19.6. GQL is the only query language.
+- `get_orbit_context` tool on `POST /orbit/mcp` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280436) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `orbit_mcp_direct_tools`. Disabled by default.
 
 Use this API to run queries and named queries, search for entities, and retrieve
 entity context and skills for [Orbit](https://docs.gitlab.com/orbit/).
@@ -35,9 +36,10 @@ These requests count toward the limit:
 - `POST /orbit/query`
 - `POST /orbit/query/:name`
 - `GET /orbit/skills`, `GET /orbit/skills/:name`, and `GET /orbit/skills/:name/*path`, including `HEAD` requests
-- The `query_graph` command on the MCP endpoint `POST /orbit/mcp`
+- The `query_graph` and `get_orbit_context` tools on the MCP endpoint `POST /orbit/mcp`
 
-When you exceed the limit, the endpoint returns `429 Too Many Requests` with a `Retry-After` header.
+When you exceed the limit, REST endpoints and `query_graph` on `POST /orbit/mcp` return `429 Too Many Requests` with a `Retry-After` header.
+`get_orbit_context` on `POST /orbit/mcp` returns an MCP tool error with `rate_limited` and `retry_after_seconds`.
 
 ## Endpoint status
 
@@ -80,9 +82,9 @@ The endpoint returns `400 Bad Request` when:
 - `scopes` is empty or contains an unknown scope.
 
 The endpoint counts toward the [Orbit query rate limit](#rate-limits).
-It also counts once toward the [search rate limit](../administration/instance_limits.md#search-rate-limit), plus once for each further scope it searches.
-If you exceed the search rate limit before the search starts, the endpoint returns `429 Too Many Requests`.
-After you reach that limit during the search, the remaining scopes return `rate_limited` without searching.
+It also counts toward the [search rate limit](../administration/instance_limits.md#search-rate-limit) at 1 unit per 3 requested scopes (rounded up, from 1 unit for up to 3 scopes to 3 units for 7 or more scopes).
+Requests that search only `blobs` use the `blobs` search rate-limit bucket, which is shared with web code search and separate from other `/orbit/grep` and API searches.
+If you exceed either rate limit, the endpoint returns `429 Too Many Requests`.
 
 ```plaintext
 GET /orbit/grep
@@ -127,9 +129,9 @@ response attributes for `response_format=raw`:
 | `scopes[].backend` | string | Search type used for the scope: `basic`, `advanced`, or `zoekt`. Present when `status` is `ok`. |
 | `scopes[].name` | string | Search scope name. |
 | `scopes[].pagination` | object | Present when `status` is `ok`. `has_more` is `true` when the scope has more results than were returned. |
-| `scopes[].reason` | object | Present when `status` is not `ok`. `code` is one of `not_available_for_search_type`, `not_available_for_target`, `search_type_error`, `invalid_search`, `search_failed`, `timeout`, `rate_limited`, or `limit_reached`. |
+| `scopes[].reason` | object | Present when `status` is not `ok`. `code` is one of `not_available_for_search_type`, `not_available_for_target`, `search_type_error`, `invalid_search`, `search_failed`, `timeout`, or `limit_reached`. |
 | `scopes[].result_count` | integer | Number of results from the scope. Present when `status` is `ok`. |
-| `scopes[].status` | string | One of `ok`, `unavailable`, `skipped`, or `error`. `unavailable` means one of three things. The search type or target does not support the scope. The search backend rejected the request, for example a Zoekt project limit. You do not have access to the scope. `skipped` means the total `limit` was reached first. `error` means the search failed (`search_failed`), was not valid (`invalid_search`), timed out (`timeout`), or hit the search rate limit (`rate_limited`). Other scopes keep their results. |
+| `scopes[].status` | string | One of `ok`, `unavailable`, `skipped`, or `error`. `unavailable` means one of three things. The search type or target does not support the scope. The search backend rejected the request, for example a Zoekt project limit. You do not have access to the scope. `skipped` means the total `limit` was reached first. `error` means the search failed (`search_failed`), was not valid (`invalid_search`), or timed out (`timeout`). Other scopes keep their results. |
 | `target` | object | Search target. |
 | `target.full_path` | string | Full path of the target. |
 | `target.id` | integer | Target ID. |

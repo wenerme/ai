@@ -319,9 +319,9 @@
   },
   "costs.md": {
     "url": "https://code.claude.com/docs/en/costs",
-    "lastModified": "Fri, 18 Dec 2026 04:36:33 GMT",
-    "size": 47342,
-    "updatedAt": "2026-12-18T04:59:05.953Z"
+    "lastModified": "Fri, 18 Dec 2026 15:46:31 GMT",
+    "size": 47540,
+    "updatedAt": "2026-12-18T16:11:09.708Z"
   },
   "cross-session-messaging.md": {
     "url": "https://code.claude.com/docs/en/cross-session-messaging",
@@ -355,9 +355,9 @@
   },
   "desktop-ios-simulator.md": {
     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
-    "lastModified": "Thu, 17 Dec 2026 15:40:27 GMT",
-    "size": 24710,
-    "updatedAt": "2026-12-17T16:28:58.332Z"
+    "lastModified": "Fri, 18 Dec 2026 15:46:45 GMT",
+    "size": 26196,
+    "updatedAt": "2026-12-18T16:11:11.725Z"
   },
   "desktop-linux.md": {
     "url": "https://code.claude.com/docs/en/desktop-linux",
@@ -595,9 +595,9 @@
   },
   "mcp.md": {
     "url": "https://code.claude.com/docs/en/mcp",
-    "lastModified": "Thu, 17 Dec 2026 05:31:15 GMT",
-    "size": 194730,
-    "updatedAt": "2026-12-17T05:34:06.197Z"
+    "lastModified": "Fri, 18 Dec 2026 15:46:34 GMT",
+    "size": 197878,
+    "updatedAt": "2026-12-18T16:11:25.510Z"
   },
   "mcp-quickstart.md": {
     "url": "https://code.claude.com/docs/en/mcp-quickstart",
@@ -859,9 +859,9 @@
   },
   "settings-reference.md": {
     "url": "https://code.claude.com/docs/en/settings-reference",
-    "lastModified": "Fri, 18 Dec 2026 04:36:37 GMT",
-    "size": 496015,
-    "updatedAt": "2026-12-18T04:59:45.235Z"
+    "lastModified": "Fri, 18 Dec 2026 15:46:34 GMT",
+    "size": 498288,
+    "updatedAt": "2026-12-18T16:11:50.430Z"
   },
   "setup.md": {
     "url": "https://code.claude.com/docs/en/setup",
@@ -889,9 +889,9 @@
   },
   "skills.md": {
     "url": "https://code.claude.com/docs/en/skills",
-    "lastModified": "Wed, 16 Dec 2026 19:20:09 GMT",
-    "size": 109561,
-    "updatedAt": "2026-12-16T19:54:18.479Z"
+    "lastModified": "Fri, 18 Dec 2026 15:46:32 GMT",
+    "size": 109694,
+    "updatedAt": "2026-12-18T16:11:52.130Z"
   },
   "statusline.md": {
     "url": "https://code.claude.com/docs/en/statusline",

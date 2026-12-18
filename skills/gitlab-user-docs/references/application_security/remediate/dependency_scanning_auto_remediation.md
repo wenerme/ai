@@ -300,14 +300,16 @@ of a dependency in the batch:
 
 - The package, its current version, and the proposed version.
 - The update type: `major`, `minor`, or `patch`.
-- A link to each vulnerability the update fixes, labeled with its severity.
+- The vulnerabilities the batch targets for the dependency, each labeled with its severity.
 - The status:
   - `Updated`: The commit updates the dependency.
   - `Not updated`: The updater did not propose a version for the dependency.
   - `Failed`: The update failed. The status gives the reason, like
     `The package manager could not resolve the dependencies with this update.`
   - `Updated to a version closed earlier`: The commit updates the dependency to a version
-    that someone closed in an earlier merge request.
+    that someone closed in an earlier merge request. The row lists no vulnerabilities.
+
+GitLab links the merge request only to the vulnerabilities listed for a dependency with the status `Updated`.
 
 ### Dependencies in a batch
 
@@ -325,16 +327,14 @@ GitLab builds one batch for each lockfile that has vulnerabilities to fix:
 
 ### Updates to batch merge requests
 
-GitLab updates an open batch merge request when the lockfile has a vulnerable dependency that
-the merge request does not cover yet.
+GitLab can update an open batch merge request as soon as a vulnerable dependency joins the batch.
+After the next default branch pipeline, GitLab can also update the merge request once more for a dependency
+with the status `Not updated` or `Failed`.
 Otherwise, GitLab checks the merge request for updates at most once every eight hours.
 Each update replaces the branch with one commit for the current batch of the lockfile.
 
-If an update leaves out a dependency, the new commit no longer updates it, and GitLab
-unlinks its vulnerabilities from the merge request.
-An update leaves out a dependency when the batch is full or when the dependency has
-no vulnerability left to fix.
-GitLab removes only the links that auto-remediation created.
+After each update, GitLab removes the links that auto-remediation created between the merge request
+and any vulnerability that affects no dependency with the status `Updated`.
 
 GitLab stops updating a batch merge request when someone pushes to its branch.
 GitLab adds a comment that explains how to end the pause.
@@ -502,6 +502,91 @@ auto-remediation has nothing to act on. Generate the lock file by running
 `swift package resolve`, and commit the result. Auto-remediation skips
 dependencies pinned to a branch or a commit, because `Package.resolved`
 records no version for them.
+
+## Authenticate to private package registries
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/624431) in GitLab 19.6
+  [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `dependency_management_registry_credentials`. Disabled by default.
+- The `rubygems` and `go` kinds [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264337)
+  in GitLab 19.7.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282120) in GitLab 19.8.
+  Feature flag `dependency_management_registry_credentials` removed.
+
+To reach a private package registry, auto-remediation reads an optional configuration file,
+`.gitlab/dependency_management.yml`, committed to the project's default branch.
+
+### Configuration file
+
+The file must be a single YAML document with one top-level key, `registries`, which maps
+registry names to their settings. No other keys are allowed, no key can appear twice, and the
+`<<` merge key is not supported. The file can define up to 20 registries and must be at most
+16 KB. A registry name starts with a letter or digit, can contain dots, dashes, and underscores,
+and is at most 64 characters. Quote a name that YAML would read as a number or a boolean, such
+as `"123"` or `"on"`.
+
+Each registry entry takes the following keys:
+
+| Key             | Required    | Description |
+|:----------------|:------------|:------------|
+| `kind`          | Yes         | One of `npm`, `maven`, `python`, `rubygems`, or `go`. `npm` covers npm, yarn, pnpm, and bun. `maven` covers Maven and Gradle. `python` covers pip, pipenv, poetry, setuptools, and uv. `rubygems` covers Bundler, and `go` covers Go modules. Private registries for Cargo, NuGet, Pub, and Swift Package Manager are not supported. |
+| `url`           | Yes         | The registry URL. Must use `https://`. Must not embed credentials or a `${VARIABLE}` placeholder in the URL itself, and must not have a query string or fragment. Maximum 2048 characters. Credentials are sent only to requests under this URL, so for `rubygems`, use the same address as the `source` in your `Gemfile`. |
+| `username`      | Conditional | Optional for `npm`, `python`, and `rubygems`, required for `maven` and `go`. For `npm`, `python`, and `rubygems`, must be a literal value that does not contain `:`. For `maven` and `go`, can also be a `${VARIABLE}` placeholder. For `npm` and `python`, setting it sends the password with basic authentication instead of as a bearer token. |
+| `password`      | Yes         | Must be a `${VARIABLE}` placeholder naming a CI/CD variable. A literal value is rejected, so a secret cannot be committed to the file. |
+| `replaces-base` | No          | `true` or `false`. When `true`, this registry replaces the ecosystem's default public registry instead of being searched in addition to it. Not supported for `rubygems`. |
+
+Example configuration:
+
+```yaml
+registries:
+  gitlab-npm:
+    kind: npm
+    url: "https://gitlab.example.com/api/v4/projects/1/packages/npm/"
+    password: "${DS_AUTO_REMEDIATION_REGISTRY_NPM_TOKEN}"
+    replaces-base: true
+```
+
+For a GitLab npm registry, leave `username` out. The GitLab npm registry accepts tokens only
+as bearer tokens. For a read-only token, use a deploy token with the `read_package_registry` scope.
+
+Only the CI/CD variables that the file references are passed to the update job.
+
+If the file is present but does not meet these rules, auto-remediation opens no merge requests
+for the project, in any ecosystem, until the file is fixed. If a referenced variable is unset or
+empty, update jobs fail for every ecosystem, and the job log names the missing variable.
+
+### Requirements for the CI/CD variable
+
+- The variable name must be uppercase and start with `DS_AUTO_REMEDIATION_`, for example
+  `DS_AUTO_REMEDIATION_REGISTRY_NPM_TOKEN`. A placeholder that names any other variable is
+  rejected. These variables are unrelated to `DS_REMEDIATE` and `DS_REMEDIATE_TIMEOUT` from
+  legacy dependency scanning.
+- The variable must be unprotected. The update job runs on an internal `refs/workloads/` ref,
+  which is never a protected ref, so a protected variable does not reach the job, even if you
+  protect `dependency-management/*`. If an organization's policy requires every CI/CD variable to be
+  protected, this feature cannot be used. This is a known limitation, not a bug.
+- The variable type must be `Variable`, not `File`. If the value contains a `$`, clear
+  the  checkbox so GitLab passes the value unchanged.
+- The variable's environment scope must be `*`. The update job has no environment, so a
+  variable scoped to a specific environment does not apply.
+- Creating or editing a project CI/CD variable requires at least the Maintainer role, and a group
+  CI/CD variable requires the Owner role. The configuration file, by contrast, is
+  editable by anyone with at least the Developer role. The required `DS_AUTO_REMEDIATION_`
+  prefix is what stops the file from pointing at an unrelated secret such as a deploy token.
+
+### Security considerations
+
+- Provision a dedicated token for this purpose. Make it read-only, scoped to the one registry,
+  and rotatable. Do not reuse a token that can also publish packages.
+- An unprotected variable can be read by any user with at least the Developer role, for example
+  by pushing a branch and printing it, and it is available to every pipeline in the project, not
+  only auto-remediation pipelines. A variable set at the group level is readable the same way in
+  every project in that group, and an instance variable is readable in every project on the instance.
+- Keep masking turned on. Masking keeps the value out of job logs, but it is not a security
+  boundary: a job that transforms the value before printing it defeats masking.
+- GitLab never resolves the `${VARIABLE}` placeholder itself. The placeholder passes through
+  unchanged, so the real value does not appear in the pipeline configuration or in GitLab logs.
+  The value is substituted only inside the running job.
 
 ## Service account permissions
 

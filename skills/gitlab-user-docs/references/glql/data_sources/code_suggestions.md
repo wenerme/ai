@@ -8,6 +8,7 @@
 - `!=` and `not in` operators on the `ideName`, `language`, and `user` filters [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/537) in GitLab 19.5.
 - `organization` scope [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/585) in GitLab 19.7.
 - `workforceUnit` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/592) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `workforce_unit_filter`. Disabled by default.
+- `status` parameter on `suggestionSizeSum` [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/601) in GitLab 19.8.
 
 Code suggestions is a data source that provides aggregated metrics about
 [GitLab Duo Code Suggestions](../../project/repository/code_suggestions/_index.md)
@@ -128,7 +129,7 @@ The following metrics are supported:
 | Accepted count      | `acceptedCount`     | Number of accepted suggestions.         |
 | Rejected count      | `rejectedCount`     | Number of rejected suggestions.         |
 | Shown count         | `shownCount`        | Number of suggestions shown to users.   |
-| Suggestion size sum | `suggestionSizeSum` | Total volume of suggestions.            |
+| Suggestion size sum | `suggestionSizeSum` | Total volume of suggestions. Accepts an optional `status` parameter with one or more of `accepted`, `rejected`, or `shown`, to count only suggestions with those statuses. For example, `suggestionSizeSum(status="accepted")` or `suggestionSizeSum(status=["accepted", "rejected"])`. Without the parameter, all suggestions are counted. |
 | Total count         | `totalCount`        | Total number of suggestions.            |
 | Users count         | `usersCount`        | Number of unique users.                 |
 
@@ -173,6 +174,19 @@ information, see [analytics mode sorting](../_index.md#sorting).
   mode: analytics
   query: type = CodeSuggestion and timestamp >= -30d
   metrics: totalCount as "Total", acceptedCount as "Accepted", rejectedCount as "Rejected", shownCount as "Shown", acceptanceRate as "Acceptance Rate"
+  ```
+  ````
+
+- Monthly volume of accepted and shown suggestions:
+
+  ````yaml
+  ```glql
+  display: table
+  mode: analytics
+  query: type = CodeSuggestion and timestamp >= -180d
+  dimensions: timestamp as "Month"
+  metrics: suggestionSizeSum(status="accepted") as "Accepted volume", suggestionSizeSum(status="shown") as "Shown volume"
+  sort: timestamp asc
   ```
   ````
 

@@ -51,7 +51,7 @@ For the full list of exposed variables, see [flow execution variables](execution
 
 ### Recommended protections
 
-To reduce the risk of unauthorized changes to the `.gitlab/duo/agent-config.yml` file:
+To reduce the risk of unauthorized changes to `.gitlab/duo/agent-config.yml` and custom flow images:
 
 - [Protect your default branch](../../../project/repository/branches/protected.md) to prevent direct pushes.
 - Use [Code Owners](../../../project/codeowners/_index.md) to require approval from specific
@@ -64,3 +64,7 @@ To reduce the risk of unauthorized changes to the `.gitlab/duo/agent-config.yml`
 
 - Configure [approval rules](../../../project/merge_requests/approvals/rules.md) that require
   review from trusted maintainers for merge requests that modify this file.
+- [Pin custom images by digest](agent-config-yaml.md#pin-the-image-by-digest) in `agent-config.yml`
+  instead of a mutable tag such as `latest`.
+- Configure [container repository protection rules](../../../packages/container_registry/container_repository_protection_rules.md)
+  to restrict image pushes to the Maintainer role or higher.

@@ -102,8 +102,10 @@ To check for a mismatch, use either method:
   the `Revision` lines.
 
 To resolve the mismatch, upgrade the secondary site to match the primary site's
-GitLab version and revision. To avoid asset errors while the sites differ,
-[route traffic to the primary site during the upgrade](../upgrading_the_geo_sites.md#route-traffic-to-the-primary-site-during-upgrades).
+GitLab version and revision.
+On a secondary site that runs a version earlier than GitLab 19.8,
+[route traffic to the primary site during the upgrade](../upgrading_the_geo_sites.md#route-traffic-to-the-primary-site-during-upgrades)
+to avoid asset errors while the sites differ.
 
 ### Geo Admin area returns 404 error for a secondary site
 

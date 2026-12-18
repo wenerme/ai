@@ -20,6 +20,7 @@ image: https://developers.cloudflare.com/analytics/graphql-api/tutorials/og.png?
 The following resources will help you start exploring your data and creating analytics dashboards:
 
 - [Use GraphQL to create widgets](https://developers.cloudflare.com/analytics/graphql-api/tutorials/use-graphql-create-widgets/)
+- [Assess JWT post-quantum readiness](https://developers.cloudflare.com/ssl/post-quantum-cryptography/jwt-discovery/)
 - [Capture GraphQL queries with Chrome DevTools](https://developers.cloudflare.com/analytics/graphql-api/tutorials/capture-graphql-queries-from-dashboard/)
 - [Querying Access login events with GraphQL](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-access-login-events/)
 - [Querying Cloudflare Network Firewall Intrusion Detection System (IDS) samples with GraphQL](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-network-firewall-ids-samples/)

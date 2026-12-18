@@ -6,11 +6,11 @@
 
 # Long decode
 
-By default, Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`) generate up to 64K tokens (65,536) of thinking and output per response. Long decode lets you raise `max_output_tokens` past 64K for hard reasoning, math, and coding tasks, up to the unified 1M-token context window (1,048,576 tokens shared across input, thinking, and output). On the Interactions API, you can run long decode with [background execution](/docs/background-execution) so our servers run every hop for you, or in the foreground with [client-side continuation](/docs/long-decode#client-side-continuation).
+By default, Gemini 4 models (`gemini-helium`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`) generate up to 64K tokens (65,536) of thinking and output per response. Long decode lets you raise `max_output_tokens` past 64K for hard reasoning, math, and coding tasks, up to the unified 1M-token context window (1,048,576 tokens shared across input, thinking, and output). On the Interactions API, you can run long decode with [background execution](/docs/background-execution) so our servers run every hop for you, or in the foreground with [client-side continuation](/docs/long-decode#client-side-continuation).
 
 ## How long decode works {#how-long-decode-works}
 
-Generating hundreds of thousands of tokens can take longer than a single HTTP request can stay open, so long decode splits generation into sequential hops that continue from where the previous hop stopped: up to 64K tokens (65,536) per hop on background calls, streaming calls, and non-streaming calls on `gemini-4-neon` and `gemini-4-hydrogen`, or up to 32K tokens (32,768) per non-streaming hop on `gemini-4-carbon`.
+Generating hundreds of thousands of tokens can take longer than a single HTTP request can stay open, so long decode splits generation into sequential hops that continue from where the previous hop stopped: up to 64K tokens (65,536) per hop on background calls, streaming calls, and non-streaming calls on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`, or up to 32K tokens (32,768) per non-streaming hop on `gemini-4-carbon`.
 
 When you set `background: true` and `max_output_tokens` greater than 65,536 on the Interactions API:
 
@@ -127,7 +127,7 @@ Streaming and non-streaming interactions default to a 64K output token limit, so
 | :--- | :--- |
 | `background: false`, `max_output_tokens` not set | 65,536 tokens |
 | `background: false`, `max_output_tokens` greater than 65,536, `automatic_continuation: true` (SDK default) | Your `max_output_tokens`, up to 1,048,576 minus your input |
-| `background: false`, `max_output_tokens` greater than 65,536, `automatic_continuation: false` or REST | 65,536 tokens per streaming hop (or non-streaming hop on `gemini-4-neon` and `gemini-4-hydrogen`), or 32,768 per non-streaming hop on `gemini-4-carbon`. Loop with `continuation_token` to generate up to your `max_output_tokens`. |
+| `background: false`, `max_output_tokens` greater than 65,536, `automatic_continuation: false` or REST | 65,536 tokens per streaming hop (or non-streaming hop on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`), or 32,768 per non-streaming hop on `gemini-4-carbon`. Loop with `continuation_token` to generate up to your `max_output_tokens`. |
 | `background: true`, `max_output_tokens` not set | 65,536 tokens |
 | `background: true`, `max_output_tokens` greater than 65,536 | Your `max_output_tokens`, up to 1,048,576 minus your input |
 
@@ -159,7 +159,7 @@ Background execution is the easiest way to run long decode on the Interactions A
 |  | Background execution (Interactions API) | Client-side continuation (Interactions API) |
 | :--- | :--- | :--- |
 | **Who starts each hop** | Our servers | The Google GenAI SDK (by default), or your own code |
-| **Tokens per request** | Your `max_output_tokens`, in one interaction (up to 64K per internal hop) | 64K per stream (and non-streaming on `gemini-4-neon` and `gemini-4-hydrogen`); 32K per non-streaming request on `gemini-4-carbon` |
+| **Tokens per request** | Your `max_output_tokens`, in one interaction (up to 64K per internal hop) | 64K per stream (and non-streaming on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`); 32K per non-streaming request on `gemini-4-carbon` |
 | **Run time** | Up to 24 hours | 20 minutes per streaming hop, 10 minutes per non-streaming hop |
 | **Storage** | Requires `store: true` | Stored by default (`store: true`), or stateless with `store: false` |
 | **Best for** | The easiest way to run long decode | Foreground calls, stateless apps, or finer-grained control over retries, so you can build your own backoff, error handling, and resilience |
@@ -338,7 +338,7 @@ To stream outputs and thought summaries as they arrive, add `stream: true` and `
 * **Reconnect with `last_event_id`:** Call `interactions.get` with `stream: true` and the last `event_id`. The stream continues after that event.
 * **Read to the end:** After you reconnect, read the stream to the end before you check the status. The server replays missed events, even after the interaction completes.
 * **Set long timeouts:** Set HTTP read timeouts to 15 to 20 minutes per stream.
-* **Expect output in 5K-token chunks:** After the first 32K tokens on `gemini-4-carbon` (or after 64K tokens on `gemini-4-neon` and `gemini-4-hydrogen`, starting on the second hop), the stream sends output in chunks of about 5,000 tokens at each checkpoint. Pauses between chunks are normal. The interaction isn't stuck, so keep the connection open.
+* **Expect output in 5K-token chunks:** After the first 32K tokens on `gemini-4-carbon` (or after 64K tokens on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`, starting on the second hop), the stream sends output in chunks of about 5,000 tokens at each checkpoint. Pauses between chunks are normal. The interaction isn't stuck, so keep the connection open.
 
 For foreground streams with the Google GenAI SDK, the SDK chains continuation hops into a single stream:
 
@@ -352,7 +352,7 @@ A background interaction can run for up to 24 hours. Once the status is no longe
 | Status | Meaning | What to do |
 | :--- | :--- | :--- |
 | `completed` | The model finished. | Join the `model_output` steps in `steps` and read `usage`. To continue the conversation, pass this interaction's `id` as `previous_interaction_id`. |
-| `requires_continuation` | A foreground hop reached its single-request cap (64K for streaming and non-streaming on `gemini-4-neon` and `gemini-4-hydrogen`, or 32K for `gemini-4-carbon` non-streaming) with token budget left. | The Google GenAI SDK continues this for you by default. In REST, send the next hop with `previous_interaction_id` and `continuation_token`. |
+| `requires_continuation` | A foreground hop reached its single-request cap (64K for streaming and non-streaming on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`, or 32K for `gemini-4-carbon` non-streaming) with token budget left. | The Google GenAI SDK continues this for you by default. In REST, send the next hop with `previous_interaction_id` and `continuation_token`. |
 | `requires_action` | The model asked for a tool call. | Run the tool. Then send the result with this interaction's `id`. |
 | `incomplete` | The model used all of `max_output_tokens`. Text can be empty if the model was still thinking. | Resume with `previous_interaction_id`, `continuation_token`, and a higher `max_output_tokens`, or send the request again with a higher `max_output_tokens`. |
 | `failed` | The server couldn't finish, or the interaction ran longer than 24 hours. | Retry the request. If it fails again, share the interaction `id` with support. |
@@ -370,7 +370,7 @@ To stop a running interaction, call `client.interactions.cancel(id=interaction.i
 | Long coding and agentic tasks | Start at 65,536 (the default). Background execution isn't needed. |
 | Complex reasoning, hard math, science, and proofs | Set `background: true` (or use client-side continuation) and start at 262,144, up to 1,048,576 minus your input tokens. |
 
-To use fewer tokens, lower `thinking_level`. Carbon defaults to `medium` and supports up to `high`. Neon and Hydrogen default to `high` and support up to `xhigh`. Start with the default for most coding and agentic work, and raise the level for the hardest reasoning tasks.
+To use fewer tokens, lower `thinking_level`. Carbon defaults to `medium` and supports up to `high`. Neon, Helium, and Hydrogen default to `high` and support up to `xhigh` (Helium also supports `minimal`). Start with the default for most coding and agentic work, and raise the level for the hardest reasoning tasks.
 
 ## Count tokens {#count-tokens}
 

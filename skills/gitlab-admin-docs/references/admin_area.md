@@ -170,7 +170,7 @@ To do this:
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
 When you export user permissions, the exported information shows the direct membership users have
-in groups and projects. It includes this data, and is limited to the first 100,000 users:
+in groups and projects. It includes this data, and is limited to the first 100,000 rows:
 
 - Username
 - Email
@@ -180,6 +180,10 @@ in groups and projects. It includes this data, and is limited to the first 100,0
   [Group](../user/permissions.md#group-permissions))
 - Date of last activity. For a list of activities that populate this column, see the
   [Users API documentation](../api/users.md#list-a-users-activity).
+
+The export has one row for each membership. It includes bot users and service accounts,
+and doesn't include memberships with the Minimal Access role or users without memberships.
+The number of users in the export can differ from the number of billable users.
 
 To export user permissions for all active users in your GitLab instance:
 
