@@ -8,6 +8,25 @@ Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecatio
 
 ## December, 2026
 
+### Dec 18
+
+Feature · Model: gpt-live-1.2 · API: v1/live/sessions
+
+[GPT-Live-1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2) accepts live video input during a voice conversation. Set `session.model` to `gpt-live-1.2` and [include video in your WebRTC offer](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live#share-video) so callers can share their camera without restarting the call.
+
+To use one of ten new [built-in voices](https://developers.openai.com/api/docs/guides/live-conversations#voice-options), set `session.audio.output.voice` when you create the session.
+
+- `tanyang` and `bailin` for Mandarin Chinese
+- `senda` and `lino` for Spanish (Spain)
+- `yaz` and `orkun` for Turkish
+- `sandeul` for Korean
+- `aabha` for Indian English
+- `yomna` and `nader` for Egyptian Arabic
+
+With [Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation#include-the-callers-audio), set `session.delegation.responses.include_input_audio` to `true` to send audio from the latest caller turn alongside the transcript.
+
+Set [`session.speech_eagerness`](https://developers.openai.com/api/docs/guides/live-conversations#choose-when-to-start-a-reply) at startup to give callers more time to finish (`"low"`) or encourage earlier replies (`"high"`). Omit it to keep the default, `"medium"`.
+
 ### Dec 15
 
 Feature · API: v1/organization/webhook_endpoints · API: v1/organization/webhook_event_types

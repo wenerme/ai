@@ -6,7 +6,7 @@
 
 # Latest Gemini models
 
-Build with Google's latest models for reasoning, coding, and native media generation through one unified API. Start with `gemini-4-hydrogen` for fast, dependable coding, agentic workflows, and multimodal knowledge work. Use `gemini-4-carbon` or `gemini-4-neon` for deep frontier reasoning, or pick a specialized model below.
+Build with Google's latest models for reasoning, coding, and native media generation through one unified API. Start with `gemini-helium` for best-in-class intelligence with speed and efficiency across high-volume workloads, parallel subagents, and complex everyday tasks. Use `gemini-4-carbon` or `gemini-4-neon` for deep frontier reasoning, or pick a specialized model below.
 
 [Choosing a model](/docs/choosing-a-model) [View all models](/docs/models)
 
@@ -36,16 +36,16 @@ Gemini 4 Neon
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon)
 
-Gemini 4 Hydrogen
+Gemini Helium
 
-*   *Model ID* **`gemini-4-hydrogen`**
+*   *Model ID* **`gemini-helium`**
 *   *Price (1M)* **$1.50 / $7.50**
 *   *Speed* **Fast**
 *   *Context* **1M unified tokens**
-*   *Max output* **64K default / 1M [long decode](/docs/long-decode)**
-*   *Thinking* **`low`, `medium`, `high` (default), `xhigh`**
+*   *Max output* **64K default / up to 1M**
+*   *Thinking* **`minimal`, `low`, `medium`, `high` (default), `xhigh`**
 
-[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium)
 
 Gemini 3.5 Flash-Lite
 
@@ -66,7 +66,7 @@ Read the What's new guides for new features, API changes, code examples, and mig
 
 [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
 
-[What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) — Cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows, featuring four thinking levels up to xhigh.
+[What's new in Gemini Helium](/docs/whats-new-gemini-helium) — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 
 [What's new in Gemini 3.6 and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6) — Fastest, lowest-cost Flash-Lite model for high-throughput subagents, routing, and step-by-step migration from Gemini 2.5.
 
@@ -77,10 +77,10 @@ Pick the current recommended model ID when starting a project across text, image
 Text, code, and reasoning — Multimodal understanding, software engineering, structured extraction, and tool-using agents.
 
 *   *Flagship reasoning* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-neon`](/docs/models/gemini-4-neon)**
-*   *Default general-purpose* **[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)**
+*   *Default general-purpose* **[`gemini-helium`](/docs/models/gemini-helium)**
 *   *High-volume and low-cost* **[`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite)**
 
-[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/text-generation](/docs/text-generation)
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/text-generation](/docs/text-generation)
 
 Images (Nano Banana) — Conversational image generation and multi-turn editing with native alpha transparency, layer decomposition, object segmentation, and up to 8K resolution.
 
@@ -93,7 +93,7 @@ Images (Nano Banana) — Conversational image generation and multi-turn editing 
 Video — Generate and edit up to 4K video with synchronized audio using Gemini Omni, stream live video, or analyze long videos.
 
 *   *Video generation and editing* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash)**
-*   *Video understanding* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-neon`](/docs/models/gemini-4-neon), [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)**
+*   *Video understanding* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-neon`](/docs/models/gemini-4-neon), [`gemini-helium`](/docs/models/gemini-helium), [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)**
 *   *Live video streaming* **[`gemini-live-1`](/docs/models/gemini-live-1), [`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1)**
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash) [/docs/omni](/docs/omni)
@@ -110,7 +110,7 @@ Audio and speech — Sub-second bidirectional voice agents, expressive text-to-s
 
 ## Quickstart {#quickstart .hide-from-toc}
 
-Send your first request using the Google GenAI SDK and the [Interactions API](/docs/interactions-overview). Swap `model` to test any general-purpose tier above (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.5-flash-lite`). Real-time Live models connect over WebRTC or WebSockets via the [Live Interactions API](/docs/live-api/live-interactions) (`gemini-live-1`, `gemini-live-duplex-1`) or [`BidiGenerateContent`](/docs/live-api) (`gemini-live-1`, `gemini-4-live`, `gemini-4-live-translate`).
+Send your first request using the Google GenAI SDK and the [Interactions API](/docs/interactions-overview). Swap `model` to test any general-purpose tier above (`gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-4-hydrogen`, or `gemini-3.5-flash-lite`). Real-time Live models connect over WebRTC or WebSockets via the [Live Interactions API](/docs/live-api/live-interactions) (`gemini-live-1`, `gemini-live-duplex-1`) or [`BidiGenerateContent`](/docs/live-api) (`gemini-live-1`, `gemini-4-live`, `gemini-4-live-translate`).
 
 Python
 

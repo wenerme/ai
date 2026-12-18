@@ -61,3 +61,25 @@ and `system_instruction` states the `offset` and `line_byte_offset` to use for t
 Example:
 
 > Get the home wiki page in `gitlab-org/gitlab`
+
+## `list_wiki_page_versions`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646545) in GitLab 19.8.
+
+Lists the revision history (most recent first) of a wiki page in a GitLab project or group.
+
+| Parameter    | Type    | Required | Description |
+|--------------|---------|----------|-------------|
+| `slug`       | string  | Yes      | URL slug of the wiki page. |
+| `project_id` | string  | No       | Full path or numeric ID of the project (for example, `gitlab-org/gitlab` or `278964`). |
+| `group_id`   | string  | No       | Full path or numeric ID of the group (for example, `gitlab-org` or `9970`). |
+| `first`      | integer | No       | Number of wiki page versions to return for forward pagination (maximum 100). |
+| `after`      | string  | No       | Cursor for forward pagination from `metadata.end_cursor`. |
+
+Provide only one `project_id` or `group_id`.
+Each version includes `sha`, `authored_date`, `author_name`, `message`, and `author` (`username` when the commit email matches a GitLab user, or `null` otherwise).
+If more versions exist, `metadata.end_cursor` contains a cursor you can pass as `after` to fetch the next page.
+
+Example:
+
+> List the revision history of the `home` wiki page in `gitlab-org/gitlab`

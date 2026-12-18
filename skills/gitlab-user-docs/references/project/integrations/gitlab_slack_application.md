@@ -415,6 +415,51 @@ and [allow web search for an instance](../../gitlab_duo_chat/agentic_chat.md#all
 > Web search might not respect your data residency choices.
 > For more information, see [search services](../../gitlab_duo_chat/agentic_chat.md#search-services).
 
+### Ask GitLab Duo about an image
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/641855) in GitLab 19.8 [with feature flags](../../../administration/feature_flags/_index.md) named `slack_duo_mcp_file_read` and `forward_dap_mcp_images_in_workhorse`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by feature flags.
+> For more information, see the history.
+
+In Slack, ask GitLab Duo a question about an image.
+
+> [!warning]
+> GitLab Duo sends the image to the LLM.
+> Do not ask about images that contain sensitive information.
+
+Prerequisites:
+
+- The image is a PNG, JPEG, or WebP file of 2 MiB or less.
+- You have granted GitLab the `files:read` [user permission](#user-permissions-for-slack) for Slack.
+- The Model Context Protocol (MCP) server that connects GitLab Duo to Slack is available, and is not
+  [blocked for the group](../../ai-governance/tool-governance.md#block-an-mcp-server-for-a-group).
+- File attachments are allowed for the [group](../../gitlab_duo_chat/agentic_chat.md#allow-file-attachments-for-a-group) of the workspace or for the [instance](../../gitlab_duo_chat/agentic_chat.md#allow-file-attachments-for-an-instance).
+- The default model for GitLab Duo Agentic Chat supports reading images.
+  On GitLab.com, an Owner of the GitLab Duo group
+  [selects the default model](../../duo_agent_platform/model_selection.md#select-a-model-for-agentic-chat).
+  On GitLab Self-Managed and GitLab Dedicated, an administrator
+  [selects the default model for the instance](../../../administration/gitlab_duo/model_selection.md#select-a-model-for-agentic-chat).
+- On GitLab Self-Managed and GitLab Dedicated, an administrator has
+  [updated the GitLab for Slack app](../../../administration/settings/slack_app.md#update-the-gitlab-for-slack-app).
+
+To ask GitLab Duo about an image:
+
+1. In Slack, share the image in the message where you mention `@GitLab`, earlier in the same thread,
+   or in a direct message to the agent.
+1. Ask about the image. For example:
+
+   > `@GitLab` what causes the error in this screenshot?
+
+1. If GitLab Duo asks for approval to read the file, select .
+
+GitLab Duo answers in the thread. If GitLab Duo tries to read the image but cannot,
+for example because the image is too large, the reply explains why.
+
+If the MCP server is not available or file attachments are not allowed, GitLab Duo does not get the files in the conversation.
+In that case, GitLab Duo does not reply to a direct message that contains only a file.
+
 ### GitLab for Slack app permissions
 
 GitLab Duo requires the following additional GitLab for Slack app permissions:
@@ -434,6 +479,38 @@ On GitLab Self-Managed and GitLab Dedicated, an administrator must first
 update the GitLab for Slack app from the latest manifest file.
 Existing installations receive new permissions only after you
 [reinstall the GitLab for Slack app](#reinstall-the-gitlab-for-slack-app).
+
+### User permissions for Slack
+
+User permissions are separate from the [GitLab for Slack app permissions](#gitlab-for-slack-app-permissions).
+The app receives its permissions when it is installed or reinstalled in the Slack workspace.
+You grant user permissions yourself, for your own Slack account, when you connect your GitLab account.
+
+When you let GitLab Duo read Slack with your account, GitLab requests the following permissions:
+
+| Scope                | Purpose |
+|:---------------------|:--------|
+| `channels:history`   | Reads conversations in public channels with your Slack account. |
+| `files:read`         | Reads files that your Slack account can access. Requested only when the `slack_duo_mcp_file_read` feature flag is enabled. |
+| `search:read.public` | Searches messages in public channels with your Slack account. |
+
+The table lists the Slack scope names.
+For how Slack describes each permission, see the [Slack scope reference](https://docs.slack.dev/reference/scopes/).
+
+### Update your user permissions for Slack
+
+If you connected your account before GitLab requested a permission, GitLab Duo does not have that permission.
+To grant the permission, connect your account again.
+
+To update your user permissions for Slack:
+
+1. In the upper-right corner, select your avatar.
+1. Select .
+1. In the left sidebar, select .
+1. In the row for your Slack workspace, select , then confirm.
+1. In Slack, type `@GitLab` followed by a request.
+1. Select the link in the private reply from GitLab.
+1. Follow the prompts to connect your Slack and GitLab accounts, and to let GitLab Duo read Slack with your account.
 
 ## Slash commands
 

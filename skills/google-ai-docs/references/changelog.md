@@ -8,6 +8,37 @@
 
 This page documents updates to the Gemini API.
 
+## December 18, 2026 {#12-18-2026}
+
+*   **Gemini Helium (`gemini-helium`) generally available (GA)**: Released
+    [Gemini Helium](/docs/models/gemini-helium) (`gemini-helium`) on both
+    the free and paid tiers in Google AI Studio and the Gemini API (across both
+    the Interactions API and `generateContent`). Succeeding `gemini-4-hydrogen`,
+    Helium delivers best-in-class intelligence with speed and efficiency for
+    high-volume workloads, parallel subagents, computer use, coding, and complex
+    everyday tasks. It provides a unified 1M-token context window (with a 64K-token per-request
+    default), five configurable
+    [thinking levels](/docs/thinking) (`minimal` for near-off thinking, `low`,
+    `medium`, `high` default, and `xhigh`), default `"auto"` video processing,
+    and streamlined default PDF page-image extraction (`page_image` only by
+    default; set `content_layers` to `["page_image", "page_text"]` to include
+    extracted text alongside page images—passing `["page_text"]` alone omits
+    rendered page images, and explicitly requesting `page_text` bills extracted
+    text tokens). See
+    [What's new in Gemini Helium](/docs/whats-new-gemini-helium),
+    [Pricing](/docs/pricing#gemini-helium), and
+    [Batch API rate limits](/docs/rate-limits#batch-api).
+
+*   **Automatic (`AUTO`) video processing mode**: Added `"auto"`
+    (`media_processing="AUTO"` on `generateContent`) video processing so the
+    server routes short clips through static processing and long videos through
+    agentic processing without client-side duration checks. Supported Google
+    GenAI SDK versions default to `"auto"` on `gemini-helium`, and you can opt
+    in explicitly on earlier agentic-capable models. See
+    [Agentic video understanding](/docs/video-understanding#agentic-video-understanding)
+    and [Tokens](/docs/tokens#video).
+
+
 ## December 16, 2026 {#12-16-2026}
 
 *   **Gemini Live 1 (`gemini-live-1`) generally available (GA)**: Released

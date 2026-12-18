@@ -9,7 +9,8 @@ Reference for the GitLab MCP server tools for GitLab Duo Agent Platform.
 > To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
 
 These tools are part of the `duo_agent_platform` [toolset](mcp_server.md#select-tool-groups-toolsets).
-Use them to list GitLab Duo agents and flows, start sessions, check session status, and send input to a session.
+Use them to list GitLab Duo agents and flows, start sessions, check session status, send input to a session,
+and manage project memory.
 
 For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 
@@ -261,3 +262,98 @@ Examples:
 
 - > Approve the plan for Duo session 42
 - > Reject the plan for Duo session 42 and ask it to also add tests
+
+## `list_project_memories`
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/647974) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `project_memory`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Lists your project memory entries in a project, newest first.
+Each entry includes its `id`, `summary`, and `createdAt`.
+
+Project memory holds short notes that GitLab Duo agents save in your sessions in a project.
+For example, a workaround or a gotcha the agent found by trial and error.
+Each entry belongs to you and is used only in your sessions.
+Entries expire 30 days after they are saved.
+Each entry has an opaque ID, such as `4-1797415660`, that the other project memory tools accept.
+
+Sessions that run without you, such as sessions started by a flow trigger, can list, read, and save
+entries, but cannot replace or delete them.
+Sessions with no user behind them, such as scheduled sessions, cannot use project memory.
+
+| Parameter    | Type    | Required | Description |
+|--------------|---------|----------|-------------|
+| `project_id` | string  | Yes      | ID or full path of the project. |
+| `after`      | string  | No       | Cursor for forward pagination. |
+| `first`      | integer | No       | Number of entries to return for forward pagination. Default is 20, maximum is 100. |
+
+Example:
+
+> What do you remember about `gitlab-org/gitlab`?
+
+## `get_project_memory`
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/647974) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `project_memory`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Gets the full content of your project memory entries.
+
+| Parameter    | Type   | Required | Description |
+|--------------|--------|----------|-------------|
+| `project_id` | string | Yes      | ID or full path of the project. |
+| `memory_ids` | array  | Yes      | IDs of the entries, as returned by `list_project_memories`. At most 50. |
+
+## `save_project_memory`
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/647974) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `project_memory`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Saves an entry to your project memory.
+To edit or consolidate entries, pass their IDs in `replaces`.
+The replaced entries are deleted when the new entry is saved.
+
+Each user keeps a limited number of entries in a project.
+When you reach the limit, a session you interact with removes your oldest entries, and other sessions are refused.
+
+| Parameter    | Type   | Required | Description |
+|--------------|--------|----------|-------------|
+| `project_id` | string | Yes      | ID or full path of the project. |
+| `summary`    | string | Yes      | One-line summary, at most 200 characters. |
+| `content`    | string | Yes      | Full text of the entry, in Markdown, at most 2,048 characters. |
+| `replaces`   | array  | No       | IDs of the entries this entry replaces. At most 50. |
+
+Example:
+
+> Remember that the test suite in `gitlab-org/gitlab` needs GDK running first
+
+## `delete_project_memory`
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/647974) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `project_memory`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Deletes one of your project memory entries.
+
+| Parameter    | Type   | Required | Description |
+|--------------|--------|----------|-------------|
+| `project_id` | string | Yes      | ID or full path of the project. |
+| `memory_id`  | string | Yes      | ID of the entry, as returned by `list_project_memories`. |

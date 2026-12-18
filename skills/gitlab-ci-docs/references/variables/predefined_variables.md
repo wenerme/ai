@@ -218,6 +218,7 @@ and the merge request must be open.
 | `CI_MERGE_REQUEST_TARGET_BRANCH_SHA`        | The HEAD SHA of the target branch of the merge request. The SHA is present only in [merged results pipelines](../pipelines/merged_results_pipelines.md), and the variable is empty in merge request pipelines. To compare the changes of a merge request, use `CI_MERGE_REQUEST_PIPELINE_BASE_SHA` instead. |
 | `CI_MERGE_REQUEST_TITLE`                    | The title of the merge request. |
 | `CI_MERGE_REQUEST_DRAFT`                    | `true` if the merge request is a draft. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/275981) in GitLab 17.10. |
+| `CI_MERGE_REQUEST_TITLE_WITHOUT_DRAFT`      | The title of the merge request with any leading draft prefixes (`Draft:`, `[Draft]`, or `(Draft)`) removed. The same as `CI_MERGE_REQUEST_TITLE` when the merge request is not a draft. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/647898) in GitLab 19.8. |
 
 ## Predefined variables for external pull request pipelines
 

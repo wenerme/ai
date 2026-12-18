@@ -78,6 +78,10 @@ keywords: Ultralytics, ultralytics.nn.tasks, API reference, YOLO, Python
 
 <hr>
 
+## ::: ultralytics.nn.tasks._checkpoint_max_det
+
+<hr>
+
 ## ::: ultralytics.nn.tasks.load_checkpoint
 
 <hr>

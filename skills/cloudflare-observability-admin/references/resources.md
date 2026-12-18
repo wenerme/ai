@@ -509,19 +509,13 @@ Products
 
 [**SoftHSMv2** Learn how to use Keyless SSL with SoftHSMv2.](https://developers.cloudflare.com/ssl/keyless-ssl/hardware-security-modules/softhsmv2/)
 
-[**Import Cloudflare resources** The Cloudflare Terraform tool is available in the Terraform ME repository. To use it, you must first install the Terraform app on your Mac or Linux system. You must then import Cloudflare resources individually by providing their IDs and names.](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/)
+[**Add exceptions with Page Rules** Page Rules let you override zone settings for specific URL patterns. Redirects old URLs with a 301 permanent redirect.](https://developers.cloudflare.com/terraform/configure-resources/start-from-scratch/add-page-rules/)
 
-[**Add exceptions with Page Rules** Page Rules let you override zone settings for specific URL patterns. Redirects old URLs with a 301 permanent redirect.](https://developers.cloudflare.com/terraform/tutorial/add-page-rules/)
+[**Configure HTTPS settings** This tutorial shows how to enable TLS 1.3, Automatic HTTPS Rewrites, and Strict SSL mode using the updated v5 provider.](https://developers.cloudflare.com/terraform/configure-resources/start-from-scratch/configure-https-settings/)
 
-[**Configure HTTPS settings** This tutorial shows how to enable TLS 1.3, Automatic HTTPS Rewrites, and Strict SSL mode using the updated v5 provider.](https://developers.cloudflare.com/terraform/tutorial/configure-https-settings/)
+[**Introduction to Terraform init** This tutorial shows you how to get started with Terraform. You will create a DNS record pointing www.example.com to a web server at 203.0.113.10.](https://developers.cloudflare.com/terraform/configure-resources/start-from-scratch/initialize-terraform/)
 
-[**Introduction to Terraform init** This tutorial shows you how to get started with Terraform. You will create a DNS record pointing www.example.com to a web server at 203.0.113.10.](https://developers.cloudflare.com/terraform/tutorial/initialize-terraform/)
-
-[**Revert configuration** Sometimes, you may have to roll back configuration changes. To revert your configuration, check out the desired branch and ask Terraform to move your Cloudflare settings back in time.](https://developers.cloudflare.com/terraform/tutorial/revert-configuration/)
-
-[**Track your history** Learn how to track history with Cloudflare Terraform.](https://developers.cloudflare.com/terraform/tutorial/track-history/)
-
-[**Improve performance and reliability** Learn how to use Terraform with Cloudflare Load Balancing product to fail traffic over as needed.](https://developers.cloudflare.com/terraform/tutorial/use-load-balancing/)
+[**Improve performance and reliability** Learn how to use Terraform with Cloudflare Load Balancing product to fail traffic over as needed.](https://developers.cloudflare.com/terraform/configure-resources/start-from-scratch/use-load-balancing/)
 
 [**Discover and secure your API endpoints (Free, Pro, and Business)** Block API abuse, restrict unauthorized access, and monitor endpoint traffic using layered Cloudflare security features.](https://developers.cloudflare.com/use-cases/solutions/discover-secure-api-endpoints/)
 

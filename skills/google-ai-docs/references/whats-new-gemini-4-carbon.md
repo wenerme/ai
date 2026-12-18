@@ -964,6 +964,7 @@ Not available
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
+* [Gemini Helium](/docs/whats-new-gemini-helium)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

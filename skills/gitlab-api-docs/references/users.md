@@ -341,6 +341,38 @@ You can use the `created_by` parameter to see if a user account was created:
 
 If the returned value is `null`, the account was created by a user who registered an account themselves.
 
+## List billable users
+
+- Tier: Premium, Ultimate
+- Offering: GitLab Self-Managed, GitLab Dedicated
+
+Lists users who use license seats and are billable.
+
+Prerequisites:
+
+- Administrator access.
+- A personal access token with the `read_api` scope.
+  If [Admin Mode](../administration/settings/sign_in_restrictions.md#admin-mode) is enabled, the token must also have the `admin_mode` scope.
+  Without this scope, the command returns an empty list and no error.
+
+Example request:
+
+```shell
+curl --request GET --silent \
+  --header "PRIVATE-TOKEN: <your_access_token>" \
+  --url "https://gitlab.example.com/api/v4/users?pagination=keyset&order_by=id&sort=asc&per_page=100" \
+  | jq '[.[] | select(.using_license_seat) | {id, username, email}]'
+```
+
+The example request checks only the first page of up to 100 users.
+To get the next page, use the URL in the `Link` response header.
+To save the response headers to a file, add `--dump-header <file>` to the `curl` command.
+For more information, see [keyset-based pagination](rest/_index.md#keyset-based-pagination).
+
+After you change a user's memberships, `using_license_seat` can take 10 minutes or more to update.
+The billable users count on the  page is calculated daily,
+so it can differ from the number of users in this list.
+
 ## Retrieve a single user
 
 - `local_time_iso8601` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275628) in GitLab 19.8.

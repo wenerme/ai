@@ -5,7 +5,7 @@ description: "Browse Eden AI model IDs, capabilities, context windows, and prici
 
 # [Eden AI logo]Eden AI
 
-Access 268 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
+Access 270 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
 
 Learn more in the [Eden AI documentation](https://docs.edenai.co).
 
@@ -211,7 +211,7 @@ for await (const chunk of stream.textStream) {
     "model": "edenai/~gpt-astra-latest",
     "imageInput": true,
     "audioInput": true,
-    "videoInput": false,
+    "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1050000,
@@ -1795,7 +1795,7 @@ for await (const chunk of stream.textStream) {
     "model": "edenai/gpt-6.3-astra",
     "imageInput": true,
     "audioInput": true,
-    "videoInput": false,
+    "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1050000,
@@ -2112,8 +2112,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.64224,
-    "outputCost": 3.211201
+    "inputCost": 0.64266,
+    "outputCost": 3.213299
   },
   {
     "model": "edenai/kimi-k2.7-code",
@@ -2436,8 +2436,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": false,
     "contextWindow": 100000,
     "maxOutput": 100000,
-    "inputCost": 0.32112,
-    "outputCost": 0.42816
+    "inputCost": 0.32133,
+    "outputCost": 0.42844
   },
   {
     "model": "edenai/ministral-3b-2512",
@@ -2462,6 +2462,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 209715,
     "inputCost": 0.15,
     "outputCost": 0.15
+  },
+  {
+    "model": "edenai/mistral-5-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.084,
+    "outputCost": 0.24
+  },
+  {
+    "model": "edenai/mistral-5-nano",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.042,
+    "outputCost": 0.12
   },
   {
     "model": "edenai/mistral-large-2407",
@@ -2952,8 +2976,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": false,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.16056,
-    "outputCost": 0.85632
+    "inputCost": 0.160665,
+    "outputCost": 0.85688
   },
   {
     "model": "edenai/qwen3-max",

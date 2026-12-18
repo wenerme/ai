@@ -104,6 +104,7 @@ The following tools are available to custom agents.
 | Update Task Description | `update_task_description` | Update the description of a task. |
 | Update Vulnerability Severity | `update_vulnerability_severity` | Update the severity level of vulnerabilities in a project. |
 | Update Work Item | `update_work_item` | Update an existing work item in a group or project. Quick actions are not supported. |
+| View Attachment | `view_attachment` | View an image attached to an earlier message. To block image attachments, [turn off file attachments](../../gitlab_duo_chat/agentic_chat.md#attach-images). You cannot select this tool for custom agents. |
 
 ## Tools available in the IDE only
 
@@ -112,7 +113,7 @@ The following tools are available to custom agents.
 | Create File With Contents | `create_file_with_contents` | Create a file and write content to it. |
 | Edit File | `edit_file` | Edit existing files. |
 | Find Files | `find_files` | Recursively find files in a project. |
-| Grep | `grep` | Recursively search for text patterns in files. This tool respects `.gitignore` file rules. |
+| Grep | `grep` | Recursively search for text patterns in files. This tool skips hidden files, common dependency and build output directories, paths listed in `.ignore` or `.rgignore` files, and [sensitive paths](../../../editor_extensions/security_considerations.md#file-operations). In GitLab Language Server and GitLab Duo CLI versions earlier than 10.7.0, this tool also respects `.gitignore` file rules. |
 | List Dir | `list_dir` | List files in a directory relative to the root of the project. |
 | Mkdir | `mkdir` | Create a directory in the current working tree. |
 | Notify Me When | `notify_me_when` | Schedule the agent to resume itself once a condition is met, for example when a pipeline finishes. |

@@ -96,6 +96,12 @@ Prerequisites:
 1. Expand the **Visibility, project features, permissions** section.
 1. Clear the **Enable email notifications** checkbox.
 
+If a parent group has [turned off email notifications](../../group/manage.md#disable-email-notifications),
+the checkbox is cleared and unavailable, and a lock () appears next to
+.
+To see which group turned off email notifications, hover over the lock.
+To turn email notifications back on for the group, you must have the Owner role for that group.
+
 ### Turn off diff previews in project email notifications
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/24733) in GitLab 15.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `diff_preview_in_email`. Disabled by default.

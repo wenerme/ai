@@ -42,6 +42,7 @@ see [GLQL fields](fields.md).
 - `not in` operator [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/537) in GitLab 19.5 for list filters on analytics data sources.
 - An empty list with the `in` operator [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/549) to return an error in GitLab 19.6. Previously, analytics data sources returned no rows and other data sources ignored the filter.
 - More than one `=` comparison on the same single-value field, such as `milestone = "a" and milestone = "b"`, [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/579) to return an error in GitLab 19.7. Previously, the query matched either value. To match any of several values, use `in`.
+- More than one `=` comparison on `author` for work items, such as `author = "a" and author = "b"`, [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/618) to return an error in GitLab 19.8. Previously, the query matched work items by either author.
 
 **Comparison operators**:
 

@@ -262,24 +262,35 @@ in addition to the authenticated API request rate limit.
 ## Git egress limit through Gitway
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7.
+- Limit for clones and fetches over HTTPS and SSH [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/645369) in GitLab 19.8 [with a feature flag](feature_flags/_index.md) named `git_egress_hard_limit`. Disabled by default.
+- `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8.
+
+> [!flag]
+> The availability of the limit for clones and fetches over HTTPS and SSH is controlled by a feature flag.
+> For more information, see the history.
 
 Gitway, a gateway in front of Gitaly, can limit how much Git data each top-level group or
 personal namespace fetches each month. Gitway counts the bytes it sends for the namespace's
 repositories, and the count starts over at the start of each calendar month in UTC. GitLab sends
 the limit to Gitway but does not apply it itself, so the limit has no effect on an instance without Gitway.
+The Git egress limit has these defaults:
 
-By default, Gitway only logs Git requests for a namespace that has reached its limit.
-To refuse them, set `git_egress_limit_mode` to `hard`.
+- Monthly limit: Unlimited.
+- Mode: `log`.
 
-- **Default limit**: Unlimited.
-- **Default mode**: `log`.
+What Gitway does with Git requests for a namespace that has reached its limit depends on
+`git_egress_limit_mode`:
+
+- `log`: Allows the requests and logs them.
+- `throttle`: Allows the requests and slows down clones and fetches over HTTPS and SSH. Gitway sets the rate.
+- `hard`: Refuses the requests.
 
 To set a limit for a GitLab Self-Managed instance,
 run the following in the [GitLab Rails console](operations/rails_console.md#starting-a-rails-console-session):
 
 ```ruby
-# 100 GiB a month, and refuse Git requests once a namespace has reached it.
-# Leave git_egress_limit_mode out, or set it to 'log', to allow and log them instead.
+# Limit to 100 GiB a month.
+# Refuse requests when the limit is reached.
 Plan.default.actual_limits.update!(git_egress_bytes_per_month: 100.gigabytes, git_egress_limit_mode: 'hard')
 ```
 

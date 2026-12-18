@@ -381,10 +381,7 @@ The default issue closing pattern regex:
 #### Prevent negated keywords from closing issues
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273985) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `ignore_negated_issue_closing_keywords`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282983) in GitLab 19.8. Feature flag `ignore_negated_issue_closing_keywords` removed.
 
 Prevent a closing keyword from closing issues when the keyword directly follows `not`, `cannot`,
 `never`, or a word that ends in `n't`.

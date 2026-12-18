@@ -5,7 +5,7 @@ description: "Browse Thinking Machines model IDs, capabilities, context windows,
 
 # [Thinking Machines logo]Thinking Machines
 
-Access 42 Thinking Machines models through Mastra's model router. Authentication is handled automatically using the `TINKER_API_KEY` environment variable.
+Access 43 Thinking Machines models through Mastra's model router. Authentication is handled automatically using the `TINKER_API_KEY` environment variable.
 
 Learn more in the [Thinking Machines documentation](https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/).
 
@@ -65,6 +65,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "thinkingmachines/deepseek-ai/DeepSeek-V4.1-Flash-1214:peft:262144",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 262144,
+    "inputCost": 0.35,
+    "outputCost": 1.4
+  },
+  {
+    "model": "thinkingmachines/deepseek-ai/DeepSeek-V4.1-Flash-1214:peft:262144:serving",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,

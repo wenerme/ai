@@ -106,7 +106,7 @@ Each tile sums up a section of the dashboard. To go to that section, select the 
   and agent identity. GitLab Duo Agentic Chat conversations are not counted.
 - : The number of distinct developers who used AI agents
   in the selected date range.
-- : The number of open SkillGuard findings.
+- : The number of open Skill Analyzer findings.
   This tile shows only when the
   [](#most-vulnerable-skills) card is available.
 - : The number of times agents invoked a tool in the
@@ -243,7 +243,7 @@ to do, select .
 ### Most vulnerable skills
 
 - Tier: Ultimate
-- Offering: GitLab.com, GitLab Self-Managed
+- Offering: GitLab.com
 - Status: Beta
 
 > [!flag]
@@ -251,24 +251,23 @@ to do, select .
 > For more information, see the history.
 
 The  card shows the AI agent skill files that
-[SkillGuard](../application_security/configuration/security_configuration_profiles.md#skillguard-profile)
+[Skill Analyzer](../application_security/configuration/security_configuration_profiles.md#skill-analyzer-profile)
 flagged in your group or project.
 The card ignores the date range and the  control.
 
-SkillGuard is in limited beta.
-On GitLab.com, GitLab turns on SkillGuard for selected top-level groups.
+Skill Analyzer is in limited beta.
+On GitLab.com, GitLab turns on Skill Analyzer for selected top-level groups.
 To join, [request access](https://about.gitlab.com/early-access-preview/#form) or contact your GitLab account team.
-SkillGuard is not available on GitLab Dedicated.
 
 The card:
 
-- Counts the open SkillGuard findings, those detected or confirmed, by severity.
+- Counts the open Skill Analyzer findings, those detected or confirmed, by severity.
 - Lists the five findings with the highest severity, and the project of each.
-  To see the SkillGuard verdict for a skill, hover over the skill.
+  To see the Skill Analyzer verdict for a skill, hover over the skill.
   The verdict is malicious, dangerous, suspicious, or risky.
-  SkillGuard sets the verdict and the severity separately, so a high-severity skill can be malicious.
+  Skill Analyzer sets the verdict and the severity separately, so a high-severity skill can be malicious.
 - Links each skill to its vulnerability.
-  To open the vulnerability report filtered to SkillGuard findings, select
+  To open the vulnerability report filtered to Skill Analyzer findings, select
   .
   The link shows only when the card lists findings.
 
@@ -278,21 +277,21 @@ When the card has no findings, a message explains why:
 
 | Message | Meaning |
 | ------- | ------- |
-|  | The top-level group does not have a subscription that includes SkillGuard. |
-|  | SkillGuard is not turned on for the top-level group yet. On GitLab.com, GitLab turns it on. On GitLab Self-Managed, an administrator turns on the `skillguard_scan_flow` and `skillguard_analyzer` feature flags. SkillGuard is not available on GitLab Dedicated. |
-|  | No project has the SkillGuard profile, or the SkillGuard flow is off. |
-|  | SkillGuard is on, but no scan has produced a report yet. |
+|  | The top-level group does not have a subscription that includes Skill Analyzer. |
+|  | Skill Analyzer is not turned on for the top-level group yet. On GitLab.com, GitLab turns it on. |
+|  | No project has the Skill Analyzer profile, or the Skill Analyzer flow is off. |
+|  | Skill Analyzer is on, but no scan has produced a report yet. |
 |  | No scan has produced a report, and a scan failed. |
-|  | SkillGuard scanned, and no skill has a detected or confirmed finding. |
+|  | Skill Analyzer scanned, and no skill has a detected or confirmed finding. |
 
-On a group dashboard, the card shows scan results from every project that has the SkillGuard profile.
+On a group dashboard, the card shows scan results from every project that has the Skill Analyzer profile.
 If the top-level group turns off foundational flows, an empty card shows
  in place of the other messages.
 Findings from earlier scans still show.
 
-#### Turn on SkillGuard
+#### Turn on Skill Analyzer
 
-When SkillGuard is off, the card shows  if you have
+When Skill Analyzer is off, the card shows  if you have
 the role to turn on the missing setting.
 Otherwise, the card names the role to ask.
 
@@ -300,8 +299,8 @@ The button opens the first setting that is off, in this order:
 
 | Setting | Page that opens | Role required |
 | ------- | --------------- | ------------- |
-| SkillGuard profile | On a project dashboard, the security configuration for the project. On a group dashboard, the SkillGuard page of the security configuration for the group. | Maintainer, Security Manager, or Owner |
-| Foundational flows and the SkillGuard flow for the top-level group | The GitLab Duo settings for the top-level group. | Owner of the top-level group |
+| Skill Analyzer profile | On a project dashboard, the security configuration for the project. On a group dashboard, the Skill Analyzer page of the security configuration for the group. | Maintainer, Security Manager, or Owner |
+| Foundational flows and the Skill Analyzer flow for the top-level group | The GitLab Duo settings for the top-level group. | Owner of the top-level group |
 | Foundational flows for the project, on a project dashboard | The GitLab Duo settings for the project. | Maintainer or Owner of the project, unless a group controls the setting |
 
 Prerequisites:
@@ -309,11 +308,11 @@ Prerequisites:
 - The Owner role for the top-level group.
 -  turned on [for the instance or top-level group](../duo_agent_platform/environment_sandbox.md#configure-network-access-controls-for-your-instance-or-group).
 
-To turn on SkillGuard for a group:
+To turn on Skill Analyzer for a group:
 
 1. On the AI Governance dashboard for your group, on the
    card, select .
-1. Apply the SkillGuard profile to each project you want to scan.
+1. Apply the Skill Analyzer profile to each project you want to scan.
    For more information, see [apply profiles in the UI](../application_security/configuration/security_configuration_profiles.md#apply-profiles-in-the-ui).
 1. Return to the dashboard.
    If the card still shows , select
@@ -323,9 +322,9 @@ To turn on SkillGuard for a group:
    .
    For more information, see [turn foundational flows on or off](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 
-The card shows  until SkillGuard scans a project.
-SkillGuard scans a project after a pipeline on the default branch of the project succeeds.
-Each scan consumes [GitLab Credits](../../subscriptions/gitlab_credits.md).
+The card shows  until Skill Analyzer scans a project.
+Skill Analyzer scans a project after a pipeline on the default branch of the project succeeds.
+Scans do not consume [GitLab Credits](../../subscriptions/gitlab_credits.md) during the limited beta.
 
 #### Review and remove a flagged skill
 
@@ -336,10 +335,10 @@ Each scan consumes [GitLab Credits](../../subscriptions/gitlab_credits.md).
 When the side panel is available, a skill you select on the card opens in a side panel.
 The panel shows:
 
-- The status of the finding, and when SkillGuard detected it.
-- The confidence and risk score from SkillGuard.
+- The status of the finding, and when Skill Analyzer detected it.
+- The confidence and risk score from Skill Analyzer.
 - The skill file.
-- What SkillGuard found, the risk flags, and the OWASP agentic categories the skill matches.
+- What Skill Analyzer found, the risk flags, and the OWASP agentic categories the skill matches.
 
 To open the full vulnerability, select .
 
@@ -355,7 +354,7 @@ To remove a flagged skill:
 1. In the dialog, select .
 
 GitLab creates a branch that deletes the skill files.
-GitLab then opens a merge request titled `Remove the <skill> skill flagged by SkillGuard`
+GitLab then opens a merge request titled `Remove the <skill> skill flagged by Skill Analyzer`
 and links the merge request to the vulnerability.
 The skill stays in the repository until the merge request merges.
 After the merge request merges, the panel shows .
@@ -373,7 +372,7 @@ When you select an item on a card, the item opens in a side panel:
 - A session opens its details and audit events.
 - An MCP server opens its status, description, connection, transport protocol, and
   authentication method.
-- A skill opens its SkillGuard finding.
+- A skill opens its Skill Analyzer finding.
   For more information, see [review and remove a flagged skill](#review-and-remove-a-flagged-skill).
 
 ## Related topics

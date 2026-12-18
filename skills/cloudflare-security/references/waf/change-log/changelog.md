@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: This release introduces a new detection in the Cloudflare Managed Ruleset.
+description: This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset for PHP CVE-2026-150728. Supplementary information around the underlying vulnerability is available through Zero Wire PHP fixes gb18030 SQL injection and Apache module use-after-free in December 2026 release
 title: Changelog
 image: https://developers.cloudflare.com/og-docs.png
 ---
@@ -20,11 +20,12 @@ image: https://developers.cloudflare.com/og-docs.png
 
 **WAF Emergency Release - 2026-12-17**
 
-This release introduces a new detection in the Cloudflare Managed Ruleset.
+This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset for PHP [CVE-2026-150728 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-150728). Supplementary information around the underlying vulnerability is available through Zero Wire [PHP fixes gb18030 SQL injection and Apache module use-after-free in December 2026 release ↗︎](https://radar.cloudflare.com/zero-wire/php-december-2026-security-release)
 
 | Ruleset | Rule ID | Description | Previous Action | New Action | Comments |
 | --- | --- | --- | --- | --- | --- |
-| Cloudflare Managed Ruleset | ...79d4c0a8 | Generic Rules - Information Disclosure | N/A | Block | This is a new detection. |
+| Cloudflare Free Ruleset | ...e13e782e | PHP - Information Disclosure - [CVE-2026-150728 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-150728) | N/A | Block | This is a new detection |
+| Cloudflare Managed Ruleset | ...79d4c0a8 | PHP - Information Disclosure - [CVE-2026-150728 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-150728) | N/A | Block | This is a new detection |
 
 ## 2026-12-15
 
@@ -402,5 +403,5 @@ For more information, refer to [WAF Managed Rules](https://developers.cloudflare
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces a new detection in the Cloudflare Managed Ruleset.","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset for PHP CVE-2026-150728. Supplementary information around the underlying vulnerability is available through Zero Wire PHP fixes gb18030 SQL injection and Apache module use-after-free in December 2026 release","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -13,6 +13,7 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from native_payloads import NativePayloadError, hydrate_native_payload_refs
+from pptx_ooxml.ooxml import NS
 from pptx_ooxml.package import PackagePartRegistry
 from hyperlink_contract import (
     SHAPE_HYPERLINK_ATTR,
@@ -44,8 +45,9 @@ from svg_authoring_view import (
 )
 from svg_compatibility import normalize_single_child_group_filters
 from svg_finalize.icon_contract import preset_markers, reject_icon_presets, require_inlined_icons
-from svg_xml import is_svg_element
+from svg_xml import is_svg_element, reject_component_stubs
 
+from .connectors import resolve_connector_targets
 from .context import (
     TEXT_FLOW_PRESERVE,
     TEXT_FLOW_SPLIT,
@@ -277,9 +279,10 @@ def _require_project_nested_svg_crops(
     )
 
 
-def _require_expanded_presets(root: ET.Element, svg_path: Path) -> None:
-    """Keep shorthand rectangles out of the native primitive dispatcher."""
+def _require_expanded_objects(root: ET.Element, svg_path: Path) -> None:
+    """Keep authoring stubs out of the native primitive dispatcher."""
     try:
+        reject_component_stubs(root, source=svg_path.name)
         reject_preset_shorthands(root, source=svg_path.name)
     except ValueError as exc:
         raise SvgNativeConversionError(str(exc)) from exc
@@ -1622,6 +1625,8 @@ def _is_full_canvas_rect(
     canvas: tuple[float, float, float, float],
 ) -> bool:
     """Return whether a rect is a safe candidate for native slide background."""
+    if ('slide', elem.get('id')) in ctx.source_shape_id_map:
+        return False
     if elem.get('transform') or elem.get('filter') or elem.get('clip-path'):
         return False
     if any(
@@ -1753,8 +1758,10 @@ def collect_defs(root: ET.Element) -> dict[str, ET.Element]:
     return definitions
 
 
-def _build_source_shape_id_map(root: ET.Element) -> dict[tuple[str, str], int]:
-    """Allocate page-unique ids for part-scoped imported shape identities."""
+def _build_source_shape_id_map(
+    root: ET.Element, targets: dict[str, ET.Element],
+) -> dict[tuple[str, str], int]:
+    """Reserve imported ids first, then same-slide SVG connector targets."""
     source_entries: list[tuple[tuple[str, str], int]] = []
     seen_keys: set[tuple[str, str]] = set()
     for elem in root.iter():
@@ -1797,6 +1804,18 @@ def _build_source_shape_id_map(root: ET.Element) -> dict[tuple[str, str], int]:
             next_fresh += 1
         used.add(output_id)
         mapping[key] = output_id
+    # SVG names start with a letter or underscore, disjoint from numeric
+    # source ids. An existing source identity keeps its original allocation.
+    candidate = 2
+    for name, target in targets.items():
+        source_id = target.get('data-pptx-shape-id')
+        if source_id is not None:
+            mapping['slide', name] = mapping[target.get('data-pptx-shape-scope', 'slide'), source_id]
+            continue
+        while candidate in used:
+            candidate += 1
+        mapping['slide', name] = candidate
+        used.add(candidate)
     return mapping
 
 
@@ -2196,7 +2215,7 @@ def convert_svg_to_slide_shapes(
         slide_count=slide_count,
     )
     _require_project_nested_svg_crops(root, svg_path)
-    _require_expanded_presets(root, svg_path)
+    _require_expanded_objects(root, svg_path)
     _require_project_clip_paths(root, svg_path)
     authored_errors = validate_authored_preset_tree(root)
     if authored_errors:
@@ -2264,6 +2283,11 @@ def convert_svg_to_slide_shapes(
     _require_project_filters(root, svg_path)
     _require_project_image_aspect_ratios(root, svg_path)
     _require_project_transforms(root, svg_path)
+
+    try:
+        connector_targets = resolve_connector_targets(root)
+    except ValueError as exc:
+        raise SvgNativeConversionError(f'{svg_path.name}: {exc}') from exc
 
     viewport_width, viewport_height = _root_viewport_size(root)
 
@@ -2355,7 +2379,7 @@ def convert_svg_to_slide_shapes(
     )
 
     # Recheck compiler-injected icon/use wrappers and cloned definition trees.
-    _require_expanded_presets(root, svg_path)
+    _require_expanded_objects(root, svg_path)
     _require_project_nested_svg_crops(root, svg_path)
     _require_project_images(root, svg_path, resource_root)
     _require_project_clip_paths(root, svg_path)
@@ -2469,7 +2493,7 @@ def convert_svg_to_slide_shapes(
         )
 
     defs = collect_defs(root)
-    source_shape_id_map = _build_source_shape_id_map(root)
+    source_shape_id_map = _build_source_shape_id_map(root, connector_targets)
     root_opacity = get_element_opacity(root)
     ctx = ConvertContext(
         defs=defs,
@@ -2637,6 +2661,21 @@ def convert_svg_to_slide_shapes(
 </p:cSld>
 <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
 </p:sld>'''
+
+    if connector_targets:
+        # A claimed id alone can belong to a group, image or replacement.
+        slide = ET.fromstring(slide_xml)
+        shape_ids = {
+            shape.find('p:nvSpPr/p:cNvPr', NS).get('id')
+            for shape in slide.iterfind('p:cSld/p:spTree//p:sp', NS)
+            if shape.find('p:spPr/a:prstGeom', NS) is not None
+        }
+        for name in connector_targets:
+            target_id = source_shape_id_map['slide', name]
+            if target_id not in ctx.referenced_shape_ids or str(target_id) not in shape_ids:
+                raise SvgNativeConversionError(
+                    f'{svg_path.name}: connector target {name!r} must resolve to a live p:sp preset'
+                )
 
     return (
         slide_xml,

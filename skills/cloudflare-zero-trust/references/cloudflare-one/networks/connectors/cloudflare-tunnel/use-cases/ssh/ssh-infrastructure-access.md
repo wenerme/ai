@@ -200,6 +200,7 @@ Next, create an Access application to secure the target.
 13. In **Connection context**, configure the following settings:
     - **SSH user**: Enter the UNIX usernames that users can log in as (for example, `root` or `ec2-user`).
     - **Allow users to log in as their email alias**: (Optional) When selected, users who match your policy definition will be able to access the target using their lowercased email address prefix. For example, `Jdoe@company.com` could log in as `jdoe`.
+    - **Allowed SSH actions**: Choose what users can do after they connect: **Interactive shell**, **Remote command execution**, **SFTP**, and **Port forwarding**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
 
     Note
 
@@ -240,7 +241,13 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
    			"connection_rules": {
    				"ssh": {
    					"usernames": ["root", "ec2-user"],
-   					"allow_email_alias": false
+   					"allow_email_alias": false,
+   					"capabilities": {
+   						"shell": true,
+   						"exec": true,
+   						"sftp": false,
+   						"local_port_forwarding": false
+   					}
    				}
    			}
    		}
@@ -251,6 +258,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
    - `target_criteria`: The targets that the application covers, and the **Protocol** and **Port** used to connect. Match targets by hostname, tag, or both with `include`, `require`, and `exclude`. To cover more than one port, add another entry. For details, refer to [Target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria).
    - `connection_rules.ssh.usernames`: The **SSH user** names that users can log in as.
    - `connection_rules.ssh.allow_email_alias`: Corresponds to **Allow users to log in as their email alias**.
+   - `connection_rules.ssh.capabilities`: Corresponds to **Allowed SSH actions**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
 2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
 
    ```sh
@@ -336,7 +344,13 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/apps" \
 										"usernames": [
 												"root",
 												"ec2-user"
-										]
+										],
+										"capabilities": {
+												"shell": true,
+												"exec": true,
+												"sftp": false,
+												"local_port_forwarding": false
+										}
 								}
 						}
 				}
@@ -614,13 +628,182 @@ Users can use any SSH client while logged in to the Cloudflare One Client. If th
 ssh <username>@<target IP>
 ```
 
-Access for Infrastructure also supports `scp`, `sftp`, and `rsync` commands. Refer to [Known limitations](#known-limitations) for a list of unsupported SSH commands and features.
+Access for Infrastructure also supports `scp`, `sftp`, `rsync`, and port forwarding, subject to the policy's [allowed SSH actions](#allowed-ssh-actions). Refer to [Known limitations](#known-limitations) for a list of unsupported SSH commands and features.
 
 To learn more about user connections, refer to the [Access for Infrastructure documentation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#4-connect-as-a-user).
+
+## Allowed SSH actions Beta
+
+A single SSH connection can carry several types of activity, such as an interactive shell, file transfers, and port forwarding. Allowed SSH actions control which of these activities users can perform after they connect.
+
+You configure allowed SSH actions on each Access policy. This lets you grant different permissions to different groups of users on the same targets.
+
+### Available actions
+
+| Action | API field | Description | Example clients |
+| --- | --- | --- | --- |
+| **Interactive shell** | `shell` | Opens an interactive terminal on the target. | `ssh <username>@<target IP>` |
+| **Remote command execution** | `exec` | Runs a single command without opening an interactive terminal. | `ssh <username>@<target IP> 'ls -la'`, Ansible, `rsync`, `scp -O` |
+| **SFTP** | `sftp` | Transfers files with the SSH File Transfer Protocol (SFTP). | `sftp`, `scp` on OpenSSH 9.0 and later, WinSCP, Cyberduck |
+| **Port forwarding** | `local_port_forwarding` | Forwards TCP connections from the user's device to hosts that the target can reach. Covers local, dynamic, and standard I/O forwarding. | `ssh -L`, `ssh -D`, `ssh -W` |
+
+### Backward compatibility
+
+A policy without allowed SSH actions configured allows interactive shell, remote command execution, and SFTP, and denies port forwarding. This applies to:
+
+- Policies created before allowed SSH actions were available.
+- Policies created or updated with the API or Terraform without `capabilities`.
+
+These policies keep this behavior until you configure allowed SSH actions on them.
+
+### Multiple matching policies
+
+If a user matches more than one policy, they can perform any action allowed by at least one of those policies. To prevent an action, make sure that none of the user's matching policies allow it.
+
+### Block file transfers
+
+On OpenSSH 9.0 and later, `scp` uses SFTP. The **SFTP** action controls both `sftp` and `scp` on these clients.
+
+Remote command execution can run any command on the target, including `rsync` and legacy `scp` (`scp -O` or clients older than OpenSSH 9.0). To block all file transfers, deny both **SFTP** and **Remote command execution**.
+
+### Port forwarding security
+
+Caution
+
+Port forwarding lets users reach any host and port that the target can reach. This traffic bypasses Gateway and other Access policies. Cloudflare logs only the destination host and port, not the forwarded traffic.
+
+Port forwarding gives users network access from the target. It does not open a new port on the target. A dynamic forward (`ssh -D`) turns the connection into a SOCKS proxy, so a user can reach many destinations through one forward. A user who forwards with `ssh -g` also lets other devices on their local network use the forward.
+
+To limit what users can reach through port forwarding:
+
+- Configure [`PermitOpen` ↗︎](https://man.openbsd.org/sshd_config#PermitOpen) or [`AllowTcpForwarding` ↗︎](https://man.openbsd.org/sshd_config#AllowTcpForwarding) in the target's `sshd_config` file. The target's SSH server opens each forward as the logged-in user, so these settings apply.
+- Use network segmentation to restrict which hosts the target can reach.
+
+### Denied actions
+
+When a user attempts a denied action, the request is refused before it reaches the target. Other activity on the same connection keeps working.
+
+SSH clients do not receive a reason for the denial. For example:
+
+- If a user opens a shell without permission, OpenSSH prints `shell request failed on channel 0` and closes the connection.
+- If a user forwards a port without permission, OpenSSH prints `open failed: administratively prohibited`.
+
+Allowed SSH actions are evaluated when the user connects. Policy changes apply to new connections, not to connections that are already open.
+
+### Configure allowed SSH actions
+
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Applications**.
+2. Select an existing infrastructure application and choose **Configure**, or [create a new infrastructure application](#5-add-an-infrastructure-application).
+3. Create a new policy or select an existing policy to edit.
+4. In **Connection context**, go to **Allowed SSH actions** and turn on each action that you want to allow.
+5. Save the policy.
+
+Set the `capabilities` object in the policy's `connection_rules.ssh`. Each field is a boolean, and at least one field must be `true`. Omitted fields default to `false`.
+
+The following example updates a policy on an infrastructure application. The policy allows SFTP and port forwarding, and denies interactive shell and remote command execution:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
+- <code>Access: Apps and Policies Write</code>
+
+</details>
+
+*Update an Access application policybash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/apps/$APP_ID/policies/$POLICY_ID" \
+	--request PUT \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"name": "Allow database tunnels",
+		"decision": "allow",
+		"include": [
+				{
+						"group": {
+								"id": "<GROUP_ID>"
+						}
+				}
+		],
+		"connection_rules": {
+				"ssh": {
+						"usernames": [
+								"ubuntu"
+						],
+						"capabilities": {
+								"shell": false,
+								"exec": false,
+								"sftp": true,
+								"local_port_forwarding": true
+						}
+				}
+		}
+	}'
+```
+
+Caution
+
+A `PUT` request replaces the entire policy. If the request omits `capabilities`, the policy resets to the [backward-compatible behavior](#backward-compatibility). To avoid this, send a `GET` request first and include the existing `capabilities` object in your `PUT` request.
+
+Using the `connection_rules` attribute within an inline policy on a [`cloudflare_zero_trust_access_application` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/zero_trust_access_application) resource, set the `capabilities` attribute. For example, the following policy allows SFTP and port forwarding, and denies interactive shell and remote command execution:
+
+```tf
+resource "cloudflare_zero_trust_access_application" "infra-app" {
+	account_id = var.cloudflare_account_id
+	name       = "Example infrastructure app"
+	type       = "infrastructure"
+
+	target_criteria = [{
+		port     = 22
+		protocol = "SSH"
+		target_attributes = {
+			hostname = ["infra-access-target"]
+		}
+	}]
+
+	policies = [{
+		name     = "Allow database tunnels"
+		decision = "allow"
+		include = [{
+			group = {
+				id = "<GROUP_ID>"
+			}
+		}]
+		connection_rules = {
+			ssh = {
+				usernames = ["ubuntu"]
+				capabilities = {
+					shell                 = false
+					exec                  = false
+					sftp                  = true
+					local_port_forwarding = true
+				}
+			}
+		}
+	}]
+}
+```
+
+Caution
+
+Terraform provider versions that do not support `capabilities` reset the policy to the [backward-compatible behavior](#backward-compatibility) whenever they update it. This includes actions configured in the dashboard.
 
 ## SSH command logs
 
 SSH command logs contain the actual SSH commands that a user ran on the target. Customers on all plans can store SSH logs on Cloudflare and download the logs from the dashboard. [Downloadable logs](#download-encrypted-ssh-logs) are encrypted using a public key provided by the customer and are not visible to Cloudflare. Delivery of downloadable SSH logs is best effort; for guaranteed delivery, Enterprise customers can [configure a Logpush job](#export-ssh-logs-with-logpush) to send SSH logs to storage destinations. Logpush payloads are not encrypted with a customer-provided public key.
+
+For port forwards, SSH command logs record the destination host and port of each forward. The contents of forwarded traffic are not logged. In Logpush, these values appear in the `DestinationHost` and `DestinationPort` fields.
+
+Requests for a denied [SSH action](#allowed-ssh-actions) do not appear in SSH command logs. The exception is a denied port forward, which appears in the logs like an allowed forward.
 
 ### Download encrypted SSH logs
 
@@ -724,7 +907,7 @@ Cloudflare's SSH proxy defaults to post-quantum encryption across both ingress a
 
 The following SSH features are not supported:
 
-- Local and remote port forwarding
+- Remote port forwarding ( `ssh -R`)
 - `ProxyJump`
 - SSH agent forwarding
 - X11 forwarding
@@ -1108,5 +1291,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#page","headline":"SSH with Access for Infrastructure","description":"SSH with Access for Infrastructure in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/og.png?v=c2e8385d8c51f11a","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SSH"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#page","headline":"SSH with Access for Infrastructure","description":"SSH with Access for Infrastructure in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/og.png?v=c2e8385d8c51f11a","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SSH"]}
 ```

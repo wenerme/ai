@@ -10,7 +10,7 @@ For long-running tasks like deep research, complex reasoning, or multi-step agen
 
 To let the interaction run until it completes the task on the server, set `"background": true` when creating the interaction. The API immediately returns an interaction ID, which client applications can use to poll for status, stream progress, or reconnect to a disconnected stream.
 
-Background execution is supported for standard Gemini models (such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, and `gemini-3.8-flash`) and Managed Agents (such as `antigravity-preview-09-2026`).
+Background execution is supported for standard Gemini models (such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-4-hydrogen`, and `gemini-3.8-flash`) and Managed Agents (such as `antigravity-preview-09-2026`).
 
 ## Create a background interaction {#create-a-background-interaction}
 
@@ -167,11 +167,11 @@ Use background execution for:
 *   **Agent executions:** Tasks requiring code execution, web browsing, or sub-agent orchestration (such as `antigravity-preview-09-2026`).
 *   **Deep research:** Runs using `deep-research-preview-04-2026` or `deep-research-max-preview-04-2026` which take several minutes.
 *   **Long reasoning:** Tasks where extended model thinking steps exceed standard HTTP connection limits.
-*   **Long decode (Gemini 4):** Tasks that generate extended completions beyond `65,536` tokens. On `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`, you can set `max_output_tokens` up to `1,048,576` tokens using [long decode](/docs/long-decode).
+*   **Long decode (Gemini 4):** Tasks that generate extended completions beyond `65,536` tokens. On `gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`, you can set `max_output_tokens` up to `1,048,576` tokens using [long decode](/docs/long-decode).
 
 > **Note:**
 >
-> When `background=False` (default), a single foreground hop is capped at 65,536 output tokens for streaming calls and non-streaming calls on `gemini-4-neon` and `gemini-4-hydrogen` (or 32,768 output tokens for non-streaming calls on `gemini-4-carbon`). To generate beyond 65,536 tokens with `background=False`, use [client-side continuation](/docs/long-decode#client-side-continuation).
+> When `background=False` (default), a single foreground hop is capped at 65,536 output tokens for streaming calls and non-streaming calls on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen` (or 32,768 output tokens for non-streaming calls on `gemini-4-carbon`). To generate beyond 65,536 tokens with `background=False`, use [client-side continuation](/docs/long-decode#client-side-continuation).
 
 ### Data retention for background execution {#data-retention}
 

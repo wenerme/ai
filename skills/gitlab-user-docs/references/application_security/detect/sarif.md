@@ -168,7 +168,7 @@ GitLab assigns SARIF fields to fields that are compatible with GitLab according 
 | Scanner name          | `run.tool.driver.name`                                                                | Yes | Required for a [valid SARIF](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html#_Toc141790791) |
 | Scanner vendor        | `run.tool.driver.organization`, then `run.tool.driver.informationUri`                 | No  | First non-empty value is used                                                                                                                 |
 | Scanner version       | `run.tool.driver.version`, then `run.tool.driver.semanticVersion`                     | No  | First non-empty value is used                                                                                                                 |
-| Suppression           | `result.suppressions[]`                                                               | No  | Suppressed results are skipped unless every suppression is `underReview` or `rejected`.                                                       |
+| Suppression           | `result.suppressions[]`                                                               | No  | Suppressed results are skipped unless at least one suppression is `underReview` or `rejected`.                                                |
 
 ## Severity resolution
 

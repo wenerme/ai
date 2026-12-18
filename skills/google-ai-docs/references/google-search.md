@@ -580,6 +580,7 @@ overview](/docs/models) page.
 | --- | :---: |
 | Gemini 4 Carbon | ✔️ |
 | Gemini 4 Neon | ✔️ |
+| Gemini Helium | ✔️ |
 | Gemini 4 Hydrogen | ✔️ |
 | Gemini 3.8 Flash | ✔️ |
 | Gemini 3.6 Flash | ✔️ |

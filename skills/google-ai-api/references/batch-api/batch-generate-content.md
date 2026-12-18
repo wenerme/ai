@@ -333,6 +333,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **mediaResolution**: `MediaResolution`
 
@@ -620,6 +621,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **audioTranscription**: `AudioTranscription`
 
@@ -1030,6 +1032,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **mediaResolution**: `MediaResolution`
 
@@ -1317,6 +1320,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **audioTranscription**: `AudioTranscription`
 
@@ -2219,6 +2223,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **mediaResolution**: `MediaResolution`
 
@@ -2506,6 +2511,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **audioTranscription**: `AudioTranscription`
 
@@ -2785,6 +2791,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **mediaResolution**: `MediaResolution`
 
@@ -3072,6 +3079,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **audioTranscription**: `AudioTranscription`
 
@@ -4327,6 +4335,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **mediaResolution**: `MediaResolution`
 
@@ -4614,6 +4623,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **audioTranscription**: `AudioTranscription`
 
@@ -5024,6 +5034,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **mediaResolution**: `MediaResolution`
 
@@ -5311,6 +5322,7 @@ Possible values:
 - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
 - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
 - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `AUTO`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **audioTranscription**: `AudioTranscription`
 

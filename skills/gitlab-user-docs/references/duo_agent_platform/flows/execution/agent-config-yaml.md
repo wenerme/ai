@@ -33,6 +33,23 @@ For more information about usage, see [Configure flow execution](_index.md).
 | `git_strategy` | object | How the flow gets the repository. For more information, see [Start sessions from a reference repository](_index.md#start-sessions-from-a-reference-repository). |
 | `git_strategy.reference_repository_path` | string | Absolute path to a bare Git repository in the image. Sessions fetch only the commits that are not in it. Must not be in `/builds`. |
 
+## Pin the image by digest
+
+For custom images, in the `image` key, use an immutable digest instead of a mutable tag such as `latest`.
+
+A tag is a pointer that anyone with push access to the container registry can move to a different image.
+For example, a user with the Developer role can push to a project's container registry
+and overwrite `latest`. Flows then run the substituted image, which can bypass protections
+that rely on the image contents.
+
+A digest identifies exactly one image, so flows always use the image you intended.
+
+To pin an image by digest, add `@sha256:<digest>` to the image name:
+
+```yaml
+image: registry.example.com/my-group/my-project/duo-executor@sha256:<digest>
+```
+
 ## Complete example
 
 The following example uses all available configuration options:

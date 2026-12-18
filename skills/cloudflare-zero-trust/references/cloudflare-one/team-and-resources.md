@@ -18,6 +18,7 @@ image: https://developers.cloudflare.com/cloudflare-one/team-and-resources/og.pn
 # Team and resources
 
 - [Application Library](https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/)
+- [View and revoke OAuth permission grants](https://developers.cloudflare.com/cloudflare-one/team-and-resources/permission-grants/)
 - [Devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/)
 - [Users](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/)
 

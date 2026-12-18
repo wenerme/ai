@@ -233,6 +233,7 @@ The sort parameter also uses `:` in `order=tag:<key>` because it identifies the 
 13. In **Connection context**, configure the following settings:
     - **SSH user**: Enter the UNIX usernames that users can log in as (for example, `root` or `ec2-user`).
     - **Allow users to log in as their email alias**: (Optional) When selected, users who match your policy definition will be able to access the target using their lowercased email address prefix. For example, `Jdoe@company.com` could log in as `jdoe`.
+    - **Allowed SSH actions**: Choose what users can do after they connect: **Interactive shell**, **Remote command execution**, **SFTP**, and **Port forwarding**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
 
     Note
 
@@ -273,7 +274,13 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
    			"connection_rules": {
    				"ssh": {
    					"usernames": ["root", "ec2-user"],
-   					"allow_email_alias": false
+   					"allow_email_alias": false,
+   					"capabilities": {
+   						"shell": true,
+   						"exec": true,
+   						"sftp": false,
+   						"local_port_forwarding": false
+   					}
    				}
    			}
    		}
@@ -284,6 +291,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
    - `target_criteria`: The targets that the application covers, and the **Protocol** and **Port** used to connect. Match targets by hostname, tag, or both with `include`, `require`, and `exclude`. To cover more than one port, add another entry. For details, refer to [Target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria).
    - `connection_rules.ssh.usernames`: The **SSH user** names that users can log in as.
    - `connection_rules.ssh.allow_email_alias`: Corresponds to **Allow users to log in as their email alias**.
+   - `connection_rules.ssh.capabilities`: Corresponds to **Allowed SSH actions**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
 2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
 
    ```sh
@@ -369,7 +377,13 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/apps" \
 										"usernames": [
 												"root",
 												"ec2-user"
-										]
+										],
+										"capabilities": {
+												"shell": true,
+												"exec": true,
+												"sftp": false,
+												"local_port_forwarding": false
+										}
 								}
 						}
 				}

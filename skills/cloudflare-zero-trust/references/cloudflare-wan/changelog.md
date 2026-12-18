@@ -19,6 +19,19 @@ image: https://developers.cloudflare.com/cloudflare-wan/changelog/og.png?v=81199
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-wan.xml)
 
+## 2026-12-17
+
+
+**Automatic Return Routing for traffic between WAN sites**
+
+Automatic Return Routing (ARR) is now available for TCP and UDP traffic between Cloudflare WAN connections.
+
+When ARR is enabled for a WAN on-ramp and traffic is routed to a WAN off-ramp, Cloudflare translates the source IP to an address in your Cloudflare Source IP range and ensures replies return over the tunnel or interconnect where the flow started. Cloudflare does not need a route back to the originating site, but the destination network must route your Cloudflare Source IP range back to Cloudflare. This feature enables dynamic support for overlapping IP space and also maintains symmetry when a site is connected through multiple on-ramps.
+
+This is a change in behavior. If your account used ARR before this release, contact your account team to enable it.
+
+For details, refer to [Configure Automatic Return Routing](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-routes/#configure-automatic-return-routing).
+
 ## 2026-12-02
 
 

@@ -1256,6 +1256,7 @@ spec:
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/590532) in GitLab 19.4 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_spec_include_own_context`. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/issues/624232) in GitLab 19.4.
 - [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/issues/624232) in GitLab 19.7.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/624232) in GitLab 19.8. Feature flag `ci_spec_include_own_context` removed.
 
 Use `spec:include` to include external input definitions from other files.
 You can share and reuse input definitions across multiple pipeline configurations.

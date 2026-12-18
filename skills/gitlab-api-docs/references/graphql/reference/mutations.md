@@ -878,7 +878,7 @@ Adds or removes domains from an AI domain list: the network access allowlist or 
 | `allowAgentToRequestUser` | [`Boolean`](scalars.md#boolean) | When enabled, Duo Agent Platform may stop to ask the user questions before proceeding. |
 | `environment` | [`WorkflowEnvironment`](enums.md#workflowenvironment) | Environment for the workflow. |
 | `goal` | [`String`](scalars.md#string) | Goal of the workflow. |
-| `issueId` | [`BigInt`](scalars.md#bigint) | IID of the noteable (Issue) that the workflow is associated with. |
+| `issueId` | [`BigInt`](scalars.md#bigint) | IID of the noteable (Issue) that the workflow is associated with. With `namespaceId` of a group, the IID of a work item of that group, such as an epic. |
 | `mergeRequestId` | [`BigInt`](scalars.md#bigint) | IID of the noteable (MergeRequest) that the workflow is associated with. |
 | `namespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Global ID of the namespace the user is acting on. |
 | `preApprovedAgentPrivileges` | [`[Int!]`](scalars.md#int) | Actions the agent can perform without asking for approval. |
@@ -1354,11 +1354,13 @@ Updates the current user's AI memory for a given namespace or organization scope
 | `content` | [`String`](scalars.md#string) | New memory content. Pass null to clear the memory. |
 | `namespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Global ID of the root namespace (top-level group) to scope the memory. On self-managed, the namespace's organization is used as the actual container. Exactly one of `namespaceId` or `organizationId` is required. |
 | `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization to scope the memory. Self-managed only. Exactly one of `namespaceId` or `organizationId` is required. |
+| `version` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Version of the memory the update is based on, from `AiUserMemory.version`. Pass null if no memory was loaded. The update is refused if the memory changed since. |
 
 ### `aiUserMemoryUpdate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `conflict` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Indicates the update was refused because the memory changed since the given `version`. `userMemory` then holds the current memory, or null if none is stored. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `userMemory` | [`AiUserMemory`](objects.md#aiusermemory) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Updated user memory record. Null when memory is cleared. |
 
@@ -6736,6 +6738,29 @@ Deletes a custom attribute from a user. Only available to admins.
 | `customAttribute` | [`CustomAttribute`](objects.md#customattribute) | Deleted custom attribute. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
+## `dependencyFirewallEnable`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Turns on the dependency firewall for a top-level group. Premium and Ultimate only. Does not turn it on outside GitLab.com, or if the `dependency_firewall_access` or `dependency_firewall_plg_entry` feature flag is disabled.
+
+**Input type:** `DependencyFirewallEnableInput`
+
+### `dependencyFirewallEnable` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `groupPath` | [`ID!`](scalars.md#id) | Full path of the top-level group to turn on the dependency firewall for. |
+
+### `dependencyFirewallEnable` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `dependencyFirewall` | [`DependencyFirewall`](objects.md#dependencyfirewall) | Dependency firewall of the group, also returned on error with its current status. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
 ## `designManagementDelete`
 
 **Input type:** `DesignManagementDeleteInput`
@@ -7873,7 +7898,7 @@ Deletes a policy from the policy store for an organization or group.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `groupPath` | [`ID`](scalars.md#id) | Full path of the group whose policy store to use. Exactly one of `organizationId` or `groupPath` is required. |
-| `id` | [`Int!`](scalars.md#int) | ID of the policy to delete. |
+| `id` | [`String!`](scalars.md#string) | ID of the policy to delete. |
 | `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization whose policy store to use. Exactly one of `organizationId` or `groupPath` is required. |
 
 ### `governPolicyDelete` fields {.no_toc}
@@ -7903,7 +7928,7 @@ Updates a policy in the policy store for an organization or group. Only the supp
 | `mode` | [`String`](scalars.md#string) | Enforcement mode of the policy. |
 | `name` | [`String`](scalars.md#string) | Name of the policy. |
 | `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization whose policy store to use. Exactly one of `organizationId` or `groupPath` is required. |
-| `policyId` | [`Int!`](scalars.md#int) | ID of the policy. |
+| `policyId` | [`String!`](scalars.md#string) | ID of the policy. |
 | `policyScope` | [`JSON`](scalars.md#json) | Authored scope of the policy. Mutually exclusive with scopeRego. |
 | `rules` | [`[JSON!]`](scalars.md#json) | Rules of the policy, at least one when supplied. No more than 1000 rules. |
 | `scopeRego` | [`String`](scalars.md#string) | Rego expression scoping the policy. Mutually exclusive with policyScope. |

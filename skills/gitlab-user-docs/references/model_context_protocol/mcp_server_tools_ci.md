@@ -100,6 +100,7 @@ Example:
 - Opt-in log tail reads [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633041) in GitLab 19.6.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630771) to accept more than one `include` facet per call in GitLab 19.6.
 - `poll_after_seconds` hint [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645602) in GitLab 19.8.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646067) to return the last log window by default in GitLab 19.8.
 
 Gets a CI/CD job's metadata, and optionally its trace/log or the artifacts it produced.
 For jobs in an active state (`created`, `canceling`, `scheduled`, `preparing`, `pending`,
@@ -112,24 +113,34 @@ A `created` job has no hint while its pipeline waits for a manual job.
 | `id`          | string  | Yes      | ID or full path of the project. |
 | `job_id`      | integer | Yes      | ID of the job. |
 | `include`     | array   | No       | Facets to include alongside the job: `log`, `artifacts`, or both. |
-| `from`        | string  | No       | Read from the `start` or `end` of the log. Default is `start`. Only applies to the `log` facet. Cannot combine `end` with `byte_offset`. |
-| `byte_offset` | integer | No       | Byte offset to start reading the job's log from. Only applies when `include` contains `log` and `from` is `start`. Default is `0`. |
-| `byte_limit`  | integer | No       | Maximum number of bytes of the job's log to return. Only applies when `include` contains `log`. Default and maximum is `512000`. |
+| `from`        | string  | No       | Set `start` to read forward, or `end` to read the last `byte_limit` bytes. Only applies to the `log` facet.If you omit `from`, `byte_offset`, and `byte_limit`, the tool returns the last `512000` bytes. If you omit `from` and set `byte_offset` or `byte_limit`, the tool reads forward.Cannot combine `end` with `byte_offset`. |
+| `byte_offset` | integer | No       | Byte offset for a forward read of the `log` facet. If you omit `byte_offset` for a forward read, the window starts at byte zero. |
+| `byte_limit`  | integer | No       | Maximum number of source bytes to return for the `log` facet. The default and maximum are both `512000`. |
 
-When the log is longer than `byte_limit`, the response reports the total size and tells you the
-`byte_offset` to use for the next window.
+The `log` facet returns these fields:
 
-To read the last 32 KiB, set `from: "end"` and `byte_limit: 32768`.
-The response includes `log.metadata.returned.start` and `log.metadata.returned.end`,
-which identify the returned byte range. The `end` offset is exclusive.
-If earlier bytes exist, `log.system_instruction` provides arguments for the preceding window.
-Use all of those arguments, including `from: "start"`, to replace the tail request's parameters.
-For more earlier windows, subtract the desired window size from the returned `start`,
-clamp the result to zero, and set `byte_limit` to the distance between those offsets.
+| Field | Type | Description |
+|-------|------|-------------|
+| `log.content` | string | Text in the returned window. |
+| `log.metadata.total_bytes` | integer | Size of the full log, in source bytes. |
+| `log.metadata.returned.start` | integer | Offset of the first returned byte. |
+| `log.metadata.returned.end` | integer | Offset where the returned range ends. The range excludes this byte. |
+| `log.metadata.truncated` | boolean | `true` when bytes remain after the returned window. |
+| `log.system_instruction` | string | For a forward read, the next `byte_offset` if bytes remain. |
 
-`log.metadata.truncated` indicates that bytes remain after the returned window.
-It is `false` for a tail window that reaches the end, even when earlier bytes exist.
 Byte offsets refer to the original log, before replacement of incomplete UTF-8 characters.
+
+To read from byte zero, set `from: "start"` and omit `byte_offset`.
+To read the last 32 KiB, set `from: "end"` and `byte_limit: 32768`.
+For a tail read that reaches the end, `log.metadata.truncated` is `false`, even when earlier bytes exist.
+If earlier bytes exist, `log.system_instruction` provides arguments for the preceding window.
+To read earlier bytes:
+
+1. Send the request again with the `from`, `byte_offset`, and `byte_limit` values from `log.system_instruction`, including `from: "start"`.
+1. To step back again, subtract the window size you want from the returned `start`.
+   If the result is negative, use `0`.
+1. Send the request with `byte_offset` set to that result, and `byte_limit` set to the difference between that result and the returned `start`.
+1. Repeat steps 2 and 3 until the returned `start` is `0`.
 
 The `artifacts` facet lists every artifact the job produced, with its `name`, `size`, `file_type`,
 and expiry information.
@@ -140,11 +151,11 @@ Examples:
 
   > Get the status of job 88 in project `gitlab-org/gitlab`
 
-- Get a job's log:
-
-  > Show me the log output for job 88 in project `gitlab-org/gitlab`
-
 - Get the end of a job's log:
+
+  > Show me the end of the log for job 88 in project `gitlab-org/gitlab`
+
+- Get the last 32 KiB of a job's log:
 
   > Show me the last 32 KiB of log output for job 88 in project `gitlab-org/gitlab`
 

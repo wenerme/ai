@@ -940,15 +940,18 @@ tags:
       duoWorkflowWorkflows(workflowId: "gid://gitlab/Ai::DuoWorkflows::Workflow/<flow_id>") {
         nodes {
           status
+          statusGroup
           webUrl
         }
       }
     }
     ```
 
-    When the flow ends, `status` is `FINISHED`, `FAILED`, or `STOPPED`. The statuses `PAUSED`,
-    `INPUT_REQUIRED`, `PLAN_APPROVAL_REQUIRED`, and `TOOL_CALL_APPROVAL_REQUIRED` mean that the flow is
-    waiting for a user.
+    For what each status means, see the `DuoWorkflowStatus` enum in the GraphQL API reference.
+    GitLab might add new statuses.
+
+    To wait for the agent, poll while `statusGroup` is `ACTIVE`.
+    Any other status group means that the agent is not working on the flow.
   x-displayName: GitLab Duo workflows
   externalDocs:
     url: https://docs.gitlab.com/api/duo_agent_platform_flows/
@@ -1587,9 +1590,10 @@ tags:
     - `POST /orbit/query`
     - `POST /orbit/query/:name`
     - `GET /orbit/skills`, `GET /orbit/skills/:name`, and `GET /orbit/skills/:name/*path`, including `HEAD` requests
-    - The `query_graph` command on the MCP endpoint `POST /orbit/mcp`
+    - The `query_graph` and `get_orbit_context` tools on the MCP endpoint `POST /orbit/mcp`
 
-    When you exceed the limit, the endpoint returns `429 Too Many Requests` with a `Retry-After` header.
+    When you exceed the limit, REST endpoints and `query_graph` on `POST /orbit/mcp` return `429 Too Many Requests` with a `Retry-After` header.
+    `get_orbit_context` on `POST /orbit/mcp` returns an MCP tool error with `rate_limited` and `retry_after_seconds`.
 
     ## Endpoint status
 
@@ -2609,8 +2613,12 @@ tags:
     [types](https://docs.gitlab.com/user/work_items/#work-item-types) such as issues, tasks, and epics.
 
     Alongside the work items themselves, you can retrieve their children, linked items, linked resources,
-    notes, discussions, emoji reactions, email participants, and the current user's to-do items.
+    notes, discussions, emoji reactions, label events, email participants, and the current user's to-do items.
     You can also list their closing and related merge requests, related branches, and feature flags.
+
+    Label events have the same shape as the [issue label events](https://docs.gitlab.com/api/resource_label_events/).
+    `resource_type` is `Issue` and `resource_id` is the work item's `id`, not its `iid`.
+    For an epic, events recorded on its legacy epic have `resource_type` `Epic` and the epic's ID.
 
     By default, responses include only the `id`, `iid`, `global_id`, and `title` of each work item.
     Use the `fields` and `features` parameters to request more attributes.
@@ -2668,6 +2676,7 @@ tags:
       [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.
     - Endpoint to list work items [limits](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279343)
       the size of array filters, and the `timeframe` span for groups, in GitLab 19.7.
+    - Endpoints to list and get label events added in GitLab 19.8.
   x-displayName: Work items
   externalDocs:
     url: https://docs.gitlab.com/user/work_items/
@@ -10862,12 +10871,8 @@ paths:
       tags:
       - Provider identities
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '204':
+          description: Identity was deleted
         '401':
           description: Unauthorized
         '403':
@@ -11006,12 +11011,8 @@ paths:
       tags:
       - Provider identities
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesIdentityDetail"
+        '204':
+          description: Identity was deleted
         '401':
           description: Unauthorized
         '403':
@@ -16653,12 +16654,8 @@ paths:
       tags:
       - Runner controllers
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiRunnerController"
+        '204':
+          description: Runner controller was deleted
         '403':
           description: Forbidden
         '404':
@@ -19925,12 +19922,8 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesEmail"
+        '204':
+          description: User was scheduled for deletion
         '404':
           description: Not Found
         '400':
@@ -20127,16 +20120,16 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesUserWithAdmin"
-        '404':
-          description: Not Found
+        '204':
+          description: Two-factor authentication was disabled
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -20153,12 +20146,8 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesUserWithAdmin"
+        '204':
+          description: Identity was deleted
         '404':
           description: Not Found
         '400':
@@ -20341,12 +20330,8 @@ paths:
       tags:
       - Keys
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSSHKey"
+        '204':
+          description: SSH key was deleted
         '404':
           description: Not Found
         '400':
@@ -20613,12 +20598,8 @@ paths:
       tags:
       - Users
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesEmail"
+        '204':
+          description: Email was deleted
         '404':
           description: Not Found
         '400':
@@ -21295,12 +21276,8 @@ paths:
       tags:
       - Keys
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSSHKey"
+        '204':
+          description: SSH key was deleted
         '404':
           description: Not Found
         '400':
@@ -35562,6 +35539,337 @@ paths:
         in: query
         example: 20
       x-gitlab-lifecycle: beta
+  "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events":
+    get:
+      operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents
+      summary: List label events of a work item.
+      description: This feature was introduced in GitLab 19.8. Get a paginated list
+        of label events for a work item in a namespace, ordered by ID. Project and
+        group namespaces are supported.
+      tags:
+      - Work items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesResourceLabelEvent"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - you do not have permission to perform the action,
+            or your token scope or CI/CD job token permissions do not allow it
+        '404':
+          description: Not found - the resource does not exist, you cannot view it,
+            or the work_item_rest_api feature flag is disabled
+      parameters:
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the namespace.
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: work_item_iid
+        required: true
+        description: The internal ID of the work item
+        schema:
+          type: integer
+        in: path
+      - name: cursor
+        required: false
+        description: Cursor for obtaining the next set of records.
+        schema:
+          type: string
+          nullable: true
+          maxLength: 1024
+        in: query
+        example: eyJpZCI6IjE0In0
+      - name: per_page
+        required: false
+        description: Number of items to list per page (maximum 100).
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          nullable: true
+          default: 20
+        in: query
+        example: 20
+      x-gitlab-lifecycle: beta
+  "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}":
+    get:
+      operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId
+      summary: Get a label event of a work item.
+      description: This feature was introduced in GitLab 19.8. Get a single label
+        event for a work item in a namespace. Project and group namespaces are supported.
+      tags:
+      - Work items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesResourceLabelEvent"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - you do not have permission to perform the action,
+            or your token scope or CI/CD job token permissions do not allow it
+        '404':
+          description: Not found - the resource does not exist, you cannot view it,
+            or the work_item_rest_api feature flag is disabled
+      parameters:
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the namespace.
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: work_item_iid
+        required: true
+        description: The internal ID of the work item
+        schema:
+          type: integer
+        in: path
+      - name: event_id
+        required: true
+        description: The ID of the label event
+        schema:
+          type: integer
+        in: path
+      x-gitlab-lifecycle: beta
+  "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events":
+    get:
+      operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents
+      summary: List label events of a work item in a project.
+      description: This feature was introduced in GitLab 19.8. Get a paginated list
+        of label events for a work item in a project, ordered by ID.
+      tags:
+      - Work items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesResourceLabelEvent"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - you do not have permission to perform the action,
+            or your token scope or CI/CD job token permissions do not allow it
+        '404':
+          description: Not found - the resource does not exist, you cannot view it,
+            or the work_item_rest_api feature flag is disabled
+      parameters:
+      - name: id
+        required: true
+        description: The ID or URL-encoded path of the project
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: work_item_iid
+        required: true
+        description: The internal ID of the work item
+        schema:
+          type: integer
+        in: path
+      - name: cursor
+        required: false
+        description: Cursor for obtaining the next set of records.
+        schema:
+          type: string
+          nullable: true
+          maxLength: 1024
+        in: query
+        example: eyJpZCI6IjE0In0
+      - name: per_page
+        required: false
+        description: Number of items to list per page (maximum 100).
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          nullable: true
+          default: 20
+        in: query
+        example: 20
+      x-gitlab-lifecycle: beta
+  "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}":
+    get:
+      operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId
+      summary: Get a label event of a work item in a project.
+      description: This feature was introduced in GitLab 19.8. Get a single label
+        event for a work item in a project.
+      tags:
+      - Work items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesResourceLabelEvent"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - you do not have permission to perform the action,
+            or your token scope or CI/CD job token permissions do not allow it
+        '404':
+          description: Not found - the resource does not exist, you cannot view it,
+            or the work_item_rest_api feature flag is disabled
+      parameters:
+      - name: id
+        required: true
+        description: The ID or URL-encoded path of the project
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: work_item_iid
+        required: true
+        description: The internal ID of the work item
+        schema:
+          type: integer
+        in: path
+      - name: event_id
+        required: true
+        description: The ID of the label event
+        schema:
+          type: integer
+        in: path
+      x-gitlab-lifecycle: beta
+  "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events":
+    get:
+      operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents
+      summary: List label events of a work item in a group.
+      description: This feature was introduced in GitLab 19.8. Get a paginated list
+        of label events for a work item in a group, ordered by ID.
+      tags:
+      - Work items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesResourceLabelEvent"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - you do not have permission to perform the action,
+            or your token scope or CI/CD job token permissions do not allow it
+        '404':
+          description: Not found - the resource does not exist, you cannot view it,
+            or the work_item_rest_api feature flag is disabled
+      parameters:
+      - name: id
+        required: true
+        description: The ID or URL-encoded path of the group
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: work_item_iid
+        required: true
+        description: The internal ID of the work item
+        schema:
+          type: integer
+        in: path
+      - name: cursor
+        required: false
+        description: Cursor for obtaining the next set of records.
+        schema:
+          type: string
+          nullable: true
+          maxLength: 1024
+        in: query
+        example: eyJpZCI6IjE0In0
+      - name: per_page
+        required: false
+        description: Number of items to list per page (maximum 100).
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          nullable: true
+          default: 20
+        in: query
+        example: 20
+      x-gitlab-lifecycle: beta
+  "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}":
+    get:
+      operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId
+      summary: Get a label event of a work item in a group.
+      description: This feature was introduced in GitLab 19.8. Get a single label
+        event for a work item in a group.
+      tags:
+      - Work items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesResourceLabelEvent"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - you do not have permission to perform the action,
+            or your token scope or CI/CD job token permissions do not allow it
+        '404':
+          description: Not found - the resource does not exist, you cannot view it,
+            or the work_item_rest_api feature flag is disabled
+      parameters:
+      - name: id
+        required: true
+        description: The ID or URL-encoded path of the group
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+      - name: work_item_iid
+        required: true
+        description: The internal ID of the work item
+        schema:
+          type: integer
+        in: path
+      - name: event_id
+        required: true
+        description: The ID of the label event
+        schema:
+          type: integer
+        in: path
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji
@@ -42944,12 +43252,8 @@ paths:
       tags:
       - Hooks
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSystemHook"
+        '204':
+          description: System hook was deleted
         '404':
           description: Not found
         '400':
@@ -43524,12 +43828,8 @@ paths:
       tags:
       - Snippets
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesPersonalSnippet"
+        '204':
+          description: Snippet was deleted
         '400':
           description: Validation error
         '404':
@@ -50964,6 +51264,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '429':
+          description: Too many requests
         '400':
           description: Bad Request
       parameters:
@@ -54936,12 +55238,8 @@ paths:
       tags:
       - Clusters
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesClusterProject"
+        '204':
+          description: Cluster was deleted
         '403':
           description: Forbidden
         '404':
@@ -62010,17 +62308,16 @@ paths:
     put:
       operationId: putApiV4ProjectsIdMergeRequestsMergeRequestIidRebase
       summary: Rebase a merge request
-      description: Rebases a merge request. Automatically rebases the `source_branch`
+      description: 'Rebases a merge request. Automatically rebases the `source_branch`
         of the merge request against its `target_branch`. The rebase runs asynchronously.
         To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress`
         set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When
         it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error
-        if the rebase failed. By default, this endpoint has a rate limit of 30 requests
-        every minute for each user, set by the `merge_requests_rebase_limit` application
-        setting. Rebases from the UI and the `/rebase` quick action count toward the
-        same limit. Set the limit to `0` to turn it off. Exceeding the limit returns
-        `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_rebase_rate_limit`,
-        disabled by default.
+        if the rebase failed. This endpoint can have a rate limit for each user, set
+        by the `merge_requests_rebase_limit` application setting. Default: `0`, which
+        turns off the limit. On GitLab.com, the limit is 30 requests every minute.
+        Rebases from the UI and the `/rebase` quick action count toward the same limit.
+        Exceeding the limit returns `429 Too Many Requests`.'
       tags:
       - Merge requests
       responses:
@@ -67757,12 +68054,8 @@ paths:
       tags:
       - Metric images
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesIssuableMetricImage"
+        '204':
+          description: Metric image was deleted
         '400':
           description: Bad request
         '401':
@@ -68534,6 +68827,8 @@ paths:
       responses:
         '200':
           description: OK
+        '204':
+          description: An error stopped the options from being retrieved
         '401':
           description: Unauthorized
         '400':
@@ -68549,6 +68844,8 @@ paths:
       responses:
         '200':
           description: OK
+        '204':
+          description: An error stopped the event from being processed
         '401':
           description: Unauthorized
         '400':
@@ -75633,8 +75930,9 @@ paths:
         `min_length`, `max_length`, and `strictly_ascending`. Analytics modes list
         `dimensions` and `metrics` as objects, each with a `name` and, except on GitLab
         Community Edition, a `description`. A metric that needs the query to also
-        group by a dimension names it in `requires_dimension`. This feature was introduced
-        in GitLab 19.3.'
+        group by a dimension names it in `requires_dimension`, and in `or_filter_with_both_bounds`
+        a filter that can stand in for it when the query sets both bounds or uses
+        `=`. This feature was introduced in GitLab 19.3.'
       tags:
       - GLQL
       responses:
@@ -75803,12 +76101,8 @@ paths:
       tags:
       - CI variables
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiVariable"
+        '204':
+          description: Variable was deleted
         '404':
           description: Group Variable Not Found
         '400':
@@ -76913,12 +77207,8 @@ paths:
       tags:
       - Clusters
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesClusterGroup"
+        '204':
+          description: Cluster was deleted
         '403':
           description: Forbidden
         '404':
@@ -78045,12 +78335,8 @@ paths:
       tags:
       - Freeze periods
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesFreezePeriod"
+        '204':
+          description: Freeze period was deleted
         '401':
           description: Unauthorized
         '404':
@@ -88460,12 +88746,8 @@ paths:
       tags:
       - CI variables
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiVariable"
+        '204':
+          description: Variable was deleted
         '404':
           description: Variable Not Found
         '400':
@@ -91078,12 +91360,8 @@ paths:
       tags:
       - Runners
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiRunner"
+        '204':
+          description: Runner was deleted
         '401':
           description: Unauthorized
         '403':
@@ -91524,12 +91802,8 @@ paths:
       - Runners
       - Projects
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiRunner"
+        '204':
+          description: Runner was unassigned from the project
         '400':
           description: Bad Request
         '403':
@@ -94532,6 +94806,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '429':
+          description: Too many requests
         '400':
           description: Bad Request
       parameters:
@@ -98923,11 +99199,7 @@ paths:
       - Alert management
       responses:
         '204':
-          description: No Content
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesMetricImage"
+          description: Metric image was deleted
         '403':
           description: Forbidden
         '422':
@@ -99249,12 +99521,8 @@ paths:
       tags:
       - Clusters
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCluster"
+        '204':
+          description: Cluster was deleted
         '403':
           description: Forbidden
         '404':
@@ -99462,12 +99730,8 @@ paths:
       tags:
       - CI variables
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesCiVariable"
+        '204':
+          description: Variable was deleted
         '404':
           description: Instance Variable Not Found
         '400':
@@ -99612,12 +99876,8 @@ paths:
       tags:
       - Broadcast messages
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
+        '204':
+          description: Broadcast message was deleted
         '400':
           description: Bad request
         '401':
@@ -100789,9 +101049,9 @@ components:
           description: Flow type identifier.
         status:
           type: string
-          description: 'Current flow status. Possible values: `created`, `running`,
-            `paused`, `finished`, `failed`, `stopped`, `input_required`, `plan_approval_required`,
-            `tool_call_approval_required`, or `idle`. GitLab might add new values.'
+          description: Current flow status, in lowercase. For the possible values,
+            see the `DuoWorkflowStatus` enum in the GraphQL API reference. GitLab
+            might add new values.
         summary:
           type: string
           description: Short text summary of the workflow.
@@ -104967,6 +105227,39 @@ components:
         design_management_repositories_oldest_unsynced_time:
           type: integer
           nullable: true
+        duo_workflows_session_files_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_checksum_total_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_checksummed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_checksum_failed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_synced_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_failed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_registry_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_verification_total_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_verified_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_verification_failed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_oldest_unsynced_time:
+          type: integer
+          nullable: true
         group_uploads_count:
           type: integer
           nullable: true
@@ -106024,6 +106317,10 @@ components:
         design_management_repositories_synced_in_percentage:
           type: string
         design_management_repositories_verified_in_percentage:
+          type: string
+        duo_workflows_session_files_synced_in_percentage:
+          type: string
+        duo_workflows_session_files_verified_in_percentage:
           type: string
         group_uploads_synced_in_percentage:
           type: string
@@ -106755,6 +107052,39 @@ components:
         design_management_repositories_oldest_unsynced_time:
           type: integer
           nullable: true
+        duo_workflows_session_files_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_checksum_total_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_checksummed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_checksum_failed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_synced_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_failed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_registry_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_verification_total_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_verified_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_verification_failed_count:
+          type: integer
+          nullable: true
+        duo_workflows_session_files_oldest_unsynced_time:
+          type: integer
+          nullable: true
         group_uploads_count:
           type: integer
           nullable: true
@@ -107812,6 +108142,10 @@ components:
         design_management_repositories_synced_in_percentage:
           type: string
         design_management_repositories_verified_in_percentage:
+          type: string
+        duo_workflows_session_files_synced_in_percentage:
+          type: string
+        duo_workflows_session_files_verified_in_percentage:
           type: string
         group_uploads_synced_in_percentage:
           type: string
@@ -113260,6 +113594,10 @@ components:
           type: string
         dast_configuration_show_limit:
           type: string
+        dependency_firewall_cache_evaluation_limit:
+          type: string
+        dependency_firewall_evaluation_limit:
+          type: string
         scanned_resources_artifacts_count_limit:
           type: string
         scanned_resources_artifacts_size_limit_megabytes:
@@ -113834,6 +114172,10 @@ components:
           example: 1
         commit_id:
           type: string
+          description: SHA of the single commit the diff thread was started on, or
+            the commit SHA the thread was imported with. A reply has the same value
+            as the first note in its thread. Null if the thread was started on the
+            full merge request diff. Returned only for diff notes on merge requests.
           example: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
         position:
           type: object
@@ -113864,21 +114206,47 @@ components:
             "$ref": "#/components/schemas/APIEntitiesSuggestion"
         confidential:
           type: boolean
+          description: Earlier name of `internal`, with the same value. Use `internal`
+            instead.
           example: false
         internal:
           type: boolean
+          description: Internal notes are returned only to users who can view internal
+            notes, which needs the Planner, Reporter, Security Manager, Developer,
+            Maintainer, or Owner role, or administrator access. When Admin Mode is
+            enabled, an administrator token also needs the `admin_mode` scope. Set
+            when the note is created, and cannot be changed. A reply has the same
+            value as the first note in its thread. Can be `true` only for notes on
+            issues, work items, merge requests, epics (Premium and Ultimate only),
+            and wiki pages, and never for diff notes.
           example: false
         imported:
           type: boolean
+          description: Whether the note has a recorded import source, such as GitHub
+            or a project export. For the source, see `imported_from`. False for some
+            imported notes with no recorded source, such as FogBugz notes, Bitbucket
+            Server inline comments, and imported approval system notes.
           example: false
         imported_from:
           type: string
+          description: 'Import source recorded for the note: `gitlab_migration` (direct
+            transfer), `gitlab_project` (project export or custom project template),
+            `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or
+            `offline_transfer`. Set to `none` if the note was not imported, or if
+            no source was recorded for it, such as for FogBugz notes, Bitbucket Server
+            inline comments, and imported approval system notes.'
           example: github
         noteable_iid:
           type: integer
+          description: Internal ID of the issue, work item, or merge request the note
+            belongs to. Null for notes on other objects, such as snippets, commits,
+            designs, and wiki pages.
           example: 1
         commands_changes:
           type: object
+          description: Changes made by quick actions in the note, keyed by the attribute
+            they change, such as `label_ids` or `spend_time`. Empty except in the
+            response to creating or editing the note.
     APIEntitiesIssueNoteWithCommandSummary:
       type: object
       properties:
@@ -113931,6 +114299,10 @@ components:
           example: 1
         commit_id:
           type: string
+          description: SHA of the single commit the diff thread was started on, or
+            the commit SHA the thread was imported with. A reply has the same value
+            as the first note in its thread. Null if the thread was started on the
+            full merge request diff. Returned only for diff notes on merge requests.
           example: 7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d
         position:
           type: object
@@ -113961,21 +114333,47 @@ components:
             "$ref": "#/components/schemas/APIEntitiesSuggestion"
         confidential:
           type: boolean
+          description: Earlier name of `internal`, with the same value. Use `internal`
+            instead.
           example: false
         internal:
           type: boolean
+          description: Internal notes are returned only to users who can view internal
+            notes, which needs the Planner, Reporter, Security Manager, Developer,
+            Maintainer, or Owner role, or administrator access. When Admin Mode is
+            enabled, an administrator token also needs the `admin_mode` scope. Set
+            when the note is created, and cannot be changed. A reply has the same
+            value as the first note in its thread. Can be `true` only for notes on
+            issues, work items, merge requests, epics (Premium and Ultimate only),
+            and wiki pages, and never for diff notes.
           example: false
         imported:
           type: boolean
+          description: Whether the note has a recorded import source, such as GitHub
+            or a project export. For the source, see `imported_from`. False for some
+            imported notes with no recorded source, such as FogBugz notes, Bitbucket
+            Server inline comments, and imported approval system notes.
           example: false
         imported_from:
           type: string
+          description: 'Import source recorded for the note: `gitlab_migration` (direct
+            transfer), `gitlab_project` (project export or custom project template),
+            `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or
+            `offline_transfer`. Set to `none` if the note was not imported, or if
+            no source was recorded for it, such as for FogBugz notes, Bitbucket Server
+            inline comments, and imported approval system notes.'
           example: github
         noteable_iid:
           type: integer
+          description: Internal ID of the issue, work item, or merge request the note
+            belongs to. Null for notes on other objects, such as snippets, commits,
+            designs, and wiki pages.
           example: 1
         commands_changes:
           type: object
+          description: Changes made by quick actions in the note, keyed by the attribute
+            they change, such as `label_ids` or `spend_time`. Empty except in the
+            response to creating or editing the note.
         summary:
           type: array
           description: Response messages from quick actions in the note.
@@ -113994,8 +114392,21 @@ components:
           example: false
         resolvable:
           type: boolean
+          description: If `true`, the thread can be resolved. True for a thread that
+            has at least one thread or diff note that is not a system note, on an
+            issue, work item, merge request, design, wiki page, epic (Premium and
+            Ultimate only), or compliance violation (Ultimate only). False for a single
+            note that is not a thread, for threads on commits and snippets, and for
+            threads of older-format diff notes (`type` is `LegacyDiffNote`), such
+            as most diff comments imported from GitHub.
+          example: true
         resolved:
           type: boolean
+          description: If `true`, every note in the thread that can be resolved is
+            resolved. Changes back to `false` when the thread is unresolved. A reply
+            to a resolved thread is resolved too, so it does not change the value.
+            Returned only for resolvable threads.
+          example: false
         notes:
           type: array
           description: Notes in the discussion.
@@ -128060,6 +128471,7 @@ components:
           enum:
           - log
           - hard
+          - throttle
           example: hard
         helm_max_file_size:
           type: integer
@@ -129180,7 +129592,8 @@ components:
         issue_id:
           type: integer
           description: Internal ID of the issue that the workflow is associated with.
-            Requires `project_id`.
+            Requires `project_id`, or `namespace_id` of a group for a work item of
+            that group, such as an epic.
           example: 123
           nullable: true
         merge_request_id:
@@ -129545,7 +129958,8 @@ components:
         issue_id:
           type: integer
           description: Internal ID of the issue to associate the flow with. Requires
-            `project_id`.
+            `project_id`, or `namespace_id` of a group for a work item of that group,
+            such as an epic.
           example: 123
           nullable: true
         merge_request_id:
@@ -136818,10 +137232,9 @@ components:
           description: 'Maximum number of merge request rebases per minute for each
             user. Applies to the `PUT /projects/:id/merge_requests/:merge_request_iid/rebase`
             endpoint, rebasing from the UI, and the `/rebase` quick action. Default:
-            `30`. Set to `0` to disable the rate limit. Behind a feature flag named
-            `merge_requests_rebase_rate_limit`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972)
-            in GitLab 19.6. This parameter is in beta and might be changed or removed
-            without notice.'
+            `0`, which disables the rate limit. On GitLab.com, the limit is `30`.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972)
+            in GitLab 19.6.'
           nullable: true
         merge_requests_read_diffs_limit:
           type: integer
@@ -136859,8 +137272,8 @@ components:
         notes_update_limit:
           type: integer
           description: 'Maximum number of note edit requests per minute for each user.
-            Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab
-            19.7.'
+            Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274796)
+            in GitLab 19.7.'
           nullable: true
         o11y_provisioner_api_key:
           type: string
@@ -139384,6 +139797,24 @@ components:
             user or IP address, for each group or project. Default: `0`, which disables
             the rate limit. GitLab.com uses `60`. Ultimate only.'
           nullable: true
+        dependency_firewall_cache_evaluation_limit:
+          type: integer
+          description: 'Maximum number of packages the Dependency Firewall evaluates
+            from a CI/CD cache every minute for each project, pipeline, and user.
+            Each package counts once. Default: `5000`. Set to `0` to disable the rate
+            limit. A value below `500`, the most packages the cache check sends in
+            one request, makes every full request fail with `429`. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281457)
+            in GitLab 19.8.'
+          nullable: true
+        dependency_firewall_evaluation_limit:
+          type: integer
+          description: 'Maximum number of packages the Dependency Firewall job proxy
+            evaluates every minute for each project, pipeline, and user. Default:
+            `5000`. Set to `0` to disable the rate limit. Premium and Ultimate only.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284232)
+            in GitLab 19.8.'
+          nullable: true
         dast_configuration_show_limit:
           type: integer
           description: 'Maximum number of DAST configuration page views per minute
@@ -140275,7 +140706,8 @@ components:
             type: integer
           description: List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync).
             See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5)
-            of the available values. GitLab Self-Managed, Ultimate only.
+            of the available values. GitLab Self-Managed, Premium and Ultimate only.
+            On Premium, the dependency firewall must be available.
           nullable: true
         password_lowercase_required:
           type: boolean
@@ -142282,7 +142714,10 @@ components:
               nullable: true
             line_range:
               type: object
-              description: Multi-line start and end
+              description: Line range for a multi-line diff note. If omitted for a
+                `text` diff note, the range defaults to the single line given by `position[old_line]`
+                and `position[new_line]`. Changed to default to a single line for
+                `text` diff notes in GitLab 19.8
               properties:
                 start:
                   type: object
@@ -153080,9 +153515,10 @@ components:
       properties:
         async:
           type: boolean
-          description: If `true`, creates the merge request pipeline asynchronously
-            outside the API request, returning an empty response with a `202` status
-            code. Pipeline creation can still fail after a `202` response.
+          description: If `true`, creates the pipeline asynchronously and returns
+            `202 Accepted` without the pipeline in the response. Pipeline creation
+            can still fail after the `202` response. Default is `false`. Introduced
+            in GitLab 17.3.
           nullable: true
           default: false
     putApiV4ProjectsIdMergeRequestsMergeRequestIidMergeRequest:
@@ -165838,6 +166274,11 @@ components:
               description: Whether Auto model routing is turned on for Duo Developer.
                 Can only be set on top-level groups. GitLab.com only.
               nullable: true
+            auto_mode_classifier_enabled:
+              type: boolean
+              description: Whether the auto mode tool-approval classifier is turned
+                on. Can only be set on top-level groups. GitLab.com only.
+              nullable: true
             minimum_access_level_execute:
               type: integer
               enum:
@@ -166287,6 +166728,11 @@ components:
               type: boolean
               description: Whether Auto model routing is turned on for Duo Developer.
                 Can only be set on top-level groups. GitLab.com only.
+              nullable: true
+            auto_mode_classifier_enabled:
+              type: boolean
+              description: Whether the auto mode tool-approval classifier is turned
+                on. Can only be set on top-level groups. GitLab.com only.
               nullable: true
             minimum_access_level_execute:
               type: integer
@@ -167312,10 +167758,14 @@ components:
           enum:
           - log
           - hard
+          - throttle
           description: What Gitway does with Git requests for a namespace that has
             reached `git_egress_bytes_per_month` this month. `log`, the default, allows
-            them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014)
-            in GitLab 19.7.
+            them and logs them. `throttle` allows them and slows down clones and fetches
+            over HTTPS and SSH at a rate configured in Gitway. `hard` refuses them.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014)
+            in GitLab 19.7. `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167)
+            in GitLab 19.8.
           nullable: true
         helm_max_file_size:
           type: integer

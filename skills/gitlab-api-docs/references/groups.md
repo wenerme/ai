@@ -1783,6 +1783,9 @@ Use this endpoint after you request a transfer to check if it is still running o
 Transfers run in the background, and can be delayed when the database is under heavy load.
 If a transfer stays `scheduled` for more than an hour, GitLab cancels it and `status` changes to `failed`.
 
+This endpoint is [rate limited](../rate_limits/non_configurable.md).
+To follow a transfer, poll the endpoint every few seconds, not in a tight loop.
+
 Prerequisites:
 
 - You must have the Owner role for the group.
@@ -2160,6 +2163,7 @@ The `shared_runners_setting` attribute determines whether instance runners are e
   - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
 - `external_agent_audit_event_content_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270245) in GitLab 19.7.
 - `auto_model_routing_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272874) in GitLab 19.7.
+- `auto_mode_classifier_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281681) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `duo_auto_mode_classifier`. Disabled by default.
 
 The `ai_settings_attributes` hash configures AI-related settings for the group.
 All attributes are optional.
@@ -2170,6 +2174,7 @@ All attributes are optional.
 | `ai_usage_data_collection_enabled` | boolean | When `true`, enables AI usage data collection for this group. GitLab.com only. |
 | `allow_all_unix_sockets` | boolean | When `true`, allows all Unix sockets for GitLab Duo Agent Platform. |
 | `allow_project_extension` | boolean | When `true`, allows projects to extend the network access domain allowlist for GitLab Duo Agent Platform. |
+| `auto_mode_classifier_enabled` | boolean | When `true`, turns on the auto mode tool-approval classifier for GitLab Duo. Off by default. Applies only when experimental and beta features are turned on. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |
 | `auto_model_routing_enabled` | boolean | When `true`, turns on Auto model routing for Duo Developer. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |
 | `duo_agent_platform_enabled` | boolean | When `true`, enables GitLab Duo Agent Platform features for this group. Available on Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `duo_workflow_file_attachments_enabled` | boolean | When `true`, allows file attachments in GitLab Duo Chat for this group. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |

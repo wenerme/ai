@@ -812,6 +812,12 @@ A `GeoDesignManagementRepositoryRegistryID` is a global ID. It is encoded as a s
 
 An example `GeoDesignManagementRepositoryRegistryID` is: `"gid://gitlab/Geo::DesignManagementRepositoryRegistry/1"`.
 
+## `GeoDuoWorkflowsSessionFileRegistryID`
+
+A `GeoDuoWorkflowsSessionFileRegistryID` is a global ID. It is encoded as a string.
+
+An example `GeoDuoWorkflowsSessionFileRegistryID` is: `"gid://gitlab/Geo::DuoWorkflowsSessionFileRegistry/1"`.
+
 ## `GeoGroupUploadRegistryID`
 
 A `GeoGroupUploadRegistryID` is a global ID. It is encoded as a string.

@@ -2595,6 +2595,7 @@ You can use Computer Use with the following models:
 
 * [**Gemini 4 Carbon**](/docs/models/gemini-4-carbon) (`gemini-4-carbon`): Our most capable reasoning model, supporting computer use for complex reasoning and agentic UI workflows.
 * [**Gemini 4 Neon**](/docs/models/gemini-4-neon) (`gemini-4-neon`): Brings frontier-level intelligence with fast end-to-end task completion, supporting computer use across complex software engineering, knowledge work, and science workflows.
+* [**Gemini Helium**](/docs/models/gemini-helium) (`gemini-helium`): Best-in-class intelligence with speed and efficiency for high-volume computer use, parallel subagents, and complex everyday tasks.
 * [**Gemini 4 Hydrogen**](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`): Brings cutting-edge intelligence with speed and efficiency for everyday coding, computer use, and agentic UI workflows.
 * [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash) (`gemini-3.8-flash`): Previous-generation Flash model supporting
   computer use, featuring UI interaction and reliable tool calling.

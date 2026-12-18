@@ -391,6 +391,8 @@ Scheduled automations have these limits:
 
 ### Service account for scheduled automations
 
+- Blocking the service account when you delete an automation or remove its schedule [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282929) in GitLab 19.8.
+
 When you create a scheduled automation, GitLab creates a service account specifically for that automation:
 
 - The account name starts with `Duo Scheduled`, followed by the project path and the
@@ -412,6 +414,9 @@ of the flow's service account:
   service account to match. If GitLab cannot lower the role, the run fails.
 - If the flow's service account has a higher role, GitLab does not raise the role before the run.
   GitLab only raises the role when a user who can assign that role edits the automation.
+
+When you delete a scheduled automation or remove its schedule, GitLab blocks the service account and you cannot use it anymore.
+GitLab does not delete the service account, so its name still appears on the automation's past activity.
 
 ### Create a scheduled automation
 
@@ -695,6 +700,8 @@ Prerequisites:
 
 You can also delete a custom flow's automation on its configuration page, under **Automations**.
 
+If the automation runs on a schedule, GitLab also blocks its service account.
+
 ## GitLab Credits consumption for triggered flows
 
 - Billing for , , and  events [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271061) from the namespace to the user in GitLab 19.7.
@@ -774,6 +781,29 @@ The following events cannot be in the same automation as other events: scheduled
 An automation with a schedule cannot have event conditions, and you cannot save the automation until
 you remove one of them.
 To resolve this error, remove the event and create a separate automation for it.
+
+### Error: `The automation could not be updated or deleted...`
+
+When you delete a scheduled automation or remove its schedule, you might get this error:
+
+```plaintext
+The automation could not be updated or deleted because its service account could not be blocked. Try again or contact your administrator.
+```
+
+This issue occurs when GitLab cannot block the automation's service account.
+GitLab keeps the automation and its service account unchanged.
+
+To resolve this issue:
+
+1. Try again.
+1. If the error persists, contact your administrator.
+   On GitLab Self-Managed, an administrator can find the reason in
+   [`ai_catalog.log`](../../../administration/logs/_index.md#ai_cataloglog),
+   in the entry with the message `Failed to block the dedicated service account`.
+1. On GitLab Self-Managed and GitLab Dedicated, an administrator can
+   [block the service account](../../../administration/moderate_users.md#block-a-user).
+   The service account name starts with `Duo Scheduled`, followed by the project path and the automation name.
+   After an administrator blocks the service account, try again.
 
 ### A flow started by another flow does not start
 

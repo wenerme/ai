@@ -1415,6 +1415,15 @@ Supported attributes:
 | `id`                | integer or string | Yes      | The ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `merge_request_iid` | integer           | Yes      | The internal ID of the merge request. |
 
+If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following
+response attributes:
+
+| Attribute    | Type     | Description |
+|--------------|----------|-------------|
+| `created_at` | datetime | When the user became a reviewer of the merge request. |
+| `state`      | string   | Review state of the reviewer. Possible values: `unreviewed`, `review_started`, `reviewed`, `requested_changes`, `approved`, `unapproved`, or `review_failed`. Only the GitLab Duo Code Review bot can have the `review_failed` state. |
+| `user`       | object   | The reviewer. |
+
 Example response:
 
 ```json
@@ -2542,6 +2551,7 @@ Supported attributes:
 |---------------------|-------------------|----------|-------------|
 | `id`                | integer or string | Yes      | The ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `merge_request_iid` | integer           | Yes      | The internal ID of the merge request. |
+| `async`             | boolean           | No       | If `true`, creates the pipeline asynchronously and returns `202 Accepted` without the pipeline in the response. Pipeline creation can still fail after the `202` response. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/161407) in GitLab 17.3. |
 
 Example response:
 
@@ -3412,17 +3422,16 @@ Example response:
 ## Rebase a merge request
 
 - Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `merge_requests_rebase_rate_limit`. Disabled by default.
-
-> [!flag]
-> The availability of the rate limit is controlled by a feature flag. For more information, see the history.
+- Default rate limit [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283724) to `0` in GitLab 19.8.
+- Rate limit [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283724) in GitLab 19.8. Feature flag `merge_requests_rebase_rate_limit` removed.
 
 Automatically rebase the `source_branch` of the merge request against its
 `target_branch`.
 
-This endpoint is rate limited for each user. The default is 30 requests
-every minute, configurable with the `merge_requests_rebase_limit`
-[application setting](settings.md). Rebases from the UI and the `/rebase` quick action
-count toward the same limit. Set the limit to `0` to turn it off.
+This endpoint can be rate limited for each user, with the `merge_requests_rebase_limit`
+[application setting](settings.md). The default is `0`, which turns off the limit.
+On GitLab.com, the limit is 30 requests every minute. Rebases from the UI and the
+`/rebase` quick action count toward the same limit.
 After you reach the limit, you receive
 [`429 Too Many Requests`](rest/troubleshooting.md#status-codes).
 

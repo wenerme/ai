@@ -19,6 +19,46 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
+
+
+**Restrict SSH sessions to specific actions with Access for Infrastructure (beta)**
+
+Choose which actions users can perform on your SSH servers with [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/). Previously, every user who could connect with SSH received an interactive shell, remote command execution, and SFTP. Now, you can choose from interactive shell, remote command execution, SFTP, and port forwarding.
+
+![Allowed SSH actions in the Connection context of an infrastructure policy, with interactive shell and remote command execution turned on](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1840,height=1202,format=webp/_astro/infrastructure-ssh-allowed-actions.Cvo-8Pgj.png)
+
+Allowed SSH actions are configured per policy, so different user groups can get different permissions on the same targets. For each policy, you can independently allow:
+
+- **Interactive shell** — Users can open a terminal on the target.
+- **Remote command execution** — Users can run a single command without a terminal, such as `ssh <target> 'ls -la'`. Automation tools like Ansible use this action.
+- **SFTP** — Users can upload and download files with SSH File Transfer Protocol (SFTP). On OpenSSH 9.0 and later, this action also controls `scp`.
+- **Port forwarding** — Users can reach other hosts and ports through the target. SSH command logs and Logpush record the destination host and port of each forward. This action covers:
+  - **Local forwarding** ( `ssh -L`) — Forwards a port on the user's device to a host and port that the target can reach.
+  - **Dynamic forwarding** ( `ssh -D`) — Turns the connection into a SOCKS proxy, so the user can reach many destinations through one forward.
+  - **Standard I/O forwarding** ( `ssh -W`) — Connects the user's SSH client directly to a host and port that the target can reach.
+
+New policies created in the dashboard allow interactive shell and remote command execution. Existing policies keep their current behavior until you change them. When a user matches multiple policies, they can perform any action that a matching policy allows.
+
+This feature is in beta and available on all Zero Trust plans. For more information, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
+
+## 2026-12-17
+
+[Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Automatic Return Routing for traffic between WAN sites**
+
+Automatic Return Routing (ARR) is now available for TCP and UDP traffic between Cloudflare WAN connections.
+
+When ARR is enabled for a WAN on-ramp and traffic is routed to a WAN off-ramp, Cloudflare translates the source IP to an address in your Cloudflare Source IP range and ensures replies return over the tunnel or interconnect where the flow started. Cloudflare does not need a route back to the originating site, but the destination network must route your Cloudflare Source IP range back to Cloudflare. This feature enables dynamic support for overlapping IP space and also maintains symmetry when a site is connected through multiple on-ramps.
+
+This is a change in behavior. If your account used ARR before this release, contact your account team to enable it.
+
+For details, refer to [Configure Automatic Return Routing](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-routes/#configure-automatic-return-routing).
+
 ## 2026-12-17
 
 [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) [Cloudflare Tunnel for SASE](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)

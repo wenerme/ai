@@ -242,6 +242,9 @@ To mark the registries:
 
 You can rerun the task. It skips registries that were already marked or that Geo synced meanwhile.
 
+The task tries a batch up to three times when the database cancels a statement because of a recovery
+conflict on the read replica or a deadlock. If it still fails, the task stops and you can rerun it.
+
 If the task stops while it marks registries, a rerun does not check the registries it already marked again.
 Geo reverifies them after the primary checksums each record again, in the primary site's
 [minimum re-verification interval](background_verification.md#repository-re-verification). That finds any

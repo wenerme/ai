@@ -37,8 +37,6 @@ To view users by type:
 
 ## Billable users
 
-You can view and update the [billable users](../subscriptions/manage_seats.md#billable-users) in your instance through the Rails console.
-
 ### Check daily and historical billable users
 
 To get a list of daily and historical billable users in your GitLab instance:

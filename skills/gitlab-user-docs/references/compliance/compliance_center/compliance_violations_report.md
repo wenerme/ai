@@ -55,8 +55,10 @@ syncs into a project.
 When an agent runs a Delete-category tool without an approval prompt, because a tool rule
 pre-approved it, and a framework applied to the project includes the
 `delete_tools_require_approval` control, GitLab records a violation for that tool call.
-Calls approved by a person, a session approval, auto mode, or a PreToolUse hook, and calls
-with no recorded approval, do not raise a violation.
+Calls approved by a person, a session approval, auto mode, or a hook, such as a PreToolUse
+or PermissionRequest hook, and calls with no recorded approval, do not raise a violation.
+However, when a hook or the Claude Agent SDK adds a prefix rule for the session, later Bash calls
+that the rule allows can raise a violation.
 
 For a Claude Code session, GitLab relies on the approval that Claude Code recorded
 on the user's computer, which GitLab cannot verify.
@@ -67,7 +69,11 @@ something, such as `rm`, `git push --force`, `git reset --hard`, `kubectl delete
 `terraform destroy`.
 A Bash call that a permission rule in the Claude Code settings allowed, and whose command
 deletes something, raises a violation, whether or not the command succeeded.
-Claude Code records the rule only when the rule allows the whole Bash tool, such as `Bash`,
+With GitLab CLI 1.141.0 or later, this includes a prefix rule, such as `Bash(rm:*)`,
+and a separate rule for each command in a compound command.
+It also includes a prefix rule that a hook or the Claude Agent SDK added for the session,
+because Claude Code records it the same way as a prefix rule in the settings.
+Earlier versions send the approval only when the rule allows the whole Bash tool, such as `Bash`,
 or the exact command, such as `Bash(git push --force)`.
 GitLab does not expand variables, aliases, or command substitutions, so it might not detect
 every command that deletes something.
@@ -108,8 +114,12 @@ GitLab does not detect violations for:
   This includes calls to the GitLab MCP server when its name in Claude Code is not `GitLab`
   in any letter case, or when its tool names have a prefix other than `gitlab_`.
 - Bash calls that Claude Code allowed with a prefix rule, such as `Bash(git:*)`,
-  or with a separate rule for each command in a compound command, such as `rm -rf build && ls`.
-  Claude Code records no rule for these calls.
+  or with a separate rule for each command in a compound command, such as `rm -rf build && ls`, in any of these cases:
+  - The GitLab CLI is earlier than 1.141.0.
+  - Claude Code runs in a permission mode other than `default` or `dontAsk`.
+  - The command runs in the Claude Code sandbox.
+  - The GitLab CLI cannot tell which permission mode the command ran in,
+    for example because the mode changed while the command was running.
 - Bash calls whose arguments the GitLab CLI does not send, because they are over 8 KB as JSON,
   and Bash calls with a command over 8 KB.
 

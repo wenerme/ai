@@ -4,14 +4,22 @@
 
 GPT-Live handles a spoken conversation while a backend agent looks up information, uses tools, and completes tasks. It can listen while speaking (**full duplex**). Sending work to the backend is called **delegation**.
 
-For example, a user can ask about an order and add a detail while the backend checks its status. GPT-Live can keep talking with the user and explain the result when it arrives. You choose the backend model or agent independently of the voice model.
+With [GPT-Live-1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2), callers can [share live video](#add-video) while they talk.
 
 **[Start the GPT-Live training](https://developers.openai.com/api/training/gpt-live)** to build a voice app, customize how it speaks, and connect it to backend tools.
+
+Try a voice conversation below without signing in.
+
+## Add video
+
+To try video in the playground, select **Preview camera**, then **Start with video**. If you're already on a call, select **Share camera**. Select **Stop sharing** to turn off the camera and keep talking.
+
+In your app, send video and microphone audio over the same WebRTC connection. Follow the [WebRTC example](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video) to let callers turn the camera on and off during a call.
 
 ## Understand the two parts
 
 - **GPT-Live handles conversation.** It listens, speaks, and decides when to ask the backend for help. Give it a short prompt for conversation style and when to delegate.
-- **The backend handles delegated tasks.** With Responses delegation, use a supported Responses model. With client delegation, connect any model, agent harness, or service your application runs. The backend reasons, uses tools, and returns results for GPT-Live to communicate. Keep detailed instructions, business rules, and tool workflows here.
+- **The backend handles delegated tasks.** With Responses delegation, use a supported Responses model. You can [include audio from the caller’s latest turn](https://developers.openai.com/api/docs/guides/live-delegation.md#include-the-callers-audio) alongside the transcript. With client delegation, connect any model, agent harness, or service your application runs. The backend reasons, uses tools, and returns results for GPT-Live to communicate. Keep detailed instructions, business rules, and tool workflows here.
 
 Your application checks permissions, obtains required confirmations, runs functions that access your systems, and saves task progress. Backend work can continue when the caller interrupts the assistant; your application decides whether to finish or cancel it. See [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md) to compare GPT-Live with Realtime and chained voice applications.
 
@@ -31,12 +39,10 @@ Start with the [GPT-Live WebRTC quickstart](https://developers.openai.com/api/do
 
 You need a microphone, a browser page served over HTTPS or localhost, and a trusted server with an OpenAI project API key. Keep the key on the server.
 
-1. Set the session model to [`gpt-live-1.1`](https://developers.openai.com/api/docs/models/gpt-live-1.1). Write a short [conversation prompt](https://developers.openai.com/api/docs/guides/live-prompting.md) that tells GPT-Live when to ask the backend for help.
+1. Set the session model to [`gpt-live-1.2`](https://developers.openai.com/api/docs/models/gpt-live-1.2). Write a short [conversation prompt](https://developers.openai.com/api/docs/guides/live-prompting.md) that tells GPT-Live when to ask the backend for help.
 2. Follow the quickstart to connect the browser's microphone, audio playback, and event channel. Your server creates the session and exchanges the browser's connection offer for an answer.
-3. Wait for `session.started`, then speak and listen to a reply. Ask a question that needs current information to try the web search backend.
+3. Wait for `session.started`. Ask a question that needs current information. Check that the assistant’s answer reflects the backend’s search result.
 4. End the conversation and [close the session](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close) to collect final usage and release the connection.
-
-For your first test, listen to the assistant and check that its answer reflects the backend’s search result.
 
 GPT-Live bills voice sessions by duration and charges separately for backend model and tool usage. See [GPT-Live pricing](https://developers.openai.com/api/docs/pricing.md#live-session-duration) for the current rate and [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live) for ways to reduce costs.
 
@@ -47,7 +53,7 @@ GPT-Live bills voice sessions by duration and charges separately for backend mod
 
 ## Choose a connection
 
-- **[WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live)** is recommended for audio connections in browser, mobile, and server applications. It carries audio on media tracks and JSON events on a data channel.
+- **[WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live)** carries microphone audio, optional video input, and spoken replies on media tracks. A data channel carries JSON events. Use [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect) to prepare the connection before the user starts a conversation.
 - **[WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live)** are a supported alternative. One connection carries audio and control events.
 - **[Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live)** for connecting phone calls.
 

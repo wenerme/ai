@@ -27,7 +27,7 @@ read about [Helm IMAP secrets](https://docs.gitlab.com/charts/installation/secre
 ### Docker
 
 ```shell
-sudo docker exec -t <container name> gitlab:service_desk_email:secret:show
+sudo docker exec -t <container name> gitlab-rake gitlab:service_desk_email:secret:show
 ```
 
 ### Self-compiled (source)
@@ -61,7 +61,7 @@ read about [Helm IMAP secrets](https://docs.gitlab.com/charts/installation/secre
 ### Docker
 
 ```shell
-sudo docker exec -t <container name> gitlab:service_desk_email:secret:edit EDITOR=editor
+sudo docker exec -it <container name> gitlab-rake gitlab:service_desk_email:secret:edit EDITOR=editor
 ```
 
 ### Self-compiled (source)

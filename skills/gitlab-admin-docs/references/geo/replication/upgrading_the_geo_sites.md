@@ -41,7 +41,7 @@ and all secondary sites:
    to protect the disaster recovery (DR) capability of the secondary sites.
    Pause replication when your priority is preserving a clean DR checkpoint during a higher-risk upgrade window.
    Do not pause replication if your priority is keeping the secondary current and serving read traffic normally during the upgrade, especially in a zero-downtime approach.
-1. If users usually access secondary sites,
+1. If users usually access secondary sites that run a version earlier than GitLab 19.8,
    [route their traffic to the primary site](#route-traffic-to-the-primary-site-during-upgrades)
    before you upgrade the primary site.
 1. SSH into each node of the primary site.
@@ -68,9 +68,13 @@ and all secondary sites:
 
 ### Route traffic to the primary site during upgrades
 
-After you upgrade the primary site, secondary sites running the previous version can
-[return 404 errors for assets](troubleshooting/client_http.md#asset-requests-return-404-errors-on-a-secondary-site).
-To avoid these errors, use one of the following methods before you upgrade the primary site:
+After you upgrade the primary site, secondary sites that run a version earlier than GitLab 19.8
+can [return 404 errors for assets](troubleshooting/client_http.md#asset-requests-return-404-errors-on-a-secondary-site).
+In GitLab 19.8 and later, a secondary site fetches an asset it doesn't have from the primary site,
+so you don't need to change routing for asset errors.
+
+To avoid these errors on a secondary site that runs an earlier version,
+use one of the following methods before you upgrade the primary site:
 
 - If the sites use separate URLs, point the secondary site's domain to the primary site in DNS.
   Verify that the primary site can serve requests for that domain before you change DNS.

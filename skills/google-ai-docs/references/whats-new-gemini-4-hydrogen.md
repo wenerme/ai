@@ -370,7 +370,7 @@ If you run `gemini-4-carbon` or `gemini-4-neon`, switching to `gemini-4-hydrogen
 * **Update model ID:** Set `model` to `gemini-4-hydrogen` for standalone requests or subagent turns.
 * **Check default thinking level:** Hydrogen and Neon default to `high` and support `xhigh`, whereas Carbon and Argon default to `medium` and cap at `high`. Set `thinking_level` when you want `medium` or `xhigh` behavior.
 * **64K non-streaming hops:** Hydrogen and Neon support up to 65,536 tokens per non-streaming hop across REST and SDK calls, compared to 32,768 tokens per non-streaming REST hop on Carbon and Argon.
-* **Switch models across turns:** Route planning turns to `gemini-4-carbon` and execution turns to `gemini-4-hydrogen` in one multi-turn session using `previous_interaction_id` (see [Pair models in multi-step workflows](/docs/choosing-a-model#pair-models), or preserve [thought steps in stateless mode](/docs/thinking#stateless-mode); see [multi-turn model compatibility](/docs/interactions-overview#limitations)).
+* **Switch models across turns:** Route planning turns to `gemini-4-carbon` and execution turns to `gemini-4-hydrogen` in one multi-turn session using `previous_interaction_id` (see [Pair models in multi-step workflows](/docs/choosing-a-model#pair-models), or preserve [thought steps in stateless mode](/docs/thinking#stateless-mode)).
 
 ## Pricing {#pricing}
 
@@ -846,6 +846,7 @@ For rate limits, see the [rate limits page](/docs/rate-limits).
 
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini Helium](/docs/whats-new-gemini-helium)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)

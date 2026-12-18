@@ -1168,6 +1168,7 @@ The following models support Grounding with Google Maps:
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Neon](/docs/models/gemini-4-neon) | ✔️ |
+| [Gemini Helium](/docs/models/gemini-helium) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |

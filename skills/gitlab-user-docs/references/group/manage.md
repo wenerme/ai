@@ -182,6 +182,9 @@ Transfer a group to move it from one location to another in the same GitLab inst
 - Convert a top-level group into a subgroup.
 - Convert a subgroup into a top-level group.
 
+> [!warning]
+> When you convert a top-level group into a subgroup, GitLab deletes the group's [security configuration profiles](../application_security/configuration/security_configuration_profiles.md#profiles-and-transfers), including custom profiles.
+
 Prerequisites:
 
 - The Owner role for the source and destination groups.

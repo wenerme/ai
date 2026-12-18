@@ -1,6 +1,6 @@
 # Native Diagram Fragments
 
-[`diagram_fragment_svg.py`](../diagram_fragment_svg.py) lays out one diagram in SVG page coordinates. It reads UTF-8 JSON from a file or stdin and writes one `<g id="…" data-pptx-bounds="x y w h">` to stdout. It uses the standard library and existing PPT Master modules. It never opens a project for writing, fetches icons, or generates a page.
+[`diagram_fragment_svg.py`](../diagram_fragment_svg.py) lays out diagrams in SVG page coordinates. It reads UTF-8 JSON from a file or stdin. Each fragment is one `<g id="…" data-pptx-bounds="x y w h">`. It uses the standard library and existing PPT Master modules and never fetches icons or generates a page.
 
 ## Supported layouts
 
@@ -31,11 +31,13 @@ python3 scripts/diagram_fragment_svg.py describe hierarchy
 python3 scripts/diagram_fragment_svg.py render --input diagram.json --check-only
 python3 scripts/diagram_fragment_svg.py render --input diagram.json --json-summary
 python3 scripts/diagram_fragment_svg.py render --input - < diagram.json
+python3 scripts/diagram_fragment_svg.py batch --input diagrams.json --output-dir fragments
 ```
 
 - `recall --tag TAG [--tag TAG ...] [--limit 5]` ranks English and Chinese tags offline. Repeat `--tag` for additional cues. The limit must be positive. The compact JSON object contains a `matches` array in score order, with ties in schema order. Each entry has `kind`, `variant` (null when omitted), `summary`, `recommended_item_styles` and `describe_cmd`. The example above ranks `sequence/roadmap` first and returns `diagram_fragment_svg.py describe sequence` as its next command. Unknown tags can return an empty array.
 - `describe [KIND]` prints the parser's shared and variant-specific options for one or all eleven kinds. Look up the variant under its kind. Read `fields`, `required`, `node_required`, count limits and any style restrictions there. The first variant is the default. Only listed direction and connector choices are settable. For example, standard sequences default to `arrow`, roadmaps accept only `none`, and a `fixed_connector` is selected internally.
 - `render` prints SVG. `--json-summary` also prints the layout summary to stderr.
+- `batch` uses the [shared fragment batch contract](./data-visual.md#batch-fragments). Add a unique filename-safe `key` to each diagram input. It also supplies `id` when omitted. Each result includes `layout` (the diagram kind) and measures the used bounds.
 - `--check-only` runs the same checks and prints just the summary to stdout. It includes `status`, `kind`, `frame`, `used_bounds`, `node_count`, `edge_count` and `nodes: [{id, box}]`. Nodes follow input order except that a cycle hub or Venn intersection comes last and positioned quadrants follow reading order. Edge counts include implicit sequence and ring edges, individual branches, architecture membership, axes, vertical zigzag arms and funnel or pyramid leaders. An edge can be present with `connector: "none"`. Decorative tracks and Venn callouts have no directed edges.
 
 ### Using a measured reference
@@ -53,17 +55,17 @@ Preserve preset metadata through [preset expansion](../preset_shape_svg.py) and 
 
 ## Native connectors
 
-Each visible edge is one compact Office preset with a source-to-target name in the PowerPoint Selection Pane. Its SVG path previews the route. The exporter writes one DrawingML object per edge inside the diagram group. Ports account for notches, rounded panels and projecting medallions. Waterfall arrows must clear the next panel and disc. Endpoints are positioned geometrically without PowerPoint attachment sites, so moving a node independently does not reroute its neighbors.
+Each edge previews one editable Office preset named for its direction in the Selection Pane. Sequence, hierarchy, relation and swimlane diagrams [bind each matching end](svg-pipeline.md#native-connector-bindings) to the card or projecting seal inside its node group. Diagram IDs scope surface IDs such as `ID--shape-N`. Ports account for notches, rounding and seals. Spread ports and diagonal chords stay free where no site matches. Leaders and decorative arrows keep their routes.
 
-| Route | DrawingML object | Geometry |
+| Route | Office preset | Guides |
 |---|---|---|
-| Straight segment, including a diagonal chord or spoke | `p:cxnSp` | `straightConnector1` |
-| One shared rail or offset row turn | `p:sp` | `bentConnector3` with `adj1` locating the rail |
-| Two rails joined by an intervening lane | `p:sp` | `bentConnector5` with `adj1`, `adj2` and `adj3` |
+| Straight segment, chord or spoke | `straightConnector1` | None |
+| Shared rail or row turn | `bentConnector3` | `adj1` |
+| Two rails and a lane | `bentConnector5` | `adj1`, `adj2`, `adj3` |
 
-Elbows use `data-pptx-fixed-route="1"` to retain the prescribed path when an importer would otherwise reroute an unattached connector. The preset's local X axis follows the first leg. Each adjustment is a fraction of its local axis in units of 1/100000. Rotation and reflection place the result on the page. Ordinary connector presets without this option retain their `p:cxnSp` export.
+Edges export as `p:cxnSp` except unattached elbows, which use `data-pptx-fixed-route="1"` for a fixed `p:sp`. Local X follows the first leg. Guides use 1/100000 of the local axis before rotation and reflection.
 
-An arrowed fragment defines a marker per stroke color inside its own `<defs>`. The first uses `marker-end="url(#ID--arrow)"`. The exporter turns that reference into `<a:tailEnd type="triangle" w="lg" len="lg"/>` inside the object's `<a:ln>`. A bidirectional spoke adds `marker-start` for a matching `a:headEnd` on the same line. The marker creates no separate PowerPoint shape.
+Each stroke color gets a local marker in `<defs>`. The first `marker-end="url(#ID--arrow)"` becomes `a:tailEnd` with `type="triangle" w="lg" len="lg"` inside `a:ln`. Bidirectional spokes add `marker-start` as `a:headEnd`. Neither creates a separate shape.
 
 ## Shared input
 

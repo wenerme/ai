@@ -105,11 +105,17 @@ they map to OpenAI's reasoning efforts as follows:
 
 | reasoning_effort (OpenAI) | thinking_level (Gemini 4) | thinking_level (Gemini 3.1 Flash-Lite) | thinking_level (Gemini 3 Flash) | thinking_budget (Gemini 2.5) |
 | :--- | :--- | :--- | :--- | :--- |
-| `minimal` | `low` | `minimal` | `minimal` | `1,024` |
+| `minimal` | `minimal` (`gemini-helium`), Not supported (other Gemini 4 models) | `minimal` | `minimal` | `1,024` |
 | `low` | `low` | `low` | `low` | `1,024` |
 | `medium` | `medium` | `medium` | `medium` | `8,192` |
 | `high` | `high` | `high` | `high` | `24,576` |
-| `xhigh` | `xhigh` (`gemini-4-neon` and `gemini-4-hydrogen` only) | Not supported | Not supported | Not supported |
+| `xhigh` | `xhigh` (`gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen` only) | Not supported | Not supported | Not supported |
+
+> **Note:**
+>
+> Setting `reasoning_effort` to `"minimal"` is supported on `gemini-helium` (for
+> near-off thinking) and returns a `400 INVALID_ARGUMENT` error on other Gemini 4
+> models (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`).
 
 If no `reasoning_effort` is specified, Gemini uses the model's
 default [level or budget](/docs/thinking#thinking-levels).

@@ -28,10 +28,10 @@ To switch to the board view:
 
 1. In the top bar, select  and find your project or group.
 1. In the left sidebar, select  > .
-1. To the right of the filter bar, select .
+1. To the right of the filter bar, select  ().
 
 GitLab remembers your choice for each group and project.
-To return to the list, select .
+To return to the list, select  ().
 A [saved view](saved_views.md#change-the-view-mode) opens in the mode saved with the view.
 
 The default  filter is set to , which hides closed items.

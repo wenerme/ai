@@ -3121,6 +3121,9 @@ Use this endpoint after you request a transfer to check if it is still running o
 Transfers run in the background, and can be delayed when the database is under heavy load.
 If a transfer stays `scheduled` for more than an hour, GitLab cancels it and `status` changes to `failed`.
 
+This endpoint is [rate limited](../rate_limits/non_configurable.md).
+To follow a transfer, poll the endpoint every few seconds, not in a tight loop.
+
 Prerequisites:
 
 - You must be an administrator or have the Owner role for the project.

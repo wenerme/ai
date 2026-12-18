@@ -13,6 +13,7 @@ GLQL can query the following data sources:
 | AI usage events | No | Yes | `AiUsageEvent` | Aggregated GitLab Duo usage event analytics. |
 | Code suggestions | No | Yes | `CodeSuggestion` | Aggregated GitLab Duo Code Suggestions analytics. |
 | Contributions | No | Yes | `Contribution` | Aggregated contribution activity analytics. |
+| DORA metrics | No | Yes | `Dora` | Aggregated DORA metrics for deployment environments. |
 | Duo workflows | No | Yes | `DuoWorkflow` | Aggregated GitLab Duo Agent Platform flow analytics, including credits used. |
 | Duo tool calls | No | Yes | `DuoToolCall` | Aggregated GitLab Duo Chat tool call analytics. |
 

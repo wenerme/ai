@@ -1085,7 +1085,7 @@ Supported attributes for all comments:
 | `position[old_path]`      | string            | Yes (if the position type is `text`) | File path before change. |
 | `position[new_line]`      | integer           | No                                   | For `text` diff notes, the line number after change. |
 | `position[old_line]`      | integer           | No                                   | For `text` diff notes, the line number before change. |
-| `position[line_range]`    | hash              | No                                   | Line range for a multi-line diff note. |
+| `position[line_range]`    | hash              | No                                   | Line range for a multi-line diff note. If omitted for a `text` diff note, the range defaults to the single line given by `position[old_line]` and `position[new_line]`. [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280931) to default to a single line for `text` diff notes in GitLab 19.8. |
 | `position[width]`         | integer           | No                                   | For `image` diff notes, width of the image. |
 | `position[height]`        | integer           | No                                   | For `image` diff notes, height of the image. |
 | `position[x]`             | float             | No                                   | For `image` diff notes, X coordinate. |

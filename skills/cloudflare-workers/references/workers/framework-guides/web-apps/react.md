@@ -19,108 +19,67 @@ image: https://developers.cloudflare.com/workers/framework-guides/web-apps/react
 
 [React ↗︎](https://react.dev/) is a framework for building user interfaces. It allows you to create reusable UI components and manage the state of your application efficiently. You can use React to build a single-page application (SPA), and combine it with a backend API running on Cloudflare Workers to create a full-stack application.
 
-This guide shows you how to deploy a React + Vite application to Cloudflare Workers. You can either create a new project using the `create-cloudflare` CLI (C3) or adapt an existing React + Vite project.
+This guide shows you how to create a React + Vite project with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) or adapt an existing project to deploy to Cloudflare Workers.
 
-**Start from CLI** - scaffold a full-stack app with a React SPA, Cloudflare Workers API, and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) for lightning-fast development.
-
-npmyarnpnpm
-
-```
-npm create cloudflare@latest -- my-react-app --framework=react
-```
-
-```
-yarn create cloudflare my-react-app --framework=react
-```
-
-```
-pnpm create cloudflare@latest my-react-app --framework=react
-```
-
----
-
-**Or just deploy** - create a full-stack app using React, a Workers API, and Vite, with CI/CD and previews all set up for you.
+To create a React SPA from the command line, [install `cf`](https://developers.cloudflare.com/cf/get-started/) and follow these steps. If you prefer to start with a full-stack template that includes a Workers API, CI/CD, and previews, select **Deploy to Workers**.
 
 [![Deploy to Workers](https://deploy.workers.cloudflare.com/button)](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/deploy-to-workers&repository=https://github.com/cloudflare/templates/tree/main/react-starter-template)
 
-1. **Create a new project with the create-cloudflare CLI (C3)**&#110;pmyarnpnpm
+1. **Create a React project with Vite**npmyarnpnpm
 
    ```
-   npm create cloudflare@latest -- my-react-app --framework=react
-   ```
-
-   ```
-   yarn create cloudflare my-react-app --framework=react
+   npm create vite@latest -- my-react-app --template react-ts --no-interactive
    ```
 
    ```
-   pnpm create cloudflare@latest my-react-app --framework=react
-   ```
-
-   <details><summary>
-
-   How is this project set up?</summary>
-
-The following is a simplified file tree of the project.
-   - my-react-app
-     - src/
-       - App.tsx
-     - worker/
-       - index.ts
-     - index.html
-     - vite.config.ts
-     - wrangler.jsonc
-
-   <code>wrangler.jsonc</code> is your <a href="https://developers.cloudflare.com/workers/wrangler/configuration/">Wrangler configuration file</a>. In this file:
-   - <code>main</code> points to <code>worker/index.ts</code>. This is your Worker, which is going to act as your backend API.
-   - <code>assets.not_found_handling</code> is set to <code>single-page-application</code>, which means that routes that are handled by your React SPA do not go to the Worker, and are thus free.
-   - If you want to add bindings to resources on Cloudflare's developer platform, you configure them here. Read more about <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/">bindings</a>.
-
-   <code>vite.config.ts</code> is set up to use the <a href="https://developers.cloudflare.com/workers/vite-plugin/">Cloudflare Vite plugin</a>. This runs your Worker in the Cloudflare Workers runtime, ensuring your local development environment is as close to production as possible.
-
-   <code>worker/index.ts</code> is your backend API, which contains a single endpoint, <code>/api/</code>, that returns a text response. At <code>src/App.tsx</code>, your React app calls this endpoint to get a message back and displays this.</details>
-
-2. **Develop locally with the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/)**
-
-   After creating your project, run the following command in your project directory to start a local development server.npmyarnpnpm
-
-   ```
-   npm run dev
+   yarn create vite my-react-app --template react-ts --no-interactive
    ```
 
    ```
-   yarn run dev
+   pnpm create vite@latest my-react-app --template react-ts --no-interactive
+   ```
+
+   Change to the project directory and install dependencies:
+
+   ```sh
+   cd my-react-app
+   ```
+
+   npmyarnpnpm
+
+   ```
+   npm install
    ```
 
    ```
-   pnpm run dev
-   ```
-
-   <details><summary>
-
-   What's happening in local development?</summary>
-
-This project uses Vite for local development and build, and thus comes with all of Vite's features, including hot module replacement (HMR).
-
-   In addition, <code>vite.config.ts</code> is set up to use the Cloudflare Vite plugin. This runs your application in the Cloudflare Workers runtime, just like in production, and enables access to local emulations of bindings.</details>
-
-3. **Deploy your project**
-
-   Your project can be deployed to a `*.workers.dev` subdomain or a [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), from your own machine or from any CI/CD system, including Cloudflare's own [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
-
-   The following command will build and deploy your project. If you are using CI, ensure you update your ["deploy command"](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#build-settings) configuration appropriately.npmyarnpnpm
-
-   ```
-   npm run deploy
+   yarn install
    ```
 
    ```
-   yarn run deploy
+   pnpm install
    ```
 
+2. **Configure the project for Workers**
+
+   ```sh
+   cf init .
    ```
-   pnpm run deploy
+
+   Review and confirm the detected settings. `cf` adds the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) to `vite.config.ts` and creates `cloudflare.config.ts` for your Worker.
+3. **Develop locally**
+
+   ```sh
+   cf dev
    ```
+
+   Open the local URL printed in your terminal. Vite updates the page as you edit `src/App.tsx`. Stop the server with **Ctrl+C**.
+4. **Build and deploy your project**
+
+   ```sh
+   cf deploy
+   ```
+
+   Follow the prompts to sign in if needed, then open the `workers.dev` URL that `cf` prints.
 
 If you already have a React + Vite application, you can adapt it to deploy to Cloudflare Workers using the Cloudflare Vite plugin. This approach preserves your existing code while adding the ability to deploy to Cloudflare's edge network with static assets and an optional API Worker.
 
@@ -200,7 +159,7 @@ If you already have a React + Vite application, you can adapt it to deploy to Cl
      "$schema": "./node_modules/wrangler/config-schema.json",
      "name": "my-app",
      // Set this to today's date
-     "compatibility_date": "2026-11-25",
+     "compatibility_date": "2026-12-18",
      "assets": {
        "not_found_handling": "single-page-application"
      }
@@ -210,7 +169,7 @@ If you already have a React + Vite application, you can adapt it to deploy to Cl
    ```toml
    name = "my-app"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-18"
 
    [assets]
    not_found_handling = "single-page-application"
@@ -386,7 +345,7 @@ If you want to add an API Worker to your existing React + Vite project, follow t
      "$schema": "./node_modules/wrangler/config-schema.json",
      "name": "my-app",
      // Set this to today's date
-     "compatibility_date": "2026-11-25",
+     "compatibility_date": "2026-12-18",
      "main": "./worker/index.ts",
      "upload_source_maps": true,
      "assets": {
@@ -398,7 +357,7 @@ If you want to add an API Worker to your existing React + Vite project, follow t
    ```toml
    name = "my-app"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-18"
    main = "./worker/index.ts"
    upload_source_maps = true
 
@@ -446,7 +405,7 @@ If you want to add an API Worker to your existing React + Vite project, follow t
      "$schema": "./node_modules/wrangler/config-schema.json",
      "name": "cloudflare-vite-tutorial",
      // Set this to today's date
-     "compatibility_date": "2026-11-25",
+     "compatibility_date": "2026-12-18",
      "main": "./worker/index.ts",
      "upload_source_maps": true,
      "assets": {
@@ -461,7 +420,7 @@ If you want to add an API Worker to your existing React + Vite project, follow t
    ```toml
    name = "cloudflare-vite-tutorial"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-18"
    main = "./worker/index.ts"
    upload_source_maps = true
 
@@ -506,7 +465,7 @@ If you want to add an API Worker to your existing React + Vite project, follow t
 
 ## Asset Routing
 
-If you're using React as a SPA, you will want to set `not_found_handling = "single-page-application"` in your Wrangler configuration file.
+For a React SPA, `cf init .` sets `worker.assets.notFoundHandling` to `"single-page-application"` in `cloudflare.config.ts`. If you use Wrangler instead, set `assets.not_found_handling` to `"single-page-application"` in your Wrangler configuration file.
 
 By default, Cloudflare first tries to match a request path against a static asset path, which is based on the file structure of the uploaded asset directory. This is either the directory specified by `assets.directory` in your Wrangler config or, in the case of the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), the output directory of the client build. Failing that, we invoke a Worker if one is present. If there is no Worker, or the Worker then uses the asset binding, Cloudflare will fallback to the behaviour set by [`not_found_handling`](https://developers.cloudflare.com/workers/static-assets/#routing-behavior).
 
@@ -531,5 +490,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/framework-guides/web-apps/react/#page","headline":"React + Vite","description":"Create a new React + Vite application or deploy an existing one to Cloudflare Workers with Workers Assets.","url":"https://developers.cloudflare.com/workers/framework-guides/web-apps/react/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/framework-guides/web-apps/react/og.png?v=757a34c0abb4669e","dateModified":"2026-09-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["spa"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/framework-guides/web-apps/react/#page","headline":"React + Vite","description":"Create a new React + Vite application or deploy an existing one to Cloudflare Workers with Workers Assets.","url":"https://developers.cloudflare.com/workers/framework-guides/web-apps/react/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/framework-guides/web-apps/react/og.png?v=757a34c0abb4669e","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["spa"]}
 ```

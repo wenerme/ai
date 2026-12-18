@@ -43,19 +43,21 @@ because GitLab manages upgrades for your instance.
 ### GitLab Dedicated
 
 Your instance is upgraded during scheduled maintenance windows according
-to a staggered timeline that begins 5 days after each GitLab release.
+to a staggered timeline that begins five days after each GitLab release.
 
 Upgrades occur during your assigned maintenance window according to the following
 schedule, where `T` is the date of a minor GitLab release:
 
-| Calendar days after release | Instance upgrades begin |
-| --------------------------- | ----------------------- |
-| `T`+5                       | EMEA and Americas (Option 1) regions |
-| `T`+6                       | Asia Pacific region     |
-| `T`+10                      | Americas (Option 2) region |
+| Calendar days after release | Instance upgrades begin      |
+| --------------------------- | ---------------------------- |
+| `T`+5                       | EU and AMER Option 1 windows |
+| `T`+6                       | EU Option 2 and APAC windows |
+| `T`+7                       | EU Option 3 window           |
+| `T`+10                      | AMER Option 2 window         |
 
-For example, GitLab 16.9 released on 2024-02-15. Instances in the EMEA and Americas
-(Option 1) regions were upgraded to 16.8 on 2024-02-20, 5 days after the 16.9 release.
+For example, GitLab 16.9 released on February 15, 2024.
+Instances in the EU and AMER Option 1 windows were upgraded to 16.8
+on February 20, 2024, five days after the 16.9 release.
 
 If maintenance is deferred due to operational constraints, upgrades occur
 in the next available maintenance window.

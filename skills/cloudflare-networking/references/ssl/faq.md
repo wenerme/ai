@@ -112,6 +112,28 @@ If you need an RSA certificate before the next renewal, you can:
 
 For more details, refer to [Certificate type](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/#certificate-type).
 
+### Will my `_acme-challenge` `CNAME` record conflict with Cloudflare's automatic certificate-validation `TXT` records?
+
+No. When Cloudflare performs [DNS-01 validation ↗︎](https://www.rfc-editor.org/rfc/rfc8555#section-8.4) for a Universal SSL certificate, it may temporarily add `TXT` records at `_acme-challenge.<YOUR_DOMAIN>`. If you have configured a `CNAME` record at that hostname to delegate validation to another provider, Cloudflare automatically combines both sets of validation records when answering `TXT` queries.
+
+The certificate authority can access both:
+
+- The temporary `TXT` records added by Cloudflare.
+- The `TXT` records published at your `CNAME` target.
+
+For example, if your `CNAME` target contains `provider-token` and Cloudflare adds `cloudflare-token`, a `TXT` query for `_acme-challenge.example.com` returns the equivalent of:
+
+```txt
+_acme-challenge.example.com. TXT "cloudflare-token"
+_acme-challenge.example.com. TXT "provider-token"
+```
+
+Cloudflare does not return the `CNAME` record alongside these `TXT` records and removes duplicate records.
+
+You do not need to enable `CNAME` flattening or change your existing DNS configuration. Cloudflare combines the records dynamically when answering the query. It does not modify your `CNAME` record or the records at its target.
+
+This behavior applies specifically to external `TXT` queries for `_acme-challenge` hostnames. It does not change `CNAME` handling for other record types or hostnames.
+
 Was this helpful?
 
 YesNo
@@ -121,5 +143,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/faq/#page","headline":"SSL/TLS FAQ","description":"Get answers to commonly asked questions about the certificates you can obtain through Cloudflare and the CAs that Cloudflare partners with.","url":"https://developers.cloudflare.com/ssl/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/faq/og.png?v=18f3736601dd2aec","dateModified":"2026-10-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/faq/#page","headline":"SSL/TLS FAQ","description":"Get answers to commonly asked questions about the certificates you can obtain through Cloudflare and the CAs that Cloudflare partners with.","url":"https://developers.cloudflare.com/ssl/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/faq/og.png?v=18f3736601dd2aec","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

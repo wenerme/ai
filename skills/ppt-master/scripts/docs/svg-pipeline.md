@@ -16,6 +16,94 @@ The mandatory `finalize_svg.py` step separately creates self-contained
 PowerPoint as SVG pictures. There is no SVG-image PPTX output, and PowerPoint's
 manual Convert-to-Shape operation is unsupported.
 
+## `project_manager.py next-commands`
+
+`python3 scripts/project_manager.py next-commands <project_path> [--stage all|strategy|assets|author|finalize]`
+prints up to 14 shell examples with absolute paths. The default is `all`.
+The command reads no project content and runs no listed tool. Follow the
+selected route's gates and Quick exceptions. The `init` and `validate`
+receipts link to this [command list](../project_management/commands.py).
+
+The `assets` stage includes [`image_search.py --promote-batch`](./image.md#reviewed-selections).
+The `author` stage includes [`data_visual_svg.py batch`](./data-visual.md#batch-fragments),
+[`diagram_fragment_svg.py batch`](./diagram-fragment.md#cli),
+[`svg_components.py expand`](#project-local-svg-components) and
+[`data_visual_svg.py verify`](./data-visual.md#independent-geometry-check).
+
+## Project-local SVG components
+
+Use `svg_components.py` for repeated geometry within hand-authored
+pages. Define only the fragments this project needs in `<project>/svg_components.json`.
+There is no global library or page generator.
+
+```bash
+python3 scripts/svg_components.py describe
+python3 scripts/svg_components.py expand <project_path>
+python3 scripts/svg_components.py expand <project_path>/svg_output/01.svg
+```
+
+`describe` prints the manifest format, instance syntax and supported elements as JSON.
+For example, a local label with a required string and optional numeric default uses
+
+```json
+{
+  "components": {
+    "label": {
+      "template": "<text x=\"0\" y=\"24\" font-size=\"{{size}}\">{{caption}}</text>",
+      "params": {
+        "caption": {"type": "string", "required": true},
+        "size": {"type": "number", "default": 20}
+      },
+      "x": 0, "y": 40
+    }
+  }
+}
+```
+
+Place an empty group in `svg_output/` at the intended paint order.
+
+```xml
+<g id="topic" data-pptx-bounds="80 40 160 48" data-pptx-component="label"
+   data-pptx-component-x="80" data-pptx-component-params='{"caption":"R&amp;D"}'/>
+```
+
+- Each `params` field defaults to `string` and is required unless it declares a
+  matching `default`. Use finite numbers for `number`. Reserved `x` and `y` are
+  translation offsets, initially zero. Override each axis once through instance
+  JSON or `data-pptx-component-x` / `data-pptx-component-y`. Offsets use up to two
+  decimals and append to any group transform. Keep root bounds in page coordinates.
+- Use plain shape and text fragments. Only parsed text and attribute values accept
+  `{{name}}`. Values are XML-escaped once. Expressions, raw markup insertion and
+  nested components are unsupported. Missing or unknown parameters, unknown
+  components, cycles, linked paths and conflicting IDs fail before publication.
+- Expand before preview and checking. The tool checks all selected pages first
+  and replaces only stub spans using digest-guarded atomic writes. It preserves
+  IDs and adds `data-pptx-component-expanded` for review. Repeating expansion leaves
+  materialized geometry untouched. Edit it directly or restore an explicit stub.
+- Remaining `data-pptx-component` attributes block the checker, Live Preview,
+  finalization and native conversion. These consumers never read the manifest.
+
+## Animation candidates
+
+```bash
+python3 scripts/animation_config.py scaffold <project_path> --auto-plan
+python3 scripts/animation_config.py list-groups <project_path>
+python3 scripts/animation_config.py validate <project_path>
+```
+
+[`scaffold`](../animation_config.py) without the flag keeps neutral `{}` rows.
+`--auto-plan` writes `animations.json` with an inherited 0.4 s fade transition.
+Visible top-level content groups receive 0.5 s `entrance_fade` entries in SVG
+order, using `with-previous` delays of 0, 0.25, 0.5 s and so on from the beat
+start. Chrome, structural layers, hidden groups and anonymous objects stay out.
+Pages without eligible IDs inherit just the transition. No SVG is rewritten.
+Tune emphasis, Morph pairs and narration cues separately. Use `-o candidate.json`
+and `validate <project_path> -c candidate.json` to preserve an existing sidecar.
+Overwriting requires `--force`.
+
+`list-groups` flags zero, one or more than twelve eligible groups with
+`no-groups`, `single-group` or `fragmented(N)`. These are review hints only.
+
 ## `svg_authoring_view.py`
 
 Create a lightweight editable authoring IR bundle from one PPTX-imported SVG or
@@ -345,6 +433,31 @@ is owned by [`shared-standards-core.md`](../../references/shared-standards-core.
 authoring guidance in
 [`native-shape-authoring.md`](../../references/native-shape-authoring.md).
 
+## Native connector bindings
+
+Attach either end to a unique same-slide SVG shape ID and a zero-based Office site.
+For a horizontal link from (200, 140) to (400, 140) between rectangles, run
+
+```bash
+python3 scripts/preset_shape_svg.py render straightConnector1 --object-kind connector \
+  --id handoff --frame 200 140 200 0 --stroke "#175369" \
+  --start-target source:3 --end-target result:1
+```
+
+Batch fields `start_target` and `end_target` accept the same strings.
+Use the [same endpoint attributes](svg-contract.md#15-authored-native-powerpoint-presets--machine-contract)
+on preset groups, shorthands and `<line data-pptx-object="connector">`.
+Inspect `connection_sites_px` with `describe PRESET --frame X Y W H` before transforms.
+Top, left, bottom and right use 0/1/2/3 on rectangles, rounded rectangles and diamonds,
+or 0/2/4/6 on ellipses and circles.
+
+Checker and export reject missing or ambiguous targets, ordinary groups and
+endpoints off their selected site, allowing for stroke and rounding. Export
+reserves IDs before traversal, resolves either drawing order and writes
+`a:stCxn` before `a:endCxn` under `p:cNvCxnSpPr`. Authored `lineInv` connectors
+export as vertically flipped `straightConnector1` because PowerPoint rejects
+`lineInv` on `p:cxnSp`. Imported numeric IDs retain their part scope.
+
 ## Shape Boolean maintenance smoke
 
 Run this manual smoke from the repository root after changing
@@ -627,22 +740,14 @@ exceptions. The same pass removes any supported inheritable presentation
 attribute or inline declaration that exactly repeats its effective parent
 value; it never invents a paint, size, weight, or other non-font default.
 
-PPTX import projections and mirror materialization call the same tree-level
-implementation before publishing their authoring SVG. Standard workflows do
-not rewrite completed SVG: they pass `--canonical-authoring` to
-`svg_quality_checker.py`, which reports any remaining deterministic change as an
-advisory warning (run `compact_svg_styles.py <svg_output> --inplace` for
-style findings or `compact_svg_coordinates.py <svg_output> --inplace
---keep-native-frames` for page-space metadata on authored project pages, re-run `stamp_native_fallbacks.py --write` on pages
-that carry Chart/Table fallbacks because the rewrite changes their
-fingerprinted subtree, then rerun the final gate to normalize, or keep the
-explicit form). Structured template rosters keep their explicit form: per-slide
-compaction would make shared Master/Layout atoms diverge and shift native
-fallback hashes, so the normalizer is not applied to them; mirror
-materialization compacts its own tree before publication. SVG-to-PPTX accepts
-valid explicit declarations either way; canonical compact
-authoring is a generated-source contract, not a compatibility restriction on
-external SVG input.
+PPTX imports and mirror materialization compact before publication. Standard
+checks leave completed SVG unchanged. `--canonical-authoring` reports compact
+syntax suggestions as advisories. Explicit declarations remain valid.
+For authored pages the checker's `--fix-mechanical` uses a conservative subset
+of this tool. Keep structured template rosters explicit so shared Master/Layout
+atoms stay consistent. After any independent manual migration, verify native
+data against the visible fallback before renewing its fingerprint and rerun
+the final gate.
 
 ## `extract_svg_assets.py`
 
@@ -1088,7 +1193,7 @@ Behavior:
   `--animation-stagger`
   supplies the default gap between successive non-trigger-shape rows in
   `after-previous` mode (default `0.2`)
-- Optional object-level overrides live in `<project>/animations.json` or a path passed via `--animation-config`; build and validate them with `animation_config.py scaffold|validate`. The scaffold is neutral (`defaults.animation.effect: none`, untouched groups `{}`). A populated group uses either the fully compatible legacy single-effect fields or a non-empty `effects[]`, never both; every `effects[]` row names an explicit effect
+- Optional object overrides live in `<project>/animations.json` or a path passed via `--animation-config`. See [Animation candidates](#animation-candidates). Each populated group uses either single-effect fields or a non-empty `effects[]` with an explicit effect per row.
 - Transition/object sound remains off by default. After SVG and visual motion are complete and one row has a concrete auditory job, read the complete [`sound-vocabulary.md`](../../templates/sounds/sound-vocabulary.md), then copy only selected ids with `sound_sync.py <project> <namespace>/<sound_id> [...]`; `list --query <term>` is optional exact filtering after that review. `transition.sound` references a project-relative `.wav`; object-animation `sound` accepts the existing `.m4a`/`.mp3`/`.wav` path contract, while bundled selections use the synced project-relative `.wav`. With no selected cue, do not create `<project>/sounds/`. Export never resolves ids or reads `templates/sounds/` directly. Generated cues require complete PCM samples or a decodable audio frame (ffprobe for compressed streams and RF64)
 - One `effects[]` row becomes one Animation Pane record on the group's shape target. Each row may independently set sequence `order`, `delay`, `duration`, `trigger`, and `trigger_shape`; ordinary rows use page-wide order, while `trigger_shape` rows keep relative order in separate interactive sequences and imply `on-click`
 - Animation configuration is strict: unknown effects/modes/triggers, invalid finite/range/order values, missing slides/groups, and structural-layer targets fail export without fallback or silent omission
@@ -1143,6 +1248,33 @@ The import-only normalization and transparency boundary are owned by
 
 **Compatibility**: the package uses standard editable Office Math and keeps the PowerPoint 2010+ target; the executable profile is pinned to the documentation versions above. Repository verification covers compilation, OMML structure, and PPTX packaging, not a Microsoft 365 UI rendering/editability certification. Earlier PowerPoint versions are not the source-profile baseline; WPS, Keynote, LibreOffice, and other clients receive only the native-shape preview fallback. Reverse import is described in [`conversion.md`](conversion.md#native-formula-reverse-import).
 
+## `pptx_delivery_check.py`
+
+```bash
+python3 scripts/pptx_delivery_check.py deck.pptx
+python3 scripts/pptx_delivery_check.py deck.pptx --json --pdf deck.pdf
+```
+
+The read-only audit prints the full v1 JSON report by default. Use `--json`
+for one line with `status`, `blocking_count`, `warning_count`, per-category
+`checks` and `issues`. Blocking errors exit 1. Warnings alone exit 0.
+
+- Checks ZIP integrity, content types, internal targets, part-local relationship
+  IDs and XML references, slide and timing order, shape and animation IDs,
+  animation targets, integer geometry and RGB colors. A screen preset that
+  conflicts with the slide dimensions produces a warning.
+- Checks connector preset compatibility on `p:cxnSp`, endpoint order, uniqueness,
+  same-slide `p:sp` targets and site indices against the target's preset or
+  explicit connection table.
+- Checks classic chart order, shape-property namespaces and unsigned axis IDs.
+  Embedded XLSX links must resolve. Classic string and number caches must match
+  stored worksheet values in single-cell, row or column A1 ranges (absolute
+  numeric tolerance `1e-6`). The checker does not recalculate formulas.
+- Optional `--pdf` checks an existing render for page count, U+FFFD, words
+  more than 3 pt outside a page and missing extractable slide text. It compares
+  static runs in slide order after Unicode normalization, ignoring whitespace,
+  symbols and chart internals. Missing PyMuPDF skips PDF checks with a warning.
+
 ## `visual_review.py`
 
 Pure render-and-validate tool for the [`visual-review`](../../workflows/stages/visual-review.md) stage; it never edits SVGs and reads no rubric rule.
@@ -1153,6 +1285,7 @@ python3 scripts/visual_review.py <project_path> [--pages <token> ...] [--server-
 
 - Requires `playwright` plus chromium and a running live-preview server for the same project; without `--server-url` it discovers the port from `<project>/live_preview/lock.json`, and in either case validates `/api/health` against the target project and rejects a server for another project.
 - Output PNG matches the live-preview browser (inlined `<use data-icon>`, resolved `<image href>`); the root SVG `viewBox` is the canvas source of truth, and each successful page record carries `view_box`, `width` / `height`, and raster `png_width` / `png_height`; output dimensions equal that record's raster size. A record with `"all_background": true` rendered to a blank surface.
+- Pillow flags nearly uniform renders (over 98.5% within 8 levels of the median in every RGB channel) and extreme saturation (channel spread ≥200 on over 55% of pixels). Sparse, high-contrast lettering can clear a blank-page match. The new warnings never set `all_background`, change `ok` or exit status, or block export. Only affected pages get `pixel_warnings` and one `[WARN]` line on stderr.
 - Renders are serialized by `<project>/.preview/.render.lock`, so concurrent invocation is safe.
 - Exit codes: `0` all requested pages rendered; `2` live-preview server unreachable or serving a different project; `3` playwright/chromium missing or unable to launch; `4` page-level render failure (details on stderr, partial output on disk).
 
@@ -1270,6 +1403,7 @@ python3 scripts/svg_quality_checker.py projects/project
 python3 scripts/svg_quality_checker.py projects/project --stage early
 python3 scripts/svg_quality_checker.py projects/project --stage final --json
 python3 scripts/svg_quality_checker.py projects/project --canonical-authoring --stage final --json
+python3 scripts/svg_quality_checker.py projects/project --canonical-authoring --fix-mechanical --stage final --json
 python3 scripts/svg_quality_checker.py projects/project --format ppt169
 python3 scripts/svg_quality_checker.py --all projects
 python3 scripts/svg_quality_checker.py projects/project --export
@@ -1302,6 +1436,40 @@ mistake a stale report for the current export gate. On a successful run, use the
 checker exit status and terminal summary; do not load the complete JSON unless a
 failure investigation or explicit audit requires targeted fields.
 
+The JSON report's `diagnostics` array covers every blocking error and introduced
+warning. Each entry has `rule`, `severity` (`error` or `warning`), `page` (filename),
+`element_id`, `group_id`, `message`, `metrics`, `repair_kind` and a one-line
+`fix_hint`. Unavailable IDs and deck-wide pages are null. Bounds use page-space
+pixels before display rounding. Minimum dimensions cover the measured text from
+the declared origin or the earlier content edge. `overlap_px` is the smaller
+intersection depth. Use `layout_decision` for placement or reflow and
+`semantic_decision` for content, provenance and native metadata review.
+Only `mechanical_auto` points to automatic cleanup.
+
+Two advisory `layout_decision` warnings use PowerPoint font sizes and
+`communication.consumption_mode` in `spec_lock.md`. Neither changes exit status
+or blocks export. Without an explicit mode, portrait documents such as A4 and
+long images use the reading thresholds. Other canvases default to `balanced`.
+
+| Reading mode | `readability_small_text_ratio` per page | `native_table_small_font` per marked table |
+|---|---|---|
+| `presentation` | More than 25% of visible characters below 10 pt | Any visible run below 10 pt |
+| `balanced` | More than 45% below 10 pt | Below 9 pt |
+| `text` (also accepts `handout`) | More than 45% below 8 pt | Below 7.5 pt |
+
+The page ratio and median weight each run by visible character count. Intentional
+dense reading layouts can keep their smaller type.
+
+`--fix-mechanical` opts into in-place inherited style cleanup on the selected
+SVGs before the normal checks and fingerprinting. It reports changed and
+inspected file counts. It skips uncertain inheritance, protected native
+objects and structured pages. It never shrinks type, edits visible text,
+changes geometry or restamps native data. All layout and semantic checks
+remain active. Use a single authored file, directory or project. Template,
+round-trip and `--all` runs cannot request writes. `--stage page --page 02.svg`
+limits both operations to that page and writes a separate page report with
+`--json`. Early and final gates and required rechecks still apply.
+
 Template mode accepts the same compact canonical preset groups as generated
 pages: one atomic `<g data-pptx-authoring="preset">` with direct visible paths.
 It validates those paths dynamically against the locked registry and does not
@@ -1315,7 +1483,7 @@ Analyze and review supported chart coordinates after SVG generation.
 
 Numeric parameters and data values must be finite; NaN and either Infinity sign exit non-zero with the offending parameter or data point identified.
 
-Use this after `svg_quality_checker.py` passes for `bar`, `pie` / `donut`, `radar`, `line` / `area` / `scatter`, and `grid`. Use `calc line` for area boundaries.
+Follow [verify-charts](../../workflows/stages/verify-charts.md) for checker order and coverage. The calculator supports `bar`, `pie` / `donut`, `radar`, `line` / `area` / `scatter`, and `grid`. Use `calc line` for area boundaries.
 
 ### Calculate expected coordinates
 
@@ -1335,7 +1503,7 @@ For an area chart, compute `y_zero` at value zero on the same Y scale. It equals
 M first_x,first_y ... L last_x,last_y L last_x,y_zero L first_x,y_zero Z
 ```
 
-Manually compare the calculator output with the coordinates already present in the generated SVG. If coordinates differ, update the SVG from the `calc` output, rerun `svg_quality_checker.py`, then repeat the coordinate review. The tool intentionally does not rewrite SVG files automatically.
+The calculator reports expected coordinates for manual comparison. It leaves the SVG unchanged.
 
 ### Analyze (inspect existing SVG)
 

@@ -1413,6 +1413,7 @@ HTTP `400` error):
 
 *   [`gemini-4-carbon`](/docs/models/gemini-4-carbon)
 *   [`gemini-4-neon`](/docs/models/gemini-4-neon)
+*   [`gemini-helium`](/docs/models/gemini-helium)
 *   [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)
 
 ## Best practices {#best-practices}

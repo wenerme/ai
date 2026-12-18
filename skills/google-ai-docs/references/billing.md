@@ -17,7 +17,7 @@ Billing for the Gemini API is based on your payment history.
 | Usage tier | [Prepay](/docs/billing#prepay) qualification | [Postpay](/docs/billing#postpay) qualification | [Billing tier cap](/docs/billing#spend-caps) |
 | :--- | :--- | :--- | :--- |
 | **Free** | [Active project](/docs/api-key#google-cloud-projects) or free trial; some projects need [verification](/docs/verification) | Same as Prepay | N/A |
-| **Tier 1** | [Set up billing](/docs/billing#setup-billing) and add at least $5 to your Prepay balance | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
+| **Tier 1** | [Set up billing](/docs/billing#setup-billing) and make the [minimum Prepay purchase](/docs/billing#buy-credits) (usually $5) | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
 | **Tier 2** | Add $100 total to your Prepay balance (no waiting period) | Paid $100 + 3 days from first successful payment | $2,000 |
 | **Tier 3** | Add $1,000 total to your Prepay balance (no waiting period) | Paid $1,000 + 30 days from first successful payment | $20,000 - $100,000+ |
 
@@ -56,8 +56,9 @@ for paid services, see the [Terms of Service](/docs/terms#data-use-paid).*
 You can create a project and set up billing, or import an existing project, to
 upgrade to the Paid Tier in [Google AI Studio](https://aistudio.google.com/projects).
 Upgrading from the Free Tier to the Paid Tier means linking a billing account
-and [prepaying](/docs/billing#prepay) to add a minimum of $5 (or equivalent in other
-currencies) of credits to your account.
+and [prepaying](/docs/billing#prepay) to add credits to your account. The
+[minimum prepayment](/docs/billing#buy-credits) is usually $5 (or the equivalent
+in your local currency), though higher initial minimums may apply.
 
 > **Note:**
 >
@@ -94,9 +95,9 @@ currencies) of credits to your account.
 
 5. Next, you will either be:
 
-   * Asked to prepay a minimum of $5 to complete billing
-     setup (meaning your account is auto-assigned to the [Prepay](/docs/billing#prepay)
-     billing plan),
+   * Asked to complete an initial [Prepay purchase](/docs/billing#buy-credits)
+     (usually at least $5) to finish billing setup (meaning your account is
+     auto-assigned to the [Prepay](/docs/billing#prepay) billing plan),
 
    * Given the choice between [Prepay](/docs/billing#prepay) and [Postpay](/docs/billing#postpay)
      billing plans for your account.
@@ -234,8 +235,14 @@ You can manually purchase credits in advance of your Gemini API usage to load
 them into your Prepay account credit balance.
 
 To purchase credits, go to the [AI Studio Billing](https://aistudio.google.com/billing) page and select **Buy credits**.
-The minimum purchase is $5. The maximum amount of credits you can prepay for is
-$5,000.
+The standard minimum purchase is usually $5 (or the equivalent in your local
+currency). The billing screen shows the exact minimum for your region, payment
+method, and account. The maximum amount of credits you can prepay for is $5,000.
+
+For some accounts, Google Payments automatically requires a higher initial
+prepayment for security reasons. This amount can't be lowered or waived. The
+full payment goes into your Prepay credit balance. After that payment clears,
+later manual purchases use the standard minimum.
 
 > Note: Prepay users must [purchase Prepaid credits](/docs/billing#buy-credits) before they can
 > use any Google Cloud credits that are eligible for the Gemini API. Once you have
@@ -306,7 +313,7 @@ To switch an existing Postpay account to Prepay:
 
 2. Select **Switch to Prepay** for your billing account.
 
-3. [Purchase credits](/docs/billing#buy-credits) (minimum $5) to load your starting balance.
+3. [Purchase credits](/docs/billing#buy-credits) to load your starting balance. The minimum is usually $5, though higher initial minimums may apply.
 
 
 To prevent service interruptions after switching, configure [auto-reload](/docs/billing#auto-reload) to top up your credit balance when it runs low.
@@ -634,10 +641,12 @@ if you are required to prepay.
 
 ### How do I purchase Prepay credits, and is there a minimum amount or maximum? {#purchase-prepay .hide-from-toc}
 
-You can [purchase credits](/docs/billing#buy-credits) on the AI Studio Billing page. During
-the purchase process, the UI will provide the minimum pre-purchase amount that
-is required for your region and tier level, as well as a maximum amount that can
-be in your account at one time.
+You can [purchase credits](/docs/billing#buy-credits) on the AI Studio Billing page. The
+standard minimum is usually $5 (or the equivalent in your local currency),
+though higher initial minimums may apply. During the purchase process, the UI
+shows the exact minimum required for your region, payment method, and account
+security checks, as well as a maximum amount that can be in your account at one
+time.
 
 ### Can I configure my Prepay account to automatically purchase more credits as needed? {#configure-auto-purchase .hide-from-toc}
 

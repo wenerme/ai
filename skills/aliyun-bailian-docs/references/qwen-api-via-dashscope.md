@@ -324,13 +324,13 @@
               - 图片的 Base64 编码，格式为 `data:image/<format>;base64,<data>`
               - 本地文件：本地文件的绝对路径
 
-              适用模型：[Qwen-VL](/zh/model-studio/vision)
+              适用模型：[Qwen-VL](/zh/model-studio/vision)、[DeepSeek V4.1 Flash](/zh/model-studio/deepseek-v4-1-flash#deepseek-image-input)
 
               示例值：`{"image":"https://xxxx.jpeg"}`
 
               <strong>detail</strong> `string` （可选）
 
-              图片处理精度。自 Qwen4 起，Max、Plus 和 Flash 模型支持此参数。默认值为 `high`。
+              图片处理精度。以下默认值和像素处理规则适用于自 Qwen4 起的 Max、Plus 和 Flash 模型，默认值为 `high`。
 
               未传入 `max_pixels` 时：
 
@@ -346,6 +346,14 @@
 
               ```json
               {"image":"https://example.com/image.jpg","detail":"high"}
+              ```
+
+              **DeepSeek V4.1 Flash：**`deepseek-v4.1-flash` 和 `deepseek-v4.1-flash-1017` 支持 `auto`、`low`、`high` 和 `original`。`original` 与 `high` 使用相同的图像处理策略，与 DeepSeek 官方兼容，迁移时无需修改该参数。省略 `detail` 或使用 `auto`、`low`、`high` 的既有行为保持不变；空串、未知值或错误类型返回参数错误。其他模型仍遵循各自的取值范围、默认值和错误行为。
+
+              将 `detail` 与 `image` 放在同一个图片内容对象中，例如：
+
+              ```json
+              {"image":"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg","detail":"original"}
               ```
 
               <strong>video</strong>`array 或 string`（可选）

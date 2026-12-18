@@ -248,6 +248,8 @@ To send audio without uploading a file, pass an `input_audio` item with a base64
 { "type": "input_audio", "audio_url": "data:audio/mpeg;base64,..." }
 ```
 
+With GPT-Live, your application can [analyze a short clip of caller audio](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#analyze-caller-audio-without-waiting-for-delegation) to identify the caller’s language or check a learner’s pronunciation during a conversation.
+
 ## Analyze a long call
 
 For an hour-long call, start with four 15-minute clips. Split any clip that exceeds the [audio size limits](#formats-and-limits). Send each clip in a separate conversation. If you don't need the result of one clip to analyze the next, you can send the requests in parallel.

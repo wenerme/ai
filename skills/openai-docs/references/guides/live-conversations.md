@@ -12,7 +12,7 @@ Most procedures in this guide assume your connection has emitted `session.starte
 
 ## Configure a session
 
-Choose the model, voice, and delegation mode when you create the session. Give the model instructions for the conversation and include relevant history. GPT-Live manages context automatically as the conversation grows.
+Choose the model, voice, reply timing, and delegation mode when you create the session. Give the model instructions for the conversation and include relevant history. GPT-Live manages context automatically as the conversation grows.
 
 ### Configuration fields
 
@@ -22,43 +22,77 @@ Choose the model, voice, and delegation mode when you create the session. Give t
 | Instructions | Set `instructions` for conversation behavior, up to 16,384 tokens.                                  | Add instructions with `session.instructions.append`. |
 | History      | Set `input` to relevant prior text messages. It defaults to `[]`.                                   | Add context with append events.                      |
 | Voice        | Set `audio.output.voice` to a supported voice or authorized custom voice. The default is `marin`.   | Start a new session to change it.                    |
+| Reply timing | Set `speech_eagerness` to `low`, `medium` (default), or `high`.                                     | Start a new session to change it.                    |
 | Delegation   | Set `delegation.type` to `client` or `responses`. Omitted or `null` delegation selects client mode. | Update Responses settings within the existing mode.  |
 | Storage      | Set `store` to `true` to make the session available for forking. It defaults to `false`.            | Choose at startup.                                   |
+
+### Choose when to start a reply
+
+Set `session.speech_eagerness` at startup to control how readily GPT-Live starts a reply during a pause. To change how fast GPT-Live speaks, [prompt for a different pace](https://developers.openai.com/api/docs/guides/live-prompting.md#pace).
+
+- `"low"` gives callers more time to finish. Use it when callers pause between groups of digits in an order number.
+- `"medium"` is the default when you omit the field.
+- `"high"` encourages earlier replies. Use it for short exchanges, such as a series of yes-or-no questions.
+
+For WebRTC, include `speech_eagerness` in the `session` object you send to `POST /v1/live/sessions`. This excerpt shows the model and reply timing settings.
+
+```json
+{
+  "session": {
+    "model": "gpt-live-1.2",
+    "speech_eagerness": "high"
+  }
+}
+```
+
+For WebSocket, set the field in the first `session.start` event. For an inbound SIP call, set it in `session` when you accept the call.
+
+Read the active value from `event.session.speech_eagerness` on `session.started`. To [compare reply timing](https://developers.openai.com/api/docs/guides/live-prompting.md#patience), start a new session for each setting.
 
 ### Voice options
 
 Choose a voice when you create the session. Set `audio.output.voice` to the API name, such as `"luciernaga"` for Luciérnaga. You can use any API name in the table, including those omitted from the schema suggestions.
 
-| Voice      | API name     | Language   | Regional influence | Presentation | Source    |
-| ---------- | ------------ | ---------- | ------------------ | ------------ | --------- |
-| Pearl      | `pearl`      | English    | Australian         | Feminine     | Natural   |
-| Quartz     | `quartz`     | English    | Australian         | Feminine     | Generated |
-| Ripple     | `ripple`     | English    | Australian         | Masculine    | Natural   |
-| Halo       | `halo`       | English    | British            | Feminine     | Natural   |
-| Vesper     | `vesper`     | English    | British            | Masculine    | Natural   |
-| Willow     | `willow`     | English    | Irish              | Feminine     | Natural   |
-| Stone      | `stone`      | English    | Irish              | Masculine    | Natural   |
-| Gleam      | `gleam`      | English    | North American     | Feminine     | Natural   |
-| Meridian   | `meridian`   | English    | North American     | Masculine    | Natural   |
-| Bossa      | `bossa`      | Portuguese | Brazilian          | Feminine     | Natural   |
-| Tempo      | `tempo`      | Portuguese | Brazilian          | Masculine    | Natural   |
-| Beacon     | `beacon`     | English    | Filipino           | Masculine    | Generated |
-| Delta      | `delta`      | English    | Southern U.S.      | Feminine     | Generated |
-| Cinder     | `cinder`     | English    | Southern U.S.      | Masculine    | Generated |
-| Calandria  | `calandria`  | Spanish    | Argentine          | Feminine     | Natural   |
-| Compás     | `compas`     | Spanish    | Argentine          | Masculine    | Natural   |
-| Hornero    | `hornero`    | Spanish    | Argentine          | Masculine    | Natural   |
-| Luciérnaga | `luciernaga` | Spanish    | Mexican            | Feminine     | Natural   |
-| Destello   | `destello`   | Spanish    | Mexican            | Masculine    | Natural   |
-| Nuri       | `nuri`       | German     | —                  | Feminine     | Natural   |
-| Juni       | `juni`       | German     | —                  | Feminine     | Natural   |
-| Flitz      | `flitz`      | German     | —                  | Masculine    | Natural   |
-| Brise      | `brise`      | French     | —                  | Feminine     | Natural   |
-| Sillage    | `sillage`    | French     | —                  | Masculine    | Natural   |
-| Nira       | `nira`       | Hindi      | —                  | Feminine     | Natural   |
-| Harema     | `harema`     | Japanese   | —                  | Feminine     | Natural   |
-| Shida      | `shida`      | Japanese   | —                  | Masculine    | Natural   |
-| Noeul      | `noeul`      | Korean     | —                  | Feminine     | Natural   |
+| Voice      | API name     | Language         | Regional influence | Presentation | Source    |
+| ---------- | ------------ | ---------------- | ------------------ | ------------ | --------- |
+| Yomna      | `yomna`      | Arabic           | Egyptian           | Feminine     | Natural   |
+| Nader      | `nader`      | Arabic           | Egyptian           | Masculine    | Natural   |
+| Pearl      | `pearl`      | English          | Australian         | Feminine     | Natural   |
+| Quartz     | `quartz`     | English          | Australian         | Feminine     | Generated |
+| Ripple     | `ripple`     | English          | Australian         | Masculine    | Natural   |
+| Halo       | `halo`       | English          | British            | Feminine     | Natural   |
+| Vesper     | `vesper`     | English          | British            | Masculine    | Natural   |
+| Aabha      | `aabha`      | English          | Indian             | Feminine     | Natural   |
+| Willow     | `willow`     | English          | Irish              | Feminine     | Natural   |
+| Stone      | `stone`      | English          | Irish              | Masculine    | Natural   |
+| Gleam      | `gleam`      | English          | North American     | Feminine     | Natural   |
+| Meridian   | `meridian`   | English          | North American     | Masculine    | Natural   |
+| Bossa      | `bossa`      | Portuguese       | Brazilian          | Feminine     | Natural   |
+| Tempo      | `tempo`      | Portuguese       | Brazilian          | Masculine    | Natural   |
+| Beacon     | `beacon`     | English          | Filipino           | Masculine    | Generated |
+| Delta      | `delta`      | English          | Southern U.S.      | Feminine     | Generated |
+| Cinder     | `cinder`     | English          | Southern U.S.      | Masculine    | Generated |
+| Calandria  | `calandria`  | Spanish          | Argentine          | Feminine     | Natural   |
+| Compás     | `compas`     | Spanish          | Argentine          | Masculine    | Natural   |
+| Hornero    | `hornero`    | Spanish          | Argentine          | Masculine    | Natural   |
+| Luciérnaga | `luciernaga` | Spanish          | Mexican            | Feminine     | Natural   |
+| Destello   | `destello`   | Spanish          | Mexican            | Masculine    | Natural   |
+| Senda      | `senda`      | Spanish          | Spain              | Feminine     | Natural   |
+| Lino       | `lino`       | Spanish          | Spain              | Masculine    | Natural   |
+| Nuri       | `nuri`       | German           | Unspecified        | Feminine     | Natural   |
+| Juni       | `juni`       | German           | Unspecified        | Feminine     | Natural   |
+| Flitz      | `flitz`      | German           | Unspecified        | Masculine    | Natural   |
+| Brise      | `brise`      | French           | Unspecified        | Feminine     | Natural   |
+| Sillage    | `sillage`    | French           | Unspecified        | Masculine    | Natural   |
+| Nira       | `nira`       | Hindi            | Unspecified        | Feminine     | Natural   |
+| Harema     | `harema`     | Japanese         | Unspecified        | Feminine     | Natural   |
+| Shida      | `shida`      | Japanese         | Unspecified        | Masculine    | Natural   |
+| Noeul      | `noeul`      | Korean           | Unspecified        | Feminine     | Natural   |
+| Sandeul    | `sandeul`    | Korean           | Unspecified        | Masculine    | Natural   |
+| Bailin     | `bailin`     | Mandarin Chinese | Unspecified        | Feminine     | Natural   |
+| Tanyang    | `tanyang`    | Mandarin Chinese | Unspecified        | Masculine    | Natural   |
+| Yaz        | `yaz`        | Turkish          | Unspecified        | Feminine     | Natural   |
+| Orkun      | `orkun`      | Turkish          | Unspecified        | Masculine    | Natural   |
 
 Regional influence describes a voice’s speaking style. Test the voice with the languages and pronunciation your application needs. To create a voice from a text description or an approved recording, see [Custom voices](https://developers.openai.com/api/docs/guides/custom-voices.md).
 
@@ -72,7 +106,7 @@ For WebSocket, choose `audio.format` at startup. The same format applies to inpu
 
 Use `session.update` for changes to `session.delegation.responses` in a session already using Responses delegation. Send only the settings you want to change; omitted settings retain their values. See [Configure Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md#configure-responses-delegation) for the settings and update workflow.
 
-Choose the delegation mode and the fields `model`, `instructions`, `input`, `audio`, and `store` at startup. Use `session.update` only for the supported Responses settings described above; other configuration fields are rejected. To switch delegation modes, create a new session. At startup, `delegation: null` selects client delegation rather than restoring default Responses settings.
+Choose the delegation mode and the fields `model`, `instructions`, `input`, `audio`, `speech_eagerness`, and `store` at startup. Use `session.update` only for the supported Responses settings described above; other configuration fields are rejected. To switch delegation modes, create a new session. At startup, `delegation: null` selects client delegation rather than restoring default Responses settings.
 
 A successful update emits `session.updated` with the resulting session configuration. Match it to your outgoing `event_id` through `client_event_id`. Handle [rejected commands](#handle-rejected-commands) in the same event loop. Track backend work and spoken output through their own events.
 
@@ -213,7 +247,9 @@ If the session timeline stops, the acknowledgment can remain pending. Match ackn
 
 ### Add context during the conversation
 
-GPT-Live-1.1 uses the same context events as GPT-Live-1. For example, send a booking lookup in progress with `session.thinking.append`. Once your backend confirms the booking, use `session.commentary.append` to give the caller the result.
+When your backend starts looking up a booking, send the progress update with `session.thinking.append`. Once the backend confirms the booking, use `session.commentary.append` to give the caller the result.
+
+When a caller [stops or resumes sharing video](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#keep-the-conversation-in-sync), use `session.instructions.append` to tell GPT-Live how to distinguish earlier images from the current view.
 
 Choose an event based on how the model should use the update:
 
@@ -347,6 +383,8 @@ Use [transcript guardrails](https://developers.openai.com/api/docs/guides/voice-
 
 
 Keep transcript timing separate from audio playback. WebSocket `session.output_audio.delta` events have no timing fields or output-audio-done event; WebRTC delivers audio through its media track. See [Connections](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live) for audio handling.
+
+For details the transcript can miss, such as an intermittent rattle or how a learner pronounced a word, your application can [analyze a short clip of caller audio](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#analyze-caller-audio-without-waiting-for-delegation).
 
 
 
@@ -540,6 +578,16 @@ GPT-Live summarizes older conversation history in the background. When context u
 
 Older conversation details may be summarized or omitted. Keep important facts, confirmed actions, and current task state in your application, and provide relevant context when needed.
 
+### Keep visual context across tasks
+
+GPT-Live carries text forward when it summarizes older conversation history. The summary doesn’t preserve the video frames. If the caller might ask about something they showed earlier, keep the latest verified facts for that task in your application.
+
+**When the caller reopens a task in your app**, send the relevant facts as soon as they select it. For example, the pickup code for the Ocean location changed from 619 to 865. Send [`session.thinking.append`](#add-context-during-the-conversation) with `delegation_id` set to `null` and the following `content`.
+
+> Ocean pickup code, revision 2. 865. Replaces the previous code.
+
+The update adds context without erasing earlier frames. Even if you receive [`session.thinking.appended`](#understand-when-context-reaches-the-model), GPT-Live may have already started answering with the old code.
+
 ## Store and fork a session
 
 A fork starts a new session from a saved voice conversation. Use it to run several evaluation trials from the same reference conversation, or to let a user continue after an earlier session has ended. Each fork gets a new connection and session ID, with the source conversation and its saved configuration as its starting point.
@@ -550,7 +598,7 @@ Suppose you want to test how your agent handles a caller changing an order. Reco
 
 For each trial, restore the same test order and application state, supply the next caller input, and evaluate the new response and tool actions. You can repeat the scenario or compare supported Responses backend settings. Measure fork startup separately from response time. See the [GPT-Live evaluation guide](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for choosing scenarios and measuring results.
 
-Forks inherit the GPT-Live model, voice, and original instructions. To compare a different voice model or startup prompt, create new sessions with that configuration. The fork API uses the completed source recording, so end the reference session where you want the evaluation to begin.
+Forks inherit the GPT-Live model, voice, speech eagerness, and original instructions. A session stored before this setting was available uses `"medium"`. To compare models, voices, speech eagerness settings, or startup prompts, create new sessions for each configuration. The fork API uses the completed source recording, so end the reference session where you want the evaluation to begin.
 
 ### Continue after a session ends
 
@@ -561,7 +609,7 @@ Save application task state alongside the source session ID. Before continuing, 
 ### Prepare a session for forking
 
 1. **Enable storage when you create the source.** Set `store: true` in its session configuration. Storage defaults to `false`, must be enabled for your project, and requires a data policy that permits persistence.
-2. **Save the source session ID.** Read it from `session.started` or the WebRTC creation response, and associate it with your application’s conversation record.
+2. **Save the source session ID.** Read `session.id` from `session.started` or from the response to `POST /v1/live/sessions`. With [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect), you can also use `data.session_id` from the `live.transport.connected` webhook if your project subscribes to the event. Associate the session ID with your application's conversation record.
 3. **Finish and close the source.** Complete required backend work, then follow [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close). Keep the connection open until `session.closed` and handle any finalization error. Forking requires a completed stored recording; saving it can add time to finalization.
 4. **Start a fork on a new connection.** Use the source ID with the transport flow below, save the new session ID, and complete startup before continuing the conversation. Set the child’s `store` explicitly: `true` if you want to fork its continuation later, or `false` if you do not need to store that trial. Omitting it inherits the source setting.
 
@@ -588,6 +636,8 @@ A fork inherits the source session’s model, original instructions, and input. 
 
 - **WebSocket:** `store`, Responses delegation settings, and the new connection’s `audio.format`. Send a `session.start` event with a `session` object; use `{}` to keep inherited settings where supported.
 - **WebRTC:** `store`, Responses delegation settings, and frontend client permissions.
+
+WebSocket and WebRTC forks inherit [`include_input_audio`](https://developers.openai.com/api/docs/guides/live-delegation.md#include-the-callers-audio) from the source session. Omit this field from fork requests.
 
 For a WebSocket fork, set `audio.format` for the new connection or use the default PCM16 at 24 kHz. The source audio format and frontend data-channel permissions are not inherited. WebRTC negotiates audio format during connection setup; omit `audio.format`. WebRTC preserves frontend permission settings unless you override them.
 
@@ -965,6 +1015,8 @@ When creating a [WebRTC session](https://developers.openai.com/api/docs/guides/v
 
 The optional `session.wake_policy.vad_threshold` controls how much evidence of speech the server's voice activity detector (VAD) needs to start inference. It accepts a number from `0` to `1` and defaults to `0.5`. Higher values require stronger evidence of speech. The threshold applies at the first wake and after each pause.
 
+With [video input](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video), only microphone speech wakes the session. The first frame after wake can be the last one received during standby. For a current reading, ask the caller to keep the display in view as they speak.
+
 Keep the microphone track active while the session is on standby. The connection and session ID stay the same. The session resumes and restores conversation history while the user speaks. After standby, the first response to a short utterance may take longer.
 
 Listen on the sideband, or on the WebRTC data channel if its event settings allow these events:
@@ -1063,6 +1115,12 @@ A `session.closed` event confirms finalization even when the reason is a connect
 
 ### Recover from a failed connection
 
-An HTTP session-creation error means the session did not reach `session.started`. Handle startup errors separately from errors in a running session. If a running connection fails before `session.closed`, retain the latest observed usage and mark final usage as unconfirmed.
+When you create a WebRTC session with `POST /v1/live/sessions`, check the HTTP response for startup errors. With [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect), a successful ticket request prepares the connection. Startup can still fail when your application connects.
+
+- **Application.** Register a `message` handler when you create the data channel so you don't miss the first event. No messages arrive on the data channel until you apply the saved SDP answer with `setRemoteDescription` and the channel opens.
+
+  If OpenAI rejects startup, it tries to send a JSON message with `type` set to `"error"` before closing. Read `error.code` and `error.message`. For `invalid_model`, correct the model before retrying.
+
+- **Server.** If your [server starts the session](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#start-an-instant-connect-session-from-your-server), listen for errors and disconnects on the sideband before sending commands. If OpenAI rejects `session.start` after `session.warmed`, the error may go only to your server. Notify the application if startup fails.
 
 If a completed stored recording is available, [fork it](#store-and-fork-a-session) to continue in a new session. Otherwise, create a replacement session with relevant saved history. Before continuing, check unfinished actions with your backend, restore current task state, and update result routing so late results from the previous session cannot overwrite newer work.

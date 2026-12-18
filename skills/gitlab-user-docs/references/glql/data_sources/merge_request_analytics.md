@@ -2,6 +2,7 @@
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+- Status: Experiment
 
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/21214) in GitLab 19.3.
 - `timeToMergeQuantile` [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/501) to report seconds in GitLab 19.5.
@@ -12,6 +13,7 @@
 - `author` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/588) in GitLab 19.7.
 - `organization` scope [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/585) in GitLab 19.7.
 - `workforceUnit` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/592) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `workforce_unit_filter`. Disabled by default.
+- `authorsCount` and `mergedPerAuthorRatio` metrics [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/636) in GitLab 19.8.
 
 Analytics mode returns aggregated metrics for merge requests, with data
 typically available within 10 minutes.
@@ -181,6 +183,8 @@ Use these fields in the `query` parameter to filter your results.
 | Metric                 | Name                   | Description                              |
 | ---------------------- | ---------------------- | ---------------------------------------- |
 | Acceptance rate        | `acceptanceRate`       | Share of merge requests that were merged. |
+| Authors count          | `authorsCount`         | Number of unique authors of merge requests in any state. To count only the authors of merged merge requests, as `mergedPerAuthorRatio` does, add `state = merged`. |
+| Merged per author ratio | `mergedPerAuthorRatio` | Number of merged merge requests per author of a merged merge request. Also called the merge request rate. |
 | Throughput count       | `throughputCount`      | Number of merged merge requests.         |
 | Time to merge max      | `timeToMergeMax`       | Longest time from creation to merge, in seconds. |
 | Time to merge mean     | `timeToMergeMean`      | Average time from creation to merge, in seconds. |
@@ -206,6 +210,20 @@ information, see [analytics mode sorting](../_index.md#sorting).
   query: type = MergeRequest and project = "gitlab-org/gitlab" and merged > -30d
   dimensions: merged(weekly) as "Week"
   metrics: totalCount as "Total", throughputCount as "Throughput", timeToMergeQuantile(0.5) as "Median time to merge"
+  sort: merged desc
+  ```
+  ````
+
+- Monthly merged merge requests per author and active authors, for merge requests by human authors:
+
+  ````yaml
+  ```glql
+  title: "Monthly merge requests per author (last 90 days)"
+  display: table
+  mode: analytics
+  query: type = MergeRequest and project = "gitlab-org/gitlab" and authorHuman = true and merged > -90d
+  dimensions: merged(monthly) as "Month"
+  metrics: throughputCount as "Merged", authorsCount as "Active authors", mergedPerAuthorRatio as "Merged per author"
   sort: merged desc
   ```
   ````

@@ -692,11 +692,24 @@ Token calculation for video depends on the processing mode:
 
 | **Processing mode** | **Frames sampled** | **Tokens per second** | **Tokens for 60s video** |
 | --- | --- | --- | --- |
-| **Static** (default) | 1 FPS (all frames) | ~100 (default low resolution) / ~300 (high resolution) | ~6,000 (default) / ~18,000 (high) |
+| **Auto** | Automatic by duration (static for short videos, agentic for long videos) | Matches the resolved mode | Matches the resolved mode |
+| **Static** | 1 FPS (all frames) | ~100 (default low resolution) / ~300 (high resolution) | ~6,000 (default) / ~18,000 (high) |
 | **Agentic** | Dynamic (on demand) | Variable (up to 88% fewer) | Typically 1,500 to 3,000 |
 
 For details on setting the processing mode, see
 [Agentic video understanding](/docs/video-understanding#agentic-video-understanding).
+
+Token counting uses the GenerateContent `client.models.count_tokens` endpoint
+(which accepts `media_processing="AUTO"` or `"AGENTIC"` on `Part`; there is no
+separate `client.interactions.count_tokens` method). When you call
+`count_tokens` on a video input with `AUTO` processing, short videos return
+their full static token count, while long videos routed to agentic processing
+return `0` video tokens (matching explicit `AGENTIC` mode, where frames and
+transcripts load on demand during generation). When `media_processing` is
+omitted on a model that defaults to `AUTO`, `count_tokens` applies the same
+[supported Google GenAI SDK version allowlist](/docs/video-understanding?generate-content=true#set-processing-mode)
+as GenerateContent; older SDK versions and direct REST callers receive static
+token counts unless `media_processing="AUTO"` is set explicitly.
 
 > **Note:**
 >
@@ -1183,7 +1196,7 @@ Console.WriteLine($"Tool use tokens: {usage?.TotalToolUseTokens}");
 
 Each Gemini model has a maximum number of tokens it can handle.
 
-* **Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`):** Share a single 1M-token context window (`1,048,576` tokens) across input, thinking, and output tokens. By default, synchronous responses (`background=False`, streaming or non-streaming) are capped at `65,536` output tokens, or you can generate up to `1,048,576` tokens using [long decode](/docs/long-decode). If your input tokens plus `max_output_tokens` exceed 1,048,576 tokens, the API automatically caps the output limit to the remaining space in the context window (`1,048,576` minus your input tokens).
+* **Gemini 4 models (`gemini-helium`, `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`):** Share a single 1M-token context window (`1,048,576` tokens) across input, thinking, and output tokens. By default, synchronous responses (`background=False`, streaming or non-streaming) are capped at `65,536` output tokens, or you can generate up to `1,048,576` tokens using [long decode](/docs/long-decode). If your input tokens plus `max_output_tokens` exceed 1,048,576 tokens, the API automatically caps the output limit to the remaining space in the context window (`1,048,576` minus your input tokens).
 * **Gemini 3 and 2.5 models:** Use separate input (`1,048,576` tokens) and output (`65,536` tokens) budgets.
 
 ### Get context window size programmatically {#get-context-window}

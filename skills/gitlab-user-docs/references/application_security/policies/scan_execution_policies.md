@@ -473,7 +473,7 @@ Some scanners behave differently in a `scan` action than they do in a regular CI
   project.
 - Business logic scanning (experiment): Runs as a GitLab Duo foundational flow, not as a CI/CD job.
   - Supported only in `schedule` rules.
-  - Available on GitLab.com, and on GitLab Dedicated instances where GitLab has enabled business logic scanning.
+  - Available on GitLab.com, GitLab Self-Managed, and GitLab Dedicated.
   - Requires a license that includes business logic scanning, [GitLab Duo experiment and beta features turned on](../../gitlab_duo/turn_on_off.md#turn-on-beta-and-experimental-features),
     and [foundational flows turned on](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off)
     for the top-level group.
