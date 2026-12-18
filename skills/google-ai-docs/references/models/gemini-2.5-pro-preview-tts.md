@@ -6,6 +6,17 @@
 
 # Gemini 2.5 Pro text-to-speech
 
+> **Warning:**
+>
+>  `gemini-2.5-pro-preview-tts` shuts down on January
+> 30, 2027 at 9:00 AM PT, and requests will return errors. Migrate to
+> [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
+> (`gemini-3.8-flash-tts`) or
+> [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
+> (`gemini-3.8-flash-lite-tts`). See the
+> [deprecations schedule](/docs/deprecations#audio-preview-models) and
+> [migration guide](/docs/speech-generation#migration).
+
 Our premium engine for studio-quality speech synthesis, offering high-fidelity
 and sophisticated audio generation. Gemini 2.5 Pro TTS is best for long-form
 content, professional narrations, and complex creative workflows that require

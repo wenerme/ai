@@ -234,7 +234,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -266,7 +266,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -298,7 +298,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -338,7 +338,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -372,7 +372,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 

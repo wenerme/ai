@@ -292,33 +292,40 @@ Create an agent with one [custom tool](https://platform.claude.com/docs/en/manag
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
-      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      },
   };
   use serde_json::json;
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
-      "type": "object",
-      "properties": {
-          "branch": { "type": "string", "description": "Branch name" },
-      },
-      "required": ["branch"],
-  }))?;
-  let deploy = BetaManagedAgentsCustomToolParams::builder()
-      .name("deploy")
-      .description("Deploy a Git branch to staging")
-      .input_schema(schema)
-      .build();
-  let params = AgentCreateParams::builder()
-      .name("Release Agent")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_tool(deploy)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
-  println!("{}", agent.id);
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "branch": { "type": "string", "description": "Branch name" },
+          },
+          "required": ["branch"],
+      }))?;
+      let deploy = BetaManagedAgentsCustomToolParams::builder()
+          .name("deploy")
+          .description("Deploy a Git branch to staging")
+          .input_schema(schema)
+          .build();
+      let params = AgentCreateParams::builder()
+          .name("Release Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(deploy)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      println!("{}", agent.id);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

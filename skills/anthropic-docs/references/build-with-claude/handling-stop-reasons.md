@@ -205,10 +205,14 @@ The most common stop reason. Indicates Claude completed its response naturally.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
 
   if response.stop_reason == Some(StopReason::EndTurn) {
@@ -551,29 +555,33 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     use anthropic::types::messages::{ContentBlockParam, MessageParam, ToolUseBlockParam};
     use serde_json::json;
 
-    let tool_use = ToolUseBlockParam::builder()
-        .id("toolu_123")
-        .name("calculator")
-        .input(json!({ "operation": "add", "a": 1234, "b": 5678 }))
-        .build();
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let tool_use = ToolUseBlockParam::builder()
+            .id("toolu_123")
+            .name("calculator")
+            .input(json!({ "operation": "add", "a": 1234, "b": 5678 }))
+            .build();
 
-    // INCORRECT: Adding text immediately after tool_result
-    let messages = [
-        MessageParam::user("Calculate the sum of 1234 and 5678"),
-        MessageParam::assistant([tool_use.clone()]),
-        MessageParam::user([
-            ContentBlockParam::tool_result("toolu_123", "6912"),
-            ContentBlockParam::text("Here's the result"), // Don't add text after tool_result
-        ]),
-    ];
+        // INCORRECT: Adding text immediately after tool_result
+        let messages = [
+            MessageParam::user("Calculate the sum of 1234 and 5678"),
+            MessageParam::assistant([tool_use.clone()]),
+            MessageParam::user([
+                ContentBlockParam::tool_result("toolu_123", "6912"),
+                ContentBlockParam::text("Here's the result"), // Don't add text after tool_result
+            ]),
+        ];
 
-    // CORRECT: Send tool results directly without additional text
-    let messages = [
-        MessageParam::user("Calculate the sum of 1234 and 5678"),
-        MessageParam::assistant([tool_use]),
-        // Only the tool_result, no additional text
-        MessageParam::user([ContentBlockParam::tool_result("toolu_123", "6912")]),
-    ];
+        // CORRECT: Send tool results directly without additional text
+        let messages = [
+            MessageParam::user("Calculate the sum of 1234 and 5678"),
+            MessageParam::assistant([tool_use]),
+            // Only the tool_result, no additional text
+            MessageParam::user([ContentBlockParam::tool_result("toolu_123", "6912")]),
+        ];
+        Ok(())
+    }
     ```
   </CodeGroup>
 
@@ -775,7 +783,11 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
         client: &Client,
         messages: Vec<MessageParam>,
     ) -> anthropic::Result<Message> {
-        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages(messages)
+            .build();
         let mut response = client.messages().create(&params).await?;
 
         // Check if response is empty
@@ -951,11 +963,15 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Request with limited tokens
   let question = MessageParam::user("Explain quantum physics");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 10);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(10)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
 
   if response.stop_reason == Some(StopReason::MaxTokens) {
@@ -1126,14 +1142,41 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
     ```
 
     ```rust Rust
-    use anthropic::types::messages::{ContentBlock, StopReason};
+    // cargo add anthropic schemars --features anthropic/schemars
+    use anthropic::{
+        Client,
+        types::messages::{ContentBlock, MessageCreateParams, MessageParam, Model, StopReason, Tool},
+    };
+    use schemars::JsonSchema;
 
-    // Check if response was truncated during tool use
-    if response.stop_reason == Some(StopReason::MaxTokens)
-        && let Some(ContentBlock::ToolUse(_)) = response.content.last()
-    {
-        // Send the request with higher max_tokens
-        response = client.messages().create(params.max_tokens(4096)).await?;
+    #[derive(JsonSchema)]
+    struct GetWeather {
+        location: String,
+    }
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = Client::from_env()?;
+
+        let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+            .description("Get the current weather in a given location");
+        let question = MessageParam::user("What's the weather in San Francisco?");
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages([question])
+            .add_tool(weather_tool)
+            .build();
+        let mut response = client.messages().create(&params).await?;
+
+        // Check if response was truncated during tool use
+        if response.stop_reason == Some(StopReason::MaxTokens)
+            && let Some(ContentBlock::ToolUse(_)) = response.content.last()
+        {
+            // Send the request with higher max_tokens
+            response = client.messages().create(params.max_tokens(4096)).await?;
+        }
+        Ok(())
     }
     ```
   </CodeGroup>
@@ -1279,11 +1322,15 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Generate text until you say END");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .stop_sequences(["END", "STOP"]);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .stop_sequences(["END", "STOP"])
+      .build();
   let response = client.messages().create(params).await?;
 
   if response.stop_reason == Some(StopReason::StopSequence)
@@ -1588,33 +1635,41 @@ Claude is calling a tool that you need to run.
 
   ```rust Rust
   // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-  let client = anthropic::Client::from_env()?;
-
   #[derive(Deserialize, JsonSchema)]
   struct GetWeather {
       /// City and state
       location: String,
   }
 
-  let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location");
-
   /// Run a tool and return the result.
   fn execute_tool(name: &str, input: GetWeather) -> String {
       format!("Weather in {}: 72°F", input.location)
   }
 
-  let question = MessageParam::user("What is the weather in San Francisco?");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(weather_tool);
-  let response = client.messages().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  if response.stop_reason == Some(StopReason::ToolUse) {
-      // Extract and run the tool
-      for call in response.tool_uses() {
-          let result = execute_tool(&call.name, call.parse_input()?);
-          // Return result to Claude for final response
+      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
+
+      let question = MessageParam::user("What is the weather in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(weather_tool)
+          .build();
+      let response = client.messages().create(params).await?;
+
+      if response.stop_reason == Some(StopReason::ToolUse) {
+          // Extract and run the tool
+          for call in response.tool_uses() {
+              let result = execute_tool(&call.name, call.parse_input()?);
+              // Return result to Claude for final response
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1919,8 +1974,12 @@ If the response includes a `container`, also send its ID back so that the turn k
 
   ```rust Rust
   let question = MessageParam::user("Search for latest AI news");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebSearchTool20250305::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20250305::new())
+      .build();
   let response = client.messages().create(&params).await?;
 
   if response.stop_reason == Some(StopReason::PauseTurn) {
@@ -2077,10 +2136,14 @@ Claude declined to generate a response. Safety classifiers return this stop reas
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("[Unsafe request]");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
 
   if response.stop_reason == Some(StopReason::Refusal) {
@@ -2253,11 +2316,15 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Request with maximum tokens to get as much as possible
   let question = BetaMessageParam::user("Large input that uses most of context window...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(20_000)
+      .messages([question])
+      .build();
   let response = client.beta().messages().create(params).await?;
 
   if response.stop_reason == Some(BetaStopReason::ModelContextWindowExceeded) {
@@ -2921,8 +2988,6 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
-
   async fn handle_server_tool_conversation(
       client: &Client,
       user_query: &str,
@@ -2930,8 +2995,12 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
       max_requests: usize,
   ) -> anthropic::Result<Message> {
       let question = MessageParam::user(user_query);
-      let mut params =
-          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096).tools(tools);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .tools(tools)
+          .build();
       let mut response = client.messages().create(&params).await?;
 
       for _ in 1..max_requests {
@@ -2953,11 +3022,17 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
       Ok(response)
   }
 
-  let query = "Use the code execution tool to find the 1,000th prime number.";
-  let tools = vec![CodeExecutionTool20250825::new().into()];
-  let response = handle_server_tool_conversation(&client, query, tools, 5).await?;
-  if let Some(stop_reason) = response.stop_reason {
-      println!("{stop_reason}");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let query = "Use the code execution tool to find the 1,000th prime number.";
+      let tools = vec![CodeExecutionTool20250825::new().into()];
+      let response = handle_server_tool_conversation(&client, query, tools, 5).await?;
+      if let Some(stop_reason) = response.stop_reason {
+          println!("{stop_reason}");
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -3187,10 +3262,14 @@ It’s important to distinguish between `stop_reason` values and actual errors:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
 
   match client.messages().create(params).await {
       // Handle successful response with stop_reason
@@ -3371,10 +3450,14 @@ When using streaming, `stop_reason` is:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
 
   let mut stream = client.messages().create_stream(params).await?;
   while let Some(event) = stream.try_next().await? {
@@ -3610,8 +3693,12 @@ Neither the following loop nor the tool runner supports async tools. The loop en
       tools: Vec<Tool>,
   ) -> anthropic::Result<Message> {
       let question = MessageParam::user(user_query);
-      let mut params =
-          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).tools(tools);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .tools(tools)
+          .build();
 
       loop {
           let response = client.messages().create(&params).await?;
@@ -3879,7 +3966,11 @@ Neither the following loop nor the tool runner supports async tools. The loop en
       let mut full_response = String::new();
 
       for _ in 0..max_attempts {
-          let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 4096);
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(4096)
+              .messages(messages)
+              .build();
           let response = client.messages().create(params).await?;
           full_response += &response.text();
 
@@ -4132,7 +4223,11 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   /// without needing to calculate input token count
   async fn get_max_possible_tokens(client: &Client, prompt: &str) -> anthropic::Result<String> {
       let question = BetaMessageParam::user(prompt);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(20_000)
+          .messages([question])
+          .build();
       let response = client.beta().messages().create(params).await?;
 
       let outcome = match response.stop_reason {

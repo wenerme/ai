@@ -666,7 +666,7 @@ List sessions enrolled in a history store.
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 

@@ -517,7 +517,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.23.0")
+                implementation("com.anthropic:anthropic-java:3.24.0")
             }
 
             application {
@@ -543,7 +543,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.23.0</version>
+                  <version>3.24.0</version>
                 </dependency>
               </dependencies>
             </project>
@@ -740,11 +740,11 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             let question = MessageParam::user(
                 "What should I search for to find the latest developments in renewable energy?",
             );
-            let params = MessageCreateParams::new(
-                Model::ClaudeOpus5_5,
-                [question],
-                1000, // max_tokens
-            );
+            let params = MessageCreateParams::builder()
+                .model(Model::ClaudeOpus5_5)
+                .max_tokens(1000)
+                .messages([question])
+                .build();
             let message = client.messages().create(params).await?;
 
             println!("{}", message.text());

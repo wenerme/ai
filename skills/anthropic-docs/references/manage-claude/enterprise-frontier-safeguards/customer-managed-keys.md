@@ -16,7 +16,7 @@ In the Claude Console, you attach your key to each [workspace](https://platform.
 
 You need to be an Organization Admin to attach keys.
 
-Your organization also needs access to customer-managed keys. To get access with EFS, follow the “Get access” section of [Set up Enterprise Frontier Safeguards on Claude Platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). To get access without EFS, contact your Anthropic account team, as [Who can use CMEK](https://platform.claude.com/docs/en/manage-claude/cmek#availability) describes.
+Your organization also needs access to customer-managed keys. To get access with EFS, follow the “Get access” section of [Set up Enterprise Frontier Safeguards on Claude Platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). To get access without EFS, contact your Anthropic account team, as [Who can use CMEK](https://platform.claude.com/docs/en/manage-claude/cmek#availability) describes. You can also [apply for Enterprise Data Controls](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply).
 
 Attaching a key can turn on Access Transparency, which you can’t turn off. First, check whether it turns on for your [whole organization or one workspace](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 

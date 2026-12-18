@@ -245,9 +245,11 @@ The agent runtime accepts requests up to 4 MiB (4,194,304 bytes). Keep the combi
 
 ## Follow progress and handle outcomes
 
-Events report output and changes as the agent works. Check the turn's outcome: completion, failure, or cancellation. An idle session alone does not mean the turn succeeded.
+Events report output and changes as the agent works. Check how each turn ended. An idle session alone does not mean the turn succeeded.
 
 Look for `agent.session.turn.completed`, `agent.session.turn.failed`, or `agent.session.turn.cancelled`. Inspect the agent's output too: a completed turn does not guarantee every tool succeeded.
+
+[Set an outcome](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes.md) to have a separate evaluator check the main agent's work and request revisions automatically.
 
 If the session needs a function result or an environment connection, retrieve it and inspect `required_actions`. Your code must [handle the function call](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) or [connect the environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) so work can continue.
 

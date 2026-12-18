@@ -824,14 +824,18 @@ The following example computes one request’s cost at Claude Opus 5.5’s list 
   const CACHE_READ_PER_MTOK: f64 = 0.20;
   const OUTPUT_PER_MTOK: f64 = 20.00;
 
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let usage = client.messages().create(params).await?.usage;
 
   let cache_writes = usage.cache_creation.as_ref();
-  let writes_1h = cache_writes.map_or(0, |writes| writes.ephemeral_1h_input_tokens);
-  let writes_5m = cache_writes.map_or(0, |writes| writes.ephemeral_5m_input_tokens);
+  let writes_1h = cache_writes.map_or_default(|writes| writes.ephemeral_1h_input_tokens);
+  let writes_5m = cache_writes.map_or_default(|writes| writes.ephemeral_5m_input_tokens);
   // 1-hour cache writes bill at 2x the input price, 5-minute at 1.25x;
   // reads at the cache-read price.
   let cost = (usage.input_tokens as f64 * INPUT_PER_MTOK

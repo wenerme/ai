@@ -207,11 +207,15 @@ The current version of the tool is `bash_20250124`. For model support, beta head
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("List all Python files in the current directory.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(ToolBash20250124::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolBash20250124::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -743,6 +747,7 @@ Claude determines which command to run. Your application owns everything else: t
       ```
 
       ```rust Rust
+      // cargo add nix uuid tokio --features nix/signal,uuid/v4,tokio/full
       use std::{io, process::Stdio};
 
       use nix::{
@@ -973,18 +978,29 @@ Claude determines which command to run. Your application owns everything else: t
       ```
 
       ```rust Rust
-      let mut tool_results = Vec::new();
-      for call in response.tool_uses().filter(|call| call.name == "bash") {
-          let result = if call.input["restart"] == true {
-              bash_session.restart().await?;
-              "Bash session restarted".to_string()
-          } else {
-              let command = call.input["command"].as_str().unwrap_or_default();
-              bash_session.execute_command(command).await?
-          };
+      #[derive(Deserialize)]
+      struct BashInput {
+          command: Option<String>,
+          #[serde(default)]
+          restart: bool,
+      }
 
-          // One tool_result for each tool_use block, all returned in the next user message
-          tool_results.push(call.result(result));
+      async fn process(response: &Message, bash_session: &mut BashSession) -> anyhow::Result<()> {
+          let mut tool_results = Vec::new();
+          for call in response.tool_uses().filter(|call| call.name == "bash") {
+              let BashInput { command, restart } = call.parse_input()?;
+              let result = if restart {
+                  bash_session.restart().await?;
+                  "Bash session restarted".to_string()
+              } else {
+                  let command = command.context("missing command")?;
+                  bash_session.execute_command(&command).await?
+              };
+
+              // One tool_result for each tool_use block, all returned in the next user message
+              tool_results.push(call.result(result));
+          }
+          Ok(())
       }
       ```
     </CodeGroup>
@@ -1344,7 +1360,7 @@ Claude determines which command to run. Your application owns everything else: t
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let call = ToolUseBlockParam::builder()
           .id("toolu_01A09q90qw90lq917835lq9")
@@ -1358,8 +1374,12 @@ Claude determines which command to run. Your application owns everything else: t
           MessageParam::user([result]),
       ];
 
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-          .add_tool(ToolBash20250124::new());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_tool(ToolBash20250124::new())
+          .build();
       let response = client.messages().create(params).await?;
       println!("{:#?}", response.content);
       ```
@@ -1614,6 +1634,7 @@ Claude determines which command to run. Your application owns everything else: t
       const ALLOWED_COMMANDS: &[&str] = &[
           "ls", "cat", "echo", "pwd", "grep", "find", "wc", "head", "tail",
       ];
+
       const SHELL_OPERATORS: &[&str] = &["&&", "||", "|", ";", "&", ">", "<", ">>"];
 
       fn validate_command(command: &str) -> Result<(), String> {

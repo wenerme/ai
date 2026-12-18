@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloud
 
 # PQC in Cloudflare products
 
-Cloudflare is [targeting 2029 ↗︎](https://blog.cloudflare.com/post-quantum-roadmap/) to be fully post-quantum secure across its entire product suite.
+Cloudflare is [targeting 2027 ↗︎](https://blog.cloudflare.com/project-quantum-leap/) to be fully post-quantum secure across its entire product suite.
 
 This page shows the status of the migration. Each section below groups Cloudflare products by the underlying secure communication channel. Once a channel supports PQC, every product built on top inherits PQC support.
 
@@ -85,10 +85,10 @@ Outbound TLS 1.3 tunnel from `cloudflared` on a customer origin to Cloudflare's 
 
 | Protection | Status |
 | --- | --- |
-| Key agreement | ✅ X25519MLKEM768 |
-| Signatures | Not yet |
+| Key agreement | ✅ [X25519MLKEM768](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement) |
+| Signatures | Beta — [ML-DSA-44](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta) with [`cloudflared` 2026.12.2 ↗︎](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2) or later and [`--pq`](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum) |
 
-Reference: [PQ Cloudflare Tunnel ↗︎](https://blog.cloudflare.com/post-quantum-tunnel/), [PQC and Cloudflare One](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/).
+Reference: [PQ Cloudflare Tunnel ↗︎](https://blog.cloudflare.com/post-quantum-tunnel/), [Cloudflare Tunnel post-quantum authentication](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta), and [PQC and Cloudflare One](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/).
 
 **Products covered:** [Workers VPC](https://developers.cloudflare.com/workers-vpc/) private-network access and any [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) off-ramp that egresses via `cloudflared` (for example, [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) self-hosted applications).
 
@@ -189,5 +189,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#page","headline":"PQC in Cloudflare products","description":"Track which Cloudflare products support post-quantum key agreement and post-quantum signatures.","url":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/og.png?v=5dfc14ef9f09fdad","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#page","headline":"PQC in Cloudflare products","description":"Track which Cloudflare products support post-quantum key agreement and post-quantum signatures.","url":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/og.png?v=5dfc14ef9f09fdad","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum"]}
 ```

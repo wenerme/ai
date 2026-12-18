@@ -968,101 +968,122 @@ This sample handles one call at a time, so other calls wait while someone approv
   ```
 
   ```rust Rust
-  use anthropic::types::beta::sessions::events::{
-      BetaManagedAgentsAgentEvaluatedPermission as Permission,
-      BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
-      BetaManagedAgentsStreamSessionEvents as Event,
-      BetaManagedAgentsUserToolConfirmationResult as Confirmation,
+  use std::{collections::HashMap, env};
+
+  use anthropic::{
+      ApiErrorKind, CallError, Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsAgentEvaluatedPermission as Permission, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+          BetaManagedAgentsStreamSessionEvents as Event,
+          BetaManagedAgentsUserToolConfirmationResult as Confirmation, EventSendParams,
+      },
   };
 
-  let mut open_runs = HashMap::new(); // workflow_run_id -> run name
-  let mut phase_names = HashMap::new(); // (run ID, phase ID) -> phase name
+  fn call_tool(name: &str, _input: &serde_json::Value) -> String {
+      format!("<{name} result>")
+  }
 
-  // Open the stream first, then send the user message
-  let events = client.beta().sessions().events();
-  let mut stream = events.stream(&session_id).await?;
+  fn approved_by_user(_name: &str, _input: &serde_json::Value) -> bool {
+      false // ask your user here
+  }
 
-  let send = |event| {
-      let params = EventSendParams::builder()
-          .session_id(&session_id)
-          .events([event])
-          .build();
-      events.send(params)
-  };
-  let question = "Which contracts in /contracts have a change-of-control clause?";
-  send(BetaManagedAgentsEventParams::user_message(question)).await?;
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+      let session_id = env::var("SESSION_ID")?;
 
-  while let Some(event) = stream.try_next().await? {
-      match event {
-          Event::WorkflowRunCreated(run) => {
-              println!("Run started: {}", run.name);
-              for phase in run.phases {
-                  phase_names.insert((run.workflow_run_id.clone(), phase.id), phase.name);
+      let mut open_runs = HashMap::new(); // workflow_run_id -> run name
+      let mut phase_names = HashMap::new(); // (run ID, phase ID) -> phase name
+
+      // Open the stream first, then send the user message
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session_id).await?;
+
+      let send = |event| {
+          let params = EventSendParams::builder()
+              .session_id(&session_id)
+              .events([event])
+              .build();
+          events.send(params)
+      };
+      let question = "Which contracts in /contracts have a change-of-control clause?";
+      send(BetaManagedAgentsEventParams::user_message(question)).await?;
+
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::WorkflowRunCreated(run) => {
+                  println!("Run started: {}", run.name);
+                  for phase in run.phases {
+                      phase_names.insert((run.workflow_run_id.clone(), phase.id), phase.name);
+                  }
+                  open_runs.insert(run.workflow_run_id, run.name);
               }
-              open_runs.insert(run.workflow_run_id, run.name);
-          }
-          Event::WorkflowRunPhaseStarted(phase) => {
-              let key = (phase.workflow_run_id, phase.workflow_run_phase_id);
-              println!("  Phase: {}", phase_names.get(&key).unwrap_or(&key.1));
-          }
-          Event::WorkflowRunStatusEnded(run) => {
-              let name = open_runs
-                  .remove(&run.workflow_run_id)
-                  .unwrap_or(run.workflow_run_id);
-              println!("Run ended: {name} ({})", run.result.kind());
-          }
-          Event::AgentCustomToolUse(call) => {
-              // Answer on arrival.
-              let answered = async {
-                  let allowed = match call.evaluated_permission {
-                      Some(Permission::Allow) => true,
-                      Some(Permission::Ask) => {
-                          let approved = approved_by_user(&call.name, &call.input);
-                          let answer = if approved {
-                              Confirmation::Allow
-                          } else {
-                              Confirmation::Deny
-                          };
-                          let confirmation = BetaManagedAgentsEventParams::user_tool_confirmation(
-                              &call.id, answer,
-                          );
-                          send(confirmation).await?;
-                          approved
+              Event::WorkflowRunPhaseStarted(phase) => {
+                  let key = (phase.workflow_run_id, phase.workflow_run_phase_id);
+                  println!("  Phase: {}", phase_names.get(&key).unwrap_or(&key.1));
+              }
+              Event::WorkflowRunStatusEnded(run) => {
+                  let name = open_runs
+                      .remove(&run.workflow_run_id)
+                      .unwrap_or(run.workflow_run_id);
+                  println!("Run ended: {name} ({})", run.result.kind());
+              }
+              Event::AgentCustomToolUse(call) => {
+                  // Answer on arrival.
+                  let answered = async {
+                      let allowed = match call.evaluated_permission {
+                          Some(Permission::Allow) => true,
+                          Some(Permission::Ask) => {
+                              let approved = approved_by_user(&call.name, &call.input);
+                              let answer = if approved {
+                                  Confirmation::Allow
+                              } else {
+                                  Confirmation::Deny
+                              };
+                              let confirmation = BetaManagedAgentsEventParams::user_tool_confirmation(
+                                  &call.id, answer,
+                              );
+                              send(confirmation).await?;
+                              approved
+                          }
+                          _ => false,
+                      };
+                      // Run only allowed calls.
+                      if allowed {
+                          let output = call_tool(&call.name, &call.input);
+                          let result =
+                              BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+                          send(result).await?;
                       }
-                      _ => false,
+                      Ok::<_, CallError>(())
                   };
-                  // Run only allowed calls.
-                  if allowed {
-                      let output = call_tool(&call.name, &call.input);
-                      let result =
-                          BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
-                      send(result).await?;
+                  match answered.await {
+                      Ok(()) => {}
+                      // A late result can be refused.
+                      Err(CallError::Api(error)) if error.kind() == ApiErrorKind::BadRequest => {
+                          println!("  Answer to {} refused: {error}", call.name);
+                      }
+                      Err(error) => return Err(error.into()),
                   }
-                  Ok::<_, CallError>(())
-              };
-              match answered.await {
-                  Ok(()) => {}
-                  // A late result can be refused.
-                  Err(CallError::Api(error)) if error.kind() == ApiErrorKind::BadRequest => {
-                      println!("  Answer to {} refused: {error}", call.name);
-                  }
-                  Err(error) => return Err(error.into()),
               }
+              Event::SessionStatusIdle(idle) => match idle.stop_reason {
+                  // Done when every run has ended and the agent has finished its turn
+                  StopReason::EndTurn(_) if open_runs.is_empty() => break,
+                  // An idle with requires_action waits on your client, so keep reading.
+                  StopReason::EndTurn(_) | StopReason::RequiresAction(_) => {}
+                  // On any other stop reason, print it and stop.
+                  other => {
+                      println!("Session idle: {}", other.kind());
+                      break;
+                  }
+              },
+              Event::SessionStatusTerminated(_) => break,
+              _ => {}
           }
-          Event::SessionStatusIdle(idle) => match idle.stop_reason {
-              // Done when every run has ended and the agent has finished its turn
-              StopReason::EndTurn(_) if open_runs.is_empty() => break,
-              // An idle with requires_action waits on your client, so keep reading.
-              StopReason::EndTurn(_) | StopReason::RequiresAction(_) => {}
-              // On any other stop reason, print it and stop.
-              other => {
-                  println!("Session idle: {}", other.kind());
-                  break;
-              }
-          },
-          Event::SessionStatusTerminated(_) => break,
-          _ => {}
       }
+
+      Ok(())
   }
   ```
 </CodeGroup>

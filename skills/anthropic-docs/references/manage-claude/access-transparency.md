@@ -73,6 +73,7 @@ Before you attach a [customer-managed encryption key](https://platform.claude.co
 
 Attaching a key can turn on Access Transparency. The first case that fits your organization says where:
 
+* **Offering Enterprise Frontier Safeguards to your customers:** After [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), this case covers the organization that carries your customers’ traffic. Attaching a key doesn’t turn on Access Transparency for that whole organization. It turns on for one workspace at a time. See [When and where Access Transparency turns on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
 * **Claude Platform on AWS:** It turns on only for the workspace that you attach the key to.
 * **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your whole organization.
 * **Claude Enterprise:** It turns on for your whole organization, but it doesn’t cover content in claude.ai. See [What Access Transparency does not cover](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-does-not-cover).
@@ -245,7 +246,7 @@ For organizations that also enable CMEK, your cloud KMS audit log (CloudTrail, C
   </Accordion>
 
   <Accordion title="Can a platform that serves Claude to its own end users enable Access Transparency?">
-    Access Transparency is not available on request for platform deployments. [Attaching a customer-managed key](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) can turn it on. Contact your Anthropic account representative to discuss your use case.
+    Access Transparency is not available on request for platform deployments. [Attaching a customer-managed key](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) can turn it on. If you offer Enterprise Frontier Safeguards to your customers, see [When and where Access Transparency turns on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) instead. Contact your Anthropic account representative to discuss your use case.
   </Accordion>
 
   <Accordion title="Will I see events for access that occurred before my organization enrolled, or for its older data?">

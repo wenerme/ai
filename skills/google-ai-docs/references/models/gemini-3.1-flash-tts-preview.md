@@ -6,14 +6,15 @@
 
 # Gemini 3.1 Flash TTS (text-to-speech) preview
 
-> **Note:**
+> **Warning:**
 >
-> `gemini-3.1-flash-tts-preview` is a legacy preview model. For new and
-> production workloads, migrate to
+>  `gemini-3.1-flash-tts-preview` shuts down on
+> January 30, 2027 at 9:00 AM PT, and requests will return errors. Migrate to
 > [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
 > (`gemini-3.8-flash-tts`) or
 > [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
 > (`gemini-3.8-flash-lite-tts`). See the
+> [deprecations schedule](/docs/deprecations#gemini-3-preview-models) and
 > [migration guide](/docs/speech-generation#migration).
 
 The Gemini 3.1 Flash TTS Preview model provides powerful, low-latency speech

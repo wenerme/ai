@@ -12,7 +12,9 @@ Tokens are [priced](https://developers.openai.com/api/docs/pricing.md) at [Batch
 
 ## API usage
 
-To use Flex processing, set the `service_tier` parameter to `flex` in your API request:
+Set `service_tier` to `flex`.
+
+Some SDK versions retry before a long server delay expires. To [manage retries in your application](#resource-unavailable-errors), turn off SDK retries when you create the client. Set `max_retries` to `0` in Python or `maxRetries` to `0` in TypeScript.
 
 
   Flex processing example
@@ -161,18 +163,18 @@ curl https://api.openai.com/v1/responses \
 
 #### API request timeouts
 
-Due to slower processing speeds with Flex processing, request timeouts are more likely. Here are some considerations for handling timeouts:
-
-- **Default timeout**: The default timeout is **10 minutes** when making API requests with an official OpenAI SDK. You may need to increase this timeout for lengthy prompts or complex tasks.
-- **Configuring timeouts**: Each SDK will provide a parameter to increase this timeout. In the Python and TypeScript SDKs, this is `timeout` as shown in the code samples above.
-- **Automatic retries**: The OpenAI SDKs automatically retry requests that result in a `408 Request Timeout` error code twice before throwing an exception.
+Flex requests can take longer to complete. The Python and TypeScript SDKs use a default timeout of 10 minutes and can retry a `408 Request Timeout` twice. Use the `timeout` option shown above if your work needs more time.
 
 ## Resource unavailable errors
 
-Flex processing may sometimes lack sufficient resources to handle your requests, resulting in a `429 Resource Unavailable` error code. **You will not be charged when this occurs.**
+When Flex lacks capacity, the API returns HTTP 429 with the code `flex_unavailable`. You don't pay for that attempt. [Other 429s](https://developers.openai.com/api/docs/guides/error-codes.md) can require a billing change.
 
-Consider implementing these strategies for handling resource unavailable errors:
+Set a deadline and an attempt limit for the job. If you put it back on a queue, keep its original deadline and attempt count.
 
-- **Retry requests with exponential backoff**: Implementing exponential backoff is suitable for workloads that can tolerate delays and aims to minimize costs, as your request can eventually complete when more capacity is available. For implementation details, see [this cookbook](https://developers.openai.com/cookbook/examples/how_to_handle_rate_limits?utm_source=chatgpt.com#retrying-with-exponential-backoff).
+For each `flex_unavailable` response, decide whether and when to retry.
 
-- **Retry requests with standard processing**: When receiving a resource unavailable error, implement a retry strategy with standard processing if occasional higher costs are worth ensuring successful completion for your use case. To do so, set `service_tier` to `auto` in the retried request, or remove the `service_tier` parameter to use the default mode for the project.
+1. Stop if `x-should-retry` is `false`, the request is unsafe to repeat, the caller cancels, or you reach the attempt limit.
+2. Read the delay in milliseconds from `retry-after-ms`. If that header gives no valid delay, read `Retry-After` as seconds or an HTTP date. If neither header gives a valid delay, use [exponential backoff with jitter](https://developers.openai.com/api/docs/guides/rate-limits.md#retrying-with-exponential-backoff).
+3. Stop if the next attempt would miss the deadline. Otherwise, wait at least the full delay before retrying. For example, `Retry-After: 300` means wait at least five minutes.
+
+Retry on Flex to keep its lower price. To use [Standard pricing](https://developers.openai.com/api/docs/pricing.md), get the caller's approval, honor the same delay, and set `service_tier` to `default`. Setting it to `auto` or omitting it uses the project's configured tier.

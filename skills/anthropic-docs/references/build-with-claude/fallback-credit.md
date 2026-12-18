@@ -530,50 +530,60 @@ The following example makes a request that might be refused and redeems the cred
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
-  let messages = client.beta().messages();
-
   fn is_rejection(error: &ApiError) -> bool {
       // Transient: retry with the token within its five-minute window
       let transient = "redemption temporarily unavailable";
       error.status() == 400 && !error.message().is_some_and(|text| text.contains(transient))
   }
 
-  let question = BetaMessageParam::user("Hello, Claude");
-  let request = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
-      .add_beta(AnthropicBeta::FallbackCredit2026_07_01);
-  let mut response = messages.create(&request).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let messages = client.beta().messages();
 
-  if response.stop_reason == Some(BetaStopReason::Refusal)
-      && let Some(BetaStopDetails::Refusal(details)) = &response.stop_details
-      && let Some(token) = &details.fallback_credit_token
-  {
-      let request = request.model(Model::ClaudeOpus4_8);
-      let exact_body = request.clone().fallback_credit_token(token);
-      let mut attempt = exact_body.clone();
-      // Prefer the continuation shape unless the claim is false
-      if details.fallback_has_prefill_claim != Some(false) {
-          let mut echoed = response.clone();
-          if let Some(BetaContentBlock::Text(block)) = echoed.content.last_mut() {
-              block.text.truncate(block.text.trim_end().len());
+      let question = BetaMessageParam::user("Hello, Claude");
+      let request = MessageCreateParams::builder()
+          .model(Model::ClaudeFable5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_beta(AnthropicBeta::FallbackCredit2026_07_01)
+          .build();
+      let mut response = messages.create(&request).await?;
+
+      if response.stop_reason == Some(BetaStopReason::Refusal)
+          && let Some(BetaStopDetails::Refusal(details)) = &response.stop_details
+          && let Some(token) = &details.fallback_credit_token
+      {
+          let request = request.model(Model::ClaudeOpus4_8);
+          let exact_body = request.clone().fallback_credit_token(token);
+          let mut attempt = exact_body.clone();
+          // Prefer the continuation shape unless the claim is false
+          if details.fallback_has_prefill_claim != Some(false) {
+              let mut echoed = response.clone();
+              if let Some(BetaContentBlock::Text(block)) = echoed.content.last_mut() {
+                  block.text.truncate(block.text.trim_end().len());
+              }
+              attempt = attempt.add_message(echoed);
           }
-          attempt = attempt.add_message(echoed);
+
+          let mut result = messages.create(attempt).await;
+          if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
+              // Fall back to the unchanged body, still with the token
+              result = messages.create(exact_body).await;
+          }
+          if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
+              // The token itself was rejected: forfeit it and retry without.
+              result = messages.create(request).await;
+          }
+          response = result?;
       }
 
-      let mut result = messages.create(attempt).await;
-      if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
-          // Fall back to the unchanged body, still with the token
-          result = messages.create(exact_body).await;
+      if let Some(stop_reason) = &response.stop_reason {
+          println!("stop_reason: {stop_reason}");
       }
-      if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
-          // The token itself was rejected: forfeit it and retry without.
-          result = messages.create(request).await;
-      }
-      response = result?;
+      println!("model: {}", response.model);
+      Ok(())
   }
-
-  println!("stop_reason: {:?}", response.stop_reason);
-  println!("model: {}", response.model);
   ```
 </CodeGroup>
 

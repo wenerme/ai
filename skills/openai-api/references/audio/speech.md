@@ -27,7 +27,9 @@ Content type: `application/json`
 
 - `model: string or SpeechModel`
 
-  One of the available [TTS models](/api/docs/guides/text-to-speech): `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, or `gpt-4o-mini-tts-2025-12-15`.
+  All Speech API models are deprecated and scheduled to shut down on January 6, 2027.
+  Use `gpt-4o-mini-tts` only for existing integrations. For new integrations,
+  use `gpt-realtime-2.1-mini` on the [Realtime API](/api/docs/guides/realtime).
 
   - `string`
 
@@ -131,6 +133,19 @@ Content type: `application/octet-stream`
 
 ```http
 curl https://api.openai.com/v1/audio/speech \
+    -H 'Content-Type: application/json' \
+    -H "Authorization: Bearer $OPENAI_API_KEY" \
+    -d '{
+          "input": "input",
+          "model": "gpt-4o-mini-tts",
+          "voice": "ash"
+        }'
+```
+
+### Legacy (until January 6, 2027) — Default
+
+```http
+curl https://api.openai.com/v1/audio/speech \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -141,7 +156,7 @@ curl https://api.openai.com/v1/audio/speech \
   --output speech.mp3
 ```
 
-### SSE Stream Format
+### Legacy (until January 6, 2027) — SSE Stream Format
 
 ```http
 curl https://api.openai.com/v1/audio/speech \

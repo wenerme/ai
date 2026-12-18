@@ -180,7 +180,7 @@ A successful response returns the message ID and recipient outcome lists for del
 
 For more details, refer to the [REST API reference](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/).
 
-Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** permission, and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
+Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** [permission](https://developers.cloudflare.com/fundamentals/api/reference/permissions/#account-permissions), and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
 
 ```sh
 cat > mail.txt <<EOF

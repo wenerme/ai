@@ -293,24 +293,35 @@ The advisor is a weaker fit for single-turn Q\&A (nothing to plan), pure pass-th
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user(
-      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
-  );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
-      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
-  let response = client.beta().messages().create(params).await?;
-  println!("{response:#?}");
+      let question = BetaMessageParam::user(
+          "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeSonnet5)
+          .max_tokens(16000)
+          .messages([question])
+          .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -773,32 +784,43 @@ Pass the full assistant content, including `advisor_tool_result` blocks, back to
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user(
-      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
-  );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
-      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
-  let response = client.beta().messages().create(&params).await?;
+      let question = BetaMessageParam::user(
+          "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeSonnet5)
+          .max_tokens(16000)
+          .messages([question])
+          .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .build();
+      let response = client.beta().messages().create(&params).await?;
 
-  let params = params
-      // Append the full response content, including any advisor_tool_result blocks
-      .add_message(response)
-      // Continue the conversation
-      .add_message(BetaMessageParam::user(
-          "Now add a max-in-flight limit of 10.",
-      ));
-  let response = client.beta().messages().create(params).await?;
+      let params = params
+          // Append the full response content, including any advisor_tool_result blocks
+          .add_message(response)
+          // Continue the conversation
+          .add_message(BetaMessageParam::user(
+              "Now add a max-in-flight limit of 10.",
+          ));
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1329,23 +1351,20 @@ With the default `NUDGE_TURN` of 2, the reminder typically arrives after the mod
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaAdvisorTool20260301, BetaContentBlock, BetaMessage, BetaMessageParam,
-              BetaServerToolUseBlockName, BetaStopReason, BetaToolResultBlockParam,
-              MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaAdvisorTool20260301, BetaContentBlock, BetaMessage, BetaMessageParam,
+                  BetaServerToolUseBlockName, BetaStopReason, BetaToolResultBlockParam,
+                  MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
-
-  const NUDGE_TURN: u32 = 2; // inject before this assistant turn if no advisor call yet
-  const NUDGE_TEXT: &str = "You have not consulted the advisor yet. If the task has a \
-      non-obvious design decision or a failure mode you haven't ruled out, call advisor \
-      now before committing to an approach.";
-  const MAX_TURNS: u32 = 10; // agent loop cap
 
   // Replace with your tool dispatch. Returns one tool_result block for each tool_use block.
   fn run_your_tools(response: &BetaMessage) -> Vec<BetaToolResultBlockParam> {
@@ -1355,44 +1374,58 @@ With the default `NUDGE_TURN` of 2, the reminder typically arrives after the mod
           .collect()
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      const NUDGE_TURN: u32 = 2; // inject before this assistant turn if no advisor call yet
+      const NUDGE_TEXT: &str = "You have not consulted the advisor yet. If the task has a \
+          non-obvious design decision or a failure mode you haven't ruled out, call advisor \
+          now before committing to an approach.";
+      const MAX_TURNS: u32 = 10; // agent loop cap
 
-  let task =
-      BetaMessageParam::user("Build a concurrent worker pool in Go with graceful shutdown.");
-  let mut params = MessageCreateParams::new(Model::ClaudeHaiku5_5, [task], 4096)
-      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
-      // ... your other tools
-      .add_beta(AnthropicBeta::AdvisorTool2026_03_01);
-  let mut advisor_called = false;
+      let client = Client::from_env()?;
 
-  for turn in 1..=MAX_TURNS {
-      let response = client.beta().messages().create(&params).await?;
-      params = params.add_message(response.clone());
-      for block in &response.content {
-          if let BetaContentBlock::ServerToolUse(call) = block
-              && call.name == BetaServerToolUseBlockName::Advisor
-          {
-              advisor_called = true;
+      let task =
+          BetaMessageParam::user("Build a concurrent worker pool in Go with graceful shutdown.");
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeHaiku5_5)
+          .max_tokens(4096)
+          .messages([task])
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          // ... your other tools
+          .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+          .build();
+      let mut advisor_called = false;
+
+      for turn in 1..=MAX_TURNS {
+          let response = client.beta().messages().create(&params).await?;
+          params = params.add_message(response.clone());
+          advisor_called |= response.content.iter().any(|block| {
+              matches!(
+                  block,
+                  BetaContentBlock::ServerToolUse(call)
+                      if call.name == BetaServerToolUseBlockName::Advisor
+              )
+          });
+
+          match response.stop_reason {
+              Some(BetaStopReason::ToolUse) => {}
+              // Server tool pending; re-send to let the API complete it
+              Some(BetaStopReason::PauseTurn) => continue,
+              // end_turn, or a stop such as max_tokens that needs handling
+              // (explained after this example)
+              _ => break,
+          }
+
+          let results = run_your_tools(&response);
+          if !results.is_empty() {
+              params = params.add_message(BetaMessageParam::user(results));
+          }
+          // Skip this if your system prompt already tells the model to call sparingly.
+          if turn == NUDGE_TURN - 1 && !advisor_called {
+              params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
           }
       }
-
-      match response.stop_reason {
-          Some(BetaStopReason::ToolUse) => {}
-          // Server tool pending; re-send to let the API complete it
-          Some(BetaStopReason::PauseTurn) => continue,
-          // end_turn, or a stop such as max_tokens that needs handling
-          // (explained after this example)
-          _ => break,
-      }
-
-      let results = run_your_tools(&response);
-      if !results.is_empty() {
-          params = params.add_message(BetaMessageParam::user(results));
-      }
-      // Skip this if your system prompt already tells the model to call sparingly.
-      if turn == NUDGE_TURN - 1 && !advisor_called {
-          params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
-      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1569,9 +1602,13 @@ Set `caching` on the tool definition to enable prompt caching for the advisor’
       messages::Model,
   };
 
-  let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
-      .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
-  let tools = [advisor];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
+          .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
+      let tools = [advisor];
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1754,9 +1791,7 @@ The advisor tool composes with other server-side and client-side tools. Add them
   ```rust Rust
   // cargo add anthropic schemars --features anthropic/schemars
   use anthropic::types::{
-      beta::messages::{
-          BetaAdvisorTool20260301, BetaTool, BetaToolUnion, BetaWebSearchTool20250305,
-      },
+      beta::messages::{BetaAdvisorTool20260301, BetaTool, BetaToolUnion, BetaWebSearchTool20250305},
       messages::Model,
   };
   use schemars::JsonSchema;
@@ -1766,13 +1801,17 @@ The advisor tool composes with other server-side and client-side tools. Add them
       command: Option<String>,
   }
 
-  let run_bash = BetaTool::for_type::<RunBash>("run_bash").description("Run a bash command");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let run_bash = BetaTool::for_type::<RunBash>("run_bash").description("Run a bash command");
 
-  let tools: Vec<BetaToolUnion> = vec![
-      BetaWebSearchTool20250305::new().max_uses(5).into(),
-      BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
-      run_bash.into(),
-  ];
+      let tools: Vec<BetaToolUnion> = vec![
+          BetaWebSearchTool20250305::new().max_uses(5).into(),
+          BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
+          run_bash.into(),
+      ];
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1971,7 +2010,11 @@ Set `max_tokens` on the tool definition to cap the advisor’s total output (thi
   ```rust Rust
   use anthropic::types::{beta::messages::BetaAdvisorTool20260301, messages::Model};
 
-  let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
+      Ok(())
+  }
   ```
 </CodeGroup>
 

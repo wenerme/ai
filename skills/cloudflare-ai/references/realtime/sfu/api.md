@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Use the Realtime SFU HTTPS API from your backend to manage sessions, tracks, DataChannels, and WebSocket media adapters.
+description: Use the Realtime SFU HTTPS API from your backend to manage sessions, tracks, DataChannels, WebSocket media adapters, and SIP calls.
 title: Connection API
 image: https://developers.cloudflare.com/realtime/sfu/api/og.png?v=e297f2705ac92808
 ---
@@ -33,7 +33,41 @@ To implement a connection, follow the [browser and backend recipes](https://deve
 
 ## Create an application
 
-Create an SFU app in the dashboard or through the [Cloudflare account API](https://developers.cloudflare.com/api/resources/calls/subresources/sfu/methods/create/). App creation uses your Cloudflare account authorization. The Connection API uses the resulting SFU App ID and App Secret.
+App creation uses your Cloudflare account authorization. The Connection API uses the resulting SFU App ID and App Secret.
+
+Run the [Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/) in a private terminal:
+
+npmyarnpnpm
+
+```
+npx cf realtime sfu apps create --name my-app
+```
+
+```
+yarn cf realtime sfu apps create --name my-app
+```
+
+```
+pnpm cf realtime sfu apps create --name my-app
+```
+
+The output includes the App ID as `uid` and the App Secret as `secret`.
+
+Use a Cloudflare API token with **Realtime** or **Realtime Admin** permission to [create an SFU app](https://developers.cloudflare.com/api/realtime/sfu/apps/methods/create/). Send `POST /accounts/{account_id}/realtime/sfu_apps` to the Cloudflare account API with this body:
+
+```json
+{
+	"name": "my-app"
+}
+```
+
+Read the App ID from `result.uid` and the App Secret from `result.secret`.
+
+In the Cloudflare dashboard, select your account and go to **Realtime** > **Serverless SFU**. Create an app and save the **App ID** and **App Secret**.
+
+[Go to **Serverless SFU** ↗](https://dash.cloudflare.com/?to=/:account/realtime/sfu)
+
+Save the App Secret when you create the app. Keep it on your backend, never in browser code.
 
 The [quickstart](https://developers.cloudflare.com/realtime/sfu/get-started/) shows this setup with a Worker backend.
 
@@ -120,6 +154,10 @@ Create adapters to ingest external audio or stream existing audio/video publicat
 
 The [WebSocket adapter reference](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/) covers formats, request limits, partial success, reconnect, and close behavior.
 
+## SIP operations
+
+Use the [SIP API](https://developers.cloudflare.com/realtime/sfu/features/sip/api/) to manage dial-in addresses at `/apps/{appId}/sip/configs` and control calls at `/apps/{appId}/sip/calls/{callId}`. The `callId` comes from a [signed webhook](https://developers.cloudflare.com/realtime/sfu/features/sip/webhooks/), not from a WebRTC session. To connect the caller to an existing publication, follow [Receive a call](https://developers.cloudflare.com/realtime/sfu/features/sip/receive-a-call/).
+
 ## Batch resource operations
 
 Track and DataChannel create, update, and close operations accept multiple entries in their `tracks` or `dataChannels` array. For example, publish camera and microphone tracks together, or request several publications in one receiving-session call. Each batch targets the session in the request URL.
@@ -149,5 +187,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/api/#page","headline":"Connection API","description":"Use the Realtime SFU HTTPS API from your backend to manage sessions, tracks, DataChannels, and WebSocket media adapters.","url":"https://developers.cloudflare.com/realtime/sfu/api/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/api/og.png?v=e297f2705ac92808","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/api/#page","headline":"Connection API","description":"Use the Realtime SFU HTTPS API from your backend to manage sessions, tracks, DataChannels, WebSocket media adapters, and SIP calls.","url":"https://developers.cloudflare.com/realtime/sfu/api/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/api/og.png?v=e297f2705ac92808","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

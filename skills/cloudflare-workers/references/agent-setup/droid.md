@@ -166,11 +166,11 @@ For a full overview of how these docs are structured for agents, refer to the <a
 ## Example prompts
 
 ```txt
-Set up custom domains with automatic SSL for my SaaS customers using SSL for SaaS.
+Use Workers for Platforms to let my customers deploy their own code in isolated environments.
 ```
 
 ```txt
-Add a cron trigger to my Worker that processes a job queue every hour.
+Set up rate limiting and WAF rules to block abuse on my public API.
 ```
 
 ```txt
@@ -178,11 +178,11 @@ Configure caching rules and cache TTLs to reduce origin load for my e-commerce s
 ```
 
 ```txt
-Build an image upload and transformation service using R2 and Cloudflare Images.
+Add bot protection and rate limiting to my login and checkout endpoints.
 ```
 
 ```txt
-Create a RAG pipeline using Vectorize and Workers AI to answer questions over my documentation.
+Add a cron trigger to my Worker that processes a job queue every hour.
 ```
 
 ## Tips

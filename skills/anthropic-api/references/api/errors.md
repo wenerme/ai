@@ -518,10 +518,14 @@ The Python, TypeScript, and Rust SDKs expose the request ID on top-level respons
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("Request ID: {}", message.request_id().unwrap_or_default());
   ```
@@ -699,10 +703,14 @@ If you don’t need to process events incrementally, the SDK can consume the str
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Write a detailed analysis...");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 128_000);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(128_000)
+      .messages([question])
+      .build();
   let stream = client.messages().create_stream(params).accumulate().await?;
   let message = stream.final_message().await?;
 

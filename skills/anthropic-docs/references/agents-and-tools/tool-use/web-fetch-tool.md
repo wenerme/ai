@@ -267,13 +267,17 @@ To enable dynamic filtering, use `web_fetch_20260209` or any later version. The 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Fetch the content at https://example.com/research-paper and extract the key findings.",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebFetchTool20260318::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebFetchTool20260318::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -454,11 +458,15 @@ Provide the web fetch tool in your API request:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Please analyze the content at https://example.com/article");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebFetchTool20250910::new().max_uses(5));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebFetchTool20250910::new().max_uses(5))
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -997,7 +1005,7 @@ When both the web search and web fetch tools are enabled, and the user names a s
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let web_search = WebSearchTool20250305::new().max_uses(3);
   let web_fetch = WebFetchTool20250910::new()
@@ -1007,9 +1015,13 @@ When both the web search and web fetch tools are enabled, and the user names a s
   let question = MessageParam::user(
       "Find recent articles about quantum computing and analyze the most relevant one in detail",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
       .add_tool(web_search)
-      .add_tool(web_fetch);
+      .add_tool(web_fetch)
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

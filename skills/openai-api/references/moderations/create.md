@@ -62,24 +62,18 @@ Content type: `application/json`
 
 - `model: optional string or ModerationModel (default: "omni-moderation-latest")`
 
-  The content moderation model you would like to use. Learn more in
-  [the moderation guide](/api/docs/guides/moderation), and learn about
-  available models [here](/api/docs/guides/moderation).
+  Use `omni-moderation-latest` for [text and image moderation](/api/docs/guides/moderation).
   Approved organizations can use `omni-moderation-csam-latest` with a single `image_url` input.
 
   - `string`
 
-  - `ModerationModel = "omni-moderation-latest" or "omni-moderation-2024-09-26" or "omni-moderation-csam-latest" or 2 more`
+  - `ModerationModel = "omni-moderation-latest" or "omni-moderation-2024-09-26" or "omni-moderation-csam-latest"`
 
     - `"omni-moderation-latest"`
 
     - `"omni-moderation-2024-09-26"`
 
     - `"omni-moderation-csam-latest"`
-
-    - `"text-moderation-latest"`
-
-    - `"text-moderation-stable"`
 
 ### Returns
 
@@ -365,7 +359,7 @@ curl https://api.openai.com/v1/moderations \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
           "input": "...text to classify goes here...",
-          "model": "omni-moderation-2024-09-26"
+          "model": "omni-moderation-latest"
         }'
 ```
 

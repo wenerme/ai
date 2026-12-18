@@ -210,11 +210,15 @@ To use the browser use tool, add one entry of type `browser_toolset_20260801`, w
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Open example.com/docs and tell me how to get started.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
-      .add_tool(BrowserToolset20260801::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(2048)
+      .messages([question])
+      .add_tool(BrowserToolset20260801::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

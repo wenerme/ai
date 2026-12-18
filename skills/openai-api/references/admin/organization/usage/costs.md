@@ -132,7 +132,7 @@ Get costs details for the organization.
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 10 more }`
+  - `results: array of object { amount, line_item, object, 11 more }`
 
     - `amount: object { currency, value }`
 
@@ -163,6 +163,14 @@ Get costs details for the organization.
       - `"8h"`
 
       - `"unlabeled"`
+
+    - `list_amount: optional object { currency, value }  or null`
+
+      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null when the full list cost is unavailable.
+
+      - `currency: string`
+
+      - `value: number`
 
     - `model: optional string or null`
 

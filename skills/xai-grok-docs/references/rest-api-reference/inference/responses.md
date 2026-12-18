@@ -266,7 +266,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key=os.environ["XAI_API_KEY"],
-    base_url="https://api.x.ai/v1",
+    base_url="https://api.grok.com/v1",
 )
 
 response = client.responses.create(
@@ -278,7 +278,7 @@ print(response.model_dump_json(indent=2))
 ```
 
 ```bash
-curl -s https://api.x.ai/v1/responses \
+curl -s https://api.grok.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -d '{
@@ -292,7 +292,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: process.env.XAI_API_KEY,
-  baseURL: "https://api.x.ai/v1",
+  baseURL: "https://api.grok.com/v1",
 });
 
 const response = await client.responses.create({
@@ -664,7 +664,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key=os.environ["XAI_API_KEY"],
-    base_url="https://api.x.ai/v1",
+    base_url="https://api.grok.com/v1",
 )
 
 compacted = client.responses.compact(
@@ -696,7 +696,7 @@ print(compacted.model_dump_json(indent=2))
 ```
 
 ```bash
-curl -s https://api.x.ai/v1/responses/compact \
+curl -s https://api.grok.com/v1/responses/compact \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -d '{
@@ -716,7 +716,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: process.env.XAI_API_KEY,
-  baseURL: "https://api.x.ai/v1",
+  baseURL: "https://api.grok.com/v1",
 });
 
 const compacted = await client.responses.compact({

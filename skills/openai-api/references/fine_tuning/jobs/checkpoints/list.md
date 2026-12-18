@@ -2,7 +2,9 @@
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}/checkpoints`
 
-This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+This operation shut down for self-serve fine-tuning on December 15, 2026.
+Existing fine-tuned models can serve requests until their base model shuts down.
+See the [fine-tuning deprecation notice](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 List checkpoints for a fine-tuning job.
 
@@ -81,47 +83,3 @@ List checkpoints for a fine-tuning job.
 - `first_id: optional string or null`
 
 - `last_id: optional string or null`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/checkpoints \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "object": "fine_tuning.job.checkpoint",
-      "id": "ftckpt_zc4Q7MP6XxulcVzj4MZdwsAB",
-      "created_at": 1721764867,
-      "fine_tuned_model_checkpoint": "ft:gpt-4.1-mini-2025-04-14:my-org:custom-suffix:96olL566:ckpt-step-2000",
-      "metrics": {
-        "full_valid_loss": 0.134,
-        "full_valid_mean_token_accuracy": 0.874
-      },
-      "fine_tuning_job_id": "ftjob-abc123",
-      "step_number": 2000
-    },
-    {
-      "object": "fine_tuning.job.checkpoint",
-      "id": "ftckpt_enQCFmOTGj3syEpYVhBRLTSy",
-      "created_at": 1721764800,
-      "fine_tuned_model_checkpoint": "ft:gpt-4.1-mini-2025-04-14:my-org:custom-suffix:7q8mpxmy:ckpt-step-1000",
-      "metrics": {
-        "full_valid_loss": 0.167,
-        "full_valid_mean_token_accuracy": 0.781
-      },
-      "fine_tuning_job_id": "ftjob-abc123",
-      "step_number": 1000
-    }
-  ],
-  "first_id": "ftckpt_zc4Q7MP6XxulcVzj4MZdwsAB",
-  "last_id": "ftckpt_enQCFmOTGj3syEpYVhBRLTSy",
-  "has_more": true
-}
-```

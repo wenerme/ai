@@ -4,7 +4,7 @@
 
 Get an evaluation by ID.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -377,59 +377,3 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
     - `pass_threshold: optional number`
 
       The threshold for the score.
-
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "eval",
-  "id": "eval_67abd54d9b0081909a86353f6fb9317a",
-  "data_source_config": {
-    "type": "custom",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "item": {
-          "type": "object",
-          "properties": {
-            "input": {
-              "type": "string"
-            },
-            "ground_truth": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "input",
-            "ground_truth"
-          ]
-        }
-      },
-      "required": [
-        "item"
-      ]
-    }
-  },
-  "testing_criteria": [
-    {
-      "name": "String check",
-      "id": "String check-2eaf2d8d-d649-4335-8148-9535a7ca73c2",
-      "type": "string_check",
-      "input": "{{item.input}}",
-      "reference": "{{item.ground_truth}}",
-      "operation": "eq"
-    }
-  ],
-  "name": "External Data Eval",
-  "created_at": 1739314509,
-  "metadata": {}
-}
-```

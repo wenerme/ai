@@ -1,7 +1,7 @@
 ---
 title: "torch.Tensor в ComfyUI: формы и операции"
 description: "Работа с torch.Tensor в пользовательском узле ComfyUI: формы тензоров, squeeze и unsqueeze, нотация, поэлементные операции и истинность."
-translationSourceHash: 1356e126
+translationSourceHash: cbe17528
 translationFrom: custom-nodes/backend/tensors.mdx
 ---
 
@@ -51,7 +51,7 @@ torch.Size([1, 2])
 
 ### Поэлементные операции
 
-Многие бинарные операции над `torch.Tensor` (включая '+', '-', '*', '/' и '==') применяются поэлементно (независимо к каждому элементу). Операнды должны быть _либо_ двумя тензорами одинаковой формы, _либо_ тензором и скаляром. Например:
+Многие бинарные операции над `torch.Tensor` (включая '+', '-', '*', '/' и '==') применяются поэлементно (независимо к каждому элементу). Операнды должны быть _либо_ двумя тензорами с формами, совместимыми для широковещания (broadcasting), _либо_ тензором и скаляром. Например:
 
 ```python
 >>> import torch
@@ -85,7 +85,7 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 RuntimeError: Boolean value of Tensor with more than one value is ambiguous
 >>> a.all()
-tensor(False)
+tensor(True)
 >>> a.any()
 tensor(True)
 ```

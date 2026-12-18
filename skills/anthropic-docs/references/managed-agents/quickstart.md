@@ -214,7 +214,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.23.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
         ```
       </Tab>
 
@@ -223,7 +223,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.23.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -580,24 +580,27 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
 
       <CodeGroupItem>
         ```rust Rust
-        use anthropic::types::beta::{
-            agents::{
-                AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
-                BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
-            },
-            environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
-            sessions::{
-                SessionCreateParams,
-                events::{
-                    BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
-                    BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+        use anthropic::{
+            Client,
+            types::beta::{
+                agents::{
+                    AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+                    BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+                },
+                environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+                sessions::{
+                    SessionCreateParams,
+                    events::{
+                        BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                        BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+                    },
                 },
             },
         };
 
         #[tokio::main]
         async fn main() -> anthropic::Result<()> {
-            let client = anthropic::Client::from_env()?;
+            let client = Client::from_env()?;
 
             let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
                 .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))

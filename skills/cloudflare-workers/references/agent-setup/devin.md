@@ -162,23 +162,23 @@ For a full overview of how these docs are structured for agents, refer to the <a
 ## Example prompts
 
 ```txt
-Build an image upload and transformation service using R2 and Cloudflare Images.
+Check my Workers deployment logs for errors and suggest fixes.
 ```
 
 ```txt
-Set up custom domains with automatic SSL for my SaaS customers using SSL for SaaS.
+Set up WAF rules to block SQL injection and XSS attacks on my application.
 ```
 
 ```txt
-Deploy a globally distributed REST API on Workers with automatic scaling and zero cold starts.
+Add bot protection and rate limiting to my login and checkout endpoints.
+```
+
+```txt
+Configure caching rules and cache TTLs to reduce origin load for my e-commerce store.
 ```
 
 ```txt
 Create a Logpush job to stream Workers analytics to my data warehouse.
-```
-
-```txt
-Use Workers for Platforms to let my customers deploy their own code in isolated environments.
 ```
 
 ## Tips

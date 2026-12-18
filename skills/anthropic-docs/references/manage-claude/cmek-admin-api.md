@@ -176,20 +176,28 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
           ```rust Rust
           // cargo add anthropic --features admin
-          use anthropic::types::organization::external_keys::{
-              AwsExternalKeyConfig, ExternalKeyCreateParams,
+          use anthropic::{
+              Client,
+              types::organization::external_keys::{AwsExternalKeyConfig, ExternalKeyCreateParams},
           };
 
-          let client = anthropic::Client::from_env()?;
+          #[tokio::main]
+          async fn main() -> anthropic::Result<()> {
+              let client = Client::from_env()?;
 
-          let config = AwsExternalKeyConfig::new("<key-arn-from-create-key-step>");
-          let params = ExternalKeyCreateParams::new(config)
-              .display_name("<friendly-name>")
-              .geo("us");
-          let external_key = client.organization().external_keys().create(params).await?;
+              let config = AwsExternalKeyConfig::new("<key-arn-from-create-key-step>");
+              let params = ExternalKeyCreateParams::new(config)
+                  .display_name("<friendly-name>")
+                  .geo("us");
+              let external_key = client.organization().external_keys().create(params).await?;
 
-          println!("id: {}", external_key.id);
-          println!("display_name: {:?}", external_key.display_name);
+              println!("id: {}", external_key.id);
+              println!(
+                  "display_name: {}",
+                  external_key.display_name.as_deref().unwrap_or("none")
+              );
+              Ok(())
+          }
           ```
         </CodeGroup>
       </Tab>
@@ -350,23 +358,31 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
           ```rust Rust
           // cargo add anthropic --features admin
-          use anthropic::types::organization::external_keys::{
-              ExternalKeyCreateParams, GcpExternalKeyConfig,
+          use anthropic::{
+              Client,
+              types::organization::external_keys::{ExternalKeyCreateParams, GcpExternalKeyConfig},
           };
 
-          let client = anthropic::Client::from_env()?;
+          #[tokio::main]
+          async fn main() -> anthropic::Result<()> {
+              let client = Client::from_env()?;
 
-          let config = GcpExternalKeyConfig::new(
-              "projects/<your-project-id>/locations/<region>\
-               /keyRings/<your-keyring-name>/cryptoKeys/<your-key-name>",
-          );
-          let params = ExternalKeyCreateParams::new(config)
-              .display_name("<friendly-name>")
-              .geo("us");
-          let external_key = client.organization().external_keys().create(params).await?;
+              let config = GcpExternalKeyConfig::new(
+                  "projects/<your-project-id>/locations/<region>\
+                   /keyRings/<your-keyring-name>/cryptoKeys/<your-key-name>",
+              );
+              let params = ExternalKeyCreateParams::new(config)
+                  .display_name("<friendly-name>")
+                  .geo("us");
+              let external_key = client.organization().external_keys().create(params).await?;
 
-          println!("id: {}", external_key.id);
-          println!("display_name: {:?}", external_key.display_name);
+              println!("id: {}", external_key.id);
+              println!(
+                  "display_name: {}",
+                  external_key.display_name.as_deref().unwrap_or("none")
+              );
+              Ok(())
+          }
           ```
         </CodeGroup>
       </Tab>
@@ -552,24 +568,32 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
           ```rust Rust
           // cargo add anthropic --features admin
-          use anthropic::types::organization::external_keys::{
-              AzureExternalKeyConfigParam, ExternalKeyCreateParams,
+          use anthropic::{
+              Client,
+              types::organization::external_keys::{AzureExternalKeyConfigParam, ExternalKeyCreateParams},
           };
 
-          let client = anthropic::Client::from_env()?;
+          #[tokio::main]
+          async fn main() -> anthropic::Result<()> {
+              let client = Client::from_env()?;
 
-          let config = AzureExternalKeyConfigParam::builder()
-              .vault_uri("https://<your-vault-name>.vault.azure.net/")
-              .key_name("<your-key-name>")
-              .tenant_id("<your-tenant-id>")
-              .build();
-          let params = ExternalKeyCreateParams::new(config)
-              .display_name("<friendly-name>")
-              .geo("us");
-          let external_key = client.organization().external_keys().create(params).await?;
+              let config = AzureExternalKeyConfigParam::builder()
+                  .vault_uri("https://<your-vault-name>.vault.azure.net/")
+                  .key_name("<your-key-name>")
+                  .tenant_id("<your-tenant-id>")
+                  .build();
+              let params = ExternalKeyCreateParams::new(config)
+                  .display_name("<friendly-name>")
+                  .geo("us");
+              let external_key = client.organization().external_keys().create(params).await?;
 
-          println!("id: {}", external_key.id);
-          println!("display_name: {:?}", external_key.display_name);
+              println!("id: {}", external_key.id);
+              println!(
+                  "display_name: {}",
+                  external_key.display_name.as_deref().unwrap_or("none")
+              );
+              Ok(())
+          }
           ```
         </CodeGroup>
       </Tab>
@@ -670,13 +694,13 @@ Creating an external key is what **Add key** does in the Claude Console, and val
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let external_keys = client.organization().external_keys();
       let validation = external_keys.validate("ekey_<id>").await?;
 
       println!("status: {}", validation.status);
-      println!("error: {:?}", validation.error);
+      println!("error: {}", validation.error.as_deref().unwrap_or("none"));
       ```
     </CodeGroup>
 
@@ -807,13 +831,16 @@ Creating an external key is what **Add key** does in the Claude Console, and val
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkspaceUpdateParams::new("<workspace-id>").external_key_id("ekey_<id>");
       let workspace = client.organization().workspaces().update(params).await?;
 
       println!("id: {}", workspace.id);
-      println!("external_key_id: {:?}", workspace.external_key_id);
+      println!(
+          "external_key_id: {}",
+          workspace.external_key_id.as_deref().unwrap_or("none")
+      );
       ```
     </CodeGroup>
 

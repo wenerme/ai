@@ -430,10 +430,11 @@ Send the `anthropic-beta: webhooks-2026-10-07` header with every request. The SD
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let webhooks = client.beta().organization().webhooks();
-  let mut endpoints = webhooks.list(WebhookListParams::new()).auto_pager();
+  let params = WebhookListParams::new();
+  let mut endpoints = webhooks.list(params).auto_pager();
 
   while let Some(endpoint) = endpoints.try_next().await? {
       println!("{}: {} ({})", endpoint.id, endpoint.url, endpoint.state);
@@ -596,24 +597,29 @@ This example creates an endpoint for the two user profile events, which Anthropi
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::webhooks::{
-      WebhookCreateEnabledEvent, WebhookCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::webhooks::{WebhookCreateEnabledEvent, WebhookCreateParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = WebhookCreateParams::builder()
-      .url("https://example.com/anthropic-webhooks")
-      .name("Enforcement actions")
-      .enabled_events([
-          WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
-          WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved,
-      ])
-      .build();
-  let webhooks = client.beta().organization().webhooks();
-  let endpoint = webhooks.create(params).await?;
+      let params = WebhookCreateParams::builder()
+          .url("https://example.com/anthropic-webhooks")
+          .name("Enforcement actions")
+          .enabled_events([
+              WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
+              WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved,
+          ])
+          .build();
+      let webhooks = client.beta().organization().webhooks();
+      let endpoint = webhooks.create(params).await?;
 
-  println!("{}", endpoint.id);
+      println!("{}", endpoint.id);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

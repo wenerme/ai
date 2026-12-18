@@ -8,6 +8,14 @@ agent:
 
 # Changelog
 
+**December 17, 2026**
+
+## New serverless models
+
+The following models are now available on [serverless](serverless/models.md):
+
+* `deepseek-ai/DeepSeek-V4.1-Flash-1214-fast`: a faster serving tier of `deepseek-ai/DeepSeek-V4.1-Flash-1214`. 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs. Pricing: \$0.48 input / \$1.92 output / \$0.0096 cached input (per 1M tokens).
+
 **December 16, 2026**
 
 ## Post-training: Qwen4 35B A3B

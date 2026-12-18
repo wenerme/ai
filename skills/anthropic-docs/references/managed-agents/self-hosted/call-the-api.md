@@ -238,13 +238,14 @@ The following example creates a session and sends its first message in the same 
   ```
 
   ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::sessions::{BetaManagedAgentsSessionInitialEventParams, SessionCreateParams},
+  };
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::sessions::{
-          BetaManagedAgentsSessionInitialEventParams, SessionCreateParams,
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let task = "List the files in the working directory.";
       let event = BetaManagedAgentsSessionInitialEventParams::user_message(task);
@@ -611,15 +612,18 @@ The following example sends a message and prints the agent’s reply. It opens t
   ```
 
   ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+          BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+      },
+  };
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::sessions::events::{
-          BetaManagedAgentsAgentMessageContentBlock, BetaManagedAgentsEventParams,
-          BetaManagedAgentsSessionStatusIdleEventStopReason, BetaManagedAgentsStreamSessionEvents,
-          EventSendParams,
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
 
       let events = client.beta().sessions().events();
@@ -634,24 +638,20 @@ The following example sends a message and prints the agent’s reply. It opens t
 
       while let Some(event) = stream.try_next().await? {
           match event {
-              BetaManagedAgentsStreamSessionEvents::AgentMessage(event) => {
+              Event::AgentMessage(event) => {
                   for block in event.content {
-                      if let BetaManagedAgentsAgentMessageContentBlock::Text(block) = block {
+                      if let Block::Text(block) = block {
                           print!("{}", block.text);
                       }
                   }
               }
-              BetaManagedAgentsStreamSessionEvents::SessionError(event) => {
+              Event::SessionError(event) => {
                   let message = event.error.message().unwrap_or("unknown");
                   println!("\n[Error: {message}]");
               }
-              BetaManagedAgentsStreamSessionEvents::SessionStatusIdle(event) => {
-                  match event.stop_reason {
-                      BetaManagedAgentsSessionStatusIdleEventStopReason::RequiresAction(_) => {}
-                      _ => break,
-                  }
-              }
-              BetaManagedAgentsStreamSessionEvents::SessionStatusTerminated(_) => break,
+              Event::SessionStatusIdle(idle)
+                  if let StopReason::RequiresAction(_) = idle.stop_reason => {}
+              Event::SessionStatusIdle(_) | Event::SessionStatusTerminated(_) => break,
               _ => {}
           }
       }

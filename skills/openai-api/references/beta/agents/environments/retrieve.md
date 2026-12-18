@@ -130,7 +130,7 @@ Retrieves an execution environment's connection status and safe installed metada
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 

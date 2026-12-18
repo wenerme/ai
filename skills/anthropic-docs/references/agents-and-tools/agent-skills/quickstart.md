@@ -518,16 +518,21 @@ Use the PowerPoint Skill to create a presentation about renewable energy. Specif
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("pptx").version("latest"));
   let question = MessageParam::user("Create a presentation about renewable energy with 5 slides");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
 
-  println!(
-      "stop_reason={:?}, blocks={}",
-      response.stop_reason,
-      response.content.len()
-  );
+  if let Some(stop_reason) = &response.stop_reason {
+      println!(
+          "stop_reason={stop_reason}, blocks={}",
+          response.content.len()
+      );
+  }
   ```
 </CodeGroup>
 
@@ -811,15 +816,15 @@ The presentation was created in the code execution container and saved as a file
   // Extract the file ID. The code execution tool runs the Skill's code through
   // its Bash sub-tool, and generated files appear as bash_code_execution_output
   // items inside the bash_code_execution_tool_result block.
-  let mut file_id = None;
-  for block in &response.content {
+  let file_id = response.content.iter().rev().find_map(|block| {
       if let ContentBlock::BashCodeExecutionToolResult(block) = block
           && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
-          && let Some(output) = result.content.last()
       {
-          file_id = Some(&output.file_id);
+          result.content.last().map(|output| &output.file_id)
+      } else {
+          None
       }
-  }
+  });
 
   if let Some(file_id) = file_id {
       // Download the file and save it
@@ -1057,9 +1062,13 @@ Try these variations:
       ContainerParams::new().add_skill(SkillParams::anthropic("xlsx").version("latest"));
   let question =
       MessageParam::user("Create a quarterly sales tracking spreadsheet with sample data");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -1281,9 +1290,13 @@ Try these variations:
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("docx").version("latest"));
   let question = MessageParam::user("Write a 2-page report on the benefits of renewable energy");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -1499,9 +1512,13 @@ Try these variations:
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("pdf").version("latest"));
   let question = MessageParam::user("Generate a PDF invoice template");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>

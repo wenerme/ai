@@ -198,7 +198,7 @@ This example creates a user profile for a company that buys API access from you,
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let details = UserProfileExternalUserDetailsParams::new()
       .reference_id("cust-8f2a1c")
@@ -386,11 +386,15 @@ Take the ID from your own record of the signed-in end customer, never from a val
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .user_profile_id(&profile_id);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .user_profile_id(&profile_id)
+      .build();
   let message = client.messages().create(params).await?;
 
   println!("{message:#?}");

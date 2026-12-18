@@ -78,6 +78,26 @@ Note
 
 For intelligent traffic steering, failover logic, or health alerts, use [Cloudflare Load Balancing](https://developers.cloudflare.com/tunnel/concepts/routing/#load-balancing) instead of replicas.
 
+## Post-quantum authentication (beta)
+
+All Cloudflare Tunnel connections use TLS 1.3 with [X25519MLKEM768 key agreement](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement) by default. This hybrid key agreement protects tunnel traffic against [harvest-now, decrypt-later attacks ↗︎](https://en.wikipedia.org/wiki/Harvest_now,_decrypt_later). By default, `cloudflared` prefers X25519MLKEM768 and falls back to classical encryption if a connection issue occurs.
+
+Starting with [`cloudflared` version 2026.12.2 ↗︎](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2), you can also authenticate Cloudflare tunnel endpoints with [ML-DSA-44 certificates ↗︎](https://csrc.nist.gov/pubs/fips/204/final). To opt in to the beta:
+
+1. [Update](https://developers.cloudflare.com/tunnel/guides/update-cloudflared/) every `cloudflared` replica to version 2026.12.2 or later.
+2. Allow outbound HTTPS connections to `api.cftunnel.com` on port `443`, as described in [Firewall rules](#firewall-rules).
+3. Start each replica with the `--pq` flag:
+
+   ```sh
+   cloudflared tunnel run --pq --token <TUNNEL_TOKEN>
+   ```
+
+[`--pq`](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum) is an alias for [`--post-quantum`](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum). You can also set `TUNNEL_POST_QUANTUM=true`. When this setting is active, `cloudflared` authenticates the Cloudflare tunnel endpoint using a certificate signed by Cloudflare's private [ML-DSA-44 ↗︎](https://csrc.nist.gov/pubs/fips/204/final) certificate authority. It also requires post-quantum key agreement and does not permit classical key-exchange fallback.
+
+WebPKI dependency
+
+Post-quantum authentication protects the tunnel connection after `cloudflared` establishes trust. Downloading `cloudflared` and retrieving the [ML-DSA ↗︎](https://csrc.nist.gov/pubs/fips/204/final) trust anchor at startup still use certificates from the [public WebPKI ↗︎](https://blog.cloudflare.com/pq-ca-with-mtcs/). These bootstrap steps are not yet post-quantum authenticated because browsers and operating systems do not yet trust [Merkle Tree Certificates ↗︎](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/).
+
 ## Firewall rules
 
 `cloudflared` connects outbound to Cloudflare on port `7844`. Your firewall must allow egress to the following destinations. Block all ingress traffic for a positive security model — only the services in your tunnel configuration will be exposed.
@@ -179,10 +199,11 @@ Optional port 443 destinations
 
 </summary>
 
-Opening port <code>443</code> enables optional features like software auto-updates and Access JWT validation. <code>cloudflared</code> runs correctly without these connections.
+Opening port <code>443</code> enables optional features like software auto-updates and Access JWT validation. <code>cloudflared</code> runs correctly without these connections, except <code>api.cftunnel.com</code>, which is required when <code>--pq</code> is active.
 
 | Destination | Purpose |
 | --- | --- |
+| <code>api.cftunnel.com</code> | Tunnel bootstrap and ML-DSA trust anchor retrieval |
 | <code>api.cloudflare.com</code> | Software update checks |
 | <code>update.argotunnel.com</code> | Software update checks |
 | <code>github.com</code> | Download latest release |
@@ -247,5 +268,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/configuration/#page","headline":"Configuration","description":"Configure tunnel ingress rules, origins, and protocol settings.","url":"https://developers.cloudflare.com/tunnel/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/configuration/og.png?v=14e1af8a35a5d43c","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum","QUIC"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/configuration/#page","headline":"Configuration","description":"Configure tunnel ingress rules, origins, and protocol settings.","url":"https://developers.cloudflare.com/tunnel/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/configuration/og.png?v=14e1af8a35a5d43c","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum","QUIC"]}
 ```

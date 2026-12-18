@@ -249,12 +249,16 @@ You can optionally specify a `max_characters` parameter to control truncation wh
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question =
       MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(ToolTextEditor20250728::new().max_characters(10000));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolTextEditor20250728::new().max_characters(10000))
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -597,12 +601,16 @@ First, your application provides Claude with the text editor tool and a prompt t
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question =
       MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(ToolTextEditor20250728::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolTextEditor20250728::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1101,7 +1109,7 @@ Your application should then read the file and return its contents to Claude:
 
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let reply = "I'll help you fix the syntax error in your primes.py file. First, let me take \
           a look at the file to identify the issue.";
@@ -1117,8 +1125,12 @@ Your application should then read the file and return its contents to Claude:
           MessageParam::user([result]),
       ];
 
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-          .add_tool(ToolTextEditor20250728::new());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_tool(ToolTextEditor20250728::new())
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       Ok(())
@@ -1576,7 +1588,7 @@ Your application should then make the edit and return the result:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let reply = "I found the syntax error in your primes.py file. In the `get_primes` function, \
       there is a missing colon (:) at the end of the for loop line. Let me fix that for you.";
@@ -1601,8 +1613,12 @@ Your application should then make the edit and return the result:
       MessageParam::user([result]),
   ];
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-      .add_tool(ToolTextEditor20250728::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages(messages)
+      .add_tool(ToolTextEditor20250728::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1787,11 +1803,20 @@ The tool type is `type: "text_editor_20250728"` for Claude 4 and later models.
       ```
 
       ```rust Rust
-      fn handle_editor_tool(call: &ToolUseBlock) -> Result<String, String> {
-          let command = call.input["command"].as_str().unwrap_or_default();
-          let file_path = call.input["path"].as_str().unwrap_or_default();
+      // cargo add serde --features derive
+      #[derive(Deserialize)]
+      struct EditorInput {
+          command: String,
+          path: String,
+      }
 
-          match command {
+      fn handle_editor_tool(call: &ToolUseBlock) -> Result<String, String> {
+          let EditorInput {
+              command,
+              path: file_path,
+          } = call.parse_input().map_err(|error| error.to_string())?;
+
+          match command.as_str() {
               "view" => todo!("Read and return file contents"),
               "str_replace" => todo!("Replace text in file"),
               "create" => todo!("Create new file"),
@@ -1925,17 +1950,19 @@ The tool type is `type: "text_editor_20250728"` for Claude 4 and later models.
 
       ```rust Rust
       // Process tool use in Claude's response
-      let mut tool_results = Vec::new();
-      for call in response.tool_uses() {
-          // Run the tool based on command
-          let result = handle_editor_tool(call);
+      let tool_results: Vec<_> = response
+          .tool_uses()
+          .map(|call| {
+              // Run the tool based on command
+              let result = handle_editor_tool(call);
 
-          // One tool_result for each tool_use block, all returned in the next user message
-          tool_results.push(match result {
-              Ok(output) => call.result(output),
-              Err(error) => call.error_result(error),
-          });
-      }
+              // One tool_result for each tool_use block, all returned in the next user message
+              match result {
+                  Ok(output) => call.result(output),
+                  Err(error) => call.error_result(error),
+              }
+          })
+          .collect();
       ```
     </CodeGroup>
   </Step>
@@ -2143,6 +2170,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
       ```
 
       ```rust Rust
+      // cargo add uuid --features v4
+
       /// Creates a backup of a file before editing.
       fn backup_file(file_path: &Path, backup_dir: &Path) -> io::Result<Option<PathBuf>> {
           if !file_path.exists() {

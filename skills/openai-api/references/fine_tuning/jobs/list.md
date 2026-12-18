@@ -2,7 +2,9 @@
 
 **get** `/fine_tuning/jobs`
 
-This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+This operation shut down for self-serve fine-tuning on December 15, 2026.
+Existing fine-tuned models can serve requests until their base model shuts down.
+See the [fine-tuning deprecation notice](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 List your organization's fine-tuning jobs
 
@@ -916,55 +918,3 @@ List your organization's fine-tuning jobs
 - `object: "list"`
 
   - `"list"`
-
-### Example
-
-```http
-curl "https://api.openai.com/v1/fine_tuning/jobs?limit=2&metadata[key]=value" \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "object": "fine_tuning.job",
-      "id": "ftjob-abc123",
-      "model": "gpt-4.1-mini-2025-04-14",
-      "created_at": 1721764800,
-      "fine_tuned_model": null,
-      "organization_id": "org-123",
-      "result_files": [],
-      "status": "queued",
-      "validation_file": null,
-      "training_file": "file-abc123",
-      "error": null,
-      "finished_at": null,
-      "trained_tokens": null,
-      "seed": 42,
-      "hyperparameters": {
-        "batch_size": "auto",
-        "learning_rate_multiplier": "auto",
-        "n_epochs": "auto"
-      },
-      "method": {
-        "type": "supervised",
-        "supervised": {
-          "hyperparameters": {
-            "batch_size": "auto",
-            "learning_rate_multiplier": "auto",
-            "n_epochs": "auto"
-          }
-        }
-      },
-      "metadata": {
-        "key": "value"
-      }
-    }
-  ],
-  "has_more": false
-}
-```

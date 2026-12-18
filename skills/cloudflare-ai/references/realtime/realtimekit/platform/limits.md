@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Review RealtimeKit API and SDK limits.
+description: Review RealtimeKit API and SDK rate limits, SIP dial-in limits, and phone call timeouts.
 title: Limits
 image: https://developers.cloudflare.com/realtime/realtimekit/platform/limits/og.png?v=ae276887a54c2cee
 ---
@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/realtime/realtimekit/platform/limits/og
 
 # Limits
 
-RealtimeKit applies limits to API requests and SDK operations. Use these values when designing your application.
+RealtimeKit applies limits to API requests, SDK operations, and SIP dial-in. Use these values when designing your application.
 
 ## API rate limits
 
@@ -44,6 +44,17 @@ Each participant has a separate limit for SDK operations during an active sessio
 | Fetch meeting participants (`getAllJoinedPeers()`) | 10 invocations per minute |
 | Update participant permissions (`updatePermissions()`) | 1,000 invocations per minute |
 
+## SIP dial-in
+
+These limits apply to [phone callers in a RealtimeKit meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/):
+
+| Condition | Limit |
+| --- | --- |
+| Audio mix for each phone caller | Up to 32 tracks. RealtimeKit gives unmuted tracks priority. |
+| Time without another participant in the meeting | RealtimeKit disconnects the caller after 60 seconds. Other phone callers, recorders, livestreamers, and people in the waiting room do not count. |
+
+For shared protocol, codec, and deployment limits, refer to [SIP dial-in limits](https://developers.cloudflare.com/realtime/sfu/platform/limits/#sip-dial-in).
+
 ## Data retention
 
 For the retention periods for recordings, chat, transcripts, analytics, and webhook logs, refer to [Data retention](https://developers.cloudflare.com/realtime/realtimekit/platform/data-retention/).
@@ -57,5 +68,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#page","headline":"Limits","description":"Review RealtimeKit API and SDK limits.","url":"https://developers.cloudflare.com/realtime/realtimekit/platform/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/platform/limits/og.png?v=ae276887a54c2cee","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#page","headline":"Limits","description":"Review RealtimeKit API and SDK rate limits, SIP dial-in limits, and phone call timeouts.","url":"https://developers.cloudflare.com/realtime/realtimekit/platform/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/platform/limits/og.png?v=ae276887a54c2cee","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

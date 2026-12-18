@@ -60,7 +60,7 @@ TerminalStandaloneCloud
    For example:
 
    ```txt
-   Configure caching rules and cache TTLs to reduce origin load for my e-commerce store.
+   Set up a Waiting Room to handle flash sale traffic spikes without dropping requests.
    ```
 
 ## Cloudflare platform access
@@ -165,23 +165,23 @@ For a full overview of how these docs are structured for agents, refer to the <a
 ## Example prompts
 
 ```txt
-Set up a Waiting Room to handle flash sale traffic spikes without dropping requests.
+Create a Worker API with Workers Logs, 5% trace sampling, Issues, and source maps. Show me how to verify the configuration and estimate costs.
 ```
 
 ```txt
-Set up rate limiting and WAF rules to block abuse on my public API.
+Set up GitHub Actions to deploy this Worker to staging and production on Cloudflare.
 ```
 
 ```txt
-Add a D1 database to my Worker and create a users table with full CRUD endpoints.
+Connect my Worker to an existing Postgres database using Hyperdrive for connection pooling.
+```
+
+```txt
+Build a multi-tenant SaaS backend where each customer gets an isolated D1 database.
 ```
 
 ```txt
 Create a RAG pipeline using Vectorize and Workers AI to answer questions over my documentation.
-```
-
-```txt
-Use Workers for Platforms to let my customers deploy their own code in isolated environments.
 ```
 
 ## Tips

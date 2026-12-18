@@ -5,7 +5,7 @@ description: "Browse Kilo Gateway model IDs, capabilities, context windows, and 
 
 # [Kilo Gateway logo]Kilo Gateway
 
-Access 462 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
+Access 465 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
 
 Learn more in the [Kilo Gateway documentation](https://kilo.ai).
 
@@ -120,8 +120,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 1.32,
-    "outputCost": 3.96
+    "inputCost": 0.66,
+    "outputCost": 1.98
   },
   {
     "model": "kilo/~deepseek/deepseek-v4-flash-latest",
@@ -280,6 +280,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 5
   },
   {
+    "model": "kilo/~recursive/flint-latest:free",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 235929,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
     "model": "kilo/~x-ai/grok-latest",
     "imageInput": true,
     "audioInput": false,
@@ -299,7 +311,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943718,
     "inputCost": 0.15,
     "outputCost": 0.5
   },
@@ -312,7 +324,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 943718,
-    "inputCost": 0.15,
+    "inputCost": 0.08,
     "outputCost": 0.5
   },
   {
@@ -336,8 +348,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 943718,
-    "inputCost": 1.4,
-    "outputCost": 4.4
+    "inputCost": null,
+    "outputCost": null
   },
   {
     "model": "kilo/aion-labs/aion-2.0",
@@ -420,8 +432,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048568,
     "maxOutput": 131072,
-    "inputCost": 0.85,
-    "outputCost": 2.65
+    "inputCost": 1,
+    "outputCost": 3
   },
   {
     "model": "kilo/amazon/ergo-1.0:tee",
@@ -432,8 +444,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.85,
-    "outputCost": 2.65
+    "inputCost": 0.6375,
+    "outputCost": 1.9875
   },
   {
     "model": "kilo/amazon/nova-2-lite-v1",
@@ -982,10 +994,10 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 65536,
-    "inputCost": 0.28,
-    "outputCost": 0.42
+    "contextWindow": 163840,
+    "maxOutput": 64000,
+    "inputCost": 0.26,
+    "outputCost": 0.38
   },
   {
     "model": "kilo/deepseek/deepseek-v3.2-exp",
@@ -1056,8 +1068,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.888188,
-    "outputCost": 1.5082
+    "inputCost": 0.84347,
+    "outputCost": 1.5381
   },
   {
     "model": "kilo/deepseek/deepseek-v4-pro-0813",
@@ -1068,8 +1080,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 1.32,
-    "outputCost": 3.96
+    "inputCost": 0.66,
+    "outputCost": 1.98
   },
   {
     "model": "kilo/deepseek/deepseek-v4.1-flash",
@@ -2318,6 +2330,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 209715,
     "inputCost": 0.15,
     "outputCost": 0.15
+  },
+  {
+    "model": "kilo/mistralai/mistral-5-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.21,
+    "outputCost": 0.6
+  },
+  {
+    "model": "kilo/mistralai/mistral-5-nano",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.105,
+    "outputCost": 0.3
   },
   {
     "model": "kilo/mistralai/mistral-large-2512",
@@ -4309,7 +4345,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 65536,
     "inputCost": 0.05,
-    "outputCost": 0.7
+    "outputCost": 0.375
   },
   {
     "model": "kilo/qwen/qwen3.6-flash",
@@ -4391,7 +4427,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 131072,
+    "maxOutput": 65536,
     "inputCost": 0.035,
     "outputCost": 1.5
   },

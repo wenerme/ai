@@ -92,15 +92,15 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=
     "data": [
         {
           "object": "project.rate_limit",
-          "id": "rl-ada",
-          "model": "ada",
+          "id": "rl_abc123",
+          "model": "gpt-6-luna",
           "max_requests_per_1_minute": 600,
           "max_tokens_per_1_minute": 150000,
           "max_images_per_1_minute": 10
         }
     ],
-    "first_id": "rl-ada",
-    "last_id": "rl-ada",
+    "first_id": "rl_abc123",
+    "last_id": "rl_abc123",
     "has_more": false
 }
 ```

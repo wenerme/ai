@@ -198,6 +198,8 @@ curl -N \
 
 The helper passes each event to your handler, then checks common event types. It continues on `agent.session.idle` and returns when the root turn completes. It raises an error if the root turn fails or is cancelled, the session or environment fails, or an `error` event arrives. Subagent turn events do not end the stream. Your handler decides how to display output; the caller handles errors from the helper. If the stream closes before a turn ends, the helper raises an error. See [Recover a disconnected stream](#how-to-recover-a-disconnected-stream).
 
+If the session has an [outcome](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes.md#read-the-verdict) with evaluations left, keep reading after the root turn completes. The helper above returns too early to see `agent.session.outcome.evaluation.completed`.
+
 
 
 

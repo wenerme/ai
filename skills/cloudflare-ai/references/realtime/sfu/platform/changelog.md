@@ -19,6 +19,14 @@ image: https://developers.cloudflare.com/realtime/sfu/platform/changelog/og.png?
 
 [Subscribe to RSS](https://developers.cloudflare.com/realtime/sfu/platform/changelog/index.xml)
 
+## 2026-12-16
+
+**Receive phone calls with Realtime SFU and RealtimeKit**
+
+Route incoming phone calls from a SIP provider to [a RealtimeKit meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/) or [your own application](https://developers.cloudflare.com/realtime/sfu/features/sip/) without running a separate SIP gateway. SIP dial-in is in beta.
+
+Check the [provider requirements](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/) and [announcement](https://developers.cloudflare.com/changelog/post/2026-12-16-sip-dial-in/).
+
 ## 2026-09-30
 
 **Realtime SFU WebSocket adapter is generally available**

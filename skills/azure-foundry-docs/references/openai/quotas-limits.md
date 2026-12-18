@@ -77,6 +77,17 @@ If you can't submit a request in the portal, use the [quota request form](https:
 
 Requests are subject to review and approval. An approved increase adds quota without changing your tier or bypassing model-access requirements.
 
+### Can free trial, student, or Visual Studio subscriptions request more quota?
+
+The following subscription offers are limited to the Free tier (Tier 0). They aren't eligible for quota increases beyond the Tier 0 default limits, and they don't qualify for tier upgrades:
+
+- Azure free account (free trial)
+- Azure for Students and Azure for Students Starter
+- Visual Studio subscriptions with monthly Azure credits (formerly MSDN)
+- Azure Pass
+
+To get more quota, switch to a pay-as-you-go subscription. To upgrade a free or student account, see [Upgrade your Azure free account or Azure for Students Starter account](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/upgrade-azure-subscription). For other offers, create a new pay-as-you-go subscription.
+
 ### How do I check my subscription's quota tier?
 
 You can currently check you quota tier with the [control plane API](https://learn.microsoft.com/en-us/rest/api/microsoftfoundry/accountmanagement/quota-tiers/get?view=rest-microsoftfoundry-accountmanagement-2025-10-01-preview&amp;tabs=HTTP&amp;preserve-view=true):

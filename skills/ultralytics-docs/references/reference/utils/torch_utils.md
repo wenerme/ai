@@ -94,6 +94,10 @@ keywords: Ultralytics, torch utils, model optimization, device selection, infere
 
 <hr>
 
+## ::: ultralytics.utils.torch_utils._profile_flops
+
+<hr>
+
 ## ::: ultralytics.utils.torch_utils.get_flops
 
 <hr>

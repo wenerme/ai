@@ -263,21 +263,19 @@ On your first run, leave `updated_at[gte]` out. Then, store the largest `updated
   ```
 
   ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::{
+      ClientBuilder, Timestamp,
+      types::beta::compliance::review::{
+          BetaComplianceReviewOrder,
+          cases::{BetaComplianceReviewCaseOrderBy, CaseListParams},
+      },
+  };
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      // cargo add anthropic --features admin
-      use anthropic::{
-          Timestamp,
-          types::beta::compliance::review::{
-              BetaComplianceReviewOrder,
-              cases::{BetaComplianceReviewCaseOrderBy, CaseListParams},
-          },
-      };
-
       let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = anthropic::ClientBuilder::from_env()
-          .api_key(admin_key)
-          .build()?;
+      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
 
       let review = client.beta().compliance().review();
       let params = CaseListParams::new()
@@ -485,9 +483,7 @@ To read a message, send its `item_id`:
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
       let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = anthropic::ClientBuilder::from_env()
-          .api_key(admin_key)
-          .build()?;
+      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
 
       let items = client.beta().compliance().review().items();
       let item = items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL").await?;
@@ -753,17 +749,18 @@ Send one request within 7 calendar days of the Safety Case’s `created_at`:
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::compliance::review::cases::{
+  use anthropic::{
+      ClientBuilder,
+      types::beta::compliance::review::cases::{
           BetaComplianceReviewDetermination, BetaComplianceReviewViolatedPolicyCategory,
           CaseRespondParams,
-      };
+      },
+  };
 
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
       let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = anthropic::ClientBuilder::from_env()
-          .api_key(admin_key)
-          .build()?;
+      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
 
       let review = client.beta().compliance().review();
       let params = CaseRespondParams::builder()

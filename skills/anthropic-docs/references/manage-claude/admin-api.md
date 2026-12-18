@@ -148,7 +148,7 @@ Call the Admin API with the exported token:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = OrganizationRetrieveParams::new();
   let organization = client.organization().retrieve(params).await?;
@@ -259,7 +259,7 @@ To create an Admin API key for your organization type, see [Admin API keys and t
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = OrganizationRetrieveParams::new();
   let organization = client.organization().retrieve(params).await?;
@@ -407,7 +407,7 @@ List the members of your organization:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = UserListParams::new().limit(10);
   let mut users = client.organization().users().list(params).auto_pager();
@@ -534,18 +534,25 @@ Update a member’s role:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::users::{UserUpdateParams, UserUpdateRole};
+  use anthropic::{
+      Client,
+      types::organization::users::{UserUpdateParams, UserUpdateRole},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UserUpdateParams::builder()
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .role(UserUpdateRole::Developer)
-      .build();
-  let user = client.organization().users().update(params).await?;
+      let params = UserUpdateParams::builder()
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .role(UserUpdateRole::Developer)
+          .build();
+      let user = client.organization().users().update(params).await?;
 
-  println!("id: {}", user.id);
-  println!("role: {}", user.role);
+      println!("id: {}", user.id);
+      println!("role: {}", user.role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -626,7 +633,7 @@ Remove a member from the organization:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let removed_user = client
       .organization()
@@ -768,20 +775,27 @@ Invite a user to your organization:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::invites::{InviteCreateParams, InviteCreateRole};
+  use anthropic::{
+      Client,
+      types::organization::invites::{InviteCreateParams, InviteCreateRole},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = InviteCreateParams::builder()
-      .email("user@example.com")
-      .role(InviteCreateRole::Developer)
-      .build();
-  let invite = client.organization().invites().create(params).await?;
+      let params = InviteCreateParams::builder()
+          .email("user@example.com")
+          .role(InviteCreateRole::Developer)
+          .build();
+      let invite = client.organization().invites().create(params).await?;
 
-  println!("id: {}", invite.id);
-  println!("email: {}", invite.email);
-  println!("status: {}", invite.status);
-  println!("expires_at: {}", invite.expires_at);
+      println!("id: {}", invite.id);
+      println!("email: {}", invite.email);
+      println!("status: {}", invite.status);
+      println!("expires_at: {}", invite.expires_at);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -891,7 +905,7 @@ List pending, accepted, and expired invites:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = InviteListParams::new().limit(10);
   let mut invites = client.organization().invites().list(params).auto_pager();
@@ -984,7 +998,7 @@ Delete an invite:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let deleted_invite = client
       .organization()
@@ -1140,26 +1154,31 @@ Add a member to a workspace:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::workspaces::{
-      NoBillingWorkspaceRole, members::MemberAddParams,
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{NoBillingWorkspaceRole, members::MemberAddParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = MemberAddParams::builder()
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
-      .build();
-  let member = client
-      .organization()
-      .workspaces()
-      .members()
-      .add(params)
-      .await?;
+      let params = MemberAddParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .add(params)
+          .await?;
 
-  println!("user_id: {}", member.user_id);
-  println!("workspace_role: {}", member.workspace_role);
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1288,7 +1307,7 @@ List the members of a workspace:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = MemberListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").limit(10);
   let mut members = client
@@ -1438,24 +1457,31 @@ Update a workspace member’s role:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams};
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = MemberUpdateParams::builder()
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .workspace_role(WorkspaceRole::WorkspaceAdmin)
-      .build();
-  let member = client
-      .organization()
-      .workspaces()
-      .members()
-      .update(params)
-      .await?;
+      let params = MemberUpdateParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(WorkspaceRole::WorkspaceAdmin)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .update(params)
+          .await?;
 
-  println!("user_id: {}", member.user_id);
-  println!("workspace_role: {}", member.workspace_role);
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1563,7 +1589,7 @@ Remove a member from a workspace:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = MemberRemoveParams::builder()
       .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
@@ -1727,19 +1753,26 @@ List the active API keys in a workspace:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus};
+  use anthropic::{
+      Client,
+      types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ApiKeyListParams::new()
-      .limit(10)
-      .status(ApiKeyListStatus::Active)
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
-  let mut api_keys = client.organization().api_keys().list(params).auto_pager();
+      let params = ApiKeyListParams::new()
+          .limit(10)
+          .status(ApiKeyListStatus::Active)
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
+      let mut api_keys = client.organization().api_keys().list(params).auto_pager();
 
-  // Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
-  while let Some(api_key) = api_keys.try_next().await? {
-      println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+      // Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+      while let Some(api_key) = api_keys.try_next().await? {
+          println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1881,18 +1914,25 @@ Rename or deactivate an API key:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus};
+  use anthropic::{
+      Client,
+      types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
-      .status(ApiKeyUpdateStatus::Inactive)
-      .name("New Key Name");
-  let api_key = client.organization().api_keys().update(params).await?;
+      let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
+          .status(ApiKeyUpdateStatus::Inactive)
+          .name("New Key Name");
+      let api_key = client.organization().api_keys().update(params).await?;
 
-  println!("id: {}", api_key.id);
-  println!("name: {}", api_key.name);
-  println!("status: {}", api_key.status);
+      println!("id: {}", api_key.id);
+      println!("name: {}", api_key.name);
+      println!("status: {}", api_key.status);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1990,7 +2030,7 @@ The `/v1/organizations/me` endpoint returns the organization that your credentia
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = OrganizationRetrieveParams::new();
   let organization = client.organization().retrieve(params).await?;

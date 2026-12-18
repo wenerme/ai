@@ -2,7 +2,9 @@
 
 **post** `/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions`
 
-This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+This operation shut down for self-serve fine-tuning on December 15, 2026.
+Existing fine-tuned models can serve requests until their base model shuts down.
+See the [fine-tuning deprecation notice](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 **NOTE:** Calling this endpoint requires an [admin API key](/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
@@ -55,30 +57,3 @@ Content type: `application/json`
 - `first_id: optional string or null`
 
 - `last_id: optional string or null`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/fine_tuning/checkpoints/ft:gpt-4.1-mini-2025-04-14:org:weather:B7R9VjQd/permissions \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-  -d '{"project_ids": ["proj_abGMw1llN8IrBb6SvvY5A1iH"]}'
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "object": "checkpoint.permission",
-      "id": "cp_zc4Q7MP6XxulcVzj4MZdwsAB",
-      "created_at": 1721764867,
-      "project_id": "proj_abGMw1llN8IrBb6SvvY5A1iH"
-    }
-  ],
-  "first_id": "cp_zc4Q7MP6XxulcVzj4MZdwsAB",
-  "last_id": "cp_zc4Q7MP6XxulcVzj4MZdwsAB",
-  "has_more": false
-}
-```

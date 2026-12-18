@@ -19,7 +19,7 @@ image: https://developers.cloudflare.com/browser-run/cdp/session-management/og.p
 
 Use the HTTP API to manage browser sessions and tabs without using WebSocket connections. This is useful for session lifecycle operations like creating sessions, listing tabs, and cleaning up resources.
 
-Before you begin, [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Rendering - Edit` permission.
+Before you begin, [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
 
 The [API reference](https://developers.cloudflare.com/api/browser-run/) documents all session management endpoints under `/devtools`.
 

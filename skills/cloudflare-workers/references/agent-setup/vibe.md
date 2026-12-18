@@ -204,11 +204,11 @@ For a full overview of how these docs are structured for agents, refer to the <a
 ## Example prompts
 
 ```txt
-Set up rate limiting and WAF rules to block abuse on my public API.
+Add real-time collaboration to my app using Durable Objects with WebSocket hibernation.
 ```
 
 ```txt
-Set up a KV namespace for edge-cached session storage in my Worker.
+Set up GitHub Actions to deploy this Worker to staging and production on Cloudflare.
 ```
 
 ```txt
@@ -216,7 +216,7 @@ Check my Workers deployment logs for errors and suggest fixes.
 ```
 
 ```txt
-Set up GitHub Actions to deploy this Worker to staging and production on Cloudflare.
+Add a cron trigger to my Worker that processes a job queue every hour.
 ```
 
 ```txt

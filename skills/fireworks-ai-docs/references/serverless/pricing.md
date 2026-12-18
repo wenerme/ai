@@ -48,14 +48,14 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [DeepSeek V4.1 Flash 1017 Flex](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.15 / \$0.003 / \$0.60 | — | \$0.075 / \$0.0015 / \$0.30 |
 | [DeepSeek V4.1 Flash 1017 Ultra-fast](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$1.20 / \$0.024 / \$4.80 | — | — |
 | [DeepSeek V4.1 Flash 1017 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.45 / \$0.009 / \$1.80 | \$0.5625 / \$0.01125 / \$2.25 | \$0.225 / \$0.0045 / \$0.90 |
-| [DeepSeek V4.1 Flash 1214](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.15 / \$0.003 / \$0.60 | \$0.1875 / \$0.00375 / \$0.75 | — |
-| [DeepSeek V4.1 Flash 1214 Flex](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.075 / \$0.00 / \$0.60 | — | — |
+| [DeepSeek V4.1 Flash 1214](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.15 / \$0.003 / \$0.60 | \$0.1875 / \$0.00375 / \$0.75 | \$0.075 / \$0.0015 / \$0.30 |
+| [DeepSeek V4.1 Flash 1214 Flex](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.075 / \$0.00 / \$0.60 | — | \$0.0375 / \$0.00 / \$0.30 |
 | [DeepSeek V4.1 Flash 1214 Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.375 / \$0.0075 / \$1.50 | — | — |
-| [DeepSeek V4.1 Flash 1214 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.1875 / \$0.00375 / \$0.75 | \$0.234375 / \$0.0046875 / \$0.9375 | — |
+| [DeepSeek V4.1 Flash 1214 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.1875 / \$0.00375 / \$0.75 | \$0.234375 / \$0.0046875 / \$0.9375 | \$0.09375 / \$0.001875 / \$0.375 |
 | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | \$0.075 / \$0.015 / \$0.25 |
 | [GLM 5.3 Flash Flex](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.075 / \$0.015 / \$0.25 | — | \$0.0375 / \$0.0075 / \$0.125 |
 | [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.225 / \$0.045 / \$0.75 | \$0.28125 / \$0.05625 / \$0.9375 | \$0.1125 / \$0.0225 / \$0.375 |
-| [Ultramarine 1 Flash (US)](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash-us) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | — |
+| [Ultramarine 1 Flash](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | — |
 | [GLM 5.3](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$1.40 / \$0.26 / \$4.40 | \$1.75 / \$0.325 / \$5.50 | \$0.70 / \$0.13 / \$2.20 |
 | [GLM 5.3 Flex](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$0.70 / \$0.13 / \$2.20 | — | \$0.35 / \$0.065 / \$1.10 |
 | [GLM 5.3 (US)](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$2.10 / \$0.39 / \$6.60 | \$2.625 / \$0.4875 / \$8.25 | \$1.05 / \$0.195 / \$3.30 |
@@ -65,6 +65,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [Qwen 3.8 Max](https://app.fireworks.ai/models/fireworks/qwen3p8-max) | \$2.00 / \$0.25 / \$6.00 | \$3.00 / \$0.375 / \$9.00 | — |
 | [MiniMax M4](https://app.fireworks.ai/models/fireworks/minimax-m4) | \$0.80 / \$0.05 / \$3.10 | \$1.20 / \$0.075 / \$4.65 | — |
 | [MiniMax M3](https://app.fireworks.ai/models/fireworks/minimax-m3) | \$0.30 / \$0.06 / \$1.20 | \$0.45 / \$0.09 / \$1.80 | — |
+| [MiniMax M3.1 Flash](https://app.fireworks.ai/models/fireworks/minimax-m3p1-flash) | \$0.15 / \$0.015 / \$0.60 | \$0.225 / \$0.0225 / \$0.90 | \$0.075 / \$0.0075 / \$0.30 |
 | [NVIDIA Nemotron 3.5 Lightning 30B A3B](https://app.fireworks.ai/models/fireworks/nemotron-lightning-3p5-30b-a3b) | \$0.05 / \$0.01 / \$0.20 | \$0.0625 / \$0.0125 / \$0.25 | \$0.025 / \$0.005 / \$0.10 |
 | [NVIDIA Nemotron 3 Ultra (Preview)](https://app.fireworks.ai/models/fireworks/nemotron-3-ultra-nvfp4) | \$0.60 / \$0.12 / \$2.40 | \$0.75 / \$0.15 / \$3.00 | \$0.30 / \$0.06 / \$1.20 |
 

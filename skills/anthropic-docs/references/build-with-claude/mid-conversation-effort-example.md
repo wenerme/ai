@@ -281,15 +281,9 @@ The example is a single file. The constants control the effort level, the fan-ou
   ```
 
   ```rust Rust
-  // cargo add anthropic tokio --features anthropic/schemars,tokio/full
+  // cargo add anthropic serde tokio --features anthropic/schemars,serde/derive,tokio/full
   // cargo add anyhow futures schemars serde_json sha2 tempfile
-  use std::{
-      collections::HashMap,
-      env, fs, io,
-      process::Stdio,
-      sync::{LazyLock, Mutex},
-      time::Duration,
-  };
+  use std::{collections::HashMap, env, fs, io, process::Stdio, sync::LazyLock, time::Duration};
 
   use anthropic::{
       Client,
@@ -298,7 +292,7 @@ The example is a single file. The constants control the effort level, the fan-ou
           ToolBash20250124, ToolResultBlockParam, ToolUseBlock,
       },
   };
-  use anyhow::bail;
+  use anyhow::{bail, ensure};
   use futures::{StreamExt, stream};
   use schemars::JsonSchema;
   use serde_json::Value;
@@ -312,8 +306,8 @@ The example is a single file. The constants control the effort level, the fan-ou
   const SYSTEM_PROMPT: &str =
       "You are a helpful general-purpose agent. Answer the user's request directly.";
 
-  const REQUEST_TIMEOUT: Duration = Duration::from_secs(600);
-  const BASH_TIMEOUT: Duration = Duration::from_secs(60);
+  const REQUEST_TIMEOUT: Duration = Duration::from_mins(10);
+  const BASH_TIMEOUT: Duration = Duration::from_mins(1);
   const TOOL_RESULT_MAX_CHARS: usize = 8000;
   const MAX_CONCURRENT: usize = 10;
   const TURNS_BETWEEN_REFRESHERS: u32 = 10;
@@ -1620,21 +1614,29 @@ The bash handler runs the requested command with a timeout, captures combined st
           output.truncate(end);
           output += &format!("\n(truncated at {TOOL_RESULT_MAX_CHARS} chars)");
       }
-      if !finished.status.success() {
-          bail!("({})\n{output}", finished.status);
-      }
+      ensure!(finished.status.success(), "({})\n{output}", finished.status);
       Ok(output)
   }
 
+  #[derive(Default, serde::Deserialize)]
+  #[serde(default)]
+  struct BashInput {
+      command: String,
+      restart: bool,
+  }
+
   async fn handle_bash_block(call: &ToolUseBlock) -> ToolResultBlockParam {
-      if call.input["restart"] == true {
+      let BashInput { command, restart } = match call.parse_input() {
+          Ok(input) => input,
+          Err(error) => return call.error_result(format!("bash error: {error}")),
+      };
+      if restart {
           return call.result("Shell restarted.");
       }
-      let command = call.input["command"].as_str().unwrap_or_default();
       if command.is_empty() {
           return call.error_result("bash error: no command was provided.");
       }
-      match run_bash(command).await {
+      match run_bash(&command).await {
           Ok(output) => call.result(output),
           Err(error) => call.error_result(error.to_string()),
       }
@@ -2201,11 +2203,15 @@ Each workflow subtask becomes its own small agent loop with the bash tool, runni
           You are one agent in a larger parallel fan-out, assigned a single subtask. \
           Investigate it directly, using bash to check facts rather than guessing, and finish \
           by calling report_findings exactly once. Return findings, not narration.";
-      let mut params = MessageCreateParams::new(MODEL, [MessageParam::user(prompt)], 64_000)
+      let mut params = MessageCreateParams::builder()
+          .model(MODEL)
+          .max_tokens(64_000)
+          .messages([MessageParam::user(prompt)])
           .system(subagent_system)
           .output_config(OutputConfig::new().effort(EFFORT))
           .add_tool(ToolBash20250124::new())
-          .add_tool(report_tool());
+          .add_tool(report_tool())
+          .build();
 
       for _ in 0..*MAX_SUBAGENT_TURNS {
           let request = client.messages().create_stream(&params);
@@ -2537,20 +2543,20 @@ A fan-out that spawns dozens of subagents is expensive to restart from the begin
   ```
 
   ```rust Rust
-  static JOURNAL_LOCK: Mutex<()> = Mutex::new(());
+  static JOURNAL_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
-  fn load_journal() -> HashMap<String, String> {
-      let contents = fs::read(&*JOURNAL_PATH).unwrap_or_default();
+  async fn load_journal() -> HashMap<String, String> {
+      let contents = tokio::fs::read(&*JOURNAL_PATH).await.unwrap_or_default();
       serde_json::from_slice(&contents).unwrap_or_default()
   }
 
-  fn record(key: String, result: &str) -> io::Result<()> {
-      let _guard = JOURNAL_LOCK.lock();
-      let mut journal = load_journal();
+  async fn record(key: String, result: &str) -> io::Result<()> {
+      let _guard = JOURNAL_LOCK.lock().await;
+      let mut journal = load_journal().await;
       journal.insert(key, result.to_owned());
       let temp = format!("{}.tmp", *JOURNAL_PATH);
-      fs::write(&temp, serde_json::to_vec(&journal)?)?;
-      fs::rename(temp, &*JOURNAL_PATH)
+      tokio::fs::write(&temp, serde_json::to_vec(&journal)?).await?;
+      tokio::fs::rename(temp, &*JOURNAL_PATH).await
   }
 
   /// Returns a cached result for this exact prompt, or computes and persists it. This
@@ -2562,13 +2568,13 @@ A fan-out that spawns dozens of subagents is expensive to restart from the begin
   ) -> anthropic::Result<String> {
       let digest = Sha256::digest(prompt);
       let key: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
-      if let Some(cached) = load_journal().remove(&key) {
+      if let Some(cached) = load_journal().await.remove(&key) {
           eprintln!("[journal] cache hit for {}", &key[..12]);
           return Ok(cached);
       }
       let result = compute.await?;
       // A failed journal write must not lose the computed result
-      if let Err(error) = record(key, &result) {
+      if let Err(error) = record(key, &result).await {
           eprintln!("[journal] write failed: {error}");
       }
       Ok(result)
@@ -4207,11 +4213,15 @@ The agent appends the user’s message first, then any system messages that are 
 
   impl ModeAgent {
       fn new(client: Client) -> Self {
-          let params = MessageCreateParams::new(MODEL, [], 64_000)
+          let params = MessageCreateParams::builder()
+              .model(MODEL)
+              .max_tokens(64_000)
+              .messages([])
               .system(SYSTEM_PROMPT) // static for the whole session
               .output_config(OutputConfig::new().effort(EFFORT))
               .add_tool(workflow_tool())
-              .add_tool(ToolBash20250124::new());
+              .add_tool(ToolBash20250124::new())
+              .build();
           Self {
               client,
               params,

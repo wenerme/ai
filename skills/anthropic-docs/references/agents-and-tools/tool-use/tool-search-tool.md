@@ -574,27 +574,35 @@ The following example includes the tool search tool and two deferred tools:
       file_types: Option<Vec<String>>,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let tool_search = ToolSearchToolRegex20251119::new(
-      ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
-  );
+      let tool_search = ToolSearchToolRegex20251119::new(
+          ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
+      );
 
-  let get_weather = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the weather at a specific location")
-      .defer_loading(true);
+      let get_weather = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the weather at a specific location")
+          .defer_loading(true);
 
-  let search_files = Tool::for_type::<SearchFiles>("search_files")
-      .description("Search through files in the workspace")
-      .defer_loading(true);
+      let search_files = Tool::for_type::<SearchFiles>("search_files")
+          .description("Search through files in the workspace")
+          .defer_loading(true);
 
-  let question = MessageParam::user("What is the weather in San Francisco?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
-      .add_tool(tool_search)
-      .add_tool(get_weather)
-      .add_tool(search_files);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let question = MessageParam::user("What is the weather in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(2048)
+          .messages([question])
+          .add_tool(tool_search)
+          .add_tool(get_weather)
+          .add_tool(search_files)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -2,9 +2,11 @@
 
 **post** `/completions`
 
-Creates a completion for the provided prompt and parameters.
-
-Returns a completion object, or a sequence of completion objects if the request is streamed.
+All listed base models for this legacy endpoint shut down on September 28, 2026.
+[Migrate to Responses](/api/docs/guides/migrate-to-responses). For short text tasks,
+send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`.
+Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming.
+The legacy `suffix` parameter has no direct equivalent.
 
 ### Body Parameters
 
@@ -12,13 +14,13 @@ Content type: `application/json`
 
 - `model: string or "gpt-3.5-turbo-instruct" or "davinci-002" or "babbage-002"`
 
-  ID of the model to use. You can use the [List models](/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](/api/docs/models) for descriptions of them.
+  The named base models for this legacy endpoint have shut down. Use the [Responses API](/api/docs/guides/migrate-to-responses) for new requests.
 
   - `string`
 
   - `"gpt-3.5-turbo-instruct" or "davinci-002" or "babbage-002"`
 
-    ID of the model to use. You can use the [List models](/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](/api/docs/models) for descriptions of them.
+    The named base models for this legacy endpoint have shut down. Use the [Responses API](/api/docs/guides/migrate-to-responses) for new requests.
 
     - `"gpt-3.5-turbo-instruct"`
 
@@ -116,7 +118,8 @@ Content type: `application/json`
 
 - `stop: optional string or array of string or null`
 
-  Not supported with reasoning models `o3` and `o4-mini`.
+  Omit `stop` for models that do not support stop sequences, including
+  `gpt-6.3-astra` and `gpt-6-luna`.
 
   Up to 4 sequences where the API will stop generating further tokens. The
   returned text will not contain the stop sequence.
@@ -312,149 +315,3 @@ Content type: `application/json`
       - `text_tokens: optional integer`
 
         Text input tokens present in the prompt.
-
-### Example
-
-```http
-curl https://api.openai.com/v1/completions \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d '{
-          "model": "gpt-3.5-turbo-instruct",
-          "prompt": "This is a test.",
-          "max_tokens": 16,
-          "n": 1,
-          "suffix": "test.",
-          "temperature": 1,
-          "top_p": 1,
-          "user": "user-1234"
-        }'
-```
-
-#### 200 — Example
-
-```json
-{
-  "id": "id",
-  "choices": [
-    {
-      "finish_reason": "stop",
-      "index": 0,
-      "logprobs": {
-        "text_offset": [
-          0
-        ],
-        "token_logprobs": [
-          0
-        ],
-        "tokens": [
-          "string"
-        ],
-        "top_logprobs": [
-          {
-            "foo": 0
-          }
-        ]
-      },
-      "text": "text"
-    }
-  ],
-  "created": 0,
-  "model": "model",
-  "object": "text_completion",
-  "system_fingerprint": "system_fingerprint",
-  "usage": {
-    "completion_tokens": 0,
-    "prompt_tokens": 0,
-    "total_tokens": 0,
-    "completion_tokens_details": {
-      "accepted_prediction_tokens": 0,
-      "audio_tokens": 0,
-      "reasoning_tokens": 0,
-      "rejected_prediction_tokens": 0,
-      "text_tokens": 0
-    },
-    "prompt_tokens_details": {
-      "audio_tokens": 0,
-      "cache_write_tokens": 0,
-      "cached_tokens": 0,
-      "image_tokens": 0,
-      "text_tokens": 0
-    }
-  }
-}
-```
-
-### No streaming
-
-```http
-curl https://api.openai.com/v1/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -d '{
-    "model": "gpt-3.5-turbo-instruct",
-    "prompt": "Say this is a test",
-    "max_tokens": 7,
-    "temperature": 0
-  }'
-```
-
-#### Response example
-
-```json
-{
-  "id": "cmpl-uqkvlQyYK7bGYrRHQ0eXlWi7",
-  "object": "text_completion",
-  "created": 1589478378,
-  "model": "gpt-3.5-turbo-instruct",
-  "system_fingerprint": "fp_44709d6fcb",
-  "choices": [
-    {
-      "text": "\n\nThis is indeed a test",
-      "index": 0,
-      "logprobs": null,
-      "finish_reason": "length"
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 5,
-    "completion_tokens": 7,
-    "total_tokens": 12
-  }
-}
-```
-
-### Streaming
-
-```http
-curl https://api.openai.com/v1/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -d '{
-    "model": "gpt-3.5-turbo-instruct",
-    "prompt": "Say this is a test",
-    "max_tokens": 7,
-    "temperature": 0,
-    "stream": true
-  }'
-```
-
-#### Response example
-
-```json
-{
-  "id": "cmpl-7iA7iJjj8V2zOkCGvWF2hAkDWBQZe",
-  "object": "text_completion",
-  "created": 1690759702,
-  "choices": [
-    {
-      "text": "This",
-      "index": 0,
-      "logprobs": null,
-      "finish_reason": null
-    }
-  ],
-  "model": "gpt-3.5-turbo-instruct",
-  "system_fingerprint": "fp_44709d6fcb"
-}
-```

@@ -218,7 +218,7 @@ The following example marks the account as suspended and deletes a `trial_cohort
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let details = UserProfileExternalUserDetailsParams::new()
       .account_status(UserProfileExternalUserAccountStatus::Suspended);
@@ -329,7 +329,7 @@ The following example deletes a user profile:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let deleted = client.user_profiles().delete(profile_id).await?;
 

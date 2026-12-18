@@ -23,7 +23,7 @@ Delete a fine-tuned model. You must have the Owner role in your organization to 
 ### Example
 
 ```http
-curl https://api.openai.com/v1/models/ft:gpt-4.1-mini-2025-04-14:acemeco:suffix:abc123 \
+curl https://api.openai.com/v1/models/YOUR_FINE_TUNED_MODEL_ID \
   -X DELETE \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
@@ -32,7 +32,7 @@ curl https://api.openai.com/v1/models/ft:gpt-4.1-mini-2025-04-14:acemeco:suffix:
 
 ```json
 {
-  "id": "ft:gpt-4.1-mini-2025-04-14:acemeco:suffix:abc123",
+  "id": "YOUR_FINE_TUNED_MODEL_ID",
   "object": "model",
   "deleted": true
 }
