@@ -35,7 +35,7 @@ Contact your Cloudflare account team to request access.
 
 ### User ID
 
-User ID is a cryptographically hashed, per-zone identifier that customers can use in [Security Analytics](https://developers.cloudflare.com/waf/analytics/security-analytics/), [Security Rules](https://developers.cloudflare.com/waf/custom-rules/), and [Managed Transforms](https://developers.cloudflare.com/rules/transform/managed-transforms/reference/). Hashed User IDs are created by encrypting the primary credentials your users provide, converting them into opaque identifiers unique to your zone. This allows traffic analysis while protecting user privacy.
+User ID is a cryptographically hashed, per-zone identifier that you can use in [Security Analytics](https://developers.cloudflare.com/waf/analytics/security-analytics/), [Security Rules](https://developers.cloudflare.com/waf/custom-rules/), and [Managed Transforms](https://developers.cloudflare.com/rules/transform/managed-transforms/reference/). Cloudflare derives it from the account identifier that you configure, such as a username, email address, or phone number.
 
 Each login or sign up adds the event to that account's history, along with the network and device signals Cloudflare observes at the edge. Over time, this history shows what normal activity looks like for the account, so meaningful changes are easier to spot. With access to hashed User ID, website owners can:
 
@@ -47,7 +47,7 @@ Each login or sign up adds the event to that account's history, along with the n
 
 Data privacy
 
-User ID was created with privacy in mind. Its design and engineering align with our privacy and compliance programs and contain technical controls that protect the privacy of users. Hashed User IDs are created by encrypting the primary credentials your users use to access your applications, such as an email address, username, or phone number.
+The original identifier can appear in the `RawUserID` field of [Account Abuse Protection Events Logpush](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/account_abuse_protection_events/#rawuserid). To include this field in a Logpush job, you need the **Account Abuse Protection PII** role.
 
 Other Cloudflare customers cannot access your user profiles. They are unique to your zone.
 
@@ -121,17 +121,21 @@ Turn on **User ID** and tell Cloudflare where the user's identifier, such as an 
 
 Use the field name that your application sends in place of `username`. Supported expressions can use request body, header, and query fields with [`lookup_json_string()`](https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#lookup_json_string) and [`url_decode()`](https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#url_decode).
 
+Review your User ID expressions for each login and sign-up request format. Each expression should return only the value that identifies the account and should only be enabled on login and sign-up pages. Exclude passwords, authentication tokens, session cookies, and full request bodies.
+
 Cloudflare hashes this value to create a Hashed User ID for each account. Requests without the identifier are not linked to an account.
 
 If your endpoints do not return `2XX` status codes for success and `4XX` for failure, configure custom success and failure criteria so Cloudflare records each outcome correctly.
 
 #### Verify the User ID configuration
 
+Use a test account to send representative login and sign-up requests. Verify that each expression selects the expected identifier field in the request. If you export `RawUserID` through Logpush, confirm that the exported value matches the test account's identifier. Repeat these checks when you change an expression or request format.
+
 After traffic reaches your labeled login or sign-up endpoints, go to **Security** > **Account Abuse Protection** and confirm that accounts appear in the dashboard. Data may not appear immediately.
 
 | Result | Recommended action |
 | --- | --- |
-| Accounts and activity appear | The User ID configuration is working. |
+| Accounts and activity appear | Confirm that activity from the same test account is grouped under one Hashed User ID. |
 | Events appear, but accounts do not | Verify that the username location expression matches the account identifier in the request. |
 | No events or accounts appear | Verify your assigned role, endpoint labels, selected date range, and whether traffic has reached the configured endpoints. |
 
@@ -311,5 +315,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/bots/account-abuse-protection/#page","headline":"Account Abuse Protection (Early Access)","description":"Detect and investigate account abuse on login and registration endpoints.","url":"https://developers.cloudflare.com/bots/account-abuse-protection/","inLanguage":"en","image":"https://developers.cloudflare.com/bots/account-abuse-protection/og.png?v=9d30dd9cfa06989c","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Account takeover","Fake account creation"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/bots/account-abuse-protection/#page","headline":"Account Abuse Protection (Early Access)","description":"Detect and investigate account abuse on login and registration endpoints.","url":"https://developers.cloudflare.com/bots/account-abuse-protection/","inLanguage":"en","image":"https://developers.cloudflare.com/bots/account-abuse-protection/og.png?v=9d30dd9cfa06989c","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Account takeover","Fake account creation"]}
 ```

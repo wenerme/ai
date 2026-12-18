@@ -31,7 +31,7 @@ The [`compatibility_date`](https://developers.cloudflare.com/workers/configurati
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 }
 ```
@@ -41,7 +41,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 ```
 
@@ -57,7 +57,7 @@ The [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nod
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 }
 ```
@@ -67,7 +67,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 ```
 
@@ -152,7 +152,7 @@ Secrets (API keys, tokens, database credentials) must never appear in your Wrang
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 
 	// ✅ Good: non-secret configuration lives in version control
@@ -170,7 +170,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 
 [vars]
@@ -218,7 +218,7 @@ Each environment is treated separately. Bindings and vars need to be declared pe
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 
 	// This binding only applies to the root Worker
@@ -248,7 +248,7 @@ name = "my-api"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[kv_namespaces]]
@@ -305,7 +305,7 @@ The most common mistake with routes is missing the DNS record. Without a proxied
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 
 	// Option 1: Custom domain — Worker is the origin, DNS is managed automatically
@@ -324,7 +324,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[routes]]
@@ -770,7 +770,7 @@ Create a new `Client` on each request. Hyperdrive manages the underlying pool, s
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 
 	"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<YOUR_HYPERDRIVE_ID>" }],
@@ -782,7 +782,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[hyperdrive]]
@@ -998,7 +998,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
 	// Static site — no Worker script needed
 	"name": "my-static-site",
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
 
 	"assets": {
@@ -1010,7 +1010,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
 ```toml
 name = "my-static-site"
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 
 [assets]
@@ -1021,13 +1021,42 @@ For more information, refer to [Workers Static Assets](https://developers.cloudf
 
 ## Observability
 
-### Enable Workers Logs and Traces
+### Set up Workers Logs, Traces, and Issues
 
-Production Workers without observability are a black box. Enable logs and traces before you deploy to production. When an intermittent error appears, you need data already being collected to diagnose it.
+For a new Worker with runtime code, turn on [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/), [Traces](https://developers.cloudflare.com/workers/observability/traces/), and [Issues](https://developers.cloudflare.com/workers/observability/issues/). Issues groups related failures so you can identify recurring problems. Skip this configuration for static assets without Worker code.
 
-Enable them in your Wrangler configuration and use `head_sampling_rate` to control volume and manage costs. A sampling rate of `1` captures everything; lower it for high-traffic Workers.
+This example samples 5% of invocations for tracing. Logs keep their default sampling rate of 100%. On paid plans, log and trace ingestion and storage can exceed your [included usage](https://developers.cloudflare.com/observability/pricing/) and incur charges. Sampling reduces volume but does not cap costs.
 
-Use structured JSON logging with `console.log` so logs are searchable and filterable. Use `console.error` for errors and `console.warn` for warnings. These appear at the correct severity level in the Workers Observability dashboard.
+Use the configuration for the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) or Wrangler. If your project already specifies sampling rates or turns off a feature, keep those choices.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "my-worker",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-18",
+	compatibilityFlags: ["nodejs_compat"],
+	observability: {
+		enabled: true,
+		logs: { enabled: true },
+		traces: { enabled: true, headSamplingRate: 0.05 },
+		issues: { enabled: true },
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -1035,20 +1064,14 @@ Use structured JSON logging with `console.log` so logs are searchable and filter
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-18",
 	"compatibility_flags": ["nodejs_compat"],
-
 	"observability": {
 		"enabled": true,
-		"logs": {
-			// Capture 100% of logs — lower this for high-traffic Workers
-			"head_sampling_rate": 1,
-		},
-		"traces": {
-			"enabled": true,
-			"head_sampling_rate": 0.01, // Sample 1% of traces
-		},
-	},
+		"logs": { "enabled": true },
+		"traces": { "enabled": true, "head_sampling_rate": 0.05 },
+		"issues": { "enabled": true }
+	}
 }
 ```
 
@@ -1057,19 +1080,30 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-18"
 compatibility_flags = [ "nodejs_compat" ]
 
 [observability]
 enabled = true
 
   [observability.logs]
-  head_sampling_rate = 1
+  enabled = true
 
   [observability.traces]
   enabled = true
-  head_sampling_rate = 0.01
+  head_sampling_rate = 0.05
+
+  [observability.issues]
+  enabled = true
 ```
+
+For JavaScript and TypeScript, check that your build generates [source maps](https://developers.cloudflare.com/workers/observability/source-maps/) for the Worker. `cf deploy` uploads maps from the build output. Wrangler uses `upload_source_maps`.
+
+After deployment, send a test request and check Workers Logs. A single request might not produce a sampled trace. Issues shows failures that occur after you turn it on.
+
+### Write structured logs
+
+Use structured JSON logging with `console.log` so logs are searchable and filterable. Use `console.error` for errors and `console.warn` for warnings. Never log the entire `env` object or secrets.
 
 *src/index.jsjs*
 
@@ -1160,8 +1194,6 @@ const badHandler = {
 	},
 } satisfies ExportedHandler<Env>;
 ```
-
-For more information, refer to [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) and [Traces](https://developers.cloudflare.com/workers/observability/traces/).
 
 For more information on all available observability tools, refer to [Workers Observability](https://developers.cloudflare.com/workers/observability/).
 
@@ -1640,5 +1672,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/best-practices/#page","headline":"Workers Best Practices","description":"Code patterns and configuration guidance for building fast, reliable, observable, and secure Workers.","url":"https://developers.cloudflare.com/workers/best-practices/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/best-practices/og.png?v=d435c8b7aebe8dd9","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/best-practices/#page","headline":"Workers Best Practices","description":"Code patterns and configuration guidance for building fast, reliable, observable, and secure Workers.","url":"https://developers.cloudflare.com/workers/best-practices/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/best-practices/og.png?v=d435c8b7aebe8dd9","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

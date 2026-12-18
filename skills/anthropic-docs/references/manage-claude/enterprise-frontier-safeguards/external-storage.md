@@ -337,23 +337,30 @@ Tell Anthropic which bucket you plan to use:
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::external_storage::{
-      BetaAwsExternalStorageConfigParam, ExternalStorageCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::external_storage::{
+          BetaAwsExternalStorageConfigParam, ExternalStorageCreateParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let config = BetaAwsExternalStorageConfigParam::builder()
-      .account_id("111122223333")
-      .bucket_name("acme-claude-retention")
-      .region("us-east-1")
-      .build();
-  let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
-  let external_storage = client.beta().organization().external_storage();
-  let storage = external_storage.create(params).await?;
+      let config = BetaAwsExternalStorageConfigParam::builder()
+          .account_id("111122223333")
+          .bucket_name("acme-claude-retention")
+          .region("us-east-1")
+          .build();
+      let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+      let external_storage = client.beta().organization().external_storage();
+      let storage = external_storage.create(params).await?;
 
-  println!("id: {}", storage.id);
-  println!("status: {}", storage.status.kind());
+      println!("id: {}", storage.id);
+      println!("status: {}", storage.status.kind());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -723,7 +730,7 @@ Ask Anthropic to check your setup. The request has no body:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -770,13 +777,7 @@ Saving turns Anthropic Human Review off, which [can take up to 2 hours](https://
 
 Attach your bucket to each workspace that should use it. Attaching tells Anthropic to store that workspace’s Sealed Safety Data in your bucket.
 
-If the workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes.
-
-<Where cloud="claude" label="Claude Platform">
-
-Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
-
-</Where>
+If the workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), attaching your bucket moves the workspace to EFS. If the request fails and its `message` says the workspace can’t move to your own storage, [create a workspace with your bucket already attached](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-create-workspace-attached) instead.
 
 <Warning>
   Before you send this request, check that your key or token belongs to the organization whose workspaces will use this bucket. The first attach request that succeeds [ties your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin), its name, its KMS key, and its IAM roles to that organization. Treat this as permanent.
@@ -972,47 +973,55 @@ To attach your bucket, update the workspace with `POST /v1/organizations/workspa
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      organization::workspaces::{
-          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
-  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
-  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-      .safeguards_storage(storage)
-      .human_review(review);
-  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .inference_data_privacy(privacy)
-      .add_beta(AnthropicBeta::Efs2026_10_01);
-  let workspaces = client.beta().organization().workspaces();
-  let workspace = workspaces.update(params).await?;
+      let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
 
-  if let Some(privacy) = workspace.inference_data_privacy
-      && let Some(storage) = privacy.safeguards_storage
-  {
-      println!("safeguards_storage: {}", storage.kind());
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
 
-When the request succeeds, your bucket’s status becomes `active`. The example request also sets `inference_data_privacy.human_review` to type `disabled`, because in the Admin API an attach alone doesn’t turn [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) off. With Enterprise Frontier Safeguards (EFS), Anthropic Human Review is always off and your own team reviews the workspace’s [Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases).
+When the request succeeds, your bucket’s status becomes `active`. The example request also sets `inference_data_privacy.human_review` to type `disabled`. EFS needs [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) off, and in the Admin API an attach alone doesn’t turn it off. Your own team then reviews the workspace’s [Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases).
 
-An attach [doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Until it does, Sealed Safety Data from a workspace that had no [safety data bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) might go to Anthropic-managed storage. Until 10 minutes after the first new object arrives, send only test requests with no sensitive data, because Anthropic’s servers don’t all pick up the change at once. To confirm that the attach has taken effect, watch for new objects arriving under `slab/` or `safeguards-data/slab/` in your bucket. Neither the `active` status nor reading the workspace back shows that the attach has taken effect. If another workspace already sends data to this bucket, new objects don’t show it either, so ask your Anthropic account team before you send real traffic.
+An attach [doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Until it does, Sealed Safety Data from a workspace that had no [safety data bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) might go to Anthropic-managed storage. Until 10 minutes after the first new object arrives, send only test requests with no sensitive data, because Anthropic’s servers don’t all pick up the change at once. To confirm that the attach has taken effect, watch for new objects arriving under `slab/` or `safeguards-data/slab/` in your bucket. Neither the `active` status nor reading the workspace back shows that the attach has taken effect. If another workspace already sends data to this bucket, new objects don’t show that this attach has taken effect, so ask your Anthropic account team before you send real traffic.
 
-To move a workspace to another bucket, follow [Change your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-your-bucket). At step 1, [register](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-register) and [activate](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-activate) your new bucket. At step 2, send the attach request with the new bucket’s ID instead. If `transcripts_storage` names your old bucket, set it to the new bucket’s ID in the same request. Don’t [detach](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-stop) first, or new Sealed Safety Data can go to Anthropic-managed storage.
+To move a workspace to another bucket, follow [Change your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-your-bucket). At step 1, [register your new bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-register) and [activate the bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-activate). At step 2, send the attach request with the new bucket’s ID. If `transcripts_storage` names your old bucket, set it to the new bucket’s ID in the same request. Don’t [detach the old bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-stop) first, or new Sealed Safety Data can go to Anthropic-managed storage.
 
-The attach request can return errors such as these:
+If the request fails, check `error.details.error_code`. Unless the `message` lists changes that were saved, a request that fails with one of these codes changes nothing:
 
-* `human_review_on_with_external_storage`: Anthropic can return this if you leave `human_review` out while Anthropic Human Review is on.
-* `approval_required`: Your organization doesn’t have Anthropic’s approval to turn off Anthropic Human Review. The request changes nothing.
+* `human_review_on_with_external_storage`: Anthropic Human Review is on. Set `human_review` to type `disabled` in the same request.
+* `approval_required`: Your organization doesn’t have Anthropic’s approval to turn off Anthropic Human Review.
+* `baa_confirmation_required`: Your organization has a Business Associate Agreement (BAA). [Turn on EFS in the Claude Console](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) and select the checkbox about protected health information.
 * `workspace_policy_violation`: Your organization’s policy refuses the request, for example because it requires Anthropic Human Review.
-* `transcripts_storage_required`: Nothing changes. [Set `transcripts_storage` too](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach-transcripts) in the same request.
+* `transcripts_storage_required`: [Set `transcripts_storage` too](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach-transcripts) in the same request.
 * `storage_not_attachable`: Your bucket isn’t activated, or `external_storage_id` doesn’t name External Storage in your organization. [Activate your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-activate) or correct the ID, then send the request again. If the `message` gives another reason, contact your Anthropic account team.
 * `storage_profile_mismatch`: Your bucket and the workspace must have the same user profile, or both have none. Do what the `message` says.
 
@@ -1024,11 +1033,15 @@ To send Transcripts and Safety Cases to your bucket, set `inference_data_privacy
 
 #### Create a workspace with your bucket already attached
 
-To create a workspace with your bucket already attached, send the same `inference_data_privacy` settings to `POST /v1/organizations/workspaces`. The attach still [doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). In an organization with a Legacy ZDR arrangement, create the workspace in the Claude Console instead, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes.
+To create a workspace with your bucket already attached, send the same `inference_data_privacy` (java, php: `inferenceDataPrivacy`; csharp, go: `InferenceDataPrivacy`) settings in a [Create Workspace](https://platform.claude.com/docs/en/api/beta/organization/workspaces/create) request. The new workspace uses EFS, even if your organization has Legacy ZDR. The attach still [doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take).
 
-If the create request returns `approval_required`, `grant_required`, `authorization_check_unavailable`, `human_review_on_with_external_storage`, or `transcripts_storage_required`, the workspace isn’t created.
+If the request returns one of these error codes, the workspace isn’t created:
 
-Approval for chosen workspaces can’t cover a workspace that doesn’t exist yet. If the create request returns `grant_required`, create the workspace without `inference_data_privacy`, ask your Anthropic account team to have the workspace approved, and then attach your bucket as [Attach your bucket to a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) describes.
+* `approval_required`, `baa_confirmation_required`, `human_review_on_with_external_storage`, or `transcripts_storage_required`: See the same code in the errors for [an attach request](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
+* `authorization_check_unavailable`: Wait the number of seconds in the `Retry-After` header. Then, send the request again.
+* `grant_required`: If Anthropic approved only specific workspaces, that approval doesn’t cover a new one. If your organization has Legacy ZDR, contact your Anthropic account team. Otherwise, create the workspace without a bucket and ask your account team to have it approved. Then, [attach your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
+
+If the request returns `workspace_created_incomplete`, the workspace exists, so don’t send the request again. See [Troubleshooting on Manage customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting).
 
 </Where>
 
@@ -1619,23 +1632,30 @@ Tell Anthropic which bucket you plan to use, so that the Claude Console can fill
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::external_storage::{
-      BetaGcpExternalStorageConfigParam, ExternalStorageCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::external_storage::{
+          BetaGcpExternalStorageConfigParam, ExternalStorageCreateParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let config = BetaGcpExternalStorageConfigParam::builder()
-      .project_number("123456789012")
-      .bucket_name("acme-claude-retention")
-      .region("us-east5")
-      .build();
-  let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
-  let external_storage = client.beta().organization().external_storage();
-  let storage = external_storage.create(params).await?;
+      let config = BetaGcpExternalStorageConfigParam::builder()
+          .project_number("123456789012")
+          .bucket_name("acme-claude-retention")
+          .region("us-east5")
+          .build();
+      let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+      let external_storage = client.beta().organization().external_storage();
+      let storage = external_storage.create(params).await?;
 
-  println!("id: {}", storage.id);
-  println!("status: {}", storage.status.kind());
+      println!("id: {}", storage.id);
+      println!("status: {}", storage.status.kind());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1830,7 +1850,7 @@ Ask Anthropic to check your setup. The request has no body:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -1976,7 +1996,7 @@ You can delete an External Storage only if no workspace has ever used it. Its st
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let deleted = external_storage
@@ -2006,19 +2026,7 @@ Once your bucket passes its test, select it for each workspace that should use i
 
 <Where method="api" label="Admin API">
 
-Once your bucket is activated, attach it to each workspace that should use it. If a workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes.
-
-<Where cloud="claude" label="Claude Platform">
-
-Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
-
-</Where>
-
-<Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
-
-Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
-
-</Where>
+Once your bucket is activated, attach it to each workspace that should use it. If a workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), attaching your bucket moves the workspace to EFS. If the request fails and its `message` says the workspace can’t move to your own storage, [create a workspace with your bucket already attached](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-create-workspace-attached) instead.
 
 </Where>
 
@@ -2250,31 +2258,38 @@ To attach your bucket, update the workspace with `POST /v1/organizations/workspa
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      organization::workspaces::{
-          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
-  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
-  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-      .safeguards_storage(storage)
-      .human_review(review);
-  let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
-      .inference_data_privacy(privacy)
-      .add_beta(AnthropicBeta::Efs2026_10_01);
-  let workspaces = client.beta().organization().workspaces();
-  let workspace = workspaces.update(params).await?;
+      let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
 
-  if let Some(privacy) = workspace.inference_data_privacy
-      && let Some(storage) = privacy.safeguards_storage
-  {
-      println!("safeguards_storage: {}", storage.kind());
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -2282,6 +2297,8 @@ To attach your bucket, update the workspace with `POST /v1/organizations/workspa
 Your bucket’s status becomes `active`. The example also sets `inference_data_privacy.human_review` to type `disabled`, because an attach alone doesn’t turn [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) off.
 
 To send Transcripts and Safety Cases to your bucket, also set `inference_data_privacy.transcripts_storage` to type `external` with the same `id` in the same request. This field is the Claude Console’s **Safety Case and Transcript storage**.
+
+To create a workspace with your bucket already attached, send the same `inference_data_privacy` (java, php: `inferenceDataPrivacy`; csharp, go: `InferenceDataPrivacy`) settings in a [Create Workspace](https://platform.claude.com/docs/en/api/beta/organization/workspaces/create) request. The new workspace uses EFS, even if your organization has Legacy ZDR. If the request returns `workspace_created_incomplete`, the workspace exists, so don’t send the request again.
 
 An attach doesn’t take effect right away, so [confirm that objects arrive](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#confirm-that-objects-arrive) before you send traffic that you need stored in your bucket.
 
@@ -2292,11 +2309,12 @@ If the request fails, check `error.details.error_code`. Unless the `message` lis
 | `storage_verification_failed` | Do what `error.details.failed_checks` says. Contact your Anthropic account team before you register another bucket. |
 | `human_review_on_with_external_storage` | Set `human_review` to type `disabled` in the same request. |
 | `approval_required` | Get Anthropic’s approval to turn Anthropic Human Review off. See [Set up Enterprise Frontier Safeguards on Claude Platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). |
+| `baa_confirmation_required` | Your organization has a Business Associate Agreement (BAA). [Turn on EFS in the Claude Console](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) and select the checkbox about protected health information. |
 | `workspace_policy_violation` | Your organization’s policy refuses the request, for example because it requires Anthropic Human Review. [Change the policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) first. |
 | `storage_not_attachable` | Your bucket isn’t activated, or `external_storage_id` doesn’t name External Storage in your organization. [Activate your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-activate) or correct the ID, then send the request again. If the `message` gives another reason, contact your Anthropic account team. |
 | `storage_profile_mismatch` | Your bucket and the workspace must have the same user profile, or both have none. Do what the `message` says. |
 
-[Troubleshooting for the Admin API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting) covers `grant_required` and errors on `transcripts_storage`.
+[Troubleshooting for the Admin API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting) covers `grant_required`, `workspace_created_incomplete`, and errors on `transcripts_storage`.
 
 </Where>
 
@@ -2420,7 +2438,7 @@ Get your bucket’s External Storage to see its status:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -2663,31 +2681,38 @@ Before you change or remove a workspace’s bucket, [respond to its open Safety 
      ```
 
      ```rust Rust
-     use anthropic::types::beta::{
-         AnthropicBeta,
-         organization::workspaces::{
-             BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-             BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+     use anthropic::{
+         Client,
+         types::beta::{
+             AnthropicBeta,
+             organization::workspaces::{
+                 BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+                 BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+             },
          },
      };
 
-     let client = anthropic::Client::from_env()?;
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
 
-     let storage = BetaStorageMemberParam::internal();
-     let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
-     let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-         .safeguards_storage(storage)
-         .human_review(review);
-     let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
-         .inference_data_privacy(privacy)
-         .add_beta(AnthropicBeta::Efs2026_10_01);
-     let workspaces = client.beta().organization().workspaces();
-     let workspace = workspaces.update(params).await?;
+         let storage = BetaStorageMemberParam::internal();
+         let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+         let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+             .safeguards_storage(storage)
+             .human_review(review);
+         let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+             .inference_data_privacy(privacy)
+             .add_beta(AnthropicBeta::Efs2026_10_01);
+         let workspaces = client.beta().organization().workspaces();
+         let workspace = workspaces.update(params).await?;
 
-     if let Some(privacy) = workspace.inference_data_privacy
-         && let Some(storage) = privacy.safeguards_storage
-     {
-         println!("safeguards_storage: {}", storage.kind());
+         if let Some(privacy) = workspace.inference_data_privacy
+             && let Some(storage) = privacy.safeguards_storage
+         {
+             println!("safeguards_storage: {}", storage.kind());
+         }
+         Ok(())
      }
      ```
    </CodeGroup>

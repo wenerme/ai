@@ -374,16 +374,15 @@ let message = client.beta().messages().create(params).await?;
 
 ## Forward compatibility
 
-You can use API features that the SDK has no types for. Send a parameter with `extra_field()`, and read a response field with `field()`:
+You can use API features that the SDK has no types for. Send a parameter with `extra_field()`. To read a response field, turn the response into JSON with the `serde_json` crate (`cargo add serde_json`):
 
 ```rust
 let message = client
     .messages()
     .create(params.extra_field("new_parameter", true))
     .await?;
-if let Some(value) = message.field("new_field") {
-    println!("{value}");
-}
+let fields = serde_json::to_value(&message)?;
+println!("{}", fields["new_field"]); // null if the response has no such field
 ```
 
 To call an endpoint that the SDK has no method for, use `get()`, `post()`, and the other HTTP methods of the client:

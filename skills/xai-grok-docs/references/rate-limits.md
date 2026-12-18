@@ -103,7 +103,7 @@ import os
 import time
 from openai import OpenAI, RateLimitError
 
-client = OpenAI(base_url="https://api.x.ai/v1", api_key=os.getenv("XAI_API_KEY"))
+client = OpenAI(base_url="https://api.grok.com/v1", api_key=os.getenv("XAI_API_KEY"))
 
 def request_with_backoff(messages, max_retries=5):
     for attempt in range(max_retries):

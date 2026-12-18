@@ -156,7 +156,7 @@ Lists OpenAI-hosted environments owned by the authenticated principal. Requires 
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 

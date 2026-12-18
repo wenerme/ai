@@ -14,9 +14,9 @@ Retrieves a reusable agent by ID. See [agent configuration](/api/docs/guides/age
 
 ### Returns
 
-- `Agent object { id, created_at, instructions, 12 more }`
+- `Agent object { id, created_at, instructions, 13 more }`
 
-  A reusable agent scoped to the caller's project.
+  A reusable agent saved in your project or published by OpenAI.
 
   - `id: string`
 
@@ -480,6 +480,138 @@ Retrieves a reusable agent by ID. See [agent configuration](/api/docs/guides/age
 
       Always false. Context compaction is blocking.
 
+  - `default_environment: optional None { type }  or OpenAIHosted { container_size, desktop, network, 4 more }  or null`
+
+    The agent's default environment, or null if no default is saved.
+
+    - `None object { type }`
+
+      Sessions run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { container_size, desktop, network, 4 more }`
+
+      Sessions start in a fresh OpenAI-hosted sandbox.
+
+      - `container_size: "small" or "medium" or "large" or null`
+
+        The CPU and memory tier, or null to use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: object { enabled }  or null`
+
+        Desktop provisioning, when configured.
+
+        - `enabled: boolean`
+
+          Whether the environment provisions a desktop and browser proxy.
+
+      - `network: object { access, allowed_domains }  or null`
+
+        Network access after setup, or null to use the session default.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: array of string`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 2000`
+
+      - `packages: object { npm, python, system }`
+
+        Packages installed before setup commands run.
+
+        - `npm: array of string`
+
+          npm packages installed globally in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: array of string`
+
+          Python packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: array of string`
+
+          System packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `setup_commands: array of object { command, cwd }  or null`
+
+        All setup commands for an agent published by OpenAI, or null for a project agent.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: string or null`
+
+          The working directory, or null to use the default of `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `skills: optional array of object { skill_id, type, version }  or null`
+
+        Skill references in order, or null if any skill uses a private inline archive.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `skill_id: string`
+
+          The referenced skill ID.
+
+          `minLength: 0`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: string or null`
+
+          A version number, `latest`, or null to use the default version.
+
+          `minLength: 0`
+
   - `experimental: optional object { time_awareness }`
 
     The effective experimental settings for the agent.
@@ -539,6 +671,9 @@ curl https://api.openai.com/v1/agents/$AGENT_ID \
   "updated_at": 0,
   "compaction": {
     "async": true
+  },
+  "default_environment": {
+    "type": "none"
   },
   "experimental": {
     "time_awareness": true

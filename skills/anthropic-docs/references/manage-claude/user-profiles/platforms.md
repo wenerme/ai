@@ -18,6 +18,8 @@ On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, either [ac
 
 Pick the organization carefully before you link anything to it, because you can’t unlink an account or project yourself. For the limits on links, see [If you need to move or add a link](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#if-you-need-to-move-or-add-a-link).
 
+If you offer end customers zero data retention (ZDR), [plan how to separate traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) with your Anthropic account team before you link anything.
+
 ## If you use Amazon Bedrock
 
 * **Where you create user profiles:** In an organization on the Claude API, unless you [create them on Claude Platform on AWS instead](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).

@@ -5,7 +5,7 @@ description: "Browse EmpirioLabs AI model IDs, capabilities, context windows, an
 
 # [EmpirioLabs AI logo]EmpirioLabs AI
 
-Access 72 EmpirioLabs AI models through Mastra's model router. Authentication is handled automatically using the `EMPIRIOLABS_API_KEY` environment variable.
+Access 71 EmpirioLabs AI models through Mastra's model router. Authentication is handled automatically using the `EMPIRIOLABS_API_KEY` environment variable.
 
 Learn more in the [EmpirioLabs AI documentation](https://docs.empiriolabs.ai).
 
@@ -858,7 +858,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "empiriolabs/step-5-preview"
+      ? "empiriolabs/step-5"
       : "empiriolabs/deepseek-v4-1-flash-1017";
   }
 });

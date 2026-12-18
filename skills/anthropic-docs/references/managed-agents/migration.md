@@ -276,9 +276,12 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   ```
 
   ```rust Rust
-  let mut params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [MessageParam::user(task)], 1024)
-          .tools(tools);
+  let mut params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([MessageParam::user(task)])
+      .tools(tools)
+      .build();
   loop {
       let response = client.messages().create(&params).await?;
       if response.stop_reason != Some(StopReason::ToolUse) {
@@ -1297,93 +1300,105 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      agents::{
-          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
-          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
-      },
-      environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
-      sessions::{
-          BetaManagedAgentsAgentParams, SessionCreateParams,
-          events::{
-              BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
-              BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
-              BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+  // cargo add serde --features derive
+  use anthropic::{
+      Client,
+      types::beta::{
+          agents::{
+              AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+              BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+          },
+          environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+          sessions::{
+              BetaManagedAgentsAgentParams, SessionCreateParams,
+              events::{
+                  BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                  BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+                  BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+              },
           },
       },
   };
   use serde_json::json;
 
-  let client = anthropic::Client::from_env()?;
-
-  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
-      "type": "object",
-      "properties": { "city": { "type": "string" } },
-      "required": ["city"],
-  }))?;
-  let tool = BetaManagedAgentsCustomToolParams::builder()
-      .name("get_weather")
-      .description("Get the current weather for a city.")
-      .input_schema(schema)
-      .build();
-  let params = AgentCreateParams::builder()
-      .name("weather-agent")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .system("You are a concise weather assistant.")
-      .add_tool(tool)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
-
-  let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
-  let params = EnvironmentCreateParams::new("weather-env")
-      .config(BetaCloudConfigParams::new().networking(networking));
-  let environment = client.beta().environments().create(params).await?;
-
-  let params = SessionCreateParams::builder()
-      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
-      .environment_id(&environment.id)
-      .build();
-  let session = client.beta().sessions().create(params).await?;
+  #[derive(serde::Deserialize)]
+  struct GetWeather {
+      city: String,
+  }
 
   fn get_weather(city: &str) -> String {
       format!("{city}: 18°C, clear")
   }
 
-  let events = client.beta().sessions().events();
-  let mut stream = events.stream(&session.id).await?;
-  let message = BetaManagedAgentsEventParams::user_message("What's the weather in Tokyo?");
-  let params = EventSendParams::builder()
-      .session_id(&session.id)
-      .events([message])
-      .build();
-  events.send(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  while let Some(event) = stream.try_next().await? {
-      match event {
-          Event::AgentMessage(event) => {
-              for block in event.content {
-                  if let Block::Text(block) = block {
-                      print!("{}", block.text);
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": { "city": { "type": "string" } },
+          "required": ["city"],
+      }))?;
+      let tool = BetaManagedAgentsCustomToolParams::builder()
+          .name("get_weather")
+          .description("Get the current weather for a city.")
+          .input_schema(schema)
+          .build();
+      let params = AgentCreateParams::builder()
+          .name("weather-agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .system("You are a concise weather assistant.")
+          .add_tool(tool)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+
+      let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+      let params = EnvironmentCreateParams::new("weather-env")
+          .config(BetaCloudConfigParams::new().networking(networking));
+      let environment = client.beta().environments().create(params).await?;
+
+      let params = SessionCreateParams::builder()
+          .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+          .environment_id(&environment.id)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session.id).await?;
+      let message = BetaManagedAgentsEventParams::user_message("What's the weather in Tokyo?");
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .events([message])
+          .build();
+      events.send(params).await?;
+
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentMessage(event) => {
+                  for block in event.content {
+                      if let Block::Text(block) = block {
+                          print!("{}", block.text);
+                      }
                   }
+                  println!();
               }
-              println!();
-          }
-          Event::AgentCustomToolUse(call) => {
-              let output = get_weather(call.input["city"].as_str().unwrap_or_default());
-              let result = BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
-              let params = EventSendParams::builder()
-                  .session_id(&session.id)
-                  .events([result])
-                  .build();
-              events.send(params).await?;
-          }
-          Event::SessionStatusIdle(idle) => {
-              if let StopReason::EndTurn(_) = idle.stop_reason {
+              Event::AgentCustomToolUse(call) => {
+                  let GetWeather { city } = serde_json::from_value(call.input)?;
+                  let output = get_weather(&city);
+                  let result = BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+                  let params = EventSendParams::builder()
+                      .session_id(&session.id)
+                      .events([result])
+                      .build();
+                  events.send(params).await?;
+              }
+              Event::SessionStatusIdle(idle) if let StopReason::EndTurn(_) = idle.stop_reason => {
                   break;
               }
+              _ => {}
           }
-          _ => {}
       }
+      Ok(())
   }
   ```
 </CodeGroup>

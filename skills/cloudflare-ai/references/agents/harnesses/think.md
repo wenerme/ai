@@ -183,7 +183,7 @@ function Chat() {
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Set this to today's date
-  "compatibility_date": "2026-12-08",
+  "compatibility_date": "2026-12-18",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -211,7 +211,7 @@ function Chat() {
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-18"
 compatibility_flags = ["nodejs_compat"]
 
 [ai]
@@ -228,27 +228,68 @@ tag = "v1"
 
 ### Tracing
 
-Think uses `wrapAISDK()` internally to instrument model turns, tool calls, and approval lifecycle segments. You do not need to wrap the AI SDK or configure an adapter. To send `invoke_agent`, `chat`, `execute_tool`, and `tool_approval` spans to Workers Observability, turn on Workers traces:
+Think instruments its own model calls and tool calls. You do not need to wrap the AI SDK. Requires `@cloudflare/think` 0.26.0 or later, `agents` 0.37.0 or later, and the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) (or Wrangler 4.172.0 or later). To send each turn's `invoke_agent`, `chat`, and `execute_tool` spans to the Agents view in the Cloudflare dashboard, turn on agent tracing in your account's [Observability settings ↗︎](https://dash.cloudflare.com/?to=/:account/observability/settings), then add an `otlp` binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-agent",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-18",
+  	env: {
+  		OTLP: bindings.otlp(),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "observability": {
-    "traces": {
-      "enabled": true
-    }
+  "otlp": {
+    "binding": "OTLP"
   }
 }
 ```
 
 ```toml
-[observability.traces]
-enabled = true
+[otlp]
+binding = "OTLP"
 ```
 
-Traces appear in the Agents view in the Cloudflare Dashboard. You can inspect conversations and trace timelines. To turn tracing off, set `observability.traces.enabled` to `false`. You do not need to change the Think agent class.
+Pass the binding to the `tracing` property of your agent class:
 
-For span attributes, payload controls, exporting traces, and direct AI SDK v6 or v7 setup, refer to [Tracing](https://developers.cloudflare.com/agents/runtime/observability/tracing/).
+```js
+import { Think } from "@cloudflare/think";
+
+export class MyAgent extends Think {
+	tracing = { exporter: this.env.OTLP };
+}
+```
+
+```ts
+import { Think } from "@cloudflare/think";
+
+export class MyAgent extends Think<Env> {
+	tracing = { exporter: this.env.OTLP };
+}
+```
+
+With `tracing` set, Think records messages, system instructions, tool definitions, tool arguments and results, and error text. To record metadata only, add `content: false` next to `exporter`. Without `tracing`, Think writes Workers custom spans that do not appear in the Agents view.
+
+For identity defaults, content options, sampling, and exporting traces, refer to [Tracing](https://developers.cloudflare.com/agents/runtime/observability/tracing/).
 
 ## Think vs AIChatAgent
 
@@ -541,5 +582,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/agents/harnesses/think/#page","headline":"Think","description":"Opinionated chat agent framework with built-in tools, persistent memory, lifecycle hooks, streaming, messengers, scheduled tasks, Workflows, and sub-agent RPC.","url":"https://developers.cloudflare.com/agents/harnesses/think/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/og.png?v=e3ee81dca3f64261","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/agents/harnesses/think/#page","headline":"Think","description":"Opinionated chat agent framework with built-in tools, persistent memory, lifecycle hooks, streaming, messengers, scheduled tasks, Workflows, and sub-agent RPC.","url":"https://developers.cloudflare.com/agents/harnesses/think/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/og.png?v=e3ee81dca3f64261","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

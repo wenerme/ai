@@ -47,7 +47,7 @@ requests, enforce security limits, and track usage to your account.
     [project verification](/docs/verification) before they can use the free
     tier.
 
-[Create a Gemini API Key](https://aistudio.google.com/apikey)
+[Get API key](https://aistudio.google.com/apikey)
 
 Set your key as an environment variable:
 

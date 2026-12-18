@@ -2,7 +2,9 @@
 
 **post** `/fine_tuning/jobs/{fine_tuning_job_id}/cancel`
 
-This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+This operation shut down for self-serve fine-tuning on December 15, 2026.
+Existing fine-tuned models can serve requests until their base model shuts down.
+See the [fine-tuning deprecation notice](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Immediately cancel a fine-tune job.
 
@@ -903,32 +905,3 @@ Immediately cancel a fine-tune job.
           - `number`
 
             `minimum: 1`, `maximum: 50`
-
-### Example
-
-```http
-curl -X POST https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/cancel \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "object": "fine_tuning.job",
-  "id": "ftjob-abc123",
-  "model": "gpt-4.1-mini-2025-04-14",
-  "created_at": 1721764800,
-  "fine_tuned_model": null,
-  "organization_id": "org-123",
-  "result_files": [],
-  "status": "cancelled",
-  "validation_file": "file-abc123",
-  "training_file": "file-abc123",
-  "error": {},
-  "finished_at": null,
-  "seed": null,
-  "trained_tokens": null,
-  "hyperparameters": null
-}
-```

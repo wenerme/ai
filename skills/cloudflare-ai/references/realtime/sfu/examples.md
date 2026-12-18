@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Explore embedded devices, cloud gaming, AI audio, and browser video rooms built with Realtime SFU.
+description: Explore embedded devices, cloud gaming, AI audio, browser video rooms, and phone dial-in built with Realtime SFU.
 title: Examples
 image: https://developers.cloudflare.com/realtime/sfu/examples/og.png?v=9f9a3ed1c2dd9ddd
 ---
@@ -37,6 +37,10 @@ Connect speech-to-text and text-to-speech services through WebSocket adapters.
 
 Start with two browser participants, then inspect presence, discovery, and media lifecycle.
 
+### [Phone dial-in](https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/)
+
+Join a shared line in your browser, answer an incoming phone call, and test audio in both directions.
+
 The [video-room quickstart](https://developers.cloudflare.com/realtime/sfu/get-started/) is the default introduction to publishing and receiving media. The application examples are experimental; their guides identify integration work and known limitations.
 
 ## Learn a specific feature
@@ -62,5 +66,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/sfu/examples/#page","headline":"Examples","description":"Explore embedded devices, cloud gaming, AI audio, and browser video rooms built with Realtime SFU.","url":"https://developers.cloudflare.com/realtime/sfu/examples/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/examples/og.png?v=9f9a3ed1c2dd9ddd","dateModified":"2026-09-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/sfu/examples/#page","headline":"Examples","description":"Explore embedded devices, cloud gaming, AI audio, browser video rooms, and phone dial-in built with Realtime SFU.","url":"https://developers.cloudflare.com/realtime/sfu/examples/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/examples/og.png?v=9f9a3ed1c2dd9ddd","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

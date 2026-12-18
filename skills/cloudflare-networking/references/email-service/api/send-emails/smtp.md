@@ -50,7 +50,7 @@ Treat this token as a credential. Anyone with it can send email from any onboard
 
 ## Quickstart
 
-Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** permission, and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
+Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** [permission](https://developers.cloudflare.com/fundamentals/api/reference/permissions/#account-permissions), and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
 
 ```sh
 cat > mail.txt <<EOF

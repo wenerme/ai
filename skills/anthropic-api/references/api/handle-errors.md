@@ -263,43 +263,53 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
 
   ```rust Rust
   use anthropic::{
-      ApiErrorKind, CallError,
+      ApiErrorKind, CallError, Client,
       error::ErrorCode,
       types::messages::{MessageCreateParams, MessageParam, Model},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  match client.messages().create(params).await {
-      Ok(_) => {}
-      Err(CallError::Api(error))
-          if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached) =>
-      {
-          // One error code: enforced_spend_limit_reached
-          let message = error.message().unwrap_or_default();
-          println!("Monthly spend cap reached: {message}");
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      match client.messages().create(params).await {
+          Ok(_) => {}
+          Err(CallError::Api(error))
+              if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached) =>
+          {
+              // One error code: enforced_spend_limit_reached
+              let message = error.message().unwrap_or_default();
+              println!("Monthly spend cap reached: {message}");
+          }
+          Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit => {
+              // One HTTP status: any other 429
+              let request_id = error.request_id().unwrap_or_default();
+              println!("Rate limited. Request ID: {request_id}");
+          }
+          Err(CallError::Connection(_) | CallError::Timeout(_)) => {
+              // An error with no response, such as a network failure or a timeout
+              println!("Connection failed");
+          }
+          Err(CallError::Api(error)) => {
+              // Every other error response
+              println!("{}", error.status()); // HTTP status
+              let error_type = error.error_type().map_or("none", |kind| kind.as_str());
+              println!("{error_type}"); // error.type
+              println!("{}", error.message().unwrap_or("none")); // error.message
+              let error_code = error.error_code().map_or("none", |code| code.as_str());
+              println!("{error_code}"); // error.details.error_code if any
+              println!("{:?}", error.details()); // error.details if any
+              println!("{}", error.request_id().unwrap_or("none")); // request_id
+          }
+          Err(error) => return Err(error.into()),
       }
-      Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit => {
-          // One HTTP status: any other 429
-          let request_id = error.request_id().unwrap_or_default();
-          println!("Rate limited. Request ID: {request_id}");
-      }
-      Err(CallError::Connection(_) | CallError::Timeout(_)) => {
-          // An error with no response, such as a network failure or a timeout
-          println!("Connection failed");
-      }
-      Err(CallError::Api(error)) => {
-          // Every other error response
-          println!("{}", error.status()); // HTTP status
-          println!("{:?}", error.error_type().map(|kind| kind.as_str())); // error.type
-          println!("{:?}", error.message()); // error.message
-          println!("{:?}", error.error_code().map(|code| code.as_str())); // error.details.error_code if any
-          println!("{:?}", error.details()); // error.details if any
-          println!("{:?}", error.request_id()); // request_id
-      }
-      Err(error) => return Err(error.into()),
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -530,32 +540,40 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
   use std::io::{Write, stdout};
 
   use anthropic::{
-      ErrorType, StreamError,
+      Client, ErrorType, StreamError,
       types::messages::{MessageCreateParams, MessageParam, Model},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let mut stream = client.messages().create_stream(params).await?;
-  while let Some(event) = stream.try_next().await.transpose() {
-      match event {
-          Ok(event) => {
-              if let Some(text) = event.text_delta() {
-                  print!("{text}");
-                  stdout().flush()?;
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await.transpose() {
+          match event {
+              Ok(event) => {
+                  if let Some(text) = event.text_delta() {
+                      print!("{text}");
+                      stdout().flush()?;
+                  }
               }
+              Err(StreamError::Event(error))
+                  if error.error_type() == Some(&ErrorType::Overloaded) =>
+              {
+                  // One error.type: overloaded_error
+                  println!("\nOverloaded: {}", error.message().unwrap_or_default());
+                  break;
+              }
+              Err(error) => return Err(error.into()),
           }
-          Err(StreamError::Event(error))
-              if error.error_type() == Some(&ErrorType::Overloaded) =>
-          {
-              // One error.type: overloaded_error
-              println!("\nOverloaded: {}", error.message().unwrap_or_default());
-              break;
-          }
-          Err(error) => return Err(error.into()),
       }
+      Ok(())
   }
   ```
 </CodeGroup>

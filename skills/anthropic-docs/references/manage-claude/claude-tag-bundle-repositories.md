@@ -121,7 +121,7 @@ To call these endpoints, you need the following:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let result = client
       .beta()
@@ -298,7 +298,7 @@ To add one repository, read the current list and send it back with the new entry
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RepositoryUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").repositories([
       "acme-labs/*",
@@ -499,7 +499,7 @@ To move a repository from one list to the other, send both lists in one request.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RepositoryUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq")
       .repositories(["acme-labs/*", "acme/web"])

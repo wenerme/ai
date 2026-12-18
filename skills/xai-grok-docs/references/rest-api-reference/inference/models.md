@@ -66,12 +66,12 @@ List all models available to the authenticating API key, including model names (
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/models \
+curl -s https://api.grok.com/v1/models \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
-const response = await fetch('https://api.x.ai/v1/models', {
+const response = await fetch('https://api.grok.com/v1/models', {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -88,7 +88,7 @@ import os
 import requests
 
 response = requests.get(
-    "https://api.x.ai/v1/models",
+    "https://api.grok.com/v1/models",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -220,14 +220,14 @@ Get information about a model with its model\_id, including pricing.
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/models/grok-4.7 \
+curl -s https://api.grok.com/v1/models/grok-4.7 \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
 const modelId = 'grok-4.7';
 
-const response = await fetch(`https://api.x.ai/v1/models/${modelId}`, {
+const response = await fetch(`https://api.grok.com/v1/models/${modelId}`, {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -246,7 +246,7 @@ import requests
 model_id = "grok-4.7"
 
 response = requests.get(
-    f"https://api.x.ai/v1/models/{model_id}",
+    f"https://api.grok.com/v1/models/{model_id}",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -331,12 +331,12 @@ List all chat and image understanding models available to the authenticating API
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/language-models \
+curl -s https://api.grok.com/v1/language-models \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
-const response = await fetch('https://api.x.ai/v1/language-models', {
+const response = await fetch('https://api.grok.com/v1/language-models', {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -353,7 +353,7 @@ import os
 import requests
 
 response = requests.get(
-    "https://api.x.ai/v1/language-models",
+    "https://api.grok.com/v1/language-models",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -494,14 +494,14 @@ Get full information about a chat or image understanding model with its model\_i
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/language-models/grok-4.7 \
+curl -s https://api.grok.com/v1/language-models/grok-4.7 \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
 const modelId = 'grok-4.7';
 
-const response = await fetch(`https://api.x.ai/v1/language-models/${modelId}`, {
+const response = await fetch(`https://api.grok.com/v1/language-models/${modelId}`, {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -520,7 +520,7 @@ import requests
 model_id = "grok-4.7"
 
 response = requests.get(
-    f"https://api.x.ai/v1/language-models/{model_id}",
+    f"https://api.grok.com/v1/language-models/{model_id}",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -608,12 +608,12 @@ List all image generation models available to the authenticating API key with fu
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/image-generation-models \
+curl -s https://api.grok.com/v1/image-generation-models \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
-const response = await fetch('https://api.x.ai/v1/image-generation-models', {
+const response = await fetch('https://api.grok.com/v1/image-generation-models', {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -630,7 +630,7 @@ import os
 import requests
 
 response = requests.get(
-    "https://api.x.ai/v1/image-generation-models",
+    "https://api.grok.com/v1/image-generation-models",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -715,14 +715,14 @@ Get full information about an image generation model with its model\_id.
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/image-generation-models/grok-imagine-image-2.0 \
+curl -s https://api.grok.com/v1/image-generation-models/grok-imagine-image-2.0 \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
 const modelId = 'grok-imagine-image-2.0';
 
-const response = await fetch(`https://api.x.ai/v1/image-generation-models/${modelId}`, {
+const response = await fetch(`https://api.grok.com/v1/image-generation-models/${modelId}`, {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -741,7 +741,7 @@ import requests
 model_id = "grok-imagine-image-2.0"
 
 response = requests.get(
-    f"https://api.x.ai/v1/image-generation-models/{model_id}",
+    f"https://api.grok.com/v1/image-generation-models/{model_id}",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -802,12 +802,12 @@ List all video generation models available to the authenticating API key with fu
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/video-generation-models \
+curl -s https://api.grok.com/v1/video-generation-models \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
-const response = await fetch('https://api.x.ai/v1/video-generation-models', {
+const response = await fetch('https://api.grok.com/v1/video-generation-models', {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -824,7 +824,7 @@ import os
 import requests
 
 response = requests.get(
-    "https://api.x.ai/v1/video-generation-models",
+    "https://api.grok.com/v1/video-generation-models",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },
@@ -894,14 +894,14 @@ Get full information about a video generation model with its model\_id.
 ### Code Examples
 
 ```bash
-curl -s https://api.x.ai/v1/video-generation-models/grok-imagine-video-1.5 \
+curl -s https://api.grok.com/v1/video-generation-models/grok-imagine-video-1.5 \
   -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
 ```javascriptWithoutSDK
 const modelId = 'grok-imagine-video-1.5';
 
-const response = await fetch(`https://api.x.ai/v1/video-generation-models/${modelId}`, {
+const response = await fetch(`https://api.grok.com/v1/video-generation-models/${modelId}`, {
   headers: {
     Authorization: `Bearer ${process.env.XAI_API_KEY}`,
   },
@@ -920,7 +920,7 @@ import requests
 model_id = "grok-imagine-video-1.5"
 
 response = requests.get(
-    f"https://api.x.ai/v1/video-generation-models/{model_id}",
+    f"https://api.grok.com/v1/video-generation-models/{model_id}",
     headers={
         "Authorization": f"Bearer {os.environ['XAI_API_KEY']}",
     },

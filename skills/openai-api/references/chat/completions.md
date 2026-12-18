@@ -38,9 +38,8 @@ Content type: `application/json`
 
   - `ChatCompletionDeveloperMessageParam object { content, role, name }`
 
-    Developer-provided instructions that the model should follow, regardless of
-    messages sent by the user. With o1 models and newer, `developer` messages
-    replace the previous `system` messages.
+    Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+    On current reasoning models, `developer` messages replace `system` messages.
 
     - `content: string or array of ChatCompletionContentPartText`
 
@@ -96,9 +95,8 @@ Content type: `application/json`
 
   - `ChatCompletionSystemMessageParam object { content, role, name }`
 
-    Developer-provided instructions that the model should follow, regardless of
-    messages sent by the user. With o1 models and newer, use `developer` messages
-    for this purpose instead.
+    Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+    Use `developer` messages for instructions on current reasoning models.
 
     - `content: string or array of ChatCompletionContentPartText`
 
@@ -494,27 +492,29 @@ Content type: `application/json`
 
       - `"function"`
 
-- `model: string or "gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+- `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 18 more or string`
 
   Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
   offers a wide range of models with different capabilities, performance
   characteristics, and price points. Refer to the [model guide](/api/docs/models)
   to browse and compare available models.
 
-  - `string`
+  For [audio input or output](/api/docs/guides/audio), use `gpt-audio-1.5` with Chat Completions.
 
-  - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+  - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 18 more`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
     characteristics, and price points. Refer to the [model guide](/api/docs/models)
     to browse and compare available models.
 
+    For [audio input or output](/api/docs/guides/audio), use `gpt-audio-1.5` with Chat Completions.
+
+    - `"gpt-6.3-astra"`
+
     - `"gpt-6-astra"`
 
     - `"gpt-6.2-astra"`
-
-    - `"gpt-6.3-astra"`
 
     - `"gpt-6.1-sol"`
 
@@ -540,161 +540,19 @@ Content type: `application/json`
 
     - `"gpt-5.4-mini"`
 
-    - `"gpt-5.4-nano"`
-
     - `"gpt-5.4-mini-2026-03-17"`
-
-    - `"gpt-5.4-nano-2026-03-17"`
-
-    - `"gpt-5.3-chat-latest"`
 
     - `"gpt-5.2"`
 
     - `"gpt-5.2-2025-12-11"`
 
-    - `"gpt-5.2-chat-latest"`
-
     - `"gpt-5.2-pro"`
 
     - `"gpt-5.2-pro-2025-12-11"`
 
-    - `"gpt-5.1"`
+    - `"gpt-audio-1.5"`
 
-    - `"gpt-5.1-2025-11-13"`
-
-    - `"gpt-5.1-codex"`
-
-    - `"gpt-5.1-mini"`
-
-    - `"gpt-5.1-chat-latest"`
-
-    - `"gpt-5"`
-
-    - `"gpt-5-mini"`
-
-    - `"gpt-5-nano"`
-
-    - `"gpt-5-2025-08-07"`
-
-    - `"gpt-5-mini-2025-08-07"`
-
-    - `"gpt-5-nano-2025-08-07"`
-
-    - `"gpt-5-chat-latest"`
-
-    - `"gpt-4.1"`
-
-    - `"gpt-4.1-mini"`
-
-    - `"gpt-4.1-nano"`
-
-    - `"gpt-4.1-2025-04-14"`
-
-    - `"gpt-4.1-mini-2025-04-14"`
-
-    - `"gpt-4.1-nano-2025-04-14"`
-
-    - `"o4-mini"`
-
-    - `"o4-mini-2025-04-16"`
-
-    - `"o3"`
-
-    - `"o3-2025-04-16"`
-
-    - `"o3-mini"`
-
-    - `"o3-mini-2025-01-31"`
-
-    - `"o1"`
-
-    - `"o1-2024-12-17"`
-
-    - `"o1-preview"`
-
-    - `"o1-preview-2024-09-12"`
-
-    - `"o1-mini"`
-
-    - `"o1-mini-2024-09-12"`
-
-    - `"gpt-4o"`
-
-    - `"gpt-4o-2024-11-20"`
-
-    - `"gpt-4o-2024-08-06"`
-
-    - `"gpt-4o-2024-05-13"`
-
-    - `"gpt-audio-mini"`
-
-    - `"gpt-audio-mini-2025-12-15"`
-
-    - `"gpt-4o-audio-preview"`
-
-    - `"gpt-4o-audio-preview-2024-10-01"`
-
-    - `"gpt-4o-audio-preview-2024-12-17"`
-
-    - `"gpt-4o-audio-preview-2025-06-03"`
-
-    - `"gpt-4o-mini-audio-preview"`
-
-    - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-    - `"gpt-4o-search-preview"`
-
-    - `"gpt-4o-mini-search-preview"`
-
-    - `"gpt-4o-search-preview-2025-03-11"`
-
-    - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-    - `"chatgpt-4o-latest"`
-
-    - `"codex-mini-latest"`
-
-    - `"gpt-4o-mini"`
-
-    - `"gpt-4o-mini-2024-07-18"`
-
-    - `"gpt-4-turbo"`
-
-    - `"gpt-4-turbo-2024-04-09"`
-
-    - `"gpt-4-0125-preview"`
-
-    - `"gpt-4-turbo-preview"`
-
-    - `"gpt-4-1106-preview"`
-
-    - `"gpt-4-vision-preview"`
-
-    - `"gpt-4"`
-
-    - `"gpt-4-0314"`
-
-    - `"gpt-4-0613"`
-
-    - `"gpt-4-32k"`
-
-    - `"gpt-4-32k-0314"`
-
-    - `"gpt-4-32k-0613"`
-
-    - `"gpt-3.5-turbo"`
-
-    - `"gpt-3.5-turbo-16k"`
-
-    - `"gpt-3.5-turbo-0301"`
-
-    - `"gpt-3.5-turbo-0613"`
-
-    - `"gpt-3.5-turbo-1106"`
-
-    - `"gpt-3.5-turbo-0125"`
-
-    - `"gpt-3.5-turbo-16k-0613"`
+  - `string`
 
 - `audio: optional ChatCompletionAudioParam or null`
 
@@ -869,7 +727,7 @@ Content type: `application/json`
 
   `["text"]`
 
-  The `gpt-4o-audio-preview` model can also be used to
+  The `gpt-audio-1.5` model can also be used to
   [generate audio](/api/docs/guides/audio). To request that this model generate
   both text and audio responses, you can use:
 
@@ -1152,7 +1010,8 @@ Content type: `application/json`
 
 - `stop: optional string or array of string or null`
 
-  Not supported with reasoning models `o3` and `o4-mini`.
+  Omit `stop` for models that do not support stop sequences, including
+  `gpt-6.3-astra` and `gpt-6-luna`.
 
   Up to 4 sequences where the API will stop generating further tokens. The
   returned text will not contain the stop sequence.
@@ -2010,7 +1869,7 @@ curl https://api.openai.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.3-astra",
+    "model": "gpt-6.2-sol",
     "messages": [
       {
         "role": "developer",
@@ -2031,7 +1890,7 @@ curl https://api.openai.com/v1/chat/completions \
   "id": "chatcmpl-B9MBs8CjcvOU2jLn4n570S5qMJKcT",
   "object": "chat.completion",
   "created": 1741569952,
-  "model": "gpt-6.3-astra",
+  "model": "gpt-6.2-sol",
   "choices": [
     {
       "index": 0,
@@ -2071,7 +1930,7 @@ curl https://api.openai.com/v1/chat/completions \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY" \
 -d '{
-  "model": "gpt-5.6-terra",
+  "model": "gpt-6-luna",
   "messages": [
     {
       "role": "user",
@@ -2113,7 +1972,7 @@ curl https://api.openai.com/v1/chat/completions \
   "id": "chatcmpl-abc123",
   "object": "chat.completion",
   "created": 1699896916,
-  "model": "gpt-5.6-terra",
+  "model": "gpt-6-luna",
   "choices": [
     {
       "index": 0,
@@ -2155,7 +2014,7 @@ curl https://api.openai.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.3-astra",
+    "model": "gpt-6.1-terra",
     "messages": [
       {
         "role": "user",
@@ -2173,7 +2032,7 @@ curl https://api.openai.com/v1/chat/completions \
         ]
       }
     ],
-    "max_tokens": 300
+    "max_completion_tokens": 300
   }'
 ```
 
@@ -2184,7 +2043,7 @@ curl https://api.openai.com/v1/chat/completions \
   "id": "chatcmpl-B9MHDbslfkBeAs8l4bebGdFOJ6PeG",
   "object": "chat.completion",
   "created": 1741570283,
-  "model": "gpt-6.3-astra",
+  "model": "gpt-6.1-terra",
   "choices": [
     {
       "index": 0,
@@ -2224,7 +2083,7 @@ curl https://api.openai.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6-sol",
+    "model": "gpt-6-luna",
     "messages": [
       {
         "role": "user",
@@ -2244,7 +2103,7 @@ curl https://api.openai.com/v1/chat/completions \
   "id": "chatcmpl-123",
   "object": "chat.completion",
   "created": 1702685778,
-  "model": "gpt-6-sol",
+  "model": "gpt-6-luna",
   "choices": [
     {
       "index": 0,
@@ -2438,7 +2297,7 @@ curl https://api.openai.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.3-astra",
+    "model": "gpt-6.2-sol",
     "messages": [
       {
         "role": "developer",
@@ -2456,13 +2315,13 @@ curl https://api.openai.com/v1/chat/completions \
 #### Response example
 
 ```json
-data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6.3-astra", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
+data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6.2-sol", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
 
-data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6.3-astra", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"content":"Hello"},"logprobs":null,"finish_reason":null}]}
+data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6.2-sol", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{"content":"Hello"},"logprobs":null,"finish_reason":null}]}
 
 : Intermediate chat completion chunks omitted.
 
-data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6.3-astra", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"stop"}]}
+data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1694268190,"model":"gpt-6.2-sol", "system_fingerprint": "fp_44709d6fcb", "choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"stop"}]}
 
 data: [DONE]
 
@@ -5973,9 +5832,8 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
 - `ChatCompletionDeveloperMessageParam object { content, role, name }`
 
-  Developer-provided instructions that the model should follow, regardless of
-  messages sent by the user. With o1 models and newer, `developer` messages
-  replace the previous `system` messages.
+  Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+  On current reasoning models, `developer` messages replace `system` messages.
 
   - `content: string or array of ChatCompletionContentPartText`
 
@@ -6296,15 +6154,13 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
 - `ChatCompletionMessageParam = ChatCompletionDeveloperMessageParam or ChatCompletionSystemMessageParam or ChatCompletionUserMessageParam or 3 more`
 
-  Developer-provided instructions that the model should follow, regardless of
-  messages sent by the user. With o1 models and newer, `developer` messages
-  replace the previous `system` messages.
+  Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+  On current reasoning models, `developer` messages replace `system` messages.
 
   - `ChatCompletionDeveloperMessageParam object { content, role, name }`
 
-    Developer-provided instructions that the model should follow, regardless of
-    messages sent by the user. With o1 models and newer, `developer` messages
-    replace the previous `system` messages.
+    Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+    On current reasoning models, `developer` messages replace `system` messages.
 
     - `content: string or array of ChatCompletionContentPartText`
 
@@ -6360,9 +6216,8 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
   - `ChatCompletionSystemMessageParam object { content, role, name }`
 
-    Developer-provided instructions that the model should follow, regardless of
-    messages sent by the user. With o1 models and newer, use `developer` messages
-    for this purpose instead.
+    Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+    Use `developer` messages for instructions on current reasoning models.
 
     - `content: string or array of ChatCompletionContentPartText`
 
@@ -7026,9 +6881,8 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
 - `ChatCompletionSystemMessageParam object { content, role, name }`
 
-  Developer-provided instructions that the model should follow, regardless of
-  messages sent by the user. With o1 models and newer, use `developer` messages
-  for this purpose instead.
+  Developer-provided instructions that the model should follow, regardless of messages sent by the user.
+  Use `developer` messages for instructions on current reasoning models.
 
   - `content: string or array of ChatCompletionContentPartText`
 

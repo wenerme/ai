@@ -456,8 +456,8 @@
   },
   "grafana-clickhouse-datasource/configure.md": {
     "url": "https://grafana.com/docs/plugins/grafana-clickhouse-datasource/latest/configure.md",
-    "size": 43452,
-    "updatedAt": "2026-11-24T20:49:47.936Z"
+    "size": 46738,
+    "updatedAt": "2026-12-18T05:11:24.472Z"
   },
   "grafana-clickhouse-datasource/dashboards.md": {
     "url": "https://grafana.com/docs/plugins/grafana-clickhouse-datasource/latest/dashboards.md",
@@ -471,18 +471,18 @@
   },
   "grafana-clickhouse-datasource/query-editor.md": {
     "url": "https://grafana.com/docs/plugins/grafana-clickhouse-datasource/latest/query-editor.md",
-    "size": 39684,
-    "updatedAt": "2026-11-24T20:49:48.539Z"
+    "size": 44207,
+    "updatedAt": "2026-12-18T05:11:24.973Z"
   },
   "grafana-clickhouse-datasource/template-variables.md": {
     "url": "https://grafana.com/docs/plugins/grafana-clickhouse-datasource/latest/template-variables.md",
-    "size": 18729,
-    "updatedAt": "2026-11-24T20:49:48.809Z"
+    "size": 21688,
+    "updatedAt": "2026-12-18T05:11:25.123Z"
   },
   "grafana-clickhouse-datasource/troubleshooting.md": {
     "url": "https://grafana.com/docs/plugins/grafana-clickhouse-datasource/latest/troubleshooting.md",
-    "size": 39892,
-    "updatedAt": "2026-11-24T20:49:49.005Z"
+    "size": 42917,
+    "updatedAt": "2026-12-18T05:11:25.280Z"
   },
   "grafana-cloudflare-datasource/alerting.md": {
     "url": "https://grafana.com/docs/plugins/grafana-cloudflare-datasource/latest/alerting.md",

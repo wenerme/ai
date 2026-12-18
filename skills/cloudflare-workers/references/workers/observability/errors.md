@@ -318,25 +318,23 @@ The following runtime messages and outcomes can help you investigate a Worker fa
 To review whether your application is experiencing any downtime or returning any errors:
 
 1. In the Cloudflare dashboard, go to the **Workers & Pages** page. [Go to **Workers & Pages** ↗](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-2. In **Overview**, select your Worker and review your Worker's metrics.
+2. Select your Worker.
+3. Go to **Metrics** and review the **Errors** section.
 
-### Worker Errors
+### Worker errors
 
-The **Errors by invocation status** chart shows the number of errors broken down into the following categories:
+The **Error rate** panel shows two rates. The first is the share of invocations that failed, excluding client disconnects. The second is the share that returned an HTTP `5xx` status.
 
-| Error | Meaning |
+The **Errors by outcome** panel shows invocations that did not succeed, broken down into the following categories:
+
+| Outcome | Meaning |
 | --- | --- |
-| `Uncaught Exception` | Your Worker code threw a JavaScript exception during execution. |
-| `Exceeded CPU Time Limits` | Worker exceeded CPU time limit or other resource constraints. |
-| `Exceeded Memory` | Worker exceeded the memory limit during execution. |
-| `Internal` | An internal error occurred in the Workers runtime. |
-
-The **Client disconnected by type** chart shows the number of client disconnect errors broken down into the following categories:
-
-| Client Disconnects | Meaning |
-| --- | --- |
-| `Response Stream Disconnected` | Connection was terminated during the deferred proxying stage of a Worker request flow. It commonly appears for longer lived connections such as [WebSockets](https://developers.cloudflare.com/workers/runtime-apis/websockets/). |
-| `Cancelled` | The client disconnected or canceled the request before the Worker finished responding. |
+| `Uncaught exception` | Your Worker code threw a JavaScript exception during execution. |
+| `Exceeded CPU limit` | Worker exceeded CPU time limit or other resource constraints. |
+| `Exceeded memory limit` | Worker exceeded the memory limit during execution. |
+| `Internal error` | An internal error occurred in the Workers runtime. |
+| `Client disconnected` | The client disconnected or canceled the request before the Worker finished responding. |
+| `Response stream disconnected` | Connection was terminated during the deferred proxying stage of a Worker request flow. It commonly appears for long-lived connections such as [WebSockets](https://developers.cloudflare.com/workers/runtime-apis/websockets/). |
 
 The client can be any application or service, including another Worker or a Pages Function. For example, if Worker A stops waiting for Worker B, Worker B may report Client Disconnected too. Follow [Find out why a request was canceled](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/http/#find-out-why-a-request-was-canceled) to check both sets of logs.
 
@@ -493,5 +491,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/errors/#page","headline":"Errors and exceptions","description":"Review Workers errors and exceptions.","url":"https://developers.cloudflare.com/workers/observability/errors/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/errors/og.png?v=d4d7666e14bbf04d","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/errors/#page","headline":"Errors and exceptions","description":"Review Workers errors and exceptions.","url":"https://developers.cloudflare.com/workers/observability/errors/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/errors/og.png?v=d4d7666e14bbf04d","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

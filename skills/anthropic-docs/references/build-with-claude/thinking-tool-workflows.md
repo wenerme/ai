@@ -294,18 +294,26 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
           location: String,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-          .description("Get current weather for a location");
+          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+              .description("Get current weather for a location");
 
-      // First request: Claude responds with thinking and tool request
-      let question = MessageParam::user("What's the weather in Paris?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-          .thinking(ThinkingConfigAdaptive::new())
-          .add_tool(weather_tool);
-      let response = client.messages().create(params).await?;
-      println!("{response:#?}");
+          // First request: Claude responds with thinking and tool request
+          let question = MessageParam::user("What's the weather in Paris?");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(16_000)
+              .messages([question])
+              .thinking(ThinkingConfigAdaptive::new())
+              .add_tool(weather_tool)
+              .build();
+          let response = client.messages().create(params).await?;
+          println!("{response:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Step>
@@ -786,33 +794,41 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
           location: String,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-          .description("Get current weather for a location");
+          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+              .description("Get current weather for a location");
 
-      let question = MessageParam::user("What's the weather in Paris?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-          .thinking(ThinkingConfigAdaptive::new())
-          .add_tool(weather_tool);
-      let response = client.messages().create(&params).await?;
+          let question = MessageParam::user("What's the weather in Paris?");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(16_000)
+              .messages([question])
+              .thinking(ThinkingConfigAdaptive::new())
+              .add_tool(weather_tool)
+              .build();
+          let response = client.messages().create(&params).await?;
 
-      // This is where your actual weather API call would go
-      // Pretend this is what the weather API returns
-      let temperature = 88;
-      let results: Vec<_> = response
-          .tool_uses()
-          .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
-          .collect();
+          // This is where your actual weather API call would go
+          // Pretend this is what the weather API returns
+          let temperature = 88;
+          let results: Vec<_> = response
+              .tool_uses()
+              .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
+              .collect();
 
-      // Second request: include the assistant turn and the tool result
-      let params = params
-          // Echo the assistant content exactly as received. When a thinking
-          // block is present, it must accompany the tool_use block.
-          .add_message(response)
-          .add_message(MessageParam::user(results));
-      let continuation = client.messages().create(params).await?;
-      println!("{continuation:#?}");
+          // Second request: include the assistant turn and the tool result
+          let params = params
+              // Echo the assistant content exactly as received. When a thinking
+              // block is present, it must accompany the tool_use block.
+              .add_message(response)
+              .add_message(MessageParam::user(results));
+          let continuation = client.messages().create(params).await?;
+          println!("{continuation:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Step>

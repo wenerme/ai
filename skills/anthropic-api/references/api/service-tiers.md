@@ -196,12 +196,16 @@ You can control which service tiers can be used for a request by setting the `se
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus4_8, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus4_8)
+      .max_tokens(1024)
+      .messages([question])
       // Automatically use Priority Tier when available, fall back to standard
-      .service_tier(MessageCreateServiceTier::Auto);
+      .service_tier(MessageCreateServiceTier::Auto)
+      .build();
   let message = client.messages().create(params).await?;
   if let Some(service_tier) = message.usage.service_tier {
       println!("{service_tier}");

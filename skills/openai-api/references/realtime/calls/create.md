@@ -29,6 +29,10 @@ Content type: `multipart/form-data`
 
     - `input: optional RealtimeAudioConfigInput`
 
+      Leave turn detection at its default for automatic replies. The example uses manual
+      turns for live transcription. Send `input_audio_buffer.commit` after each turn,
+      then `response.create` to trigger a reply.
+
       - `format: optional RealtimeAudioFormats`
 
         The format of the input audio.
@@ -94,7 +98,9 @@ Content type: `multipart/form-data`
 
       - `transcription: optional AudioTranscription`
 
-        Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.
+        Optional input transcription runs separately from the voice model. The transcript
+        may differ from what the model heard. Set this field to `null` to turn transcription off.
+        See [Realtime transcription](/api/docs/guides/realtime-transcription) for model and language options.
 
         - `delay: optional "minimal" or "low" or "medium" or 2 more`
 
@@ -118,9 +124,9 @@ Content type: `multipart/form-data`
 
         - `language: optional string`
 
-          The language of the input audio. Supplying the input language in
-          [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format
-          will improve accuracy and latency.
+          An ISO-639-1 language code for models that accept a single hint. For
+          `gpt-transcribe` and `gpt-live-transcribe`, use `languages` instead.
+          Do not send both fields.
 
         - `languages: optional array of string`
 
@@ -128,50 +134,59 @@ Content type: `multipart/form-data`
 
           `minItems: 1`
 
-        - `model: optional string or "whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+        - `model: optional string or "gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-          The model to use for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`. Use `gpt-4o-transcribe-diarize` when you need diarization with speaker labels.
+          Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+          This model does not support voice activity detection (VAD). To update a
+          transcription session over WebSocket, send `session.update` with `session.type`
+          set to `transcription`. Set `session.audio.input.transcription` to the model
+          and language configuration and `session.audio.input.turn_detection` to `null`.
+          If you omit `turn_detection`, models that support VAD keep the current
+          setting. Switching to `gpt-live-transcribe` disables VAD even
+          when you omit the field.
+          Use `gpt-transcribe` for committed audio over WebSocket.
+          The legacy Whisper 1 and GPT-4o transcription
+          models are scheduled to shut down on February 26, 2027.
 
           - `string`
 
-          - `"whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+          - `"gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-            The model to use for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`. Use `gpt-4o-transcribe-diarize` when you need diarization with speaker labels.
-
-            - `"whisper-1"`
-
-            - `"gpt-transcribe"`
+            Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+            This model does not support voice activity detection (VAD). To update a
+            transcription session over WebSocket, send `session.update` with `session.type`
+            set to `transcription`. Set `session.audio.input.transcription` to the model
+            and language configuration and `session.audio.input.turn_detection` to `null`.
+            If you omit `turn_detection`, models that support VAD keep the current
+            setting. Switching to `gpt-live-transcribe` disables VAD even
+            when you omit the field.
+            Use `gpt-transcribe` for committed audio over WebSocket.
+            The legacy Whisper 1 and GPT-4o transcription
+            models are scheduled to shut down on February 26, 2027.
 
             - `"gpt-live-transcribe"`
 
-            - `"gpt-4o-mini-transcribe"`
-
-            - `"gpt-4o-mini-transcribe-2025-12-15"`
-
-            - `"gpt-4o-transcribe"`
-
-            - `"gpt-4o-transcribe-diarize"`
+            - `"gpt-transcribe"`
 
             - `"gpt-realtime-whisper"`
 
         - `prompt: optional string`
 
-          An optional text to guide the model's style or continue a previous audio
-          segment.
-          For `whisper-1`, the [prompt is a list of keywords](/api/docs/guides/speech-to-text#prompting).
-          For `gpt-4o-transcribe` models (excluding `gpt-4o-transcribe-diarize`), the prompt is a free text string, for example "expect words related to technology".
-          Prompt is not supported with `gpt-realtime-whisper` in GA Realtime sessions.
+          Provide context about the recording, such as its topic or setting, for
+          `gpt-live-transcribe` or `gpt-transcribe`.
+          Use `keywords` for specific terms. The `gpt-realtime-whisper` model does not support prompts.
+          For legacy `whisper-1` requests, supply a [list of keywords](/api/docs/guides/speech-to-text#prompting).
 
       - `turn_detection: optional RealtimeAudioInputTurnDetection or null`
 
-        Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to `null` to turn off, in which case the client must manually trigger model response.
+        Configuration for turn detection, either Server VAD or Semantic VAD. This can be set to `null` to turn off, in which case the client must manually trigger model response.
 
         Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.
 
         Semantic VAD is more advanced and uses a turn detection model (in conjunction with VAD) to semantically estimate whether the user has finished speaking, then dynamically sets a timeout based on this probability. For example, if user audio trails off with "uhhm", the model will score a low probability of turn end and wait longer for the user to continue speaking. This can be useful for more natural conversations, but may have a higher latency.
 
-        For `gpt-realtime-whisper` transcription sessions, turn detection must be
-        set to `null`; VAD is not supported.
+        For `gpt-live-transcribe` or `gpt-realtime-whisper` transcription sessions, turn detection must be
+        set to `null`. These models do not support VAD.
 
         - `ServerVad object { type, create_response, idle_timeout_ms, 4 more }`
 
@@ -322,7 +337,7 @@ Content type: `multipart/form-data`
 
     Additional fields to include in server outputs.
 
-    `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
+    `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription on supported models. Omit this option with `gpt-live-transcribe`.
 
     - `"item.input_audio_transcription.logprobs"`
 
@@ -345,53 +360,21 @@ Content type: `multipart/form-data`
 
       - `"inf"`
 
-  - `model: optional string or "gpt-realtime" or "gpt-realtime-1.5" or "gpt-realtime-2" or 16 more`
+  - `model: optional string or "gpt-realtime-2.1" or "gpt-realtime-1.5" or "gpt-realtime-2.1-mini"`
 
     The Realtime model used for this session.
 
     - `string`
 
-    - `"gpt-realtime" or "gpt-realtime-1.5" or "gpt-realtime-2" or 16 more`
+    - `"gpt-realtime-2.1" or "gpt-realtime-1.5" or "gpt-realtime-2.1-mini"`
 
       The Realtime model used for this session.
 
-      - `"gpt-realtime"`
+      - `"gpt-realtime-2.1"`
 
       - `"gpt-realtime-1.5"`
 
-      - `"gpt-realtime-2"`
-
-      - `"gpt-realtime-2.1"`
-
       - `"gpt-realtime-2.1-mini"`
-
-      - `"gpt-realtime-2025-08-28"`
-
-      - `"gpt-4o-realtime-preview"`
-
-      - `"gpt-4o-realtime-preview-2024-10-01"`
-
-      - `"gpt-4o-realtime-preview-2024-12-17"`
-
-      - `"gpt-4o-realtime-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-realtime-preview"`
-
-      - `"gpt-4o-mini-realtime-preview-2024-12-17"`
-
-      - `"gpt-realtime-mini"`
-
-      - `"gpt-realtime-mini-2025-10-06"`
-
-      - `"gpt-realtime-mini-2025-12-15"`
-
-      - `"gpt-audio-1.5"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-10-06"`
-
-      - `"gpt-audio-mini-2025-12-15"`
 
   - `output_modalities: optional array of "text" or "audio" (default: ["audio"])`
 
@@ -406,7 +389,7 @@ Content type: `multipart/form-data`
   - `parallel_tool_calls: optional boolean`
 
     Whether the model may call multiple tools in parallel. Only supported by
-    reasoning Realtime models such as `gpt-realtime-2`.
+    reasoning Realtime models such as `gpt-realtime-2.1`.
 
   - `prompt: optional ResponsePrompt or null`
 
@@ -572,12 +555,12 @@ Content type: `multipart/form-data`
 
   - `reasoning: optional RealtimeReasoning`
 
-    Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
+    Configuration for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
 
     - `effort: optional RealtimeReasoningEffort (default: "low")`
 
       Constrains effort on reasoning for reasoning-capable Realtime models such as
-      `gpt-realtime-2`.
+      `gpt-realtime-2.1`.
 
       - `"minimal"`
 

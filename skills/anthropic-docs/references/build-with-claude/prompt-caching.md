@@ -216,14 +216,18 @@ One way to start is with automatic caching:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let system = "You are an AI assistant tasked with analyzing literary works. Your goal is to \
       provide insightful commentary on themes, characters, and writing style.";
   let question = MessageParam::user("Analyze the major themes in 'Pride and Prejudice'.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
       .cache_control(CacheControl::ephemeral())
-      .system(system);
+      .system(system)
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", serde_json::to_string(&response.usage)?);
   ```
@@ -496,16 +500,20 @@ Automatic caching enables prompt caching with one field. Instead of placing `cac
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let messages = [
       MessageParam::user("My name is Alex. I work on machine learning."),
       MessageParam::assistant("Nice to meet you, Alex! How can I help with your ML work today?"),
       MessageParam::user("What did I say I work on?"),
   ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages(messages)
       .cache_control(CacheControl::ephemeral())
-      .system("You are a helpful assistant that remembers our conversation.");
+      .system("You are a helpful assistant that remembers our conversation.")
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", serde_json::to_string(&response.usage)?);
   ```
@@ -1182,23 +1190,25 @@ Place the `cache_control` breakpoint on the last block that is shared with the f
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let instructions =
       "You are an expert software engineer with deep knowledge of distributed systems...";
   let system = TextBlockParam::new(instructions).cache_control(CacheControl::ephemeral());
 
   // Fire this before users arrive to warm the shared system-prompt cache.
-  let params = MessageCreateParams::new(
-      Model::ClaudeOpus5_5,
-      [MessageParam::user("warmup")],
-      0, // max_tokens
-  )
-  .system([system]);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(0)
+      .messages([MessageParam::user("warmup")])
+      .system([system])
+      .build();
   let prewarm = client.messages().create(params).await?;
-  println!("{:?}", prewarm.stop_reason); // Some(MaxTokens)
+  if let Some(stop_reason) = &prewarm.stop_reason {
+      println!("{stop_reason}"); // max_tokens
+  }
   println!("{:?}", prewarm.content); // []
-  println!("{:?}", prewarm.usage);
+  println!("{:#?}", prewarm.usage);
   ```
 </CodeGroup>
 
@@ -1634,8 +1644,12 @@ Make a pre-warm request when your application starts (or on a scheduled interval
   /// Call this at application startup or on a scheduled interval.
   async fn prewarm_cache(client: &Client) -> anthropic::Result<()> {
       let warmup = MessageParam::user("warmup");
-      let params =
-          MessageCreateParams::new(Model::ClaudeOpus5_5, [warmup], 0).system([system_prompt()]);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(0)
+          .messages([warmup])
+          .system([system_prompt()])
+          .build();
       client.messages().create(params).await?;
       Ok(())
   }
@@ -1643,19 +1657,27 @@ Make a pre-warm request when your application starts (or on a scheduled interval
   /// The real user request; benefits from a warm cache.
   async fn respond(client: &Client, user_message: &str) -> anthropic::Result<Message> {
       let question = MessageParam::user(user_message);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-          .system([system_prompt()]);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .system([system_prompt()])
+          .build();
       Ok(client.messages().create(params).await?)
   }
 
-  let client = Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Warm the cache before any user traffic arrives.
-  prewarm_cache(&client).await?;
+      // Warm the cache before any user traffic arrives.
+      prewarm_cache(&client).await?;
 
-  // Later, when the user submits a message, the system-prompt prefix is already cached.
-  let response = respond(&client, "How do I implement a binary search tree?").await?;
-  println!("{}", response.text());
+      // Later, when the user submits a message, the system-prompt prefix is already cached.
+      let response = respond(&client, "How do I implement a binary search tree?").await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1931,7 +1953,7 @@ The following code snippets showcase various prompt caching patterns. These exam
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let agreement = "Here is the full text of a complex legal agreement: \
           [Insert full text of a 50-page legal agreement here]";
@@ -1940,7 +1962,12 @@ The following code snippets showcase various prompt caching patterns. These exam
           TextBlockParam::new(agreement).cache_control(CacheControl::ephemeral()),
       ];
       let question = MessageParam::user("What are the key terms and conditions in this agreement?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).system(system);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .system(system)
+          .build();
       let response = client.messages().create(params).await?;
       println!("{}", serde_json::to_string(&response.usage)?);
       ```
@@ -2382,7 +2409,7 @@ The following code snippets showcase various prompt caching patterns. These exam
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let system =
           TextBlockParam::new("...long system prompt").cache_control(CacheControl::ephemeral());
@@ -2402,7 +2429,12 @@ The following code snippets showcase various prompt caching patterns. These exam
                   .cache_control(CacheControl::ephemeral()),
           ]),
       ];
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).system([system]);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .system([system])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{}", serde_json::to_string(&response.usage)?);
       ```
@@ -3525,9 +3557,13 @@ The following code snippets showcase various prompt caching patterns. These exam
               MessageParam::user([follow_up]),
           ];
 
-          let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages(messages)
               .tools(tools)
-              .system(system);
+              .system(system)
+              .build();
           let response = client.messages().create(params).await?;
           println!("{}", serde_json::to_string(&response.usage)?);
           Ok(())

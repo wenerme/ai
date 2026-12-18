@@ -49,6 +49,13 @@ To use Quick Actions via the REST API, [create a custom API Token](https://devel
 
 - `Browser Run - Edit`
 
+Browser Rendering names and paths
+
+Browser Run was previously called Browser Rendering. The rename did not change permissions or endpoints:
+
+- `Browser Run - Edit` is the same permission as `Browser Rendering - Edit`. The [API reference](https://developers.cloudflare.com/api/resources/browser_rendering/) lists it as `Browser Rendering Write`. Existing tokens with the old name keep working.
+- Both `/accounts/{account_id}/browser-run/` and `/accounts/{account_id}/browser-rendering/` accept requests. Use `/browser-run/` for new code. The API reference still shows `/browser-rendering/`.
+
 ### Workers binding
 
 To use Quick Actions from a [Worker](https://developers.cloudflare.com/workers/), configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) in your Worker configuration. No API token is needed when using the Workers binding.
@@ -68,7 +75,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-15",
+  	compatibilityDate: "2026-12-18",
   	env: {
   		BROWSER: bindings.browser(),
   	},
@@ -83,7 +90,7 @@ Wrangler
 	"name": "my-worker",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-18",
 	"browser": {
 		"binding": "BROWSER"
 	}
@@ -94,7 +101,7 @@ Wrangler
 name = "my-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-18"
 
 [browser]
 binding = "BROWSER"
@@ -128,7 +135,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-15",
+  	compatibilityDate: "2026-12-18",
   	env: {
   		BROWSER: bindings.browser({ dev: { remote: true } }),
   	},
@@ -143,7 +150,7 @@ Wrangler
 	"name": "my-worker",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-15",
+	"compatibility_date": "2026-12-18",
 	"browser": {
 		"binding": "BROWSER",
 		"remote": true
@@ -155,7 +162,7 @@ Wrangler
 name = "my-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-15"
+compatibility_date = "2026-12-18"
 
 [browser]
 binding = "BROWSER"
@@ -178,5 +185,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/browser-run/quick-actions/#page","headline":"Quick Actions","description":"Use Browser Run Quick Actions HTTP endpoints to capture screenshots, extract HTML, generate PDFs, and perform other common browser tasks.","url":"https://developers.cloudflare.com/browser-run/quick-actions/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/quick-actions/og.png?v=b1c1413af4139157","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/browser-run/quick-actions/#page","headline":"Quick Actions","description":"Use Browser Run Quick Actions HTTP endpoints to capture screenshots, extract HTML, generate PDFs, and perform other common browser tasks.","url":"https://developers.cloudflare.com/browser-run/quick-actions/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/quick-actions/og.png?v=b1c1413af4139157","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

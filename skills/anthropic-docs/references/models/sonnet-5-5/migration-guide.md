@@ -220,13 +220,17 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
-      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+      .build();
   let response = client.messages().create(params).await?;
 
   if let Some(stop_reason) = &response.stop_reason {
@@ -1105,6 +1109,8 @@ Before (Claude Sonnet 4.6):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet4_6)
       .max_tokens(16_000)
@@ -1256,6 +1262,8 @@ After (Claude Sonnet 5.5):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet5_5)
       .max_tokens(16_000)

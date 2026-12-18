@@ -9,7 +9,7 @@
 To use the Gemini API, you must authenticate your requests. You can
 authenticate using a standard or authorization API key.
 
-[Create or view a Gemini API Key](https://aistudio.google.com/apikey)
+[Get API key](https://aistudio.google.com/apikey)
 
 ## API key types: Standard versus Authorization {#api-keys}
 

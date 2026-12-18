@@ -2,7 +2,9 @@
 
 **post** `/fine_tuning/alpha/graders/validate`
 
-This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+This operation shut down for self-serve fine-tuning on December 15, 2026.
+Existing fine-tuned models can serve requests until their base model shuts down.
+See the [fine-tuning deprecation notice](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Validate a grader.
 
@@ -991,34 +993,3 @@ Content type: `application/json`
       The object type, which is always `multi`.
 
       - `"multi"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/fine_tuning/alpha/graders/validate \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "grader": {
-      "type": "string_check",
-      "name": "Example string check grader",
-      "input": "{{sample.output_text}}",
-      "reference": "{{item.label}}",
-      "operation": "eq"
-    }
-  }'
-```
-
-#### Response example
-
-```json
-{
-  "grader": {
-    "type": "string_check",
-    "name": "Example string check grader",
-    "input": "{{sample.output_text}}",
-    "reference": "{{item.label}}",
-    "operation": "eq"
-  }
-}
-```

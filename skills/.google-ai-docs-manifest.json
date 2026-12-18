@@ -62,8 +62,8 @@
   "google-ai-docs/quickstart.md": {
     "url": "https://aistudio.google.com/docs/get-started",
     "skill": "google-ai-docs",
-    "size": 105663,
-    "updatedAt": "2026-12-17T11:35:54.426Z"
+    "size": 105651,
+    "updatedAt": "2026-12-18T05:08:42.116Z"
   },
   "google-ai-docs/api-versions.md": {
     "url": "https://aistudio.google.com/api-reference/api-versions",
@@ -128,8 +128,8 @@
   "google-ai-docs/grounding.md": {
     "url": "https://aistudio.google.com/docs/google-search",
     "skill": "google-ai-docs",
-    "size": 21368,
-    "updatedAt": "2026-12-17T11:36:01.528Z"
+    "size": 21436,
+    "updatedAt": "2026-12-18T05:08:48.757Z"
   },
   "google-ai-docs/caching.md": {
     "url": "https://aistudio.google.com/docs/caching",
@@ -206,8 +206,8 @@
   "google-ai-docs/deprecations.md": {
     "url": "https://aistudio.google.com/docs/deprecations",
     "skill": "google-ai-docs",
-    "size": 27464,
-    "updatedAt": "2026-12-17T10:44:38.107Z"
+    "size": 27461,
+    "updatedAt": "2026-12-18T05:08:33.503Z"
   },
   "google-ai-docs/decisions-api.md": {
     "url": "https://aistudio.google.com/docs/decisions-api",
@@ -776,8 +776,8 @@
   "google-ai-docs/models/gemini-3.1-flash-tts-preview.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview",
     "skill": "google-ai-docs",
-    "size": 4300,
-    "updatedAt": "2026-12-17T11:36:52.080Z"
+    "size": 4396,
+    "updatedAt": "2026-12-18T05:09:31.616Z"
   },
   "google-ai-docs/flex-inference.md": {
     "url": "https://aistudio.google.com/docs/flex-inference",
@@ -848,8 +848,8 @@
   "google-ai-docs/google-search.md": {
     "url": "https://aistudio.google.com/docs/google-search",
     "skill": "google-ai-docs",
-    "size": 21368,
-    "updatedAt": "2026-12-17T11:36:57.124Z"
+    "size": 21436,
+    "updatedAt": "2026-12-18T05:09:36.255Z"
   },
   "google-ai-docs/media-resolution.md": {
     "url": "https://aistudio.google.com/docs/media-resolution",
@@ -1058,14 +1058,14 @@
   "google-ai-docs/get-started.md": {
     "url": "https://aistudio.google.com/docs/get-started",
     "skill": "google-ai-docs",
-    "size": 105663,
-    "updatedAt": "2026-12-17T11:37:11.995Z"
+    "size": 105651,
+    "updatedAt": "2026-12-18T05:09:49.884Z"
   },
   "google-ai-docs/overview.md": {
     "url": "https://aistudio.google.com/docs",
     "skill": "google-ai-docs",
-    "size": 31703,
-    "updatedAt": "2026-12-17T11:37:12.417Z"
+    "size": 31718,
+    "updatedAt": "2026-12-18T05:09:50.243Z"
   },
   "google-ai-docs/streaming.md": {
     "url": "https://aistudio.google.com/docs/streaming",
@@ -1160,14 +1160,14 @@
   "google-ai-docs/models/gemini-2.5-flash-preview-tts.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts",
     "skill": "google-ai-docs",
-    "size": 3655,
-    "updatedAt": "2026-12-17T11:37:20.100Z"
+    "size": 4127,
+    "updatedAt": "2026-12-18T05:09:56.980Z"
   },
   "google-ai-docs/models/gemini-2.5-pro-preview-tts.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts",
     "skill": "google-ai-docs",
-    "size": 3643,
-    "updatedAt": "2026-12-17T11:37:20.487Z"
+    "size": 4113,
+    "updatedAt": "2026-12-18T05:09:57.321Z"
   },
   "google-ai-docs/models/gemini-embedding-001.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-embedding-001",
@@ -1190,8 +1190,8 @@
   "google-ai-docs/api-key.md": {
     "url": "https://aistudio.google.com/docs/api-key",
     "skill": "google-ai-docs",
-    "size": 19170,
-    "updatedAt": "2026-12-17T11:37:22.200Z"
+    "size": 19150,
+    "updatedAt": "2026-12-18T05:09:58.769Z"
   },
   "google-ai-api/batch-api/batch-generate-content.md": {
     "url": "https://aistudio.google.com/api-reference/batch-api/batch-generate-content",
@@ -1204,5 +1204,11 @@
     "skill": "google-ai-docs",
     "size": 19420,
     "updatedAt": "2026-12-17T11:37:23.070Z"
+  },
+  "google-ai-docs/verification.md": {
+    "url": "https://aistudio.google.com/docs/verification",
+    "skill": "google-ai-docs",
+    "size": 7105,
+    "updatedAt": "2026-12-18T05:09:50.640Z"
   }
 }

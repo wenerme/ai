@@ -197,9 +197,7 @@ Group by `tags.claude_apps[cost_code]` to get December’s cost for each `cost_c
 
   ```rust Rust
   // cargo add anthropic --features admin
-  use anthropic::{Timestamp, types::beta::organization::analytics::cost::CostListParams};
-
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = CostListParams::builder()
       .starting_at(Timestamp::try_from("2026-12-01T00:00:00Z")?)

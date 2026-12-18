@@ -65,7 +65,7 @@ Smart Placement automatically analyzes your Worker's traffic patterns and places
 - You do not know the exact location of your infrastructure
 - Your back-end services are distributed or replicated
 
-Smart Placement is enabled on a per-Worker basis. Once enabled, it analyzes the [request duration](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#request-duration) of the Worker in different Cloudflare locations on a regular basis.
+Smart Placement is enabled on a per-Worker basis. Once enabled, it analyzes the request duration of the Worker in different Cloudflare locations on a regular basis.
 
 For each candidate location, Smart Placement considers the Worker's performance and the network latency added by forwarding the request. If a candidate location is significantly faster, the request is forwarded there. Otherwise, the Worker runs in the default location closest to the request.
 
@@ -126,7 +126,37 @@ Possible placement states:
 
 Once Smart Placement is enabled, data about request duration is collected. Request duration is measured at the data center closest to the end user. By default, 1% of requests are not routed with Smart Placement to serve as a baseline for comparison.
 
-View your Worker's [request duration analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#request-duration) to measure the impact of Smart Placement.
+To measure the impact of Smart Placement, query the `workerPlacementAdaptiveGroups` dataset with the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/). The `placementUsed` dimension shows whether Smart Placement routed each request. The following query returns the P90 request duration by client data center, with and without Smart Placement:
+
+```graphql
+query GetWorkerPlacementPerformance(
+  $accountTag: String!
+  $scriptName: String
+  $datetimeStart: Time
+  $datetimeEnd: Time
+) {
+  viewer {
+    accounts(filter: { accountTag: $accountTag }) {
+      workerPlacementAdaptiveGroups(
+        limit: 10000
+        filter: {
+          scriptName: $scriptName
+          datetime_geq: $datetimeStart
+          datetime_leq: $datetimeEnd
+        }
+      ) {
+        quantiles {
+          requestDurationP90
+        }
+        dimensions {
+          placementUsed
+          clientColoCode
+        }
+      }
+    }
+  }
+}
+```
 
 ## Configure explicit Placement Hints
 
@@ -328,7 +358,7 @@ export default defineConfig({
   	name: "app-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-16",
+  	compatibilityDate: "2026-12-18",
   	workersDev: false,
   	placement: {
   		region: "aws:us-east-1",
@@ -480,7 +510,7 @@ export default defineConfig({
   	name: "my-cron-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-16",
+  	compatibilityDate: "2026-12-18",
   	workersDev: false,
   	placement: {
   		region: "aws:us-east-1",
@@ -595,5 +625,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/placement/#page","headline":"Placement","description":"Control where your Worker runs to reduce latency.","url":"https://developers.cloudflare.com/workers/configuration/placement/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/placement/og.png?v=1bd74349c7db3306","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/placement/#page","headline":"Placement","description":"Control where your Worker runs to reduce latency.","url":"https://developers.cloudflare.com/workers/configuration/placement/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/placement/og.png?v=1bd74349c7db3306","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

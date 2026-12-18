@@ -33,7 +33,8 @@ Content type: `application/json`
 
 - `background: optional "transparent" or "opaque" or "auto" or null (default: "auto")`
 
-  Set the background of the generated image output. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.
+  Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+  use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
   - `"transparent"`
 
@@ -65,7 +66,7 @@ Content type: `application/json`
 
 - `input_fidelity: optional "high" or "low" or null`
 
-  Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+  Legacy control for matching the style and features of input images. Omit it for GPT Image 2 and later.
 
   - `"high"`
 
@@ -73,7 +74,7 @@ Content type: `application/json`
 
 - `markup: optional object { file_id, image_url }`
 
-  A transparent PNG overlaid on the first image, referenced by file ID, HTTPS URL, or base64 data URL. Must match that image's dimensions after orientation and contain transparent pixels. Supports GPT Image 2.5. Cannot be combined with mask.
+  A transparent PNG overlaid on the first image, referenced by file ID, HTTPS URL, or base64 data URL. Must match that image's dimensions after orientation and contain transparent pixels. Supported by GPT Image 2.5 and 2.6. Cannot be combined with `mask`.
 
   - `file_id: optional string`
 
@@ -100,35 +101,19 @@ Content type: `application/json`
 
     `maxLength: 20971520`, `format: uri`
 
-- `model: optional string or "gpt-image-1.5" or "gpt-image-2" or "gpt-image-2-2026-04-21" or 9 more or null (default: "gpt-image-2.6-sunburst")`
+- `model: optional string or "gpt-image-2.6-flare" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more or null (default: "gpt-image-2.6-sunburst")`
 
-  The GPT image model to use for image editing, including `gpt-image-2`, its dated
-  snapshot `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-  `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-  `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`, and `gpt-image-2.6-flare`.
-  Defaults to `gpt-image-2.6-sunburst`.
-
-  `gpt-image-1` was shut down on October 23, 2026. Use
-  `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+  Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+  The default is `gpt-image-2.6-sunburst`.
 
   - `string`
 
-  - `"gpt-image-1.5" or "gpt-image-2" or "gpt-image-2-2026-04-21" or 9 more`
+  - `"gpt-image-2.6-flare" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-    The GPT image model to use for image editing, including `gpt-image-2`, its dated
-    snapshot `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-    `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-    `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`, and `gpt-image-2.6-flare`.
-    Defaults to `gpt-image-2.6-sunburst`.
+    Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+    The default is `gpt-image-2.6-sunburst`.
 
-    `gpt-image-1` was shut down on October 23, 2026. Use
-    `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-    - `"gpt-image-1.5"`
-
-    - `"gpt-image-2"`
-
-    - `"gpt-image-2-2026-04-21"`
+    - `"gpt-image-2.6-flare"`
 
     - `"gpt-image-2.5-sunburst"`
 
@@ -139,14 +124,6 @@ Content type: `application/json`
     - `"gpt-image-2.5-flare-2026-09-08"`
 
     - `"gpt-image-2.6-sunburst"`
-
-    - `"gpt-image-2.6-flare"`
-
-    - `"gpt-image-1"`
-
-    - `"gpt-image-1-mini"`
-
-    - `"chatgpt-image-latest"`
 
 - `moderation: optional "low" or "auto" or null (default: "auto")`
 
@@ -195,9 +172,8 @@ Content type: `application/json`
 
 - `quality: optional "low" or "medium" or "high" or 3 more or null (default: "auto")`
 
-  Output quality for GPT image models. The GPT image models support `low`, `medium`,
-  and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their
-  `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.
+  Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+  GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
   - `"low"`
 
@@ -219,13 +195,25 @@ Content type: `application/json`
 
 - `size: optional string or "auto" or "1024x1024" or "1536x1024" or "1024x1536" or null (default: "auto")`
 
-  The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+  Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+  Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+  The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+  until their scheduled shutdown on February 10, 2027.
+  Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+  between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+  resolutions above `2560x1440` are experimental.
 
   - `string`
 
   - `"auto" or "1024x1024" or "1536x1024" or "1024x1536"`
 
-    The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+    Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+    Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+    The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+    until their scheduled shutdown on February 10, 2027.
+    Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+    between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+    resolutions above `2560x1440` are experimental.
 
     - `"auto"`
 
@@ -313,7 +301,7 @@ Content type: `application/json`
 
   - `model: optional string`
 
-    The image model ID for this request. For some model names, the API returns a dated version. For example, requesting `gpt-image-2` returns `gpt-image-2-2026-04-21`. Otherwise, the API returns the requested model ID or the endpoint’s default model ID.
+    The model used to generate the image. The API may return a dated snapshot in place of the requested alias or the endpoint’s default model ID.
 
   - `output_format: optional "png" or "webp" or "jpeg" or 2 more`
 

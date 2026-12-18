@@ -39,6 +39,8 @@ Some models are [passthrough models](#passthrough-models), which don't work whil
 | DeepSeek | DeepSeek V4.1 Flash 1017 Fast | deepseek-ai/DeepSeek-V4.1-Flash-1017-fast | 1000000 | \$0.60 | \$0.012 | \$2.40 | FP8 | Yes | Yes |
 | DeepSeek | DeepSeek V4.1 Flash 1017 Spot | deepseek-ai/DeepSeek-V4.1-Flash-1017-spot | 1000000 | \$0.20 | \$0.004 | \$0.80 | NVFP4 | Yes | Yes |
 | DeepSeek | DeepSeek V4.1 Flash 1214 | deepseek-ai/DeepSeek-V4.1-Flash-1214 | 1000000 | \$0.24 | \$0.0048 | \$0.96 | FP4 | Yes | Yes |
+| DeepSeek | DeepSeek V4.1 Flash 1214 Fast | deepseek-ai/DeepSeek-V4.1-Flash-1214-fast | 1000000 | \$0.48 | \$0.0096 | \$1.92 | NVFP4 | Yes | Yes |
+| DeepSeek | DeepSeek V4.1 Flash 1214 Spot | deepseek-ai/DeepSeek-V4.1-Flash-1214-spot | 1048576 | \$0.06 | - | \$0.24 | - | - | - |
 | Elorian Labs | Glimpse 1.0 | elorian-labs/glimpse-1.0 | 262144 | \$0.60 | \$0.06 | \$3.00 | FP8 | Yes | Yes |
 | Meta | Muse Glimmer 30B | meta-models/Muse-Glimmer-30B | 131072 | \$0.35 | \$0.04 | \$1.50 | FP8 | Yes | Yes |
 | Meta | Muse Spark Open 816B A42B | meta-models/Muse-Spark-Open-816B-A42B | 1048576 | \$1.25 | \$0.15 | \$4.25 | NVFP4 | Yes | Yes |
@@ -75,6 +77,7 @@ Some models are [passthrough models](#passthrough-models), which don't work whil
 | GLM-5.3 Flash (US-only) | \$0.1875 | \$0.0375 | \$0.625 |
 | DeepSeek V4.1 Flash (US-only) | \$0.375 | \$0.0075 | \$1.50 |
 | DeepSeek V4.1 Flash 1017 (US-only) | \$0.375 | \$0.0075 | \$1.50 |
+| DeepSeek V4.1 Flash 1214 (US-only) | \$0.30 | \$0.006 | \$1.20 |
 | MiniMax M3.1 Flash (US-only) | \$0.1875 | \$0.01875 | \$0.75 |
 
 ## Vision models
@@ -121,7 +124,7 @@ Use the [speech endpoint](https://docs.together.ai/reference/audio-speech.md) fo
 
 Serverless inference doesn't offer image or video generation models. The [Deprecations](https://docs.together.ai/docs/deprecations.md) page lists the models that were available.
 
-To run an image or video generation model yourself, deploy it in your own container with [dedicated container inference](https://docs.together.ai/docs/dedicated-container-inference.md).
+To run an image or video generation model yourself, deploy it in your own container with [dedicated container inference](https://docs.together.ai/docs/dedicated-containers/overview.md).
 
 ## Passthrough models
 

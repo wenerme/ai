@@ -151,11 +151,15 @@ The following example sends a request with the [context editing](https://platfor
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_beta(AnthropicBeta::ContextManagement2025_06_27);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .build();
   let response = client.beta().messages().create(params).await?;
 
   println!("{:#?}", response.content);

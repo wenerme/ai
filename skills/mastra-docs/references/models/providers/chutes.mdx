@@ -5,7 +5,7 @@ description: "Browse Chutes model IDs, capabilities, context windows, and pricin
 
 # [Chutes logo]Chutes
 
-Access 24 Chutes models through Mastra's model router. Authentication is handled automatically using the `CHUTES_API_KEY` environment variable.
+Access 25 Chutes models through Mastra's model router. Authentication is handled automatically using the `CHUTES_API_KEY` environment variable.
 
 Learn more in the [Chutes documentation](https://llm.chutes.ai).
 
@@ -74,6 +74,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 393216,
     "inputCost": 0.35,
     "outputCost": 1.4
+  },
+  {
+    "model": "chutes/dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 1048576,
+    "maxOutput": null,
+    "inputCost": 0.32,
+    "outputCost": 1.28
   },
   {
     "model": "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE",

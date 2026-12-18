@@ -16229,15 +16229,15 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=
     "data": [
         {
           "object": "project.rate_limit",
-          "id": "rl-ada",
-          "model": "ada",
+          "id": "rl_abc123",
+          "model": "gpt-6-luna",
           "max_requests_per_1_minute": 600,
           "max_tokens_per_1_minute": 150000,
           "max_images_per_1_minute": 10
         }
     ],
-    "first_id": "rl-ada",
-    "last_id": "rl-ada",
+    "first_id": "rl_abc123",
+    "last_id": "rl_abc123",
     "has_more": false
 }
 ```
@@ -16333,7 +16333,7 @@ Content type: `application/json`
 ### Example
 
 ```http
-curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/rate_limits/rl_xxx \
+curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/rate_limits/rl_abc123 \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -16346,8 +16346,8 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/rate_limit
 ```json
 {
     "object": "project.rate_limit",
-    "id": "rl-ada",
-    "model": "ada",
+    "id": "rl_abc123",
+    "model": "gpt-6-luna",
     "max_requests_per_1_minute": 600,
     "max_tokens_per_1_minute": 150000,
     "max_images_per_1_minute": 10
@@ -18951,7 +18951,7 @@ curl https://api.openai.com/v1/organization/projects/$PROJECT_ID/text_watermarki
 
 **post** `/organization/projects/{project_id}/text_watermarking`
 
-Replace a project's text watermarking selection or restore the organization default. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{"enabled_model_ids": ["gpt-5.6-sol", "gpt-5.6-sol (ultrafast)"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. An empty object reads the current settings without changing them. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. A concurrent write can also return HTTP 409 with a null error code. In that case, read the latest settings and retry. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+Replace a project's text watermarking selection or restore the organization default. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. An empty object reads the current settings without changing them. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. A concurrent write can also return HTTP 409 with a null error code. In that case, read the latest settings and retry. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
 
 ### Path Parameters
 
@@ -21914,7 +21914,7 @@ curl https://api.openai.com/v1/organization/text_watermarking \
 
 **post** `/organization/text_watermarking`
 
-Replace the organization's default text watermarking model selection. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{"enabled_model_ids": ["gpt-5.6-sol", "gpt-5.6-sol (ultrafast)"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+Replace the organization's default text watermarking model selection. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{"enabled_model_ids": ["gpt-6.2-sol", "gpt-6.2-sol (ultrafast)"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
 
 ### Body Parameters
 
@@ -22184,7 +22184,7 @@ Get audio speeches usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22216,7 +22216,7 @@ Get audio speeches usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22248,7 +22248,7 @@ Get audio speeches usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22288,7 +22288,7 @@ Get audio speeches usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22322,7 +22322,7 @@ Get audio speeches usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22772,7 +22772,7 @@ Get audio transcriptions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22804,7 +22804,7 @@ Get audio transcriptions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22836,7 +22836,7 @@ Get audio transcriptions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22876,7 +22876,7 @@ Get audio transcriptions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -22910,7 +22910,7 @@ Get audio transcriptions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23342,7 +23342,7 @@ Get code interpreter sessions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23374,7 +23374,7 @@ Get code interpreter sessions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23406,7 +23406,7 @@ Get code interpreter sessions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23446,7 +23446,7 @@ Get code interpreter sessions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23480,7 +23480,7 @@ Get code interpreter sessions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23946,7 +23946,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -23978,7 +23978,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -24010,7 +24010,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -24050,7 +24050,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -24084,7 +24084,7 @@ Get completions usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -24469,7 +24469,7 @@ Get costs details for the organization.
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 10 more }`
+  - `results: array of object { amount, line_item, object, 11 more }`
 
     - `amount: object { currency, value }`
 
@@ -24500,6 +24500,14 @@ Get costs details for the organization.
       - `"8h"`
 
       - `"unlabeled"`
+
+    - `list_amount: optional object { currency, value }  or null`
+
+      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null when the full list cost is unavailable.
+
+      - `currency: string`
+
+      - `value: number`
 
     - `model: optional string or null`
 
@@ -25135,7 +25143,7 @@ Get embeddings usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25167,7 +25175,7 @@ Get embeddings usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25199,7 +25207,7 @@ Get embeddings usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25239,7 +25247,7 @@ Get embeddings usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25273,7 +25281,7 @@ Get embeddings usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25723,7 +25731,7 @@ Get file search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25755,7 +25763,7 @@ Get file search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25787,7 +25795,7 @@ Get file search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25827,7 +25835,7 @@ Get file search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -25861,7 +25869,7 @@ Get file search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26338,7 +26346,7 @@ Get images usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26370,7 +26378,7 @@ Get images usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26402,7 +26410,7 @@ Get images usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26442,7 +26450,7 @@ Get images usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26476,7 +26484,7 @@ Get images usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26928,7 +26936,7 @@ Get moderations usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26960,7 +26968,7 @@ Get moderations usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -26992,7 +27000,7 @@ Get moderations usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27032,7 +27040,7 @@ Get moderations usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27066,7 +27074,7 @@ Get moderations usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27498,7 +27506,7 @@ Get vector stores usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27530,7 +27538,7 @@ Get vector stores usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27562,7 +27570,7 @@ Get vector stores usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27602,7 +27610,7 @@ Get vector stores usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -27636,7 +27644,7 @@ Get vector stores usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -28096,7 +28104,7 @@ Get web search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -28128,7 +28136,7 @@ Get web search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -28160,7 +28168,7 @@ Get web search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -28200,7 +28208,7 @@ Get web search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -28234,7 +28242,7 @@ Get web search calls usage details for the organization.
 
       - `model: optional string or null`
 
-        When `group_by=model`, this field provides the model name of the grouped usage result.
+        When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
       - `project_id: optional string or null`
 
@@ -28679,7 +28687,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -28711,7 +28719,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -28743,7 +28751,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -28783,7 +28791,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -28817,7 +28825,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29167,7 +29175,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29199,7 +29207,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29231,7 +29239,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29271,7 +29279,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29305,7 +29313,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29655,7 +29663,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29687,7 +29695,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29719,7 +29727,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29759,7 +29767,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -29793,7 +29801,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30143,7 +30151,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30175,7 +30183,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30207,7 +30215,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30247,7 +30255,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30281,7 +30289,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30489,7 +30497,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 10 more }`
+  - `results: array of object { amount, line_item, object, 11 more }`
 
     - `amount: object { currency, value }`
 
@@ -30520,6 +30528,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
       - `"8h"`
 
       - `"unlabeled"`
+
+    - `list_amount: optional object { currency, value }  or null`
+
+      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null when the full list cost is unavailable.
+
+      - `currency: string`
+
+      - `value: number`
 
     - `model: optional string or null`
 
@@ -30841,7 +30857,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30873,7 +30889,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30905,7 +30921,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30945,7 +30961,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -30979,7 +30995,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31329,7 +31345,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31361,7 +31377,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31393,7 +31409,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31433,7 +31449,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31467,7 +31483,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31817,7 +31833,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31849,7 +31865,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31881,7 +31897,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31921,7 +31937,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -31955,7 +31971,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32305,7 +32321,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32337,7 +32353,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32369,7 +32385,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32409,7 +32425,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32443,7 +32459,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32793,7 +32809,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32825,7 +32841,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32857,7 +32873,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32897,7 +32913,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -32931,7 +32947,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -33281,7 +33297,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -33313,7 +33329,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -33345,7 +33361,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -33385,7 +33401,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 
@@ -33419,7 +33435,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
         - `model: optional string or null`
 
-          When `group_by=model`, this field provides the model name of the grouped usage result.
+          When grouped by `model`, the resolved model identifier for this usage bucket. It can differ from the alias used in the request. Otherwise this field is null.
 
         - `project_id: optional string or null`
 

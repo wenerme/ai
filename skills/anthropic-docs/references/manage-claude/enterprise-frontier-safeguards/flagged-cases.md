@@ -146,7 +146,10 @@ With no Anthropic Human Review, the people at Anthropic who handle a Safety Case
 
 <AccordionGroup>
   <Accordion title="Does your team need 24/7 coverage?">
-    Anthropic doesn’t ask for 24/7 coverage for Safety Cases. Anthropic expects them to be rare, and you have days, not hours, to respond. Send alerts to a queue that someone checks every working day.
+    Anthropic expects Safety Cases to be rare. The coverage that you need depends on whether your company confirmed the [program requirements](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#program-requirements) when it accepted the terms:
+
+    * **It did:** Respond to Anthropic’s alerts within 48 hours and report back within 7 days. If your company [applied in the Verification Portal](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply), its security contact also has to be reachable 24/7 for these alerts.
+    * **It didn’t:** Anthropic doesn’t ask for 24/7 coverage, and you have days, not hours, to respond. Send alerts to a queue that someone checks every working day.
   </Accordion>
 
   <Accordion title="Can you test the process before a real Safety Case arrives?">

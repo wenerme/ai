@@ -152,23 +152,23 @@ For a full overview of how these docs are structured for agents, refer to the <a
 ## Example prompts
 
 ```txt
-Set up rate limiting and WAF rules to block abuse on my public API.
+Create a Worker API with Workers Logs, 5% trace sampling, Issues, and source maps. Show me how to verify the configuration and estimate costs.
 ```
 
 ```txt
-Set up custom domains with automatic SSL for my SaaS customers using SSL for SaaS.
+Add bot protection and rate limiting to my login and checkout endpoints.
 ```
 
 ```txt
-Connect my Worker to an existing Postgres database using Hyperdrive for connection pooling.
+Add mTLS authentication and schema validation to protect my API endpoints.
 ```
 
 ```txt
-Use Workers for Platforms to let my customers deploy their own code in isolated environments.
+Set up WAF rules to block SQL injection and XSS attacks on my application.
 ```
 
 ```txt
-Set up a KV namespace for edge-cached session storage in my Worker.
+Build an image upload and transformation service using R2 and Cloudflare Images.
 ```
 
 ## Tips

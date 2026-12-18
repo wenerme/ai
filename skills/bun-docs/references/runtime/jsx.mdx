@@ -42,6 +42,8 @@ How Bun transforms JSX constructs into vanilla JavaScript internally. The follow
 | `json{  "jsx": "react-jsxdev"}` | `tsximport { jsxDEV } from "react/jsx-dev-runtime";jsxDEV(  Box,  { width: 5, children: "Hello" },  undefined,  false,  undefined,  this,);`The `jsxDEV` variable name is a React convention. The `DEV` suffix marks code intended for development. The development version of React is slower and includes additional validity checks & debugging tools. |
 | `json{  "jsx": "preserve"}`     | Ignored: Bun still compiles JSX. To leave JSX in the output, use `bun build --jsx-runtime=preserve`.                                                                                                                                                                                                                                                                                                                  |
 
+A bundle treats `react-jsx` and `react-jsxdev` alike: `bun build` uses `jsx`, or `jsxDEV` with [`--development`](/bundler#development).
+
 ### [`jsxFactory`](https://www.typescriptlang.org/tsconfig#jsxFactory)
 
 Only applicable when `jsx` is `react`.

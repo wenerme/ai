@@ -217,7 +217,7 @@ For the platforms that take each header, see [Mid-conversation system messages a
 * **If you know every tool at the start:** Declare them all on the first request, with `defer_loading: true` on those you offer later. Then name the tool in a `tool_addition` or `tool_removal` block of a system message. Beta header: `inline-tools-2026-09-15` or `mid-conversation-tool-changes-2026-07-01`.
 * **If you learn of a tool later, or have one whose schema changes:** Define the tool in a `tool_addition` block of a system message. Beta header: `inline-tools-2026-09-15`.
 * **If you learn of a tool later, on a platform without the `inline-tools-2026-09-15` header:** Add the tool to the end of `tools` with `defer_loading: true`, which isn’t a change, then offer it by name. Beta header: `mid-conversation-tool-changes-2026-07-01`.
-* **If you connect an MCP server through the MCP connector late:** Define its `mcp_toolset` in a `tool_addition` block. Beta headers: both `inline-tools-2026-09-15` and `mcp-client-2026-09-15`. To check whether your platform accepts the second one, see [Availability of the MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability).
+* **If you connect an MCP server through the MCP connector late:** Define its `mcp_toolset` in a `tool_addition` block. Beta headers: `inline-tools-2026-09-15`, plus `mcp-client-2026-09-15`. For platform support and a full request, see [Add an MCP server mid-conversation](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
 
 If an MCP server’s tool list can change, see [Pin an MCP server’s tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 

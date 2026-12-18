@@ -305,11 +305,15 @@ Using the memory tool takes two steps:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Help me respond to this customer service ticket.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
-      .add_tool(MemoryTool20250818::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(2048)
+      .messages([question])
+      .add_tool(MemoryTool20250818::new())
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -746,9 +750,12 @@ Four SDKs provide memory tool helpers that handle the tool interface and the loo
   ```rust Rust
   use std::collections::BTreeMap;
 
-  use anthropic::types::{
-      beta::messages::BetaMemoryTool20250818Command as Command,
-      messages::{MemoryTool20250818, MessageCreateParams, MessageParam, Model, StopReason},
+  use anthropic::{
+      Client,
+      types::{
+          beta::messages::BetaMemoryTool20250818Command as Command,
+          messages::{MemoryTool20250818, MessageCreateParams, MessageParam, Model, StopReason},
+      },
   };
 
   /// An in-memory store that maps memory file paths to their contents.
@@ -757,20 +764,22 @@ Four SDKs provide memory tool helpers that handle the tool interface and the loo
 
   fn view(store: &Store, path: &str) -> Result<String, String> {
       if let Some(text) = store.get(path) {
-          let mut output = format!("Here's the content of {path} with line numbers:");
-          for (index, line) in text.lines().enumerate() {
-              output += &format!("\n{:6}\t{line}", index + 1);
-          }
-          Ok(output)
+          let numbered: String = (1..)
+              .zip(text.lines())
+              .map(|(number, line)| format!("\n{number:6}\t{line}"))
+              .collect();
+          Ok(format!(
+              "Here's the content of {path} with line numbers:{numbered}"
+          ))
       } else if path == "/memories" {
-          let mut output = format!(
+          let listing: String = store
+              .keys()
+              .map(|stored| format!("\n1.0K\t{stored}"))
+              .collect();
+          Ok(format!(
               "Here're the files and directories up to 2 levels deep in {path}, \
-              excluding hidden items and node_modules:\n1.0K\t/memories"
-          );
-          for stored in store.keys() {
-              output += &format!("\n1.0K\t{stored}");
-          }
-          Ok(output)
+              excluding hidden items and node_modules:\n1.0K\t/memories{listing}"
+          ))
       } else {
           Err(format!(
               "The path {path} does not exist. Please provide a valid path."
@@ -843,26 +852,32 @@ Four SDKs provide memory tool helpers that handle the tool interface and the loo
 
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let mut store = Store::new();
 
       let question = MessageParam::user("Remember that customer Acme Corp prefers email follow-ups.");
-      let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-          .add_tool(MemoryTool20250818::new());
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(MemoryTool20250818::new())
+          .build();
       let mut message = client.messages().create(&params).await?;
 
       while message.stop_reason == Some(StopReason::ToolUse) {
-          let mut tool_results = Vec::new();
-          for call in message.tool_uses() {
-              let result = match call.parse_input() {
-                  Ok(command) => execute_memory(&mut store, command),
-                  Err(error) => Err(error.to_string()),
-              };
-              tool_results.push(match result {
-                  Ok(text) => call.result(text),
-                  Err(error) => call.error_result(error),
-              });
-          }
+          let tool_results: Vec<_> = message
+              .tool_uses()
+              .map(|call| {
+                  let result = match call.parse_input() {
+                      Ok(command) => execute_memory(&mut store, command),
+                      Err(error) => Err(error.to_string()),
+                  };
+                  match result {
+                      Ok(text) => call.result(text),
+                      Err(error) => call.error_result(error),
+                  }
+              })
+              .collect();
           params = params
               .add_message(message)
               .add_message(MessageParam::user(tool_results));

@@ -832,7 +832,7 @@ The following example demonstrates the invalidation with a multi-turn script you
     ```rust Rust
     #[tokio::main]
     async fn main() -> anyhow::Result<()> {
-        let client = anthropic::Client::from_env()?;
+        let client = Client::from_env()?;
 
         // Fetch the content of the article
         let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
@@ -853,17 +853,21 @@ The following example demonstrates the invalidation with a multi-turn script you
 
         // First request: establish cache
         println!("First request - establishing cache");
-        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-            .thinking(ThinkingConfigAdaptive::new());
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(16_000)
+            .messages([question])
+            .thinking(ThinkingConfigAdaptive::new())
+            .build();
         let response1 = client.messages().create(&params).await?;
-        println!("First response usage: {:?}", response1.usage);
+        println!("First response usage: {:#?}", response1.usage);
 
         // Second request: same configuration (cache hit expected)
         println!("\nSecond request - same configuration (cache hit expected)");
         let question = MessageParam::user("Analyze the characters in this passage.");
         let params = params.add_message(response1).add_message(question);
         let response2 = client.messages().create(&params).await?;
-        println!("Second response usage: {:?}", response2.usage);
+        println!("Second response usage: {:#?}", response2.usage);
 
         // Third request: different effort level (cache miss expected)
         println!("\nThird request - different effort level (cache miss expected)");
@@ -873,7 +877,7 @@ The following example demonstrates the invalidation with a multi-turn script you
             .add_message(question)
             .output_config(OutputConfig::new().effort(EffortLevel::Low));
         let response3 = client.messages().create(params).await?;
-        println!("Third response usage: {:?}", response3.usage);
+        println!("Third response usage: {:#?}", response3.usage);
         Ok(())
     }
     ```

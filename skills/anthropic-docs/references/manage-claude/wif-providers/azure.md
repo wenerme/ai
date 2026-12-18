@@ -615,45 +615,45 @@ The samples fetch the managed identity token from the platform’s token endpoin
 
   ```rust Rust
   // cargo add reqwest --features json,query
+  use std::{env, time::Duration};
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  // The audience app registration's identifier URI (see Register the token audience).
+  const AUDIENCE: &str = "api://<APP_ID>";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  /// Fetches a managed identity token from the platform's token endpoint.
+  async fn fetch_entra_token() -> anyhow::Result<String> {
+      let http = reqwest::Client::new();
+      // With multiple user-assigned identities, add client_id=<IDENTITY_CLIENT_ID>
+      // to the query to select one.
+      let request = if let Ok(endpoint) = env::var("IDENTITY_ENDPOINT") {
+          // App Service, Functions, Container Apps
+          http.get(endpoint)
+              .header("X-IDENTITY-HEADER", env::var("IDENTITY_HEADER")?)
+              .query(&[("api-version", "2019-08-01"), ("resource", AUDIENCE)])
+      } else {
+          // VM or VM Scale Set: Azure Instance Metadata Service (IMDS)
+          http.get("http://169.254.169.254/metadata/identity/oauth2/token")
+              .header("Metadata", "true")
+              .query(&[("api-version", "2018-02-01"), ("resource", AUDIENCE)])
+      };
+      let response = request.timeout(Duration::from_secs(5)).send().await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use std::{env, time::Duration};
-
-      use anthropic::{
-          ClientBuilder,
-          credentials::{IdentityToken, WorkloadIdentity},
-          types::messages::{MessageCreateParams, MessageParam, Model},
-      };
-
-      // The audience app registration's identifier URI (see Register the token audience).
-      const AUDIENCE: &str = "api://<APP_ID>";
-
-      #[derive(serde::Deserialize)]
-      struct TokenResponse {
-          access_token: String,
-      }
-
-      /// Fetches a managed identity token from the platform's token endpoint.
-      async fn fetch_entra_token() -> anyhow::Result<String> {
-          let http = reqwest::Client::new();
-          // With multiple user-assigned identities, add client_id=<IDENTITY_CLIENT_ID>
-          // to the query to select one.
-          let request = if let Ok(endpoint) = env::var("IDENTITY_ENDPOINT") {
-              // App Service, Functions, Container Apps
-              http.get(endpoint)
-                  .header("X-IDENTITY-HEADER", env::var("IDENTITY_HEADER")?)
-                  .query(&[("api-version", "2019-08-01"), ("resource", AUDIENCE)])
-          } else {
-              // VM or VM Scale Set: Azure Instance Metadata Service (IMDS)
-              http.get("http://169.254.169.254/metadata/identity/oauth2/token")
-                  .header("Metadata", "true")
-                  .query(&[("api-version", "2018-02-01"), ("resource", AUDIENCE)])
-          };
-          let response = request.timeout(Duration::from_secs(5)).send().await?;
-          let token: TokenResponse = response.error_for_status()?.json().await?;
-          Ok(token.access_token)
-      }
-
       let workload = WorkloadIdentity::builder()
           .identity_token(IdentityToken::from_fn(fetch_entra_token))
           .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
@@ -664,7 +664,11 @@ The samples fetch the managed identity token from the platform’s token endpoin
       let client = ClientBuilder::from_env().credentials(workload).build()?;
 
       let question = MessageParam::user("Hello from Azure");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())
@@ -1302,44 +1306,44 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
 
   ```rust Rust
   // cargo add reqwest --features form,json
+  use std::{env, time::Duration};
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+  use tokio::fs;
+
+  const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  async fn fetch_entra_token_via_federation() -> anyhow::Result<String> {
+      let federated_token = fs::read_to_string(env::var("AZURE_FEDERATED_TOKEN_FILE")?).await?;
+      let tenant_id = env::var("AZURE_TENANT_ID")?;
+      let url = format!("https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token");
+      let response = reqwest::Client::new()
+          .post(url)
+          .form(&[
+              ("client_id", env::var("AZURE_CLIENT_ID")?.as_str()),
+              ("grant_type", "client_credentials"),
+              ("scope", "api://<APP_ID>/.default"),
+              ("client_assertion_type", JWT_BEARER),
+              ("client_assertion", &federated_token),
+          ])
+          .timeout(Duration::from_secs(5))
+          .send()
+          .await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use std::{env, time::Duration};
-
-      use anthropic::{
-          ClientBuilder,
-          credentials::{IdentityToken, WorkloadIdentity},
-          types::messages::{MessageCreateParams, MessageParam, Model},
-      };
-      use tokio::fs;
-
-      const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
-
-      #[derive(serde::Deserialize)]
-      struct TokenResponse {
-          access_token: String,
-      }
-
-      async fn fetch_entra_token_via_federation() -> anyhow::Result<String> {
-          let federated_token = fs::read_to_string(env::var("AZURE_FEDERATED_TOKEN_FILE")?).await?;
-          let tenant_id = env::var("AZURE_TENANT_ID")?;
-          let url = format!("https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token");
-          let response = reqwest::Client::new()
-              .post(url)
-              .form(&[
-                  ("client_id", env::var("AZURE_CLIENT_ID")?.as_str()),
-                  ("grant_type", "client_credentials"),
-                  ("scope", "api://<APP_ID>/.default"),
-                  ("client_assertion_type", JWT_BEARER),
-                  ("client_assertion", &federated_token),
-              ])
-              .timeout(Duration::from_secs(5))
-              .send()
-              .await?;
-          let token: TokenResponse = response.error_for_status()?.json().await?;
-          Ok(token.access_token)
-      }
-
       let workload = WorkloadIdentity::builder()
           .identity_token(IdentityToken::from_fn(fetch_entra_token_via_federation))
           .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
@@ -1350,7 +1354,11 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
       let client = ClientBuilder::from_env().credentials(workload).build()?;
 
       let question = MessageParam::user("Hello from Azure");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())

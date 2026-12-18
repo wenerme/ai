@@ -4,6 +4,10 @@
 
 **post** `/realtime/transcription_sessions`
 
+For new integrations, use [Realtime client secrets](/api/docs/guides/realtime#beta-to-ga-migration) via `POST /v1/realtime/client_secrets`.
+Set `session.type` to `transcription` and `session.audio.input.transcription.model` to `gpt-live-transcribe`.
+
+This legacy route uses the older session format. The example uses WebSocket transcription after a committed turn.
 Create an ephemeral API token for use in client-side applications with the
 Realtime API specifically for realtime transcriptions.
 Can be configured with the same session parameters as the `transcription_session.update` client event.
@@ -77,9 +81,9 @@ Content type: `application/json`
 
   - `language: optional string`
 
-    The language of the input audio. Supplying the input language in
-    [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format
-    will improve accuracy and latency.
+    An ISO-639-1 language code for models that accept a single hint. For
+    `gpt-transcribe` and `gpt-live-transcribe`, use `languages` instead.
+    Do not send both fields.
 
   - `languages: optional array of string`
 
@@ -87,43 +91,56 @@ Content type: `application/json`
 
     `minItems: 1`
 
-  - `model: optional string or "whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+  - `model: optional string or "gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-    The model to use for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`. Use `gpt-4o-transcribe-diarize` when you need diarization with speaker labels.
+    Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+    This model does not support voice activity detection (VAD). To update a
+    transcription session over WebSocket, send `session.update` with `session.type`
+    set to `transcription`. Set `session.audio.input.transcription` to the model
+    and language configuration and `session.audio.input.turn_detection` to `null`.
+    If you omit `turn_detection`, models that support VAD keep the current
+    setting. Switching to `gpt-live-transcribe` disables VAD even
+    when you omit the field.
+    Use `gpt-transcribe` for committed audio over WebSocket.
+    The legacy Whisper 1 and GPT-4o transcription
+    models are scheduled to shut down on February 26, 2027.
 
     - `string`
 
-    - `"whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+    - `"gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-      The model to use for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`. Use `gpt-4o-transcribe-diarize` when you need diarization with speaker labels.
-
-      - `"whisper-1"`
-
-      - `"gpt-transcribe"`
+      Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+      This model does not support voice activity detection (VAD). To update a
+      transcription session over WebSocket, send `session.update` with `session.type`
+      set to `transcription`. Set `session.audio.input.transcription` to the model
+      and language configuration and `session.audio.input.turn_detection` to `null`.
+      If you omit `turn_detection`, models that support VAD keep the current
+      setting. Switching to `gpt-live-transcribe` disables VAD even
+      when you omit the field.
+      Use `gpt-transcribe` for committed audio over WebSocket.
+      The legacy Whisper 1 and GPT-4o transcription
+      models are scheduled to shut down on February 26, 2027.
 
       - `"gpt-live-transcribe"`
 
-      - `"gpt-4o-mini-transcribe"`
-
-      - `"gpt-4o-mini-transcribe-2025-12-15"`
-
-      - `"gpt-4o-transcribe"`
-
-      - `"gpt-4o-transcribe-diarize"`
+      - `"gpt-transcribe"`
 
       - `"gpt-realtime-whisper"`
 
   - `prompt: optional string`
 
-    An optional text to guide the model's style or continue a previous audio
-    segment.
-    For `whisper-1`, the [prompt is a list of keywords](/api/docs/guides/speech-to-text#prompting).
-    For `gpt-4o-transcribe` models (excluding `gpt-4o-transcribe-diarize`), the prompt is a free text string, for example "expect words related to technology".
-    Prompt is not supported with `gpt-realtime-whisper` in GA Realtime sessions.
+    Provide context about the recording, such as its topic or setting, for
+    `gpt-live-transcribe` or `gpt-transcribe`.
+    Use `keywords` for specific terms. The `gpt-realtime-whisper` model does not support prompts.
+    For legacy `whisper-1` requests, supply a [list of keywords](/api/docs/guides/speech-to-text#prompting).
 
 - `turn_detection: optional object { prefix_padding_ms, silence_duration_ms, threshold, type }`
 
-  Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.
+  Set `turn_detection` to `null` to disable voice activity detection (VAD).
+  On a session update, omitting this field preserves the current setting
+  for models that support VAD. Switching to `gpt-live-transcribe`
+  disables VAD even when you omit this field.
+  Server VAD detects when speech starts and stops based on audio volume.
 
   - `prefix_padding_ms: optional integer`
 
@@ -190,29 +207,39 @@ Content type: `application/json`
 
     `minItems: 1`
 
-  - `model: optional string or "whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+  - `model: optional string or "gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-    The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.
+    Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+    This model does not support voice activity detection (VAD). To update a
+    transcription session over WebSocket, send `session.update` with `session.type`
+    set to `transcription`. Set `session.audio.input.transcription` to the model
+    and language configuration and `session.audio.input.turn_detection` to `null`.
+    If you omit `turn_detection`, models that support VAD keep the current
+    setting. Switching to `gpt-live-transcribe` disables VAD even
+    when you omit the field.
+    Use `gpt-transcribe` for committed audio over WebSocket.
+    The legacy Whisper 1 and GPT-4o transcription
+    models are scheduled to shut down on February 26, 2027.
 
     - `string`
 
-    - `"whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+    - `"gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-      The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.
-
-      - `"whisper-1"`
-
-      - `"gpt-transcribe"`
+      Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+      This model does not support voice activity detection (VAD). To update a
+      transcription session over WebSocket, send `session.update` with `session.type`
+      set to `transcription`. Set `session.audio.input.transcription` to the model
+      and language configuration and `session.audio.input.turn_detection` to `null`.
+      If you omit `turn_detection`, models that support VAD keep the current
+      setting. Switching to `gpt-live-transcribe` disables VAD even
+      when you omit the field.
+      Use `gpt-transcribe` for committed audio over WebSocket.
+      The legacy Whisper 1 and GPT-4o transcription
+      models are scheduled to shut down on February 26, 2027.
 
       - `"gpt-live-transcribe"`
 
-      - `"gpt-4o-mini-transcribe"`
-
-      - `"gpt-4o-mini-transcribe-2025-12-15"`
-
-      - `"gpt-4o-transcribe"`
-
-      - `"gpt-4o-transcribe-diarize"`
+      - `"gpt-transcribe"`
 
       - `"gpt-realtime-whisper"`
 
@@ -231,9 +258,8 @@ Content type: `application/json`
 
 - `turn_detection: optional object { prefix_padding_ms, silence_duration_ms, threshold, type }`
 
-  Configuration for turn detection. Can be set to `null` to turn off. Server
-  VAD means that the model will detect the start and end of speech based on
-  audio volume and respond at the end of user speech.
+  This field is `null` when voice activity detection (VAD) is disabled.
+  Server VAD detects when speech starts and stops based on audio volume.
 
   - `prefix_padding_ms: optional integer`
 
@@ -262,7 +288,9 @@ Content type: `application/json`
 curl -X POST https://api.openai.com/v1/realtime/transcription_sessions \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{
+    "input_audio_transcription": { "model": "gpt-transcribe" }
+  }'
 ```
 
 #### Response example
@@ -272,17 +300,9 @@ curl -X POST https://api.openai.com/v1/realtime/transcription_sessions \
   "id": "sess_BBwZc7cFV3XizEyKGDCGL",
   "object": "realtime.transcription_session",
   "modalities": ["audio", "text"],
-  "turn_detection": {
-    "type": "server_vad",
-    "threshold": 0.5,
-    "prefix_padding_ms": 300,
-    "silence_duration_ms": 200
-  },
   "input_audio_format": "pcm16",
   "input_audio_transcription": {
-    "model": "gpt-4o-transcribe",
-    "language": null,
-    "prompt": ""
+    "model": "gpt-transcribe"
   },
   "client_secret": {
     "value": "ek_abc123",
@@ -343,29 +363,39 @@ curl -X POST https://api.openai.com/v1/realtime/transcription_sessions \
 
       `minItems: 1`
 
-    - `model: optional string or "whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+    - `model: optional string or "gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-      The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.
+      Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+      This model does not support voice activity detection (VAD). To update a
+      transcription session over WebSocket, send `session.update` with `session.type`
+      set to `transcription`. Set `session.audio.input.transcription` to the model
+      and language configuration and `session.audio.input.turn_detection` to `null`.
+      If you omit `turn_detection`, models that support VAD keep the current
+      setting. Switching to `gpt-live-transcribe` disables VAD even
+      when you omit the field.
+      Use `gpt-transcribe` for committed audio over WebSocket.
+      The legacy Whisper 1 and GPT-4o transcription
+      models are scheduled to shut down on February 26, 2027.
 
       - `string`
 
-      - `"whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+      - `"gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-        The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.
-
-        - `"whisper-1"`
-
-        - `"gpt-transcribe"`
+        Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+        This model does not support voice activity detection (VAD). To update a
+        transcription session over WebSocket, send `session.update` with `session.type`
+        set to `transcription`. Set `session.audio.input.transcription` to the model
+        and language configuration and `session.audio.input.turn_detection` to `null`.
+        If you omit `turn_detection`, models that support VAD keep the current
+        setting. Switching to `gpt-live-transcribe` disables VAD even
+        when you omit the field.
+        Use `gpt-transcribe` for committed audio over WebSocket.
+        The legacy Whisper 1 and GPT-4o transcription
+        models are scheduled to shut down on February 26, 2027.
 
         - `"gpt-live-transcribe"`
 
-        - `"gpt-4o-mini-transcribe"`
-
-        - `"gpt-4o-mini-transcribe-2025-12-15"`
-
-        - `"gpt-4o-transcribe"`
-
-        - `"gpt-4o-transcribe-diarize"`
+        - `"gpt-transcribe"`
 
         - `"gpt-realtime-whisper"`
 
@@ -384,9 +414,8 @@ curl -X POST https://api.openai.com/v1/realtime/transcription_sessions \
 
   - `turn_detection: optional object { prefix_padding_ms, silence_duration_ms, threshold, type }`
 
-    Configuration for turn detection. Can be set to `null` to turn off. Server
-    VAD means that the model will detect the start and end of speech based on
-    audio volume and respond at the end of user speech.
+    This field is `null` when voice activity detection (VAD) is disabled.
+    Server VAD detects when speech starts and stops based on audio volume.
 
     - `prefix_padding_ms: optional integer`
 

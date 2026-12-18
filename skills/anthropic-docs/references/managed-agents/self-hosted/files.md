@@ -366,12 +366,7 @@ A session can go idle before your server has stored its outputs, and deleting a 
       ```
 
       ```rust Rust
-      use anthropic::types::beta::sessions::{
-          BetaManagedAgentsListOrder,
-          events::{BetaManagedAgentsSessionEventType, EventListParams},
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
       let betas = ["managed-agents-2026-04-01", "self-hosted-files-2026-12-09"];
 
@@ -577,9 +572,7 @@ A session can go idle before your server has stored its outputs, and deleting a 
       ```
 
       ```rust Rust
-      use anthropic::types::beta::files::{FileDownloadParams, FileListParams};
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
       let betas = ["managed-agents-2026-04-01", "self-hosted-files-2026-12-09"];
 

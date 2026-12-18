@@ -126,7 +126,7 @@ Not every plugin that you find can be added. See [Which plugins you can add](htt
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let result = client
       .beta()
@@ -286,7 +286,7 @@ To add one plugin, read the list and send it back with the new ID. This request 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = PluginUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").plugin_ids([
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",

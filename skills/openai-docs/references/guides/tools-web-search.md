@@ -841,7 +841,6 @@ const client = new OpenAI();
 const tools: OpenAI.Responses.Tool[] = [
   {
     type: "web_search",
-    // @ts-expect-error The published SDK omits the documented image-search options.
     search_content_types: ["image", "text"],
     image_settings: {
       max_results: 3,

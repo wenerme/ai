@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 515 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 548 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`.
+> List of all 516 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 549 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -135,7 +135,8 @@
 | deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.29/1M | deepinfra, inference-net, morph, runinfra, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.29/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.29/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214-fast | chat | 1.0M | $0.50/1M | $2.00/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | deepseek/fetch | tool | 0 | $0.00/1M | $0.00/1M | deepseek | tool |
 | deepseek/search | tool | 0 | $0.00/1M | $0.00/1M | deepseek | tool, web-search |
@@ -254,6 +255,7 @@
 | meta/muse-glimmer-30b | chat | 131.1K | $0.35/1M | $1.50/1M | togetherai | vision, implicit-caching, reasoning, tool-use, structured-output |
 | meta/muse-image-1.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
 | meta/muse-image-2.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
+| meta/muse-realtime-voice-1.0 | realtime | 0 | $0.00/1M | $0.00/1M | meta | audio-input, websockets |
 | meta/muse-spark-1.1 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-1.2 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-spark-1.3 | chat | 1.0M | $1.25/1M | $4.25/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
@@ -312,7 +314,6 @@
 | moonshotai/kimi-k3.1-pro-highspeed | chat | 1.0M | $4.00/1M | $20.00/1M | moonshotai, bedrock, alibaba, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | morph/morph-v3-fast | chat | 81.9K | $0.80/1M | $1.20/1M | morph | structured-output |
 | morph/morph-v3-large | chat | 81.9K | $0.90/1M | $1.90/1M | morph | structured-output |
-| nace-ai/drex-max-v1.2 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
 | nace-ai/drex-max-v2 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
 | nvidia/nemotron-3-super-120b-a12b | chat | 256K | $0.15/1M | $0.65/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
 | nvidia/nemotron-3-ultra-550b-a55b | chat | 1M | $0.50/1M | $2.20/1M | deepinfra, baseten | reasoning, tool-use, implicit-caching, structured-output, open-weights |
@@ -1604,6 +1605,16 @@ DeepSeek V4.1 Flash 1017 Ultrafast serves the October 17, 2026 update of DeepSee
 - **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214>
 
+### deepseek/deepseek-v4.1-flash-1214-fast
+
+Higher-throughput variant of DeepSeek V4.1 Flash 1214, running the same weights on an endpoint tuned for sustained high-speed output in long agentic coding and computer-use sessions.
+
+- **Max output tokens:** 262.1K
+- **Cached input cost:** $0.01/1M
+- **Zero data retention:** available
+- **Audited zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214-fast>
+
 ### deepseek/deepseek-v4.1-flash-fast
 
 Higher-throughput variant of DeepSeek V4.1 Flash for responsive coding, reasoning, and agentic workloads.
@@ -2538,6 +2549,13 @@ Muse Image 2.0 is Meta's image generation and editing model. It generates images
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-image-2.0>
 
+### meta/muse-realtime-voice-1.0
+
+Muse Realtime Voice 1.0 is Meta's speech-to-speech model for natural spoken conversation in agentic apps. It streams audio in and spoken replies out over a WebSocket, speaks 11 languages with over 200 voices, and hands lookups, reasoning and actions to your own agent or a Muse model while the conversation continues.
+
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/meta/muse-realtime-voice-1.0>
+
 ### meta/muse-spark-1.1
 
 Muse Spark 1.1 is strongest at agentic performance, tool use, and computer use. It does well on long-running tasks with 1M token context window, can delegate execution to sub-agents running in parallel, and is trained to use computer interfaces on desktop, mobile, or browser.
@@ -3029,12 +3047,6 @@ Morph offers a specialized AI model that applies code changes suggested by front
 - **Max output tokens:** 16.4K
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/morph/morph-v3-large>
-
-### nace-ai/drex-max-v1.2
-
-Drex Max v1.2 is Nace AI's multimodal evaluation model for boolean, choice, and score questions over text and images. It returns structured answers and probability distributions. Its 262,144-token limit applies to the whole packed request, including shared state, images, all questions, formatting, and decision markers.
-
-- **Details:** <https://vercel.com/ai-gateway/models/nace-ai/drex-max-v1.2>
 
 ### nace-ai/drex-max-v2
 

@@ -2,7 +2,9 @@
 
 **post** `/audio/transcriptions`
 
-Transcribes audio into the input language.
+Transcribes audio into the input language. Use `gpt-transcribe` for files.
+The legacy models used for diarization and timestamp examples are scheduled to
+[shut down on February 26, 2027](/api/docs/deprecations). These formats require the indicated legacy models.
 
 Returns a transcription object in `json`, `diarized_json`, or `verbose_json`
 format, plain text in `text`, `srt`, or `vtt` format, or a stream of
@@ -19,23 +21,16 @@ Content type: `multipart/form-data`
 
 - `model: string or AudioModel`
 
-  ID of the model to use. The options are `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `whisper-1` (which is powered by our open source Whisper V2 model), and `gpt-4o-transcribe-diarize`.
+  Use `gpt-transcribe` for [file transcription](/api/docs/guides/transcription).
+  For speaker labels, `gpt-4o-transcribe-diarize` requires `diarized_json`.
+  For word or segment timestamps, `whisper-1` requires `verbose_json`.
+  Both legacy models are scheduled to shut down on February 26, 2027.
 
   - `string`
 
-  - `AudioModel = "whisper-1" or "gpt-transcribe" or "gpt-4o-transcribe" or 3 more`
-
-    - `"whisper-1"`
+  - `AudioModel = "gpt-transcribe"`
 
     - `"gpt-transcribe"`
-
-    - `"gpt-4o-transcribe"`
-
-    - `"gpt-4o-mini-transcribe"`
-
-    - `"gpt-4o-mini-transcribe-2025-12-15"`
-
-    - `"gpt-4o-transcribe-diarize"`
 
 - `chunking_strategy: optional "auto" or VadConfig { type, prefix_padding_ms, silence_duration_ms, threshold }  or null`
 
@@ -74,11 +69,10 @@ Content type: `multipart/form-data`
 
 - `include: optional array of TranscriptionInclude`
 
-  Additional information to include in the transcription response.
-  `logprobs` will return the log probabilities of the tokens in the
-  response to understand the model's confidence in the transcription.
-  `logprobs` only works with response_format set to `json` and only with
-  the models `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and `gpt-4o-mini-transcribe-2025-12-15`. This field is not supported when using `gpt-4o-transcribe-diarize`.
+  Include `logprobs` to return token log probabilities with `response_format=json`.
+  Supported by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and
+  `gpt-4o-mini-transcribe` models, including `gpt-4o-mini-transcribe-2025-12-15`.
+  Diarization does not support this option.
 
   - `"logprobs"`
 
@@ -100,7 +94,9 @@ Content type: `multipart/form-data`
 
 - `language: optional string`
 
-  The language of the input audio. Supplying the input language in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format will improve accuracy and latency.
+  The language of the input audio in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
+  format for models that accept a single language hint. For `gpt-transcribe`,
+  use `languages` instead. Do not send both fields.
 
 - `languages: optional array of string`
 
@@ -114,7 +110,11 @@ Content type: `multipart/form-data`
 
 - `response_format: optional AudioResponseFormat (default: "json")`
 
-  The format of the output, in one of these options: `json`, `text`, `srt`, `verbose_json`, `vtt`, or `diarized_json`. For `gpt-4o-transcribe` and `gpt-4o-mini-transcribe`, the only supported format is `json`. For `gpt-4o-transcribe-diarize`, the supported formats are `json`, `text`, and `diarized_json`, with `diarized_json` required to receive speaker annotations.
+  Use `json` with `gpt-transcribe`. This model does not support
+  `verbose_json` or `diarized_json`. Legacy `whisper-1` also supports `text`, `srt`,
+  `verbose_json` and `vtt`. The legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe`
+  models support `json`. For `gpt-4o-transcribe-diarize`, use `json`, `text`, or
+  `diarized_json`. Only `diarized_json` returns speaker annotations.
 
   - `"json"`
 
@@ -170,7 +170,9 @@ Content type: `multipart/form-data`
 
   - `logprobs: optional array of object { token, bytes, logprob }`
 
-    The log probabilities of the tokens in the transcription. Only returned with the models `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` if `logprobs` is added to the `include` array.
+    Token log probabilities for the transcription. Returned when `include` contains
+    `logprobs` with `response_format=json` on `gpt-transcribe` or a supported
+    legacy transcription model.
 
     - `token: optional string`
 
@@ -484,7 +486,7 @@ curl https://api.openai.com/v1/audio/transcriptions \
 }
 ```
 
-### Diarization
+### Legacy — Diarization (until February 26, 2027)
 
 ```http
 curl https://api.openai.com/v1/audio/transcriptions \
@@ -538,6 +540,83 @@ curl https://api.openai.com/v1/audio/transcriptions \
 }
 ```
 
+### Legacy — Segment timestamps (until February 26, 2027)
+
+```http
+curl https://api.openai.com/v1/audio/transcriptions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: multipart/form-data" \
+  -F file="@/path/to/file/audio.mp3" \
+  -F "timestamp_granularities[]=segment" \
+  -F model="whisper-1" \
+  -F response_format="verbose_json"
+```
+
+#### Response example
+
+```json
+{
+  "task": "transcribe",
+  "language": "english",
+  "duration": 3.32,
+  "text": "The beach was a popular spot on a hot summer day.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.319999933242798,
+      "text": " The beach was a popular spot on a hot summer day.",
+      "tokens": [
+        50364, 440, 7534, 390, 257, 3743, 4008, 322, 257, 2368, 4266, 786, 13, 50530
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2860786020755768,
+      "compression_ratio": 1.2363636493682861,
+      "no_speech_prob": 0.00985979475080967
+    }
+  ],
+  "usage": {
+    "type": "duration",
+    "seconds": 4
+  }
+}
+```
+
+### Legacy — Word timestamps (until February 26, 2027)
+
+```http
+curl https://api.openai.com/v1/audio/transcriptions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: multipart/form-data" \
+  -F file="@/path/to/file/audio.mp3" \
+  -F "timestamp_granularities[]=word" \
+  -F model="whisper-1" \
+  -F response_format="verbose_json"
+```
+
+#### Response example
+
+```json
+{
+  "task": "transcribe",
+  "language": "english",
+  "duration": 0.5,
+  "text": "Hello.",
+  "words": [
+    {
+      "word": "Hello",
+      "start": 0.0,
+      "end": 0.5
+    }
+  ],
+  "usage": {
+    "type": "duration",
+    "seconds": 1
+  }
+}
+```
+
 ### Logprobs
 
 ```http
@@ -546,7 +625,7 @@ curl https://api.openai.com/v1/audio/transcriptions \
   -H "Content-Type: multipart/form-data" \
   -F file="@/path/to/file/audio.mp3" \
   -F "include[]=logprobs" \
-  -F model="gpt-4o-transcribe" \
+  -F model="gpt-transcribe" \
   -F response_format="json"
 ```
 
@@ -606,49 +685,6 @@ curl https://api.openai.com/v1/audio/transcriptions \
     },
     "output_tokens": 45,
     "total_tokens": 59
-  }
-}
-```
-
-### Segment timestamps
-
-```http
-curl https://api.openai.com/v1/audio/transcriptions \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: multipart/form-data" \
-  -F file="@/path/to/file/audio.mp3" \
-  -F "timestamp_granularities[]=segment" \
-  -F model="whisper-1" \
-  -F response_format="verbose_json"
-```
-
-#### Response example
-
-```json
-{
-  "task": "transcribe",
-  "language": "english",
-  "duration": 3.32,
-  "text": "The beach was a popular spot on a hot summer day.",
-  "segments": [
-    {
-      "id": 0,
-      "seek": 0,
-      "start": 0.0,
-      "end": 3.319999933242798,
-      "text": " The beach was a popular spot on a hot summer day.",
-      "tokens": [
-        50364, 440, 7534, 390, 257, 3743, 4008, 322, 257, 2368, 4266, 786, 13, 50530
-      ],
-      "temperature": 0.0,
-      "avg_logprob": -0.2860786020755768,
-      "compression_ratio": 1.2363636493682861,
-      "no_speech_prob": 0.00985979475080967
-    }
-  ],
-  "usage": {
-    "type": "duration",
-    "seconds": 4
   }
 }
 ```
@@ -730,38 +766,4 @@ data: {"type":"transcript.text.delta","delta":" world"}
 data: {"type":"transcript.text.delta","delta":"."}
 
 data: {"type":"transcript.text.done","text":"I see skies of blue and clouds of white, the bright blessed days, the dark sacred nights, and I think to myself, what a wonderful world.","languages":[{"code":"en"}],"usage":{"type":"tokens","input_tokens":14,"input_token_details":{"text_tokens":0,"audio_tokens":14},"output_tokens":45,"total_tokens":59}}
-```
-
-### Word timestamps
-
-```http
-curl https://api.openai.com/v1/audio/transcriptions \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: multipart/form-data" \
-  -F file="@/path/to/file/audio.mp3" \
-  -F "timestamp_granularities[]=word" \
-  -F model="whisper-1" \
-  -F response_format="verbose_json"
-```
-
-#### Response example
-
-```json
-{
-  "task": "transcribe",
-  "language": "english",
-  "duration": 0.5,
-  "text": "Hello.",
-  "words": [
-    {
-      "word": "Hello",
-      "start": 0.0,
-      "end": 0.5
-    }
-  ],
-  "usage": {
-    "type": "duration",
-    "seconds": 1
-  }
-}
 ```

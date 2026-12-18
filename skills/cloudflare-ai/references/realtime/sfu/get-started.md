@@ -31,12 +31,47 @@ For a conferencing application, start with [RealtimeKit](https://developers.clou
 
 The example is experimental. Local development uses an identity mechanism restricted to localhost. A deployed room requires Cloudflare Access.
 
+## Create an SFU app
+
+Use separate apps for environments that need isolation.
+
+Run the [Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/) in a private terminal:
+
+npmyarnpnpm
+
+```
+npx cf realtime sfu apps create --name my-app
+```
+
+```
+yarn cf realtime sfu apps create --name my-app
+```
+
+```
+pnpm cf realtime sfu apps create --name my-app
+```
+
+The output includes the App ID as `uid` and the App Secret as `secret`.
+
+Use a Cloudflare API token with **Realtime** or **Realtime Admin** permission to [create an SFU app](https://developers.cloudflare.com/api/realtime/sfu/apps/methods/create/). Send `POST /accounts/{account_id}/realtime/sfu_apps` to the Cloudflare account API with this body:
+
+```json
+{
+	"name": "my-app"
+}
+```
+
+Read the App ID from `result.uid` and the App Secret from `result.secret`.
+
+In the Cloudflare dashboard, select your account and go to **Realtime** > **Serverless SFU**. Create an app and save the **App ID** and **App Secret**.
+
+[Go to **Serverless SFU** ↗](https://dash.cloudflare.com/?to=/:account/realtime/sfu)
+
+Save the App Secret when you create the app. Keep it on your backend, never in browser code.
+
 ## Run the video room
 
-1. **Create your SFU app.** In the Cloudflare dashboard, select your account and go to **Realtime** > **Serverless SFU**. [Go to **Serverless SFU** ↗](https://dash.cloudflare.com/?to=/:account/realtime/sfu)
-
-   Create an app and save its **App ID** and **App Secret**. You can also [create the app through the API](https://developers.cloudflare.com/api/resources/calls/subresources/sfu/methods/create/). Use separate apps for environments that need isolation.
-2. **Clone the example.** In a terminal, run:
+1. **Clone the example.** In a terminal, run:
 
    ```sh
    git clone https://github.com/cloudflare/realtime-examples.git
@@ -61,7 +96,7 @@ The example is experimental. Local development uses an identity mechanism restri
    bun install
    ```
 
-3. **Configure the backend.** Create the ignored local secrets file:
+2. **Configure the backend.** Create the ignored local secrets file:
 
    ```sh
    cp .dev.vars.example .dev.vars
@@ -69,7 +104,7 @@ The example is experimental. Local development uses an identity mechanism restri
    ```
 
    In `.dev.vars`, set `REALTIME_SFU_APP_ID` to the App ID and `REALTIME_SFU_BEARER_TOKEN` to the App Secret. Keep this file private. These values are read by the Worker, not sent to the browser.
-4. **Start the application.** Run:npmyarnpnpm
+3. **Start the application.** Run:npmyarnpnpm
 
    ```
    npm run dev
@@ -84,7 +119,7 @@ The example is experimental. Local development uses an identity mechanism restri
    ```
 
    Open `http://localhost:8787/rooms/two-browser-check`. Enter a display name, join the room, and allow camera and microphone access.
-5. **Connect another participant.** Select **Open another participant**. In the new tab, join with a different display name.
+4. **Connect another participant.** Select **Open another participant**. In the new tab, join with a different display name.
 
    Use this action instead of the browser's **Duplicate Tab** action, which can copy the first participant's identity. Both participants should show local and remote video. Confirm that remote audio plays.
 
@@ -121,5 +156,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/get-started/#page","headline":"Get started","description":"Run a custom video room and exchange audio and video between two browser participants using Realtime SFU.","url":"https://developers.cloudflare.com/realtime/sfu/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/get-started/og.png?v=41344bb987bb3c4c","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/get-started/#page","headline":"Get started","description":"Run a custom video room and exchange audio and video between two browser participants using Realtime SFU.","url":"https://developers.cloudflare.com/realtime/sfu/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/get-started/og.png?v=41344bb987bb3c4c","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

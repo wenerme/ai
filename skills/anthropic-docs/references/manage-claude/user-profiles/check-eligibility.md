@@ -6,7 +6,11 @@ description: Find out which end customers meet Anthropic's eligibility criteria 
 
 Before you offer zero data retention (ZDR) to your customers (“end customers”), check which of them are eligible. End customers are eligible if they meet Anthropic’s eligibility criteria. This check applies to [certain models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). On the models it covers, you must use standard data retention for end customers who aren’t eligible.
 
+If Anthropic told you that your end customers apply to Anthropic directly, follow [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications) instead.
+
 First, check your end customers against Anthropic’s criteria. One way to check is Anthropic’s eligibility list, which you match against on your own systems. Then, [separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) from other traffic. After you create user profiles, you also mark the eligible end customers.
+
+Complete the steps on this page before you offer an end customer ZDR on these models. If Anthropic has given you a later date for a specific model, complete them for that model by that date instead. You might need to accept the terms before that date.
 
 ## Before you begin
 
@@ -171,7 +175,7 @@ First, [find the newest version](https://platform.claude.com/docs/en/api/beta/us
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = EligibilityListListParams::new("efs_edc_20261119").limit(1);
   let lists = client.beta().user_profiles().eligibility_lists();
@@ -205,6 +209,8 @@ The response holds the newest version:
 ```
 
 If this request returns a 404 error, check that you accepted the terms. Also check that the credential belongs to the organization that serves your end customers. Access can take a few minutes. If the error continues, or if the `data` list is empty, ask your account team.
+
+If your end customers [apply to Anthropic directly](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications), you don’t get the list, so the 404 error is expected.
 
 Then, [download that version’s file](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download) with the `id` from the response:
 
@@ -310,7 +316,7 @@ Then, [download that version’s file](https://platform.claude.com/docs/en/api/b
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let lists = client.beta().user_profiles().eligibility_lists();
   let file = lists.download("elst_011CZkZEw1jJdr7oATSiWoB2").await?;
@@ -361,19 +367,21 @@ If an eligible end customer serves Claude to their own customers, only their int
 How you separate the groups depends on the platform:
 
 * **The Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):** Use a separate workspace for each group.
-* **Amazon Bedrock:** Use a separate AWS account for each group, and send your account team the account IDs.
-* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your account team the project IDs.
-* **Microsoft Foundry:** Ask your account team how to separate the two groups.
+* **Amazon Bedrock:** Use a separate AWS account for each group, and send your Anthropic account team each group’s account IDs.
+* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your Anthropic account team each group’s project numbers.
+* **Microsoft Foundry:** Use a separate Azure subscription for each group, with eligible end customers in one that [has Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention). Send your Anthropic account team each group’s subscription IDs.
 
 If your own usage is in the same organization as end-customer traffic, send it through a third workspace. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a [separate organization](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) for your own usage instead, so you move your traffic only once. Plan that organization’s setup with your account team before you create it, because a new organization might start without [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
 
-With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, accepting the terms doesn’t turn on access with ZDR by itself.
+With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces.
 
 <Warning>
   When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
 </Warning>
 
 On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Wait for them to confirm that access with ZDR is on before you move eligible traffic to that platform.
+
+On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept.
 
 These steps set up workspaces on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):
 
@@ -602,20 +610,27 @@ Use your own user profile ID in place of the one in the sample. If you send the 
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
-  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .policy_attestations([("efs_edc_20261119", attestation)])
-      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
-  let profile = client.beta().user_profiles().update(params).await?;
+      let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
+      let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .policy_attestations([("efs_edc_20261119", attestation)])
+          .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+      let profile = client.beta().user_profiles().update(params).await?;
 
-  println!("{:?}", profile.policy_attestations);
+      println!("{:#?}", profile.policy_attestations);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -638,6 +653,8 @@ To see whether you have Legacy ZDR, check a new workspace’s setting on the [Da
 ### If your end users can’t prompt the model
 
 End users are the people outside your company who use your product or service. If your end users can’t prompt the model, ask your account team how this check applies to you and how to separate that traffic.
+
+To classify each offering in your product by what end users can ask for and get back, see [Promptable and non-promptable offerings](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings#classify-an-offering).
 
 ### When there’s a new version
 
@@ -785,16 +802,23 @@ First, stop sending that end customer’s requests with ZDR. Removing the mark d
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams};
+  use anthropic::{
+      Client,
+      types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .policy_attestations([("efs_edc_20261119", None)])
-      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
-  let profile = client.beta().user_profiles().update(params).await?;
+      let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .policy_attestations([("efs_edc_20261119", None)])
+          .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+      let profile = client.beta().user_profiles().update(params).await?;
 
-  println!("{:?}", profile.policy_attestations);
+      println!("{:#?}", profile.policy_attestations);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

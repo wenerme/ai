@@ -52,25 +52,25 @@ curl https://api.openai.com/v1/models \
   "object": "list",
   "data": [
     {
-      "id": "model-id-0",
-      "object": "model",
-      "created": 1686935002,
-      "owned_by": "organization-owner",
-      "shutdown_date": null
-    },
-    {
-      "id": "model-id-1",
-      "object": "model",
-      "created": 1686935002,
-      "owned_by": "organization-owner",
-      "shutdown_date": null
-    },
-    {
-      "id": "model-id-2",
+      "id": "gpt-6.3-astra",
       "object": "model",
       "created": 1686935002,
       "owned_by": "openai",
-      "shutdown_date": "2026-10-23"
+      "shutdown_date": null
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "object": "model",
+      "created": 1686935002,
+      "owned_by": "openai",
+      "shutdown_date": null
+    },
+    {
+      "id": "gpt-6-luna",
+      "object": "model",
+      "created": 1686935002,
+      "owned_by": "openai",
+      "shutdown_date": null
     }
   ]
 }

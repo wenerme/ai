@@ -5,7 +5,7 @@ description: "Browse Regolo AI model IDs, capabilities, context windows, and pri
 
 # [Regolo AI logo]Regolo AI
 
-Access 15 Regolo AI models through Mastra's model router. Authentication is handled automatically using the `REGOLO_API_KEY` environment variable.
+Access 17 Regolo AI models through Mastra's model router. Authentication is handled automatically using the `REGOLO_API_KEY` environment variable.
 
 Learn more in the [Regolo AI documentation](https://docs.regolo.ai/).
 
@@ -48,8 +48,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": false,
     "contextWindow": 30000,
     "maxOutput": 30000,
-    "inputCost": 0.46,
-    "outputCost": 2.42
+    "inputCost": 1.08,
+    "outputCost": 3.68
   },
   {
     "model": "regolo-ai/brick-v1-beta",
@@ -60,8 +60,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": false,
     "contextWindow": 100000,
     "maxOutput": 15000,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.11,
+    "outputCost": 0.22
   },
   {
     "model": "regolo-ai/deepseek-ocr-2",
@@ -74,6 +74,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 4000,
     "inputCost": null,
     "outputCost": null
+  },
+  {
+    "model": "regolo-ai/deepseek-v4.1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 750000,
+    "maxOutput": 96000,
+    "inputCost": 0.49,
+    "outputCost": 1.95
   },
   {
     "model": "regolo-ai/faster-whisper-large-v3",
@@ -96,20 +108,20 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 100000,
     "maxOutput": 100000,
-    "inputCost": 0.46,
-    "outputCost": 2.42
+    "inputCost": 0.43,
+    "outputCost": 0.65
   },
   {
-    "model": "regolo-ai/glm5.2",
+    "model": "regolo-ai/glm5.3",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 96000,
+    "contextWindow": 750000,
     "maxOutput": 96000,
-    "inputCost": 2.31,
-    "outputCost": 6
+    "inputCost": 2.49,
+    "outputCost": 7.47
   },
   {
     "model": "regolo-ai/gpt-oss-120b",
@@ -120,8 +132,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 128000,
     "maxOutput": 16384,
-    "inputCost": 1.1215,
-    "outputCost": 4.7103
+    "inputCost": 0.22,
+    "outputCost": 0.76
   },
   {
     "model": "regolo-ai/gpt-oss-20b",
@@ -132,8 +144,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 128000,
     "maxOutput": 16384,
-    "inputCost": 0.11215,
-    "outputCost": 0.47103
+    "inputCost": 0.11,
+    "outputCost": 0.22
   },
   {
     "model": "regolo-ai/mistral-small-4-119b",
@@ -144,8 +156,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 256000,
     "maxOutput": 16384,
-    "inputCost": 0.56075,
-    "outputCost": 2.35515
+    "inputCost": 0.22,
+    "outputCost": 0.76
   },
   {
     "model": "regolo-ai/qwen-image",
@@ -192,8 +204,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 16384,
-    "inputCost": 1.1215,
-    "outputCost": 4.7103
+    "inputCost": 0.65,
+    "outputCost": 3.68
   },
   {
     "model": "regolo-ai/qwen3.5-9b",
@@ -204,8 +216,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 8192,
-    "inputCost": 0.078505,
-    "outputCost": 0.392525
+    "inputCost": 0.11,
+    "outputCost": 0.22
   },
   {
     "model": "regolo-ai/qwen3.8-27b",
@@ -216,8 +228,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 120000,
     "maxOutput": 120000,
-    "inputCost": 0.58,
-    "outputCost": 2.42
+    "inputCost": 0.54,
+    "outputCost": 3.68
   }
 ]}
 />

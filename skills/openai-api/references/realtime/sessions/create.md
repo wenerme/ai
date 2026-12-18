@@ -2,6 +2,10 @@
 
 **post** `/realtime/sessions`
 
+For new integrations, use [Realtime client secrets](/api/docs/guides/realtime#beta-to-ga-migration) via `POST /v1/realtime/client_secrets`.
+Set `session.type` to `realtime` and `session.model` to `gpt-realtime-2.1`.
+
+This legacy route uses the older session format.
 Create an ephemeral API token for use in client-side applications with the
 Realtime API. Can be configured with the same session parameters as the
 `session.update` client event.
@@ -510,29 +514,39 @@ Content type: `application/json`
 
         `minItems: 1`
 
-      - `model: optional string or "whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+      - `model: optional string or "gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-        The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.
+        Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+        This model does not support voice activity detection (VAD). To update a
+        transcription session over WebSocket, send `session.update` with `session.type`
+        set to `transcription`. Set `session.audio.input.transcription` to the model
+        and language configuration and `session.audio.input.turn_detection` to `null`.
+        If you omit `turn_detection`, models that support VAD keep the current
+        setting. Switching to `gpt-live-transcribe` disables VAD even
+        when you omit the field.
+        Use `gpt-transcribe` for committed audio over WebSocket.
+        The legacy Whisper 1 and GPT-4o transcription
+        models are scheduled to shut down on February 26, 2027.
 
         - `string`
 
-        - `"whisper-1" or "gpt-transcribe" or "gpt-live-transcribe" or 5 more`
+        - `"gpt-live-transcribe" or "gpt-transcribe" or "gpt-realtime-whisper"`
 
-          The model used for transcription. Current options are `whisper-1`, `gpt-transcribe`, `gpt-live-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, and `gpt-realtime-whisper`.
-
-          - `"whisper-1"`
-
-          - `"gpt-transcribe"`
+          Use `gpt-live-transcribe` for [live transcription](/api/docs/guides/realtime-transcription).
+          This model does not support voice activity detection (VAD). To update a
+          transcription session over WebSocket, send `session.update` with `session.type`
+          set to `transcription`. Set `session.audio.input.transcription` to the model
+          and language configuration and `session.audio.input.turn_detection` to `null`.
+          If you omit `turn_detection`, models that support VAD keep the current
+          setting. Switching to `gpt-live-transcribe` disables VAD even
+          when you omit the field.
+          Use `gpt-transcribe` for committed audio over WebSocket.
+          The legacy Whisper 1 and GPT-4o transcription
+          models are scheduled to shut down on February 26, 2027.
 
           - `"gpt-live-transcribe"`
 
-          - `"gpt-4o-mini-transcribe"`
-
-          - `"gpt-4o-mini-transcribe-2025-12-15"`
-
-          - `"gpt-4o-transcribe"`
-
-          - `"gpt-4o-transcribe-diarize"`
+          - `"gpt-transcribe"`
 
           - `"gpt-realtime-whisper"`
 
@@ -743,7 +757,7 @@ curl -X POST https://api.openai.com/v1/realtime/sessions \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-realtime",
+    "model": "gpt-realtime-1.5",
     "modalities": ["audio", "text"],
     "instructions": "You are a friendly assistant."
   }'
@@ -755,15 +769,13 @@ curl -X POST https://api.openai.com/v1/realtime/sessions \
 {
   "id": "sess_001",
   "object": "realtime.session",
-  "model": "gpt-realtime-2025-08-25",
+  "model": "gpt-realtime-1.5",
   "modalities": ["audio", "text"],
   "instructions": "You are a friendly assistant.",
   "voice": "alloy",
   "input_audio_format": "pcm16",
   "output_audio_format": "pcm16",
-  "input_audio_transcription": {
-      "model": "whisper-1"
-  },
+  "input_audio_transcription": null,
   "turn_detection": null,
   "tools": [],
   "tool_choice": "none",

@@ -172,23 +172,23 @@ For a full overview of how these docs are structured for agents, refer to the <a
 ## Example prompts
 
 ```txt
+Configure caching rules and cache TTLs to reduce origin load for my e-commerce store.
+```
+
+```txt
+Deploy a globally distributed REST API on Workers with automatic scaling and zero cold starts.
+```
+
+```txt
+Set up a KV namespace for edge-cached session storage in my Worker.
+```
+
+```txt
+Create a Worker API with Workers Logs, 5% trace sampling, Issues, and source maps. Show me how to verify the configuration and estimate costs.
+```
+
+```txt
 Connect my Worker to an existing Postgres database using Hyperdrive for connection pooling.
-```
-
-```txt
-Optimize my Worker to serve WebP images with responsive resizing using Cloudflare Images.
-```
-
-```txt
-Add a cron trigger to my Worker that processes a job queue every hour.
-```
-
-```txt
-Add a D1 database to my Worker and create a users table with full CRUD endpoints.
-```
-
-```txt
-Configure Zero Trust access policies to protect my internal staging environment.
 ```
 
 ## Tips

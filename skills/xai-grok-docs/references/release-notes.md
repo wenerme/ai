@@ -282,7 +282,7 @@ Team admins can now view audit logs on [console.x.ai](https://console.x.ai?utm_s
 
 ### Docs dark mode
 
-Released dark mode support on docs.x.ai
+Released dark mode support on docs.grok.com
 
 ### Status page
 

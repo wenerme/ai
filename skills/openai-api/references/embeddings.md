@@ -38,15 +38,17 @@ Content type: `application/json`
 
 - `model: string or EmbeddingModel`
 
-  ID of the model to use. You can use the [List models](/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](/api/docs/models) for descriptions of them.
+  Use `text-embedding-3-small` for general use or `text-embedding-3-large` for higher-quality retrieval.
+  When changing embedding models, re-embed the corpus and queries with the same model.
+  See the [embeddings guide](/api/docs/guides/embeddings).
 
   - `string`
 
-  - `EmbeddingModel = "text-embedding-ada-002" or "text-embedding-3-small" or "text-embedding-3-large"`
-
-    - `"text-embedding-ada-002"`
+  - `EmbeddingModel = "text-embedding-3-small" or "text-embedding-ada-002" or "text-embedding-3-large"`
 
     - `"text-embedding-3-small"`
+
+    - `"text-embedding-ada-002"`
 
     - `"text-embedding-3-large"`
 
@@ -230,10 +232,10 @@ curl https://api.openai.com/v1/embeddings \
 
 ### Embedding Model
 
-- `EmbeddingModel = "text-embedding-ada-002" or "text-embedding-3-small" or "text-embedding-3-large"`
-
-  - `"text-embedding-ada-002"`
+- `EmbeddingModel = "text-embedding-3-small" or "text-embedding-ada-002" or "text-embedding-3-large"`
 
   - `"text-embedding-3-small"`
+
+  - `"text-embedding-ada-002"`
 
   - `"text-embedding-3-large"`

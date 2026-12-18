@@ -182,7 +182,11 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
       .build()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{}", message.text());
   ```
@@ -461,7 +465,7 @@ The request is a `refresh_token` grant to `auth.claude.com`. It carries the refr
   // cargo add reqwest --features json
   use std::{env, time::Duration};
 
-  use anyhow::{Result, bail};
+  use anyhow::{Result, ensure};
   use serde_json::{Value, json};
   use tokio::fs;
 
@@ -485,9 +489,11 @@ The request is a `refresh_token` grant to `auth.claude.com`. It carries the refr
           .send()
           .await?;
       let status = response.status();
-      if !status.is_success() {
-          bail!("Refresh failed: {status} {}", response.text().await?);
-      }
+      ensure!(
+          status.is_success(),
+          "Refresh failed: {status} {}",
+          response.text().await?
+      );
       Ok(response.json().await?) // the new access_token and refresh_token
   }
   ```
@@ -1082,7 +1088,7 @@ The following setup defines the shared names. You write `load_tokens()` (typescr
       time::{Duration, Instant, UNIX_EPOCH},
   };
 
-  use anyhow::{Result, bail};
+  use anyhow::{Result, bail, ensure};
   use reqwest::{StatusCode, redirect, retry};
   use serde_json::{Value, json};
   use tokio::{fs, sync::Mutex, time::sleep};
@@ -2257,10 +2263,13 @@ The following refresh function uses that setup:
       // This lock works inside one process only.
       let _guard = connection_lock(connection_id).await.lock_owned().await;
       let tokens = load_tokens(connection_id).await?;
-      if tokens.on_hold {
-          let reason = tokens.hold_reason.unwrap_or(HoldReason::Lost);
-          bail!(hold_error(&format!("Reason: {reason:?}.")));
-      }
+      ensure!(
+          !tokens.on_hold,
+          hold_error(&format!(
+              "Reason: {:?}.",
+              tokens.hold_reason.unwrap_or(HoldReason::Lost)
+          ))
+      );
       if !force && tokens.expires_at > UNIX_EPOCH.elapsed()?.as_secs() + REFRESH_MARGIN_SECONDS {
           return Ok((tokens.access_token, tokens.expires_at));
       }

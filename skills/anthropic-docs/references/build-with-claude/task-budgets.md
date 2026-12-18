@@ -250,15 +250,19 @@ Add `task_budget` to `output_config` and include the beta header:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let output_config = BetaOutputConfig::new()
       .effort(BetaEffortLevel::High)
       .task_budget(BetaTokenTaskBudget::new(64_000));
   let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(128_000)
+      .messages([question])
       .output_config(output_config)
-      .add_beta(AnthropicBeta::TaskBudgets2026_03_13);
+      .add_beta(AnthropicBeta::TaskBudgets2026_03_13)
+      .build();
 
   let call = client.beta().messages().create_stream(params);
   let response = call.accumulate().await?.final_message().await?;
@@ -680,10 +684,14 @@ Run a representative sample of tasks **without** `task_budget` set and record th
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Review the codebase and propose a refactor plan.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
 
   // Sum output_tokens (text + thinking + tool calls) across every request in your loop.

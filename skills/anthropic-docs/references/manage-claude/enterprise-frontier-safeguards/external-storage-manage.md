@@ -126,7 +126,7 @@ Get one bucket to see its status:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -466,31 +466,38 @@ To detach your bucket from a workspace, set each storage field that names your b
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      organization::workspaces::{
-          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let storage = BetaStorageMemberParam::internal();
-  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
-  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-      .safeguards_storage(storage)
-      .human_review(review);
-  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .inference_data_privacy(privacy)
-      .add_beta(AnthropicBeta::Efs2026_10_01);
-  let workspaces = client.beta().organization().workspaces();
-  let workspace = workspaces.update(params).await?;
+      let storage = BetaStorageMemberParam::internal();
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
 
-  if let Some(privacy) = workspace.inference_data_privacy
-      && let Some(storage) = privacy.safeguards_storage
-  {
-      println!("safeguards_storage: {}", storage.kind());
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -595,7 +602,7 @@ If [your organization’s policy](https://platform.claude.com/docs/en/manage-cla
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let deleted = external_storage
@@ -828,9 +835,9 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   </Accordion>
 
   <Accordion title="Only some of a workspace request’s changes were saved">
-    If the response says some of the request’s changes might have been saved and others not, send the same request again. Changes already saved aren’t repeated.
+    If the response says some of the request’s changes might have been saved and others not, read its message. If it says to set `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) to `none` first, do that. Then, send the same request again. Changes already saved aren’t repeated.
 
-    Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again in the Claude Console.
+    If a create request returns `workspace_created_incomplete`, don’t send it again. The workspace already exists, and a second create makes a second workspace. Follow the response’s message instead. It usually says to update the workspace that `error.details.workspace_id` names. If your organization has Legacy Zero Data Retention (ZDR) and the message says to update the workspace, archive that workspace and create a new one instead.
   </Accordion>
 </AccordionGroup>
 

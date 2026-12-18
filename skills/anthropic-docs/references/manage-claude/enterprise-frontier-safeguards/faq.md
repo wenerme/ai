@@ -18,9 +18,11 @@ To set up [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/m
   </Accordion>
 
   <Accordion title="How do I get access to EFS?">
-    1. If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
+    1. If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console doesn’t show **Enterprise Frontier Safeguards**, [apply for Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply).
     2. Once Anthropic confirms that your organization is eligible, an Organization Admin accepts the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console.
     3. To set up EFS, follow the [EFS setup guide for your platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console).
+
+    On [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform), you get access through your Anthropic account team.
 
     On Amazon Bedrock, you get access through AWS. See [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock).
   </Accordion>

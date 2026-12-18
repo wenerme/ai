@@ -12,7 +12,7 @@ decisions with the Decisions API, or hand multi-step work to a managed agent.
 Stream voice and video with the Live API, or generate images with Nano Banana,
 video with Gemini Omni, and music with Lyria.
 
-[Get Started](/docs/get-started) [Create API Key](https://aistudio.google.com/apikey)
+[Get Started](/docs/get-started) [Get API key](https://aistudio.google.com/apikey) Copy Agent Prompt
 
 Agents
 

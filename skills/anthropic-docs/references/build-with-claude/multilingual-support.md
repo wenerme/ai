@@ -202,11 +202,15 @@ Claude infers the response language from the conversation, but for production ap
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("How do I reset my password?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .system("Always respond in French, regardless of the language the user writes in.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .system("Always respond in French, regardless of the language the user writes in.")
+      .build();
   let message = client.messages().create(params).await?;
 
   println!("{:#?}", message.content);

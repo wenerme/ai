@@ -350,19 +350,27 @@ You can construct the client with explicit credentials or with no arguments. Wit
       types::messages::{MessageCreateParams, MessageParam, Model},
   };
 
-  let workload = WorkloadIdentity::builder()
-      .identity_token(IdentityToken::file("/var/run/secrets/anthropic.com/token"))
-      .federation_rule_id("fdrl_...")
-      .organization_id("00000000-0000-0000-0000-000000000000")
-      .service_account_id("svac_...")
-      .workspace_id("wrkspc_...")
-      .build();
-  let client = ClientBuilder::from_env().credentials(workload).build()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::file("/var/run/secrets/anthropic.com/token"))
+          .federation_rule_id("fdrl_...")
+          .organization_id("00000000-0000-0000-0000-000000000000")
+          .service_account_id("svac_...")
+          .workspace_id("wrkspc_...")
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

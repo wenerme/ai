@@ -196,7 +196,7 @@ For speed-critical applications, **Claude Haiku 5.5** offers the fastest respons
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // For time-sensitive applications, use Claude Haiku 5.5 at low effort
   let prompt = "Summarize this customer feedback in 2 sentences: [feedback text]";

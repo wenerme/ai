@@ -241,25 +241,32 @@ To add a destination with the [Admin API](https://platform.claude.com/docs/en/ma
 
   ```rust Rust
   // cargo add anthropic --features admin
-  use anthropic::types::beta::organization::telemetry_destinations::{
-      BetaTelemetryDestinationContentMode, BetaTelemetryDestinationTracesParams,
-      BetaTelemetryDestinationWorkspacesParams, TelemetryDestinationCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::telemetry_destinations::{
+          BetaTelemetryDestinationContentMode, BetaTelemetryDestinationTracesParams,
+          BetaTelemetryDestinationWorkspacesParams, TelemetryDestinationCreateParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let traces = BetaTelemetryDestinationTracesParams::new()
-      .content_mode(BetaTelemetryDestinationContentMode::MetadataOnly);
-  let params = TelemetryDestinationCreateParams::builder()
-      .endpoint_url("https://gateway.example.com/otlp")
-      .headers([("authorization", "Bearer YOUR_OBSERVABILITY_API_KEY")])
-      .traces(traces)
-      .workspaces(BetaTelemetryDestinationWorkspacesParams::all())
-      .build();
-  let destinations = client.beta().organization().telemetry_destinations();
-  let destination = destinations.create(params).await?;
+      let traces = BetaTelemetryDestinationTracesParams::new()
+          .content_mode(BetaTelemetryDestinationContentMode::MetadataOnly);
+      let params = TelemetryDestinationCreateParams::builder()
+          .endpoint_url("https://gateway.example.com/otlp")
+          .headers([("authorization", "Bearer YOUR_OBSERVABILITY_API_KEY")])
+          .traces(traces)
+          .workspaces(BetaTelemetryDestinationWorkspacesParams::all())
+          .build();
+      let destinations = client.beta().organization().telemetry_destinations();
+      let destination = destinations.create(params).await?;
 
-  println!("{}", destination.id);
+      println!("{}", destination.id);
+      Ok(())
+  }
   ```
 
   <CodeGroupItem>
@@ -442,23 +449,31 @@ The API reads each request’s trace context from the W3C [`traceparent` header]
       ```
 
       ```rust Rust
-      use anthropic::types::beta::sessions::events::{
-          BetaManagedAgentsEventParams, BetaManagedAgentsTextBlock, EventSendParams,
+      use anthropic::{
+          Client,
+          types::beta::sessions::events::{
+              BetaManagedAgentsEventParams, BetaManagedAgentsTextBlock, EventSendParams,
+          },
       };
       use opentelemetry::{
           Context, global,
           trace::{FutureExt, TraceContextExt, Tracer},
       };
 
-      let text = BetaManagedAgentsTextBlock::new("Summarize the open issues");
-      let params = EventSendParams::builder()
-          .session_id(&session.id)
-          .events([BetaManagedAgentsEventParams::user_message([text])])
-          .build();
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          // ...
+          let text = BetaManagedAgentsTextBlock::new("Summarize the open issues");
+          let params = EventSendParams::builder()
+              .session_id(&session.id)
+              .events([BetaManagedAgentsEventParams::user_message([text])])
+              .build();
 
-      let span = global::tracer("my-service").start("summarize_issues");
-      let send = async { client.beta().sessions().events().send(params).await };
-      send.with_context(Context::current_with_span(span)).await?;
+          let span = global::tracer("my-service").start("summarize_issues");
+          let send = async { client.beta().sessions().events().send(params).await };
+          send.with_context(Context::current_with_span(span)).await?;
+          Ok(())
+      }
       ```
     </CodeGroup>
 
@@ -718,15 +733,15 @@ The API reads each request’s trace context from the W3C [`traceparent` header]
 
       ```rust Rust
       // cargo add reqwest --features json
+      use std::{collections::HashMap, env};
+
+      use opentelemetry::propagation::TextMapPropagator;
+      use opentelemetry_sdk::propagation::TraceContextPropagator;
+      use reqwest::header::HeaderMap;
+      use serde_json::json;
+
       #[tokio::main]
       async fn main() -> anyhow::Result<()> {
-          use std::{collections::HashMap, env};
-
-          use opentelemetry::propagation::TextMapPropagator;
-          use opentelemetry_sdk::propagation::TraceContextPropagator;
-          use reqwest::header::HeaderMap;
-          use serde_json::json;
-
           // Copy the active span's trace context into the request headers.
           let mut trace_headers = HashMap::new();
           TraceContextPropagator::new().inject(&mut trace_headers);
@@ -830,10 +845,6 @@ Your organization’s admins can get an email when someone adds a destination or
 | Length of all header names and values together | 16,384 bytes |
 | Length of an endpoint URL | 2,048 characters |
 
-## Zero data retention
-
-Spans have the same ZDR eligibility as the feature that produces them. Claude Managed Agents isn’t ZDR eligible. See [Feature eligibility](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility).
-
 ## Troubleshooting
 
 | Problem | What to check |
@@ -902,4 +913,6 @@ API tracing is available on every model and eligible for zero data retention.
 
 Applicable endpoints:
 
-* `/v1/organizations/telemetry_destinations`
+* `/v1/messages`
+
+Claude Managed Agents isn’t eligible for zero data retention.

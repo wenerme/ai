@@ -237,11 +237,15 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("How do I sort a list of dictionaries by key?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .system("You are a helpful coding assistant specializing in Python.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .system("You are a helpful coding assistant specializing in Python.")
+      .build();
   let message = client.messages().create(params).await?;
 
   println!("{:#?}", message.content);
@@ -726,12 +730,16 @@ The following request uses a manual budget, which is the form to move away from.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Before: extended thinking with a manual budget
   let question = MessageParam::user("...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus4_6, [question], 16_000)
-      .thinking(ThinkingConfigEnabled::new(10_000)); // budget_tokens
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus4_6)
+      .max_tokens(16_000)
+      .messages([question])
+      .thinking(ThinkingConfigEnabled::new(10_000)) // budget_tokens
+      .build();
   client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -881,13 +889,17 @@ Both requests set `max_tokens` to `16000`.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // After: adaptive thinking with effort
   let question = MessageParam::user("...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16_000)
+      .messages([question])
       .thinking(ThinkingConfigAdaptive::new())
-      .output_config(OutputConfig::new().effort(EffortLevel::High));
+      .output_config(OutputConfig::new().effort(EffortLevel::High))
+      .build();
   client.messages().create(params).await?;
   ```
 </CodeGroup>

@@ -170,9 +170,11 @@ For the credentials that replace the organization API key and the environment ke
   ```
 
   ```rust Rust
+  use anthropic::Client;
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let environment_id = std::env::var("ANTHROPIC_ENVIRONMENT_ID")?;
       let work = client.beta().environments().work();
@@ -341,11 +343,11 @@ Because these calls run from your operations tooling rather than the worker host
   ```
 
   ```rust Rust
+  use anthropic::{Client, types::beta::environments::work::WorkStopParams};
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::environments::work::WorkStopParams;
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkStopParams::builder()
           .environment_id(std::env::var("ANTHROPIC_ENVIRONMENT_ID")?)

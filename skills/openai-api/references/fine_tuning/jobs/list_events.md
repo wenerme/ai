@@ -2,7 +2,9 @@
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}/events`
 
-This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+This operation shut down for self-serve fine-tuning on December 15, 2026.
+Existing fine-tuned models can serve requests until their base model shuts down.
+See the [fine-tuning deprecation notice](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Get status updates for a fine-tuning job.
 
@@ -73,39 +75,3 @@ Get status updates for a fine-tuning job.
 - `object: "list"`
 
   - `"list"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/events \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "object": "fine_tuning.job.event",
-      "id": "ft-event-ddTJfwuMVpfLXseO0Am0Gqjm",
-      "created_at": 1721764800,
-      "level": "info",
-      "message": "Fine tuning job successfully completed",
-      "data": null,
-      "type": "message"
-    },
-    {
-      "object": "fine_tuning.job.event",
-      "id": "ft-event-tyiGuB72evQncpH87xe505Sv",
-      "created_at": 1721764800,
-      "level": "info",
-      "message": "New fine-tuned model created: ft:gpt-4.1-mini-2025-04-14:openai::7p4lURel",
-      "data": null,
-      "type": "message"
-    }
-  ],
-  "has_more": true
-}
-```

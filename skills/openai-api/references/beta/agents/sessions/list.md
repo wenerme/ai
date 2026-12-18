@@ -18,12 +18,6 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
   `minLength: 0`, `maxLength: 1048576`
 
-- `fleet_id: optional string`
-
-  Filter by authenticated fleet membership, including finalizers.
-
-  `minLength: 0`, `maxLength: 1048576`
-
 - `limit: optional integer (default: 20)`
 
   The maximum number of resources to return, between 1 and 100. Defaults to 20.
@@ -690,7 +684,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 

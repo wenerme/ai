@@ -142,11 +142,11 @@ Long-context rates apply once a request's prompt reaches 200k tokens. Grok Build
 
 ## US regional endpoint pricing
 
-Requests sent to the [US regional endpoint](https://docs.grok.com/developers/advanced-api-usage/regions), `https://us.api.x.ai/v1`, run inference in the United States; their token usage is billed at **1.1x** the global token rates, a 10% premium.
+Requests sent to the [US regional endpoint](https://docs.grok.com/developers/advanced-api-usage/regions), `https://us.api.grok.com/v1`, run inference in the United States; their token usage is billed at **1.1x** the global token rates, a 10% premium.
 
 | | Global endpoint | US regional endpoint |
 |---|---|---|
-| Base URL | `https://api.x.ai/v1` | `https://us.api.x.ai/v1` |
+| Base URL | `https://api.grok.com/v1` | `https://us.api.grok.com/v1` |
 | Token pricing | Standard rates | **1.1x** standard rates |
 | Models | All models available to your team | Currently `grok-4.7` and `grok-4.6` only |
 

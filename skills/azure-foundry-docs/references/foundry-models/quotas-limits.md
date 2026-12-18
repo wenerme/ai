@@ -202,16 +202,16 @@ Grok 4.7 version `1` uses subscription-level quota management. The following tab
 
 ### Microsoft-Decision-1.1 quotas
 
-The following table lists tokens per minute (TPM) and requests per minute (RPM) limits for Microsoft-Decision-1.1 by subscription tier. Your deployment's rate limits depend on its configured capacity and allocated quota.
+The following table lists tokens per minute (TPM) and requests per minute (RPM) limits for Microsoft-Decision-1.1 by subscription tier and deployment type. Data Zone Standard limits apply to all US, EU, and APAC data zones. Your deployment's rate limits depend on its configured capacity and allocated quota.
 
-| Subscription tier | TPM | RPM |
-| --- | --- | --- |
-| Tier 1 | 2.16M | 2,160 |
-| Tier 2 | 4.50M | 4,500 |
-| Tier 3 | 6.00M | 6,000 |
-| Tier 4 | 9.00M | 9,000 |
-| Tier 5 | 10.20M | 10,200 |
-| Tier 6 | 15.00M | 15,000 |
+| Subscription tier | Data Zone Standard TPM | Data Zone Standard RPM | Global Standard TPM | Global Standard RPM |
+| --- | --- | --- | --- | --- |
+| Tier 1 | 11,900,000 | 11,900 | 11,900,000 | 11,900 |
+| Tier 2 | 23,800,000 | 23,800 | 23,800,000 | 23,800 |
+| Tier 3 | 40,000,000 | 40,000 | 40,000,000 | 40,000 |
+| Tier 4 | 45,000,000 | 45,000 | 45,000,000 | 45,000 |
+| Tier 5 | 55,000,000 | 55,000 | 55,000,000 | 55,000 |
+| Tier 6 | 60,000,000 | 60,000 | 65,000,000 | 65,000 |
 
 ## Quotas and limits reference
 

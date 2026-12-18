@@ -10,6 +10,8 @@ Anthropic runs programs that give approved organizations more access. For exampl
 
 You can skip creating an enrollment link if none of your end customers needs an Anthropic program through your platform. You can also skip it if creating enrollment links isn’t enabled for your organization.
 
+If Anthropic told you that your end customers apply for zero data retention (ZDR) from this link, start at [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications). ZDR has its own conditions and status field.
+
 ## Create the link
 
 To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{id}/action_urls`](https://platform.claude.com/docs/en/api/user_profiles/action_urls/create) with the user profile’s ID in the path. In the request body, set `action.type` to `enroll_end_user`.
@@ -123,17 +125,24 @@ To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{
   ```
 
   ```rust Rust
-  use anthropic::types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction};
+  use anthropic::{
+      Client,
+      types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ActionUrlCreateParams::builder()
-      .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .action(UserProfileAction::enroll_end_user())
-      .build();
-  let action_url = client.user_profiles().action_urls().create(params).await?;
+      let params = ActionUrlCreateParams::builder()
+          .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .action(UserProfileAction::enroll_end_user())
+          .build();
+      let action_url = client.user_profiles().action_urls().create(params).await?;
 
-  println!("{}", action_url.url);
+      println!("{}", action_url.url);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

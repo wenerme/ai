@@ -4,7 +4,7 @@
 
 List evaluations for a project.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Query Parameters
@@ -420,88 +420,3 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
   The type of this object. It is always set to "list".
 
   - `"list"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/evals?limit=1 \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "id": "eval_67abd54d9b0081909a86353f6fb9317a",
-      "object": "eval",
-      "data_source_config": {
-        "type": "stored_completions",
-        "metadata": {
-          "usecase": "push_notifications_summarizer"
-        },
-        "schema": {
-          "type": "object",
-          "properties": {
-            "item": {
-              "type": "object"
-            },
-            "sample": {
-              "type": "object"
-            }
-          },
-          "required": [
-            "item",
-            "sample"
-          ]
-        }
-      },
-      "testing_criteria": [
-        {
-          "name": "Push Notification Summary Grader",
-          "id": "Push Notification Summary Grader-9b876f24-4762-4be9-aff4-db7a9b31c673",
-          "type": "label_model",
-          "model": "gpt-4.1-mini-2025-04-14",
-          "input": [
-            {
-              "type": "message",
-              "role": "developer",
-              "content": {
-                "type": "input_text",
-                "text": "\nLabel the following push notification summary as either correct or incorrect.\nThe push notification and the summary will be provided below.\nA good push notificiation summary is concise and snappy.\nIf it is good, then label it as correct, if not, then incorrect.\n"
-              }
-            },
-            {
-              "type": "message",
-              "role": "user",
-              "content": {
-                "type": "input_text",
-                "text": "\nPush notifications: {{item.input}}\nSummary: {{sample.output_text}}\n"
-              }
-            }
-          ],
-          "passing_labels": [
-            "correct"
-          ],
-          "labels": [
-            "correct",
-            "incorrect"
-          ],
-          "sampling_params": null
-        }
-      ],
-      "name": "Push Notification Summary Grader",
-      "created_at": 1739314509,
-      "metadata": {
-        "description": "A stored completions eval for push notification summaries"
-      }
-    }
-  ],
-  "first_id": "eval_67abd54d9b0081909a86353f6fb9317a",
-  "last_id": "eval_67aa884cf6688190b58f657d4441c8b7",
-  "has_more": true
-}
-```

@@ -231,20 +231,29 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
-      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsModel,
-      BetaManagedAgentsPermissionPolicy,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsModel,
+          BetaManagedAgentsPermissionPolicy,
+      },
   };
 
-  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
-  let params = AgentCreateParams::builder()
-      .name("Coding Assistant")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
-      .build();
-  let agent = client.beta().agents().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let params = AgentCreateParams::builder()
+          .name("Coding Assistant")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
   ```
 
   ```hcl Terraform
@@ -504,28 +513,37 @@ This example connects a GitHub MCP server and allows its tools to run without co
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
-      BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
-      BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
-      BetaManagedAgentsUrlMcpServerParams,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+          BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+          BetaManagedAgentsUrlMcpServerParams,
+      },
   };
 
-  let server = BetaManagedAgentsUrlMcpServerParams::builder()
-      .name("github")
-      .url("https://mcp.example.com/github")
-      .build();
-  let defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = AgentCreateParams::builder()
-      .name("Dev Assistant")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_mcp_server(server)
-      .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
-      .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
-      .build();
-  let agent = client.beta().agents().create(params).await?;
+      let server = BetaManagedAgentsUrlMcpServerParams::builder()
+          .name("github")
+          .url("https://mcp.example.com/github")
+          .build();
+      let defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+
+      let params = AgentCreateParams::builder()
+          .name("Dev Assistant")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_mcp_server(server)
+          .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
+          .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
   ```
 
   ```hcl Terraform
@@ -743,18 +761,21 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
 
   ```rust Rust
   use anthropic::types::beta::agents::{
-      BetaManagedAgentsAgentToolset20260401Params,
-      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
-      BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsAgentToolsetDefaultConfigParams,
+      BetaManagedAgentsBashToolConfigParams, BetaManagedAgentsPermissionPolicy,
   };
 
-  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
-  let bash = BetaManagedAgentsBashToolConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
-  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
-      .default_config(defaults)
-      .add_config(bash);
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+      let bash = BetaManagedAgentsBashToolConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .default_config(defaults)
+          .add_config(bash);
+      Ok(())
+  }
   ```
 
   ```hcl Terraform
@@ -1107,39 +1128,48 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
-      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
-      BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
-      BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
-      BetaManagedAgentsUrlMcpServerParams,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
+          BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+          BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+          BetaManagedAgentsUrlMcpServerParams,
+      },
   };
 
-  let server = BetaManagedAgentsUrlMcpServerParams::builder()
-      .name("github")
-      .url("https://mcp.example.com/github")
-      .build();
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
-  let bash = BetaManagedAgentsBashToolConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
-  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
-      .default_config(defaults)
-      .add_config(bash);
+      let server = BetaManagedAgentsUrlMcpServerParams::builder()
+          .name("github")
+          .url("https://mcp.example.com/github")
+          .build();
 
-  let mcp_defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
-      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
-  let mcp_toolset = BetaManagedAgentsMcpToolsetParams::new("github").default_config(mcp_defaults);
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let bash = BetaManagedAgentsBashToolConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .default_config(defaults)
+          .add_config(bash);
 
-  let params = AgentCreateParams::builder()
-      .name("Ops Agent")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_mcp_server(server)
-      .add_tool(toolset)
-      .add_tool(mcp_toolset)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
+      let mcp_defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let mcp_toolset = BetaManagedAgentsMcpToolsetParams::new("github").default_config(mcp_defaults);
+
+      let params = AgentCreateParams::builder()
+          .name("Ops Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_mcp_server(server)
+          .add_tool(toolset)
+          .add_tool(mcp_toolset)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
   ```
 
   ```hcl Terraform
@@ -1514,33 +1544,42 @@ In the following examples, the tool-use event IDs come from the `stop_reason.eve
   ```
 
   ```rust Rust
-  use anthropic::types::beta::sessions::events::{
-      BetaManagedAgentsUserToolConfirmationEventParams,
-      BetaManagedAgentsUserToolConfirmationResult, EventSendParams,
+  use anthropic::{
+      Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsUserToolConfirmationEventParams,
+          BetaManagedAgentsUserToolConfirmationResult, EventSendParams,
+      },
   };
 
-  // Allow the tool to run
-  let allow = BetaManagedAgentsUserToolConfirmationEventParams::builder()
-      .tool_use_id("sevt_011CZkZbMpR8aS3Wtv5Yq2Ln")
-      .result(BetaManagedAgentsUserToolConfirmationResult::Allow)
-      .build();
-  let params = EventSendParams::builder()
-      .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
-      .add_event(allow)
-      .build();
-  client.beta().sessions().events().send(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Deny another call with an explanation
-  let deny = BetaManagedAgentsUserToolConfirmationEventParams::builder()
-      .tool_use_id("sevt_011CZkZcNqT9bT4Xuw6Zr3Mo")
-      .result(BetaManagedAgentsUserToolConfirmationResult::Deny)
-      .deny_message("Do not create issues in the production project. Use the staging project.")
-      .build();
-  let params = EventSendParams::builder()
-      .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
-      .add_event(deny)
-      .build();
-  client.beta().sessions().events().send(params).await?;
+      // Allow the tool to run
+      let allow = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+          .tool_use_id("sevt_011CZkZbMpR8aS3Wtv5Yq2Ln")
+          .result(BetaManagedAgentsUserToolConfirmationResult::Allow)
+          .build();
+      let params = EventSendParams::builder()
+          .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+          .add_event(allow)
+          .build();
+      client.beta().sessions().events().send(params).await?;
+
+      // Deny another call with an explanation
+      let deny = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+          .tool_use_id("sevt_011CZkZcNqT9bT4Xuw6Zr3Mo")
+          .result(BetaManagedAgentsUserToolConfirmationResult::Deny)
+          .deny_message("Do not create issues in the production project. Use the staging project.")
+          .build();
+      let params = EventSendParams::builder()
+          .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+          .add_event(deny)
+          .build();
+      client.beta().sessions().events().send(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1819,34 +1858,43 @@ The following example sets `auto` on a tool that adds a note to a support ticket
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
-      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
-      BetaManagedAgentsPermissionPolicy,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+          BetaManagedAgentsPermissionPolicy,
+      },
   };
   use serde_json::json;
 
-  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
-      "type": "object",
-      "properties": {
-          "ticket_id": { "type": "string", "description": "The ticket ID" },
-          "note": { "type": "string", "description": "The text of the note" },
-      },
-      "required": ["ticket_id", "note"],
-  }))?;
-  let tool = BetaManagedAgentsCustomToolParams::builder()
-      .name("add_ticket_note")
-      .description("Add an internal note to one support ticket and return the note ID.")
-      .input_schema(schema)
-      .permission_policy(BetaManagedAgentsPermissionPolicy::auto())
-      .build();
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = AgentCreateParams::builder()
-      .name("Support Agent")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_tool(tool)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "ticket_id": { "type": "string", "description": "The ticket ID" },
+              "note": { "type": "string", "description": "The text of the note" },
+          },
+          "required": ["ticket_id", "note"],
+      }))?;
+      let tool = BetaManagedAgentsCustomToolParams::builder()
+          .name("add_ticket_note")
+          .description("Add an internal note to one support ticket and return the note ID.")
+          .input_schema(schema)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto())
+          .build();
+
+      let params = AgentCreateParams::builder()
+          .name("Support Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(tool)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
