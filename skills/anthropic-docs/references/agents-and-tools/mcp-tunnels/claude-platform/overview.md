@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-pla
 description: Call your private MCP servers from Claude Managed Agents or the Messages API.
 featureMetadata:
   status: research-preview
-  betaHeader: mcp-client-2026-09-15
+  betaHeader: mcp-client-2026-11-21
   zdr:
     eligibility: not-eligible
     note: Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details.
@@ -463,21 +463,12 @@ MCP tunnels are in research preview on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Research preview | Claude API |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Research preview | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Research preview | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Research preview | All models |
 
 ### Required beta headers
 
@@ -487,7 +478,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | APIs |
 | ----- | ----- |
-| `mcp-client-2026-09-15` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) |
+| `mcp-client-2026-11-21` or `mcp-client-2026-09-15` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) |
 
 ### Data handling
 

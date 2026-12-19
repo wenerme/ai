@@ -253,6 +253,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -564,6 +566,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -867,6 +871,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1324,6 +1330,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1553,6 +1561,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -2497,23 +2507,43 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                   default: mcp_tool_result
 
-                - `content: string or array of BetaTextBlock`
+                - `content: string or array of BetaMCPToolResultContent`
 
                   - `string`
 
-                  - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+                  - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-                    - `type: "text"`
+                    - `BetaTextBlock object`
 
-                      default: text
+                    - `BetaMCPToolResultImageBlock object`
 
-                    - `citations: array of BetaTextCitation or null`
+                      An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                      Citations supporting the text block.
+                      - `type: "image"`
 
-                      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                        default: image
 
-                    - `text: string`
+                      - `source: BetaBase64ImageSource`
+
+                        The image's media type and base64 data.
+
+                        - `BetaBase64ImageSource object`
+
+                          - `type: "base64"`
+
+                          - `data: string`
+
+                            format: byte
+
+                          - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                            - `"image/jpeg"`
+
+                            - `"image/png"`
+
+                            - `"image/gif"`
+
+                            - `"image/webp"`
 
                 - `is_error: boolean`
 

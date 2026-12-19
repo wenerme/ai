@@ -137,6 +137,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -700,6 +702,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

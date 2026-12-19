@@ -17,10 +17,13 @@ Examples include:
   These sessions are visible in the IDE, on the **Flows** tab, under **Sessions**.
   In VS Code and JetBrains IDEs, the **Flows** tab is available only in the
   [classic layout](../../gitlab_duo_chat/agentic_chat.md#change-the-layout-in-your-ide).
+- Flows that run in the GitLab Duo CLI. In GitLab 19.4 and later, the GitLab Duo CLI runs the Developer Flow.
 - Sessions created by GitLab Duo Chat. These sessions are visible on the right sidebar
   by selecting **GitLab Duo Chat history**.
 
 ## View sessions for your project
+
+The project session list shows pipeline sessions only.
 
 Prerequisites:
 
@@ -80,6 +83,33 @@ the GitLab Duo CLI or IDE sessions that created the item.
 
 To view the linked items of a GitLab Duo CLI session in the terminal,
 use the [`/linked-items` slash command](../../gitlab_duo_cli/use.md#slash-commands).
+
+## Who can view a session
+
+Who can read a session depends on the kind of session.
+
+| Session | Who can read it |
+|---------|-----------------|
+| Conversations in Chat with the default GitLab Duo agent or a custom agent | Only you can read the conversation. Users with the `read_agent_artifacts` permission can still see its AI audit events. |
+| Conversations with other foundational agents, like the Planner or Security Analyst, and flows you run in your IDE or the GitLab Duo CLI, like the Developer Flow and the Software Development Flow | You, and users with the `read_agent_artifacts` permission. |
+| Flows that run in a pipeline, including flows started from the AI Catalog, by a trigger, or by another session | Project members with the Developer, Maintainer, or Owner role, and users with the `read_agent_artifacts` permission. |
+| Sessions you start from [Slack](../../project/integrations/gitlab_slack_application.md#gitlab-duo), including in channels | Only you. Flows that a Slack session starts are not private and follow the other rows. |
+
+By default, these users have the `read_agent_artifacts` permission:
+
+- Owners of the project or group, including users who inherit the role from a parent group
+- Security Managers of the project or group
+- Auditors and administrators
+- Users with a custom role that includes the permission
+
+The permission applies to sessions in a project only with GitLab Ultimate, and to sessions in a group with GitLab Premium or Ultimate.
+It does not apply to projects that are not in a group or that have Security and compliance turned off.
+These limits also apply to auditors and administrators.
+
+A user who can read a session can see its full content, including shell output,
+local file contents, and anything you pasted into the session.
+
+The  list on a merge request, work item, or pipeline shows only sessions that started from that item, and only to users who can read them.
 
 ## GitLab Duo Agentic Chat sessions
 

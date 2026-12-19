@@ -22,11 +22,11 @@ executes code, manages files, and browses the web autonomously.
 
 ## Available managed agents {#managed-agents}
 
-* **[Antigravity agent](/docs/antigravity-agent)**: General-purpose
-  managed agent built with Gemini 4 Hydrogen. Runs code, manages files, and
-  searches the web inside a secure Linux sandbox hosted by Google. You can
-  extend it with your own instructions, skills, and data to
-  [build a custom agent](/docs/custom-agents).
+*   **[Antigravity agent](/docs/antigravity-agent)**: General-purpose managed
+    agent built with Gemini Hydrogen. Runs code, manages files, and searches the
+    web inside a secure Linux sandbox hosted by Google. You can extend it with
+    your own instructions, skills, and data to
+    [build a custom agent](/docs/custom-agents).
 
 * **[Deep Research](/docs/deep-research)**: Autonomous research agent
   that plans, executes, and synthesizes multi-step research tasks for use

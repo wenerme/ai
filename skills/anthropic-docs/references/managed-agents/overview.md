@@ -130,7 +130,7 @@ See [Tools](https://platform.claude.com/docs/en/managed-agents/tools) for the fu
 
 To get started, you need:
 
-1. A [Claude API key](https://platform.claude.com/settings/keys) from the Claude Console.
+1. A [Claude API key](https://platform.claude.com/keys/api-keys) from the Claude Console.
 2. The `managed-agents-2026-04-01` beta header on all requests.
 3. Access to Claude Managed Agents (enabled by default for all API accounts).
 
@@ -146,9 +146,11 @@ Managed Agents are in beta on every model.
 
 ### API support
 
-| Status | Cloud platforms | Models |
-| ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| Status | Models |
+| ----- | ----- |
+| Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

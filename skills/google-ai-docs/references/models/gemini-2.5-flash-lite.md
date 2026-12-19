@@ -8,12 +8,12 @@
 
 > **Note:**
 >
-> To ensure reliable performance for everyone, we are limiting access to the 2.5
-> models to users who have actively used them in the past. `gemini-2.5-flash-lite`
-> is not deprecated and will continue to be served until further notice through
-> the API. For any new projects, use our latest models: Gemini 4 Hydrogen or 3.5
-> Flash-Lite. This helps us maintain sufficient capacity for both ongoing legacy
-> workflows and new applications.
+>  To ensure reliable performance for everyone, we are
+> limiting access to the 2.5 models to users who have actively used them in the
+> past. `gemini-2.5-flash-lite` is not deprecated and will continue to be served
+> until further notice through the API. For any new projects, use our latest
+> models: Gemini Hydrogen or 3.5 Flash-Lite. This helps us maintain sufficient
+> capacity for both ongoing legacy workflows and new applications.
 
 Our most cost-efficient multimodal model, offering the fastest performance for
 high-frequency, lightweight tasks. Gemini 2.5 Flash-Lite is best for high-volume

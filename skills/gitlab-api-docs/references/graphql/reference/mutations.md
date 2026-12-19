@@ -2100,7 +2100,7 @@ Makes an RPM signing key the default of the Artifact Registry namespace of the o
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
 
-Starts the Artifact Central trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. The organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
+Starts the Artifact Central trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. On GitLab.com, the organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
 
 **Input type:** `ArtifactCentralStartTrialInput`
 
@@ -2777,7 +2777,7 @@ Alias of `artifactCentralRpmSigningKeySetDefault` kept for one milestone during 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
 
-Starts the Artifact Central trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. The organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
+Starts the Artifact Central trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. On GitLab.com, the organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
 
 Alias of `artifactCentralStartTrial` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
@@ -7206,6 +7206,7 @@ Updates GitLab Duo settings.
 | `duoAgentPlatformServiceUrl` | [`String`](scalars.md#string) | URL for the local Duo Agent Platform service. |
 | `duoCliEnabled` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Indicates whether GitLab Duo CLI access is enabled. |
 | `duoCoreFeaturesEnabled` | [`Boolean`](scalars.md#boolean) | Indicates whether GitLab Duo Core features are enabled. |
+| `duoProjectMemoryEnabled` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Indicates whether project memory is allowed for the instance. |
 | `includeRecommendedAllowed` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Whether to include recommended domains in the network access allowlist. |
 | `minimumAccessLevelEnableOnProjects` | [`AccessLevelEnum`](enums.md#accesslevelenum) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.7.Minimum access level for enable on Duo Agent Platform. Ignored if dap_instance_customizable_permissions feature flag is disabled. |
 | `minimumAccessLevelExecute` | [`AccessLevelEnum`](enums.md#accesslevelenum) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.7.Minimum access level for execute on Duo Agent Platform. Ignored if dap_instance_customizable_permissions feature flag is disabled. |

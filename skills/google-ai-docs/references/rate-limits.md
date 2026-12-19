@@ -1628,7 +1628,7 @@ Batch enqueued tokens
 <tr>
 <th>
 
-Gemini 4 Carbon
+Gemini Carbon
 
 </th>
 <th>
@@ -1640,7 +1640,7 @@ Gemini 4 Carbon
 <tr>
 <td>
 
-Gemini 4 Neon
+Gemini Neon
 
 </td>
 <td>
@@ -1664,7 +1664,7 @@ Gemini Helium
 <tr>
 <td>
 
-Gemini 4 Hydrogen
+Gemini Hydrogen
 
 </td>
 <td>
@@ -1925,7 +1925,7 @@ Batch enqueued tokens
 <tr>
 <th>
 
-Gemini 4 Carbon
+Gemini Carbon
 
 </th>
 <th>
@@ -1937,7 +1937,7 @@ Gemini 4 Carbon
 <tr>
 <td>
 
-Gemini 4 Neon
+Gemini Neon
 
 </td>
 <td>
@@ -1961,7 +1961,7 @@ Gemini Helium
 <tr>
 <td>
 
-Gemini 4 Hydrogen
+Gemini Hydrogen
 
 </td>
 <td>
@@ -2222,7 +2222,7 @@ Batch enqueued tokens
 <tr>
 <th>
 
-Gemini 4 Carbon
+Gemini Carbon
 
 </th>
 <th>
@@ -2234,7 +2234,7 @@ Gemini 4 Carbon
 <tr>
 <td>
 
-Gemini 4 Neon
+Gemini Neon
 
 </td>
 <td>
@@ -2258,7 +2258,7 @@ Gemini Helium
 <tr>
 <td>
 
-Gemini 4 Hydrogen
+Gemini Hydrogen
 
 </td>
 <td>

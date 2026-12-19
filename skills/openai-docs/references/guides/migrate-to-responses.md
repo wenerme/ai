@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-The [Responses API](https://developers.openai.com/api/reference/resources/responses) is our new API primitive, an evolution of [Chat Completions](https://developers.openai.com/api/reference/resources/chat) which brings added simplicity and powerful agentic primitives to your integrations.
+The [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) is our new API primitive, an evolution of [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) which brings added simplicity and powerful agentic primitives to your integrations.
 
 **While Chat Completions remains supported, Responses is recommended for all new projects.**
 
@@ -1342,7 +1342,7 @@ Some organizations, such as those with Zero Data Retention (ZDR) requirements, c
 
 To stop storing state while still using reasoning:
 
-- Set `store: false` in the [store field](https://developers.openai.com/api/reference/resources/responses/methods/create#responses_create-store).
+- Set `store: false` in the [store field](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20store%20%3E%20%28schema%29).
 - Preserve and replay every returned reasoning item. Each item includes `encrypted_content` by default when you create a response.
 
 The API will then return an encrypted version of the reasoning tokens, which you can pass back in future requests just like regular reasoning items.
@@ -1980,7 +1980,7 @@ For text streaming, listen for events such as:
 - `response.completed`
 - `error`
 
-Function-calling streams can also emit events such as `response.function_call_arguments.delta` and `response.function_call_arguments.done`. See the [streaming Responses guide](https://developers.openai.com/api/docs/guides/streaming-responses.md?api-mode=responses) and [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses).
+Function-calling streams can also emit events such as `response.function_call_arguments.delta` and `response.function_call_arguments.done`. See the [streaming Responses guide](https://developers.openai.com/api/docs/guides/streaming-responses.md?api-mode=responses) and [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses/streaming-events).
 
 ### 8. Upgrade to native tools
 
@@ -2388,6 +2388,6 @@ We recommend migrating all flows to the Responses API over time to take advantag
 
 ## Assistants API
 
-Based on developer feedback from the [Assistants API](https://developers.openai.com/api/reference/resources/beta/subresources/assistants) beta, we've incorporated key improvements into the Responses API to make it more flexible, faster, and easier to use. The Responses API represents the future direction for building agents on OpenAI.
+Based on developer feedback from the [Assistants API](https://developers.openai.com/api/docs/assistants/migration.md) beta, we've incorporated key improvements into the Responses API to make it more flexible, faster, and easier to use. The Responses API represents the future direction for building agents on OpenAI.
 
 The Assistants API was officially sunset on August 26, 2026, and is no longer available. Follow the [migration guide](https://developers.openai.com/api/docs/assistants/migration.md) to update your integration to the Responses API.

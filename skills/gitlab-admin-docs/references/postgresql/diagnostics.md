@@ -47,6 +47,7 @@ The job reports information from the check to the page.
 | [Timeouts](#timeouts-check) | When the page loads | `timeouts` |
 | [Planner statistics](#planner-statistics-check) | When the page loads | `planner_statistics` |
 | [Pending migrations](#pending-migrations-check) | When the page loads | `pending_migrations` |
+| [Batched background migrations](#batched-background-migrations-check) | When the page loads | `batched_background_migrations` |
 |  panel | When the page loads | None |
 |  panels | When the page loads | `autovacuum_settings` |
 | [Collation health](#collation-health-check) | When you select  | None |
@@ -156,7 +157,7 @@ The following tasks are available:
 | `gitlab:db:diagnostics:autovacuum_backlog` | [Autovacuum backlog](#autovacuum-backlog-check) | None |
 | `gitlab:db:diagnostics:planner_statistics` | [Planner statistics](#planner-statistics-check) |  page |
 | `gitlab:db:diagnostics:pending_migrations` | [Pending migrations](#pending-migrations-check) |  page |
-| `gitlab:db:diagnostics:batched_background_migrations` | [Batched background migrations](#batched-background-migrations-check) | None |
+| `gitlab:db:diagnostics:batched_background_migrations` | [Batched background migrations](#batched-background-migrations-check) |  page |
 | `gitlab:db:diagnostics:unvalidated_constraints` | [Unvalidated constraints](#unvalidated-constraints-check) | None |
 
 No Rake task in this table runs the collation health check, the schema health check, or the
@@ -260,11 +261,15 @@ The check also reports what prevents a complete answer:
 ### Batched background migrations check
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/645803) in GitLab 19.8.
+- [Added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282658) to the database diagnostics page in GitLab 19.8.
 
-The batched background migrations check reports batched background migrations
-that failed or are not finished, for each database. An upgrade can fail when a later migration
-finalizes a batched background migration that failed or never finished.
-The check runs only in the Rake task. The database diagnostics page does not show it.
+The batched background migrations check runs when the page loads. For the `main` database, the
+ section lists the batched
+background migrations that failed or are not finished, with the ID, the job class, the table,
+the column, and the status of each migration. The Rake task reports each database.
+
+An upgrade can fail when a later migration finalizes a batched background migration that failed
+or never finished. Use the check to find these migrations before you upgrade.
 
 The check reports:
 
@@ -275,8 +280,8 @@ The check reports:
   migration to finish. A paused migration does not finish on its own, so resume it from the
   same page before the next upgrade. A finalizing migration that stays in that state while no
   upgrade is running was interrupted. Run it again with the
-  `gitlab:background_migrations:execute[<database>_<id>]` Rake task. The console output lists
-  this value in the `ID` column.
+  `gitlab:background_migrations:execute[<database>_<id>]` Rake task. The `ID` column on the page
+  and in the console output shows this value.
 - A database that should hold the `batched_background_migrations` table but does not gets a warning that
   batched background migrations were not checked. Databases that never hold the table, such as Geo and
   embedding, report nothing.

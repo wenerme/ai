@@ -78,8 +78,8 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.23.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.23.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.25.0")
         ```
       </Tab>
 
@@ -88,12 +88,12 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.23.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.23.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -143,11 +143,13 @@ To restrict network access, you can [add your resource to a private network](htt
 
 ### Creating Foundry deployments
 
-After creating your resource, deploy a Claude model to make it available for API calls. These steps describe the new Foundry portal (the **New Foundry** toggle is on):
+After creating your resource, deploy a Claude model to make it available for API calls.
+
+To deploy a model in the new Foundry portal (the **New Foundry** toggle is on), follow these steps:
 
 1. Sign in to the Foundry portal. From the portal homepage, select **Discover** in the upper-right navigation, then **Models** in the left pane to open the model catalog.
 
-2. Search for and select a Claude model (for example, claude-opus-5-5). Each model appears once in the catalog regardless of how many hosting options it supports.
+2. Search for and select a Claude model (for example, `claude-opus-5-5`). Each model appears once in the catalog regardless of how many hosting options it supports.
 
 3. On the model card, select **Deploy**, then **Custom settings** to open the deployment settings pane. If you select **Default settings** instead, the deployment is automatically configured as Hosted on Azure for models available in both hosting options.
 
@@ -192,7 +194,7 @@ The SDK’s Foundry client requires an API key and either a resource name or bas
   The `resource` and `base_url` parameters are mutually exclusive. Provide either the resource name (which the SDK uses to construct the URL as `https://{resource}.services.ai.azure.com/anthropic/`) or the full base URL directly.
 </Note>
 
-**Example using API key:**
+The following example authenticates with an API key. Replace any `{resource}` or `example-resource` with your resource name. If you chose a custom deployment name, use it in place of the model ID.
 
 <CodeGroup>
   ```bash cURL
@@ -404,7 +406,7 @@ Entra ID authentication lets you manage access with Azure RBAC, integrate with y
 2. Obtain an access token from Entra ID.
 3. Use the token in the `Authorization: Bearer {TOKEN}` header.
 
-**Example using Entra ID:**
+The following example authenticates with an Entra ID token. Replace any `{resource}` or `example-resource` with your resource name. If you chose a custom deployment name, use it in place of the model ID.
 
 <CodeGroup>
   ```bash cURL
@@ -708,6 +710,8 @@ The following features are available for deployments hosted on Anthropic but are
 
 Requests that use these features against a deployment hosted on Azure return a `400 Bad Request` error by design. Claude Code detects deployments hosted on Azure and automatically adapts its feature set.
 
+Deployments hosted on Azure also replace [images from MCP tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images) with text, without an error.
+
 ## Legacy zero data retention and HIPAA readiness
 
 You can request two data handling arrangements under either [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options):
@@ -821,12 +825,12 @@ Foundry does not include Anthropic’s standard rate limit headers (`anthropic-r
 
 **Error:** `Model not found` or `Deployment not found`
 
-* **Solution:** Verify you’re using the correct deployment name. If you haven’t created a custom deployment, use the default model ID (for example, claude-opus-5-5).
-* **Solution:** Ensure the model/deployment is available in your Azure region.
+* **Solution:** Check that you’ve [deployed the model](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#creating-foundry-deployments) and that `model` (csharp, go: `Model`) is your deployment name. The default name is the model ID (for example, `claude-opus-5-5`).
+* **Solution:** Check that the model or deployment is available in your Azure region.
 
 **Error:** `Invalid model parameter`
 
-* **Solution:** The `model` parameter should contain your deployment name, which can be customized in the Foundry portal. Verify the deployment exists and is properly configured.
+* **Solution:** Set `model` (csharp, go: `Model`) to your deployment name. In the Foundry portal, check that the deployment exists and is configured correctly.
 
 ## Next steps
 

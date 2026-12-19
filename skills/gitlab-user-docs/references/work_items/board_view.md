@@ -10,10 +10,7 @@ View work items as a board grouped by status, and move them between columns.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/601128) in GitLab 19.6.
 - [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279907) in GitLab 19.7.
 - [Removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277744) the `planning_view_boards` feature flag in GitLab 19.8.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284103) the `planning_view_boards_group` feature flag in GitLab 19.8.
 
 The board view shows the [work items list](_index.md#view-all-work-items) as a board.
 It uses the same filters and saved views as the list.

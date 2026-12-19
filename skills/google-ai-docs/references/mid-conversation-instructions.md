@@ -42,12 +42,12 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 first = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hi, I have a question about my account privacy settings.",
 )
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=first.id,
     input=[
         {
@@ -81,12 +81,12 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
 const first = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Hi, I have a question about my account privacy settings.",
 });
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   previous_interaction_id: first.id,
   input: [
     {
@@ -119,7 +119,7 @@ FIRST_ID=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/int
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Hi, I have a question about my account privacy settings."
   }' | jq -r '.id')
 
@@ -127,7 +127,7 @@ RESPONSE=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/int
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "'"$FIRST_ID"'",
     "input": [
       {
@@ -224,7 +224,7 @@ history = [
 ]
 
 first = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     input=history,
 )
@@ -254,7 +254,7 @@ history.extend([
 ])
 
 second = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     input=history,
 )
@@ -281,7 +281,7 @@ const history = [
 ];
 
 const first = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   input: history,
 });
@@ -306,7 +306,7 @@ history.push(
 );
 
 const second = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   input: history,
 });
@@ -325,7 +325,7 @@ TURN1_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "store": false,
     "input": '"$TURN1_INPUT"'
   }' | jq -c '.steps')
@@ -350,7 +350,7 @@ curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" 
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "store": false,
     "input": '"$HISTORY"'
   }' | jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "text") | .text'
@@ -401,7 +401,7 @@ history = [
 ]
 
 turn1 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     tools=tools,
     input=history,
@@ -417,7 +417,7 @@ history.append({
 })
 
 turn1_done = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     tools=tools,
     input=history,
@@ -455,7 +455,7 @@ history.extend([
 ])
 
 turn2 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     tools=tools,
     input=history,
@@ -471,7 +471,7 @@ history.append({
 })
 
 turn2_done = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     tools=tools,
     input=history,
@@ -520,7 +520,7 @@ const history = [
 ];
 
 const turn1 = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   tools,
   input: history,
@@ -536,7 +536,7 @@ history.push({
 });
 
 const turn1Done = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   tools,
   input: history,
@@ -574,7 +574,7 @@ history.push(
 );
 
 const turn2 = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   tools,
   input: history,
@@ -590,7 +590,7 @@ history.push({
 });
 
 const turn2Done = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   tools,
   input: history,
@@ -632,7 +632,7 @@ HISTORY='[{"type": "user_input", "content": [{"type": "text", "text": "Check the
 T1_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
   | jq -c '.steps')
 
 CALL_ID=$(echo "$T1_STEPS" | jq -r '.[] | select(.type == "function_call") | .id')
@@ -649,7 +649,7 @@ HISTORY=$(jq -nc --argjson h "$HISTORY" --argjson steps "$T1_STEPS" --arg id "$C
 T1_DONE=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
   | jq -c '.steps')
 
 # Turn 2: Swap tools after the completed loop, keeping the original tools list.
@@ -679,7 +679,7 @@ HISTORY=$(jq -nc --argjson h "$HISTORY" --argjson steps "$T1_DONE" '
 T2_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
   | jq -c '.steps')
 
 ESC_ID=$(echo "$T2_STEPS" | jq -r '.[] | select(.type == "function_call") | .id')
@@ -696,7 +696,7 @@ HISTORY=$(jq -nc --argjson h "$HISTORY" --argjson steps "$T2_STEPS" --arg id "$E
 curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+  -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
   | jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "text") | .text'
 ```
 
@@ -750,13 +750,13 @@ tools = [
 ]
 
 first = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hi, I have a question about my order.",
     tools=tools,
 )
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=first.id,
     tools=tools,
     input=[
@@ -825,13 +825,13 @@ const tools = [
 ];
 
 const first = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Hi, I have a question about my order.",
   tools: tools,
 });
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   previous_interaction_id: first.id,
   tools: tools,
   input: [
@@ -899,7 +899,7 @@ FIRST_ID=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/int
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Hi, I have a question about my order.",
     "tools": '"$TOOLS"'
   }' | jq -r '.id')
@@ -908,7 +908,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "'"$FIRST_ID"'",
     "tools": '"$TOOLS"',
     "input": [
@@ -970,13 +970,13 @@ tools = [
 ]
 
 first = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hi, I have a question about order 12345.",
     tools=tools,
 )
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=first.id,
     tools=tools,
     input=[
@@ -1040,13 +1040,13 @@ const tools = [
 ];
 
 const first = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Hi, I have a question about order 12345.",
   tools: tools,
 });
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   previous_interaction_id: first.id,
   tools: tools,
   input: [
@@ -1111,7 +1111,7 @@ FIRST_ID=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/int
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Hi, I have a question about order 12345.",
     "tools": '"$TOOLS"'
   }' | jq -r '.id')
@@ -1120,7 +1120,7 @@ curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" 
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "'"$FIRST_ID"'",
     "tools": '"$TOOLS"',
     "input": [
@@ -1172,12 +1172,12 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 first = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hi, I have a question about order 12345.",
 )
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=first.id,
     input=[
         {
@@ -1217,12 +1217,12 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
 const first = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Hi, I have a question about order 12345.",
 });
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   previous_interaction_id: first.id,
   input: [
     {
@@ -1263,7 +1263,7 @@ FIRST_ID=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/int
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Hi, I have a question about order 12345."
   }' | jq -r '.id')
 
@@ -1271,7 +1271,7 @@ curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" 
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "'"$FIRST_ID"'",
     "input": [
       {

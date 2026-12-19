@@ -29,7 +29,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Analyze this dataset for trends...",
     service_tier='flex'
 )
@@ -45,7 +45,7 @@ const client = new GoogleGenAI({});
 
 async function main() {
     const interaction = await client.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: 'Analyze this dataset for trends...',
         service_tier: 'flex'
     });
@@ -69,7 +69,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Analyze this dataset for trends..."))
         .serviceTier(ServiceTier.FLEX)
         .build();
@@ -104,7 +104,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:       interactions.Model("gemini-4-hydrogen"),
+            Model:       interactions.Model("gemini-helium"),
             Input:       interactions.NewInteractionsInput("Analyze this dataset for trends..."),
             ServiceTier: interactions.ServiceTierFlex.ToPointer(),
         }),
@@ -128,7 +128,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Analyze this dataset for trends..."),
     ServiceTier = ServiceTier.Flex,
 });
@@ -144,7 +144,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": "Analyze this dataset for trends...",
       "service_tier": "flex"
   }'
@@ -230,7 +230,7 @@ from google import genai
 client = genai.Client(http_options={"timeout": 900000})
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="why is the sky blue?",
     service_tier="flex",
 )
@@ -245,7 +245,7 @@ const client = new GoogleGenAI({});
 
 async function main() {
     const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "why is the sky blue?",
         service_tier: "flex",
     }, {timeout: 900000});
@@ -273,7 +273,7 @@ Client client =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("why is the sky blue?"))
         .serviceTier(ServiceTier.FLEX)
         .build();
@@ -310,7 +310,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:       interactions.Model("gemini-4-hydrogen"),
+            Model:       interactions.Model("gemini-helium"),
             Input:       interactions.NewInteractionsInput("why is the sky blue?"),
             ServiceTier: interactions.ServiceTierFlex.ToPointer(),
         }),
@@ -332,7 +332,7 @@ var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { Timeou
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("why is the sky blue?"),
     ServiceTier = ServiceTier.Flex,
 });
@@ -355,7 +355,7 @@ def call_with_retry(max_retries=3, base_delay=5):
     for attempt in range(max_retries):
         try:
             return client.interactions.create(
-                model="gemini-4-hydrogen",
+                model="gemini-helium",
                 input="Analyze this batch statement.",
                 service_tier="flex",
             )
@@ -367,7 +367,7 @@ def call_with_retry(max_retries=3, base_delay=5):
             else:
                 print("Flex exhausted, falling back to Standard...")
                 return client.interactions.create(
-                    model="gemini-4-hydrogen",
+                    model="gemini-helium",
                     input="Analyze this batch statement."
                 )
 
@@ -391,7 +391,7 @@ async function callWithRetry(maxRetries = 3, baseDelay = 5) {
     try {
       console.log(`Attempt ${attempt + 1}: Calling Flex tier...`);
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Analyze this batch statement.",
         service_tier: 'flex',
       });
@@ -404,7 +404,7 @@ async function callWithRetry(maxRetries = 3, baseDelay = 5) {
       } else {
         console.log("Flex exhausted, falling back to Standard...");
         return await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Analyze this batch statement.",
         });
       }
@@ -442,7 +442,7 @@ for (int attempt = 0; attempt < maxRetries; attempt++) {
   try {
     CreateModelInteraction flexParams =
         CreateModelInteraction.builder()
-            .model(Model.of("gemini-4-hydrogen"))
+            .model(Model.of("gemini-helium"))
             .input(InteractionsInput.of("Analyze this batch statement."))
             .serviceTier(ServiceTier.FLEX)
             .build();
@@ -458,7 +458,7 @@ for (int attempt = 0; attempt < maxRetries; attempt++) {
       System.out.println("Flex exhausted, falling back to Standard...");
       CreateModelInteraction standardParams =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Analyze this batch statement."))
               .build();
       interaction =
@@ -506,7 +506,7 @@ func main() {
     for attempt := 0; attempt < maxRetries; attempt++ {
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                Model:       interactions.Model("gemini-4-hydrogen"),
+                Model:       interactions.Model("gemini-helium"),
                 Input:       interactions.NewInteractionsInput("Analyze this batch statement."),
                 ServiceTier: interactions.ServiceTierFlex.ToPointer(),
             }),
@@ -524,7 +524,7 @@ func main() {
             fmt.Println("Flex exhausted, falling back to Standard...")
             stdRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                 Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                    Model: interactions.Model("gemini-4-hydrogen"),
+                    Model: interactions.Model("gemini-helium"),
                     Input: interactions.NewInteractionsInput("Analyze this batch statement."),
                 }),
             })
@@ -559,7 +559,7 @@ for (int attempt = 0; attempt < maxRetries; attempt++)
     {
         var response = await client.Interactions.CreateAsync(new CreateModelInteraction
         {
-            Model = "gemini-4-hydrogen",
+            Model = "gemini-helium",
             Input = InteractionsInput.CreateStr("Analyze this batch statement."),
             ServiceTier = ServiceTier.Flex,
         });
@@ -579,7 +579,7 @@ for (int attempt = 0; attempt < maxRetries; attempt++)
             Console.WriteLine("Flex exhausted, falling back to Standard...");
             var response = await client.Interactions.CreateAsync(new CreateModelInteraction
             {
-                Model = "gemini-4-hydrogen",
+                Model = "gemini-helium",
                 Input = InteractionsInput.CreateStr("Analyze this batch statement."),
             });
             interaction = response.Interaction;
@@ -601,10 +601,10 @@ The following models support Flex inference:
 
 | Model | Flex inference |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon) | ✔️ |
 | [Gemini Helium](/docs/models/gemini-helium) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) | ✔️ |
 | [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) | ✔️ |

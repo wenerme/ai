@@ -408,25 +408,27 @@ By default, the API buffers each key and value in `input` until it is complete. 
 
 ### Thinking delta
 
-When using [thinking with streaming enabled](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking), you’ll receive thinking content through `thinking_delta` events. These deltas correspond to the `thinking` field of the `thinking` content blocks.
-
-For thinking content, a special `signature_delta` event is sent just before the `content_block_stop` event. This signature is used to verify the integrity of the thinking block.
-
-When `display: "omitted"` is set on the thinking configuration, no thinking text is streamed. The thinking block opens, receives a `thinking_delta` with an empty `thinking` string and then a single `signature_delta`, and closes. With `display: "updates"` (beta), reasoning blocks stream the same way, and only the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) that some models write between tool calls stream `thinking_delta` events that carry text. See [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display).
-
-A typical thinking delta looks like:
+When you [stream a response with thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking), `thinking_delta` events carry the text of each thinking block’s `thinking` field:
 
 ```sse Thinking delta
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
 ```
 
-The signature delta looks like:
+Just before `content_block_stop`, a `signature_delta` event carries the signature that the API uses to verify the block’s integrity:
 
 ```sse Signature delta
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
 ```
+
+The [thinking display setting](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display) determines what text the thinking deltas carry:
+
+* `"omitted"`: No text. This is the default on Claude 4.7 and later models and Claude Mythos Preview.
+* `"summarized"`: A summary of Claude’s reasoning.
+* `"updates"` (beta): Only the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) that some models write between tool calls.
+
+With `"omitted"` or `"updates"`, a thinking block that holds reasoning still streams at least one `thinking_delta` with an empty `thinking` string, then its signature.
 
 ## Full HTTP stream response
 
@@ -1059,7 +1061,7 @@ data: {"type":"message_stop"}
 
 ### Streaming request with thinking
 
-This request enables thinking with streaming. The `display: "summarized"` setting streams a condensed summary of Claude’s reasoning rather than the full chain of thought.
+This request streams a response with [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking). It sets `display: "summarized"` to get a summary of Claude’s reasoning, which [many models omit by default](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display).
 
 <CodeGroup>
   ```bash cURL
@@ -1078,7 +1080,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
       "messages": [
         {
           "role": "user",
-          "content": "What is the greatest common divisor of 1071 and 462?"
+          "content": "Plan a no-downtime move of a 2 TB orders table."
         }
       ]
     }'
@@ -1089,7 +1091,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
     --model claude-opus-5-5 \
     --max-tokens 20000 \
     --thinking '{type: adaptive, display: summarized}' \
-    --message '{role: user, content: What is the greatest common divisor of 1071 and 462?}'
+    --message '{role: user, content: Plan a no-downtime move of a 2 TB orders table.}'
   ```
 
   ```python Python
@@ -1102,7 +1104,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
       messages=[
           {
               "role": "user",
-              "content": "What is the greatest common divisor of 1071 and 462?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   ) as stream:
@@ -1126,7 +1128,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
     messages: [
       {
         role: "user",
-        content: "What is the greatest common divisor of 1071 and 462?"
+        content: "Plan a no-downtime move of a 2 TB orders table."
       }
     ]
   });
@@ -1156,7 +1158,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
       Model = Model.ClaudeOpus5_5,
       MaxTokens = 20000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
-      Messages = [new UserMessageParam { Content = "What is the greatest common divisor of 1071 and 462?" }]
+      Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
   };
 
   await foreach (var msg in client.Messages.CreateStreaming(parameters))
@@ -1177,7 +1179,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
   		},
   	},
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the greatest common divisor of 1071 and 462?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("Plan a no-downtime move of a 2 TB orders table.")),
   	},
   })
 
@@ -1207,7 +1209,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
       .thinking(ThinkingConfigAdaptive.builder()
           .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
           .build())
-      .addUserMessage("What is the greatest common divisor of 1071 and 462?")
+      .addUserMessage("Plan a no-downtime move of a 2 TB orders table.")
       .build();
 
   try (var streamResponse = client.messages().createStreaming(params)) {
@@ -1230,7 +1232,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
   $stream = $client->messages->createStream(
       maxTokens: 20000,
       messages: [
-          ['role' => 'user', 'content' => 'What is the greatest common divisor of 1071 and 462?']
+          ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
       model: Model::CLAUDE_OPUS_5_5,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
@@ -1249,7 +1251,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
     max_tokens: 20000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
-      { role: "user", content: "What is the greatest common divisor of 1071 and 462?" }
+      { role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }
     ]
   )
 
@@ -1276,7 +1278,7 @@ This request enables thinking with streaming. The `display: "summarized"` settin
 
   let client = anthropic::Client::from_env()?;
 
-  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
   let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
 
@@ -1294,6 +1296,8 @@ This request enables thinking with streaming. The `display: "summarized"` settin
   ```
 </CodeGroup>
 
+Claude determines whether to think. When it thinks, the thinking block streams before the text, as in this shortened response:
+
 ```sse Response
 event: message_start
 data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null}}
@@ -1302,16 +1306,7 @@ event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
 
 event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n462 = 3 × 147 + 21"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n147 = 7 × 21 + 0"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\nThe remainder is 0, so GCD(1071, 462) = 21."}}
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases."}}
 
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
@@ -1323,7 +1318,7 @@ event: content_block_start
 data: {"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}
 
 event: content_block_delta
-data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "The greatest common divisor of 1071 and 462 is **21**."}}
+data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "# No-downtime move of a 2 TB orders table\n\nI'm assuming Postgres or MySQL..."}}
 
 event: content_block_stop
 data: {"type": "content_block_stop", "index": 1}
@@ -1683,13 +1678,16 @@ Message streaming is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) |
-| Available<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy) |
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available<sup>1</sup> | All models |
 
 1. Amazon Bedrock’s `bedrock-runtime` endpoint does not stream plain server-sent events.

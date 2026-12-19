@@ -44,10 +44,9 @@ To prevent future compromises, make sure that you have [Two-Factor Authenticatio
 
 If your API key might be compromised, change your API key:
 
-1. Log in to the Cloudflare dashboard. [Go to **Account home** ↗](https://dash.cloudflare.com/?to=/:account/home)
-2. Go to **My Profile** > **API Tokens**.
-3. In the **API Keys** section, find your key.
-4. Select **Change**.
+1. In the Cloudflare dashboard, select your profile icon in the top-right corner > **Settings**. In the settings window, go to **User settings** > **API credentials** > **API keys**. [Go to **API keys** ↗](https://dash.cloudflare.com/?to=/:account/settings/profile/api-keys)
+2. Find your key.
+3. Select **Change**.
 
 ### API tokens
 

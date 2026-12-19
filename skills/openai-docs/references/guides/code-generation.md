@@ -25,7 +25,7 @@ See the [ChatGPT docs](https://developers.openai.com/codex) for setup guides, re
 
 For most API-based code generation, start with **`gpt-6.3-astra`**. It handles both general-purpose work and coding, which makes it a strong default when your application needs to write code, reason about requirements, inspect docs, and handle broader workflows in one place.
 
-This example shows how you can use the [Responses API](https://developers.openai.com/api/reference/resources/responses) for a code generation use case:
+This example shows how you can use the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) for a code generation use case:
 
 Default model for most coding tasks
 

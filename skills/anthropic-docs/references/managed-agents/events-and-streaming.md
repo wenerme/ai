@@ -2201,19 +2201,7 @@ The event’s `content` (csharp, go: `Content`) accepts 1–1,000 text items. Th
 
 ### Supported models
 
-These models support `system.message`:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Opus 5.5
-* Claude Opus 5
-* Claude Opus 4.8
-* Claude Sonnet 5.5
-* Claude Haiku 5.5
+To check whether your model supports `system.message`, see the Managed Agents row in [Availability of mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability).
 
 If the agent’s primary model does not support mid-conversation system injection, the API rejects the event with a `model_does_not_support_mid_conversation_system` validation error. The API does not check subagent models, because `system.message` lands on the primary thread only.
 

@@ -158,7 +158,7 @@ The Decisions API is eligible for HIPAA use under an executed OpenAI Business As
 
 #### `/v1/files`
 
-- Files can be manually deleted via the API or the dashboard, or can be automatically deleted by setting the `expires_after` parameter. See [here](https://developers.openai.com/api/reference/resources/files/methods/create#files_create-expires_after) for more information.
+- Files can be manually deleted via the API or the dashboard, or can be automatically deleted by setting the `expires_after` parameter. See [here](https://developers.openai.com/api/reference/resources/files/methods/create#%28resource%29%20files%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20expires_after%20%3E%20%28schema%29) for more information.
 
 #### Historical Videos API retention
 

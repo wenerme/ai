@@ -16,7 +16,7 @@ Priority processing was renamed Fast mode on July 30, 2026. On supported
 
 You can configure requests to the Responses API or Chat Completions API to use Fast mode through either a request parameter or a project setting.
 
-To opt in to Fast mode for an individual request, set the [`service_tier` parameter](https://platform.openai.com/docs/api-reference/responses/create#responses-create-service_tier) to `fast`.
+To opt in to Fast mode for an individual request, set the [`service_tier` parameter](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20service_tier%20%3E%20%28schema%29) to `fast`.
 
 Create a response with Fast mode
 
@@ -134,7 +134,7 @@ curl https://api.openai.com/v1/responses \
 
 To opt in at the project level, open **Settings**, select **General** under **Project**, and change **Project Service Tier** to **Fast**. Requests that don't specify a `service_tier` then default to Fast mode. Requests for the project transition gradually to Fast mode over time.
 
-The `service_tier` field in the [Responses](https://platform.openai.com/docs/api-reference/responses/object#responses/object-service_tier) or [Chat Completions](https://platform.openai.com/docs/api-reference/chat/object#chat/object-service_tier) response object identifies the tier used to process the request. For GPT-5.6 and earlier models, the response returns `priority` whether the request specifies `priority` or `fast`.
+The `service_tier` field in the [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response%20%3E%20%28schema%29%20%3E%20%28property%29%20service_tier) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20service_tier) response object identifies the tier used to process the request. For GPT-5.6 and earlier models, the response returns `priority` whether the request specifies `priority` or `fast`.
 
 ## Rate limits and ramp rate
 

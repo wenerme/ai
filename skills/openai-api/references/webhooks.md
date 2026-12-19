@@ -10,7 +10,7 @@ Creates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
+- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 28 more`
 
   The event types that trigger deliveries to this endpoint.
 
@@ -67,6 +67,8 @@ Content type: `application/json`
   - `"agent.session.created"`
 
   - `"agent.session.action_required"`
+
+  - `"agent.session.async_action_requested"`
 
   - `"agent.session.in_progress"`
 
@@ -515,7 +517,7 @@ Sends a sample event to a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_type: "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
+- `event_type: "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 28 more`
 
   The event type to send as a sample delivery.
 
@@ -570,6 +572,8 @@ Content type: `application/json`
   - `"agent.session.created"`
 
   - `"agent.session.action_required"`
+
+  - `"agent.session.async_action_requested"`
 
   - `"agent.session.in_progress"`
 
@@ -652,7 +656,7 @@ Updates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: optional array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
+- `event_types: optional array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 28 more`
 
   The complete set of event types that should trigger deliveries.
 
@@ -709,6 +713,8 @@ Content type: `application/json`
   - `"agent.session.created"`
 
   - `"agent.session.action_required"`
+
+  - `"agent.session.async_action_requested"`
 
   - `"agent.session.in_progress"`
 
@@ -1000,6 +1006,60 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
     The event type. Always `agent.session.action_required`.
 
     - `"agent.session.action_required"`
+
+### Agent Session Async Action Requested Webhook Event
+
+- `AgentSessionAsyncActionRequestedWebhookEvent object { id, created_at, data, 2 more }`
+
+  Sent when an agent requests an asynchronous action. The session continues running. For a function call, use the turn and call IDs in `data.requested_action` to retrieve the function name and arguments.
+
+  - `id: string`
+
+    The unique ID of the event.
+
+  - `created_at: integer`
+
+    The Unix timestamp, in seconds, when the event was created.
+
+    `format: unixtime`
+
+  - `data: object { id, requested_action }`
+
+    - `id: string`
+
+      The ID of the session.
+
+      `minLength: 0`
+
+    - `requested_action: object { call_id, turn_id, type }`
+
+      - `call_id: string`
+
+        The ID of the async function call. Match it against the function calls in the turn items.
+
+        `minLength: 0`
+
+      - `turn_id: string`
+
+        The ID of the turn that issued the async function call.
+
+        `minLength: 0`
+
+      - `type: "function_call" (default: "function_call")`
+
+        - `"function_call"`
+
+  - `object: "event"`
+
+    The object type. Always `event`.
+
+    - `"event"`
+
+  - `type: "agent.session.async_action_requested"`
+
+    The event type. Always `agent.session.async_action_requested`.
+
+    - `"agent.session.async_action_requested"`
 
 ### Agent Session Created Webhook Event
 
@@ -2206,7 +2266,7 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
 
 ### Unwrap Webhook Event
 
-- `UnwrapWebhookEvent = AgentEnvironmentExpiredWebhookEvent or AgentEnvironmentFailedWebhookEvent or AgentEnvironmentReadyWebhookEvent or 30 more`
+- `UnwrapWebhookEvent = AgentEnvironmentExpiredWebhookEvent or AgentEnvironmentFailedWebhookEvent or AgentEnvironmentReadyWebhookEvent or 31 more`
 
   Sent when an agent environment expires and can no longer resume from a snapshot.
 
@@ -2401,6 +2461,58 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
       The event type. Always `agent.session.action_required`.
 
       - `"agent.session.action_required"`
+
+  - `AgentSessionAsyncActionRequestedWebhookEvent object { id, created_at, data, 2 more }`
+
+    Sent when an agent requests an asynchronous action. The session continues running. For a function call, use the turn and call IDs in `data.requested_action` to retrieve the function name and arguments.
+
+    - `id: string`
+
+      The unique ID of the event.
+
+    - `created_at: integer`
+
+      The Unix timestamp, in seconds, when the event was created.
+
+      `format: unixtime`
+
+    - `data: object { id, requested_action }`
+
+      - `id: string`
+
+        The ID of the session.
+
+        `minLength: 0`
+
+      - `requested_action: object { call_id, turn_id, type }`
+
+        - `call_id: string`
+
+          The ID of the async function call. Match it against the function calls in the turn items.
+
+          `minLength: 0`
+
+        - `turn_id: string`
+
+          The ID of the turn that issued the async function call.
+
+          `minLength: 0`
+
+        - `type: "function_call" (default: "function_call")`
+
+          - `"function_call"`
+
+    - `object: "event"`
+
+      The object type. Always `event`.
+
+      - `"event"`
+
+    - `type: "agent.session.async_action_requested"`
+
+      The event type. Always `agent.session.async_action_requested`.
+
+      - `"agent.session.async_action_requested"`
 
   - `AgentSessionCreatedWebhookEvent object { id, created_at, data, 2 more }`
 

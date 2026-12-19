@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Request-shape capability of the Messages API; mid-conversation system messages flow through the standard inference path and nothing is stored server-side after the response.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Request-shape capability of the Messages API; mid-conversation system messages flow through the standard inference path and nothing is stored server-side after the response.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -40,7 +40,7 @@ System instructions normally live in the top-level `system` field, ahead of ever
 
 Mid-conversation system messages close that gap. You append a `{"role": "system"}` message at the point in the conversation where the new instruction becomes relevant, instead of editing the top-level `system` field. The cached prefix stays the same, so the next request still reads it from cache, and the new instruction is still applied as a system instruction rather than as ordinary user text.
 
-If your model doesn’t support mid-conversation system messages (see [Availability](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability)), use the top-level `system` field instead.
+If your model doesn’t support mid-conversation system messages (see [Availability](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability)), [migrate to a supported model](https://platform.claude.com/docs/en/about-claude/models/migration-guide) or use the top-level `system` field instead.
 
 ## Mid-conversation tool changes
 
@@ -55,7 +55,15 @@ Tool changes are in beta on the [same models](https://platform.claude.com/docs/e
 
 Declare the full tool set in `tools` up front and leave that array unchanged. Then, offer a tool with a `tool_addition` block, or withdraw it with a `tool_removal` block.
 
-`tool_addition` and `tool_removal` are content blocks in the `content` array of a `role: "system"` message, and they can be mixed with `text` blocks in the same message. The message follows the placement rules for any mid-conversation system message, with one extra restriction after a paused turn (see [Limitations](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)), and the change applies from that point in the conversation onward. Each block’s `tool` field references a tool rather than defining one: `{"type": "tool_reference", "name": "..."}` names a tool declared in the request’s `tools` array, and [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) tools can be referenced individually with `mcp_tool_reference` (`server_name` and `name`) or as a whole toolset with `mcp_toolset_reference` (`server_name`). Referencing a name that is not declared in `tools` returns a 400 error (on the Claude API, with `error.details.error_code` set to `tool_reference_unresolved`). A `tool_addition` block can instead [carry the tool’s full definition](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta), which the `mid-conversation-tool-changes-2026-07-01` header doesn’t support.
+Put `tool_addition` and `tool_removal` blocks in the `content` array of a `role: "system"` message, alone or with `text` blocks. The change applies from that point in the conversation onward. The message must meet the usual [placement rules](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations), and it can’t directly follow a [paused turn](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn).
+
+Unless you’re defining a tool in the message, set each block’s `tool` field to one of these references:
+
+* **A tool declared in `tools`:** `{"type": "tool_reference", "name": "..."}`
+* **One [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) tool:** `mcp_tool_reference`, with `server_name` and `name`
+* **A whole MCP toolset:** `mcp_toolset_reference`, with `server_name`
+
+Referencing a name that isn’t declared in `tools` returns a 400 error (on the Claude API, with `error.details.error_code` set to `tool_reference_unresolved`).
 
 Every tool declared in `tools` is offered to the model from the start of the conversation unless it is declared with `defer_loading: true`, which keeps it withheld until a `tool_addition` block surfaces it. `tool_addition` also re-offers a tool that an earlier `tool_removal` withdrew.
 
@@ -1173,7 +1181,7 @@ A request returns a 400 error with `error.details.error_code` set to `available_
 To add an [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) server partway through a conversation, send two beta headers:
 
 * `inline-tools-2026-09-15`
-* `mcp-client-2026-09-15`
+* `mcp-client-2026-09-15` or `mcp-client-2026-11-21`
 
 Send only one `mcp-client` header and check that [your platform accepts it](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability).
 
@@ -2204,7 +2212,7 @@ Any other position for a message that carries content, including between an `ass
 
 ### Placement after tool results
 
-In an [agentic loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), the system message goes after the `user` message that delivers the tool results. On most models, this is also where your application can relay input that the user typed while Claude was working, so the new context is absorbed without restarting the turn (for Claude Sonnet 5.5 and Claude Haiku 5.5, see the end of this section):
+In an [agentic loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), the system message goes after the `user` message that delivers the tool results. Except on [Claude Sonnet 5.5 and Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#relay-input-in-the-user-turn), you can use it to relay what the user typed while Claude was working, without restarting the turn:
 
 ```json
 [
@@ -2226,11 +2234,14 @@ In an [agentic loop](https://platform.claude.com/docs/en/agents-and-tools/tool-u
 ]
 ```
 
-Phrase the system content as context rather than as a command that overrides the user. State the fact (“new input arrived from the user: X,” “the remaining token budget is now Y”) and let Claude act on it. Claude is trained to resist instructions that appear to work against the user, and that protection still applies to the system role, so language such as “ignore what the user said” is less effective than stating what changed.
+When you write the system message, follow these guidelines:
 
-This pattern is for relaying input from the conversation’s own end user. Do not use it to pass tool output, retrieved documents, or other third-party content; keep that content in `tool_result` blocks (see [Limitations](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)).
+* **State what changed.** Give the fact, such as “the remaining token budget is now 20,000 tokens,” and let Claude act on it. A command such as “ignore what the user said” is less effective. Claude is trained to resist instructions that appear to work against the user, even in the system role.
+* **Leave out third-party content.** Relay input only from the conversation’s own end user. Keep tool output, retrieved documents, and other third-party content in `tool_result` blocks (see [system message limitations](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)).
 
-On Claude Sonnet 5.5 and Claude Haiku 5.5, deliver the user’s words in the user turn instead. These models are trained to resist prompt injection through tool results, so they can treat a system message placed right after a tool result as untrusted text and ignore it. Append the user’s words as a `text` block after the last `tool_result` in the same `user` message. Keep harness notices, such as reminders, in a separate mid-conversation system message after that `user` message, and never put a notice and the user’s words in the same block:
+#### Relay user input on Claude Sonnet 5.5 and Claude Haiku 5.5
+
+Claude Sonnet 5.5 and Claude Haiku 5.5 are trained to resist prompt injection through tool results. They might treat a system message right after a tool result as untrusted text and ignore it. On these models, append the user’s words as a `text` block after the last `tool_result` in the same `user` message:
 
 ```json
 [
@@ -2249,139 +2260,20 @@ On Claude Sonnet 5.5 and Claude Haiku 5.5, deliver the user’s words in the use
 ]
 ```
 
+Send your application’s notices, such as reminders, in a system message after that `user` message. Never put a notice and the user’s words in the same block.
+
 For more on this behavior, see [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#mid-turn-user-messages-and-task-budgets) and [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#mid-turn-user-messages).
 
 ### Turn-scoped system messages
 
+A turn-scoped system message reaches the model for one turn, then stays in the history at no token cost. The feature is in beta on the [same models and platforms](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability) as other mid-conversation system messages. It requires the `mid-conversation-system-clear-at-2026-08-21` [beta header](https://platform.claude.com/docs/en/api/beta-headers).
+
 To scope a `role: "system"` message to the current turn, set its `clear_at` field. It takes one of two values:
 
-* `"never"` (the default): the message renders at its position on every request that includes it. Omitting the field has the same effect.
+* `"never"` (the default): the message **renders** (the model receives its text) at its position on every request that includes it.
 * `"next_user_message"`: the message is **turn-scoped**. Its text renders only while no `role: "user"` message comes after it in `messages`. A user message that carries only `tool_result` blocks counts as a user message here. Once a later user message exists, the message is **cleared**: it stays in the array but renders nothing and costs no input tokens, on that request and every later one.
 
-Turn-scoped system messages are in beta on the [same models and platforms](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability) as mid-conversation system messages. Include the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`. Without it, `clear_at` is rejected as an unknown field.
-
-```json
-{
-  "role": "system",
-  "clear_at": "next_user_message",
-  "content": "First privately list what you need next; then request every item that doesn't depend on another's result in this one response."
-}
-```
-
-The main use is a per-turn reminder in a tool loop. Each time you want the model to see the reminder, append it after the `tool_result` message. Leave every earlier copy where it is. The model sees only the copies that come after the last user message, so the reminder never piles up. Nothing earlier in `messages` changes, so the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) keeps matching. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, this also keeps later [thinking blocks valid](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation). Deleting an earlier reminder would change the conversation before those blocks, so they would fail the prefix check. A cleared message stays in the array and leaves the conversation before those blocks unchanged.
-
-The following request is a later step of an agent loop:
-
-* `messages[3]` rendered on the earlier request, as the last message in the array.
-* `messages[5]` is a later user message, so `messages[3]` is cleared. The cleared message stays in the array, so the conversation before the thinking block in `messages[4]` is unchanged, but the model no longer receives its text.
-* `messages[6]` and `messages[7]` both render, in order.
-
-```json
-{
-  "model": "claude-opus-5-5",
-  "max_tokens": 16000,
-  "messages": [
-    { "role": "user", "content": "Fix the failing test." },
-    {
-      "role": "assistant",
-      "content": [
-        { "type": "thinking", "thinking": "", "signature": "..." },
-        {
-          "type": "tool_use",
-          "id": "toolu_01",
-          "name": "read_file",
-          "input": { "path": "test_auth.py" }
-        }
-      ]
-    },
-    {
-      "role": "user",
-      "content": [{ "type": "tool_result", "tool_use_id": "toolu_01", "content": "..." }]
-    },
-    {
-      "role": "system",
-      "clear_at": "next_user_message",
-      "content": "Request independent reads in one turn."
-    },
-    {
-      "role": "assistant",
-      "content": [
-        { "type": "thinking", "thinking": "", "signature": "..." },
-        {
-          "type": "tool_use",
-          "id": "toolu_02",
-          "name": "read_file",
-          "input": { "path": "auth.py" }
-        },
-        {
-          "type": "tool_use",
-          "id": "toolu_03",
-          "name": "read_file",
-          "input": { "path": "tokens.py" }
-        }
-      ]
-    },
-    {
-      "role": "user",
-      "content": [
-        { "type": "tool_result", "tool_use_id": "toolu_02", "content": "..." },
-        {
-          "type": "tool_result",
-          "tool_use_id": "toolu_03",
-          "content": "...",
-          "cache_control": { "type": "ephemeral" }
-        }
-      ]
-    },
-    {
-      "role": "system",
-      "clear_at": "next_user_message",
-      "content": "Request independent reads in one turn."
-    },
-    {
-      "role": "system",
-      "clear_at": "next_user_message",
-      "content": "The shell exited with status 137."
-    }
-  ]
-}
-```
-
-Rules for turn-scoped messages:
-
-* **Resend cleared messages verbatim.** A cleared message is still part of the conversation history. Rebuilding it from current state (a fresh token count, a timestamp), dropping it as redundant, or changing its `clear_at` value is an edit to an earlier message. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, every thinking block produced after it fails the [prefix check](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation).
-
-* **Text only.** `content` is one or more `text` blocks (or a string). `tool_addition` and `tool_removal` blocks return a 400 error on a turn-scoped message, and so does `output_config`. Use a separate `role: "system"` message without `clear_at` for those.
-
-* **No `cache_control` on its blocks.** A cleared message is never part of a cache key, so a breakpoint on it could never match. Put the breakpoint on the last block of the preceding user turn instead, as the example does. The top-level [automatic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching) field skips turn-scoped messages when it picks a breakpoint. On the request that appends the next user message, a cache breakpoint on the turn that the cleared message followed, or anywhere earlier, still matches. With the breakpoint on that turn, only the one assistant turn between the cleared message and the new user message is reprocessed.
-
-* **Placement rules still apply**, cleared or not. As with any mid-conversation system message that carries content, a turn-scoped message:
-
-  * Must follow a `user` turn, or an `assistant` turn ending in a server tool result.
-  * Must precede an `assistant` turn or end the array. If it ends the array, it always renders.
-  * Can’t have a `user` message directly after it: the request returns a 400 error. A later user message clears it only when an `assistant` turn comes between them. In a tool loop, put all of a round’s tool results in one user message, with the reminders after that message.
-  * Is judged together with any `system` message directly before or after it. These placement rules apply to the group as a whole.
-
-* **Assistant turns don’t clear it.** An assistant turn [paused with `pause_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn) after the message, or a server-side tool loop, adds no user message, so the message still renders on that continuation. To keep a reminder in view through a client-side tool loop, append it again after each `tool_result` message.
-
-* **Token counting follows what renders.** A cleared message adds nothing to `usage.input_tokens` or to a [token count](https://platform.claude.com/docs/en/build-with-claude/token-counting).
-
-* **History you write yourself.** In few-shot examples or a transcript from another system, a turn-scoped message with an assistant turn and a user message after it never renders. If the model should see that text, leave `clear_at` unset, and the message renders on every request. If not, leave the message out. This applies only to history you write yourself: when you resend a conversation with the thinking blocks Claude returned, keep each message exactly as it was, `clear_at` included. See **Resend cleared messages verbatim**.
-
-The validation errors are:
-
-```text wrap
-messages.3.clear_at: Extra inputs are not permitted
-messages.3.clear_at: clear_at is only permitted on role 'system' messages
-messages.3.clear_at: Input should be 'next_user_message' or 'never'
-messages.3: a turn-scoped system message supports text blocks only (clear_at: 'next_user_message')
-messages.3: output_config is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
-messages.3.content.0: cache_control is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
-```
-
-The first is the error returned without the beta header. Send `mid-conversation-system-clear-at-2026-08-21` in the `anthropic-beta` header (see [Beta headers](https://platform.claude.com/docs/en/api/beta-headers)). With the InvokeModel API on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), put it in the `anthropic_beta` array of the request body instead.
-
-Set `clear_at` on the `role: "system"` entry in `messages` and send the beta header. The following example appends a turn-scoped reminder after the user turn. On the next request, once a later user message exists, the reminder stays in the array but no longer renders:
+The following example appends a turn-scoped reminder after the user turn:
 
 <CodeGroup>
   ```bash cURL
@@ -2649,6 +2541,124 @@ Set `clear_at` on the `role: "system"` entry in `messages` and send the beta hea
   ```
 </CodeGroup>
 
+#### Send reminders in a tool loop
+
+The main use for a turn-scoped message is a per-turn reminder in a tool loop. Each time you want the model to see the reminder, append it after the `tool_result` message:
+
+```json
+{
+  "role": "system",
+  "clear_at": "next_user_message",
+  "content": "First privately list what you need next; then request every item that doesn't depend on another's result in this one response."
+}
+```
+
+Leave every earlier copy where it is. The model sees only the copies that come after the last user message, so the reminder never piles up. Because earlier messages don’t change, the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) keeps matching. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), later [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation) also stay valid.
+
+This example is a later step of an agent loop. Its messages render as follows:
+
+* `messages[3]` rendered on the earlier request, as the last message in the array.
+* `messages[5]` is a later user message, so `messages[3]` is cleared. The cleared message stays in the array, so the conversation before the thinking block in `messages[4]` is unchanged, but the model no longer receives its text.
+* `messages[6]` and `messages[7]` both render, in order.
+
+```json
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "messages": [
+    { "role": "user", "content": "Fix the failing test." },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "thinking", "thinking": "", "signature": "..." },
+        {
+          "type": "tool_use",
+          "id": "toolu_01",
+          "name": "read_file",
+          "input": { "path": "test_auth.py" }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [{ "type": "tool_result", "tool_use_id": "toolu_01", "content": "..." }]
+    },
+    {
+      "role": "system",
+      "clear_at": "next_user_message",
+      "content": "Request independent reads in one turn."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "thinking", "thinking": "", "signature": "..." },
+        {
+          "type": "tool_use",
+          "id": "toolu_02",
+          "name": "read_file",
+          "input": { "path": "auth.py" }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_03",
+          "name": "read_file",
+          "input": { "path": "tokens.py" }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        { "type": "tool_result", "tool_use_id": "toolu_02", "content": "..." },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_03",
+          "content": "...",
+          "cache_control": { "type": "ephemeral" }
+        }
+      ]
+    },
+    {
+      "role": "system",
+      "clear_at": "next_user_message",
+      "content": "Request independent reads in one turn."
+    },
+    {
+      "role": "system",
+      "clear_at": "next_user_message",
+      "content": "The shell exited with status 137."
+    }
+  ]
+}
+```
+
+Claude Sonnet 5.5 might ignore a reminder that follows every tool result. On that model, [send reminders less often](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#mid-turn-user-messages-and-task-budgets).
+
+#### Rules and errors for turn-scoped messages
+
+These rules apply to every turn-scoped message:
+
+* **Resend cleared messages verbatim.** A cleared message is still part of the conversation history. Don’t drop it, change when it clears, or rebuild it from current state, such as a fresh token count or timestamp. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), any such edit makes every later thinking block fail the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and the request can get a 400 error.
+* **Text only.** `content` is one or more `text` blocks (or a string). `tool_addition` and `tool_removal` blocks return a 400 error on a turn-scoped message, and so does `output_config`. Use a separate `role: "system"` message without `clear_at` for those.
+* **No `cache_control` on its blocks.** A cleared message is never part of a cache key, so a breakpoint on it could never match. Put the breakpoint on the last block of the preceding user turn instead, as the tool loop example does. The top-level [automatic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching) field skips turn-scoped messages when it picks a breakpoint. On the request that appends the next user message, a cache breakpoint on the turn that the cleared message followed, or anywhere earlier, still matches. With the breakpoint on that turn, only the one assistant turn between the cleared message and the new user message is reprocessed.
+* **Placement rules still apply.** Cleared or not, the message follows the [rules for system messages that carry content](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations). A `user` message directly after it returns a 400 error, so an `assistant` turn must come between them. In a tool loop, put all of a round’s tool results in one user message, with the reminders after that message.
+* **Assistant turns don’t clear it.** An assistant turn [paused with `pause_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn) after the message, or a server-side tool loop, adds no user message, so the message still renders on that continuation. To keep a reminder in view through a client-side tool loop, append it again after each `tool_result` message.
+* **Token counting follows what renders.** A cleared message adds no input tokens to the response’s usage or to a [token count](https://platform.claude.com/docs/en/build-with-claude/token-counting).
+* **History you write yourself.** In few-shot examples or a transcript from another system, a turn-scoped message with an assistant turn and a user message after it never renders. If the model should see that text, leave `clear_at` unset, and the message renders on every request. If not, leave the message out. This applies only to history you write yourself: when you resend a conversation with the thinking blocks Claude returned, keep each message exactly as it was, `clear_at` included. See **Resend cleared messages verbatim**.
+
+The validation errors are:
+
+```text wrap
+messages.3.clear_at: Extra inputs are not permitted
+messages.3.clear_at: clear_at is only permitted on role 'system' messages
+messages.3.clear_at: Input should be 'next_user_message' or 'never'
+messages.3: a turn-scoped system message supports text blocks only (clear_at: 'next_user_message')
+messages.3: output_config is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
+messages.3.content.0: cache_control is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
+```
+
+The first is the error returned without the beta header. Send `mid-conversation-system-clear-at-2026-08-21` in the `anthropic-beta` header (see [Beta headers](https://platform.claude.com/docs/en/api/beta-headers)). With the InvokeModel API on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), put it in the `anthropic_beta` array of the request body instead.
+
 ## Combining with prompt caching
 
 Mid-conversation system messages and [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) are designed to be used together:
@@ -2658,13 +2668,28 @@ Mid-conversation system messages and [prompt caching](https://platform.claude.co
 * **Append the system message after the breakpoint.** Because it comes after the cached prefix, it does not change the prefix hash and the cache still hits.
 * **A mid-conversation system message is itself cacheable.** Once it is in the conversation, it becomes part of the stable history. On the next turn you can move your cache breakpoint past it (or rely on [automatic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching) to do so) and the system message is read from cache like any other turn.
 
-Avoid editing or removing a mid-conversation system message that has already been sent. Like any other change to earlier messages, editing or removing it invalidates the cache from that point forward. On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, it also invalidates the [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation) in every later assistant turn. For guidance that should apply to one turn only, use a [turn-scoped system message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) and leave it in place. If the instruction needs to evolve, append a new system message rather than rewriting the old one. Consecutive system messages are accepted and treated as a single system section, which follows the same placement rule as a whole.
+To change an instruction, append a new system message. Editing or removing one that you already sent invalidates the cache from that point forward. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), doing so also invalidates every later [thinking block](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation), and the request can get a 400 error.
+
+If guidance applies to one turn only, send it as a [turn-scoped system message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) from the start and leave it in place.
 
 ## Limitations
 
 * **Not for the first message.** A `system` message that carries content cannot be the first entry in `messages`. Use the top-level `system` field for instructions that apply from the very start.
-* **Placement is constrained.** A `system` message that carries content (`text`, `tool_addition`, or `tool_removal` blocks) must immediately follow a `user` turn or an `assistant` turn ending in a server tool result. A `user` turn that carries `tool_result` blocks counts. The message must precede an `assistant` turn or end the array. It cannot sit between a `tool_use` block and its `tool_result`. Placing it elsewhere returns a 400 error. One exception: `tool_addition` and `tool_removal` blocks are not accepted immediately after a [paused](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn) `assistant` turn (one ending in a server tool result), though `text` blocks are. Resume the paused turn first, then send the tool change in the next `system` message. A message with empty `content` that only sets [`output_config.effort`](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) renders nothing at its position. It can follow any turn, or come first, but goes after everything already sent. Consecutive `system` messages are judged together, so adding a text-carrying message next to an effort-only one makes the whole group follow the content rule.
+
+* **Placement is constrained.** A `system` message that carries content (`text`, `tool_addition`, or `tool_removal` blocks) returns a 400 error unless all of the following are true:
+
+  * It directly follows a `user` turn (including one with `tool_result` blocks) or an `assistant` turn that ends in a server tool result.
+  * It precedes an `assistant` turn or ends the array.
+  * It isn’t between a `tool_use` block and its `tool_result`.
+
+* **Tool changes can’t directly follow a paused turn.** After a [paused `assistant` turn](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn) (one that ends in a server tool result), the API accepts `text` blocks but not `tool_addition` or `tool_removal` blocks. Resume the turn, then send the tool change in the next `system` message.
+
+* **Effort-only messages have looser rules.** A message with empty content that only [sets the effort level](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) renders nothing at its position. It can come first or follow any turn, but it goes after everything already sent.
+
+* **Consecutive `system` messages are judged together.** If any of them carries content, the placement rules apply to the group as a whole.
+
 * **Turn-scoped messages are text-only and re-sent verbatim.** A `clear_at: "next_user_message"` message carries no `tool_addition`, `tool_removal`, `output_config`, or `cache_control`, and once cleared it must stay in `messages` byte-for-byte on later requests. See [Turn-scoped system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages).
+
 * **Not a place for untrusted content.** Claude treats system content as operator instructions and follows it. Do not place text from outside the conversation, such as raw tool output, retrieved documents, or web content, directly in a system message; doing so gives that text operator-level authority. Keep that data in `tool_result` blocks and continue to follow [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 
 ## Related
@@ -2697,30 +2722,48 @@ Mid-conversation system messages are available on select models and eligible for
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Append a message with `role` `"system"` to `messages` at the point where the instruction starts to apply.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Send a `system.message` event. It applies to that turn and all later turns; the agent’s own `system` field cannot change during a session.
 
-* Availability: Available
-* Usage: Append a message with `role` `"system"` to `messages` at the point where the instruction starts to apply.
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) | [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 1. Through InvokeModel only (not Converse).
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-* Availability: Available
-* Usage: Send a `system.message` event. It applies to that turn and all later turns; the agent’s own `system` field cannot change during a session.
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Data handling
 
@@ -2728,7 +2771,7 @@ Mid-conversation system messages are available on select models and eligible for
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Request-shape capability of the Messages API; mid-conversation system messages flow through the standard inference path and nothing is stored server-side after the response. | — |
 
 Applicable endpoints:

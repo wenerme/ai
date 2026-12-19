@@ -4,15 +4,15 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Gemini 4 Neon
+# Gemini Neon
 
-Gemini 4 Neon (`gemini-4-neon`) brings frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.
+Gemini Neon (`gemini-4-neon`) brings frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon)
 
 > **Info:**
 >
-> Use your coding agent to migrate to Gemini 4 Neon:
+>  Use your coding agent to migrate to Gemini Neon:
 >
 > ```prompt
 > Migrate this project to gemini-4-neon using https://aistudio.google.com/docs/models/gemini-4-neon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
@@ -20,7 +20,7 @@ Gemini 4 Neon (`gemini-4-neon`) brings frontier-level intelligence with fast end
 
 ## Documentation {#documentation}
 
-Visit the [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) page
+Visit the [What's new in Gemini Neon](/docs/whats-new-gemini-4-neon) page
 for full coverage of features, pricing, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Neon against Carbon, Hydrogen, and Flash-Lite.
 
 ## gemini-4-neon {#gemini-4-neon}
@@ -236,7 +236,7 @@ See [Pricing](/docs/models/gemini-4-neon#pricing) below.
 
 > **Note:**
 >
-> Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Gemini Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
 

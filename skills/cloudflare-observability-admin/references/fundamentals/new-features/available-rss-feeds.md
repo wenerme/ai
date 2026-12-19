@@ -45,9 +45,11 @@ Included products
 
 - <a href="https://developers.cloudflare.com/automatic-platform-optimization/">Automatic Platform Optimization</a><a href="https://developers.cloudflare.com/changelog/rss/automatic-platform-optimization.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/cache/">Cache / CDN</a><a href="https://developers.cloudflare.com/changelog/rss/cache.xml">Subscribe to RSS</a>
+- <a href="https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/">Cache Reserve</a><a href="https://developers.cloudflare.com/changelog/rss/cache-reserve.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/china-network/">China Network</a><a href="https://developers.cloudflare.com/changelog/rss/china-network.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/">Cloudflare for SaaS</a><a href="https://developers.cloudflare.com/changelog/rss/cloudflare-for-saas.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/dns/">DNS</a><a href="https://developers.cloudflare.com/changelog/rss/dns.xml">Subscribe to RSS</a>
+- <a href="https://developers.cloudflare.com/google-tag-gateway/">Google tag gateway for advertisers</a><a href="https://developers.cloudflare.com/changelog/rss/google-tag-gateway.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/load-balancing/">Load Balancing</a><a href="https://developers.cloudflare.com/changelog/rss/load-balancing.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/spectrum/">Spectrum</a><a href="https://developers.cloudflare.com/changelog/rss/spectrum.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/speed/">Speed</a><a href="https://developers.cloudflare.com/changelog/rss/speed.xml">Subscribe to RSS</a>
@@ -209,6 +211,7 @@ Included products
 - <a href="https://developers.cloudflare.com/images/">Cloudflare Images</a><a href="https://developers.cloudflare.com/changelog/rss/images.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/k2/">K2</a><a href="https://developers.cloudflare.com/changelog/rss/k2.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/kv/">KV</a><a href="https://developers.cloudflare.com/changelog/rss/kv.xml">Subscribe to RSS</a>
+- <a href="https://developers.cloudflare.com/ohttp/gateway/">Cloudflare OHTTP Gateway</a><a href="https://developers.cloudflare.com/changelog/rss/ohttp-gateway.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/pages/">Pages</a><a href="https://developers.cloudflare.com/changelog/rss/pages.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/privacy-proxy/">Privacy Proxy</a><a href="https://developers.cloudflare.com/changelog/rss/privacy-proxy.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/queues/">Queues</a><a href="https://developers.cloudflare.com/changelog/rss/queues.xml">Subscribe to RSS</a>

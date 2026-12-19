@@ -371,9 +371,14 @@ curl -X GET "https://ai-gateway.vercel.sh/v1/credits" \
 {
   "balance": "95.50",
   "token_pass": {
-    "granted": "30",
     "remaining": "12.34",
-    "resets_at": "2026-12-01T00:00:00.000Z"
+    "resets_at": "2026-12-01T00:00:00.000Z",
+    "window": {
+      "limit": "4.00",
+      "used": "1.25",
+      "started_at": "2026-11-15T12:00:00.000Z",
+      "resets_at": "2026-11-15T17:00:00.000Z"
+    }
   },
   "total_used": "4.50"
 }
@@ -383,9 +388,13 @@ curl -X GET "https://ai-gateway.vercel.sh/v1/credits" \
 
 - `balance`: Remaining credit balance, in USD. It doesn't include Token Pass credit
 - `token_pass`: The team's Token Pass credit, or `null` if the team has no active Token Pass
-  - `granted`: The team's Token Pass grant for the current billing cycle, as a decimal string in USD. It's `null` if AI Gateway can't read the grant right now or the cycle's grant isn't in effect yet
-  - `remaining`: Remaining Token Pass credit, in USD. It counts all of the team's active Token Pass credit, so it can be higher than `granted` when the team holds Token Pass credit outside the current cycle's grant. It's `"0"` when the pass credit is used up, and `null` if AI Gateway can't read the balance right now
+  - `remaining`: Remaining Token Pass credit, in USD. It's `"0"` when the pass credit is used up, and `null` if AI Gateway can't read the balance right now
   - `resets_at`: When the Token Pass credit resets, as an ISO 8601 timestamp
+  - `window`: Fixed 5-hour window state for Token Pass ($5 per month), or `null` for Token Pass Plus, legacy plans, or when no window limit is active
+    - `limit`: Maximum allowance available in one 5-hour window (20% of the monthly grant), in USD
+    - `used`: Allowance used in the current 5-hour window, in USD (`"0"` when no window is active)
+    - `started_at`: When the current 5-hour window started, as an ISO 8601 timestamp, or `null` if no window is active
+    - `resets_at`: When the current 5-hour window resets, as an ISO 8601 timestamp, or `null` if no window is active
 - `total_used`: Total credits used to date, in USD
 
 ### Look up a generation

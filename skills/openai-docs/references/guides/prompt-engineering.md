@@ -6,7 +6,7 @@ With the OpenAI API, you can use a [large language model](https://developers.ope
 
 
 
-Here's an example using the [Responses API](https://developers.openai.com/api/reference/resources/responses).
+Here's an example using the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 Generate text from a simple prompt
 
@@ -879,7 +879,7 @@ Compare GPT-6.3 Astra with GPT-6.2 Astra and adapt your prompts for longer tasks
 
 ### Prompting best practices for GPT-6.3
 
-Start with the [GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-prompting-best-practices), then try the suggestions below for your task.
+Start with the [GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices), then try the suggestions below for your task.
 
 
 
@@ -903,7 +903,7 @@ Include concrete examples of how to invoke commands with the provided functions,
 **Markdown standards**
 Guide the model to generate clean, semantically correct markdown using inline code, code fences, lists, and tables where appropriate—and to format file paths, functions, and classes with backticks.
 
-See [how to define task completion for GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-task-completion).
+See [how to define task completion for GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#task-completion).
 
 
 
@@ -946,7 +946,7 @@ For front-end engineering work in larger codebases, we've found that adding thes
 - **Pages:** Provide templates for common layouts.
 - **Agent Instructions:** Ask the model to confirm design assumptions, scaffold projects, enforce standards, integrate APIs, test states, and document code.
 
-See [how to prompt GPT-6.3 for code-driven animation](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-code-driven-animation).
+See [how to prompt GPT-6.3 for code-driven animation](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#code-driven-animation).
 
 
 
@@ -994,7 +994,7 @@ Before you call a tool explain why you are calling it
 
 Use a task list tool or rubric to enforce structured planning and avoid missed steps.
 
-See [how to prompt GPT-6.3 for progress updates](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-progress-updates).
+See [how to prompt GPT-6.3 for progress updates](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#progress-updates).
 
 
 
@@ -1027,7 +1027,7 @@ Ensure JSON data emitted from a model conforms to a JSON schema.
 
 
 
-[Full API reference](https://developers.openai.com/api/reference/resources/responses)
+[Full API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 Check out all the options for text generation in the API reference.
 

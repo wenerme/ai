@@ -579,7 +579,7 @@ YAML
 ```
 
 
-You can use `file_id` (from the [Files API](https://developers.openai.com/api/reference/resources/files)) or `image_url` (a URL or base64 data URL). See [images and vision](https://developers.openai.com/api/docs/guides/images-vision.md) for details.
+You can use `file_id` (from the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create)) or `image_url` (a URL or base64 data URL). See [images and vision](https://developers.openai.com/api/docs/guides/images-vision.md) for details.
 
 ## Count tokens with tools
 

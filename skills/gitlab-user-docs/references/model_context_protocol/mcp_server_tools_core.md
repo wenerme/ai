@@ -18,6 +18,7 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250430) in GitLab 19.4.
 - `include` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/606643) in GitLab 19.6.
+- `software_factory_stages` facet [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646861) in GitLab 19.8.
 
 Returns metadata for a single GitLab project: numeric ID, full path, default branch, visibility, and web URL.
 
@@ -25,7 +26,7 @@ Returns metadata for a single GitLab project: numeric ID, full path, default bra
 |--------------|--------|----------|-------------|
 | `url`        | string | No       | URL of the project. Provide exactly one of `url` or `project_id`. |
 | `project_id` | string | No       | ID or full path of the project. Provide exactly one of `url` or `project_id`. |
-| `include`    | array  | No       | Facet to include alongside the project, one per call: `work_item_types`. |
+| `include`    | array  | No       | Facet to include alongside the project, one per call: `work_item_types`, `software_factory_stages`. |
 
 `default_branch` is `null` when the project has no repository yet.
 To find a project you cannot name yet, use `search` with the `projects` scope.
@@ -33,6 +34,10 @@ To find a project you cannot name yet, use `search` with the `projects` scope.
 The `work_item_types` facet lists the work item types available in the project.
 Each type includes its global ID, name, icon, and the widget types enabled on it,
 so you can avoid setting fields the type does not support when calling `save_work_item`.
+
+The `software_factory_stages` facet lists the enabled software factory stages of the project in stage
+order. Each stage includes its `key` and the work item `status` it uses. The list is empty when the
+software factory is not available for the project.
 
 Example:
 

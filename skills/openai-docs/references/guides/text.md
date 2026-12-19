@@ -4,7 +4,7 @@
 
 With the OpenAI API, you can use a [large language model](https://developers.openai.com/api/docs/models) to generate text from a prompt, as you might using [ChatGPT](https://chatgpt.com). Models can generate almost any kind of text response—like code, mathematical equations, structured JSON data, or human-like prose.
 
-Use the [Responses API](https://developers.openai.com/api/reference/resources/responses) for direct model requests like this text-generation call.
+Use the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) for direct model requests like this text-generation call.
 To send a request from your terminal, see the [OpenAI CLI example](https://developers.openai.com/api/docs/libraries/openai-cli.md#send-your-first-request).
 
 Generate text from a simple prompt
@@ -14,7 +14,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a one-sentence bedtime story about a unicorn.",
 });
 
@@ -27,7 +27,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a one-sentence bedtime story about a unicorn.",
 )
 
@@ -49,7 +49,7 @@ func main() {
 	client := openai.NewClient()
 
 	resp, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Say this is a test")},
 	})
 	if err != nil {
@@ -71,7 +71,7 @@ public class Main {
     OpenAIClient client = OpenAIOkHttpClient.fromEnv();
 
     ResponseCreateParams params =
-        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.2-astra").build();
+        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.3-astra").build();
 
     Response response = client.responses().create(params);
     response.output().stream()
@@ -91,7 +91,7 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     "Say 'this is a test.'"
 );
 
@@ -104,7 +104,7 @@ require "openai"
 openai = OpenAI::Client.new
 
 response = openai.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a one-sentence bedtime story about a unicorn."
 )
 
@@ -113,7 +113,7 @@ puts(response.output_text)
 
 ```bash
 openai responses create \
-  --model "gpt-6.2-astra" \
+  --model "gpt-6.3-astra" \
   --input "Write a one-sentence bedtime story about a unicorn." \
   --raw-output \
   --transform 'output.#(type=="message").content.0.text'
@@ -124,7 +124,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "input": "Write a one-sentence bedtime story about a unicorn."
     }'
 ```
@@ -171,7 +171,7 @@ Now, let's examine some tools and techniques available to you to construct promp
 
 ## Choosing models and APIs
 
-OpenAI has many different [models](https://developers.openai.com/api/docs/models) and several APIs to choose from. [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning.md), like [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra), behave differently from chat models and respond better to different prompts. One important note is that reasoning models perform better and demonstrate higher intelligence when used with the Responses API.
+OpenAI has many different [models](https://developers.openai.com/api/docs/models) and several APIs to choose from. [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning.md), like [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra), behave differently from chat models and respond better to different prompts. One important note is that reasoning models perform better and demonstrate higher intelligence when used with the Responses API.
 
 If you're building any text generation app, we recommend using the Responses API over the older Chat Completions API. And if you're using a reasoning model, it's especially useful to [migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses.md).
 
@@ -188,7 +188,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: "low" },
   instructions: "Talk like a pirate.",
   input: "Are semicolons optional in JavaScript?",
@@ -203,7 +203,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     reasoning={"effort": "low"},
     instructions="Talk like a pirate.",
     input="Are semicolons optional in JavaScript?",
@@ -227,7 +227,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:        "gpt-6.2-astra",
+		Model:        "gpt-6.3-astra",
 		Instructions: openai.String("Talk like a pirate."),
 		Reasoning: responses.ReasoningParam{
 			Effort: responses.ReasoningEffortLow,
@@ -257,7 +257,7 @@ String semicolonsPrompt = "Are semicolons optional in JavaScript?";
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(semicolonsPrompt)
         .instructions(semicolonsDevMsg)
         .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
@@ -279,7 +279,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     Instructions = "Talk like a pirate.",
     ReasoningOptions = new ResponseReasoningOptions
     {
@@ -300,7 +300,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions: "Talk like a pirate.",
   reasoning: { effort: :low },
   input: "Are semicolons optional in JavaScript?"
@@ -314,7 +314,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning": {"effort": "low"},
         "instructions": "Talk like a pirate.",
         "input": "Are semicolons optional in JavaScript?"
@@ -331,7 +331,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: "low" },
   input: [
     {
@@ -354,7 +354,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     reasoning={"effort": "low"},
     input=[
         {"role": "developer", "content": "Talk like a pirate."},
@@ -380,7 +380,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Reasoning: responses.ReasoningParam{
 			Effort: responses.ReasoningEffortLow,
 		},
@@ -421,7 +421,7 @@ String semicolonsPrompt = "Are semicolons optional in JavaScript?";
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(
             ResponseCreateParams.Input.ofResponse(
                 List.of(
@@ -454,7 +454,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     ReasoningOptions = new ResponseReasoningOptions
     {
         ReasoningEffortLevel = ResponseReasoningEffortLevel.Low,
@@ -477,7 +477,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: :low },
   input: [
     {
@@ -499,7 +499,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning": {"effort": "low"},
         "input": [
             {
@@ -581,6 +581,6 @@ Ensure JSON data emitted from a model conforms to a JSON schema.
 
 
 
-[Full API reference](https://developers.openai.com/api/reference/resources/responses)
+[Full API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 Check out all the options for text generation in the API reference.

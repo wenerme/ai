@@ -1698,13 +1698,11 @@ The batch worker additionally throttles `web_search` for each organization so th
 
 ### Extended output (beta)
 
-The `output-300k-2026-03-24` beta header raises the `max_tokens` cap to 300,000 for batch requests using Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, or Claude Haiku 5.5. Include the header to generate outputs far longer than the standard 128k `max_tokens` limit in a single turn.
+Use extended output for long single-turn responses, such as book-length drafts, technical documentation, exhaustive data extraction, large code scaffolds, and long reasoning chains. Send the `output-300k-2026-03-24` beta header to raise a batch request’s `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) cap from 128,000 to 300,000.
 
-Extended output is available on the Message Batches API only, not the synchronous Messages API.
+Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](https://platform.claude.com/docs/en/build-with-claude/thinking#output-limits).
 
-Use extended output for long-form generation such as book-length drafts and technical documentation, exhaustive structured data extraction, large code-generation scaffolds, and long reasoning chains.
-
-A single 300k-token generation can take over an hour to complete, so plan your batch submissions with the 24-hour processing window in mind. Standard batch pricing (50 percent of standard API prices) applies.
+The following example requests extended output from Claude Opus 5.5:
 
 <CodeGroup>
   ```bash cURL
@@ -1896,7 +1894,7 @@ A single 300k-token generation can take over an hour to complete, so plan your b
           [
               'custom_id' => 'long-form-request',
               'params' => [
-                  'model' => 'claude-opus-5-5',
+                  'model' => Model::CLAUDE_OPUS_5_5,
                   'max_tokens' => 300_000,
                   'messages' => [
                       ['role' => 'user', 'content' => 'Write a comprehensive technical guide to building distributed systems, covering architecture patterns, consistency models, fault tolerance, and operational best practices.']
@@ -1960,6 +1958,8 @@ A single 300k-token generation can take over an hour to complete, so plan your b
   println!("{message_batch:#?}");
   ```
 </CodeGroup>
+
+A single 300,000-token response can take over an hour, so plan your batches around the 24-hour processing window. Standard [batch pricing](https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing) applies.
 
 ### Best practices for effective batching
 
@@ -2039,17 +2039,13 @@ Batch processing is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available.
 
-* Availability: Available
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

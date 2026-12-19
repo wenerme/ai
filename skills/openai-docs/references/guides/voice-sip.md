@@ -254,7 +254,7 @@ will have a `proj_` prefix.
 
 When OpenAI receives SIP traffic associated with your project,
 your webhook will be fired. The event fired will be a
-[`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks) event,
+[`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks#realtime.call.incoming) event,
 like the example below:
 
 ```text
@@ -291,10 +291,7 @@ accept, reject, monitor, refer, and hangup the call are documented below.
 
 Use the [Accept call endpoint](https://developers.openai.com/api/reference/resources/realtime/subresources/calls/methods/accept) to
 approve the inbound call and configure the realtime session that will answer it.
-Send the same parameters you would send in a
-[`create client secret`](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create)
-request. Ensure the realtime model, voice, tools, or instructions are set before bridging the
-call to the model.
+Send the fields from the [client secret’s `session` object](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create#%28resource%29%20realtime.client_secrets%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20session%20%3E%20%28schema%29) at the top level of the request body. Set the model, voice, tools, or instructions before you bridge the call to the model.
 
 ```bash
 curl -X POST "https://api.openai.com/v1/realtime/calls/$CALL_ID/accept" \
@@ -309,7 +306,7 @@ curl -X POST "https://api.openai.com/v1/realtime/calls/$CALL_ID/accept" \
 
 
 The request path must include the `call_id` from the
-[`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks)
+[`realtime.call.incoming`](https://developers.openai.com/api/reference/resources/webhooks#realtime.call.incoming)
 webhook, and every request requires the `Authorization` header shown above. The
 endpoint returns `200 OK` once the SIP leg is ringing and the realtime session
 is being established.

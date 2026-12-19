@@ -26,8 +26,10 @@ Furthermore, Access for Infrastructure replaces traditional SSH keys with short-
 1. In the Cloudflare dashboard, go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
 2. [Create a new tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/) or edit an existing `cloudflared` tunnel.
 
-3) In the Cloudflare dashboard, go to **Networking** > **Routes**. [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
-4) Select **Create route** > **Tunnel CIDR**. Select the tunnel you just created, enter the IP or CIDR address of your server (typically a private IP, but public IPs are also allowed), and select **Create route**.
+3) (IP targets only) Add a Tunnel CIDR route for the server. If you use hostname targets, skip steps 3 and 4.
+
+   In the Cloudflare dashboard, go to **Networking** > **Routes**. [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
+4) (IP targets only) Select **Create route** > **Tunnel CIDR**. Select the tunnel you just created, enter the IP or CIDR address of your server (typically a private IP, but public IPs are also allowed), and select **Create route**.
 
 ## 2. Set up the client
 
@@ -37,7 +39,11 @@ To connect your devices to Cloudflare:
 2. [Enable the Gateway proxy for TCP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy/#turn-on-the-gateway-proxy).
 3. [Create device enrollment rules](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/device-enrollment/) to determine which devices can enroll to your Zero Trust organization.
 
-## 3. Route server IPs through the Cloudflare One Client
+## 3. Route traffic to the server
+
+How you route traffic depends on the type of target you create in [step 4](#4-add-a-target): route the server's IP address for an IP target, or its hostname for a hostname target.
+
+### Route by IP address
 
 By default, WARP excludes traffic bound for [RFC 1918 space ↗︎](https://datatracker.ietf.org/doc/html/rfc1918), which are IP addresses typically used in private networks and not reachable from the Internet. In order for the Cloudflare One Client to send traffic to your SSH server, you must configure [Split Tunnels](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/) so that the IP/CIDR of your SSH server routes through the Cloudflare One Client.
 
@@ -64,33 +70,55 @@ By tightening the private IP range included in the Cloudflare One Client, you re
    1. Add the required [Zero Trust domains](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/#cloudflare-zero-trust-domains) or [IP addresses](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/#cloudflare-zero-trust-ip-addresses) to your Split Tunnel include list.
    2. [Add a route](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/#add-a-route) to include your SSH server's IP/CIDR range.
 
+### Route by hostname Beta
+
+To connect to the server through a [hostname target](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#hostname-targets):
+
+1. Make sure a [hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#add-a-hostname-route) covers the hostname. If none does, you can create an exact route when you add the target in step 4.
+2. Configure devices to send the initial resolved IPs and DNS queries for the hostname to Cloudflare. Refer to the [private hostname prerequisites](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#prerequisites).
+3. Make sure the host running `cloudflared` (or your [Mesh node](https://developers.cloudflare.com/mesh/features/routes/#configure-dns-resolution)) can resolve the hostname to the server's private IP address. For `cloudflared`, refer to [Configure DNS resolution](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#2-configure-dns-resolution).
+
+If a CIDR route also covers the server, connections to its IP address skip the hostname target. Refer to [Other paths to the server](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#other-paths-to-the-server).
+
 ## 4. Add a target
 
-A target represents a single resource in your infrastructure (such as a server, Kubernetes cluster, database, or container) that users will connect to through Cloudflare.
+A target represents a single resource in your infrastructure (such as a server, Kubernetes cluster, database, or container) that users connect to through Cloudflare.
+
+Users can connect to a target by its IP address or by its hostname. To choose between them, refer to [Target types](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-types).
 
 Targets are protocol-agnostic, meaning that you do not need to define a new target for each protocol that runs on the server. To create a new target:
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Targets**.
-2. Select **Add a target**.
-3. In **Target hostname**, enter a user-friendly name for the target. We recommend using the server hostname, for example `production-server`. The target hostname does not need to be unique and can be reused for multiple targets. Hostnames are used to define the targets secured by an Access application; they are not used for DNS address resolution.<details><summary>
+2. Select **Add target**.
+3. Choose the target type:
+   - **Hostname** (beta): Users connect to the server by name, such as `ssh.internal.local`. The target keeps working when the server's IP address changes.
+   - **IP**: Users connect to the server by its IP address.
+4. In **Hostname**, enter the name of the target:
+   - For a hostname target, enter the exact hostname that users connect to, for example `ssh.internal.local`. The hostname must be in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form) and unique among the hostname targets in your account.
+   - For an IP target, enter a label that Access applications use to select the target. We recommend the server's hostname, for example `production-server`. The label does not need to be unique and is not used for DNS resolution.<details><summary>
 
-   Hostname format restrictions</summary>
+     Hostname format restrictions for IP targets</summary>
 
-   - Case insensitive
-   - Contain no more than 253 characters
-   - Contain only alphanumeric characters, <code>-</code>, or <code>.</code> (no spaces allowed)
-   - Start and end with an alphanumeric character</details>
+     - Case insensitive
+     - Contain no more than 253 characters
+     - Contain only alphanumeric characters, <code>-</code>, or <code>.</code> (no spaces allowed)
+     - Start and end with an alphanumeric character</details>
 
-4. In **IP addresses**, enter the IPv4 and/or IPv6 address of the target resource. The dropdown menu will not populate until you type in the full IP address. Note
+5. Configure routing or IP addresses:
+   - For a hostname target, choose the hostname route that carries its traffic. If a route already covers the hostname, the dashboard selects it. To give the hostname its own route instead, select **Create an exact route** and choose a Cloudflare Tunnel or Mesh node. If no route covers the hostname, you must create an exact route.
+   - For an IP target, enter the IPv4 or IPv6 address, or both, in **IP addresses**. The dropdown menu populates after you type the full IP address. Select the IP address and the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. No other target can use the same IP address and virtual network pair.
 
-   If the target IP does not appear in the dropdown, go to **Networking** > **Routes** and confirm that the IP routes through Cloudflare Tunnel.
-5. In the dropdown menu, select the IP address and [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. This IP address and virtual network pairing is now assigned to this target and cannot be reused in another target by design.
+     If the IP address does not appear in the dropdown, go to **Networking** > **Routes** and confirm that a route covers it.
 6. (Optional) In **Tags**, add key-value tags to organize your target. For example, use `environment`, `team`, or `region` to group targets and match them later in [target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria). Each tag key can only appear once on a target. For example, a single target can have `environment:production` or `environment:staging`, but not both.
 7. Select **Add target**.
 
+If Cloudflare saves the target but cannot create the exact route, the dashboard shows the error. Select **Retry route** to try again.
+
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
 
-Create the target with [`cf zero-trust access targets create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-create):
+`cf` cannot create hostname targets yet. To create a hostname target, use the dashboard or the API.
+
+Create an IP target with [`cf zero-trust access targets create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-create):
 
 ```sh
 cf zero-trust access targets create \
@@ -100,14 +128,16 @@ cf zero-trust access targets create \
   --tags '{"environment":"production","team":"platform"}'
 ```
 
-- `--hostname`: The **Target hostname**. Hostnames do not need to be unique and are not used for DNS resolution.
+- `--hostname`: The label for the IP target. It does not need to be unique and is not used for DNS resolution.
 - `--ip-ipv4-ip-addr` and `--ip-ipv6-ip-addr`: The IPv4 and IPv6 addresses of the target. Pass at least one.
 - `--ip-ipv4-virtual-network-id` and `--ip-ipv6-virtual-network-id`: (Optional) The [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. If you omit these options, the target uses your default virtual network.
 - `--tags`: (Optional) Key-value tags for the target. Each key can only appear once on a target.
 
 To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body "$(cat targets.json)"`.
 
-Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
+Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint.
+
+To create an IP target:
 
 <details>
 
@@ -147,6 +177,23 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/infrastructure/t
 		}
 	}'
 ```
+
+To create a hostname target, set `target_type` to `hostname` and send `hostname` without an `ip` field. If you omit `target_type`, it defaults to `ip`.
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/infrastructure/targets" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"target_type": "hostname",
+		"hostname": "ssh.internal.local",
+		"tags": {
+				"environment": "production"
+		}
+	}'
+```
+
+Creating a hostname target does not create a route. If no route covers the hostname, [create an exact hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#create-a-hostname-route) for it so that you do not unintentionally expose subdomains under the hostname.
 
 The `tags` field is optional. Use [Resource Tagging](https://developers.cloudflare.com/resource-tagging/) to manage tags. Each key can only appear once per target.
 
@@ -628,9 +675,15 @@ Users can use any SSH client while logged in to the Cloudflare One Client. If th
 ssh <username>@<target IP>
 ```
 
+For a hostname target, connect to its hostname instead:
+
+```sh
+ssh <username>@ssh.internal.local
+```
+
 Access for Infrastructure also supports `scp`, `sftp`, `rsync`, and port forwarding, subject to the policy's [allowed SSH actions](#allowed-ssh-actions). Refer to [Known limitations](#known-limitations) for a list of unsupported SSH commands and features.
 
-To learn more about user connections, refer to the [Access for Infrastructure documentation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#4-connect-as-a-user).
+For more information on user connections, refer to [Connect as a user](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#6-connect-as-a-user).
 
 ## Allowed SSH actions Beta
 
@@ -958,15 +1011,17 @@ warp-cli target list
 ```
 
 ```sh
-╭──────────────────────────────────────┬──────────┬───────┬───────────────────────┬──────────────────────┬────────────╮
-│ Target ID                            │ Protocol │ Port  │ Attributes            │ IP (Virtual Network) │ Usernames  │
-├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-│ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ SSH      │ 22    │ hostname: do-target   │ 10.116.0.3 (a1net)   │ alice      │
-├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-│ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ SSH      │ 23    │ hostname: do-target   │ 10.116.0.3 (a1net)   │ root       │
-├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-│ 01943cff-6130-7989-8bff-cbc02b59a2b1 │ SSH      │ 80    │ hostname: az-target   │ 172.16.0.0 (b1net)   │ alice, bob │
-╰──────────────────────────────────────┴──────────┴───────┴───────────────────────┴──────────────────────┴────────────╯
+╭──────────────────────────────────────┬────────────────────┬──────────┬──────┬───────────┬──────────────────────┬────────────┬──────────────────╮
+│ Target ID                            │ Hostname           │ Protocol │ Port │ Tags      │ IP (Virtual Network) │ Usernames  │ Temporary Access │
+├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+│ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ do-target          │ SSH      │ 22   │           │ 10.116.0.3 (a1net)   │ alice      │ False            │
+├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+│ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ do-target          │ SSH      │ 23   │           │ 10.116.0.3 (a1net)   │ root       │ False            │
+├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+│ 01943cff-6130-7989-8bff-cbc02b59a2b1 │ az-target          │ SSH      │ 80   │           │ 172.16.0.0 (b1net)   │ alice, bob │ False            │
+├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+│ 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b │ ssh.internal.local │ SSH      │ 22   │ env: prod │                      │ alice      │ False            │
+╰──────────────────────────────────────┴────────────────────┴──────────┴──────┴───────────┴──────────────────────┴────────────┴──────────────────╯
 ```
 
 - If the target appears in the list, confirm that the username you are attempting to connect with is shown in the output. If the username is not shown, an administrator must find the Access policy associated with the target and add that username to the Access policy. An administrator should have created an Access policy in [substep 9 of step 5: Add an infrastructure application](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#5-add-an-infrastructure-application). If the username is shown, that means the Access policy should be granting access. Continue to [check client routing](#2-check-client-routing).
@@ -997,7 +1052,9 @@ If you are still having connection issues after auditing your Access policies, c
 
 ### 2. Check client routing
 
-The target's IP address must route through the Cloudflare One Client. A device can receive a different Split Tunnel configuration than expected if it matches another device profile.
+For a hostname target, follow the [private hostname troubleshooting steps](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#troubleshooting) instead.
+
+For an IP target, the target's IP address must route through the Cloudflare One Client. A device can receive a different Split Tunnel configuration than expected if it matches another device profile.
 
 To check the active profile and its Split Tunnel configuration:
 
@@ -1019,7 +1076,9 @@ To check the status of your tunnel:
 1. In the Cloudflare dashboard, go to **Networking** > **Routes**. [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
 2. Search your IP to find the route and its associated tunnel.
 
-   This IP will be visible in the `warp-cli target list` output in [the previous step](#1-review-access-policies). If you are an admin, you can also go to **Networks** > **Targets** and find the IP next to your Hostname.
+   This IP will be visible in the `warp-cli target list` output in [the previous step](#1-review-access-policies). If you are an admin, you can also go to **Zero Trust** > **Access controls** > **Targets** and find the IP in the **Address** column next to your target.
+
+   For a hostname target, [test a route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#test-a-route) with the hostname instead. The **Winning route** shows the tunnel.
 3. Select the tunnel name in the **Connector** column to open the tunnel detail page.
 4. Review that the [Tunnel status](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/monitor-tunnels/notifications/#available-notifications) says `Active`, and not `Down`, `Degraded`, or `Inactive`.
 

@@ -8,7 +8,28 @@ agent:
 
 # Changelog
 
+**December 18, 2026**
+
+## Model deprecations
+
+The following models have been deprecated and are no longer available on serverless:
+
+* `reflection/Beam-1.0-501B-A23B`. Use `thinkingmachines/Inkling-2-Small` instead.
+
+`reflection/Beam-1.0-501B-A23B` remains available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md). See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
+
 **December 17, 2026**
+
+## Post-training: DeepSeek V4.1 Flash 1214
+
+`deepseek-ai/DeepSeek-V4.1-Flash-1214` is now available for [post-training](https://docs.together.ai/docs/post-training/overview.md). It trains low-rank adapters (LoRAs) with the same limits as DeepSeek V4.1 Flash 1017, under two model IDs:
+
+* `deepseek-ai/DeepSeek-V4.1-Flash-1214`: trains on two B200 nodes, with a maximum context of 163,840 tokens.
+* `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200`: the [single-node variant](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants), which trains on one B200 node, with a maximum context of 114,688 tokens.
+
+You can't deploy adapters trained on DeepSeek V4.1 Flash 1214 on Together AI yet. To serve them elsewhere, [download the weights](https://docs.together.ai/docs/post-training/checkpoints.md#download-the-weights).
+
+DeepSeek V4.1 Flash 1214 makes more parallel tool calls than DeepSeek V4.1 Flash 1017. If your environment expects one tool call per turn, check that it handles several.
 
 ## New serverless models
 

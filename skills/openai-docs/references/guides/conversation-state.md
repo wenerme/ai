@@ -789,9 +789,9 @@ If you create a large prompt—often by including extra context, data, or exampl
 Use the [tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md), built with the [tiktoken library](https://github.com/openai/tiktoken), to see how many tokens are in a particular string of text.
 
 
-For example, when making an API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) with a reasoning enabled model, like the [o1 model](https://developers.openai.com/api/docs/guides/reasoning.md), the following token counts will apply toward the context window total:
+For example, when making an API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) with a reasoning enabled model, like the [o1 model](https://developers.openai.com/api/docs/guides/reasoning.md), the following token counts will apply toward the context window total:
 
-- Input tokens (inputs you include in the `input` array for the [Responses API](https://developers.openai.com/api/reference/resources/responses))
+- Input tokens (inputs you include in the `input` array for the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create))
 - Output tokens (tokens generated in response to your prompt) 
 - Reasoning tokens (used by the model to plan a response)
 

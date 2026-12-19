@@ -12,18 +12,18 @@ compare reasoning depth, speed, and cost across Gemini models, or see
 
 ## Gemini 4 {#gemini-4}
 
-Gemini 4 Carbon — Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense.
+Gemini Carbon — Our strongest reasoning model for complex software engineering, multimodal knowledge work, science, and cybersecurity defense.
 
-*   *Model code* **gemini-4-carbon**
+*   *Model code* `gemini-4-carbon`
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon)
 
-Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
+Gemini Neon — Frontier-level intelligence with fast task completion across complex software engineering, knowledge work, and science workflows.
 
-*   *Model code* **gemini-4-neon**
+*   *Model code* `gemini-4-neon`
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
@@ -32,16 +32,16 @@ Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completi
 
 Gemini Helium — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 
-*   *Model code* **gemini-helium**
+*   *Model code* `gemini-helium`
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium)
 
-Gemini Live 1 — Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking and WebRTC support.
+Gemini Live 1 — Real-time conversational audio and video across 70+ languages and 2,000+ expressive voices, with thinking and WebRTC support.
 
-*   *Model code* **gemini-live-1**
+*   *Model code* `gemini-live-1`
 *   *API* **Live Interactions (WebRTC/WS) & BidiGenerateContent**
 *   *Context* **128K tokens**
 *   *Max output* **64K tokens**
@@ -49,18 +49,18 @@ Gemini Live 1 — Production real-time conversational audio and video model acro
 
 [Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-1) [/docs/models/gemini-live-1](/docs/models/gemini-live-1)
 
-Gemini Live Duplex 1 — Full-duplex audio-visual peer released on v1beta that listens, sees 1 FPS live video, and speaks simultaneously with backchannels and smooth barge-in.
+Gemini Live Duplex 1 — Full-duplex audio-visual peer on v1beta that listens, sees 1 FPS video, and speaks at once with backchannels and barge-in.
 
-*   *Model code* **gemini-live-duplex-1**
+*   *Model code* `gemini-live-duplex-1`
 *   *Release* **v1beta (Free & Paid tiers)**
 *   *API* **Live Interactions (WebRTC & WebSocket) only**
 *   *Modalities* **Streaming Audio & 1 FPS Video**
 
 [Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-duplex-1) [/docs/models/gemini-live-duplex-1](/docs/models/gemini-live-duplex-1)
 
-Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.
+Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ languages in under two seconds, with voice replication or 2,000+ voices.
 
-*   *Model code* **gemini-4-live-translate**
+*   *Model code* `gemini-4-live-translate`
 *   *API* **Live API (WebSocket) only**
 *   *Context* **16K tokens**
 *   *Max output* **32K tokens**
@@ -76,13 +76,13 @@ Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ la
 > longer available to select in Google AI Studio. Effective December 15, 2026, API
 > requests to `gemini-4-argon` from existing projects automatically route to
 > [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> [Gemini Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
 > call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or
 > use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
 > the
-> [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+> [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
 > or the
-> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
+> [Gemini Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
 <table>
 <thead>
@@ -103,7 +103,7 @@ Endpoint
 <tr>
 <th>
 
-[Gemini 4 Carbon](/docs/models/gemini-4-carbon)
+[Gemini Carbon](/docs/models/gemini-4-carbon)
 
 </th>
 <th>
@@ -115,7 +115,7 @@ Endpoint
 <tr>
 <td>
 
-[Gemini 4 Neon](/docs/models/gemini-4-neon)
+[Gemini Neon](/docs/models/gemini-4-neon)
 
 </td>
 <td>
@@ -139,7 +139,7 @@ Endpoint
 <tr>
 <td>
 
-[Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen)
+[Gemini Hydrogen](/docs/models/gemini-4-hydrogen)
 
 </td>
 <td>

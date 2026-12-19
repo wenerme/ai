@@ -93,6 +93,10 @@ Content type: `multipart/form-data`
 
       The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter.
 
+    - `encrypted_edit_state: optional string`
+
+      Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.
+
     - `revised_prompt: optional string`
 
       The revised prompt used to generate the image, for models that support prompt revision. Not returned by GPT image models.
@@ -219,23 +223,6 @@ Creates an edited or extended image given one or more source images and a prompt
 
 Content type: `application/json`
 
-- `images: array of object { file_id, image_url }`
-
-  Input image references to edit.
-  For GPT image models, you can provide up to 16 images.
-
-  `minItems: 1`, `maxItems: 16`
-
-  - `file_id: optional string`
-
-    The File API ID of an uploaded image to use as input.
-
-  - `image_url: optional string`
-
-    A fully qualified URL or base64-encoded data URL.
-
-    `maxLength: 20971520`, `format: uri`
-
 - `prompt: string`
 
   A text description of the desired image edit.
@@ -263,6 +250,12 @@ Content type: `application/json`
 
   - `"high"`
 
+- `encrypted_edit_state: optional string`
+
+  To help preserve details, send the latest image and its edit state unchanged. Put that image first.
+
+  `maxLength: 33555456`
+
 - `frame_count: optional integer or null`
 
   Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model.
@@ -274,6 +267,23 @@ Content type: `application/json`
   Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.
 
   `minimum: 20`
+
+- `images: optional array of object { file_id, image_url }`
+
+  The images to edit. This field is required unless you continue a stored edit with `previous_request_id`.
+  For a standard edit, you can provide up to 16 images as URLs, base64 data URLs, or file IDs.
+
+  `minItems: 1`, `maxItems: 16`
+
+  - `file_id: optional string`
+
+    The File API ID of an uploaded image to use as input.
+
+  - `image_url: optional string`
+
+    A fully qualified URL or base64-encoded data URL.
+
+    `maxLength: 20971520`, `format: uri`
 
 - `input_fidelity: optional "high" or "low" or null`
 
@@ -312,17 +322,19 @@ Content type: `application/json`
 
     `maxLength: 20971520`, `format: uri`
 
-- `model: optional string or "gpt-image-2.6-flare" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more or null (default: "gpt-image-2.6-sunburst")`
+- `model: optional string or "gpt-image-2.6-flare" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more or null`
 
   Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
-  The default is `gpt-image-2.6-sunburst`.
+  The default for a new edit is `gpt-image-2.6-sunburst`.
+  With `previous_request_id`, the default is the model from the stored edit.
 
   - `string`
 
   - `"gpt-image-2.6-flare" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
     Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
-    The default is `gpt-image-2.6-sunburst`.
+    The default for a new edit is `gpt-image-2.6-sunburst`.
+    With `previous_request_id`, the default is the model from the stored edit.
 
     - `"gpt-image-2.6-flare"`
 
@@ -381,6 +393,13 @@ Content type: `application/json`
 
   `minimum: 0`, `maximum: 3`
 
+- `previous_request_id: optional string`
+
+  To continue a stored edit in the same project, use the value of its `x-request-id` response header. Send a new `prompt` in a JSON request. Omit `images` to reuse the stored images.
+  Your organization must have access to stored edits. If Zero Data Retention (ZDR) applies to your organization or project, the API ignores `previous_request_id` and requires `images`.
+
+  `minLength: 1`, `maxLength: 128`
+
 - `quality: optional "low" or "medium" or "high" or 3 more or null (default: "auto")`
 
   Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
@@ -433,6 +452,14 @@ Content type: `application/json`
     - `"1536x1024"`
 
     - `"1024x1536"`
+
+- `store: optional boolean`
+
+  Set `store` to `true` to save this JSON edit for use with `previous_request_id`.
+
+  When stored edits are enabled, the API saves eligible first edits on `gpt-image-2.6-sunburst` and edits with `previous_request_id` by default. Set `store` to `false` to skip saving this edit. Request IDs in a sequence expire 30 days after the first saved edit.
+
+  If Zero Data Retention (ZDR) applies to your organization or project, the API ignores `store` and does not save the edit.
 
 - `stream: optional boolean or null (default: false)`
 
@@ -499,6 +526,10 @@ Content type: `application/json`
     - `b64_json: optional string`
 
       The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter.
+
+    - `encrypted_edit_state: optional string`
+
+      Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.
 
     - `revised_prompt: optional string`
 
@@ -623,12 +654,12 @@ curl https://api.openai.com/v1/images/edits \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
+          "prompt": "Add a watercolor effect to this image",
           "images": [
             {
               "image_url": "https://example.com/source-image.png"
             }
           ],
-          "prompt": "Add a watercolor effect to this image",
           "model": "gpt-image-2.6-flare",
           "quality": "high",
           "size": "1024x1024"
@@ -644,6 +675,7 @@ curl https://api.openai.com/v1/images/edits \
   "data": [
     {
       "b64_json": "b64_json",
+      "encrypted_edit_state": "string",
       "revised_prompt": "revised_prompt",
       "url": "https://example.com"
     }
@@ -676,6 +708,18 @@ curl https://api.openai.com/v1/images/edits \
 }
 ```
 
+### Continue a stored edit by request ID (json_with_previous_request_id)
+
+```http
+curl https://api.openai.com/v1/images/edits \
+    -H 'Content-Type: application/json' \
+    -H "Authorization: Bearer $OPENAI_API_KEY" \
+    -d '{
+          "prompt": "Add a soft shadow.",
+          "previous_request_id": "req_example"
+        }'
+```
+
 ### Edit image
 
 ```http
@@ -698,12 +742,12 @@ curl https://api.openai.com/v1/images/edits \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
+          "prompt": "Add a watercolor effect to this image",
           "images": [
             {
               "image_url": "https://example.com/source-image.png"
             }
           ],
-          "prompt": "Add a watercolor effect to this image",
           "model": "gpt-image-2.6-flare",
           "quality": "high",
           "size": "1024x1024"
@@ -717,12 +761,12 @@ curl https://api.openai.com/v1/images/edits \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
+          "prompt": "Replace the background with a snowy mountain scene",
           "images": [
             {
               "file_id": "file-abc123"
             }
           ],
-          "prompt": "Replace the background with a snowy mountain scene",
           "mask": {
             "file_id": "file-mask123"
           },
@@ -1017,6 +1061,10 @@ Content type: `application/json`
 
       The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter.
 
+    - `encrypted_edit_state: optional string`
+
+      Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.
+
     - `revised_prompt: optional string`
 
       The revised prompt used to generate the image, for models that support prompt revision. Not returned by GPT image models.
@@ -1154,6 +1202,7 @@ curl https://api.openai.com/v1/images/generations \
   "data": [
     {
       "b64_json": "b64_json",
+      "encrypted_edit_state": "string",
       "revised_prompt": "revised_prompt",
       "url": "https://example.com"
     }
@@ -1252,13 +1301,17 @@ data: {"type":"image_generation.completed","b64_json":"...","usage":{"total_toke
 
 ### Image
 
-- `Image object { b64_json, revised_prompt, url }`
+- `Image object { b64_json, encrypted_edit_state, revised_prompt, url }`
 
   Represents the content or the URL of an image generated by the OpenAI API.
 
   - `b64_json: optional string`
 
     The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter.
+
+  - `encrypted_edit_state: optional string`
+
+    Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.
 
   - `revised_prompt: optional string`
 
@@ -2085,6 +2138,10 @@ data: {"type":"image_generation.completed","b64_json":"...","usage":{"total_toke
     - `b64_json: optional string`
 
       The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter.
+
+    - `encrypted_edit_state: optional string`
+
+      Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.
 
     - `revised_prompt: optional string`
 

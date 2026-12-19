@@ -15,7 +15,7 @@ When VAD is enabled, the audio is chunked automatically and the Realtime API sen
 
 You can use these events to handle speech turns in your application. For example, you can use them to manage conversation state or process transcripts in chunks.
 
-You can configure VAD with the [`session.update`](https://developers.openai.com/api/reference/resources/realtime) client event by setting `session.audio.input.turn_detection`.
+You can configure VAD with the [`session.update`](https://developers.openai.com/api/reference/resources/realtime/client-events#session.update) client event by setting `session.audio.input.turn_detection`.
 
 VAD has two modes:
 

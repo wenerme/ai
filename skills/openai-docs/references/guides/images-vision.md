@@ -17,17 +17,17 @@ Recent language models can process image inputs and analyze them—a capability 
 
 Choose an endpoint based on whether you want to analyze images or generate them:
 
-| API                                                  | Supported use cases                                                        |
-| ---------------------------------------------------- | -------------------------------------------------------------------------- |
-| [Responses API](https://developers.openai.com/api/reference/resources/responses)   | Analyze images, or generate and edit images with the image generation tool |
-| [Images API](https://developers.openai.com/api/reference/resources/images)         | Generate images as output, optionally using images as input                |
-| [Chat Completions API](https://developers.openai.com/api/reference/resources/chat) | Analyze images and generate text responses                                 |
+| API                                                                                           | Supported use cases                                                                                                                         |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)                            | Analyze images, or generate and edit images with the image generation tool                                                                  |
+| Images API                                                                                    | [Generate images](https://developers.openai.com/api/reference/resources/images/methods/generate) or [edit existing images](https://developers.openai.com/api/reference/resources/images/methods/edit) |
+| [Chat Completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) | Analyze images and generate text responses                                                                                                  |
 
 To learn more about the input and output modalities supported by our models, refer to our [models page](https://developers.openai.com/api/docs/models).
 
 ## Generate or edit images
 
-With the Images API, choose `gpt-image-2.5-sunburst` to generate images from text or edit existing images. With the Responses API, choose a mainline model that supports the image generation tool; the tool handles GPT Image model selection.
+With the Images API, choose `gpt-image-2.6-sunburst` to generate images from text or edit existing images. With the Responses API, choose a mainline model that supports the image generation tool; the tool handles GPT Image model selection.
 
 
 
@@ -241,7 +241,7 @@ Provide an image for analysis in any of these ways:
 
 - By providing a fully qualified URL to an image file
 - By providing an image as a Base64-encoded data URL
-- By providing a file ID (created with the [Files API](https://developers.openai.com/api/reference/resources/files))
+- By providing a file ID (created with the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create))
 
 You can provide multiple images as input in a single request by including multiple images in the `content` array, but keep in mind that [images count as tokens](#calculating-costs) and will be billed accordingly.
 
@@ -988,6 +988,10 @@ For [patch-based image inputs](#patch-based-image-tokenization), the API support
 Lower model- and detail-specific resizing budgets still apply. Images that exceed the 30,000-patch limit after processing are rejected, not automatically resized to meet it. Reduce the image's dimensions and try again.
 
 Image tokens and the rest of your prompt must also fit the model's input and context limits. A token estimate does not guarantee that a request meets every input limit. Image use must comply with our [usage policies](https://openai.com/policies/usage-policies/).
+
+To check image URLs before sending a request, pass a message's `content` array to `check_image_content` in the [Python example](https://github.com/openai/openai-python/blob/main/examples/README.md#check-job-inputs-offline) or `checkImageContent` in the [TypeScript example](https://github.com/openai/openai-node/blob/main/examples/client/job-inputs.md#check-image-inputs). If you copy either script, keep `job_input_rules.json` alongside it.
+
+An `image_url_syntax` warning at `/content/1/image_url` points to the second content part in Responses. In Chat Completions, the path is `/content/1/image_url/url`. Replace a relative path with the full image URL. Keep signed URLs intact and out of logs. These local checks don't fetch images, so they can't tell whether the API can access them.
 
 ### Choose an image detail level
 

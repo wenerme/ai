@@ -22,27 +22,16 @@ Compared to `curl`, `ant` builds request bodies from typed flags or YAML on stdi
 ## Installation
 
 <Tabs noDeepLinks>
+  <Tab title="curl (macOS, Linux, WSL)">
+    ```bash
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+  </Tab>
+
   <Tab title="Homebrew (macOS)">
     ```bash
     brew install anthropics/tap/ant
     ```
-  </Tab>
-
-  <Tab title="curl (Linux/WSL)">
-    For Linux environments, download the release binary directly.
-
-    ```bash
-    VERSION=2.20.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
   </Tab>
 
   <Tab title="go install">
@@ -60,12 +49,18 @@ Compared to `curl`, `ant` builds request bodies from typed flags or YAML on stdi
   </Tab>
 </Tabs>
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Check the installation:
 
 ```bash
 ant --version
+```
+
+To update a curl installation, run the install command again. To install a specific version from the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases), add the version to the command:
+
+```bash
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.22.0
 ```
 
 ## Authentication
@@ -89,7 +84,7 @@ ant messages create \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
-```text Output wrap
+```json Output
 {
   "model": "claude-opus-5-5",
   "id": "msg_01YMmR5XodC5nTqMxLZMKaq6",

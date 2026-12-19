@@ -24,6 +24,81 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
 
 
+**OAuth 2.0 Device Authorization Grant for Cloudflare Access**
+
+You can now sign in to an Access-protected app from a CLI running over SSH or in a container without forwarding a callback port. The CLI displays a URL and a short code. Open the URL in a browser, confirm the code, and sign in to approve the request. The CLI gets its token without your browser ever needing to connect to it.
+
+The flow uses the standard OAuth 2.0 Device Authorization Grant (RFC 8628), so clients that support it can use the same flow with Access. Access still applies your sign-in policies. If a policy checks device posture or source IP, it checks the device and network you use to approve the sign-in, not the remote machine running the CLI.
+
+For setup instructions and client requirements, refer to [Device authorization grant](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/#device-authorization-grant).
+
+## 2026-12-18
+
+[Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Connect to Access for Infrastructure targets by hostname instead of IP address (beta)**
+
+You can now create [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/) targets that users connect to by hostname, such as `ssh.internal.local`, instead of by IP address. Previously, a target's hostname was only a label for selecting targets in applications, and users always connected by IP address.
+
+Hostname targets fit infrastructure that changes often, like autoscaling groups and servers that are regularly replaced or re-provisioned. When a server's IP address changes, its target keeps working, so you do not have to update targets to match.
+
+A hostname target works with a hostname route to a Cloudflare Tunnel or Mesh node. The target decides which Access policies apply, and the route carries the traffic to your network. You can use an existing route that already covers the hostname, or create an [exact route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#match-types) for that hostname only. Existing infrastructure applications continue to match targets by hostname or tag, so they select hostname targets without any changes.
+
+Users connect by hostname with the Cloudflare One Client:
+
+```sh
+ssh alice@ssh.internal.local
+```
+
+Hostname targets are also compatible with [browser-based RDP](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/rdp-browser/).
+
+Access applies a hostname target only to connections made by its hostname. If the server's IP address is also reachable, for example through a CIDR route, refer to [Other paths to the server](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#other-paths-to-the-server).
+
+Hostname targets are in beta. For more information, refer to [Hostname targets](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#hostname-targets).
+
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
+
+
+**MCP server portals support Enterprise-Managed Authorization**
+
+[MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) support Enterprise-Managed Authorization (EMA) for compatible upstream MCP servers. Users sign in to the portal through Cloudflare Access and can connect to servers they are authorized to use without signing in to each server separately.
+
+The upstream authorization server must support EMA and trust the identity provider that issues the grant. Cloudflare Access supports [Okta Cross App Access (XAA)](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/#configure-okta-cross-app-access-xaa) through the Okta OIDC integration.
+
+For compatibility requirements and setup, refer to [Enterprise-Managed Authorization](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/).
+
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
+
+
+**MCP server portals support Events over MCP**
+
+[MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) now support push delivery through the [MCP Events extension ↗︎](https://modelcontextprotocol.io/seps/3415-events-extension). Clients can discover event types with `events/list` and subscribe with `events/stream`. For example, a client can receive incident updates from an authorized upstream server without polling or connecting to the server directly.
+
+Connect to your existing portal URL with a stateless MCP `2026-07-28` client that supports push delivery. Polling and webhooks are not supported through the portal.
+
+For compatibility, permissions, and Gateway inspection details, refer to [Events over MCP](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#events-over-mcp).
+
+## 2026-12-18
+
+[Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Access service token default limit increased to 1,000**
+
+Cloudflare Access increased the default service token limit from 50 to 1,000 per account. If your account has a custom service token limit, it stays the same.
+
+For more information, refer to [Account limits](https://developers.cloudflare.com/cloudflare-one/account-limits/#access).
+
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
+
+
 **Restrict SSH sessions to specific actions with Access for Infrastructure (beta)**
 
 Choose which actions users can perform on your SSH servers with [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/). Previously, every user who could connect with SSH received an interactive shell, remote command execution, and SFTP. Now, you can choose from interactive shell, remote command execution, SFTP, and port forwarding.
@@ -43,6 +118,60 @@ Allowed SSH actions are configured per policy, so different user groups can get 
 New policies created in the dashboard allow interactive shell and remote command execution. Existing policies keep their current behavior until you change them. When a user matches multiple policies, they can perform any action that a matching policy allows.
 
 This feature is in beta and available on all Zero Trust plans. For more information, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
+
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Review and revoke OAuth permission grants**
+
+Cloudflare One's **Permission grants** page helps you find third-party OAuth applications connected to your Google Workspace and Microsoft 365 integrations. You can see which users authorized an application, review its permissions, and revoke selected grants when access is no longer needed.
+
+To revoke access:
+
+1. In the Cloudflare One dashboard, go to **Team & Resources** > **Permission grants** and select an application.
+2. Under **Users with access**, select the users whose grants you want to revoke. For Microsoft 365, you can also select individual resource grants.
+3. Review the selected grants and their permissions, then select **Revoke access**.
+
+Revocation applies to the entire selected grant, not individual permissions within it. Other grants, including Microsoft tenant-wide consent, may continue to provide access. A submitted request does not mean revocation has completed, and a revoked grant may remain visible until the integration inventory refreshes.
+
+To connect an integration, refer to [Cloud and SaaS integrations](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/).
+
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Data Localization Suite](https://developers.cloudflare.com/data-localization/)
+
+
+**Regional Gateway certificates and self-service region switching**
+
+Meeting data sovereignty requirements depends on controlling where traffic is decrypted and where encryption keys can be used. [Regional Services](https://developers.cloudflare.com/data-localization/regional-services/), part of the [Cloudflare Data Localization Suite (DLS)](https://developers.cloudflare.com/data-localization/), now gives you direct control over your Cloudflare One processing region. You can switch between the regions entitled to your account or return to **Earth (default)** from the Cloudflare dashboard or API. Previously, you had to contact Cloudflare to switch regions. Now region switching can be used to satisfy changing requirements or to recover from disasters.
+
+Gateway TLS inspection now supports regional Cloudflare-managed and customer-managed certificates. Create a separate certificate for each processing region where you turn on TLS inspection. Cloudflare uses Geo Key Manager to restrict each certificate's private-key use to its assigned region.
+
+These capabilities give you greater control over where Gateway decrypts and inspects supported HTTPS traffic. They also control where Gateway can use certificate private keys.
+
+Refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/) to prepare regions, manage certificates, and switch the active processing region.
+
+## 2026-12-18
+
+[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/) [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) [Cloudflare Tunnel for SASE](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) [Cloudflare Mesh](https://developers.cloudflare.com/mesh/)
+
+
+**Route a single hostname without its subdomains with Cloudflare Tunnel and Mesh**
+
+Hostname routes to a Cloudflare Tunnel or Mesh node now support two match types:
+
+- **Hostname and subdomains** (suffix): Covers the hostname and every subdomain. This is the default, and existing routes keep this behavior.
+- **Only this hostname** (exact): Covers the hostname only.
+
+Use an exact route to send one hostname to a different tunnel or Mesh node than its parent domain. For example, with a suffix route for `internal.local` to tunnel A and an exact route for `ssh.internal.local` to tunnel B, traffic for `ssh.internal.local` goes to tunnel B and traffic for `db.internal.local` goes to tunnel A.
+
+When more than one route covers a hostname, an exact route takes precedence, followed by the longest suffix route. To check which route handles a hostname, use **Test a route** on the **Routes** page, which now accepts hostnames.
+
+Set the match type in **Match** when you add or edit a route, or with the `match_type` field in the API.
+
+For more information, refer to [Add a hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#add-a-hostname-route).
 
 ## 2026-12-17
 
@@ -1936,7 +2065,9 @@ The strict service token authentication setting applies consistent behavior to r
 
 Zero Trust organizations created on or after October 5, 2026 have strict service token authentication turned on by default and cannot turn it off. Cloudflare recommends that existing organizations turn it on as well.
 
-Organizations created before October 5, 2026 can configure the setting in the dashboard or through the API.
+From November 11 through December 14, 2026, Cloudflare turned on strict service token authentication for organizations that had never created a service token. Cloudflare skipped organizations that had previously created a token, even if they later deleted it. This update did not affect existing traffic.
+
+Organizations created before October 5, 2026 can still turn the setting on or off in the dashboard or through the API.
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Access settings**. [Go to **Access settings** ↗](https://one.dash.cloudflare.com/?to=/:account/access-controls/settings)
 2. Under **Manage service tokens**, turn on **Strict service token authentication**.

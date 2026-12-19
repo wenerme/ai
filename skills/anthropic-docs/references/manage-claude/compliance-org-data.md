@@ -312,7 +312,7 @@ The response reflects the state at read time; nothing is snapshotted. Changes to
 
 ## Read plugins and plugin marketplaces
 
-Your organization’s plugins and plugin marketplaces are part of the Admin API’s [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) rather than the Compliance API, but a Compliance Access Key with `read:compliance_org_data` can call the Plugins API’s read endpoints directly:
+Your organization’s plugins and plugin marketplaces are part of the Admin API’s [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) rather than the Compliance API. While the Compliance API is on, a Compliance Access Key with `read:compliance_org_data` can call the Plugins API’s read endpoints directly:
 
 * List plugins and retrieve a plugin
 * List a plugin’s versions, retrieve a version, and download a version’s files
@@ -325,7 +325,7 @@ To create, change, or delete plugins, or to change their installation settings o
 
 ## Read connectors and connector requests
 
-Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. A Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
+Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. While the Compliance API is on, a Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
 
 Each path in this table starts with `/v1/organizations`:
 

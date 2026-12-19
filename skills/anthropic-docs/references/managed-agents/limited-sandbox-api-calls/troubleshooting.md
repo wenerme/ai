@@ -45,6 +45,7 @@ The [Claude API calls that fail from limited sandboxes](https://platform.claude.
 | 400 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to use this endpoint.` | Other calls listed with 400 |
 | 403 | Starts with `The organization that sent this request is not allowed from this sandbox.` | Vault or vault credential requests that fail because another organization owns the key |
 | 403 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to set` | Vault credential requests that fail because of what they set in `auth` (csharp, go: `Auth`) |
+| 403 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to use this endpoint.` | Requests that create or update a vault or vault credential |
 | 403 | Starts with `This credential's organization is not allowed from this sandbox or network.` | Memory store, memory, or memory version requests that fail because another organization owns the key |
 | 403 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to create, change or delete memory stores or memories.` | Other memory store, memory, or memory version requests that make a change |
 | 403 | `Access restricted by network policy. Contact IT Administrator.` | Other calls listed with 403 |

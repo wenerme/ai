@@ -14,6 +14,7 @@ Endpoint responses might vary based on the [permissions](../user/permissions.md)
 - `require_two_factor_authentication_from_ancestor` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/352728) in GitLab 19.6.
 - `duo_remote_flows_enabled` and `lock_duo_remote_flows_enabled` response attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269538) in GitLab 19.6.
 - `marked_for_deletion` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277193) in GitLab 19.7.
+- `ai_governance_enabled`, `ai_governance_dap_dashboard_enabled`, `ai_governance_external_agents_dashboard_enabled`, `ai_governance_mcp_auditing_enabled`, and their `lock_` response attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649955) in GitLab 19.8.
 
 Retrieve details of a group. This endpoint can be accessed without authentication
 if the group is publicly accessible. If the requesting user is an administrator,
@@ -248,10 +249,28 @@ Users of [GitLab Premium or Ultimate](https://about.gitlab.com/pricing/) also se
 - `duo_availability`
 - `duo_remote_flows_enabled`
 - `lock_duo_remote_flows_enabled`
+- `ai_governance_enabled`
+- `lock_ai_governance_enabled`
+- `ai_governance_dap_dashboard_enabled`
+- `lock_ai_governance_dap_dashboard_enabled`
+- `ai_governance_external_agents_dashboard_enabled`
+- `lock_ai_governance_external_agents_dashboard_enabled`
+- `ai_governance_mcp_auditing_enabled`
+- `lock_ai_governance_mcp_auditing_enabled`
 - `experiment_features_enabled`
 
 The `duo_remote_flows_enabled` and `lock_duo_remote_flows_enabled` attributes are returned only
 to administrators and users with the Owner role for the group.
+
+The `ai_governance_enabled` and `lock_ai_governance_enabled` attributes are returned only
+to administrators and users with the Owner role for the group.
+
+The `ai_governance_dap_dashboard_enabled`, `ai_governance_external_agents_dashboard_enabled`,
+`ai_governance_mcp_auditing_enabled`, and their `lock_` attributes are returned only
+to administrators and users with the Owner role for the group, when the
+`ai_governance_settings_page` feature flag is enabled.
+
+Each `lock_` attribute is `true` when the setting is enforced by the group, a parent group, or the instance.
 
 Additional response attributes:
 
@@ -268,6 +287,14 @@ Additional response attributes:
   "duo_availability": "default_on",
   "duo_remote_flows_enabled": true,
   "lock_duo_remote_flows_enabled": false,
+  "ai_governance_enabled": true,
+  "lock_ai_governance_enabled": false,
+  "ai_governance_dap_dashboard_enabled": true,
+  "lock_ai_governance_dap_dashboard_enabled": false,
+  "ai_governance_external_agents_dashboard_enabled": false,
+  "lock_ai_governance_external_agents_dashboard_enabled": false,
+  "ai_governance_mcp_auditing_enabled": false,
+  "lock_ai_governance_mcp_auditing_enabled": false,
   "experiment_features_enabled": false,
   "ai_settings": {
     "duo_agent_platform_enabled": true,
@@ -276,6 +303,7 @@ Additional response attributes:
     "ai_catalog_restricted_to_group_hierarchy": false,
     "ai_usage_data_collection_enabled": false,
     "prompt_injection_protection_level": "no_checks",
+    "duo_project_memory_enabled": false,
     "web_search_enabled": false,
     "duo_workflow_file_attachments_enabled": false,
     "external_agent_audit_event_content_enabled": true,
@@ -309,6 +337,7 @@ when GitLab Duo Agent Platform is available for the group. The object contains t
 | `allow_all_unix_sockets` | boolean | When `true`, all Unix sockets are allowed for GitLab Duo Agent Platform. |
 | `allow_project_extension` | boolean | When `true`, projects can extend the network access domain allowlist for GitLab Duo Agent Platform. |
 | `duo_agent_platform_enabled` | boolean | When `true`, GitLab Duo Agent Platform features are enabled for this group. Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
+| `duo_project_memory_enabled` | boolean | When `true`, project memory is allowed for the group. Returned only for top-level groups on GitLab.com. On GitLab Self-Managed and GitLab Dedicated, use the instance-level setting. |
 | `duo_workflow_file_attachments_enabled` | boolean | When `true`, file attachments are allowed in GitLab Duo Chat for this group. Returned only for top-level groups on GitLab.com. |
 | `duo_workflow_mcp_enabled` | boolean | When `true`, MCP support for GitLab Duo Agent Platform is enabled. Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `external_agent_audit_event_content_enabled` | boolean | When `true`, AI audit events from external agent sessions that `glab` uploads keep content such as prompts and tool arguments. When `false`, they keep metadata only. Returned for top-level groups only, and applies to all their subgroups and projects. |
@@ -1954,6 +1983,7 @@ Returns `204` and no content on success.
 - `ai_audit_events_storage_enabled` and `lock_ai_audit_events_storage_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245843) in GitLab 19.2.
 - `ai_governance_enabled` and `lock_ai_governance_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261994) in GitLab 19.6.
 - `ai_governance_dap_dashboard_enabled`, `ai_governance_external_agents_dashboard_enabled`, `ai_governance_mcp_auditing_enabled`, and their `lock_` settings [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `ai_governance_settings_page`. Disabled by default.
+- `ai_governance_enabled`, `ai_governance_dap_dashboard_enabled`, `ai_governance_external_agents_dashboard_enabled`, `ai_governance_mcp_auditing_enabled`, and their `lock_` response attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649955) in GitLab 19.8.
 - `duo_code_review_depth_allowed` and `duo_code_review_default_depth` [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `duo_code_review_deep_flow`. Disabled by default.
 - Feature flag `duo_code_review_deep_flow` [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) to `duo_code_review_standard_flow`, and `duo_code_review_default_depth` values `standard` and `deep` renamed to `lite` and `standard` in GitLab 19.7.
 - `duo_code_review_depth_allowed` and `duo_code_review_default_depth` [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) to `duo_code_review_level_allowed` and `duo_code_review_default_level` in GitLab 19.7.
@@ -2133,7 +2163,12 @@ Users of [GitLab Premium or Ultimate](https://about.gitlab.com/pricing/) also se
 `lock_duo_features_enabled`,
 `duo_availability`, and `experiment_features_enabled` attributes.
 Administrators and users with the Owner role for the group also see the
-`duo_remote_flows_enabled` and `lock_duo_remote_flows_enabled` attributes.
+`duo_remote_flows_enabled`, `lock_duo_remote_flows_enabled`, `ai_governance_enabled`, and
+`lock_ai_governance_enabled` attributes.
+When the `ai_governance_settings_page` feature flag is enabled, they also see the
+`ai_governance_dap_dashboard_enabled`, `ai_governance_external_agents_dashboard_enabled`,
+`ai_governance_mcp_auditing_enabled` attributes, and their `lock_` attributes.
+Each `lock_` attribute is `true` when the setting is enforced by the group, a parent group, or the instance.
 
 ### Options for `shared_runners_setting`
 
@@ -2164,6 +2199,7 @@ The `shared_runners_setting` attribute determines whether instance runners are e
 - `external_agent_audit_event_content_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270245) in GitLab 19.7.
 - `auto_model_routing_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272874) in GitLab 19.7.
 - `auto_mode_classifier_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281681) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `duo_auto_mode_classifier`. Disabled by default.
+- `duo_project_memory_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649165) in GitLab 19.8.
 
 The `ai_settings_attributes` hash configures AI-related settings for the group.
 All attributes are optional.
@@ -2177,6 +2213,7 @@ All attributes are optional.
 | `auto_mode_classifier_enabled` | boolean | When `true`, turns on the auto mode tool-approval classifier for GitLab Duo. Off by default. Applies only when experimental and beta features are turned on. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |
 | `auto_model_routing_enabled` | boolean | When `true`, turns on Auto model routing for Duo Developer. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |
 | `duo_agent_platform_enabled` | boolean | When `true`, enables GitLab Duo Agent Platform features for this group. Available on Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
+| `duo_project_memory_enabled` | boolean | When `true`, allows project memory for this group. When off, project memory cannot be read, saved, or deleted. Off by default. Can only be set on top-level groups. GitLab.com only. On GitLab Self-Managed and GitLab Dedicated, use the [instance-level setting](settings.md) instead. |
 | `duo_workflow_file_attachments_enabled` | boolean | When `true`, allows file attachments in GitLab Duo Chat for this group. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |
 | `duo_workflow_mcp_enabled` | boolean | When `true`, enables MCP support for GitLab Duo Agent Platform. Available on Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `external_agent_audit_event_content_enabled` | boolean | When `false`, AI audit events from external agent sessions that `glab` uploads keep metadata only, without prompts, tool arguments, or other content. Defaults to `true`. Can only be set on top-level groups. |

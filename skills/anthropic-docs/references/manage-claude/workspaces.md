@@ -1103,8 +1103,6 @@ The following examples send a Messages API request and read the workspace ID fro
   ```
 
   ```java Java
-  import com.anthropic.client.AnthropicClient;
-  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
   import com.anthropic.core.http.HttpResponseFor;
   import com.anthropic.models.messages.Message;
   import com.anthropic.models.messages.MessageCreateParams;
@@ -1200,11 +1198,11 @@ Workspace limits can keep a workspace below your organization’s limits, but th
 * **Spend limits:** Cap monthly spending for a workspace. To set these, go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Under **Workspace limits**, select the workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**. If Anthropic bills your organization directly, you can also set up email alerts for when spending reaches an amount you choose: click **Add notification** or **Edit** next to **Email notifications**.
 * **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](https://platform.claude.com/spending/rate-limits), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
-<Note>
-  - A spend limit on the default workspace is not available on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) or [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws).
-  - If not set, workspace limits match the organization’s limits.
-  - Organization-wide limits always apply, even if workspace limits add up to more.
-</Note>
+Workspace limits follow these rules:
+
+* If not set, workspace limits match the organization’s limits.
+* Organization-wide limits always apply, even if workspace limits add up to more.
+* Spend limits are not available for the default workspace on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#spend-limits) or [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#spend-limits).
 
 A spend limit on the default workspace might not count or stop some usage in that workspace. This includes usage from the Claude Console (such as playground) and from Claude Managed Agents sessions. It also includes Claude Code or Claude Desktop usage when a member signs in with a Claude Console account and uses the default workspace. Your organization’s [spend limit](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit) applies to all of this usage.
 

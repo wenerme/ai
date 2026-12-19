@@ -22,13 +22,13 @@ Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md) an
 
   
 
-    The first step is to pass the meeting recording to the 
-      [/v1/audio API](https://developers.openai.com/api/reference/resources/audio). The current
-      file transcription model converts spoken language into written text. To
-      start, omit the optional 
-      [prompt](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create#audio/createTranscription-prompt) 
-      and 
-      [temperature](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create#audio/createTranscription-temperature-4) 
+    Pass the meeting recording to the [transcription
+      endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create).
+      The current file transcription model converts spoken language into written
+      text. To start, omit the optional
+      [`prompt`](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create#%28resource%29%20audio.transcriptions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20prompt%20%3E%20%28schema%29)
+      and
+      [`temperature`](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create#%28resource%29%20audio.transcriptions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20temperature%20%3E%20%28schema%29)
       parameters and use their default values.
     
 
@@ -208,7 +208,7 @@ The helper accepts a local audio path, opens the file with the language's standa
 
 ## Summarizing and analyzing the transcript with a GPT model
 
-Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
+Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
 
 This tutorial uses a separate model call for each task. You can combine the instructions into one request to reduce calls, but separate prompts make each result easier to tune.
 

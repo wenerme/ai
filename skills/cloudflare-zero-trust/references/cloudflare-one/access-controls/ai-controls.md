@@ -20,6 +20,7 @@ image: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-contr
 - [MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/)
 - [Secure MCP servers](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/)
 - [Allow MCP servers to access self-hosted applications](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/linked-apps/)
+- [Enterprise-Managed Authorization (EMA)](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/)
 
 Was this helpful?
 

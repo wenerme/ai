@@ -22,6 +22,7 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547) to return work item details in a `features` object instead of a `widgets` list in GitLab 19.7.
 - Agent plan `content` [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/633796) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
 - `lockVersion` response field [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643901) in GitLab 19.8.
+- Agent plan generation status, readiness score feedback, open question count, and software factory stages [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/646861) in GitLab 19.8.
 
 Retrieves a single work item (issue, epic, task, incident, objective, or key result) with its
 type, dates, assignees, labels, milestone, and parent. Optionally includes its notes, its
@@ -67,6 +68,11 @@ On GitLab Premium and Ultimate, when the `workplan` feature flag is enabled and 
 work item, the `agentPlan` feature in the response contains the Markdown `content` of the agent
 plan and its readiness score. Otherwise, `agentPlan` is `null`. `content` is `null` when the work
 item has no agent plan. Tools that list work items do not return agent plan content.
+
+The `agentPlan` feature also contains the plan generation status, readiness score feedback, open
+questions, and the software factory state of the work item. `softwareFactory.stages` lists the
+software factory stages that match the current status of the work item, and is empty when the work
+item is not in the software factory.
 
 Example:
 

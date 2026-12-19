@@ -147,6 +147,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -377,6 +379,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -637,6 +641,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -863,6 +869,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -875,7 +883,13 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `type: "bundle_target_deleted"`
 
+  - `bundle_target_id: string`
+
+    The identifier the Bundle Target had.
+
   - `id: string`
+
+    **Deprecated**: Use `bundle_target_id` instead. It always has the same value as `id`.
 
     The identifier the Bundle Target had.
 
@@ -916,6 +930,7 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/ta
 ```json
 {
   "id": "id",
+  "bundle_target_id": "bundle_target_id",
   "type": "bundle_target_deleted"
 }
 ```
@@ -1004,7 +1019,13 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/ta
 
   - `type: "bundle_target_deleted"`
 
+  - `bundle_target_id: string`
+
+    The identifier the Bundle Target had.
+
   - `id: string`
+
+    **Deprecated**: Use `bundle_target_id` instead. It always has the same value as `id`.
 
     The identifier the Bundle Target had.
 

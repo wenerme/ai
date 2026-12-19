@@ -34,7 +34,7 @@ After the connection opens, send `session.update` with `type: "transcription"` a
 ```
 
 
-This example uses 24 kHz PCM audio. In `gpt-live-transcribe` transcription sessions, omit `audio.input.turn_detection` or set it to `null`. The model doesn't support `server_vad` or `semantic_vad`. For the full session configuration, see the [Realtime sessions reference](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets).
+This example uses 24 kHz PCM audio. In `gpt-live-transcribe` transcription sessions, omit `audio.input.turn_detection` or set it to `null`. The model doesn't support `server_vad` or `semantic_vad`. For the full session configuration, see the [transcription session settings](https://developers.openai.com/api/reference/resources/realtime/client-events#%28resource%29%20realtime%20%3E%20%28model%29%20realtime_transcription_session_create_request%20%3E%20%28schema%29).
 
 
 

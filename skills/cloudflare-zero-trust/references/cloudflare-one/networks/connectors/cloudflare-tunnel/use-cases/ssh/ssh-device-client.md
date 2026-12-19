@@ -116,14 +116,15 @@ To add a hostname route to your tunnel:
 
    Hostname format restrictions</summary>
 
-   - **Character limit:** Must be less than 255 characters.
+   - **Character limit:** Must be at most 255 characters.
    - **Supported wildcards:** A single wildcard (<code>*</code>) is allowed, and it must represent a full DNS label. Example: <code>*.internal.local</code>
    - **Unsupported wildcards:** The following wildcard formats are not supported:
      - Partial wildcards such as <code>*-dev.internal.local</code> or <code>dev-*.internal.local</code>.
      - Wildcards in the middle, such as <code>foo*bar.internal.local</code> or <code>foo.*.internal.local</code>.
      - Multiple wildcards in the hostname, such as <code>*.*.internal.local</code>.
-   - **Wildcard trimming**: Leading wildcards (<code>*</code>) are trimmed off and an implicit dot (<code>.</code>) is assumed. For example, <code>*.internal.local</code> is saved as <code>internal.local</code> but will match all subdomains at the wildcard level (covers <code>foo.internal.local</code> but not <code>foo.bar.internal.local</code>).
-   - **Dot trimming:** Leading and ending dots (<code>.</code>) are allowed but trimmed off.</details>
+   - **Wildcard trimming:** Leading wildcards (<code>*</code>) are trimmed off, because a **Hostname and subdomains** route already covers every subdomain. For example, <code>*.internal.local</code> is saved as <code>internal.local</code>, which covers <code>internal.local</code>, <code>foo.internal.local</code>, and <code>foo.bar.internal.local</code>.
+   - **Dot trimming:** Leading and ending dots (<code>.</code>) are allowed but trimmed off.
+   - **Only this hostname:** Wildcards and trimming apply only to **Hostname and subdomains** routes. An **Only this hostname** route requires a hostname in <a href="https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form">standard form</a>.</details>
 
 4. Select **Save**.
 
@@ -176,7 +177,7 @@ If you need `cloudflared` to use a specific internal DNS server that is differen
    4. Select the Cloudflare Tunnel that connects to the network where this DNS server resides.
    5. Select **Create**.
 2. To create a resolver policy:
-   1. Go to **Traffic policies** > **Resolver policies**.
+   1. Go to **Traffic controls** > **Resolver policies**.
    2. Select **Create a policy**.
    3. Create an expression that matches the private hostname:
 
@@ -274,7 +275,7 @@ The following example consists of two policies: the first allows specific users 
 
 #### Policy 1: Allow authorized users
 
-1. Go to **Traffic policies** > **Firewall policies** > **Network**.
+1. Go to **Traffic controls** > **Firewall policies** > **Network**.
 2. Select **Create a policy**.
 3. Name your policy (for example, `Allow SSH to internal server`).
 4. Create an expression to match your SSH hostname and authorized users:
@@ -294,7 +295,7 @@ To prevent Cloudflare One Client users from accessing your entire private networ
 
 For an additional layer of protection, create a Gateway DNS policy to control DNS resolution:
 
-1. Go to **Traffic policies** > **Firewall Policies** > **DNS**.
+1. Go to **Traffic controls** > **Firewall Policies** > **DNS**.
 2. Select **Create a policy**.
 3. Name your policy (for example, `Allow SSH hostname resolution`).
 4. Create an expression:
@@ -367,5 +368,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/#page","headline":"Connect with self-managed SSH keys","description":"Connect with self-managed SSH keys in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/og.png?v=9b575724e4a63119","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SSH"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/#page","headline":"Connect with self-managed SSH keys","description":"Connect with self-managed SSH keys in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/og.png?v=9b575724e4a63119","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SSH"]}
 ```

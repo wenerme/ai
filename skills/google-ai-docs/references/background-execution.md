@@ -24,7 +24,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Write a guide on space exploration.",
     background=True,
 )
@@ -39,7 +39,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Write a guide on space exploration.",
     background: true,
 });
@@ -59,7 +59,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(InteractionsInput.of("Write a guide on space exploration."))
         .background(true)
         .build();
@@ -93,7 +93,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:      interactions.Model("gemini-4-hydrogen"),
+            Model:      interactions.Model("gemini-helium"),
             Input:      interactions.NewInteractionsInput("Write a guide on space exploration."),
             Background: genai.Ptr(true),
         }),
@@ -117,7 +117,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Write a guide on space exploration."),
     Background = true,
 });
@@ -133,7 +133,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Write a guide on space exploration.",
     "background": true
   }'
@@ -142,7 +142,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 CLI
 
 ```bash
-gemini-api agent run "Write a guide on space exploration." -m gemini-4-hydrogen \
+gemini-api agent run "Write a guide on space exploration." -m gemini-helium \
   --background --stream=false --jq '.id'
 ```
 

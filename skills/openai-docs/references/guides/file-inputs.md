@@ -58,7 +58,7 @@ This Responses API request sets `detail` to `high`.
 
 ```json
 {
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "input": [
     {
       "role": "user",
@@ -108,7 +108,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -135,7 +135,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -171,7 +171,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfInputItemList: responses.ResponseInputParam{
 				responses.ResponseInputItemParamOfMessage(
@@ -210,7 +210,7 @@ import java.util.List;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofMessage(
@@ -245,7 +245,7 @@ Uri fileUrl = new(
 );
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     [
         ResponseItem.CreateUserMessageItem(
             [
@@ -267,7 +267,7 @@ require "openai"
 openai = OpenAI::Client.new
 
 response = openai.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -293,7 +293,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "input": [
             {
                 "role": "user",
@@ -319,7 +319,7 @@ curl "https://api.openai.com/v1/responses" \
 
 ## Uploading files
 
-The following example uploads a file with the [Files API](https://developers.openai.com/api/reference/resources/files), then references its file ID in a request to the model.
+The following example uploads a file with the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create), then references its file ID in a request to the model.
 
 
 
@@ -336,7 +336,7 @@ const file = await client.files.create({
 });
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -365,7 +365,7 @@ client = OpenAI()
 file = client.files.create(file=open("draconomicon.pdf", "rb"), purpose="user_data")
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -416,7 +416,7 @@ func main() {
 	}
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfInputItemList: responses.ResponseInputParam{
 				responses.ResponseInputItemParamOfMessage(
@@ -468,7 +468,7 @@ var response =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .inputOfResponse(
                     List.of(
                         ResponseInputItem.ofMessage(
@@ -502,7 +502,7 @@ OpenAIFile file = await files.UploadFileAsync(
 );
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     [
         ResponseItem.CreateUserMessageItem(
             [
@@ -530,7 +530,7 @@ file = openai.files.create(
 )
 
 response = openai.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -561,7 +561,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "input": [
             {
                 "role": "user",
@@ -602,7 +602,7 @@ const data = fs.readFileSync("fixtures/draconomicon.pdf");
 const base64String = data.toString("base64");
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -636,7 +636,7 @@ with open("draconomicon.pdf", "rb") as f:
 base64_string = base64.b64encode(data).decode("utf-8")
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -681,7 +681,7 @@ func main() {
 	fileData := "data:application/pdf;base64," + base64.StdEncoding.EncodeToString(data)
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfInputItemList: responses.ResponseInputParam{
 				responses.ResponseInputItemParamOfMessage(
@@ -726,7 +726,7 @@ String pdfData =
         .encodeToString(Files.readAllBytes(Path.of(System.getenv("OPENAI_EXAMPLE_FILE_PATH"))));
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofMessage(
@@ -757,7 +757,7 @@ ResponsesClient client = new(key);
 
 BinaryData fileBytes = BinaryData.FromBytes(await File.ReadAllBytesAsync("draconomicon.pdf"));
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     [
         ResponseItem.CreateUserMessageItem(
             [
@@ -784,7 +784,7 @@ require "openai"
 client = OpenAI::Client.new
 pdf_data = Base64.strict_encode64(File.binread("draconomicon.pdf"))
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :user,
@@ -811,7 +811,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "input": [
             {
                 "role": "user",
@@ -843,7 +843,7 @@ Keep these constraints in mind when you use file inputs:
 - **Token usage:** PDF parsing includes both extracted text and page images in context, which can increase token usage. In the Responses API, set `detail` to `auto` (the default), `low`, or `high` to control the amount of visual detail for PDF page images. Before deploying at scale, review pricing and token implications. [More on pricing](https://developers.openai.com/api/docs/pricing.md).
 - **File size limits:** A single request can include more than one file, but each file must be under 50 MB. The combined limit across all files in the request is 50 MB.
 - PDF parsing with text and page images requires a [model that accepts image inputs](https://developers.openai.com/api/docs/models).
-- **File upload purpose:** You can upload files with any supported [purpose](https://developers.openai.com/api/reference/resources/files/methods/create#files-create-purpose), but use `user_data` for files you plan to pass as model inputs.
+- **File upload purpose:** You can upload files with any supported [purpose](https://developers.openai.com/api/reference/resources/files/methods/create#%28resource%29%20files%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20purpose%20%3E%20%28schema%29), but use `user_data` for files you plan to pass as model inputs.
 
 ## Full list of accepted file types
 
@@ -875,7 +875,7 @@ Use the Playground to develop and iterate on prompts with file inputs.
 
 
 
-  [Full API reference](https://developers.openai.com/api/reference/resources/responses)
+  [Full API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 Check out the API reference for more options.
 

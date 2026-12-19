@@ -8,7 +8,7 @@ Before you offer zero data retention (ZDR) to your customers (“end customers�
 
 If Anthropic told you that your end customers apply to Anthropic directly, follow [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications) instead.
 
-First, check your end customers against Anthropic’s criteria. One way to check is Anthropic’s eligibility list, which you match against on your own systems. Then, [separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) from other traffic. After you create user profiles, you also mark the eligible end customers.
+First, check your end customers against Anthropic’s criteria. One way is to match them against Anthropic’s eligibility list on your own systems. Then, [separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) from other traffic. After you create user profiles, you also mark the eligible end customers.
 
 Complete the steps on this page before you offer an end customer ZDR on these models. If Anthropic has given you a later date for a specific model, complete them for that model by that date instead. You might need to accept the terms before that date.
 
@@ -16,11 +16,19 @@ Complete the steps on this page before you offer an end customer ZDR on these mo
 
 You need the following:
 
-* **Accepted terms:** You get the list only after you accept the terms that cover your end customers’ traffic. Terms that you accepted earlier might not count. Look for **Platform Zero Data Retention terms** in the [Verification Portal](https://portal.anthropic.com). If you don’t see them there, ask your account team. If you signed ZDR terms outside the portal, ask your account team first, because you might have nothing new to accept. Before you accept, read [Separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
-* **An admin who can accept the terms:** This person must be an admin of every organization that your company has linked in the portal. Organizations on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS don’t count.
+* **[Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), if you separate traffic by workspace:** If you don’t have it or aren’t sure, see [If you don’t have Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#without-legacy-zdr).
+
+* **Accepted terms:** You get the list only after your company accepts the **Platform Zero Data Retention terms** in the [Verification Portal](https://portal.anthropic.com/programs/platform-terms). If you don’t see them there, ask your account team.
+
+  * If you accepted ZDR terms earlier or have only [non-promptable offerings](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-your-end-users-cant-prompt-the-model), ask your account team whether you need these terms.
+  * Before you accept, read [Separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+  * The person who accepts must be an admin of every organization that your company has linked in the portal. They don’t need a role in organizations on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS. On those platforms, open the portal from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console.
+
 * **A list of your end customers:** Include the legal name and primary domain of each company.
-* **To mark end customers, a user profile for each one:** See [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
-* **Credentials:** On your own machine, use [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). For a workload, use a [workload identity federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#set-up-federation) with the `workspace:developer` scope. The credential needs the [developer role or higher](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
+
+* **A user profile for each end customer you mark:** See [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
+
+* **Credentials:** On your own machine, use [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). For a workload, use a [Workload Identity Federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#set-up-federation) with the `workspace:developer` scope. The credential needs the [developer role or higher](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
 
 To have Claude Code write the code for this check, run `claude update`. Then, run this prompt in the repository that builds your requests. It doesn’t work when Claude Code runs through a cloud platform or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) or when telemetry is off. Don’t paste end-customer names or the list into Claude Code.
 
@@ -32,27 +40,27 @@ Let Claude Code write the code for the eligibility check
 
 ## Check against the criteria
 
-This section is for platforms whose eligibility criteria Anthropic has already approved in writing. If you don’t have approved criteria, use the list: see [Get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list).
+If Anthropic has approved your eligibility criteria in writing, apply them to each end customer. Otherwise, [get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list).
 
-Apply your criteria to each end customer. Record the criteria, the date, and the result. When you [mark these end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), set the type to `policy`. For end customers who don’t meet the criteria, [get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list) and check it too.
+Record the criteria, the date, and the result. When you [mark end customers who meet the criteria](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), set the type to `policy`. For the others, [check the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list) too.
 
 End customers on the list are eligible if they have a direct agreement with you. Don’t start serving any others with ZDR unless they meet criteria that Anthropic approved in writing.
 
 ## Get the list
 
-After you accept the terms, [download each version with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). If you can’t use the API, your account team can send you the list as a file. Ask them for the version’s ID too.
-
 Anthropic publishes the list as a series of versions. Each version is one complete CSV file with its own ID, which starts with `elst_`. The list is confidential under your Agreement with Anthropic: use it only to check eligibility, and share it only with the people who need to see it within your organization to do that work.
+
+[Download each version with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). If you can’t use the API, your account team can send you the list as a file. Ask them for the version’s ID too.
 
 ### Download the list with the API
 
-The list requests work only on the Claude API. On a cloud platform, send them from your organization on the Claude API. If you don’t have one, ask your account team for the file.
+The list requests work only on the Claude API. On a cloud platform, send them from your organization on the Claude API.
 
 Download the list once for each version, not once for each end customer.
 
-Both requests need the `platform-efs-attestation-2026-11-05` beta, which you also send when you mark an end customer. For these two requests, the SDK and the CLI send it for you.
+Getting the list takes two requests. Both need the `platform-efs-attestation-2026-11-05` beta, which the SDK and the CLI send for you.
 
-First, [find the newest version](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list). In `policy`, send `efs_edc_20261119`, the name of the Anthropic policy that the list belongs to. You use the same name when you mark an end customer:
+First, [find the newest version](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list) of the list for the `efs_edc_20261119` policy:
 
 <CodeGroup>
   <CodeGroupItem>
@@ -327,9 +335,7 @@ Then, [download that version’s file](https://platform.claude.com/docs/en/api/b
 
 Before you use the file, check that its size and SHA-256 hash match `size_bytes` and `sha256`. If either value differs, download the whole file again.
 
-Store the version’s ID with your results. You name it when you [mark the end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer).
-
-If the download returns a 404 error, find the newest version again and use its ID. Your organization can download up to 5 times a minute. Beyond that, the request returns a 429 error, so wait 60 seconds.
+If the download returns a 404 error, find the newest version again and use its ID. Your organization can download up to five times a minute. Beyond that, the request returns a 429 error, so wait 60 seconds.
 
 On either request, a 403 error means that the credential lacks the [role that these requests need](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#before-you-begin). After a 503 error, try again.
 
@@ -345,15 +351,15 @@ Compare the domain and legal name of each end customer with the list on your own
 | Only the legal name matches. | Eligible after you verify that it’s the company that has the agreement with you. |
 | Nothing matches. | Not eligible through the list. |
 
-Follow these rules when you match end customers:
+When you match end customers against the list, follow these rules:
 
 * Use the company’s primary domain. Ignore personal email domains, such as `gmail.com`.
 * Check each legal entity separately, including subsidiaries and government agencies. A match on a parent doesn’t cover related entities unless Anthropic confirms it in writing.
-* Record the list version, the date, and the result for each end customer.
+* Record the list version’s ID, the date, and the result for each end customer. You need the ID to [mark each eligible end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer).
 
 A match alone doesn’t turn on ZDR. To offer ZDR to an end customer, you also [mark them as eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) and [separate their traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic). End customers don’t have to do anything.
 
-For end customers who don’t match, [apply any criteria that Anthropic approved in writing](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-you-check-without-the-list). Anthropic can add companies to the list, so also see [When there’s a new version](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version).
+For end customers who don’t match, [apply any criteria that Anthropic approved in writing](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-you-check-without-the-list). The list changes, so check them again [when there’s a new version](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version).
 
 ## Separate eligible traffic
 
@@ -371,19 +377,21 @@ How you separate the groups depends on the platform:
 * **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your Anthropic account team each group’s project numbers.
 * **Microsoft Foundry:** Use a separate Azure subscription for each group, with eligible end customers in one that [has Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention). Send your Anthropic account team each group’s subscription IDs.
 
-If your own usage is in the same organization as end-customer traffic, send it through a third workspace. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a [separate organization](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) for your own usage instead, so you move your traffic only once. Plan that organization’s setup with your account team before you create it, because a new organization might start without [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
+Keep your own usage in a third workspace, account, project, or subscription. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a [separate organization](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) for your own usage instead, so you move your traffic only once. Plan that organization’s setup with your account team before you create it, because a new organization might start without Legacy ZDR.
 
-With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces.
+With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal gives your workspaces access with ZDR to the models that your terms cover.
 
 <Warning>
   When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
 </Warning>
 
-On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Wait for them to confirm that access with ZDR is on before you move eligible traffic to that platform.
+On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Until they confirm that ZDR is on there, don’t rely on it or move eligible traffic to that platform.
 
-On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept.
+On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept, or right away if you already accepted. On Amazon Bedrock, you might also have to opt in at AWS after you accept. Ask your Anthropic account team whether you do.
 
-These steps set up workspaces on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):
+### Set up the workspaces
+
+To set up the workspaces on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), follow these steps:
 
 <Steps>
   <Step title="Create the workspaces">
@@ -397,15 +405,13 @@ These steps set up workspaces on the Claude API, Claude Platform on AWS, and Cla
       If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
     </Warning>
 
-    This step is only for organizations with Legacy ZDR. If you don’t have it or aren’t sure, see [If you don’t have Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#without-legacy-zdr).
-
     Have an organization admin [turn on 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) for the workspace for end customers who aren’t eligible.
 
     To use PHI with a model that [requires 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), ask your account team about a separate [HIPAA-ready organization](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness). Don’t send PHI until they confirm it’s ready.
   </Step>
 
   <Step title="Set up workloads">
-    On the Claude API, give your workloads a credential for each workspace they use: a [service account’s federated token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#service-accounts) or a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys#scope). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, [each request names its workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms) instead.
+    On the Claude API, give your workloads a credential for each workspace they use, such as a [service account’s federated token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#service-accounts). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, [each request names its workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms) instead.
 
     If a workload serves more than one group, have it choose each request’s workspace from your eligibility results. A workload that changes workspaces can’t reach some resources from its old one, so check [which resources are scoped to a workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#api-keys-and-resource-scoping).
   </Step>
@@ -417,7 +423,7 @@ These steps set up workspaces on the Claude API, Claude Platform on AWS, and Cla
 
 ### Check that access is on
 
-Before you move eligible traffic, check your setup. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ask your account team how to check. On the other platforms, confirm the retention settings and send a test request:
+Before you move eligible traffic, check your setup. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, your Anthropic account team confirms that access is on. On the other platforms, confirm the retention settings and send a test request:
 
 <Steps>
   <Step title="Confirm the retention settings">
@@ -433,19 +439,19 @@ Before you move eligible traffic, check your setup. On Amazon Bedrock, Claude Mo
 
 If the error continues or that workspace has standard data retention, contact your account team.
 
-When access is on, move eligible traffic to the workspace for eligible end customers. Don’t tell end customers that ZDR applies until access is on and you’ve recorded that they’re eligible, marked them, and moved their traffic.
+When access is on, [mark eligible end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) and then move their traffic to the workspace with ZDR. Don’t tell end customers that ZDR applies until access is on and you’ve recorded that they’re eligible, marked them, and moved their traffic.
 
 ## Mark each eligible end customer
 
-To offer ZDR to an end customer, mark them as eligible on their user profile. A mark covers only the end customer you checked, so don’t reuse a user profile. A mark doesn’t move traffic, so you still need [separate workspaces](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+To offer ZDR to an end customer, mark them as eligible on their user profile. A mark covers only the end customer you checked, so don’t reuse their user profile for anyone else.
 
-By marking end customers, you tell Anthropic that you established their eligibility as your terms require. If your terms require records, you also tell Anthropic that you hold them, and Anthropic might audit them. Before you [remove a mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark), stop sending that end customer’s requests with ZDR.
+By marking end customers, you tell Anthropic that you established their eligibility as your terms require. If your terms require records, you also tell Anthropic that you hold them, and Anthropic might audit them.
 
 [Update the user profile](https://platform.claude.com/docs/en/api/beta/user_profiles/update) with `POST /v1/user_profiles/{id}`. In `policy_attestations`, set `efs_edc_20261119` to `{"type": "list", "eligibility_list_id": "elst_..."}`, with the ID of the version you matched against. Other keys in `policy_attestations` stay as they are.
 
 For an end customer who meets criteria that Anthropic approved in writing, set `efs_edc_20261119` to `{"type": "policy"}` instead.
 
-Use your own user profile ID in place of the one in the sample. If you send the `list` value, also use your own version ID. In the `anthropic-beta` header, send the `platform-efs-attestation-2026-11-05` beta and no beta whose name starts with `user-profiles-`. In the SDK and the CLI, call the beta method and pass the beta yourself:
+In the sample, replace both IDs with your own. In the `anthropic-beta` header, send the `platform-efs-attestation-2026-11-05` beta and no beta whose name starts with `user-profiles-`. In the SDK and the CLI, call the beta method and pass the beta yourself:
 
 <CodeGroup>
   ```bash cURL
@@ -634,27 +640,31 @@ Use your own user profile ID in place of the one in the sample. If you send the 
   ```
 </CodeGroup>
 
-The response shows the mark in `policy_attestations`. To read it later, retrieve the user profile with the same beta header. If the update fails, check the status:
+The response shows the mark in `policy_attestations`. To read it later, retrieve the user profile with the same beta header.
+
+Then, [send the user profile’s ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#attribute-each-request) on each request for this end customer.
+
+If the update fails, check the status:
 
 | Status | What it means |
 | ----- | ----- |
-| `400` | The beta header is missing, the ID isn’t a published version or is a [retired one](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version), or your organization doesn’t have access to the list. Or, you sent the `policy` value, but your organization has to name a list version. A test organization also gets a `400`. |
-| `403` | The credential lacks the role, or your organization can’t mark end customers. For the second case, check the same things as for a [404 error on the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
+| `400` | The beta header is missing. |
+| `400` | The `elst_` ID isn’t a published version, or it’s a [retired version](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version). |
+| `400` | Your organization doesn’t have access to the list. |
+| `400` | You sent the `policy` value, but your organization has to name a list version. |
+| `403` | The credential lacks the [role it needs](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs). |
+| `403` | Your organization can’t mark end customers. Check the same things as for a [404 error on the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
 | `503` | Anthropic couldn’t check your access. Try again. |
-
-Then, [send the user profile’s ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#attribute-each-request) on each request for this end customer.
 
 ## Rules and special cases
 
 ### If you don’t have Legacy ZDR
 
-To see whether you have Legacy ZDR, check a new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page. Without Legacy ZDR, your workspaces have standard data retention, which accepting the terms doesn’t change. Contact your account team to get ZDR and then return to the **Turn on 30-day retention** step in [Separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+To see whether you have Legacy ZDR, check a new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page. Without Legacy ZDR, your workspaces have standard data retention, which accepting the terms alone doesn’t change. Ask your account team about getting Legacy ZDR before you separate traffic.
 
-### If your end users can’t prompt the model
+### If your end users can’t direct or prompt the model
 
-End users are the people outside your company who use your product or service. If your end users can’t prompt the model, ask your account team how this check applies to you and how to separate that traffic.
-
-To classify each offering in your product by what end users can ask for and get back, see [Promptable and non-promptable offerings](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings#classify-an-offering).
+End users are the people outside your company who use your product or service. If they can’t direct or prompt the model, [classify each offering](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings#classify-an-offering) in your product. If your account team confirms that you have only non-promptable offerings, you don’t need the Platform Zero Data Retention terms for those offerings. Also, ask your account team how this check applies, how to separate traffic, and how many user profiles you need.
 
 ### When there’s a new version
 
@@ -662,7 +672,13 @@ Anthropic can add companies to the list and remove them, and each change is a ne
 
 Anthropic can also retire a version. If you send a retired version’s ID to mark an end customer, the request returns a `400` error. Match the end customer against the newest version and mark them with that version’s ID.
 
-A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible unless Anthropic tells you otherwise. This holds even if they come off the list. If the end customer should no longer have ZDR, [remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list, unless Anthropic tells you otherwise.
+
+To end ZDR for an end customer, stop sending their requests with ZDR. [Remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark) only if they don’t also [have Enterprise Frontier Safeguards through you](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules#customers-with-zdr).
+
+### If you replace a user profile
+
+An end customer’s user profile shouldn’t change. If you need to change it, don’t change it more than once in any 30-day period. [Mark the new user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) before you send its ID.
 
 ### If you need to remove a mark
 

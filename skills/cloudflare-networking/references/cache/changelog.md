@@ -19,6 +19,27 @@ image: https://developers.cloudflare.com/cache/changelog/og.png?v=940a05bcf760e7
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cache.xml)
 
+## 2026-12-16
+
+
+**Cache Reserve storage price increase in 2027**
+
+Cloudflare is raising the price of standalone [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/) storage from **$0.015 to $0.0185 per GB-month**. Cache Reserve uses R2 to store cached files. The increase reflects higher hardware costs and matches the [price change for R2 Standard storage](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/).
+
+The timing depends on your subscription:
+
+| Subscription | When the price changes |
+| --- | --- |
+| Existing pay-as-you-go | If you subscribed before January 1, 2027, the new rate starts **March 15, 2027**. |
+| New pay-as-you-go | If you subscribe or resubscribe on or after **January 1, 2027**, you pay the new rate from the start. |
+| Contract | Your current contract rates apply until renewal. |
+
+At the new rate, storing 100 GB for 30 days costs **$1.85 instead of $1.50**, an increase of $0.35. If you store no data, your storage charge stays at $0.
+
+Prices stay at $0.36 per million reads and $4.50 per million writes. This change does not affect [Smart Shield Advanced](https://developers.cloudflare.com/smart-shield/configuration/cache-reserve/).
+
+No action is required. You can [check your usage in the dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/:zone/caching/cache-reserve) or refer to [Cache Reserve pricing](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/#pricing).
+
 ## 2026-11-24
 
 

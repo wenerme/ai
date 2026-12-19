@@ -157,7 +157,7 @@ dotnet add package OpenAI
 ```
 
 
-An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) would look like this:
+An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) would look like this:
 
 Test a basic API request
 
@@ -193,7 +193,7 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.2.0</version>
+  <version>5.10.0</version>
 </dependency>
 ```
 
@@ -201,7 +201,7 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 
 If you're upgrading from v4, see [Migrate to OpenAI SDK v5 for Java](https://developers.openai.com/api/docs/guides/java-sdk-migration.md).
 
-An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) looks like this:
+An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) looks like this:
 
 Test a basic API request
 
@@ -246,7 +246,7 @@ Go
 
     
 
-Use the Go SDK to make your first request to the [Responses API](https://developers.openai.com/api/reference/resources/responses):
+Use the Go SDK to make your first request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create):
 
 Test a basic API request
 

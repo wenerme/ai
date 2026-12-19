@@ -39,7 +39,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Search for 'Gemini API' on Google.",
     tools=[{"type": "computer_use", "environment": "browser"}]
 )
@@ -55,7 +55,7 @@ import { GoogleGenAI } from '@google/genai';
 const ai = new GoogleGenAI();
 
 const interaction = await ai.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: "Search for 'Gemini API' on Google.",
   tools: [{ type: "computer_use", environment: "browser" }]
 });
@@ -79,7 +79,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(InteractionsInput.of("Search for 'Gemini API' on Google."))
         .tools(
             Arrays.asList(
@@ -116,7 +116,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Search for 'Gemini API' on Google."),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.ComputerUse{
@@ -146,7 +146,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Search for 'Gemini API' on Google."),
     Tools = new List<Tool>
     {
@@ -274,7 +274,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model='gemini-4-hydrogen',
+    model='gemini-helium',
     input="Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
     tools=[
         {
@@ -298,7 +298,7 @@ import { GoogleGenAI } from '@google/genai';
 const ai = new GoogleGenAI();
 
 const interaction = await ai.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
   tools: [
     {
@@ -328,7 +328,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(
             InteractionsInput.of(
                 "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"))
@@ -370,7 +370,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.ComputerUse{
@@ -401,7 +401,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
     Tools = new List<Tool>
@@ -427,7 +427,7 @@ curl -X POST \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Find me a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th. Start by navigating directly to flights.google.com",
     "tools": [
       {
@@ -1071,7 +1071,7 @@ try:
 
     # First interaction
     interaction = client.interactions.create(
-        model='gemini-4-hydrogen',
+        model='gemini-helium',
         input=[
             {"type": "text", "text": USER_PROMPT},
             {"type": "image", "data": base64.b64encode(initial_screenshot).decode("utf-8"), "mime_type": "image/png"}
@@ -1108,7 +1108,7 @@ try:
 
         # Continue conversation with function responses
         interaction = client.interactions.create(
-            model='gemini-4-hydrogen',
+            model='gemini-helium',
             previous_interaction_id=interaction.id,
             input=function_responses,
             tools=[{
@@ -1162,7 +1162,7 @@ try {
 
     // First interaction
     let interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: [
             { type: 'text', text: USER_PROMPT },
             { type: 'image', data: initialScreenshotBase64, mime_type: 'image/png' }
@@ -1203,7 +1203,7 @@ try {
 
         // Continue conversation with function responses
         interaction = await ai.interactions.create({
-            model: 'gemini-4-hydrogen',
+            model: 'gemini-helium',
             previous_interaction_id: interaction.id,
             input: functionResponses,
             tools: [{
@@ -1263,7 +1263,7 @@ ComputerUse computerUseTool =
 
 CreateModelInteraction initialParams =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(
             InteractionsInput.ofContent(
                 Arrays.asList(
@@ -1308,7 +1308,7 @@ for (int i = 0; i < turnLimit; i++) {
 
   CreateModelInteraction nextParams =
       CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
+          .model("gemini-helium")
           .previousInteractionId(interaction.id().get())
           .input(InteractionsInput.ofStep(functionResponses))
           .tools(Arrays.asList(computerUseTool))
@@ -1362,7 +1362,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.TextContent{Text: userPrompt}),
                 interactions.NewContent(interactions.ImageContent{
@@ -1411,7 +1411,7 @@ func main() {
 
         nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                Model:                 interactions.Model("gemini-4-hydrogen"),
+                Model:                 interactions.Model("gemini-helium"),
                 PreviousInteractionID: interaction.ID,
                 Input:                 interactions.NewInteractionsInput(functionResponses),
                 Tools:                 []interactions.Tool{computerUseTool},
@@ -1453,7 +1453,7 @@ var computerUseTool = Tool.CreateComputerUse(new ComputerUse
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = userPrompt }),
@@ -1485,7 +1485,7 @@ for (var i = 0; i < turnLimit; i++)
 
     var nextResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
     {
-        Model = "gemini-4-hydrogen",
+        Model = "gemini-helium",
         PreviousInteractionId = interaction.Id,
         Input = InteractionsInput.CreateArrayOfStep(functionResponses),
         Tools = new List<Tool> { computerUseTool },
@@ -1597,7 +1597,7 @@ yield_to_user_tool = {
 }
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Click the submit button. If you need a second factor authentication code, ask me.",
     tools=[
         {
@@ -1620,7 +1620,7 @@ import { GoogleGenAI } from '@google/genai';
 const ai = new GoogleGenAI();
 
 const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Click the submit button. If you need a second factor authentication code, ask me.",
     tools: [
         {
@@ -1687,7 +1687,7 @@ Function yieldToUserTool =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(
             InteractionsInput.of(
                 "Click the submit button. If you need a second factor authentication code, ask me."))
@@ -1742,7 +1742,7 @@ func main() {
 
     _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Click the submit button. If you need a second factor authentication code, ask me."),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.ComputerUse{
@@ -1791,7 +1791,7 @@ var yieldToUserTool = new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Click the submit button. If you need a second factor authentication code, ask me."),
     Tools = new List<Tool>
@@ -1846,7 +1846,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Clean up the local folder by archiving old logs.",
     tools=[
         {
@@ -1868,7 +1868,7 @@ import { GoogleGenAI } from '@google/genai';
 const ai = new GoogleGenAI();
 
 const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Clean up the local folder by archiving old logs.",
     tools: [
         {
@@ -1899,7 +1899,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(InteractionsInput.of("Clean up the local folder by archiving old logs."))
         .tools(
             Arrays.asList(
@@ -1937,7 +1937,7 @@ func main() {
 
     _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Clean up the local folder by archiving old logs."),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.ComputerUse{
@@ -1967,7 +1967,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Clean up the local folder by archiving old logs."),
     Tools = new List<Tool>
     {
@@ -2003,7 +2003,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Search for flight deals and summarize top results.",
     tools=[
         {
@@ -2023,7 +2023,7 @@ import { GoogleGenAI } from '@google/genai';
 const ai = new GoogleGenAI();
 
 const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Search for flight deals and summarize top results.",
     tools: [
         {
@@ -2051,7 +2051,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(InteractionsInput.of("Search for flight deals and summarize top results."))
         .tools(
             Arrays.asList(
@@ -2088,7 +2088,7 @@ func main() {
 
     _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Search for flight deals and summarize top results."),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.ComputerUse{
@@ -2116,7 +2116,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Search for flight deals and summarize top results."),
     Tools = new List<Tool>
     {
@@ -2135,7 +2135,7 @@ cURL
 curl "https://generativelanguage.googleapis.com/v1/interactions?key=${GEMINI_API_KEY}" \
 -H 'Content-Type: application/json' \
 -d '{
-  "model": "gemini-4-hydrogen",
+  "model": "gemini-helium",
   "input": "Search for flight deals and summarize top results.",
   "tools": [
     {
@@ -2326,7 +2326,7 @@ Python
             """
 
             interaction = client.interactions.create(
-                model="gemini-4-hydrogen",
+                model="gemini-helium",
                 system_instruction=system_instruction,
                 input="Prepare a draft but do not send.",
                 tools=[{
@@ -2432,7 +2432,7 @@ JavaScript
             `;
 
             const interaction = await ai.interactions.create({
-                model: "gemini-4-hydrogen",
+                model: "gemini-helium",
                 system_instruction: systemInstruction,
                 input: "Prepare a draft but do not send.",
                 tools: [{
@@ -2467,7 +2467,7 @@ String systemInstruction =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .systemInstruction(systemInstruction)
         .input(InteractionsInput.of("Prepare a draft but do not send."))
         .tools(
@@ -2510,7 +2510,7 @@ func main() {
 
     _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:             interactions.Model("gemini-4-hydrogen"),
+            Model:             interactions.Model("gemini-helium"),
             SystemInstruction: genai.Ptr(systemInstruction),
             Input:             interactions.NewInteractionsInput("Prepare a draft but do not send."),
             Tools: []interactions.Tool{
@@ -2551,7 +2551,7 @@ var systemInstruction = """
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     SystemInstruction = systemInstruction,
     Input = InteractionsInput.CreateStr("Prepare a draft but do not send."),
     Tools = new List<Tool>
@@ -2593,10 +2593,10 @@ var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 
 You can use Computer Use with the following models:
 
-* [**Gemini 4 Carbon**](/docs/models/gemini-4-carbon) (`gemini-4-carbon`): Our most capable reasoning model, supporting computer use for complex reasoning and agentic UI workflows.
-* [**Gemini 4 Neon**](/docs/models/gemini-4-neon) (`gemini-4-neon`): Brings frontier-level intelligence with fast end-to-end task completion, supporting computer use across complex software engineering, knowledge work, and science workflows.
+* [**Gemini Carbon**](/docs/models/gemini-4-carbon) (`gemini-4-carbon`): Our most capable reasoning model, supporting computer use for complex reasoning and agentic UI workflows.
+* [**Gemini Neon**](/docs/models/gemini-4-neon) (`gemini-4-neon`): Brings frontier-level intelligence with fast end-to-end task completion, supporting computer use across complex software engineering, knowledge work, and science workflows.
 * [**Gemini Helium**](/docs/models/gemini-helium) (`gemini-helium`): Best-in-class intelligence with speed and efficiency for high-volume computer use, parallel subagents, and complex everyday tasks.
-* [**Gemini 4 Hydrogen**](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`): Brings cutting-edge intelligence with speed and efficiency for everyday coding, computer use, and agentic UI workflows.
+* [**Gemini Hydrogen**](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`): Brings cutting-edge intelligence with speed and efficiency for everyday coding, computer use, and agentic UI workflows.
 * [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash) (`gemini-3.8-flash`): Previous-generation Flash model supporting
   computer use, featuring UI interaction and reliable tool calling.
 * [**Gemini 3.5 Flash-Lite**](/docs/models/gemini-3.5-flash-lite) (`gemini-3.5-flash-lite`): A low-latency, cost-effective model supporting

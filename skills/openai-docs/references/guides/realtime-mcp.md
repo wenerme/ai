@@ -16,8 +16,8 @@ Use function tools when your application should execute the tool and return the 
 
 Add tools in **one of two places**:
 
-- At the **session level** with `session.tools` in [`session.update`](https://developers.openai.com/api/reference/resources/realtime), if you want the tool available for the full session.
-- At the **response level** with `response.tools` in [`response.create`](https://developers.openai.com/api/reference/resources/realtime), if you only need the tool for one turn.
+- At the **session level** with `session.tools` in [`session.update`](https://developers.openai.com/api/reference/resources/realtime/client-events#session.update), if you want the tool available for the full session.
+- At the **response level** with `response.tools` in [`response.create`](https://developers.openai.com/api/reference/resources/realtime/client-events#response.create), if you only need the tool for one turn.
 
 ## Configure a function tool
 
@@ -732,12 +732,12 @@ A typical flow looks like this:
 
 1. You send `session.update` or `response.create` with a `tools` entry whose `type` is `mcp`.
 1. The server begins importing tools and emits `mcp_list_tools.in_progress`.
-1. While listing is still in progress, the model can't call a tool that hasn't loaded yet. If you want to wait before starting a turn that depends on those tools, listen for [`mcp_list_tools.completed`](https://developers.openai.com/api/reference/resources/realtime). The [`conversation.item.done`](https://developers.openai.com/api/reference/resources/realtime) event whose `item.type` is `mcp_list_tools` shows which tool names were actually imported. If import fails, you will receive [`mcp_list_tools.failed`](https://developers.openai.com/api/reference/resources/realtime).
+1. While listing is still in progress, the model can't call a tool that hasn't loaded yet. If you want to wait before starting a turn that depends on those tools, listen for [`mcp_list_tools.completed`](https://developers.openai.com/api/reference/resources/realtime/server-events#mcp_list_tools.completed). The [`conversation.item.done`](https://developers.openai.com/api/reference/resources/realtime/server-events#conversation.item.done) event whose `item.type` is `mcp_list_tools` shows which tool names were actually imported. If import fails, you will receive [`mcp_list_tools.failed`](https://developers.openai.com/api/reference/resources/realtime/server-events#mcp_list_tools.failed).
 1. The user speaks or sends text, and a response is created, either by your client or automatically by the session configuration.
 1. If the model chooses an MCP tool, you will see `response.mcp_call_arguments.delta` and `response.mcp_call_arguments.done`.
 1. **If approval is required**, the server adds a conversation item whose `item.type` is `mcp_approval_request`. Your client must answer it with an `mcp_approval_response` item.
-1. Once the tool runs, you will see `response.mcp_call.in_progress`. On success, you will later receive a [`response.output_item.done`](https://developers.openai.com/api/reference/resources/realtime) event whose `item.type` is `mcp_call`; on failure, you will receive [`response.mcp_call.failed`](https://developers.openai.com/api/reference/resources/realtime).
-1. `response.done` for a response can arrive before its MCP calls finish. After the response is done and all of its MCP calls have finished, send another [`response.create`](https://developers.openai.com/api/reference/resources/realtime) event to let the model use the results and proceed with the conversation. Repeat this step if the model makes additional MCP calls. The Realtime API doesn't create these follow-up responses automatically.
+1. Once the tool runs, you will see `response.mcp_call.in_progress`. On success, you will later receive a [`response.output_item.done`](https://developers.openai.com/api/reference/resources/realtime/server-events#response.output_item.done) event whose `item.type` is `mcp_call`; on failure, you will receive [`response.mcp_call.failed`](https://developers.openai.com/api/reference/resources/realtime/server-events#response.mcp_call.failed).
+1. `response.done` for a response can arrive before its MCP calls finish. After the response is done and all of its MCP calls have finished, send another [`response.create`](https://developers.openai.com/api/reference/resources/realtime/client-events#response.create) event to let the model use the results and proceed with the conversation. Repeat this step if the model makes additional MCP calls. The Realtime API doesn't create these follow-up responses automatically.
 
 This event handler logs the main MCP lifecycle events; it doesn't manage follow-up responses:
 
@@ -1215,8 +1215,8 @@ raise "Connection closed before the MCP tool result arrived" unless complete
 
 ## Common failures
 
-- [`mcp_list_tools.failed`](https://developers.openai.com/api/reference/resources/realtime): the Realtime API couldn't import tools from the remote server or connector. Check `server_url` or `connector_id`, authentication, server connectivity, and any `allowed_tools` names you specified.
-- [`response.mcp_call.failed`](https://developers.openai.com/api/reference/resources/realtime): the model selected a tool, but the tool call didn't complete. Inspect the event payload and the later `mcp_call` item for MCP protocol, execution, or transport errors.
+- [`mcp_list_tools.failed`](https://developers.openai.com/api/reference/resources/realtime/server-events#mcp_list_tools.failed): the Realtime API couldn't import tools from the remote server or connector. Check `server_url` or `connector_id`, authentication, server connectivity, and any `allowed_tools` names you specified.
+- [`response.mcp_call.failed`](https://developers.openai.com/api/reference/resources/realtime/server-events#response.mcp_call.failed): the model selected a tool, but the tool call didn't complete. Inspect the event payload and the later `mcp_call` item for MCP protocol, execution, or transport errors.
 - `mcp_approval_request` with no matching `mcp_approval_response`: the tool call can't continue until your client explicitly approves or rejects it.
 - A turn starts while `mcp_list_tools.in_progress` is still active: only tools that have already finished loading are eligible for that turn.
 - A response uses `tool_choice: "required"` but no tools are currently available: the model has nothing eligible to call. Wait for `mcp_list_tools.completed`, confirm that at least one tool was imported, or use a different `tool_choice` for turns that don't require a tool.
@@ -1224,7 +1224,7 @@ raise "Connection closed before the MCP tool result arrived" unless complete
 
 ## Approve or reject MCP tool calls
 
-If a tool requires approval, the Realtime API inserts an `mcp_approval_request` item into the conversation. **To continue**, send a new [`conversation.item.create`](https://developers.openai.com/api/reference/resources/realtime) event whose `item.type` is `mcp_approval_response`.
+If a tool requires approval, the Realtime API inserts an `mcp_approval_request` item into the conversation. **To continue**, send a new [`conversation.item.create`](https://developers.openai.com/api/reference/resources/realtime/client-events#conversation.item.create) event whose `item.type` is `mcp_approval_response`.
 
 Approve an MCP request
 

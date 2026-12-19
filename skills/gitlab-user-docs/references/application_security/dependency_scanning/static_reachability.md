@@ -95,8 +95,10 @@ Yes
 Not Found
 : Static reachability analysis ran successfully but did not detect usage of the vulnerable package.
 
-Not Available
-: Static reachability analysis was not executed, so no reachability data exists.
+Unknown
+: Static reachability analysis could not determine whether the package is reachable.
+  For example, the analysis is not turned on or did not run, the language is not supported,
+  or the analysis failed.
 
 To find the reachability value for a vulnerable dependency:
 

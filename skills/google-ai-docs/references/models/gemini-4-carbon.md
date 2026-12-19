@@ -4,15 +4,15 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Gemini 4 Carbon
+# Gemini Carbon
 
-Gemini 4 Carbon (`gemini-4-carbon`) is our most capable reasoning model, built for complex software engineering, mathematical and scientific problem solving, high factual accuracy, autonomous multi-step agents, and long decode up to 1M tokens.
+Gemini Carbon (`gemini-4-carbon`) is our most capable reasoning model, built for complex software engineering, mathematical and scientific problem solving, high factual accuracy, autonomous multi-step agents, and long decode up to 1M tokens.
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon)
 
 > **Info:**
 >
-> Use your coding agent to migrate to Gemini 4 Carbon:
+>  Use your coding agent to migrate to Gemini Carbon:
 >
 > ```prompt
 > Migrate this project to gemini-4-carbon using https://aistudio.google.com/docs/models/gemini-4-carbon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
@@ -20,7 +20,7 @@ Gemini 4 Carbon (`gemini-4-carbon`) is our most capable reasoning model, built f
 
 ## Documentation {#documentation}
 
-Visit the [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) page
+Visit the [What's new in Gemini Carbon](/docs/whats-new-gemini-4-carbon) page
 for full coverage of features, API changes, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Carbon against Neon, Hydrogen, and Flash-Lite.
 
 ## gemini-4-carbon {#gemini-4-carbon}
@@ -236,7 +236,7 @@ See [Pricing](/docs/models/gemini-4-carbon#pricing) below.
 
 > **Note:**
 >
-> Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Gemini Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
 Standard
 

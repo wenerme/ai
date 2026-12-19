@@ -161,7 +161,7 @@ The model returns the transcript and the detected languages as JSON:
 }
 ```
 
-When the model can't make a reliable language prediction, it returns `"languages": []`. See the [Audio API reference](https://developers.openai.com/api/reference/resources/audio) for the complete request and response fields.
+When the model can't make a reliable language prediction, it returns `"languages": []`. See the [Audio API reference](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) for the complete request and response fields.
 
 ## Add transcription context
 
@@ -574,7 +574,7 @@ For `whisper-1`, consult the [Whisper language list](https://github.com/openai/w
 
 ## Timestamps
 
-Existing integrations can use the deprecated `whisper-1` model for word or segment timestamps until February 26, 2027. The [`timestamp_granularities[]` parameter](/api/docs/api-reference/audio/createTranscription#audio-createtranscription-timestamp_granularities) returns structured timestamp data for captioning and video editing.
+Existing integrations can use the deprecated `whisper-1` model for word or segment timestamps until February 26, 2027. The [`timestamp_granularities[]` parameter](/api/reference/resources/audio/subresources/transcriptions/methods/create#%28resource%29%20audio.transcriptions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20timestamp_granularities%20%3E%20%28schema%29) returns structured timestamp data for captioning and video editing.
 
 Timestamp options
 
@@ -1059,7 +1059,7 @@ _OpenAI makes no guarantees about the usability or security of third-party tools
 
 ## Prompting
 
-Use a [prompt](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create#audio/createTranscription-prompt) to improve recognition of names, acronyms, formatting, or recording-specific vocabulary. With `gpt-transcribe`, combine the prompt with the `keywords` and `languages` shown in [Add transcription context](#add-transcription-context).
+Use a [prompt](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create#%28resource%29%20audio.transcriptions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20prompt%20%3E%20%28schema%29) to improve recognition of names, acronyms, formatting, or recording-specific vocabulary. With `gpt-transcribe`, combine the prompt with the `keywords` and `languages` shown in [Add transcription context](#add-transcription-context).
 
 Existing `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` integrations also support prompting. `gpt-4o-transcribe-diarize` doesn't support prompts.
 
@@ -1082,7 +1082,7 @@ File transcription can stream partial text while the model processes a completed
 
 ### Streaming the transcription of a completed audio recording
 
-Set `stream=true` with `gpt-transcribe`. The Transcriptions API returns [transcript events](https://developers.openai.com/api/reference/resources/audio) as the model transcribes each part of the recording.
+Set `stream=true` with `gpt-transcribe`. The Transcriptions API returns [transcript events](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/streaming-events) as the model transcribes each part of the recording.
 
 Stream transcriptions
 

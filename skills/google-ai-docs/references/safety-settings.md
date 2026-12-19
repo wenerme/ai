@@ -36,7 +36,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Some potentially unsafe prompt.",
     safety_settings=[
         {
@@ -58,7 +58,7 @@ const ai = new GoogleGenAI({});
 
 async function main() {
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Some potentially unsafe prompt.",
     safety_settings: [
       {
@@ -97,7 +97,7 @@ SafetySetting hateSpeechSafety =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Some potentially unsafe prompt."))
         .safetySettings(List.of(hateSpeechSafety))
         .build();
@@ -132,7 +132,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Some potentially unsafe prompt."),
             SafetySettings: []interactions.SafetySetting{
                 {
@@ -164,7 +164,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Some potentially unsafe prompt."),
     SafetySettings = new List<SafetySetting>
     {
@@ -187,7 +187,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H 'Content-Type: application/json' \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Some potentially unsafe prompt.",
     "safety_settings": [
       {"type": "hate_speech", "threshold": "block_low_and_above"}

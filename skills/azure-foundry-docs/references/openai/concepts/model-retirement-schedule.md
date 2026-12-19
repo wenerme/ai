@@ -22,12 +22,12 @@ This section lists the retirement lifecycle for Foundry Models sold by Azure.
 | --- | --- | --- | --- | --- |
 | codex-mini | 2025-05-16 | Deprecated | 2026-11-17 | — |
 | gpt-4.1 | 2025-04-14 | Deprecated | 2027-04-14 | — |
-| gpt-4.1-mini | 2025-04-14 | Deprecated | 2027-04-14^3^ | — |
+| gpt-4.1-mini | 2025-04-14 | Deprecated | 2027-04-14^3^ | Global and Data Zone: gpt-6-luna (2026-09-22)Regional: gpt-5-mini (2025-08-07) |
 | gpt-4.1-nano | 2025-04-14 | Deprecated | 2027-04-14 | — |
 | gpt-4o | 2024-05-13 | Deprecated | 2027-01-14^2^ | gpt-5.1 (2025-11-13) |
-| gpt-4o | 2024-08-06 | Deprecated | 2027-04-14^3^ | gpt-5.1 |
-| gpt-4o | 2024-11-20 | Legacy | 2027-04-14^3^ | gpt-5.1 |
-| gpt-4o-mini | 2024-07-18 | Deprecated | 2027-04-14^3^ | — |
+| gpt-4o | 2024-08-06 | Deprecated | 2027-04-14^3^ | Global and Data Zone: gpt-6-luna (2026-09-22)Regional: gpt-5.1 (2025-11-13) |
+| gpt-4o | 2024-11-20 | Legacy | 2027-04-14^3^ | Global and Data Zone: gpt-6-luna (2026-09-22)Regional: gpt-5.1 (2025-11-13) |
+| gpt-4o-mini | 2024-07-18 | Deprecated | 2027-04-14^3^ | Global and Data Zone: gpt-6-luna (2026-09-22)Regional: gpt-5-mini (2025-08-07) |
 | gpt-4o-mini-transcribe | 2025-03-20 | GA | 2027-01-20 | gpt-live-transcribe, gpt-transcribe, Azure Transcribe^5^, Azure LLM Speech^5^, MAI-Transcribe-2.5^5^ |
 | gpt-4o-mini-transcribe | 2025-12-15 | GA | 2027-06-15 | gpt-transcribe, gpt-live-transcribe, Azure Transcribe^5^, Azure LLM Speech^5^, MAI-Transcribe-2.5^5^ |
 | gpt-4o-mini-tts | 2025-03-20 | Preview | 2027-01-20 | Azure Text to speech^6^, Azure Speech DragonHD^7^, Azure Speech DragonHDOmni^7^, MAI-Voice-2.1^8^, MAI-Voice-2.1-Flash^8^ |
@@ -69,11 +69,13 @@ This section lists the retirement lifecycle for Foundry Models sold by Azure.
 | gpt-chat-latest | 2026-08-06 | Preview | 2027-01-12 | — |
 | gpt-chat-latest | 2026-10-07 | Preview | 2027-02-02 | — |
 | gpt-image-1 | 2025-04-15 | Preview | 2026-10-28 | — |
-| gpt-image-1-mini | 2025-10-06 | GA | 2027-03-01 | — |
-| gpt-image-1.5 | 2025-12-16 | GA | 2027-03-01 | — |
-| gpt-image-2 | 2026-04-21 | GA | 2027-03-01 | — |
+| gpt-image-1-mini | 2025-10-06 | GA | 2027-03-01 | gpt-image-2.6-flare |
+| gpt-image-1.5 | 2025-12-16 | GA | 2027-03-01 | gpt-image-2.6-flare |
+| gpt-image-2 | 2026-04-21 | GA | 2027-03-01 | gpt-image-2.6-flare or gpt-image-2.6-sunburst |
 | gpt-image-2.5-flare | 2026-09-09 | GA | 2027-09-09 | — |
 | gpt-image-2.5-sunburst | 2026-09-09 | GA | 2027-09-09 | — |
+| gpt-image-2.6-flare | 2026-11-04 | GA | 2027-11-04 | — |
+| gpt-image-2.6-sunburst | 2026-11-04 | GA | 2027-11-04 | — |
 | gpt-live-transcribe | 2026-07-28 | GA | 2028-02-01 | — |
 | gpt-realtime | 2025-08-28 | GA | 2027-03-02 | gpt-realtime-2.1 |
 | gpt-realtime-2 | 2026-05-06 | Preview | 2027-01-20 | gpt-realtime-2.1 |
@@ -101,7 +103,9 @@ This section lists the retirement lifecycle for Foundry Models sold by Azure.
 
 Global Standard and Data Zone Standard deployments of gpt-4o version 2024-05-13 automatically upgrade to gpt-5.1 version 2025-11-13 at retirement. Provisioned deployments aren't automatically upgraded; create replacement deployments and move your traffic before retirement.
 
-^3^ April 14, 2027 applies to all active customer-facing base-model inference offers in all applicable regions in Azure public cloud for gpt-4o versions 2024-08-06 and 2024-11-20, gpt-4o-mini version 2024-07-18, and gpt-4.1-mini version 2025-04-14. Already-retired Regional Standard deployments remain retired. For fine-tuning training and deployment retirement dates, see the separate schedules below.
+^3^ The April 14, 2027 retirement covers all active customer-facing base-model inference offers for these four versions in all applicable Azure public cloud regions. Already-retired Regional Standard deployments remain retired. For fine-tuning training and deployment retirement dates, see the separate schedules below.
+
+If you selected **Auto-update to default**, Azure automatically upgrades your deployment when the listed replacement becomes the default for your deployment type. For provisioned deployments, migrate to the listed replacement manually before retirement.
 
 ^4^ The listed replacement applies where gpt-5.6-sol or gpt-5.6-terra is available for your deployment type and region. These models aren't offered for Batch or Regional Standard deployments, and gpt-5.6-sol has limited Global Provisioned coverage. If the listed replacement isn't available, consider these starting points. They aren't tested equivalents, so evaluate them with your workload before you migrate:
 

@@ -4,9 +4,9 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Verify bot identity by matching request IP addresses against published bot IP lists.
-title: IP validation
-image: https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/og.png?v=3884a178c8fecf99
+description: Verify bot identity by matching request IP addresses against a published IP list.
+title: IP list validation
+image: https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/og.png?v=54b98e4f56c2a6cb
 ---
 
 [Skip to content](#main-content)
@@ -15,54 +15,25 @@ image: https://developers.cloudflare.com/bots/reference/bot-verification/ip-vali
 > Fetch the complete documentation index at: https://developers.cloudflare.com/bots/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# IP validation
+# IP list validation
 
-The IP validation method aims to identify all of the IP addresses that a bot may use to send requests. IP validation is only used as a verification method for [verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/).
+IP list validation identifies a bot by the IP addresses it sends requests from, together with its user agent. It is only used to verify [verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/).
 
-Cloudflare can achieve this in two ways:
+You host a public list of the IP addresses or ranges your bot uses (for example, [Googlebot's list ↗︎](https://developers.google.com/static/search/apis/ipranges/googlebot.json)).
 
-- **Using IP list provided by the bot owner**: The bot owner can host a public list of IP ranges (for example, [Googlebot's list ↗︎](https://developers.google.com/static/search/apis/ipranges/googlebot.json)). Cloudflare fetches and uses this list directly for validation.
-- **Using Domain-based reverse DNS**: The bot owner can provide a domain (or set of domains) that their bot requests originate from. Cloudflare collects the IP addresses observed in the requests with the bot's user agent, and performs reverse DNS lookups. If the reverse DNS of an IP resolves to one of the provided domains, Cloudflare considers it valid and stores it.
+If your IP addresses have reverse DNS records under your own domain, you can use [reverse DNS validation](https://developers.cloudflare.com/bots/reference/bot-verification/reverse-dns-validation/) instead.
 
-## Public IP List
+## Requirements
 
-To verify a bot using a public IP list, you need to provide:
+To verify a bot using an IP list, provide the URL of a public list of the IP addresses or CIDR ranges your bot uses, in plain-text, `JSON`, or `CSV` format. Also provide the user agents your bot sends and user-agent patterns that match them. The user-agent patterns you provide must be distinct.
 
-- A fixed and limited set of IP addresses, which can be verified via publicly accessible plain-text, `JSON`, or `CSV`.
-- IP addresses used solely by the bot owner.
-- A user-agent match pattern.
+Your IP list URL must:
 
-## Reverse DNS
-
-To verify a bot using reverse DNS, you need to provide:
-
-- A list of domain suffixes to validate DNS records.
-- IP addresses should have PTR records set correctly.
-- A user-agent match pattern.
-
-## Generic user-agents
-
-User-agent patterns that match generic user-agents will be rejected by the Verified Bots API. When you add a user-agent pattern that is considered very common to the Verified Bot form, you may encounter an error message that will prompt you to correct the user-agent before you can submit again.
-
-Generic user-agents include:
-
-- `Dart`
-- `Go-http-client`
-- `GuzzleHttp`
-- `Google Chrome`
-- `Mozilla Firefox`
-- `Safari`
-- `Nessus`
-- `Websocket++`
-- `cloudflare-go`
-- `fasthttp`
-- `got`
-- `nginx-ssl early hints`
-- `node`
-- `node-fetch`
-- `okhttp`
-- `python-requests`
-- `uTorrent`
+- Be hosted on a domain you own. Shared hosting domains where anyone can create a site do not count.
+- Use HTTPS with a valid, publicly trusted certificate.
+- Be reachable without a login, challenge, CAPTCHA, or WAF, geographic, or IP-based blocking. If the list is hosted on a Cloudflare zone, exclude its URL from challenges and [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/).
+- Contain at least one IP address or range, and only addresses used by this bot. Do not include example addresses or other text that looks like an IP address.
+- Stay available at a stable URL after approval. If the URL stops working, your bot may lose its verified status.
 
 Was this helpful?
 
@@ -73,5 +44,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/#page","headline":"IP validation","description":"Verify bot identity by matching request IP addresses against published bot IP lists.","url":"https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/","inLanguage":"en","image":"https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/og.png?v=3884a178c8fecf99","dateModified":"2026-04-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/#page","headline":"IP list validation","description":"Verify bot identity by matching request IP addresses against a published IP list.","url":"https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/","inLanguage":"en","image":"https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/og.png?v=54b98e4f56c2a6cb","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

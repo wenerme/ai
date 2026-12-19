@@ -4,15 +4,15 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Gemini 4 Hydrogen
+# Gemini Hydrogen
 
-Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.
+Gemini Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a unified 1M-token context window and long decode up to 1M tokens.
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen)
 
 > **Info:**
 >
-> Use your coding agent to migrate to Gemini 4 Hydrogen:
+>  Use your coding agent to migrate to Gemini Hydrogen:
 >
 > ```prompt
 > Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
@@ -20,7 +20,7 @@ Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to ever
 
 ## Documentation {#documentation}
 
-Visit the [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) page
+Visit the [What's new in Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen) page
 for full coverage of features, API changes from Gemini 3.8 Flash, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Hydrogen against Carbon, Neon, and Flash-Lite.
 
 ## gemini-4-hydrogen {#gemini-4-hydrogen}

@@ -27,27 +27,16 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 <Steps continued>
   <Step title="Install the CLI" stepNumber={3}>
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        For Linux environments, download the release binary directly.
-
-        ```bash
-        VERSION=2.21.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -65,7 +54,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
       </Tab>
     </Tabs>
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
   </Step>
 
   <Step title="Sign in" stepNumber={4}>
@@ -180,27 +169,16 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         If you chose API key earlier, install the CLI first:
 
         <Tabs noDeepLinks>
+          <Tab title="curl (macOS, Linux, WSL)">
+            ```bash
+            curl -fsSL https://platform.claude.com/install/ant.sh | sh
+            ```
+          </Tab>
+
           <Tab title="Homebrew (macOS)">
             ```bash
             brew install anthropics/tap/ant
             ```
-          </Tab>
-
-          <Tab title="curl (Linux/WSL)">
-            For Linux environments, download the release binary directly.
-
-            ```bash
-            VERSION=2.21.0
-            OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-            case $(uname -m) in
-              x86_64) ARCH=amd64 ;;
-              aarch64) ARCH=arm64 ;;
-            esac
-            curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-              | sudo tar -xz -C /usr/local/bin ant
-            ```
-
-            You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
           </Tab>
 
           <Tab title="go install">
@@ -218,7 +196,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
           </Tab>
         </Tabs>
 
-        On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+        On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
         Run `ant messages create` from your terminal:
 
@@ -517,7 +495,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.24.0")
+                implementation("com.anthropic:anthropic-java:3.25.0")
             }
 
             application {
@@ -543,7 +521,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.24.0</version>
+                  <version>3.25.0</version>
                 </dependency>
               </dependencies>
             </project>

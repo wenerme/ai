@@ -19,6 +19,24 @@ image: https://developers.cloudflare.com/tunnel/platform/changelog/og.png?v=124e
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/tunnel.xml)
 
+## 2026-12-18
+
+
+**Route a single hostname without its subdomains with Cloudflare Tunnel and Mesh**
+
+Hostname routes to a Cloudflare Tunnel or Mesh node now support two match types:
+
+- **Hostname and subdomains** (suffix): Covers the hostname and every subdomain. This is the default, and existing routes keep this behavior.
+- **Only this hostname** (exact): Covers the hostname only.
+
+Use an exact route to send one hostname to a different tunnel or Mesh node than its parent domain. For example, with a suffix route for `internal.local` to tunnel A and an exact route for `ssh.internal.local` to tunnel B, traffic for `ssh.internal.local` goes to tunnel B and traffic for `db.internal.local` goes to tunnel A.
+
+When more than one route covers a hostname, an exact route takes precedence, followed by the longest suffix route. To check which route handles a hostname, use **Test a route** on the **Routes** page, which now accepts hostnames.
+
+Set the match type in **Match** when you add or edit a route, or with the `match_type` field in the API.
+
+For more information, refer to [Add a hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#add-a-hostname-route).
+
 ## 2026-12-17
 
 

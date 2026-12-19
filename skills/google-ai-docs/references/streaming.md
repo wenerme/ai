@@ -16,7 +16,7 @@ from google import genai
 client = genai.Client()
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Count from 1 to 25.",
     stream=True,
 )
@@ -34,7 +34,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const stream = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Count from 1 to 25.",
     stream: true,
 });
@@ -67,7 +67,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Count from 1 to 25."))
         .stream(true)
         .build();
@@ -112,7 +112,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:  interactions.Model("gemini-4-hydrogen"),
+            Model:  interactions.Model("gemini-helium"),
             Input:  interactions.NewInteractionsInput("Explain quantum computing in simple terms."),
             Stream: genai.Ptr(true),
         }),
@@ -147,7 +147,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Count from 1 to 25."),
     Stream = true,
 });
@@ -173,7 +173,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   --no-buffer \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Count from 1 to 25.",
     "stream": true
   }'
@@ -181,7 +181,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}
@@ -210,7 +210,7 @@ event: step.stop
 data: {"index":1,"event_type":"step.stop"}
 
 event: interaction.completed
-data: {"interaction":{"id":"v1_...","status":"completed","usage":{"total_tokens":346,"total_input_tokens":11,"input_tokens_by_modality":[{"modality":"text","tokens":11}],"total_cached_tokens":0,"total_output_tokens":90,"total_tool_use_tokens":0,"total_thought_tokens":245},"created":"2026-05-12T18:44:51Z","updated":"2026-05-12T18:44:51Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
+data: {"interaction":{"id":"v1_...","status":"completed","usage":{"total_tokens":346,"total_input_tokens":11,"input_tokens_by_modality":[{"modality":"text","tokens":11}],"total_cached_tokens":0,"total_output_tokens":90,"total_tool_use_tokens":0,"total_thought_tokens":245},"created":"2026-05-12T18:44:51Z","updated":"2026-05-12T18:44:51Z","service_tier":"standard","object":"interaction","model":"gemini-helium"},"event_type":"interaction.completed"}
 
 event: done
 data: [DONE]
@@ -238,7 +238,7 @@ Sent when the interaction is first created. Contains the interaction ID, model, 
 
 ```none
 event: interaction.created
-data: {"interaction": {"id": "...", "model": "gemini-4-hydrogen", "status": "in_progress", "object": "interaction"}, "event_type": "interaction.created"}
+data: {"interaction": {"id": "...", "model": "gemini-helium", "status": "in_progress", "object": "interaction"}, "event_type": "interaction.created"}
 ```
 
 ### `interaction.status_update` {#event-interaction-status-update}
@@ -403,7 +403,7 @@ weather_tool = {
 
 # Turn 1: Request function call
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     tools=[weather_tool],
     input="What is the weather in Paris right now?",
     stream=True,
@@ -434,7 +434,7 @@ if func_call_id:
     }
 
     stream2 = client.interactions.create(
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         previous_interaction_id=first_interaction_id,
         input=[{
             "type": "function_result",
@@ -476,7 +476,7 @@ const weatherTool = {
 
 // Turn 1: Request function call
 const stream = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     tools: [
     {
       type: "function",
@@ -523,7 +523,7 @@ if (funcCallId && firstInteractionId && funcCallName) {
     };
 
     const stream2 = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         previous_interaction_id: firstInteractionId,
         input: [{
             type: "function_result",
@@ -597,7 +597,7 @@ Function weatherTool =
 // Turn 1: Request function call
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .tools(Arrays.asList(weatherTool))
         .input(InteractionsInput.of("What is the weather in Paris right now?"))
         .stream(true)
@@ -645,7 +645,7 @@ if (funcCallId != null && firstInteractionId != null && funcCallName != null) {
 
   CreateModelInteraction params2 =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
+          .model(Model.of("gemini-helium"))
           .previousInteractionId(firstInteractionId)
           .input(InteractionsInput.ofStep(Arrays.asList(resultStep)))
           .stream(true)
@@ -757,7 +757,7 @@ var weatherTool = new Function
 // Turn 1: Request function call
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Tools = new List<Tool> { Tool.CreateFunction(weatherTool) },
     Input = InteractionsInput.CreateStr("What is the weather in Paris right now?"),
     Stream = true,
@@ -807,7 +807,7 @@ if (funcCallId != null && firstInteractionId != null && funcCallName != null)
 
     var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
     {
-        Model = "gemini-4-hydrogen",
+        Model = "gemini-helium",
         PreviousInteractionId = firstInteractionId,
         Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
         Stream = true,
@@ -838,7 +838,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   --no-buffer \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the weather in Paris right now?",
     "stream": true,
     "tools": [
@@ -869,7 +869,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   --no-buffer \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "v1_ChdGUVFJYXBXVUdLVEF4TjhQ...",
     "stream": true,
     "input": [
@@ -922,7 +922,7 @@ tools = [
 ]
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     tools=tools,
     input="Search what is the largest mountain in Europe and what the weather is there right now?",
     stream=True,
@@ -959,7 +959,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const stream = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     tools: [
         { type: "google_search" },
         {
@@ -1068,7 +1068,7 @@ List<Tool> tools =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .tools(tools)
         .input(
             InteractionsInput.of(
@@ -1161,7 +1161,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:  interactions.Model("gemini-4-hydrogen"),
+            Model:  interactions.Model("gemini-helium"),
             Input:  interactions.NewInteractionsInput("What is the weather in Tokyo and Paris?"),
             Tools:  []interactions.Tool{weatherTool},
             Stream: genai.Ptr(true),
@@ -1235,7 +1235,7 @@ var tools = new List<Tool>
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Tools = tools,
     Input = InteractionsInput.CreateStr(
         "Search what is the largest mountain in Europe and what the weather is there right now?"),
@@ -1298,7 +1298,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   --no-buffer \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Search what is the largest mountain in Europe and what the weather is there right now?",
     "stream": true,
     "tools": [
@@ -1324,7 +1324,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}
@@ -1366,7 +1366,7 @@ event: step.stop
 data: {"index":3,"event_type":"step.stop"}
 
 event: interaction.completed
-data: {"interaction":{"id":"v1_...","status":"requires_action","usage":{"total_tokens":299,"total_input_tokens":138,"input_tokens_by_modality":[{"modality":"text","tokens":138}],"total_cached_tokens":0,"total_output_tokens":20,"total_tool_use_tokens":0,"total_thought_tokens":141},"created":"2026-05-12T17:24:26Z","updated":"2026-05-12T17:24:26Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
+data: {"interaction":{"id":"v1_...","status":"requires_action","usage":{"total_tokens":299,"total_input_tokens":138,"input_tokens_by_modality":[{"modality":"text","tokens":138}],"total_cached_tokens":0,"total_output_tokens":20,"total_tool_use_tokens":0,"total_thought_tokens":141},"created":"2026-05-12T17:24:26Z","updated":"2026-05-12T17:24:26Z","service_tier":"standard","object":"interaction","model":"gemini-helium"},"event_type":"interaction.completed"}
 
 event: done
 data: [DONE]
@@ -1384,7 +1384,7 @@ from google import genai
 client = genai.Client()
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What is the greatest common divisor of 1071 and 462?",
     generation_config={
         "thinking_summaries": "auto"
@@ -1410,7 +1410,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const stream = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "What is the greatest common divisor of 1071 and 462?",
     generation_config: {
         thinking_summaries: "auto",
@@ -1459,7 +1459,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("What is the greatest common divisor of 1071 and 462?"))
         .generationConfig(
             GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -1516,7 +1516,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("What are the top news stories in AI today, and calculate 2^64 - 1?"),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.GoogleSearch{}),
@@ -1573,7 +1573,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What is the greatest common divisor of 1071 and 462?"),
     GenerationConfig = new GenerationConfig
     {
@@ -1613,7 +1613,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   --no-buffer \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the greatest common divisor of 1071 and 462?",
     "stream": true,
     "generation_config": {
@@ -1624,7 +1624,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}

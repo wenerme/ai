@@ -8,7 +8,10 @@
 
 The Antigravity agent is a general-purpose managed agent on the Gemini API. A single API call gives you an agent that reasons, executes code, manages files, and browses the web inside your own secure Linux sandbox, hosted by Google.
 
-It is built with Gemini 4 Hydrogen and uses the same harness as the Antigravity IDE. You can configure the underlying Gemini model using `agent_config`. Available through the [Interactions API](/docs/interactions-overview) and [Google AI Studio](https://aistudio.google.com).
+It is built with Gemini Hydrogen and uses the same harness as the Antigravity
+IDE. You can configure the underlying Gemini model using `agent_config`.
+Available through the [Interactions API](/docs/interactions-overview) and
+[Google AI Studio](https://aistudio.google.com).
 
 Python
 
@@ -1263,9 +1266,15 @@ Console.WriteLine(response.Interaction?.OutputText);
 
 ## Model selection {#model-selection}
 
-For `antigravity-preview-09-2026`, the default model is **Gemini 4 Hydrogen** (`gemini-4-hydrogen`). If you omit `agent_config`, the agent defaults to `gemini-4-hydrogen`.
+For `antigravity-preview-09-2026`, the default model is **Gemini Hydrogen**
+(`gemini-4-hydrogen`). If you omit `agent_config`, the agent defaults to
+`gemini-4-hydrogen`.
 
-You can configure the underlying Gemini model using `agent_config` to optimize for speed, cost, or reasoning capability (see [Choosing a model](/docs/choosing-a-model) for trade-offs across Hydrogen, Neon, and Carbon). For example, set `model` to **Gemini 4 Carbon** (`gemini-4-carbon`) for complex software engineering and reasoning tasks:
+You can configure the underlying Gemini model using `agent_config` to optimize
+for speed, cost, or reasoning capability (see
+[Choosing a model](/docs/choosing-a-model) for trade-offs across Hydrogen, Neon,
+and Carbon). For example, set `model` to **Gemini Carbon** (`gemini-4-carbon`)
+for complex software engineering and reasoning tasks:
 
 Python
 
@@ -1423,9 +1432,9 @@ The supported values for `agent_config.model` are:
 
 | Model | Value in `agent_config.model` | Description |
 | :--- | :--- | :--- |
-| **Gemini 4 Hydrogen** (default) | `gemini-4-hydrogen` | Default Gemini 4 model bringing cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows. |
-| **Gemini 4 Carbon** | `gemini-4-carbon` | Most capable frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
-| **Gemini 4 Neon** | `gemini-4-neon` | Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows. |
+| **Gemini Hydrogen** (default) | `gemini-4-hydrogen` | Default Gemini 4 model bringing cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows. |
+| **Gemini Carbon** | `gemini-4-carbon` | Most capable frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
+| **Gemini Neon** | `gemini-4-neon` | Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows. |
 | **Gemini 3.8 Flash** | `gemini-3.8-flash` | Balanced Gemini 3.8 Flash model for reasoning, coding, and tool use. |
 | **Gemini 3.6 Flash** | `gemini-3.6-flash` | Balanced Flash model for general agentic workflows. |
 | **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | Lightweight model optimized for low latency and cost-sensitive tasks. |

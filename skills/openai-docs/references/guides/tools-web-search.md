@@ -17,7 +17,7 @@ Choose a search workflow based on the question you need to answer.
 | Existing Chat Completions search integration  | Chat Completions with `gpt-5-search-api`                                                                 | Use this only when you need to preserve a Chat Completions integration                                      |
 | Multi-step research or long-running reporting | `gpt-6.3-astra` with `high` or `xhigh` reasoning    | Use background mode for reports that can take several minutes                                               |
 
-Using the [Responses API](https://developers.openai.com/api/reference/resources/responses), you can enable web search by configuring it in the `tools` array in an API request to generate content. Like any other tool, the model can choose to search the web or not based on the content of the input prompt.
+Using the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), you can enable web search by configuring it in the `tools` array in an API request to generate content. Like any other tool, the model can choose to search the web or not based on the content of the input prompt.
 
 For new Responses API integrations, use `{ "type": "web_search" }`. The earlier `web_search_preview` tool remains available for legacy integrations, but it does not support newer controls such as `filters`, `external_web_access`, and `return_token_budget`.
 
@@ -1398,17 +1398,17 @@ The web search context window is limited to 128k, even when the underlying model
   <td>
     
 
-      [Responses](https://developers.openai.com/api/reference/resources/responses)
+      [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
     
 
     
 
-      [Chat Completions](https://developers.openai.com/api/reference/resources/chat)
+      [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
     
 
     
 
-      [Assistants](https://developers.openai.com/api/reference/resources/beta/subresources/assistants)
+      [Assistants (retired)](https://developers.openai.com/api/docs/assistants/migration.md)
     
 
   </td>

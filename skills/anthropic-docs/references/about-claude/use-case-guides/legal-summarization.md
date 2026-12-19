@@ -168,37 +168,25 @@ See the guide on [establishing success criteria](https://platform.claude.com/doc
 
 ### Select the right Claude model
 
-Model accuracy is extremely important when summarizing legal documents. Claude Opus 5.5 is an excellent choice for use cases such as this where high accuracy is required. If the size and quantity of your documents are large such that costs start to become a concern, you can also try using a smaller model such as Claude Haiku 5.5.
+Legal summaries must be accurate, so start with Claude Opus 5.5. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
 
-To help estimate these costs, the following is a comparison of the cost to summarize 1,000 sublease agreements using Opus and Haiku models:
+The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each.
 
-* **Content size**
+| Estimate | Claude Opus 5.5 | Claude Haiku 5.5 |
+| ----- | ----- | ----- |
+| Input tokens per agreement | 108,000 | 108,000 |
+| Output tokens per summary, including thinking | 6,200 | 3,100 |
+| Price per million input tokens | $4.00 USD | $0.50 USD |
+| Price per million output tokens | $20.00 USD | $2.50 USD |
+| Input cost for 1,000 agreements | $432.00 USD | $54.00 USD |
+| Output cost for 1,000 summaries | $124.00 USD | $7.75 USD |
+| **Total cost** | **$556.00 USD** | **$61.75 USD** |
 
-  * Number of agreements: 1,000
-  * Characters per agreement: 300,000
-  * Total characters: 300M
+The token counts are based on running the example in the [Build a strong prompt](https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt) section on this guide’s sample agreement. On both models in the table, that request used about 105,000 input tokens, or about 1 token per 2.8 characters. The table applies that rate to 300,000 characters.
 
-* **Estimated tokens**
+The Claude Haiku 5.5 estimate uses its [long-prompt prices](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing), because each prompt is over 100,000 tokens. At or under that length, you pay $0.10 USD per million input tokens and $0.50 USD per million output tokens. To see which prices apply to a document, use [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) with the `claude-haiku-5-5` model.
 
-  * Input tokens: 108M, about 108,000 per agreement (about 1 token per 2.8 characters, the rate both models showed on this guide’s sample agreement)
-  * Output tokens per summary, including any thinking tokens, which are billed as output: about 6,200 on Claude Opus 5.5 and 3,100 on Claude Haiku 5.5
-  * Total output tokens: 6.2M on Claude Opus 5.5 and 3.1M on Claude Haiku 5.5
-
-* **Claude Opus 5.5 estimated cost**
-
-  * Input token cost: 108 MTok \* $4.00/MTok = $432.00 USD
-  * Output token cost: 6.2 MTok \* $20.00/MTok = $124.00 USD
-  * Total cost: $432.00 + $124.00 = $556.00 USD
-
-* **Claude Haiku 5.5 estimated cost**, at its prices for prompts over 100,000 tokens
-
-  * Input token cost: 108 MTok \* $0.50/MTok = $54.00 USD
-  * Output token cost: 3.1 MTok \* $2.50/MTok = $7.75 USD
-  * Total cost: $54.00 + $7.75 = $61.75 USD
-
-<Tip>
-  Actual costs might differ from these estimates. The token counts come from running the example in the [Build a strong prompt](https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt) section on this guide’s sample agreement, about 105,000 input tokens, and output length varies with the document and from run to run. Each agreement here is one prompt of about 108,000 tokens, over the 100,000-token threshold of Claude Haiku 5.5’s [long-prompt prices](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing). A document whose prompt stays at or under 100,000 tokens pays $0.10 / $0.50 USD per million input / output tokens instead. To see which prices apply, count your documents with [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) and `model` set to `claude-haiku-5-5`.
-</Tip>
+Output length varies by document and from run to run, so your cost might differ. To estimate it, summarize a few of your own documents. Multiply each response’s token counts by the model’s rates in [Pricing](https://platform.claude.com/docs/en/about-claude/pricing). Then, scale the average cost to your number of documents.
 
 ### Transform documents into a format that Claude can process
 

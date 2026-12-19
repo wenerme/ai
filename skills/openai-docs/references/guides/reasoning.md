@@ -263,12 +263,12 @@ While reasoning tokens are not visible via the API, they still occupy space in
 To manage costs with reasoning models, you can limit the total number of tokens the
 model generates, including reasoning tokens, visible output tokens, and non-visible
 formatting tokens, by using the
-[`max_output_tokens`](https://developers.openai.com/api/reference/resources/responses/methods/create#responses-create-max_output_tokens)
+[`max_output_tokens`](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20max_output_tokens%20%3E%20%28schema%29)
 parameter. See [output token counts](https://developers.openai.com/api/docs/guides/token-counting.md#understand-output-token-counts) for details about how generated tokens are reflected in usage and output limits.
 
 ### Managing the context window
 
-It's important to ensure there's enough space in the context window for reasoning tokens when creating responses. Depending on the problem's complexity, the models may generate anywhere from a few hundred to tens of thousands of reasoning tokens. The exact number of reasoning tokens used is visible in the [usage object of the response object](https://developers.openai.com/api/reference/resources/responses), under `output_tokens_details`:
+It's important to ensure there's enough space in the context window for reasoning tokens when creating responses. Depending on the problem's complexity, the models may generate anywhere from a few hundred to tens of thousands of reasoning tokens. The exact number of reasoning tokens used is visible in the [usage object of the response object](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response%20%3E%20%28schema%29%20%3E%20%28property%29%20usage), under `output_tokens_details`:
 
 ```json
 {
@@ -998,9 +998,9 @@ puts(second.output_text)
 
 ### Keeping reasoning items in context
 
-When doing [function calling](https://developers.openai.com/api/docs/guides/function-calling.md) with a reasoning model in the [Responses API](https://developers.openai.com/api/reference/resources/responses), pass back the reasoning items returned with the function calls along with the tool outputs. This lets the model continue reasoning after a tool call.
+When doing [function calling](https://developers.openai.com/api/docs/guides/function-calling.md) with a reasoning model in the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), pass back the reasoning items returned with the function calls along with the tool outputs. This lets the model continue reasoning after a tool call.
 
-You can carry reasoning items forward using `previous_response_id`. If you manage conversation history yourself, include the original input and all [output](https://developers.openai.com/api/reference/resources/responses#responses/object-output) items from each response in the [input](https://developers.openai.com/api/reference/resources/responses/methods/create#responses-create-input) of the next request. Keep those items in their original order and append new items.
+You can carry reasoning items forward using `previous_response_id`. If you manage conversation history yourself, include the original input and all [output](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response%20%3E%20%28schema%29%20%3E%20%28property%29%20output) items from each response in the [input](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20input%20%3E%20%28schema%29) of the next request. Keep those items in their original order and append new items.
 
 For newer frontier models, changes to the history preceding a reasoning item can cause the API to drop that reasoning. See [Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md) for guidance on changing instructions and tool outputs, and managing long conversations.
 
@@ -1245,7 +1245,7 @@ While we don't expose the raw reasoning tokens emitted by the model, you can vie
 
 Different models support different reasoning summary settings. For example, our computer use model supports the `concise` summarizer, while o4-mini supports `detailed`. To access the most detailed summarizer available for a model, set the value of this parameter to `auto`. `auto` will be equivalent to `detailed` for most reasoning models today, but there may be more granular settings in the future.
 
-Reasoning summary output is part of the `summary` array in the `reasoning` [output item](https://developers.openai.com/api/reference/resources/responses#responses/object-output). This output will not be included unless you explicitly opt in to including reasoning summaries.
+Reasoning summary output is part of the [`summary` array](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response_output_item%20%3E%20%28schema%29%20%3E%20%28variant%29%207%20%3E%20%28property%29%20summary) in the `reasoning` output item. This output will not be included unless you explicitly opt in to including reasoning summaries.
 
 The example below shows how to make an API request that includes a reasoning summary.
 

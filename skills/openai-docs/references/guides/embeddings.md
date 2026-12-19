@@ -15,11 +15,11 @@ OpenAI’s text embeddings measure the relatedness of text strings. Embeddings a
 
 An embedding is a vector (list) of floating point numbers. The [distance](#which-distance-function-should-i-use) between two vectors measures their relatedness. Small distances suggest high relatedness and large distances suggest low relatedness.
 
-Visit our [pricing page](https://openai.com/api/pricing/) to learn about embeddings pricing. Requests are billed based on the number of [tokens](https://developers.openai.com/api/docs/tokenizer.md) in the [input](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings/create-input).
+Visit our [pricing page](https://openai.com/api/pricing/) to learn about embeddings pricing. Requests are billed based on the number of [tokens](https://developers.openai.com/api/docs/tokenizer.md) in the [input](https://developers.openai.com/api/reference/resources/embeddings/methods/create#%28resource%29%20embeddings%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20input%20%3E%20%28schema%29).
 
 ## How to get embeddings
 
-To get an embedding, send your text string to the [embeddings API endpoint](https://developers.openai.com/api/reference/resources/embeddings) along with the embedding model name (for example, `text-embedding-3-small`):
+To get an embedding, send your text string to the [embeddings API endpoint](https://developers.openai.com/api/reference/resources/embeddings/methods/create) along with the embedding model name (for example, `text-embedding-3-small`):
 
 Example: Getting embeddings
 
@@ -154,7 +154,7 @@ The response contains the embedding vector (list of floating point numbers) alon
 ```
 
 
-By default, the length of the embedding vector is `1536` for `text-embedding-3-small` or `3072` for `text-embedding-3-large`. To reduce the dimensions of an embedding without losing its ability to represent concepts, pass in the [dimensions parameter](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings-create-dimensions). Find more detail on embedding dimensions in the [embedding use case section](#use-cases).
+By default, the length of the embedding vector is `1536` for `text-embedding-3-small` or `3072` for `text-embedding-3-large`. To reduce the dimensions of an embedding without losing its ability to represent concepts, pass in the [dimensions parameter](https://developers.openai.com/api/reference/resources/embeddings/methods/create#%28resource%29%20embeddings%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20dimensions%20%3E%20%28schema%29). Find more detail on embedding dimensions in the [embedding use case section](#use-cases).
 
 ## Embedding models
 
@@ -778,7 +778,7 @@ end
 
 Using larger embeddings, for example storing them in a vector store for retrieval, generally costs more and consumes more compute, memory and storage than using smaller embeddings.
 
-Both of our new embedding models were trained [with a technique](https://arxiv.org/abs/2205.13147) that allows developers to trade-off performance and cost of using embeddings. Specifically, developers can shorten embeddings (that is, remove some numbers from the end of the sequence) without the embedding losing its concept-representing properties by passing in the [`dimensions` API parameter](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings-create-dimensions). For example, on the MTEB benchmark, a `text-embedding-3-large` embedding can be shortened to a size of 256 while still outperforming a full-length `text-embedding-ada-002` embedding with a size of 1536. You can read more about how changing the dimensions impacts performance in our [embeddings v3 launch blog post](https://openai.com/blog/new-embedding-models-and-api-updates#:~:text=Native%20support%20for%20shortening%20embeddings).
+Both of our new embedding models were trained [with a technique](https://arxiv.org/abs/2205.13147) that allows developers to trade-off performance and cost of using embeddings. Specifically, developers can shorten embeddings (that is, remove some numbers from the end of the sequence) without the embedding losing its concept-representing properties by passing in the [`dimensions` API parameter](https://developers.openai.com/api/reference/resources/embeddings/methods/create#%28resource%29%20embeddings%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20dimensions%20%3E%20%28schema%29). For example, on the MTEB benchmark, a `text-embedding-3-large` embedding can be shortened to a size of 256 while still outperforming a full-length `text-embedding-ada-002` embedding with a size of 1536. You can read more about how changing the dimensions impacts performance in our [embeddings v3 launch blog post](https://openai.com/blog/new-embedding-models-and-api-updates#:~:text=Native%20support%20for%20shortening%20embeddings).
 
 In general, using the `dimensions` parameter when creating the embedding is the suggested approach. In certain cases, you may need to change the embedding dimension after you generate it. When you change the dimension manually, you need to be sure to normalize the dimensions of the embedding as is shown below.
 

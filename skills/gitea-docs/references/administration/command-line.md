@@ -127,6 +127,7 @@ Admin operations:
         - `--provider`: OAuth2 Provider.
         - `--key`: Client ID (Key).
         - `--secret`: Client Secret.
+        - `--secret-file`: Read the Client Secret from a file, or from stdin with `-`.
         - `--auto-discover-url`: OpenID Connect Auto Discovery URL (only required when using OpenID Connect as provider).
         - `--use-custom-urls`: Use custom URLs for GitLab/GitHub OAuth endpoints.
         - `--custom-tenant-id`: Use custom Tenant ID for OAuth endpoints.
@@ -153,6 +154,7 @@ Admin operations:
         - `--provider`: OAuth2 Provider.
         - `--key`: Client ID (Key).
         - `--secret`: Client Secret.
+        - `--secret-file`: Read the Client Secret from a file, or from stdin with `-`.
         - `--auto-discover-url`: OpenID Connect Auto Discovery URL (only required when using OpenID Connect as provider).
         - `--use-custom-urls`: Use custom URLs for GitLab/GitHub OAuth endpoints.
         - `--custom-tenant-id`: Use custom Tenant ID for OAuth endpoints.

@@ -1,11 +1,11 @@
 ---
-title: "cheapllm.shop Models: IDs, Context & Usage"
-description: "Browse cheapllm.shop model IDs, capabilities, and context windows. Learn how to use them in TypeScript with Mastra's model router."
+title: "cheapllm.shop Models: IDs, Pricing & Usage"
+description: "Browse cheapllm.shop model IDs, capabilities, context windows, and pricing. Learn how to use them in TypeScript with Mastra's model router."
 ---
 
 # [cheapllm.shop logo]cheapllm.shop
 
-Access 1 cheapllm.shop model through Mastra's model router. Authentication is handled automatically using the `CHEAPLLM_API_KEY` environment variable.
+Access 2 cheapllm.shop models through Mastra's model router. Authentication is handled automatically using the `CHEAPLLM_API_KEY` environment variable.
 
 Learn more in the [cheapllm.shop documentation](https://cheapllm.shop/docs).
 
@@ -50,6 +50,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 384000,
     "inputCost": null,
     "outputCost": null
+  },
+  {
+    "model": "cheapllm/deepseek-v4.1-flash-1214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 384000,
+    "inputCost": 0.14,
+    "outputCost": 0.55
   }
 ]}
 />
@@ -90,7 +102,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "cheapllm/deepseek-v4.1-flash-1017"
+      ? "cheapllm/deepseek-v4.1-flash-1214"
       : "cheapllm/deepseek-v4.1-flash-1017";
   }
 });

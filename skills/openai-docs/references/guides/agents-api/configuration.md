@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-An agent configuration defines how the agent behaves. Set it when you create a session or [save it for reuse](#reuse-an-agent-across-sessions). Each session keeps its own conversation.
+An agent configuration defines how the agent behaves. Start with a [prebuilt agent](#start-with-a-prebuilt-agent), define your own when you create a session, or [save a configuration for reuse](#reuse-an-agent-across-sessions). Each session keeps its own conversation.
 
 For a [customer support chat](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md), put the lookup instructions in `agent.instructions` and the function definition in `agent.tools`. Send the customer's question as `input`. On the next turn, send only the new question to the same session.
 
@@ -153,7 +153,7 @@ puts result
 ```
 
 
-See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for configuration fields and values. For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md).
+For configuration fields and values, see the [`agent` parameter in Create a session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create#%28resource%29%20beta.agents.sessions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20agent%20%3E%20%28schema%29). For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md).
 
 ### Choose a model
 
@@ -182,9 +182,27 @@ Keep the combined size of your instructions and tool configuration below 4 MiB (
 
 Files uploaded to the environment follow separate [file limits](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#file-limits).
 
+## Start with a prebuilt agent
+
+A prebuilt agent combines a model, instructions, and read-only GitHub tools for a workflow we use at OpenAI. Choose an agent based on the question you want to answer.
+
+- Use the [code review agent](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review.md) to find regressions in a pull request. Supply the PR URL, merge base, base tip, head, and changed-file count.
+- Use the [CI diagnosis agent](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis.md) to investigate a failed GitHub Actions run. Supply the repository and run ID so the agent can fetch job logs and compare earlier runs.
+- Use the [security review agent](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/security-review.md) to find security regressions a PR introduces or exposes. Supply the diff, the SHA of each revision, and the paths the agent may read.
+
+### Customize a prebuilt agent
+
+You can't edit the saved prebuilt configuration. To [override settings for one session](#override-settings-for-one-session), pass `agent` alongside `agent_id`. Omitted settings keep their defaults.
+
+- **Delegate independent checks.** Set `agent.multi_agent.enabled` to `true` and use `agent.multi_agent.max_concurrent_subagents` to limit parallel work. See [Customize the review](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review.md#customize-the-review).
+- **Adjust reasoning or change models.** Set `agent.reasoning.effort` to `"medium"` for a simpler task, or set `agent.model` to a [supported model](#choose-a-model).
+- **Focus the review.** Put a question in `input` to preserve the prebuilt instructions. Setting `agent.instructions` replaces them. Setting `agent.tools` replaces the entire tool list, including the GitHub tools.
+
+To try a task without GitHub, [define your own agent](#define-the-agents-behavior) with instructions and evidence you supply and no GitHub tools. Omitting `vault_ids` alone leaves the prebuilt agent's required GitHub connection in place.
+
 ## Reuse an agent across sessions
 
-Save an agent to reuse its configuration across sessions. Create it once, then pass its ID as `agent_id` when starting each session:
+Save an agent to reuse its configuration across sessions. [Create it once](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create), then pass its ID as `agent_id` when starting each session:
 
 Reuse an agent
 
@@ -309,7 +327,7 @@ puts result
 ```
 
 
-Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md). See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) to list, retrieve, update, or delete saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md), separate from the saved configuration.
+Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md). You can [list](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/list), [retrieve](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/retrieve), [update](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/update), or [delete](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/delete) saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md), separate from the saved configuration.
 
 ## Update a saved agent
 
@@ -537,7 +555,9 @@ You can update `review` when the main task is idle and input submission has sett
 
 ## Environment settings
 
-Set `environment` alongside `agent` when creating a session. It determines where the agent runs commands and works with files.
+The environment determines where the agent runs commands and works with files. Set `environment` alongside `agent` or `agent_id` when you create a session.
+
+Code review, CI diagnosis, and security review all default to no sandbox. The Agents API connects directly to GitHub with the credential in your vault. If your SDK requires `environment`, set its `type` to `"none"`. Otherwise, omit `environment` to use the prebuilt agent's default.
 
 
 

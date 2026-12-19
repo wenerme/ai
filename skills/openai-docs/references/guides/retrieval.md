@@ -532,7 +532,7 @@ Vector stores contain `vector_store_file` objects, which are backed by a `file` 
 
 | Object type | Description                                                                                                                                                                           |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `file`                                                                     | Represents content uploaded through the [Files API](https://developers.openai.com/api/reference/resources/files). Often used with vector stores, but also for fine-tuning and other use cases.                      |
+| `file`                                                                     | Represents content uploaded through the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create). Often used with vector stores, but also for fine-tuning and other use cases.      |
 | `vector_store`                                                             | Container for searchable files.                                                                                                                                                       |
 | `vector_store.file`                                                        | Wrapper type specifically representing a `file` that has been chunked and embedded, and has been associated with a `vector_store`. <br />Contains `attributes` map used for filtering. |
 
@@ -2069,7 +2069,7 @@ The maximum file size is 512 MB. Each file should contain no more than 5,000,000
 
 By default, `max_chunk_size_tokens` is set to `800` and `chunk_overlap_tokens` is set to `400`, meaning every file is indexed by being split up into 800-token chunks, with 400-token overlap between consecutive chunks.
 
-You can adjust this by setting [`chunking_strategy`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/files/methods/create#vector-stores-files-createfile-chunking_strategy) when adding files to the vector store. The strategy has certain limitations:
+You can adjust this by setting [`chunking_strategy`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/files/methods/create#%28resource%29%20vector_stores.files%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20chunking_strategy%20%3E%20%28schema%29) when adding files to the vector store. The strategy has certain limitations:
 
 - `max_chunk_size_tokens` must be between 100 and 4096 inclusive.
 - `chunk_overlap_tokens` must be non-negative and should not exceed `max_chunk_size_tokens / 2`.

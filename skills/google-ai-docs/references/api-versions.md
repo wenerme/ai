@@ -101,7 +101,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Explain how AI works",
 )
 
@@ -119,7 +119,7 @@ const ai = new GoogleGenAI({
 
 async function main() {
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Explain how AI works",
   });
   console.log(interaction.output_text);
@@ -135,7 +135,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Explain how AI works"
   }'
 ```
@@ -213,7 +213,7 @@ var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVer
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Explain how AI works"),
 });
 

@@ -229,8 +229,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.25.0")
         ```
       </Tab>
 
@@ -239,12 +239,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -743,6 +743,7 @@ The following are also available on Claude Models on Google Cloud (Anthropic man
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) (beta)
 * [Usage and Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api) (legacy), usage endpoint only
 * [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api), for reading limits
+* [Organization and workspace spend limits](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#spend-limits) in the Claude Console
 * [Compliance API setting](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#compliance-api) in the Claude Console
 * [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) through the API (see [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access))
 * [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access) (beta)
@@ -861,13 +862,25 @@ View usage and cost data on the **Usage** and **Cost** pages in the [Claude Cons
 
 If you have a Google Cloud spend commitment, usage counts toward it the way other Marketplace purchases do.
 
+### Spend limits
+
+The Start, Build, and Scale usage tiers each carry a [monthly spend cap](https://platform.claude.com/docs/en/api/rate-limits#spend-limits). At the cap, API usage pauses until the next month, as [Reaching your spend cap](https://platform.claude.com/docs/en/api/rate-limits#reaching-your-spend-cap) describes. To raise the cap or restore access sooner, [request higher limits](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#rate-limits).
+
+To see your tier’s cap or set lower limits, [open the Claude Console](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) and go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). A limit needs at least one recipient for spend limit emails, which the Claude Console asks for if you haven’t added one. The limit to set depends on whose spend you want to restrict:
+
+* **Your organization:** Set **Monthly spend limit**, as [Setting your own spend limit](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit) describes. Until you do, it shows your tier’s cap, or **No limit set** if your tier has none.
+* **One workspace:** Set a limit for any workspace except the Default Workspace, as [Setting workspace limits](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits) describes.
+* **One team:** Give the team [its own Google Cloud project](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) and set a limit for that project’s Anthropic organization. A workspace limit alone isn’t enough, because IAM roles granted on the project let the team use every workspace in it.
+
+At a limit you set, requests return the [spend limit error](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit). Spend is counted at list prices, before discounts. Recent usage can take a few hours to count, so requests can keep succeeding for a while after you pass the cap or a limit. You pay for that usage too.
+
 ### Data retention
 
 Anthropic is the data processor for Claude Models on Google Cloud (Anthropic managed). Some supporting services, such as Anthropic’s trust and safety systems, process data outside Google Cloud.
 
-Claude Models on Google Cloud (Anthropic managed) follows the same data retention policy as the Claude API. See [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention). Zero data retention (ZDR) is available on request. Contact your Anthropic account representative.
+Claude Models on Google Cloud (Anthropic managed) follows the same [data retention policy](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) as the Claude API, including its model-specific requirements.
 
-A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
+To request zero data retention (ZDR), contact your Anthropic account representative. A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
 
 ### Monitoring and logging
 
@@ -926,7 +939,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
         -d '{
           "anthropic_version": "2026-10-21",
           "messages": [{"role": "user", "content": "Hey Claude!"}],
-          "max_tokens": 100
+          "max_tokens": 1024
         }'
       ```
 

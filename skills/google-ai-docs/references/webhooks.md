@@ -1246,7 +1246,7 @@ from google import genai
 client = genai.Client()
 
 response = client.interactions.create(
-    model='gemini-4-hydrogen',
+    model='gemini-helium',
     input='Tell me a short joke about programming.',
     background=True, # Required when webhook_config is specified
     webhook_config={
@@ -1269,7 +1269,7 @@ const client = new GoogleGenAI();
 
 async function createInteractionWithWebhook() {
   const response = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Tell me a short joke about programming.",
     background: true, // Required when webhook_config is specified
     webhook_config: {
@@ -1313,7 +1313,7 @@ WebhookConfig webhookConfig =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(InteractionsInput.of("Tell me a short joke about programming."))
         .background(true) // Required when webhookConfig is specified
         .webhookConfig(webhookConfig)
@@ -1351,7 +1351,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:      interactions.Model("gemini-4-hydrogen"),
+            Model:      interactions.Model("gemini-helium"),
             Input:      interactions.NewInteractionsInput("Tell me a short joke about programming."),
             Background: genai.Ptr(true), // Required when WebhookConfig is specified
             WebhookConfig: &interactions.WebhookConfig{
@@ -1386,7 +1386,7 @@ var client = new Client();
 
 var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Tell me a short joke about programming."),
     Background = true, // Required when WebhookConfig is specified
     WebhookConfig = new WebhookConfig
@@ -1414,7 +1414,7 @@ curl -X POST \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Tell me a short joke about programming.",
     "background": true,
     "webhook_config": {
@@ -1428,7 +1428,7 @@ CLI
 
 ```bash
 gemini-api agent run "Tell me a short joke about programming." \
-  -m gemini-4-hydrogen \
+  -m gemini-helium \
   --background --stream=false \
   --body '{"webhook_config": {
     "uris": ["https://my-api.com/gemini-webhook-dynamic"],

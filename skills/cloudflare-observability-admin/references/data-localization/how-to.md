@@ -20,6 +20,7 @@ image: https://developers.cloudflare.com/data-localization/how-to/og.png?v=90713
 Learn how to configure Cloudflare products with the Data Localization Suite, including Regional Services (which controls where traffic is decrypted and processed) and Customer Metadata Boundary (which controls where logs are stored).
 
 - [Data residency for Cloudflare One](https://developers.cloudflare.com/data-localization/how-to/zero-trust/)
+- [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/)
 - [Pages](https://developers.cloudflare.com/data-localization/how-to/pages/)
 - [Cache](https://developers.cloudflare.com/data-localization/how-to/cache/)
 - [Load Balancing](https://developers.cloudflare.com/data-localization/how-to/load-balancing/)

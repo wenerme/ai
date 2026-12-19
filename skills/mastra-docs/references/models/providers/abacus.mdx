@@ -5,7 +5,7 @@ description: "Browse Abacus model IDs, capabilities, context windows, and pricin
 
 # [Abacus logo]Abacus
 
-Access 79 Abacus models through Mastra's model router. Authentication is handled automatically using the `ABACUS_API_KEY` environment variable.
+Access 81 Abacus models through Mastra's model router. Authentication is handled automatically using the `ABACUS_API_KEY` environment variable.
 
 Learn more in the [Abacus documentation](https://abacus.ai).
 
@@ -39,6 +39,18 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "abacus/abacusai/Smaug-Flash",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": 0.1,
+    "outputCost": 0.4
+  },
   {
     "model": "abacus/claude-fable-5",
     "imageInput": true,
@@ -386,6 +398,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 0.75,
     "outputCost": 3.75
+  },
+  {
+    "model": "abacus/gemini-4-argon",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 4,
+    "outputCost": 20
   },
   {
     "model": "abacus/gemini-4-carbon",
@@ -846,8 +870,8 @@ for await (const chunk of stream.textStream) {
   {
     "model": "abacus/muse-spark-1.3",
     "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
+    "audioInput": false,
+    "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
@@ -858,8 +882,8 @@ for await (const chunk of stream.textStream) {
   {
     "model": "abacus/muse-wonder-1.0",
     "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
+    "audioInput": false,
+    "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,

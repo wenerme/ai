@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-**Predicted Outputs** enable you to speed up API responses from [Chat Completions](https://developers.openai.com/api/reference/resources/chat) when many of the output tokens are known ahead of time. This is most common when you are regenerating a text or code file with minor modifications. You can provide your prediction using the [`prediction` request parameter in Chat Completions](https://developers.openai.com/api/reference/resources/chat#chat-create-prediction).
+**Predicted Outputs** enable you to speed up API responses from [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) when many of the output tokens are known ahead of time. This is most common when you are regenerating a text or code file with minor modifications. You can provide your prediction using the [`prediction` request parameter in Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20prediction%20%3E%20%28schema%29).
 
 Predicted Outputs require a model that supports `prediction`. The remaining
   supported models (`gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and `gpt-4.1-mini`) are
@@ -690,8 +690,8 @@ This time, there were no rejected prediction tokens, because the entire content 
 When using Predicted Outputs, you should consider the following factors and limitations.
 
 - Predicted Outputs are only supported with the GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini series of models.
-- When providing a prediction, any tokens provided that are not part of the final completion are still charged at completion token rates. See the [`rejected_prediction_tokens` property of the `usage` object](https://developers.openai.com/api/reference/resources/chat#chat/object-usage) to see how many tokens are not used in the final response.
-- The following [API parameters](https://developers.openai.com/api/reference/resources/chat) are not supported when using Predicted Outputs:
+- When providing a prediction, any tokens provided that are not part of the final completion are still charged at completion token rates. See the [`rejected_prediction_tokens` property of the `usage` object](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20usage%20%2B%20%28resource%29%20completions%20%3E%20%28model%29%20completion_usage%20%3E%20%28schema%29%20%3E%20%28property%29%20completion_tokens_details%20%3E%20%28property%29%20rejected_prediction_tokens) to see how many tokens are not used in the final response.
+- The following [API parameters](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) are not supported when using Predicted Outputs:
   - `n`: values higher than 1 are not supported
   - `logprobs`: not supported
   - `presence_penalty`: values greater than 0 are not supported

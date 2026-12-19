@@ -15,7 +15,7 @@ The following settings are required for externally managed PostgreSQL instances.
 
 | Tunable setting        | Required value | More information |
 |:-----------------------|:---------------|:-----------------|
-| `work_mem`             | minimum `8 MB`  | This value is the Linux package default. In large deployments, if queries create temporary files, you should increase this setting. |
+| `work_mem`             | minimum `8 MB`  | The Linux package default is `16 MB`. In large deployments, if queries create temporary files, you should increase this setting. |
 | `maintenance_work_mem` | minimum `64 MB` | You require [more for larger database servers](https://gitlab.com/gitlab-org/omnibus-gitlab/-/issues/8377#note_1728173087). |
 | `max_connections`      | minimum `400`   | Set based on what the database host can serve. See [Determine your database host capacity](#determine-your-database-host-capacity-max_connections). The connection-demand formula gives frontend demand, not this value. |
 | `shared_buffers`       | minimum `2 GB`  | You require more for larger database servers. The Linux package default is set to 25% of server RAM. |

@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: API limits, tag key validation rules, and pagination behavior.
+description: API limits, tag key validation rules, pagination behavior, usage attribution limitations, and the Cloudflare-managed API token.
 title: Limits and validation
 image: https://developers.cloudflare.com/resource-tagging/reference/limits/og.png?v=7d13dec8c25320d9
 ---
@@ -83,6 +83,21 @@ Paginated endpoints:
 
 Refer to [Filter resources by tag](https://developers.cloudflare.com/resource-tagging/how-to/filter-resources/#pagination) for pagination examples.
 
+## Usage attribution
+
+Cloudflare adds tags to R2 and Queues usage records when the usage is recorded. Some usage may not have the tags you expect:
+
+- **Tag changes are not instant.** The Tagging API saves your tags before they are available for usage attribution. Operations shortly after a change can be recorded with the previous tags, or with no tags. A `GET` request that returns the new tags does not mean new usage has them.
+- **Tagging an R2 bucket creates a billed operation.** Before saving tags on an R2 bucket, Cloudflare checks that the bucket exists. Each tag update records a `HeadBucket` request, which is a billed [Class B operation](https://developers.cloudflare.com/r2/pricing/#class-b-operations). This request carries the bucket's previous tags, or no tags if you are tagging the bucket for the first time.
+
+To reduce untagged usage, create and tag resources when you onboard a tenant, not when the tenant first uses them.
+
+## Cloudflare-managed API token
+
+Your account may include an account API token named `Cloudflare Resource Tagging System - Read Only`. Resource Tagging creates this token to check whether tagged resources still exist.
+
+Cloudflare manages this token and does not show you its value. You do not need to create or rotate it.
+
 Was this helpful?
 
 YesNo
@@ -92,5 +107,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/resource-tagging/reference/limits/#page","headline":"Limits and validation","description":"API limits, tag key validation rules, and pagination behavior.","url":"https://developers.cloudflare.com/resource-tagging/reference/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/resource-tagging/reference/limits/og.png?v=7d13dec8c25320d9","dateModified":"2026-11-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/resource-tagging/reference/limits/#page","headline":"Limits and validation","description":"API limits, tag key validation rules, pagination behavior, usage attribution limitations, and the Cloudflare-managed API token.","url":"https://developers.cloudflare.com/resource-tagging/reference/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/resource-tagging/reference/limits/og.png?v=7d13dec8c25320d9","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

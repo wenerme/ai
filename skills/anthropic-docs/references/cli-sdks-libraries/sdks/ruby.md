@@ -119,7 +119,7 @@ anthropic.beta.messages.tool_runner(
 
 ## Structured outputs
 
-For complete structured outputs documentation including Ruby examples, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+For a first example, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). For more options, see [Ruby SDK helpers](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#ruby).
 
 ## Handling errors
 

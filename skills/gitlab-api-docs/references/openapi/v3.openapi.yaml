@@ -36308,7 +36308,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -36412,7 +36412,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -36516,7 +36516,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -36622,7 +36622,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -36895,7 +36895,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -37167,7 +37167,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -37435,7 +37435,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -37583,7 +37583,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -37730,7 +37730,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -38881,7 +38881,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -40011,7 +40011,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -41116,7 +41116,7 @@ paths:
           labels, milestone, start_and_due_date, designs, time_tracking, error_tracking,
           hierarchy, award_emoji, development, notifications, color, progress, iteration,
           health_status, weight, requirement_legacy, status, verification_status,
-          linked_items, agent_plan, custom_fields.'
+          linked_items, agent_presence, agent_plan, custom_fields.'
         schema:
           type: string
           nullable: true
@@ -113488,6 +113488,8 @@ components:
           type: string
         duo_cli_enabled:
           type: string
+        duo_project_memory_enabled:
+          type: boolean
         ai_audit_events_streaming_enabled:
           type: boolean
         duo_token_usage_tracking_enabled:
@@ -115337,6 +115339,59 @@ components:
           type: integer
           description: Number of work items that block this work item.
           example: 1
+    APIEntitiesWorkItemsFeaturesAgentPresenceUserPermissions:
+      type: object
+      properties:
+        read_duo_workflow:
+          type: boolean
+          example: true
+    APIEntitiesWorkItemsFeaturesAgentPresence:
+      type: object
+      properties:
+        session_id:
+          type: string
+          description: Global ID of the session that created the object.
+          example: gid://gitlab/Ai::DuoWorkflows::Workflow/1
+        session_web_path:
+          type: string
+          description: Web path of the session. Null unless the current user can read
+            the session.
+          example: "/gitlab-org/gitlab/-/automate/agent-sessions/1"
+        agent_name:
+          type: string
+          description: Name of the agent that ran the session.
+          example: Developer Agent
+        agent_catalog_web_path:
+          type: string
+          description: Web path of the agent in the AI Catalog. Null when the agent
+            has no catalog profile.
+          example: "/explore/ai-catalog/agents/1"
+        source_type:
+          type: string
+          description: Type of source that initiated the session.
+          example: slack
+        source_link:
+          type: string
+          description: URL or deep link to where the session was triggered from. Null
+            unless the current user can read the session.
+          example: https://slack.com/archives/C123/p456
+        trigger_source:
+          type: string
+          description: Kind of initiator that started the session.
+          enum:
+          - human
+          - system
+          - scheduled
+          - verification
+          - flow
+          example: human
+        user:
+          description: User the session ran as. For triggered sessions, the account
+            the trigger runs with.
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        user_permissions:
+          description: Permissions of the current user on the session.
+          "$ref": "#/components/schemas/APIEntitiesWorkItemsFeaturesAgentPresenceUserPermissions"
     APIEntitiesWorkItemsFeaturesAgentPlan:
       type: object
       properties:
@@ -115534,6 +115589,10 @@ components:
           description: Counts of blocking links. Blocking links are available in Premium
             and Ultimate only. To list the linked items, use the `linked_items` endpoint.
           "$ref": "#/components/schemas/APIEntitiesWorkItemsFeaturesLinkedItems"
+        agent_presence:
+          description: Agent session that created the work item. Null if no session
+            created it.
+          "$ref": "#/components/schemas/APIEntitiesWorkItemsFeaturesAgentPresence"
         agent_plan:
           description: Workplan of the work item. Premium and Ultimate only. Requires
             the `workplan` feature flag for the root namespace. Not returned unless
@@ -127637,6 +127696,12 @@ components:
           description: If `true`, web search is enabled in GitLab Duo Chat for the
             group.
           example: false
+        duo_project_memory_enabled:
+          type: boolean
+          description: If `true`, project memory is allowed for the group. Returned
+            only for top-level groups on GitLab.com. On GitLab Self-Managed and GitLab
+            Dedicated, use the instance-level setting.
+          example: false
         duo_workflow_file_attachments_enabled:
           type: boolean
           description: If `true`, file attachments are allowed in GitLab Duo Chat
@@ -127968,6 +128033,58 @@ components:
           description: If `true`, the GitLab Duo remote flows setting is enforced
             by the group, a parent group, or the instance. Returned only to administrators
             and users with the Owner role for the group. Premium and Ultimate only.
+        ai_governance_enabled:
+          type: boolean
+          description: If `true`, AI Governance is turned on for the group, its subgroups,
+            and its projects. Returned only to administrators and users with the Owner
+            role for the group. Premium and Ultimate only.
+        lock_ai_governance_enabled:
+          type: boolean
+          description: If `true`, the AI Governance setting is enforced for all subgroups
+            and projects by the group, a parent group, or the instance. Returned only
+            to administrators and users with the Owner role for the group. Premium
+            and Ultimate only.
+        ai_governance_dap_dashboard_enabled:
+          type: boolean
+          description: If `true`, the AI Governance dashboard for GitLab Duo Agent
+            Platform is turned on for the group, its subgroups, and its projects.
+            Returned only to administrators and users with the Owner role for the
+            group, when the `ai_governance_settings_page` feature flag is enabled.
+            Premium and Ultimate only.
+        lock_ai_governance_dap_dashboard_enabled:
+          type: boolean
+          description: If `true`, the `ai_governance_dap_dashboard_enabled` setting
+            is enforced for all subgroups and projects by the group, a parent group,
+            or the instance. Returned only to administrators and users with the Owner
+            role for the group, when the `ai_governance_settings_page` feature flag
+            is enabled. Premium and Ultimate only.
+        ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+          description: If `true`, the AI Governance dashboard for external agents
+            is turned on for the group, its subgroups, and its projects. Returned
+            only to administrators and users with the Owner role for the group, when
+            the `ai_governance_settings_page` feature flag is enabled. Premium and
+            Ultimate only.
+        lock_ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+          description: If `true`, the `ai_governance_external_agents_dashboard_enabled`
+            setting is enforced for all subgroups and projects by the group, a parent
+            group, or the instance. Returned only to administrators and users with
+            the Owner role for the group, when the `ai_governance_settings_page` feature
+            flag is enabled. Premium and Ultimate only.
+        ai_governance_mcp_auditing_enabled:
+          type: boolean
+          description: If `true`, MCP auditing is turned on for the group, its subgroups,
+            and its projects. Returned only to administrators and users with the Owner
+            role for the group, when the `ai_governance_settings_page` feature flag
+            is enabled. Premium and Ultimate only.
+        lock_ai_governance_mcp_auditing_enabled:
+          type: boolean
+          description: If `true`, the `ai_governance_mcp_auditing_enabled` setting
+            is enforced for all subgroups and projects by the group, a parent group,
+            or the instance. Returned only to administrators and users with the Owner
+            role for the group, when the `ai_governance_settings_page` feature flag
+            is enabled. Premium and Ultimate only.
         membership_lock:
           type: boolean
         ip_restriction_ranges:
@@ -132350,8 +132467,11 @@ components:
           default: false
         read_agent_artifacts:
           type: boolean
-          description: Read GitLab Duo Agent Platform artifacts, including audit events
-            and session metadata, that are exposed through the agent artifacts dashboard.
+          description: Read GitLab Duo Agent Platform artifacts that are exposed through
+            the agent artifacts dashboard, including audit events and session metadata.
+            Also read the full content of sessions, including shell output and local
+            file contents. This does not include conversations with the default GitLab
+            Duo agent or a custom agent, or sessions you start from Slack.
           nullable: true
           default: false
         read_compliance_dashboard:
@@ -132691,8 +132811,11 @@ components:
           default: false
         read_agent_artifacts:
           type: boolean
-          description: Read GitLab Duo Agent Platform artifacts, including audit events
-            and session metadata, that are exposed through the agent artifacts dashboard.
+          description: Read GitLab Duo Agent Platform artifacts that are exposed through
+            the agent artifacts dashboard, including audit events and session metadata.
+            Also read the full content of sessions, including shell output and local
+            file contents. This does not include conversations with the default GitLab
+            Duo agent or a custom agent, or sessions you start from Slack.
           nullable: true
           default: false
         read_compliance_dashboard:
@@ -140531,6 +140654,11 @@ components:
           description: 'If `true`, turns on GitLab Duo Agent Platform features for
             this instance. Default: `true`. GitLab Self-Managed, Premium and Ultimate
             only.'
+          nullable: true
+        duo_project_memory_enabled:
+          type: boolean
+          description: 'If `true`, allows project memory for this instance. Default:
+            `false`. GitLab Self-Managed, Premium and Ultimate only.'
           nullable: true
         duo_availability:
           type: string
@@ -166204,6 +166332,11 @@ components:
               type: boolean
               description: Whether Duo Agent Platform features are enabled
               nullable: true
+            duo_project_memory_enabled:
+              type: boolean
+              description: Allow project memory for this group. When off, project
+                memory cannot be read, saved, or deleted. Off by default.
+              nullable: true
             duo_workflow_mcp_enabled:
               type: boolean
               description: Enable MCP support for Duo Agent Platform
@@ -166658,6 +166791,11 @@ components:
             duo_agent_platform_enabled:
               type: boolean
               description: Whether Duo Agent Platform features are enabled
+              nullable: true
+            duo_project_memory_enabled:
+              type: boolean
+              description: Allow project memory for this group. When off, project
+                memory cannot be read, saved, or deleted. Off by default.
               nullable: true
             duo_workflow_mcp_enabled:
               type: boolean

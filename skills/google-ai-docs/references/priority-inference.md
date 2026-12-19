@@ -30,7 +30,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Triage this critical customer support ticket immediately.",
     service_tier='priority'
 )
@@ -46,7 +46,7 @@ const ai = new GoogleGenAI({});
 
 async function main() {
     const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Triage this critical customer support ticket immediately.",
         service_tier: "priority"
     });
@@ -71,7 +71,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Perform a priority inference task."))
         .serviceTier(ServiceTier.PRIORITY)
         .build();
@@ -106,7 +106,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:       interactions.Model("gemini-4-hydrogen"),
+            Model:       interactions.Model("gemini-helium"),
             Input:       interactions.NewInteractionsInput("Perform a priority inference task."),
             ServiceTier: interactions.ServiceTierPriority.ToPointer(),
         }),
@@ -130,7 +130,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Triage this critical customer support ticket immediately."),
     ServiceTier = ServiceTier.Priority,
 });
@@ -146,7 +146,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Triage this critical customer support ticket immediately.",
     "service_tier": "priority"
   }'
@@ -233,10 +233,10 @@ The following models support Priority inference:
 
 | Model | Priority inference |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon) | ✔️ |
 | [Gemini Helium](/docs/models/gemini-helium) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) | ✔️ |
 | [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) | ✔️ |

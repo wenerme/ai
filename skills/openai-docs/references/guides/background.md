@@ -168,7 +168,7 @@ Background mode temporarily stores response data even when you set `store` to
 
 1. [Create a webhook endpoint](https://developers.openai.com/api/docs/guides/webhooks.md#creating-webhook-endpoints)
    for the project that sends your background requests. Subscribe to
-   [`response.completed`](https://developers.openai.com/api/reference/resources/webhooks)
+   [`response.completed`](https://developers.openai.com/api/reference/resources/webhooks#response.completed)
    and to the events for failed, incomplete, or canceled responses you want to
    handle.
 2. [Verify the signature](https://developers.openai.com/api/docs/guides/webhooks.md#verifying-webhook-signatures)

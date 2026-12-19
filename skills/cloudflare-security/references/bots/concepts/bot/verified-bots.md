@@ -49,6 +49,7 @@ Cloudflare classifies each tracked bot by its behavior — what the bot may do o
 | Social / Link Preview | Link previews for social platforms and messaging apps. |
 | Feed Fetching | RSS readers, podcast aggregators, and news feed bots. |
 | Monitoring & Operations | Uptime monitoring, webhooks, and health checks. |
+| Other | Behavior that fits none of the other categories. |
 
 Search, Agent, and Training are also available as managed presets you can act on across all plans. For more information, refer to [AI bots](https://developers.cloudflare.com/bots/concepts/bot/#ai-bots).
 
@@ -67,21 +68,48 @@ You can request for your bot or agent to be added to Cloudflare's bots and agent
 
 Once Cloudflare approves a Verified bot, it should appear in [BotBase](https://developers.cloudflare.com/bots/botbase/), shared through [Cloudflare Radar's bots and agents directory ↗︎](https://radar.cloudflare.com/verified-bots).
 
+### Eligibility
+
+The operator of a bot must be an organization or business, not an individual who runs the bot for their own use.
+
+The submission must come from the operator or someone it has authorized.
+
+### Bot documentation
+
+Your submission must link to a working public page that describes what your bot does. The page must not require a login or password.
+
+The documentation must be consistent with your privacy policy, terms, and product pages, and with the categories in your submission.
+
 ### Track your submission
 
 After submitting, track your application's progress in the Cloudflare dashboard under [BotBase > Submission history ↗︎](https://dash.cloudflare.com/?to=/:account/application-security/botbase/history).
 
 | Status | Meaning |
 | --- | --- |
-| Waiting For Review | Cloudflare has received your submission and it is queued for review. |
-| Accepted | Your bot was approved and will appear in BotBase and Radar's bots and agents directory. |
+| Waiting for review | Your submission is queued for review. |
+| Under review | Your submission is being reviewed. You cannot edit it until the review is complete. |
+| Changes requested | Your submission needs changes. Open the submission in the dashboard to see what to change, edit it, and save it to return it for review. |
+| Approved | Your bot was approved and will appear in BotBase and Radar's bots and agents directory. |
 | Rejected | Your submission was declined. Open the submission in the dashboard to see the reason. |
 | Cancelled | The submission was withdrawn. |
 
 The bot must be Verified using one of the following validation methods:
 
 - [Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/)
-- [IP validation](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/)
+- [IP list validation](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/)
+- [Reverse DNS validation](https://developers.cloudflare.com/bots/reference/bot-verification/reverse-dns-validation/)
+
+### Update an existing verified bot
+
+To change a bot that is already verified, such as its verification method, IP list, key directory, user agents, or categories, edit the bot instead of creating a new submission. Cloudflare declines a new submission for an already verified bot as a duplicate.
+
+Only the user who owns the bot, in the account that owns it, can edit the bot. Other users on the same account do not see the bot under **My bots**.
+
+1. In the Cloudflare dashboard, go to the **BotBase** page. [Go to **BotBase** ↗](https://dash.cloudflare.com/?to=/:account/application-security/botbase/directory)
+2. On the **Bots directory** tab, filter the list to *My bots*.
+3. In the row for your bot, open the actions menu and select **Edit bot**.
+
+If your bot is not listed under **My bots**, for example because it was verified before BotBase existed, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to have it assigned to your account.
 
 ### Breach of policy
 
@@ -359,5 +387,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/bots/concepts/bot/verified-bots/#page","headline":"Verified bots","description":"Bots and agents confirmed by Cloudflare as legitimate, such as search engine crawlers and user-driven agents.","url":"https://developers.cloudflare.com/bots/concepts/bot/verified-bots/","inLanguage":"en","image":"https://developers.cloudflare.com/bots/concepts/bot/verified-bots/og.png?v=afbcc2c06cbb5bd0","dateModified":"2026-11-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/bots/concepts/bot/verified-bots/#page","headline":"Verified bots","description":"Bots and agents confirmed by Cloudflare as legitimate, such as search engine crawlers and user-driven agents.","url":"https://developers.cloudflare.com/bots/concepts/bot/verified-bots/","inLanguage":"en","image":"https://developers.cloudflare.com/bots/concepts/bot/verified-bots/og.png?v=afbcc2c06cbb5bd0","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

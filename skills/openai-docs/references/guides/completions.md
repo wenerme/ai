@@ -80,11 +80,11 @@ puts(completion.choices.fetch(0).text)
 ```
 
 
-See the full [API reference documentation](https://platform.openai.com/docs/api-reference/completions) to learn more.
+See the full [API reference documentation](https://developers.openai.com/api/reference/resources/completions/methods/create) to learn more.
 
 #### Inserting text
 
-The completions endpoint also supports inserting text by providing a [suffix](https://developers.openai.com/api/reference/resources/completions/methods/create#completions-create-suffix) in addition to the standard prompt which is treated as a prefix. This need naturally arises when writing long-form text, transitioning between paragraphs, following an outline, or guiding the model towards an ending. This also works on code, and can be used to insert in the middle of a function or file.
+The completions endpoint also supports inserting text by providing a [suffix](https://developers.openai.com/api/reference/resources/completions/methods/create#%28resource%29%20completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20suffix%20%3E%20%28schema%29) in addition to the standard prompt which is treated as a prefix. This need naturally arises when writing long-form text, transitioning between paragraphs, following an outline, or guiding the model towards an ending. This also works on code, and can be used to insert in the middle of a function or file.
 
 
 
@@ -153,7 +153,7 @@ The response format is similar to the response format of the Chat Completions AP
 
 ### Inserting text
 
-The completions endpoint also supports inserting text by providing a [suffix](https://developers.openai.com/api/reference/resources/completions/methods/create#completions-create-suffix) in addition to the standard prompt which is treated as a prefix. This need naturally arises when writing long-form text, transitioning between paragraphs, following an outline, or guiding the model towards an ending. This also works on code, and can be used to insert in the middle of a function or file.
+The completions endpoint also supports inserting text by providing a [suffix](https://developers.openai.com/api/reference/resources/completions/methods/create#%28resource%29%20completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20suffix%20%3E%20%28schema%29) in addition to the standard prompt which is treated as a prefix. This need naturally arises when writing long-form text, transitioning between paragraphs, following an outline, or guiding the model towards an ending. This also works on code, and can be used to insert in the middle of a function or file.
 
 
 
@@ -206,4 +206,4 @@ And an equivalent chat prompt would be:
 
 Likewise, the completions API can be used to simulate a chat between a user and an assistant by formatting the input [accordingly](https://platform.openai.com/playground/p/default-chat?model=gpt-3.5-turbo-instruct).
 
-The difference between these APIs is the underlying models that are available in each. The Chat Completions API supports current GPT models like [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and lower-cost options like [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra).
+The difference between these APIs is the underlying models that are available in each. The Chat Completions API supports current GPT models like [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and lower-cost options like [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra).

@@ -33,7 +33,6 @@ If you enable CMB for a region where a dataset is not available (marked ✘ in t
 | --- | --- | --- | --- | --- |
 | Access Requests | Account | ✅ | ✅ | ✅ |
 | AI Gateway Events | Account | ✅ | ✅ | ✅ |
-| Audit Logs | Account | ✘ | ✅ | ✘ |
 | Browser Isolation User Actions | Account | ✅ | ✅ | ✅ |
 | CASB Findings | Account | ✘ | ✅ | ✘ |
 | Client-side security (formerly Page Shield) | Zone | ✅ | ✅ | ✅ |
@@ -61,6 +60,12 @@ If you enable CMB for a region where a dataset is not available (marked ✘ in t
 | Zaraz Events | Zone | ✅ | ✅ | ✅ |
 | Zero Trust Sessions | Account | ✅ | ✅ | ✅ |
 
+## Audit Logs
+
+Audit logs are not End User Customer Logs, so the Customer Metadata Boundary (CMB) localization commitments in the [Service Specific Terms for our Data Localization Suite ↗︎](https://www.cloudflare.com/service-specific-terms-other-terms/#data-localization-suite-cloudflares-regional-services-geo-key-manager-and-keyless-ssl) do not apply. For accounts with US or EU CMB enabled, Audit Logs v2 provides regional storage and Logpush delivery of account-level audit logs, with certain processing limitations. For details, refer to [Regional storage](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/#regional-storage).
+
+If your account uses EU CMB, create a new Logpush job for the `audit_logs_v2` dataset. A job using the legacy `audit_logs` dataset may send zero records and show no error.
+
 ## Footnotes
 
 1. Customer Metadata Boundary does not apply in this case, as these logs are sent directly from the processing location to your configured destination. [↩](#user-content-fnref-1)
@@ -74,5 +79,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/data-localization/metadata-boundary/logpush-datasets/#page","headline":"Logpush datasets","description":"Logpush datasets that support Customer Metadata Boundary by region.","url":"https://developers.cloudflare.com/data-localization/metadata-boundary/logpush-datasets/","inLanguage":"en","image":"https://developers.cloudflare.com/data-localization/metadata-boundary/logpush-datasets/og.png?v=4db952a355611e51","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/data-localization/metadata-boundary/logpush-datasets/#page","headline":"Logpush datasets","description":"Logpush datasets that support Customer Metadata Boundary by region.","url":"https://developers.cloudflare.com/data-localization/metadata-boundary/logpush-datasets/","inLanguage":"en","image":"https://developers.cloudflare.com/data-localization/metadata-boundary/logpush-datasets/og.png?v=4db952a355611e51","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

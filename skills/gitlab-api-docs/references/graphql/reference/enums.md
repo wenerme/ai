@@ -1097,7 +1097,7 @@ Enum for types of analyzers.
 | `SECRET_DETECTION` | Any kind of secret detection. |
 | `SECRET_DETECTION_PIPELINE_BASED` | Secret detection analyzer. |
 | `SECRET_DETECTION_SECRET_PUSH_PROTECTION` | Secret push protection. Managed via project security settings. |
-| `SKILLGUARD` | Skillguard analyzer. |
+| `SKILL_ANALYZER` | Skill Analyzer. |
 
 ## `AnalyzerTypeForStatus`
 
@@ -1121,7 +1121,7 @@ Analyzer types that can appear in project and group analyzer statuses.
 | `SECRET_DETECTION` | Any kind of secret detection. |
 | `SECRET_DETECTION_PIPELINE_BASED` | Secret detection analyzer. |
 | `SECRET_DETECTION_SECRET_PUSH_PROTECTION` | Secret push protection. Managed via project security settings. |
-| `SKILLGUARD` | Skillguard analyzer. |
+| `SKILL_ANALYZER` | Skill Analyzer. |
 
 ## `AnthropicComplianceIntegrationDisabledReason`
 
@@ -1299,9 +1299,9 @@ Reason an organization cannot start an Artifact Central trial.
 
 | Value | Description |
 | ----- | ----------- |
-| `MULTIPLE_TOP_LEVEL_GROUPS` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Organization has more than one top-level group, so the group to bill is unknown. |
+| `MULTIPLE_TOP_LEVEL_GROUPS` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.On GitLab.com, the organization has more than one top-level group, so the group to bill is unknown. |
 | `NOT_OFFERED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.CustomersDot does not offer a trial, for example because the subscription already used one. |
-| `NO_TOP_LEVEL_GROUP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Organization has no top-level group to bill the trial to. |
+| `NO_TOP_LEVEL_GROUP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.On GitLab.com, the organization has no top-level group to bill the trial to. |
 
 ## `ArtifactCentralTrialState`
 
@@ -4340,7 +4340,7 @@ Member role permission.
 | `READ_ADMIN_PROJECTS` | Read project details in the Admin Area. |
 | `READ_ADMIN_SUBSCRIPTION` | Read subscription details in the Admin area. |
 | `READ_ADMIN_USERS` | Read the user list and user details in the Admin area. |
-| `READ_AGENT_ARTIFACTS` | Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard. |
+| `READ_AGENT_ARTIFACTS` | Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack. |
 | `READ_CODE` | Allows read-only access to the source code in the user interface. Does not allow users to edit or download repository archives, clone or pull repositories, view source code in an IDE, or view merge requests for private projects. You can download individual files because read-only access inherently grants the ability to make a local copy of the file. |
 | `READ_COMPLIANCE_DASHBOARD` | Read compliance capabilities including adherence, violations, and frameworks for groups and projects. |
 | `READ_CONTAINER_REGISTRY_PROTECTION_RULE` | Allows read-only access to container registry repository and tag protection rules, including immutable tag rules. |
@@ -4394,7 +4394,7 @@ Member role standard permission.
 | `MANAGE_SECURITY_POLICY_LINK` | Allows linking security policy projects. |
 | `PULL_CONTAINER_IMAGE` | Grants the ability to pull images from the container registry. |
 | `PUSH_CONTAINER_IMAGE` | Grants the ability to push images to the container registry. |
-| `READ_AGENT_ARTIFACTS` | Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard. |
+| `READ_AGENT_ARTIFACTS` | Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack. |
 | `READ_CODE` | Allows read-only access to the source code in the user interface. Does not allow users to edit or download repository archives, clone or pull repositories, view source code in an IDE, or view merge requests for private projects. You can download individual files because read-only access inherently grants the ability to make a local copy of the file. |
 | `READ_COMPLIANCE_DASHBOARD` | Read compliance capabilities including adherence, violations, and frameworks for groups and projects. |
 | `READ_CONTAINER_REGISTRY_PROTECTION_RULE` | Allows read-only access to container registry repository and tag protection rules, including immutable tag rules. |
@@ -5928,7 +5928,7 @@ Template type for predefined security categories.
 | `SAST_ADVANCED` | SAST ADVANCED scan report. |
 | `SAST_IAC` | SAST IAC scan report. |
 | `SECRET_DETECTION` | SECRET DETECTION scan report. |
-| `SKILLGUARD` | SKILLGUARD scan report. |
+| `SKILL_ANALYZER` | Skill Analyzer scan report. |
 
 ## `SecurityScanEstimateState`
 
@@ -6074,7 +6074,7 @@ The type of the security scanner.
 | `SAST_ADVANCED` | SAST advanced scanner. |
 | `SAST_IAC` | SAST IaC scanner. |
 | `SECRET_DETECTION` | Secret detection scanner. |
-| `SKILLGUARD` | Skillguard scanner. |
+| `SKILL_ANALYZER` | Skill Analyzer scanner. |
 
 ## `SecurityTrackedRefScope`
 

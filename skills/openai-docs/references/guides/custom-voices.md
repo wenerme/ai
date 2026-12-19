@@ -5,7 +5,7 @@
 Custom voices enable you to create a voice for your agent or application. Choose how to create the voice:
 
 - **From a description:** Use prompt-to-voice to generate a voice for [GPT-Live](https://developers.openai.com/api/docs/guides/live.md). Describe the vocal qualities you want in a text prompt.
-- **From a recording:** Provide a consent recording and a short reference sample. These voices can be used with GPT-Live, the [Text to Speech API](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create), the [Realtime API](https://developers.openai.com/api/reference/resources/realtime), or the [Chat Completions API with audio output](https://developers.openai.com/api/docs/guides/audio-chat-completions.md).
+- **From a recording:** Provide a consent recording and a short reference sample. These voices can be used with GPT-Live, the [Text to Speech API](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create), the [Realtime API](https://developers.openai.com/api/reference/resources/realtime/client-events#%28resource%29%20realtime%20%3E%20%28model%29%20realtime_audio_config%20%3E%20%28schema%29%20%3E%20%28property%29%20output%20%2B%20%28resource%29%20realtime%20%3E%20%28model%29%20realtime_audio_config_output%20%3E%20%28schema%29%20%3E%20%28property%29%20voice), or the [Chat Completions API with audio output](https://developers.openai.com/api/docs/guides/audio-chat-completions.md).
 
 To choose an existing GPT-Live voice, see [Voice options](https://developers.openai.com/api/docs/guides/live-conversations.md#voice-options).
 

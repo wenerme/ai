@@ -78,9 +78,9 @@ Supported attributes:
 
 | Attribute | Type | Required | Description |
 |:----------|:--------|:---------|:-------------------------------------|
-| `name`         | string         | yes      | The name of the member role. |
-| `description`  | string         | no       | The description of the member role. |
 | `base_access_level` | integer   | yes      | Base access level for configured role. Valid values are `5` (Minimal Access), `10` (Guest), `15` (Planner), `20` (Reporter), `25` (Security Manager), `30` (Developer), or `40` (Maintainer). |
+| `name`         | string         | no       | The name of the member role. Defaults to `<base access level> - custom`, for example `Developer - custom`. |
+| `description`  | string         | no       | The description of the member role. |
 | `admin_cicd_variables` | boolean | no       | Permission to create, read, update, and delete CI/CD variables. |
 | `admin_compliance_framework` | boolean | no       | Permission to administer compliance frameworks. |
 | `admin_group_member` | boolean | no       | Permission to add, remove, and assign members in a group. |
@@ -275,6 +275,9 @@ Parameters:
 | Attribute | Type                | Required | Description |
 |:----------|:--------|:---------|:-------------------------------------|
 | `id`      | integer or string      | yes      | The ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
+| `base_access_level` | integer   | yes      | Base access level for configured role. Valid values are `5` (Minimal Access), `10` (Guest), `15` (Planner), `20` (Reporter), `25` (Security Manager), `30` (Developer), or `40` (Maintainer). |
+| `name`         | string         | no       | The name of the member role. Defaults to `<base access level> - custom`, for example `Developer - custom`. |
+| `description`  | string         | no       | The description of the member role. |
 | `admin_cicd_variables` | boolean | no       | Permission to create, read, update, and delete CI/CD variables. |
 | `admin_compliance_framework` | boolean | no       | Permission to administer compliance frameworks. |
 | `admin_group_member` | boolean | no       | Permission to add, remove, and assign members in a group. |
@@ -338,12 +341,6 @@ Example response:
   "remove_project": false
 }
 ```
-
-You can use the API to:
-
-- Add a name (required) and description (optional) when you
-  [create a new custom role](../user/custom_roles/_index.md#create-a-custom-member-role).
-- Update an existing custom role's name and description.
 
 ### Remove member role of a group
 

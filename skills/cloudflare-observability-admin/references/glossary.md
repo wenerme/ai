@@ -375,7 +375,7 @@ image: https://developers.cloudflare.com/og-docs.png
 | Tail Worker | A [Tail Worker](https://developers.cloudflare.com/workers/observability/logs/tail-workers/) receives information about the execution of other Workers (known as producer Workers), such as HTTP statuses, data passed to `console.log()` or uncaught exceptions. | Workers |
 | target | A resource with an IP address or hostname that is reachable by Cloudflare, such as a server or web application. | Cloudflare One |
 | target endpoint | The target endpoint is the ultimate destination that a request is sent to by API Shield's routing feature. | API Shield |
-| target hostname | A label used to identify a set of targets in an Access for Infrastructure application. | Cloudflare One |
+| target hostname | The name that Access applications use to select targets. For a hostname target, it is also the hostname users connect to. | Cloudflare One |
 | TCP (Transmission Control Protocol) | A connection-oriented protocol in the transport layer of the Internet Protocol Suite, providing reliable and ordered delivery of data between devices. | Spectrum |
 | TCP Fast Open (TFO) | TCP Fast Open (TFO) is a protocol extension that can significantly improve the speed of establishing TCP connections by allowing data to be sent in the initial SYN packet, rather than requiring a separate handshake before data transmission begins. | Fundamentals |
 | TCP Keep-Alive | A TCP keep-alive is used to maintain a connection between two endpoints by sending packets to check if the connection is still active. This helps prevent idle connections from being prematurely closed. If a response is not received after a defined period, the connection is terminated. | Fundamentals |

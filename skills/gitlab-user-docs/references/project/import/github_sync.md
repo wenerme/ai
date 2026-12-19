@@ -57,9 +57,15 @@ Issues and merge requests keep one assignee unless your license allows several.
 If GitLab can't save a GitHub object, updates skip that object and continue with the others.
 For example, GitLab can't save a release with a name longer than 255 characters.
 The  section then shows how many objects were skipped.
-If you have the Owner role for the project, select
-to see the objects that GitLab couldn't save and why.
+
+To see the objects that GitLab couldn't save and why, select .
 The list also includes objects that failed during the initial import.
+You can view the list only if both of these are true:
+
+- You have the Owner role for the project, or you are an administrator or an [auditor user](../../../administration/auditor_users.md).
+- GitHub is an [allowed import source](../../../administration/settings/import_and_export_settings.md#configure-allowed-import-sources) on the instance.
+
+If you can't view the list, ask someone who can view it to review the skipped objects.
 
 GitLab tries again when the object changes on GitHub.
 

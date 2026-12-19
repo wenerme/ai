@@ -483,7 +483,7 @@ curl https://api.openai.com/v1/agents/automations/auto_123/invocations \
 
 
 
-[Agents](https://developers.openai.com/api/reference/resources/beta/subresources/agents)
+[Agents](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create)
 
 `/v1/agents`
 
@@ -499,7 +499,7 @@ Define the instructions and tools for the task.
 
 
 
-[Automations](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/automations)
+[Automations](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/automations/methods/create)
 
 `/v1/agents/automations`
 
@@ -515,7 +515,7 @@ Save when to run and which session to use.
 
 
 
-[Invocations](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/automations/subresources/invocations)
+[Invocations](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/automations/subresources/invocations/methods/list)
 
 `/v1/agents/automations/{automation_id}/invocations`
 
@@ -531,7 +531,7 @@ See when a task was sent and which session received it.
 
 
 
-[Sessions](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions)
+[Sessions](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create)
 
 `/v1/agents/sessions`
 
@@ -547,7 +547,7 @@ Run the task with conversation history and tools.
 
 
 
-[Session events](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events)
+[Session events](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/stream)
 
 `/v1/agents/sessions/{session_id}/events`
 

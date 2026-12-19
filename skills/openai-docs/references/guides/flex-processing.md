@@ -6,7 +6,7 @@ You can continue using Flex processing on [supported models](https://developers.
 
 For workloads that can run asynchronously, [background mode in the Responses API](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows) offers discounted completion windows on supported models. The 2-hour window is 30% below Standard token pricing, and the 8-hour window is 40% below. The discount applies to every eligible request, including follow-ups.
 
-Flex processing provides lower costs for [Responses](https://developers.openai.com/api/reference/resources/responses) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat) requests in exchange for slower response times and occasional resource unavailability.
+Flex processing provides lower costs for [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) requests in exchange for slower response times and occasional resource unavailability.
 
 Tokens are [priced](https://developers.openai.com/api/docs/pricing.md) at [Batch API rates](https://developers.openai.com/api/docs/guides/batch.md), with additional discounts from [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md).
 
