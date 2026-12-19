@@ -27,7 +27,7 @@ The `inference.provider` setting takes these values:
 
 Under every value except `anthropic`, the server needs no Claude API key. It ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`. The one exception is a [model gateway](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#model-gateway) whose key you tell the server to read from one of those variables.
 
-Agents name models by their Claude API IDs, such as `claude-opus-5-5`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model.
+Agents name models by their Claude API IDs, such as `claude-opus-5-5`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model. If the model is newer than your server’s release, you might need to [add it to the server’s settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#use-a-newer-model).
 
 Some tools and agent settings depend on the provider. Before you choose one, check [Feature support by inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support).
 
@@ -256,3 +256,22 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 The line doesn’t prove that your account has a model enabled. A missing model shows up as a `session.error` on the first turn that uses it.
 
 A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go).
+
+## Use a newer model
+
+To use a model that’s newer than your server’s release, follow the row for your provider. If you change a setting, [restart your servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
+
+| `inference.provider` | What to do |
+| ----- | ----- |
+| `anthropic` or `bedrock` | Usually nothing. The server finds the model in the provider’s model list. |
+| `vertex` or `foundry` | Add the model to [`model_id_overrides`](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#map-a-model-id-that-differs). If your account uses the Claude API ID, map that ID to itself. |
+| `gateway` | Add the model to [`model_map`](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#model-gateway), as you do for every model. |
+
+With `anthropic` or `bedrock`, saving an agent fails with `model is not supported` if the server hasn’t found the model. Check for these causes:
+
+* **The server can’t read the model list:** With `bedrock`, check the [list permissions and `inference.list_models`](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#amazon-bedrock). With `anthropic`, a gateway in `ANTHROPIC_BASE_URL` might not serve the list. To use the model without the list, add a [model entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#model-entries).
+* **Amazon Bedrock lists the model under another ID:** For example, the model has no [inference profile](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) whose ID starts with your `model_id_prefix`. [Map the model ID](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#map-a-model-id-that-differs).
+
+With any provider, `system.message` events are off by default for a newer model. Before you turn them on, see `system_message_supported` in [Model entries](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#model-entries).
+
+If you add a model entry, set its `effort_default`. Otherwise, the model can inherit an earlier model’s default effort level.

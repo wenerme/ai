@@ -20,7 +20,8 @@ image: https://developers.cloudflare.com/bots/reference/bot-verification/og.png?
 Refer to the following pages for more information on Cloudflare's validation methods for [verified bots and agents](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/).
 
 - [Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/)
-- [IP validation](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/)
+- [IP list validation](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/)
+- [Reverse DNS validation](https://developers.cloudflare.com/bots/reference/bot-verification/reverse-dns-validation/)
 
 Was this helpful?
 

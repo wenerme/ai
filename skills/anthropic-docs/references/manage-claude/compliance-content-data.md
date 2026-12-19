@@ -183,7 +183,7 @@ An artifact that Claude creates in a chat can instead be a code artifact (ID pre
 
 ### Tags on a chat
 
-Users can set tags, such as a cost code, on a chat that isn’t in a project. Tags are available in beta to eligible Claude Enterprise organizations. To find out whether your organization is eligible, see [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
+Users can set tags, such as a cost code, on a chat that isn’t in a project. Tags are available to eligible Claude Enterprise organizations. To find out whether your organization is eligible, see [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
 
 [List chats](https://platform.claude.com/docs/en/api/compliance/apps/chats/list) and [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list) return a chat’s tags in a `tags` object. The object maps each tag’s key to the tag’s current value, such as `{"cost_code": "CC-4410"}`.
 

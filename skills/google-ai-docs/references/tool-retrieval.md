@@ -73,7 +73,7 @@ tools = [
 ]
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Convert 100 USD to EUR.",
     tools=tools,
 )
@@ -123,7 +123,7 @@ const tools = [
 ];
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Convert 100 USD to EUR.",
   tools: tools,
 });
@@ -140,7 +140,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Convert 100 USD to EUR.",
     "tools": [
       {"type": "tool_search"},
@@ -447,7 +447,7 @@ tools = [
 
 # Turn 1: the model calls your search tool.
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Look up the billing history for user 123.",
     tools=tools,
 )
@@ -470,7 +470,7 @@ for step in interaction.steps:
 
         # Turn 2: return the matching schemas.
         followup = client.interactions.create(
-            model="gemini-4-hydrogen",
+            model="gemini-helium",
             previous_interaction_id=interaction.id,
             tools=tools,
             input=[
@@ -521,7 +521,7 @@ const tools = [
 
 // Turn 1: the model calls your search tool.
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Look up the billing history for user 123.",
   tools: tools,
 });
@@ -544,7 +544,7 @@ for (const step of interaction.steps) {
 
     // Turn 2: return the matching schemas.
     const followup = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
+      model: "gemini-helium",
       previous_interaction_id: interaction.id,
       tools: tools,
       input: [
@@ -575,7 +575,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Look up the billing history for user 123.",
     "tools": [
       {
@@ -600,7 +600,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "INTERACTION_ID",
     "tools": [
       {
@@ -788,7 +788,7 @@ Python
 fc_step = next(s for s in interaction.steps if s.type == "function_call")
 
 followup = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=interaction.id,
     tools=tools,
     input=[
@@ -810,7 +810,7 @@ JavaScript
 const fcStep = interaction.steps.find((s) => s.type === "function_call");
 
 const followup = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   previous_interaction_id: interaction.id,
   tools: tools,
   input: [
@@ -877,7 +877,7 @@ history = [
 ]
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     input=history,
     tools=tools,
@@ -895,7 +895,7 @@ history.append({
 })
 
 final_interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     input=history,
     tools=tools,
@@ -938,7 +938,7 @@ const history = [
 ];
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   input: history,
   tools: tools,
@@ -955,7 +955,7 @@ history.push({
 });
 
 const finalInteraction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   store: false,
   input: history,
   tools: tools,

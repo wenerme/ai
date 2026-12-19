@@ -69,7 +69,7 @@ onto ungreased baking sheets and bake for 9 to 11 minutes.
 """
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=prompt,
     response_format={
         "type": "text",
@@ -137,7 +137,7 @@ onto ungreased baking sheets and bake for 9 to 11 minutes.
 `;
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: prompt,
   response_format: {
     type: 'text',
@@ -237,7 +237,7 @@ CreateModelInteractionResponseFormat format =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of(prompt))
         .responseFormat(format)
         .build();
@@ -330,7 +330,7 @@ onto ungreased baking sheets and bake for 9 to 11 minutes.`
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model:          interactions.Model("gemini-4-hydrogen"),
+                Model:          interactions.Model("gemini-helium"),
                 Input:          interactions.NewInteractionsInput(prompt),
                 ResponseFormat: &format,
             },
@@ -414,7 +414,7 @@ var prompt = """
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(prompt),
     ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
         ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -435,7 +435,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": "Please extract the recipe from the following text.\nThe user wants to make delicious chocolate chip cookies.\nThey need 2 and 1/4 cups of all-purpose flour, 1 teaspoon of baking soda,\n1 teaspoon of salt, 1 cup of unsalted butter (softened), 3/4 cup of granulated sugar,\n3/4 cup of packed brown sugar, 1 teaspoon of vanilla extract, and 2 large eggs.\nFor the best part, they will need 2 cups of semisweet chocolate chips.\nFirst, preheat the oven to 375°F (190°C). Then, in a small bowl, whisk together the flour,\nbaking soda, and salt. In a large bowl, cream together the butter, granulated sugar, and brown sugar\nuntil light and fluffy. Beat in the vanilla and eggs, one at a time. Gradually beat in the dry\ningredients until just combined. Finally, stir in the chocolate chips. Drop by rounded tablespoons\nonto ungreased baking sheets and bake for 9 to 11 minutes.",
       "response_format": {
         "type": "text",
@@ -533,7 +533,7 @@ Content: 'Congratulations! You''ve won a free cruise to the Bahamas. Click here 
 """
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=prompt,
     response_format={
         "type": "text",
@@ -593,7 +593,7 @@ Content: 'Congratulations! You''ve won a free cruise to the Bahamas. Click here 
 `;
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: prompt,
   response_format: {
     type: 'text',
@@ -685,7 +685,7 @@ CreateModelInteractionResponseFormat format =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of(prompt))
         .responseFormat(format)
         .build();
@@ -774,7 +774,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model:          interactions.Model("gemini-4-hydrogen"),
+                Model:          interactions.Model("gemini-helium"),
                 Input:          interactions.NewInteractionsInput(prompt),
                 ResponseFormat: &format,
             },
@@ -857,7 +857,7 @@ var prompt = """
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(prompt),
     ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
         ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -878,7 +878,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": "Please moderate the following content and provide a decision.\nContent: '\''Congratulations! You have won a free cruise to the Bahamas. Click here to claim your prize: www.definitely-not-a-scam.com'\''",
       "response_format": {
         "type": "text",
@@ -958,7 +958,7 @@ The manager is Alice, who manages Bob and Charlie. Bob manages David.
 """
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=prompt,
     response_format={
         "type": "text",
@@ -1003,7 +1003,7 @@ The manager is Alice, who manages Bob and Charlie. Bob manages David.
 `;
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: prompt,
   response_format: {
     type: 'text',
@@ -1071,7 +1071,7 @@ CreateModelInteractionResponseFormat format =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of(prompt))
         .responseFormat(format)
         .build();
@@ -1137,7 +1137,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model:          interactions.Model("gemini-4-hydrogen"),
+                Model:          interactions.Model("gemini-helium"),
                 Input:          interactions.NewInteractionsInput(prompt),
                 ResponseFormat: &format,
             },
@@ -1183,7 +1183,7 @@ var prompt = """
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(prompt),
     ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
         ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -1204,7 +1204,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": "Generate an organization chart for a small team.\nThe manager is Alice, who manages Bob and Charlie. Bob manages David.",
       "response_format": {
         "type": "text",
@@ -1277,7 +1277,7 @@ client = genai.Client()
 prompt = "The new UI is incredibly intuitive. Add a very long summary to test streaming!"
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=prompt,
     response_format={
         "type": "text",
@@ -1311,7 +1311,7 @@ const feedbackSchema = z.fromJSONSchema(feedbackJsonSchema);
 const client = new GoogleGenAI({});
 
 const stream = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "The new UI is incredibly intuitive. Add a very long summary!",
   response_format: {
     type: 'text',
@@ -1381,7 +1381,7 @@ CreateModelInteractionResponseFormat format =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of(prompt))
         .responseFormat(format)
         .stream(true)
@@ -1451,7 +1451,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model:          interactions.Model("gemini-4-hydrogen"),
+                Model:          interactions.Model("gemini-helium"),
                 Input:          interactions.NewInteractionsInput(prompt),
                 ResponseFormat: &format,
                 Stream:         genai.Ptr(true),
@@ -1499,7 +1499,7 @@ var feedbackJsonSchema = new Dictionary<string, object>
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "The new UI is incredibly intuitive. Add a very long summary to test streaming!"),
     ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
@@ -1529,7 +1529,7 @@ if (response.InteractionSSEStreamEvent != null)
 > **Note:**
 >
 > Preview: This feature is available only to Gemini 4 and Gemini 3 series models,
-> such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, and `gemini-3.8-flash`.
+> such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-4-hydrogen`, and `gemini-3.8-flash`.
 
 Gemini 4 and Gemini 3 let you combine Structured Outputs with built-in tools, including
 [Grounding with Google Search](/docs/google-search),

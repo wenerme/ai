@@ -42,6 +42,12 @@ Processing region for Gateway does not apply to Gateway DNS or network policy pr
 
 Processing region for Gateway is configured at the Cloudflare One account level. The selected region applies to Gateway HTTP traffic from supported on-ramps for the account.
 
+[Regional Services](https://developers.cloudflare.com/data-localization/regional-services/) is part of the [Cloudflare Data Localization Suite (DLS)](https://developers.cloudflare.com/data-localization/). When Regional Services is configured for Cloudflare One, you can switch between processing regions available to your account or return to **Earth (default)**. Contact your account team to confirm or change the available regions.
+
+Cloudflare uses Geo Key Manager to restrict where regional Gateway certificate private keys can be used. You can generate a Cloudflare-managed certificate or upload a customer-managed certificate for each available region. Configure these certificates in Cloudflare One. No separate Geo Key Manager setup is required.
+
+Each processing region where you enable TLS inspection requires its own Gateway certificate. A certificate assigned to one region cannot be selected for another. A region where TLS inspection remains disabled does not require a certificate. If you will use TLS inspection in the destination region, prepare and distribute its certificate before switching. For the complete workflow, refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/).
+
 ### Supported on-ramps
 
 Cloudflare One applies this behavior to traffic sent to Gateway through these on-ramps:
@@ -54,7 +60,7 @@ Cloudflare WAN requires [unified routing](https://developers.cloudflare.com/clou
 
 ### Connection termination is separate from inspection location
 
-These on-ramps create a connection that may terminate at a Cloudflare data center outside the selected region (for example, Cloudflare One Client creates a MASQUE tunnel that may terminate outside the region). HTTPS traffic carried inside the connection remains encrypted until Gateway forwards it to the selected region for TLS decryption and HTTP inspection.
+These on-ramps create a connection that may terminate at a Cloudflare data center outside the selected region. HTTPS traffic carried inside the connection remains encrypted until Gateway forwards it to the selected region for TLS decryption and HTTP inspection.
 
 For connection termination locations, refer to [Connection locations](#connection-locations).
 
@@ -74,9 +80,19 @@ Processing region for Gateway is available in these regions:
 
 Refer to [Region support](https://developers.cloudflare.com/data-localization/region-support/) for region definitions. Contact your account team to configure or inquire about the availability of other regions.
 
-### Gateway limitations
+### Gateway certificates
 
-You can [bring your own certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/) to Gateway, but the certificate cannot be restricted to a specific region.
+You can assign both [Cloudflare-managed and customer-managed Gateway certificates](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/) to an available processing region. Geo Key Manager restricts use of the certificate's private key to its assigned region. Each region where you enable TLS inspection requires a separate certificate. The certificate's assigned region cannot be changed after creation.
+
+If TLS inspection will be enabled in the destination region, prepare a certificate for that region and install it on end-user devices and in any application-specific trust stores before switching. Refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/).
+
+### Region switching
+
+Organizations that use Gateway TLS inspection may switch regions to establish a new TLS inspection configuration when regulatory, contractual, or operational requirements change, or as part of a disaster recovery procedure. Switching the active processing region may interrupt connections and cause packet loss for several minutes or longer. Cloudflare does not automatically switch to a fallback region.
+
+Switching to **Earth (default)** uses the account's default TLS inspection settings and allows processing outside the previously selected region. It does not remove the regions provisioned for the account or their prepared TLS inspection configurations.
+
+### Gateway limitations
 
 [File Sandboxing](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/) processes quarantined files in the United States, regardless of the selected Gateway processing region. Using File Sandboxing with a non-US processing region sends those files outside the selected region.
 
@@ -172,5 +188,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/data-localization/how-to/zero-trust/#page","headline":"Data residency for Cloudflare One","description":"Configure data localization controls for Cloudflare One traffic, private keys, and supported logs.","url":"https://developers.cloudflare.com/data-localization/how-to/zero-trust/","inLanguage":"en","image":"https://developers.cloudflare.com/data-localization/how-to/zero-trust/og.png?v=fc232a5634433dfc","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging","SSH"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/data-localization/how-to/zero-trust/#page","headline":"Data residency for Cloudflare One","description":"Configure data localization controls for Cloudflare One traffic, private keys, and supported logs.","url":"https://developers.cloudflare.com/data-localization/how-to/zero-trust/","inLanguage":"en","image":"https://developers.cloudflare.com/data-localization/how-to/zero-trust/og.png?v=fc232a5634433dfc","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging","SSH"]}
 ```

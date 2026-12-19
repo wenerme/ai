@@ -593,7 +593,7 @@ thinking_dropped messages.1.content.0 prefix_binding_mismatch
 thinking_dropped messages.3.content.0 prefix_binding_mismatch
 ```
 
-With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
+Claude can skip thinking on a turn, so your counts might be lower. With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
 
 ### What each `input_transformations` entry means, and which are yours to fix
 

@@ -55,7 +55,7 @@ Scopes are grouped by high-level API routes and further refined as follows:
 
 For example, a third party can request minimal access, allowing Gitea to act as a simple OpenID Connect (OIDC) Provider. If the third party adds only `public-only` to 'openid', no other or any combination of the scopes `email`, `userinfo`, or `groups`, Gitea will act as a basic Single Sign-On provider. This configuration provides only verification that the user can log in with the correct credentials, supplying only basic information such as username, email, and a list of public memberships in organizations and teams.
 
-When any of the granular scopes known from Personal Access Tokens is introduced, Gitea will not allow full access (as it does by default). Instead, it will build granular access following read or write permissions to resources such as Repositories, Issues, ActivityPub, Admin functions, Organizations, Users, Packages, or miscellaneous features.
+When any of the granular scopes known from Personal Access Tokens is introduced, Gitea will not allow full access (as it does by default). Instead, it will build granular access following read or write permissions to resources such as Repositories, Issues, Admin functions, Organizations, Users, Packages, or miscellaneous features.
 
 > **NOTE:** If third party adds any scope other than the OIDC ones: `openid`, `email`, `profile`, and `groups` or the ones found already in Personal Access Token the scope will fallback to full access as it was the case before v1.23
 
@@ -66,6 +66,7 @@ The approval page displayed to the user shows the list of scopes requested by th
 | Endpoint                 | URL                                 |
 | ------------------------ | ----------------------------------- |
 | OpenID Connect Discovery | `/.well-known/openid-configuration` |
+| Issuer Discovery         | `/.well-known/webfinger`            |
 | Authorization Endpoint   | `/login/oauth/authorize`            |
 | Access Token Endpoint    | `/login/oauth/access_token`         |
 | Token Introspection Endpoint | `/login/oauth/introspect`           |
@@ -93,9 +94,9 @@ Gitea token scopes are as follows:
 | Name | Description                                                                                                                                          |
 | ---- |------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **(no scope)** | Not supported. A scope is required even for public repositories.                                                                                     |
-| **activitypub** | `activitypub` API routes: ActivityPub related operations.                                                                                            |
-| &nbsp;&nbsp;&nbsp; **read:activitypub** | Grants read access for ActivityPub operations.                                                                                                       |
-| &nbsp;&nbsp;&nbsp; **write:activitypub** | Grants read/write/delete access for ActivityPub operations.                                                                                          |
+| **activitypub** | Reserved for future usage.                                                                                                                           |
+| &nbsp;&nbsp;&nbsp; **read:activitypub** | Reserved for future usage.                                                                                                                           |
+| &nbsp;&nbsp;&nbsp; **write:activitypub** | Reserved for future usage.                                                                                                                           |
 | **admin** | `/admin/*` API routes: Site-wide administrative operations (hidden for non-admin accounts).                                                          |
 | &nbsp;&nbsp;&nbsp; **read:admin** | Grants read access for admin operations, such as getting cron jobs or registered user emails.                                                        |
 | &nbsp;&nbsp;&nbsp; **write:admin** | Grants read/write/delete access for admin operations, such as running cron jobs or updating user accounts.                                           |

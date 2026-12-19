@@ -31,6 +31,16 @@ Find the message you see below.
     2. Fix the cause. In the dialog that opens, click **Try again**.
   
   
+    ComfyUI stopped while starting because the NVIDIA driver is too old for the PyTorch version in this build. The **ComfyUI didn't start** dialog shows this notice and opens its logs.
+
+    - **Download driver** opens NVIDIA's driver page. Install the latest driver for your GPU.
+    - **Open Update** appears when the dialog can name a PyTorch version your driver runs. It opens the build's **Overview** tab to switch the build to that PyTorch.
+    - **Change PyTorch** opens the same **Overview** tab when the dialog names no PyTorch version. Pick a different PyTorch there.
+
+    After the driver update or the PyTorch change, start the build again.
+  
+
+  
     ComfyUI stopped while it ran. The **sidebar** tooltip reads **Crashed** with the exit code or signal, and the build page shows **ComfyUI exited unexpectedly**.
 
     - Select **View error** in the quick actions menu to read the message and the last lines ComfyUI printed.

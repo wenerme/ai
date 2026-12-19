@@ -109,7 +109,7 @@ For long-form video content or targeted queries, agentic processing can reduce i
 up to 88% while improving response quality. [Gemini Helium](/docs/models/gemini-helium) defaults to [auto processing](/docs/video-understanding#agentic-video-understanding) (routing short clips statically and long videos agentically), while earlier models default to static processing (extracting frames at 1 FPS). With agentic video understanding, the model inspects the video transcript first and dynamically loads visual segments at higher frame rates and resolutions only where needed. For
 short clips or broad full-video summaries, static processing avoids the internal reasoning (`total_thought_tokens`) and tool round-trips (`total_tool_use_tokens`) of timeline navigation for a faster Time to First Token (TTFT) and lower token overhead.
 
-To use auto or agentic processing with Gemini 4 Carbon, Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
+To use auto or agentic processing with Gemini Carbon, Gemini Neon, Gemini Helium, Gemini Hydrogen, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
 set `processing: "auto"` or `"agentic"` (Interactions API) or
 `media_processing: "AUTO"` or `"AGENTIC"` (GenerateContent API) on your video input. If the
 model does not support agentic processing, it will return an error.

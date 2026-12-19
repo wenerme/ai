@@ -22,6 +22,71 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/access/og.png?
 ## 2026-12-18
 
 
+**OAuth 2.0 Device Authorization Grant for Cloudflare Access**
+
+You can now sign in to an Access-protected app from a CLI running over SSH or in a container without forwarding a callback port. The CLI displays a URL and a short code. Open the URL in a browser, confirm the code, and sign in to approve the request. The CLI gets its token without your browser ever needing to connect to it.
+
+The flow uses the standard OAuth 2.0 Device Authorization Grant (RFC 8628), so clients that support it can use the same flow with Access. Access still applies your sign-in policies. If a policy checks device posture or source IP, it checks the device and network you use to approve the sign-in, not the remote machine running the CLI.
+
+For setup instructions and client requirements, refer to [Device authorization grant](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/#device-authorization-grant).
+
+## 2026-12-18
+
+
+**Connect to Access for Infrastructure targets by hostname instead of IP address (beta)**
+
+You can now create [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/) targets that users connect to by hostname, such as `ssh.internal.local`, instead of by IP address. Previously, a target's hostname was only a label for selecting targets in applications, and users always connected by IP address.
+
+Hostname targets fit infrastructure that changes often, like autoscaling groups and servers that are regularly replaced or re-provisioned. When a server's IP address changes, its target keeps working, so you do not have to update targets to match.
+
+A hostname target works with a hostname route to a Cloudflare Tunnel or Mesh node. The target decides which Access policies apply, and the route carries the traffic to your network. You can use an existing route that already covers the hostname, or create an [exact route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#match-types) for that hostname only. Existing infrastructure applications continue to match targets by hostname or tag, so they select hostname targets without any changes.
+
+Users connect by hostname with the Cloudflare One Client:
+
+```sh
+ssh alice@ssh.internal.local
+```
+
+Hostname targets are also compatible with [browser-based RDP](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/rdp-browser/).
+
+Access applies a hostname target only to connections made by its hostname. If the server's IP address is also reachable, for example through a CIDR route, refer to [Other paths to the server](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#other-paths-to-the-server).
+
+Hostname targets are in beta. For more information, refer to [Hostname targets](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#hostname-targets).
+
+## 2026-12-18
+
+
+**MCP server portals support Enterprise-Managed Authorization**
+
+[MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) support Enterprise-Managed Authorization (EMA) for compatible upstream MCP servers. Users sign in to the portal through Cloudflare Access and can connect to servers they are authorized to use without signing in to each server separately.
+
+The upstream authorization server must support EMA and trust the identity provider that issues the grant. Cloudflare Access supports [Okta Cross App Access (XAA)](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/#configure-okta-cross-app-access-xaa) through the Okta OIDC integration.
+
+For compatibility requirements and setup, refer to [Enterprise-Managed Authorization](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/).
+
+## 2026-12-18
+
+
+**MCP server portals support Events over MCP**
+
+[MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) now support push delivery through the [MCP Events extension ↗︎](https://modelcontextprotocol.io/seps/3415-events-extension). Clients can discover event types with `events/list` and subscribe with `events/stream`. For example, a client can receive incident updates from an authorized upstream server without polling or connecting to the server directly.
+
+Connect to your existing portal URL with a stateless MCP `2026-07-28` client that supports push delivery. Polling and webhooks are not supported through the portal.
+
+For compatibility, permissions, and Gateway inspection details, refer to [Events over MCP](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#events-over-mcp).
+
+## 2026-12-18
+
+
+**Access service token default limit increased to 1,000**
+
+Cloudflare Access increased the default service token limit from 50 to 1,000 per account. If your account has a custom service token limit, it stays the same.
+
+For more information, refer to [Account limits](https://developers.cloudflare.com/cloudflare-one/account-limits/#access).
+
+## 2026-12-18
+
+
 **Restrict SSH sessions to specific actions with Access for Infrastructure (beta)**
 
 Choose which actions users can perform on your SSH servers with [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/). Previously, every user who could connect with SSH received an interactive shell, remote command execution, and SFTP. Now, you can choose from interactive shell, remote command execution, SFTP, and port forwarding.
@@ -302,7 +367,9 @@ The strict service token authentication setting applies consistent behavior to r
 
 Zero Trust organizations created on or after October 5, 2026 have strict service token authentication turned on by default and cannot turn it off. Cloudflare recommends that existing organizations turn it on as well.
 
-Organizations created before October 5, 2026 can configure the setting in the dashboard or through the API.
+From November 11 through December 14, 2026, Cloudflare turned on strict service token authentication for organizations that had never created a service token. Cloudflare skipped organizations that had previously created a token, even if they later deleted it. This update did not affect existing traffic.
+
+Organizations created before October 5, 2026 can still turn the setting on or off in the dashboard or through the API.
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Access settings**. [Go to **Access settings** ↗](https://one.dash.cloudflare.com/?to=/:account/access-controls/settings)
 2. Under **Manage service tokens**, turn on **Strict service token authentication**.

@@ -31,13 +31,13 @@ and **Deprecated agents** sections.
 > Studio. Effective December 15, 2026, API requests to `gemini-4-argon` from
 > existing projects automatically route to
 > [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> [Gemini Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
 > call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or
 > use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
 > the
-> [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+> [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
 > or the
-> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
+> [Gemini Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
 <table>
 <thead>
@@ -635,8 +635,12 @@ May 25, 2026
 > `gemini-2.5-pro` is deprecated and is no longer available to select in Google AI
 > Studio. API requests to `gemini-2.5-pro` automatically route to the replacement
 > model, [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash), at
-> [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Update your model
-> string to `gemini-3.8-flash` and review the breaking API changes in the
+> [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
+> Grounding with Google Search and Grounding with Google Maps also switch from
+> per-prompt to per-query billing, and one prompt can run several queries. See
+> [Counting billed search queries](/docs/google-search#counting-billed-search-queries).
+> Update your model string to `gemini-3.8-flash` and review the breaking API
+> changes in the
 > [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
 
 ### Deprecated models {#gemini-2.5-pro-deprecated-models}
@@ -787,8 +791,12 @@ December 2, 2025
 > `gemini-2.5-flash` is deprecated and is no longer available to select in Google
 > AI Studio. API requests to `gemini-2.5-flash` automatically route to the
 > replacement model, [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite),
-> at [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite). Update
-> your model string to `gemini-3.5-flash-lite` and review the breaking API changes
+> at [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite).
+> Grounding with Google Search and Grounding with Google Maps also switch from
+> per-prompt to per-query billing, and one prompt can run several queries. See
+> [Counting billed search queries](/docs/google-search#counting-billed-search-queries).
+> Update your model string to `gemini-3.5-flash-lite` and review the breaking API
+> changes
 > in the
 > [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite).
 > Access to `gemini-2.5-flash-lite` requires prior Gemini 2.5 model usage.

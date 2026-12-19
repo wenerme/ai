@@ -81,6 +81,7 @@ Mark my to-dos on merge request 42 in project gitlab-org/gitlab as done
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646016) to return `mergeAfter` in the base response in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/632849) to return `milestone` in the base response and accept at most six `include` facets in one call, in GitLab 19.8.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282297) to return `assignees` when no facets are requested in GitLab 19.8.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282792) to accept `discussions_first` and `discussions_after` for pagination of the `discussions` facet in GitLab 19.8.
 
 Retrieves a merge request and, optionally, its diffs, commits, notes, pipelines, discussions, approvals, or
 conflicts.
@@ -113,6 +114,8 @@ Without that permission, the tool succeeds and returns `milestone: null`.
 | `commits_first`     | integer | No       | Number of commits to return after the cursor, up to 100. Applies only when `include` contains `commits`. |
 | `pipelines_after`   | string  | No       | Cursor for forward pagination of pipelines. Applies only when `include` contains `pipelines`. |
 | `pipelines_first`   | integer | No       | Number of pipelines to return after the cursor, up to 100. Applies only when `include` contains `pipelines`. |
+| `discussions_after` | string  | No       | Cursor for the next page of discussions. Use `discussions.pageInfo.endCursor` from the previous response. Applies only when `include` contains `discussions`. |
+| `discussions_first` | integer | No       | Number of discussions to return after the cursor, up to 100. Applies only when `include` contains `discussions`. |
 
 The `diffs` facet returns change statistics by default: overall totals and per-file additions and
 deletions. To get patch text, set `detail` to `full_patch`.

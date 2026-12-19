@@ -73,7 +73,7 @@ inline_requests = [
 ]
 
 inline_batch_job = client.batches.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     src=inline_requests,
     config={
         'display_name': "inlined-requests-job-1",
@@ -107,7 +107,7 @@ const inlinedRequests = [
 ]
 
 const response = await ai.batches.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     src: inlinedRequests,
     config: {
         displayName: 'inlined-requests-job-1',
@@ -156,7 +156,7 @@ BatchJobSource src = BatchJobSource.builder().inlinedRequests(inlineRequests).bu
 CreateBatchJobConfig config =
     CreateBatchJobConfig.builder().displayName("inlined-requests-job-1").build();
 
-BatchJob inlineBatchJob = client.batches.create("gemini-4-hydrogen", src, config);
+BatchJob inlineBatchJob = client.batches.create("gemini-helium", src, config);
 
 System.out.println("Created batch job: " + inlineBatchJob.name().orElse(""));
 ```
@@ -197,7 +197,7 @@ var inlineRequests = new List<InlinedRequest>
 };
 
 var inlineBatchJob = await client.Batches.CreateAsync(
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     src: new BatchJobSource { InlinedRequests = inlineRequests },
     config: new CreateBatchJobConfig { DisplayName = "inlined-requests-job-1" }
 );
@@ -208,7 +208,7 @@ Console.WriteLine($"Created batch job: {inlineBatchJob.Name}");
 REST
 
 ```bash
-curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:batchGenerateContent \
+curl https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:batchGenerateContent \
 -H "x-goog-api-key: $GEMINI_API_KEY" \
 -X POST \
 -H "Content-Type:application/json" \
@@ -456,7 +456,7 @@ from google import genai
 # Assumes `uploaded_file` is the file object from the previous step
 client = genai.Client()
 file_batch_job = client.batches.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     src=uploaded_file.name,
     config={
         'display_name': "file-upload-job-1",
@@ -471,7 +471,7 @@ JavaScript
 ```javascript
 // Assumes `uploadedFile` is the file object from the previous step
 const fileBatchJob = await ai.batches.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     src: uploadedFile.name,
     config: {
         displayName: 'file-upload-job-1',
@@ -498,7 +498,7 @@ BatchJobSource src = BatchJobSource.builder().fileName(uploadedFileName).build()
 CreateBatchJobConfig config =
     CreateBatchJobConfig.builder().displayName("file-upload-job-1").build();
 
-BatchJob fileBatchJob = client.batches.create("gemini-4-hydrogen", src, config);
+BatchJob fileBatchJob = client.batches.create("gemini-helium", src, config);
 
 System.out.println("Created batch job: " + fileBatchJob.name().orElse(""));
 ```
@@ -515,7 +515,7 @@ var client = new Client();
 const string uploadedFileName = "files/my-batch-requests-id";
 
 var fileBatchJob = await client.Batches.CreateAsync(
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     src: new BatchJobSource { FileName = uploadedFileName },
     config: new CreateBatchJobConfig { DisplayName = "file-upload-job-1" }
 );
@@ -528,7 +528,7 @@ REST
 ```bash
 # Set the File ID taken from the upload response.
 BATCH_INPUT_FILE='files/123456'
-curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:batchGenerateContent \
+curl https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:batchGenerateContent \
 -X POST \
 -H "x-goog-api-key: $GEMINI_API_KEY" \
 -H "Content-Type:application/json" \
@@ -891,7 +891,7 @@ inline_requests = [
 ]
 
 inline_batch_job = client.batches.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     src=inline_requests,
     config={
         'display_name': "structured-output-job-1"
@@ -995,7 +995,7 @@ const inlinedRequests = [
 ]
 
 const inlinedBatchJob = await ai.batches.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     src: inlinedRequests,
     config: {
         displayName: 'inlined-requests-job-1',
@@ -1084,7 +1084,7 @@ List<InlinedRequest> inlineRequests =
 
 BatchJob inlineBatchJob =
     client.batches.create(
-        "gemini-4-hydrogen",
+        "gemini-helium",
         BatchJobSource.builder().inlinedRequests(inlineRequests).build(),
         CreateBatchJobConfig.builder().displayName("structured-output-job-1").build());
 
@@ -1188,7 +1188,7 @@ var inlineRequests = new List<InlinedRequest>
 };
 
 var inlineBatchJob = await client.Batches.CreateAsync(
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     src: new BatchJobSource { InlinedRequests = inlineRequests },
     config: new CreateBatchJobConfig { DisplayName = "structured-output-job-1" }
 );

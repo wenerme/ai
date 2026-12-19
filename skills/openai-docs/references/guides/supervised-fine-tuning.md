@@ -103,7 +103,7 @@ If performance improves with 50 good examples, try adding examples to see furthe
 ### Formatting your data
 
 - Use [JSONL format](https://jsonlines.org/), with one complete JSON structure on every line of the training data file
-- Use the [chat completions format](https://developers.openai.com/api/reference/resources/fine_tuning)
+- Use the [chat completions format](https://developers.openai.com/api/docs/guides/fine-tuning-best-practices.md#multi-turn-chat-in-training-data)
 - Your file must have at least 10 lines
 
 
@@ -267,7 +267,7 @@ Call the API to upload your data
 
     
 
-Create a supervised fine-tuning job by calling the [fine-tuning API](https://developers.openai.com/api/reference/resources/fine_tuning):
+Create a supervised fine-tuning job by calling the [fine-tuning API](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/create):
 
 ```bash
 curl https://api.openai.com/v1/fine_tuning/jobs \
@@ -280,7 +280,7 @@ curl https://api.openai.com/v1/fine_tuning/jobs \
 ```
 
 
-The API responds with information about the fine-tuning job in progress. Depending on the size of your training data, the training process may take several minutes or hours. You can [poll the API](https://developers.openai.com/api/reference/resources/fine_tuning) for updates on a specific job.
+The API responds with information about the fine-tuning job in progress. Depending on the size of your training data, the training process may take several minutes or hours. You can [poll the API](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/retrieve) for updates on a specific job.
 
 When the fine-tuning job finishes, your fine-tuned model is ready to use. A completed fine-tune job returns data like this:
 
@@ -324,7 +324,7 @@ When the fine-tuning job finishes, your fine-tuned model is ready to use. A comp
 }
 ```
 
-Note the `fine_tuned_model` property. This is the model ID to use in [Responses](https://developers.openai.com/api/reference/resources/responses) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat) to make API requests using your fine-tuned model.
+Note the `fine_tuned_model` property. This is the model ID to use in [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) to make API requests using your fine-tuned model.
 
 Here's an example of calling the Responses API with your fine-tuned model ID:
 

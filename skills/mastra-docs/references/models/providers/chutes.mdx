@@ -5,7 +5,7 @@ description: "Browse Chutes model IDs, capabilities, context windows, and pricin
 
 # [Chutes logo]Chutes
 
-Access 25 Chutes models through Mastra's model router. Authentication is handled automatically using the `CHUTES_API_KEY` environment variable.
+Access 24 Chutes models through Mastra's model router. Authentication is handled automatically using the `CHUTES_API_KEY` environment variable.
 
 Learn more in the [Chutes documentation](https://llm.chutes.ai).
 
@@ -64,18 +64,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.2
   },
   {
-    "model": "chutes/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 393216,
-    "inputCost": 0.35,
-    "outputCost": 1.4
-  },
-  {
     "model": "chutes/dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
     "imageInput": true,
     "audioInput": false,
@@ -84,8 +72,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.32,
-    "outputCost": 1.28
+    "inputCost": 0.55,
+    "outputCost": 1.4
   },
   {
     "model": "chutes/dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
@@ -132,7 +120,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.35,
+    "inputCost": 0.55,
     "outputCost": 1.4
   },
   {

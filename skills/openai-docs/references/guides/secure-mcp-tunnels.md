@@ -198,7 +198,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "input": "Use the private MCP server to answer my request.",
     "tools": [
       {
@@ -236,7 +236,7 @@ curl https://api.openai.com/v1/responses \
 Secure MCP Tunnel separates tunnel transport from app-level product logging:
 
 - Tunnel control-plane auth, long-poll / response traffic, and individual tunnel transport requests are not emitted as ChatGPT Compliance Platform app events by the tunnel path.
-- Tunnel metadata changes are exposed through the API Platform [Audit logs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs) surface as `tunnel.created`, `tunnel.updated`, and `tunnel.deleted`.
+- Tunnel metadata changes are exposed through the API Platform [Audit logs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs/methods/list) surface as `tunnel.created`, `tunnel.updated`, and `tunnel.deleted`.
 - When ChatGPT reaches a custom app through Secure MCP Tunnel, the tunnel remains only the transport path. Normal app-level compliance logging still applies on the app path, including app invocation logs and app auth lifecycle logs such as `APP_AUTH_LOG` when the app is linked or unlinked.
 
 ## Advanced: Allowlisted HTTP callouts

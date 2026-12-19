@@ -16,11 +16,11 @@ Gemini Helium (`gemini-helium`) delivers best-in-class intelligence with speed a
 > Migrate this project to gemini-helium using https://aistudio.google.com/docs/models/gemini-helium.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
 > ```
 
-Gemini Helium is available on both the free and paid tiers in Google AI Studio and the Gemini API (across both GenerateContent and the Interactions API). Building on [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen), it improves speed and output efficiency across high-volume workloads, parallel subagents, computer use, coding, and sharper knowledge work with a unified 1M-token context window. It also adds a `minimal` [thinking level](/docs/thinking#understanding-thinking-levels) alongside `low`, `medium`, the default `high`, and `xhigh`, and defaults to [automatic video processing](/docs/video-understanding#agentic-video-understanding).
+Gemini Helium is available on both the free and paid tiers in Google AI Studio and the Gemini API (across both GenerateContent and the Interactions API). Building on [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen), it improves speed and output efficiency across high-volume workloads, parallel subagents, computer use, coding, and sharper knowledge work with a unified 1M-token context window. It also adds a `minimal` [thinking level](/docs/thinking#understanding-thinking-levels) alongside `low`, `medium`, the default `high`, and `xhigh`, and defaults to [automatic video processing](/docs/video-understanding#agentic-video-understanding).
 
 [Build in AI Studio](https://aistudio.google.com/apps?model=gemini-helium) — Build full-stack web apps in AI Studio Build.
 
-[Migrate from Hydrogen](/docs/whats-new-gemini-helium#migrate-from-gemini-4-hydrogen) — Upgrade existing Gemini 4 Hydrogen workloads with the migration checklist.
+[Migrate from Hydrogen](/docs/whats-new-gemini-helium#migrate-from-gemini-4-hydrogen) — Upgrade existing Gemini Hydrogen workloads with the migration checklist.
 
 [Model card](/docs/models/gemini-helium) — View token limits, supported capabilities, and full specifications.
 
@@ -83,7 +83,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 ## What's new in Gemini Helium {#whats-new-gemini-helium}
 
-* **Speed and efficiency at scale:** Improves speed and output efficiency over [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) across high-volume workloads, parallel subagents, computer use, coding, and sharper knowledge work.
+* **Speed and efficiency at scale:** Improves speed and output efficiency over [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen) across high-volume workloads, parallel subagents, computer use, coding, and sharper knowledge work.
 * **Five configurable thinking levels:** Adds `minimal` (near-off thinking) alongside `low`, `medium`, `high` (default), and `xhigh`, letting you dial latency down for simple turns or scale up for multi-step reasoning. See the [thinking levels](/docs/whats-new-gemini-helium#understanding-thinking-levels) section for details.
 * **Automatic video processing by default:** Defaults unspecified video parts to `"auto"`, routing short clips through static processing and long videos through agentic processing without client-side duration checks. See [Automatic video processing](/docs/whats-new-gemini-helium#auto-video-processing).
 * **Streamlined PDF processing by default:** Sends rendered 288 DPI page images (`page_image`) only when `processing` options are omitted instead of duplicating extracted embedded text—Gemini still reads text visually from those rendered page images. To include extracted PDF text alongside page images, set `content_layers` to `["page_image", "page_text"]` (passing `["page_text"]` alone omits rendered page images, and explicitly requesting `page_text` bills the extracted text tokens; see [Document processing](/docs/document-processing#tokens-and-billing)).
@@ -172,9 +172,9 @@ For SDK version minimums, multi-turn `step_list` replay rules, and token countin
 
 ## Choosing between Helium, Hydrogen, Carbon, Neon, and other models {#choosing-between-models}
 
-Gemini Helium succeeds [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks. Use [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) for hard architecture, debugging, science, and security verification, or [Gemini 4 Neon](/docs/whats-new-gemini-4-neon) for frontier-level intelligence with fast end-to-end task completion across complex software engineering and knowledge work. Keep [Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6) for high-volume classification, routing, and sub-second latency targets.
+Gemini Helium succeeds [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen) for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks. Use [Gemini Carbon](/docs/whats-new-gemini-4-carbon) for hard architecture, debugging, science, and security verification, or [Gemini Neon](/docs/whats-new-gemini-4-neon) for frontier-level intelligence with fast end-to-end task completion across complex software engineering and knowledge work. Keep [Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6) for high-volume classification, routing, and sub-second latency targets.
 
-You can also pair Gemini 4 Neon (or Gemini 4 Carbon for long-horizon deep verification) with Gemini Helium in one workflow—using Neon to plan system interfaces or debug across repositories, then delegating code edits, parallel subagent tasks, and test runs to Helium. For side-by-side comparisons, specialized model recommendations, and multi-model code examples, see [Choosing a model](/docs/choosing-a-model).
+You can also pair Gemini Neon (or Gemini Carbon for long-horizon deep verification) with Gemini Helium in one workflow—using Neon to plan system interfaces or debug across repositories, then delegating code edits, parallel subagent tasks, and test runs to Helium. For side-by-side comparisons, specialized model recommendations, and multi-model code examples, see [Choosing a model](/docs/choosing-a-model).
 
 ## Understanding thinking levels {#understanding-thinking-levels}
 
@@ -252,7 +252,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
 > /gemini-api-dev migrate my app to Gemini Helium
 > ```
 
-### Migrate from Gemini 4 Hydrogen and other Gemini 4 models {#migrate-from-gemini-4-hydrogen}
+### Migrate from Gemini Hydrogen and other Gemini 4 models {#migrate-from-gemini-4-hydrogen}
 
 If you run `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, or `gemini-4-argon` today, switching to `gemini-helium` uses the same core request schema with three behavior updates to check:
 
@@ -752,9 +752,9 @@ For rate limits, see the [rate limits page](/docs/rate-limits).
 
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
-* [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
-* [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
-* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
+* [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen)
+* [Gemini Carbon](/docs/whats-new-gemini-4-carbon)
+* [Gemini Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)

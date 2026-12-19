@@ -14,4 +14,8 @@ keywords: Ultralytics, ultralytics.utils.export.coreai, API reference, YOLO, Pyt
 
 <hr>
 
+## ::: ultralytics.utils.export.coreai._upsample_bilinear2d
+
+<hr>
+
 ## ::: ultralytics.utils.export.coreai.torch2coreai

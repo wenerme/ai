@@ -82,7 +82,7 @@ Review definitions for Cloudflare One terms.
 | SSH | Secure Shell (SSH) protocol allows users to connect to infrastructure remotely and execute commands. |
 | SSO | Single Sign-On (SSO) is a technology that combines multiple application logins into one, requiring users to enter credentials only once. |
 | target | A resource with an IP address or hostname that is reachable by Cloudflare, such as a server or web application. |
-| target hostname | A label used to identify a set of targets in an Access for Infrastructure application. |
+| target hostname | The name that Access applications use to select targets. For a hostname target, it is also the hostname users connect to. |
 | team domain | A unique subdomain assigned to your Cloudflare account (for example, `<your-team-name>.cloudflareaccess.com`), where users will find the apps you have secured behind Cloudflare One. |
 | team name | The customizable portion of your team domain (`<your-team-name>.cloudflareaccess.com`). You can view your team name in Cloudflare One under **Settings**. |
 | Terraform | An infrastructure as code software tool that allows you to deploy services from different providers using a standardized configuration syntax. |

@@ -77,6 +77,14 @@ If you can't submit a request in the portal, use the [quota request form](https:
 
 Requests are subject to review and approval. An approved increase adds quota without changing your tier or bypassing model-access requirements.
 
+### How does quota work for Cloud Solution Provider (CSP) subscriptions?
+
+Customers with a partner-led Cloud Solution Provider (CSP) subscription can't request quota increases above the Tier 1 default limits, and they aren't eligible for automatic tier upgrades. If you're a CSP customer and need more quota, contact your CSP partner.
+
+Only the CSP partner can request more quota for a customer's subscription. As the partner, you need an Azure role on the customer's subscription that lets you submit quota requests, such as Owner, Contributor, or Quota Request Operator. For details about how partners get access to customer subscriptions, see [Manage subscriptions and resources under the Azure plan](https://learn.microsoft.com/en-us/partner-center/customers/azure-plan-manage).
+
+Submit the request in the [Microsoft Foundry](https://ai.azure.com/?cid=learnDocs) portal. If you can't submit it in the portal, use the [quota request form](https://aka.ms/oai/stuquotarequest) and state that you're the CSP partner requesting quota for your customer.
+
 ### Can free trial, student, or Visual Studio subscriptions request more quota?
 
 The following subscription offers are limited to the Free tier (Tier 0). They aren't eligible for quota increases beyond the Tier 0 default limits, and they don't qualify for tier upgrades:

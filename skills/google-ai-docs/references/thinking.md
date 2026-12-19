@@ -102,7 +102,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Explain the concept of Occam's Razor and provide a simple, everyday example."
 )
 print(interaction.output_text)
@@ -116,7 +116,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Explain the concept of Occam's Razor and provide a simple, everyday example."
 });
 console.log(interaction.output_text);
@@ -136,7 +136,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(
             InteractionsInput.of(
                 "Explain the concept of Occam's Razor and provide a simple, everyday example."))
@@ -172,7 +172,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Explain the concept of Occam's Razor and provide a simple, everyday example."),
         }),
     })
@@ -196,7 +196,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Explain the concept of Occam's Razor and provide a simple, everyday example."),
 });
@@ -212,7 +212,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Explain the concept of Occam'\''s Razor and provide a simple example."
   }'
 ```
@@ -231,7 +231,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What is the sum of the first 50 prime numbers?",
     generation_config={
         "thinking_summaries": "auto"
@@ -262,7 +262,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "What is the sum of the first 50 prime numbers?",
     generation_config: {
         thinking_summaries: "auto"
@@ -311,7 +311,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("What is the sum of the first 50 prime numbers?"))
         .generationConfig(
             GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -365,7 +365,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("What is the sum of the first 50 prime numbers?"),
             GenerationConfig: &interactions.GenerationConfig{
                 ThinkingSummaries: interactions.ThinkingSummariesAuto.ToPointer(),
@@ -402,7 +402,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What is the sum of the first 50 prime numbers?"),
     GenerationConfig = new GenerationConfig
     {
@@ -447,7 +447,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the sum of the first 50 prime numbers?",
     "generation_config": {
       "thinking_summaries": "auto"
@@ -494,7 +494,7 @@ thoughts = ""
 answer = ""
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=prompt,
     generation_config={
         "thinking_summaries": "auto"
@@ -534,7 +534,7 @@ let thoughts = "";
 let answer = "";
 
 const stream = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: prompt,
     generation_config: {
         thinking_summaries: "auto"
@@ -595,7 +595,7 @@ StringBuilder answer = new StringBuilder();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of(prompt))
         .generationConfig(
             GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -665,7 +665,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput(prompt),
             GenerationConfig: &interactions.GenerationConfig{
                 ThinkingSummaries: interactions.ThinkingSummariesAuto.ToPointer(),
@@ -720,7 +720,7 @@ var answer = new StringBuilder();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(prompt),
     GenerationConfig = new GenerationConfig
     {
@@ -767,7 +767,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H 'Content-Type: application/json' \
   --no-buffer \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Alice, Bob, and Carol each live in a different house on the same street: red, green, and blue. Alice does not live in the red house. Bob does not live in the green house. Carol does not live in the red or green house. Which house does each person live in?",
     "generation_config": {
       "thinking_summaries": "auto"
@@ -781,7 +781,7 @@ and events, for example:
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_xxx","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_xxx","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: step.start
 data: {"index":0,"step":{"signature":"","summary":[{"text":"**Evaluating the clues**\n\nI'm considering...","type":"text"}],"type":"thought"},"event_type":"step.start"}
@@ -835,7 +835,7 @@ control this behavior using the `thinking_level` parameter. To compare models ac
 
 ### Understanding thinking levels {#understanding-thinking-levels}
 
-The `thinking_level` is your main control over quality, latency, and token use in [Gemini 4 Neon](/docs/whats-new-gemini-4-neon), [Gemini Helium](/docs/whats-new-gemini-helium), and [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen). All three models default to `high` and support `xhigh`, and Gemini Helium also supports `minimal`:
+The `thinking_level` is your main control over quality, latency, and token use in [Gemini Neon](/docs/whats-new-gemini-4-neon), [Gemini Helium](/docs/whats-new-gemini-helium), and [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen). All three models default to `high` and support `xhigh`, and Gemini Helium also supports `minimal`:
 
 | Thinking level | Token use | When to use |
 | :--- | :--- | :--- |
@@ -855,7 +855,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Audit this payment retry queue for race conditions and rewrite the lock acquisition logic.",
     generation_config={
         "thinking_level": "xhigh"
@@ -873,7 +873,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic.",
   generation_config: {
     thinking_level: "xhigh",
@@ -893,7 +893,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic."),
     GenerationConfig = new GenerationConfig
@@ -913,7 +913,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H 'Content-Type: application/json' \
   -X POST \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic.",
     "generation_config": {
       "thinking_level": "xhigh"
@@ -931,7 +931,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Provide a list of 3 famous physicists and their key contributions",
     generation_config={
         "thinking_level": "low"
@@ -948,7 +948,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Provide a list of 3 famous physicists and their key contributions",
     generation_config: {
         thinking_level: "low"
@@ -973,7 +973,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(
             InteractionsInput.of(
                 "Provide a list of 3 famous physicists and their key contributions"))
@@ -1010,7 +1010,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Provide a list of 3 famous physicists and their key contributions"),
             GenerationConfig: &interactions.GenerationConfig{
                 ThinkingLevel: interactions.ThinkingLevelLow.ToPointer(),
@@ -1037,7 +1037,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Provide a list of 3 famous physicists and their key contributions"),
     GenerationConfig = new GenerationConfig
@@ -1057,7 +1057,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Provide a list of 3 famous physicists and their key contributions",
     "generation_config": {
       "thinking_level": "low"
@@ -1161,7 +1161,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Explain the concept of Occam's Razor."))
         .build();
 
@@ -1199,7 +1199,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Explain the concept of Occam's Razor."),
         }),
     })
@@ -1228,7 +1228,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Explain the concept of Occam's Razor."),
 });
 

@@ -1120,25 +1120,7 @@ The request body has a `limits` array of one or more `{type, value}` entries, ea
 * A `value` of `null` clears the override, so the workspace inherits the organization’s value again. Clearing a limiter type that has no override changes nothing.
 * Limiter types that the request doesn’t name keep their current values.
 
-You can set these limiter types: `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, `input_tokens_per_minute_cache_aware`, `tokens_per_minute`, `tokens_per_day`, `tool_uses_per_second`, and, where the list endpoints show them for your organization, the [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) limits `fast_itpmca` (input tokens per minute, cache-aware) and `fast_otpm` (output tokens per minute). Which of them a group accepts depends on its `group.type`:
-
-* `model_group`: every type except `tool_uses_per_second`
-* `web_search`: `tool_uses_per_second` only
-* `batch`: `requests_per_minute` only
-
-You can clear any of the limiter types listed earlier on any of these groups. The list endpoints can return limiter types that you can’t set, such as `enqueued_batch_requests`; sending one returns a 400 error.
-
-The API stores a value above the organization’s limit for the same limiter type, but it enforces the lower of the two. The response’s `org_limit` shows the organization’s value.
-
-Changes take effect within about an hour. Until a change takes effect, the workspace’s requests are still limited by the previous values.
-
-The API checks the whole request before it changes anything, so an invalid entry fails the request with a 400 error and changes nothing. If a request passes validation, the API then applies the entries one at a time. If applying one fails, the request returns an error and the entries before it stay applied. Each entry sets or clears an absolute value, so you can safely send the same request again. A resend replaces any change that someone else made in between to the limiter types it names.
-
-<Note>
-  Setting workspace rate limits is not available on [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws).
-</Note>
-
-Raise the workspace’s requests per minute for the Claude Opus 5.5 group to 2,000 and clear its input tokens per minute override:
+The following request updates a workspace’s limits for the Claude Opus 5.5 group. It raises requests per minute to 2,000 and clears the override for input tokens per minute:
 
 <CodeGroup>
   ```bash cURL
@@ -1376,7 +1358,29 @@ The response is the group’s entry, in the shape of one entry in the workspace 
 }
 ```
 
+Changes take effect within about an hour. Until a change takes effect, the workspace’s requests are still limited by the previous values.
+
+Setting workspace rate limits is not available on [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws).
+
+#### Limiter types and values
+
+The limiter types that you can set for a group depend on its `group.type`:
+
+* `model_group`: `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, `input_tokens_per_minute_cache_aware`, `tokens_per_minute`, and `tokens_per_day`
+* `web_search`: `tool_uses_per_second` only
+* `batch`: `requests_per_minute` only
+
+A `model_group` also accepts [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) limits, where the list endpoints show them for your organization. Their types are `fast_itpmca` (input tokens per minute, cache-aware) and `fast_otpm` (output tokens per minute).
+
+You can clear any limiter type listed earlier on any of these groups. The list endpoints can return limiter types that you can’t set, such as `enqueued_batch_requests`; sending one returns a 400 error.
+
+The API stores a value above the organization’s limit for the same limiter type, but it enforces the lower of the two. The response’s `org_limit` shows the organization’s value.
+
+#### Errors and retries
+
 The endpoint returns a 400 error for an invalid request or an archived workspace. It returns a 404 error when the workspace isn’t found, or when `rate_limit_id` names a group that the workspace can’t use.
+
+The API checks the whole request before it changes anything, so an invalid entry fails the request with a 400 error and changes nothing. If a request passes validation, the API then applies the entries one at a time. If applying one fails, the request returns an error and the entries before it stay applied. Each entry sets or clears an absolute value, so you can safely send the same request again. A resend replaces any change that someone else made in between to the limiter types it names.
 
 ## Filtering by group type
 

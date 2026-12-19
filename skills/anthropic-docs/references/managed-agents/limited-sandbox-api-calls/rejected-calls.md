@@ -23,12 +23,13 @@ Where a cell lists two errors, the call can return either one.
 | What the call does | Error with a key from the session’s organization | Error with a key from another organization |
 | ----- | ----- | ----- |
 | Redeems a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) (some Messages API requests) | 400 | 400 or 403 |
-| Creates or updates agents, sessions, environments, or [deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) | 400 (starts at a later date) | 400 or 403 |
-| Sends session events, or runs or unpauses a deployment | 400 (starts at a later date) | 400 or 403 |
-| [Adds a file](https://platform.claude.com/docs/en/managed-agents/files#managing-files-on-a-running-session) to a session or [rotates a repository’s token](https://platform.claude.com/docs/en/managed-agents/github#managing-repositories-on-a-running-session) | 400 (starts at a later date) | 400 or 403 |
+| Creates or updates agents, sessions, environments, or [deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) | 400 | 400 or 403 |
+| Sends session events, or runs or unpauses a deployment | 400 | 400 or 403 |
+| [Adds a file](https://platform.claude.com/docs/en/managed-agents/files#managing-files-on-a-running-session) to a session or [rotates a repository’s token](https://platform.claude.com/docs/en/managed-agents/github#managing-repositories-on-a-running-session) | 400 | 400 or 403 |
 | Creates or updates an `mcp_oauth` [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults) and includes a `refresh` (csharp, go: `Refresh`) block | 403 (already fails) | 403 (already fails) |
 | Creates an `mcp_oauth` or `static_bearer` vault credential or updates its `auth` (csharp, go: `Auth`), with no `refresh` (csharp, go: `Refresh`) block | 403 (starts at a later date) | 403 |
 | Creates an `environment_variable` vault credential or updates its `auth` (csharp, go: `Auth`) | 403 (starts at a later date) | 403 |
+| Creates or updates a vault, or creates or updates a vault credential in any other way, such as a change to only its `display_name` (java, php: `displayName`; csharp, go: `DisplayName`) or `metadata` (csharp, go: `Metadata`) | 403 (starts at a later date) | 403 |
 | [Validates an `mcp_oauth` vault credential](https://platform.claude.com/docs/en/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) | 400 (already fails) | 400 or 403 (already fails) |
 | Creates, updates, or deletes [memory stores](https://platform.claude.com/docs/en/managed-agents/memory) or memories, archives a memory store, or redacts a memory version | 403 (already fails) | 403 (already fails) |
 
@@ -41,8 +42,8 @@ These calls also fail when another organization owns the key. “Other” means 
 | File upload and download requests | 404 |
 | Other Files API requests, and Messages API, Message Batches API, Models API, and similar requests | 403 |
 | Other requests for agents, sessions, environments, or deployments, including reads | 403 |
-| Other requests that create, read, update, or archive vaults or vault credentials | 403 |
-| Requests that read memory stores, memories, or memory versions | 403 (starts at a later date) |
+| Requests that read or archive vaults or vault credentials | 403 |
+| Requests that read memory stores, memories, or memory versions | 403 |
 | Requests that [trigger a Claude Code routine](https://platform.claude.com/docs/en/api/claude-code/routines-fire) (the routine’s token counts as the key) | 403 |
 
 ## Calls that these errors do not affect
@@ -52,9 +53,11 @@ With a key from the session’s organization, the calls that the errors in the t
 * Requests that read or archive agents, sessions, environments, or deployments
 * Requests that delete sessions or environments
 * Requests that read or delete session resources
-* Requests that create, read, update, archive, or delete vaults
-* Requests that read, archive, or delete vault credentials
-* Requests that update only the `display_name` (java, php: `displayName`; csharp, go: `DisplayName`) or `metadata` (csharp, go: `Metadata`) of a vault credential
+* Requests that read, archive, or delete vaults or vault credentials
+
+<Warning>
+  From the sandbox, do not archive or delete a vault or a vault credential to replace it. After that call, the credential, or each credential in the vault, can’t be used again, and creating the replacement [can fail with any key](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/rejected-calls#calls-that-fail-with-a-key-from-any-organization). Make both calls from your own machine, CI, or servers.
+</Warning>
 
 The memory store rows in the tables apply only to Claude API calls. The agent can still read and write files in the memory stores mounted under `/mnt/memory/`, as each store’s access mode allows. For how mounts work, see [How the agent accesses memory](https://platform.claude.com/docs/en/managed-agents/memory#how-the-agent-accesses-memory).
 

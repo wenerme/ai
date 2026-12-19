@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-File search is a tool available in the [Responses API](https://developers.openai.com/api/reference/resources/responses).
+File search is a tool available in the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
 It enables models to retrieve information in a knowledge base of previously uploaded files through semantic and keyword search.
 By creating vector stores and uploading files to them, you can augment the models' inherent knowledge by giving them access to these knowledge bases or `vector_stores`.
 
@@ -1075,17 +1075,17 @@ _For `text/` MIME types, the encoding must be one of `utf-8`, `utf-16`, or `asci
 <td>
 
 
-    [Responses](https://developers.openai.com/api/reference/resources/responses)
+    [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 
 
 
-    [Chat Completions](https://developers.openai.com/api/reference/resources/chat)
+    [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 
 
 
 
-    [Assistants](https://developers.openai.com/api/reference/resources/beta/subresources/assistants)
+    [Assistants (retired)](https://developers.openai.com/api/docs/assistants/migration.md)
 
 
 </td>

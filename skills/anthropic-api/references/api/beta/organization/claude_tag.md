@@ -1121,6 +1121,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1692,6 +1694,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2142,6 +2146,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2575,6 +2581,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -3102,6 +3110,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -3114,7 +3124,13 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `type: "slack_channel_deleted"`
 
+  - `slack_channel_id: string`
+
+    The removed channel's identifier, starting with `slch_`.
+
   - `id: string`
+
+    **Deprecated**: Use `slack_channel_id` instead. It always has the same value as `id`.
 
     The removed channel's identifier.
 
@@ -3159,6 +3175,7 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$ID \
 ```json
 {
   "id": "id",
+  "slack_channel_id": "slack_channel_id",
   "type": "slack_channel_deleted"
 }
 ```
@@ -3308,6 +3325,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -3761,6 +3780,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4197,6 +4218,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -4738,6 +4761,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4962,6 +4987,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -5176,6 +5203,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -5414,6 +5443,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -5606,6 +5637,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -5846,6 +5879,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -6046,6 +6081,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -6326,6 +6363,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -6556,6 +6595,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -6816,6 +6857,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -7042,6 +7085,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -7054,7 +7099,13 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `type: "bundle_target_deleted"`
 
+  - `bundle_target_id: string`
+
+    The identifier the Bundle Target had.
+
   - `id: string`
+
+    **Deprecated**: Use `bundle_target_id` instead. It always has the same value as `id`.
 
     The identifier the Bundle Target had.
 
@@ -7095,6 +7146,7 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/ta
 ```json
 {
   "id": "id",
+  "bundle_target_id": "bundle_target_id",
   "type": "bundle_target_deleted"
 }
 ```

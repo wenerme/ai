@@ -21,11 +21,15 @@ Note
 
 Only available on Enterprise plans.
 
-Enterprise customers who do not wish to install a [Cloudflare certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/) have the option to upload their own root certificate to Cloudflare. This feature is sometimes referred to as Bring Your Own Public Key Infrastructure (BYOPKI). Gateway will use your uploaded certificate to encrypt all sessions between the end user and Gateway, enabling all HTTPS inspection features that previously required a Cloudflare certificate. You can upload multiple certificates to your account, but only one can be active at any given time. You also need to upload a private key to intercept domains with JIT certificates and to enable the [block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/).
+Enterprise customers who do not want to install a Cloudflare-managed certificate can upload their own root certificate to Cloudflare. This feature is sometimes referred to as Bring Your Own Public Key Infrastructure (BYOPKI). Gateway uses the uploaded certificate to encrypt inspected sessions between end users and Gateway. You must upload the private key to intercept domains with just-in-time certificates and enable the [Gateway block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/).
+
+The [Cloudflare Data Localization Suite (DLS)](https://developers.cloudflare.com/data-localization/) includes [Regional Services](https://developers.cloudflare.com/data-localization/regional-services/). When Regional Services is configured for Cloudflare One, assign each uploaded certificate to **Earth (default)** or an available processing region. Cloudflare uses Geo Key Manager to restrict private-key use to the assigned region. Configure the certificate in Cloudflare One. No separate Geo Key Manager setup is required.
+
+Each processing region where you enable TLS inspection requires its own custom Gateway certificate. A region where TLS inspection remains disabled does not require a certificate. A certificate assigned to one region cannot be selected for another region, and its assigned region cannot be changed after upload. Gateway uses the selected certificate when its region is active and TLS inspection is enabled. If a selected certificate expires, Gateway continues to use it and client applications may reject the resulting TLS handshakes. Rotate selected certificates before they expire.
 
 You can upload either a root certificate or a full certificate chain (root certificate plus intermediate certificates). Uploading a certificate chain allows end-user devices to only install the root certificate, which can simplify certificate management for larger enterprises.
 
-You can upload up to five custom root certificates. If your organization requires more than five certificates, contact your account team.
+The custom certificate limit depends on your account entitlement and is shown in the dashboard. If your organization requires more certificates, contact your account team.
 
 Caution
 
@@ -119,14 +123,20 @@ When preparing your certificate and private key for upload, be sure to remove an
 
 You can upload a single root certificate or a full certificate chain. When uploading a certificate chain via the dashboard, API, or Terraform, concatenate the root certificate and any intermediate certificates in PEM format, with the root certificate first.
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings** > **Inspection certificates**.
-2. Select **Upload certificate**.
-3. Enter the private key and SSL certificate you generated or select **Paste certificate from file** to upload them from a file. If uploading a certificate chain, paste all certificates (root and intermediates) in PEM format with the root certificate first.
-4. Select **Upload custom certificate**.
+1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Traffic settings**.
+2. Expand **Inspection certificates**.
+3. Select **Upload certificate**.
+4. If Regional Services is configured, in **Processing region**, select **Earth (default)** or an available region. Otherwise, skip this step.
+
+   The processing region cannot be changed after the certificate is uploaded. To use a certificate in another region, upload a new certificate for that region.
+5. Enter the **Private key** and **SSL certificate**. Alternatively, select **Paste private key from file** and **Paste certificate from file** to upload them. If uploading a certificate chain, paste all certificates (root and intermediates) in PEM format with the root certificate first.
+6. Select **Upload custom certificate**.
 
    You can now [use the generated custom root certificate](#use-a-custom-root-certificate) for inspection.
 
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** and **SSL and Certificates Write** permissions.
+
+The generated `cf ssl mtls-certificates create` options do not currently include a dedicated regional assignment option. The following procedure uploads a certificate for **Earth (default)**. To upload a regional certificate with `cf`, use `--body` to send the complete request body with the `geo_key_policy` described in the API procedure. You can also use the Dashboard.
 
 1. Upload the certificate and private key with `cf ssl mtls-certificates create`. Replace `custom-root-cert.pem` and `custom-root-private-key.pem` with your PEM file paths:
 
@@ -139,7 +149,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
    ```
 
    If uploading a certificate chain, the certificate file must contain the root certificate first, followed by any intermediate certificates. Note the `id` in the output.
-2. Deploy the certificate across the Cloudflare global network with [`cf zero-trust gateway certificates activate`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-activate):
+2. Make the certificate available for Gateway inspection with [`cf zero-trust gateway certificates activate`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-activate):
 
    ```sh
    cf zero-trust gateway certificates activate <CERTIFICATE_ID>
@@ -158,7 +168,9 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
    cf zero-trust gateway configurations edit --settings-certificate-id <CERTIFICATE_ID>
    ```
 
-1) Use the [Upload mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/create/) to upload the certificate and private key to Cloudflare. The certificate must be a root CA or certificate chain, formatted as a single string with `\n` replacing the line breaks.<details><summary>
+The following API procedure uploads a certificate for **Earth (default)** or an available processing region.
+
+1. Use the [Upload mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/create/) to upload the certificate and private key to Cloudflare. The certificate must be a root CA or certificate chain, formatted as a single string with `\n` replacing the line breaks.<details><summary>
 
    Required API token permissions</summary>
 
@@ -199,7 +211,23 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    ```
 
    When uploading a certificate chain, the `certificates` field should contain all certificates in PEM format. To format this field, order the root certificate first, then concatenate any intermediate certificates.
-2) Set the certificate as available for use in inspection with the [Activate a Zero Trust certificate endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/activate/). This will deploy the certificate across the Cloudflare global network.<details><summary>
+
+   To assign the certificate to a processing region, include `geo_key_policy` in the request body:
+
+   ```json
+   {
+     "ca": true,
+     "certificates": "<PEM_CERTIFICATE_OR_CHAIN>",
+     "private_key": "<PEM_PRIVATE_KEY>",
+     "geo_key_policy": {
+       "use_case": "gateway",
+       "region": "<REGION_KEY>"
+     }
+   }
+   ```
+
+   Replace `<REGION_KEY>` with a `region_key` returned by the [List Zero Trust regions endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/regions/methods/list/). Omit `geo_key_policy` to assign the certificate to **Earth (default)**. The assigned processing region cannot be changed after upload.
+2. Set the certificate as available for use in inspection with the [Activate a Zero Trust certificate endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/activate/). This makes the certificate available for Gateway TLS inspection in its assigned processing region.<details><summary>
 
    Required API token permissions</summary>
 
@@ -240,7 +268,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    }
    ```
 
-3) Use the [Get Zero Trust certificate details endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/get/) to verify the certificate's binding status is set to `available`.<details><summary>
+3. Use the [Get Zero Trust certificate details endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/get/) to verify the certificate's binding status is set to `available`.<details><summary>
 
    Required API token permissions</summary>
 
@@ -280,8 +308,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    }
    ```
 
-4) (Optional) Verify the certificate is installed on your user's devices either [with the Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/automated-deployment/) or [manually](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/).
-5) Use the [Patch Zero Trust account configuration endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/edit/) to turn on the certificate for use in inspection. For example:
+4. Install the certificate on end-user devices [with the Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/automated-deployment/) or [manually](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/). On representative devices, verify that the certificate appears in the system and application trust stores before selecting it for inspection.
+5. To select the certificate for **Earth (default)**, use the [Patch Zero Trust account configuration endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/edit/). For example:
 
 <details>
 
@@ -306,14 +334,15 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/configur
 	--json '{
 		"settings": {
 				"certificate": {
-						"id": "{certificate_id}",
-						"in_use": true
+						"id": "{certificate_id}"
 				}
 		}
 	}'
 ```
 
-Once `in-use` is set to `true`, Gateway will sign your traffic using the custom root certificate and private key. If you turn off or deactivate the custom certificate, Gateway will revert to the next available Cloudflare certificate generated for your Zero Trust account.
+To select the certificate for an available processing region, use **TLS inspection by region** as described in [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/). You must upload a separate certificate for every processing region where you enable TLS inspection.
+
+If you need to deactivate or delete a regional certificate, first select a different certificate for its region.
 
 Private key visibility
 
@@ -322,6 +351,8 @@ When you upload a private key to Zero Trust, Cloudflare encrypts the key and sto
 ## Use a custom root certificate
 
 To use a custom root certificate you generated and uploaded to Cloudflare, refer to [Activate a root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate).
+
+For regional certificate preparation and region switching, refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/).
 
 ## Troubleshooting
 
@@ -342,5 +373,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/#page","headline":"Deploy custom certificate","description":"Configure the Cloudflare One Client to use a custom root certificate instead of the Cloudflare certificate.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/og.png?v=13ffcb4b6efa47c3","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TLS","Python"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/#page","headline":"Deploy custom certificate","description":"Configure the Cloudflare One Client to use a custom root certificate instead of the Cloudflare certificate.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/og.png?v=13ffcb4b6efa47c3","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TLS","Python"]}
 ```

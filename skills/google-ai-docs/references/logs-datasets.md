@@ -79,7 +79,7 @@ from google import genai
 client = genai.Client()
 
 response = client.models.generate_content(
-    model='gemini-4-hydrogen',
+    model='gemini-helium',
     contents='Explain quantum entanglement in simple terms.',
     config={'store': True} # Set to False to disable logging of this request
 )
@@ -95,7 +95,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const response = await client.models.generateContent({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     contents: 'Explain quantum entanglement in simple terms.',
     config: {
         store: true // Set to false to disable logging of this request
@@ -116,7 +116,7 @@ Client client = new Client();
 
 GenerateContentResponse response =
     client.models.generateContent(
-        "gemini-4-hydrogen",
+        "gemini-helium",
         "Explain quantum entanglement in simple terms.",
         GenerateContentConfig.builder()
             .store(true) // Set to false to disable logging of this request
@@ -147,7 +147,7 @@ func main() {
 
     response, err := client.Models.GenerateContent(
         ctx,
-        "gemini-4-hydrogen",
+        "gemini-helium",
         genai.Text("Explain quantum entanglement in simple terms."),
         &genai.GenerateContentConfig{
             Store: genai.Ptr(true), // Set to false to disable logging of this request
@@ -171,7 +171,7 @@ using Google.GenAI.Types;
 var client = new Client();
 
 var response = await client.Models.GenerateContentAsync(
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     contents: "Explain quantum entanglement in simple terms.",
     config: new GenerateContentConfig
     {
@@ -192,7 +192,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Explain quantum entanglement in simple terms.",
     store=True # Set to False to disable logging of this request
 )
@@ -208,7 +208,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     input: 'Explain quantum entanglement in simple terms.',
     store: true // Set to false to disable logging of this request
 });
@@ -230,7 +230,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Explain quantum entanglement in simple terms."))
         .store(true) // Set to false to disable logging of this request
         .build();
@@ -265,7 +265,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Explain quantum entanglement in simple terms."),
             Store: genai.Ptr(true), // Set to false to disable logging of this request
         }),
@@ -291,7 +291,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Explain quantum entanglement in simple terms."),
     Store = true, // Set to false to disable logging of this request
 });

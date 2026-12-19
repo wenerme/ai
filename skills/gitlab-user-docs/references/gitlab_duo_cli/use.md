@@ -711,6 +711,9 @@ the GitLab Duo CLI, the GitLab UI, and editor extensions.
 
 For example, you can start a conversation in your browser and continue it in your terminal.
 
+Users with the `read_agent_artifacts` permission can read flow sessions that the GitLab Duo CLI runs, like the Developer Flow, but not your conversations with the default GitLab Duo agent.
+For more information, see [who can view a session](../duo_agent_platform/sessions/_index.md#who-can-view-a-session).
+
 To browse and switch to a session:
 
 1. In interactive mode, type `/sessions` and press <kbd>Enter</kbd>.

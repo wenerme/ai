@@ -103,6 +103,7 @@ gcloud kms keys get-iam-policy <your-key-name> \
 | Cause | Fix |
 | ----- | ----- |
 | Wrong organization tag | The key’s current version needs the [organization tag](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#organization-tag). |
+| Unsupported key type, or an AES key shorter than 256 bits | [Create a key](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#create-the-key-and-grant-access) of a [supported type](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#choose-a-key-type), then add that key instead. |
 | Role assignment not yet in effect | A new role assignment can take a few minutes. Wait, then try again. |
 | The vault’s network rules block Anthropic | Check the rules against the [vault settings Anthropic needs](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#check-your-vault-configuration). |
 

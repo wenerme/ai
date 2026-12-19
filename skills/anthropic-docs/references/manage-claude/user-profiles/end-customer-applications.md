@@ -13,7 +13,7 @@ You do steps 1 and 2 once and steps 3–6 for each end customer.
 Some cases take a different route:
 
 * **You check and mark end customers yourself:** Follow [Check which end customers are eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility) instead.
-* **Your end users can’t prompt the model:** Read [If your end users can’t prompt the model](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-your-end-users-cant-prompt-the-model) first.
+* **Your end users can’t direct or prompt the model:** Read [If your end users can’t direct or prompt the model](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-your-end-users-cant-prompt-the-model) first.
 * **You use a cloud platform:** Read [If you use a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications#cloud-platforms) first.
 * **An end customer wants Enterprise Frontier Safeguards too:** Follow this page for ZDR. For Enterprise Frontier Safeguards, follow [Onboard a customer who applies to Anthropic](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#customers-who-apply).
 
@@ -199,4 +199,4 @@ Tell the end customer first. Then, move their requests to the workspace with 30-
 
 Contact your account team before step 2, because they might need to set up access first. You still create user profiles and links from an organization on the Claude API. The admin who accepts the terms doesn’t need a role on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
 
-On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, you also need linked Google Cloud projects or AWS accounts, which you can’t unlink yourself. Link the ones that [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms) names. On Microsoft Foundry, ask your account team to [link your Foundry organization](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry). On all three, ask your account team how to send approved traffic.
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, you also need linked Google Cloud projects or AWS accounts, which you can’t unlink yourself. Link the ones that [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms) names. On Microsoft Foundry, ask your account team to [link your Foundry organization](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry). On all three, ZDR can cover the whole account, project, or subscription, so ask your account team how to send approved traffic.

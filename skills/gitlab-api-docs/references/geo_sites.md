@@ -12,6 +12,7 @@ Prerequisites:
 ## Create a Geo site
 
 - `blob_download_timeout` was [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/569919) in GitLab 18.10.
+- `checksum_mismatch_report_threshold` and `checksum_mismatch_self_heal_cooldown_minutes` were [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/246765) in GitLab 19.3.
 
 Creates a Geo site.
 
@@ -27,23 +28,25 @@ curl --request POST \
   --data-urlencode "url=https://another-node.example.com/"
 ```
 
-| Attribute                             | Type    | Required | Description                                                                                                                                            |
-|---------------------------------------|---------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `primary`                             | boolean | no       | Specifying whether this site should be primary. Defaults to false.                                                                                     |
-| `enabled`                             | boolean | no       | Flag indicating if the Geo site is enabled. Defaults to true.                                                                                          |
-| `name`                                | string  | yes      | The unique identifier for the Geo site. Must match `geo_node_name` if it is set in `gitlab.rb`, otherwise it must match `external_url`                 |
-| `url`                                 | string  | yes      | The user-facing URL for the Geo site.                                                                                                                  |
-| `internal_url`                        | string  | no       | The URL defined on the primary site that secondary sites should use to contact it. Returns `url` if not set.                                           |
-| `files_max_capacity`                  | integer | no       | Control the maximum concurrency of LFS/attachment backfill for this secondary site. Defaults to 10.                                                    |
-| `repos_max_capacity`                  | integer | no       | Control the maximum concurrency of repository backfill for this secondary site. Defaults to 25.                                                        |
-| `verification_max_capacity`           | integer | no       | Control the maximum concurrency of verification for this site. Defaults to 100.                                                                        |
-| `container_repositories_max_capacity` | integer | no       | Control the maximum concurrency of container repository sync for this site. Defaults to 10.                                                            |
-| `sync_object_storage`                 | boolean | no       | Flag indicating if the secondary Geo site should replicate blobs in Object Storage. Defaults to false.                                                 |
-| `selective_sync_type`                 | string  | no       | Limit syncing to only specific groups or shards. Valid values: `"namespaces"`, `"shards"`, or `null`.                                                  |
-| `selective_sync_shards`               | array   | no       | The repository storage for the projects synced if `selective_sync_type` == `shards`.                                                                   |
-| `selective_sync_namespace_ids`        | array   | no       | The IDs of groups that should be synced, if `selective_sync_type` == `namespaces`.                                                                     |
-| `minimum_reverification_interval`     | integer | no       | The interval (in days) in which the verification is valid. Once expired, it is reverified. This has no effect when set on a secondary site.            |
-| `blob_download_timeout`               | integer | no       | The timeout (in seconds) for blob replication. Defaults to 28800. Maximum is 86400.                                                                    |
+| Attribute                                      | Type    | Required | Description |
+|:-----------------------------------------------|:--------|:---------|:------------|
+| `primary`                                      | boolean | no       | Specifying whether this site should be primary. Defaults to false. |
+| `enabled`                                      | boolean | no       | Flag indicating if the Geo site is enabled. Defaults to true. |
+| `name`                                         | string  | yes      | The unique identifier for the Geo site. Must match `geo_node_name` if it is set in `gitlab.rb`, otherwise it must match `external_url` |
+| `url`                                          | string  | yes      | The user-facing URL for the Geo site. |
+| `internal_url`                                 | string  | no       | The URL defined on the primary site that secondary sites should use to contact it. Returns `url` if not set. |
+| `files_max_capacity`                           | integer | no       | Control the maximum concurrency of LFS/attachment backfill for this secondary site. Defaults to 10. |
+| `repos_max_capacity`                           | integer | no       | Control the maximum concurrency of repository backfill for this secondary site. Defaults to 10. |
+| `verification_max_capacity`                    | integer | no       | Control the maximum concurrency of verification for this site. Defaults to 10. |
+| `container_repositories_max_capacity`          | integer | no       | Control the maximum concurrency of container repository sync for this site. Defaults to 2. |
+| `sync_object_storage`                          | boolean | no       | Flag indicating if the secondary Geo site should replicate blobs in Object Storage. Defaults to false. |
+| `selective_sync_type`                          | string  | no       | Limit syncing to only specific groups or shards. Valid values: `"namespaces"`, `"shards"`, or `null`. |
+| `selective_sync_shards`                        | array   | no       | The repository storage for the projects synced if `selective_sync_type` == `shards`. |
+| `selective_sync_namespace_ids`                 | array   | no       | The IDs of groups that should be synced, if `selective_sync_type` == `namespaces`. |
+| `minimum_reverification_interval`              | integer | no       | The interval (in days) in which the verification is valid. Once expired, it is reverified. This has no effect when set on a secondary site. |
+| `blob_download_timeout`                        | integer | no       | The timeout (in seconds) for blob replication. Defaults to 28800. Maximum is 86400. |
+| `checksum_mismatch_report_threshold`           | integer | no       | Number of consecutive checksum mismatches on a secondary site before it reports the resource to the primary site for self-heal re-verification. Read from the secondary site, and has no effect when set on the primary site. Defaults to 3. |
+| `checksum_mismatch_self_heal_cooldown_minutes` | integer | no       | Minimum time, in minutes, between self-heal re-verification triggers for the same resource. The primary site and each secondary site use their own value. Defaults to 60. |
 
 Example response:
 
@@ -57,15 +60,17 @@ Example response:
   "enabled": true,
   "current": false,
   "files_max_capacity": 10,
-  "repos_max_capacity": 25,
-  "verification_max_capacity": 100,
-  "container_repositories_max_capacity": 10,
+  "repos_max_capacity": 10,
+  "verification_max_capacity": 10,
+  "container_repositories_max_capacity": 2,
   "selective_sync_type": "namespaces",
   "selective_sync_shards": [],
   "selective_sync_namespace_ids": [1, 25],
   "minimum_reverification_interval": 7,
   "sync_object_storage": false,
   "blob_download_timeout": 28800,
+  "checksum_mismatch_report_threshold": 3,
+  "checksum_mismatch_self_heal_cooldown_minutes": 60,
   "web_edit_url": "https://primary.example.com/admin/geo/sites/3/edit",
   "web_geo_replication_details_url": "https://secondary.example.com/admin/geo/sites/3/replication/lfs_objects",
   "_links": {
@@ -111,6 +116,8 @@ Example response:
     "selective_sync_namespace_ids": [1, 25],
     "minimum_reverification_interval": 7,
     "blob_download_timeout": 28800,
+    "checksum_mismatch_report_threshold": 3,
+    "checksum_mismatch_self_heal_cooldown_minutes": 60,
     "web_edit_url": "https://primary.example.com/admin/geo/sites/1/edit",
     "_links": {
       "self": "https://primary.example.com/api/v4/geo_sites/1",
@@ -136,6 +143,8 @@ Example response:
     "minimum_reverification_interval": 7,
     "sync_object_storage": true,
     "blob_download_timeout": 28800,
+    "checksum_mismatch_report_threshold": 3,
+    "checksum_mismatch_self_heal_cooldown_minutes": 60,
     "web_edit_url": "https://primary.example.com/admin/geo/sites/2/edit",
     "web_geo_replication_details_url": "https://secondary.example.com/admin/geo/sites/2/replication/lfs_objects",
     "_links": {
@@ -181,6 +190,8 @@ Example response:
   "selective_sync_namespace_ids": [1, 25],
   "minimum_reverification_interval": 7,
   "blob_download_timeout": 28800,
+  "checksum_mismatch_report_threshold": 3,
+  "checksum_mismatch_self_heal_cooldown_minutes": 60,
   "web_edit_url": "https://primary.example.com/admin/geo/sites/1/edit",
   "_links": {
     "self": "https://primary.example.com/api/v4/geo_sites/1",
@@ -193,6 +204,7 @@ Example response:
 ## Update a Geo site
 
 - `blob_download_timeout` was [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/569919) in GitLab 18.10.
+- `checksum_mismatch_report_threshold` and `checksum_mismatch_self_heal_cooldown_minutes` were [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/246765) in GitLab 19.3.
 
 Updates a specified Geo site.
 
@@ -200,22 +212,25 @@ Updates a specified Geo site.
 PUT /geo_sites/:id
 ```
 
-| Attribute                             | Type    | Required | Description                                                                                                                                            |
-|---------------------------------------|---------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `id`                                  | integer | yes      | The ID of the Geo site.                                                                                                                                |
-| `enabled`                             | boolean | no       | Flag indicating if the Geo site is enabled.                                                                                                            |
-| `name`                                | string  | no       | The unique identifier for the Geo site. Must match `geo_node_name` if it is set in `gitlab.rb`, otherwise it must match `external_url`.                |
-| `url`                                 | string  | no       | The user-facing URL of the Geo site.                                                                                                                   |
-| `internal_url`                        | string  | no       | The URL defined on the primary site that secondary sites should use to contact it. Returns `url` if not set.                                           |
-| `files_max_capacity`                  | integer | no       | Control the maximum concurrency of LFS/attachment backfill for this secondary site.                                                                    |
-| `repos_max_capacity`                  | integer | no       | Control the maximum concurrency of repository backfill for this secondary site.                                                                        |
-| `verification_max_capacity`           | integer | no       | Control the maximum concurrency of verification for this site.                                                                                         |
-| `container_repositories_max_capacity` | integer | no       | Control the maximum concurrency of container repository sync for this site.                                                                            |
-| `selective_sync_type`                 | string  | no       | Limit syncing to only specific groups or shards. Valid values: `"namespaces"`, `"shards"`, or `null`.                                                  |
-| `selective_sync_shards`               | array   | no       | The repository storage for the projects synced if `selective_sync_type` == `shards`.                                                                   |
-| `selective_sync_namespace_ids`        | array   | no       | The IDs of groups that should be synced, if `selective_sync_type` == `namespaces`.                                                                     |
-| `minimum_reverification_interval`     | integer | no       | The interval (in days) in which the verification is valid. Once expired, it is reverified. This has no effect when set on a secondary site.            |
-| `blob_download_timeout`               | integer | no       | The timeout (in seconds) for blob replication. Defaults to 28800. Maximum is 86400.                                                                    |
+| Attribute                                      | Type    | Required | Description |
+|:-----------------------------------------------|:--------|:---------|:------------|
+| `id`                                           | integer | yes      | The ID of the Geo site. |
+| `enabled`                                      | boolean | no       | Flag indicating if the Geo site is enabled. |
+| `name`                                         | string  | no       | The unique identifier for the Geo site. Must match `geo_node_name` if it is set in `gitlab.rb`, otherwise it must match `external_url`. |
+| `url`                                          | string  | no       | The user-facing URL of the Geo site. |
+| `internal_url`                                 | string  | no       | The URL defined on the primary site that secondary sites should use to contact it. Returns `url` if not set. |
+| `files_max_capacity`                           | integer | no       | Control the maximum concurrency of LFS/attachment backfill for this secondary site. |
+| `repos_max_capacity`                           | integer | no       | Control the maximum concurrency of repository backfill for this secondary site. |
+| `verification_max_capacity`                    | integer | no       | Control the maximum concurrency of verification for this site. |
+| `container_repositories_max_capacity`          | integer | no       | Control the maximum concurrency of container repository sync for this site. |
+| `sync_object_storage`                          | boolean | no       | If `true`, the secondary Geo site replicates blobs in object storage. |
+| `selective_sync_type`                          | string  | no       | Limit syncing to only specific groups or shards. Valid values: `"namespaces"`, `"shards"`, or `null`. |
+| `selective_sync_shards`                        | array   | no       | The repository storage for the projects synced if `selective_sync_type` == `shards`. |
+| `selective_sync_namespace_ids`                 | array   | no       | The IDs of groups that should be synced, if `selective_sync_type` == `namespaces`. |
+| `minimum_reverification_interval`              | integer | no       | The interval (in days) in which the verification is valid. Once expired, it is reverified. This has no effect when set on a secondary site. |
+| `blob_download_timeout`                        | integer | no       | The timeout (in seconds) for blob replication. Maximum is 86400. |
+| `checksum_mismatch_report_threshold`           | integer | no       | Number of consecutive checksum mismatches on a secondary site before it reports the resource to the primary site for self-heal re-verification. Read from the secondary site, and has no effect when set on the primary site. |
+| `checksum_mismatch_self_heal_cooldown_minutes` | integer | no       | Minimum time, in minutes, between self-heal re-verification triggers for the same resource. The primary site and each secondary site use their own value. |
 
 Example response:
 
@@ -237,6 +252,8 @@ Example response:
   "selective_sync_namespace_ids": [1, 25],
   "minimum_reverification_interval": 7,
   "blob_download_timeout": 28800,
+  "checksum_mismatch_report_threshold": 3,
+  "checksum_mismatch_self_heal_cooldown_minutes": 60,
   "web_edit_url": "https://primary.example.com/admin/geo/sites/1/edit",
   "_links": {
     "self": "https://primary.example.com/api/v4/geo_sites/1",
@@ -273,30 +290,8 @@ There are no OAuth application defined for this Geo node.
 POST /geo_sites/:id/repair
 ```
 
-Example response:
-
-```json
-{
-  "id": 1,
-  "name": "us-site",
-  "url": "https://primary.example.com/",
-  "internal_url": "https://primary.example.com/",
-  "primary": true,
-  "enabled": true,
-  "current": true,
-  "files_max_capacity": 10,
-  "repos_max_capacity": 25,
-  "verification_max_capacity": 100,
-  "container_repositories_max_capacity": 10,
-  "blob_download_timeout": 28800,
-  "web_edit_url": "https://primary.example.com/admin/geo/sites/1/edit",
-  "_links": {
-    "self": "https://primary.example.com/api/v4/geo_sites/1",
-    "status":"https://primary.example.com/api/v4/geo_sites/1/status",
-    "repair":"https://primary.example.com/api/v4/geo_sites/1/repair"
-  }
-}
-```
+If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and a Geo site status.
+For an example response, see [Retrieve a Geo site status](#retrieve-a-geo-site-status).
 
 ## List all Geo site statuses
 

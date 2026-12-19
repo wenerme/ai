@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 516 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 549 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`.
+> List of all 520 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 553 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -34,8 +34,8 @@
 | alibaba/qwen3.8-max | chat | 1M | $2.00/1M | $6.00/1M | alibaba, fireworks | reasoning, tool-use, implicit-caching, vision, explicit-caching, structured-output |
 | alibaba/qwen3.8-max-0902 | chat | 991K | $2.00/1M | $6.00/1M | alibaba | reasoning, tool-use, vision, file-input, implicit-caching, explicit-caching, structured-output |
 | alibaba/qwen3.8-max-prime | chat | 1M | $4.00/1M | $12.00/1M | alibaba | implicit-caching, reasoning, structured-output, tool-use, vision, explicit-caching |
-| alibaba/qwen3.8-omni-flash | chat | 1M | $0.15/1M | $0.47/1M | alibaba | implicit-caching, reasoning, structured-output, tool-use, vision |
-| alibaba/qwen4-35b-a3b | chat | 1M | $0.06/1M | $0.36/1M | alibaba | reasoning, tool-use, structured-output, vision, video-input, implicit-caching, explicit-caching, open-weights |
+| alibaba/qwen3.8-omni-flash | chat | 1M | $0.15/1M | $0.47/1M | alibaba | audio-input, implicit-caching, reasoning, structured-output, tool-use, video-input, vision |
+| alibaba/qwen4-35b-a3b | chat | 1.0M | $0.06/1M | $0.36/1M | alibaba, callstack, modal, deepinfra | reasoning, tool-use, structured-output, vision, video-input, implicit-caching, explicit-caching, open-weights |
 | alibaba/qwen4-max | chat | 1M | $1.50/1M | $4.50/1M | alibaba | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | alibaba/wan-v2.5-t2v-preview | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video |
 | alibaba/wan-v2.6-i2v | video | 0 | $0.00/1M | $0.00/1M | alibaba | image-to-video |
@@ -104,6 +104,7 @@
 | bytedance/seedance-2.0-mini | video | 0 | $0.00/1M | $0.00/1M | bytedance | vision, video-generation, text-to-video, image-to-video, reference-to-video |
 | bytedance/seedance-2.5 | video | 0 | $0.00/1M | $0.00/1M | bytedance, tencent | video-generation, vision, image-to-video, text-to-video, reference-to-video |
 | bytedance/seedance-2.5-flash | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, vision, image-to-video, text-to-video, reference-to-video |
+| bytedance/seedance-2.6 | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, vision, image-to-video, text-to-video, reference-to-video |
 | bytedance/seedance-v1.0-pro | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, text-to-video |
 | bytedance/seedance-v1.0-pro-fast | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, text-to-video |
 | bytedance/seedream-4.0 | image | 0 | $0.00/1M | $0.00/1M | bytedance | image-generation |
@@ -136,7 +137,7 @@
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.29/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
-| deepseek/deepseek-v4.1-flash-1214-fast | chat | 1.0M | $0.50/1M | $2.00/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214-fast | chat | 1.0M | $0.50/1M | $2.00/1M | baseten, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | deepseek/fetch | tool | 0 | $0.00/1M | $0.00/1M | deepseek | tool |
 | deepseek/search | tool | 0 | $0.00/1M | $0.00/1M | deepseek | tool, web-search |
@@ -192,9 +193,10 @@
 | google/gemini-4-neon | chat | 1M | $3.00/1M | $15.00/1M | vertex, google | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, fast, web-search |
 | google/gemini-4-neon-fast | chat | 1M | $5.40/1M | $27.00/1M | vertex, google | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-decision-1 | decision | 262.1K | $0.10/1M | $0.00/1M | google | decision, vision, file-input |
-| google/gemini-decision-2 | decision | 262.1K | $0.10/1M | $0.00/1M | google | decision, vision, file-input |
+| google/gemini-decision-2 | decision | 262.1K | $0.10/1M | $0.00/1M | google, vertex | decision, vision, file-input |
 | google/gemini-embedding-001 | embedding | 0 | $0.15/1M | $0.00/1M | google, vertex |  |
 | google/gemini-embedding-2 | embedding | 0 | $0.20/1M | $0.00/1M | google, vertex |  |
+| google/gemini-helium | chat | 1.0M | $1.50/1M | $7.50/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-live-1 | realtime | 0 | $0.75/1M | $4.50/1M | google | implicit-caching, websockets |
 | google/gemini-live-duplex-1 | realtime | 0 | $1.50/1M | $7.50/1M | google | implicit-caching, websockets |
 | google/gemini-nano-banana-2.1 | chat | 131.1K | $1.50/1M | $7.50/1M | google, vertex | image-generation, reasoning, vision, structured-output, web-search |
@@ -230,6 +232,7 @@
 | juice/juice-1 | chat | 32K | $4.00/1M | $22.00/1M | juice | reasoning, vision |
 | klingai/kling-4.0 | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, text-to-video, image-to-video, reference-to-video, audio-generation |
 | klingai/kling-4.0-flash | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, text-to-video, image-to-video, reference-to-video, audio-generation |
+| klingai/kling-4.5-preview | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, text-to-video, image-to-video, audio-generation |
 | klingai/kling-image-4.0 | image | 0 | $0.00/1M | $0.00/1M | klingai | image-generation, file-input |
 | klingai/kling-v2.5-turbo-i2v | video | 0 | $0.00/1M | $0.00/1M | klingai | image-to-video, audio-generation |
 | klingai/kling-v2.5-turbo-t2v | video | 0 | $0.00/1M | $0.00/1M | klingai | text-to-video, audio-generation |
@@ -239,6 +242,7 @@
 | klingai/kling-v3.0-i2v | video | 0 | $0.00/1M | $0.00/1M | klingai | image-to-video, multi-shot, audio-generation |
 | klingai/kling-v3.0-motion-control | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, motion-control |
 | klingai/kling-v3.0-t2v | video | 0 | $0.00/1M | $0.00/1M | klingai | text-to-video, multi-shot, audio-generation |
+| langchain/raven-1 | decision | 5M | Free | Free | langchain | decision, free |
 | liquid/d1.2 | decision | 65.5K | $0.02/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.2-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.3-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
@@ -284,7 +288,7 @@
 | minimax/minimax-m2.7 | chat | 204.8K | $0.30/1M | $1.20/1M | novita | reasoning, tool-use, implicit-caching, open-weights |
 | minimax/minimax-m3 | chat | 1.0M | $0.30/1M | $1.20/1M | minimax, fireworks, nebius | implicit-caching, reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | minimax/minimax-m3.1-flash | chat | 1.0M | $0.10/1M | $0.50/1M | minimax, fireworks, togetherai, inference-net, parasail, novita, nebius, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
-| minimax/minimax-m4 | chat | 1M | $0.80/1M | $3.10/1M | minimax | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| minimax/minimax-m4 | chat | 1.0M | $0.80/1M | $3.10/1M | minimax, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | mistral/codestral | chat | 128K | $0.30/1M | $0.90/1M | mistral | tool-use, structured-output |
 | mistral/codestral-embed | embedding | 0 | $0.15/1M | $0.00/1M | mistral |  |
 | mistral/ministral-14b | chat | 262.1K | $0.20/1M | $0.20/1M | mistral | file-input, tool-use, vision, structured-output, open-weights |
@@ -316,7 +320,7 @@
 | morph/morph-v3-large | chat | 81.9K | $0.90/1M | $1.90/1M | morph | structured-output |
 | nace-ai/drex-max-v2 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
 | nvidia/nemotron-3-super-120b-a12b | chat | 256K | $0.15/1M | $0.65/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
-| nvidia/nemotron-3-ultra-550b-a55b | chat | 1M | $0.50/1M | $2.20/1M | deepinfra, baseten | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| nvidia/nemotron-3-ultra-550b-a55b | chat | 1M | $0.50/1M | $2.20/1M | deepinfra, baseten, fireworks | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | nvidia/nemotron-3.5-lightning | chat | 262.1K | $0.05/1M | $0.15/1M | runinfra, deepinfra | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | nvidia/nemotron-3.5-lightning-free | chat | 1M | Free | Free | nvidia | reasoning, tool-use, structured-output, implicit-caching, open-weights, free |
 | nvidia/nemotron-3.5-super-vl | chat | 1.0M | $0.15/1M | $0.50/1M | baseten, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
@@ -769,8 +773,10 @@ Qwen3.8-Omni-Flash is Alibaba’s native multimodal model for understanding text
 
 Qwen 4 35B A3B is the first open-weight model in the Qwen 4 family: a natively multimodal mixture-of-experts model with 35 billion total and about 3 billion active parameters. It takes text, image, and video input with a 1M-token context window, and is built for agentic coding, professional knowledge work, long-document analysis, and high-volume serving.
 
-- **Max output tokens:** 262.1K
+- **Max output tokens:** 1.0M
 - **Cached input cost:** $0.003/1M
+- **Zero data retention:** available
+- **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/alibaba/qwen4-35b-a3b>
 
 ### alibaba/qwen4-max
@@ -1335,6 +1341,13 @@ Seedance 2.5 Flash is a lower-cost variant of Seedance 2.5 for joint audio-video
 - **Video cost:** $7.00/1M
 - **Details:** <https://vercel.com/ai-gateway/models/bytedance/seedance-2.5-flash>
 
+### bytedance/seedance-2.6
+
+Seedance 2.6 is ByteDance's flagship joint audio-video generation model. It generates video with synchronized audio from text, a first-frame image, or image and video references, producing 4 to 30 second clips at 720p, 1080p or 4K and 24 fps.
+
+- **Video cost:** $11.70/1M
+- **Details:** <https://vercel.com/ai-gateway/models/bytedance/seedance-2.6>
+
 ### bytedance/seedance-v1.0-pro
 
 A video generation model that supports multi-shot storytelling. It excels in semantic understanding and instruction following, producing smooth, detailed, and cinematic 1080P HD videos.
@@ -1609,7 +1622,7 @@ DeepSeek V4.1 Flash 1017 Ultrafast serves the October 17, 2026 update of DeepSee
 
 Higher-throughput variant of DeepSeek V4.1 Flash 1214, running the same weights on an endpoint tuned for sustained high-speed output in long agentic coding and computer-use sessions.
 
-- **Max output tokens:** 262.1K
+- **Max output tokens:** 1.0M
 - **Cached input cost:** $0.01/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
@@ -2055,6 +2068,8 @@ Gemini Decisions is Google's evaluation model for classification, routing, and s
 
 Gemini Decision 2 is Google's next-generation evaluation model for classification, routing, and scoring, delivering higher accuracy and lower latency than Gemini Decision 1. It answers up to 1,000 structured Boolean, Choice, and Score questions per call with calibrated probabilities and confidence values across text, images, video, audio, and PDFs (with configurable visual resolution) up to a 262,144-token context window.
 
+- **Zero data retention:** available
+- **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-decision-2>
 
 ### google/gemini-embedding-001
@@ -2073,6 +2088,16 @@ Google’s first fully multimodal Embedding model that is capable of mapping tex
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-embedding-2>
+
+### google/gemini-helium
+
+Gemini Helium is Google's fast multimodal model for reasoning, coding, and agentic workflows, succeeding Gemini 4 Hydrogen. It supports understanding text, images, video, and documents, with tool calling, structured outputs, and grounding with Google Search.
+
+- **Max output tokens:** 1.0M
+- **Cached input cost:** $0.07/1M
+- **Zero data retention:** available
+- **Audited zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/google/gemini-helium>
 
 ### google/gemini-live-1
 
@@ -2351,6 +2376,13 @@ Kling 4.0 Flash fast unified text-to-video, first-frame image-to-video, and Omni
 - **Video cost:** $0.09/1M
 - **Details:** <https://vercel.com/ai-gateway/models/klingai/kling-4.0-flash>
 
+### klingai/kling-4.5-preview
+
+Kling 4.5 Preview text-to-video and first/last-frame image-to-video model with native audio, supporting 480p draft and 1080p outputs and 3 to 45 second durations.
+
+- **Video cost:** $0.07/1M
+- **Details:** <https://vercel.com/ai-gateway/models/klingai/kling-4.5-preview>
+
 ### klingai/kling-image-4.0
 
 Kling Image 4.0 text-to-image and multi-reference image generation model supporting up to 10 reference images and elements, native 2K/4K/8K resolutions, and single or coordinated series outputs.
@@ -2413,6 +2445,12 @@ Build upon an All-in-One product framework, the Kling 3.0 model series supports 
 
 - **Video cost:** $0.17/1M
 - **Details:** <https://vercel.com/ai-gateway/models/klingai/kling-v3.0-t2v>
+
+### langchain/raven-1
+
+raven-1 is LangChain's trajectory model for AI agent evaluation. It answers yes/no, multiple-choice, and score questions about entire agent trajectories of up to 5 million tokens, returning probabilities and evidence spans that point to the messages and tool calls behind each result. LangChain reports about 90% of Claude Opus 5.5's evaluation accuracy at roughly 450x lower cost, making it practical to evaluate every production trajectory instead of a sample.
+
+- **Details:** <https://vercel.com/ai-gateway/models/langchain/raven-1>
 
 ### liquid/d1.2
 
@@ -2793,8 +2831,9 @@ MiniMax-M3.1-Flash is MiniMax's M-series language model for agent reasoning, too
 
 MiniMax M4 is MiniMax's 3T-parameter flagship model with a 1M-token context window, built for long-horizon coding across large codebases. It reasons on every request with adjustable reasoning effort, supports tool use, and accepts text and image input.
 
-- **Max output tokens:** 262.1K
+- **Max output tokens:** 1.0M
 - **Cached input cost:** $0.05/1M
+- **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m4>
 
 ### mistral/codestral
@@ -3068,7 +3107,7 @@ NVIDIA Nemotron 3 Super is a 120B-parameter open hybrid MoE model, activating ju
 
 A 550B parameter (55B active) open reasoning model from NVIDIA, built for long-running agent workflows. It uses a hybrid Mamba-Transformer MoE architecture and supports a 1M token context window.
 
-- **Max output tokens:** 65K
+- **Max output tokens:** 262K
 - **Cached input cost:** $0.10/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available

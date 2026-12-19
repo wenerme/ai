@@ -172,9 +172,9 @@ from js import WebSocketPair
 # Durable Object
 
 class WebSocketHibernationServer(DurableObject):
-def **init**(self, state, env):
-super().**init**(state, env)
-self.ctx = state
+    def __init__(self, state, env):
+        super().__init__(state, env)
+        self.ctx = state
 
     async def fetch(self, request):
         # Creates two ends of a WebSocket connection.
@@ -579,18 +579,20 @@ from workers import Response, WorkerEntrypoint
 # Worker
 
 class Default(WorkerEntrypoint):
-async def fetch(self, request):
-if request.method == "GET" and request.url.endswith("/websocket"): # Expect to receive a WebSocket Upgrade request. # If there is one, accept the request and return a WebSocket Response.
-upgrade_header = request.headers.get("Upgrade")
-if not upgrade_header or upgrade_header != "websocket":
-return Response(
-None,
-status=426,
-status_text="Durable Object expected Upgrade: websocket",
-headers={
-"Content-Type": "text/plain",
-},
-)
+    async def fetch(self, request):
+        if request.method == "GET" and request.url.endswith("/websocket"):
+            # Expect to receive a WebSocket Upgrade request.
+            # If there is one, accept the request and return a WebSocket Response.
+            upgrade_header = request.headers.get("Upgrade")
+            if not upgrade_header or upgrade_header != "websocket":
+                return Response(
+                    None,
+                    status=426,
+                    status_text="Durable Object expected Upgrade: websocket",
+                    headers={
+                        "Content-Type": "text/plain",
+                    },
+                )
 
             # This example will refer to a single Durable Object instance, since the name "foo" is
             # hardcoded
@@ -716,9 +718,9 @@ from pyodide.ffi import create_proxy
 # Durable Object
 
 class WebSocketServer(DurableObject):
-def **init**(self, ctx, env):
-super().**init**(ctx, env)
-self.currently_connected_websockets = 0
+    def __init__(self, ctx, env):
+        super().__init__(ctx, env)
+        self.currently_connected_websockets = 0
 
     async def fetch(self, request):
         # Creates two ends of a WebSocket connection.
@@ -822,5 +824,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/durable-objects/best-practices/websockets/#page","headline":"Use WebSockets","description":"Serve WebSocket connections from Durable Objects, including the standard and Hibernation APIs.","url":"https://developers.cloudflare.com/durable-objects/best-practices/websockets/","inLanguage":"en","image":"https://developers.cloudflare.com/durable-objects/best-practices/websockets/og.png?v=f6ee405dcdefa97c","dateModified":"2026-11-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/durable-objects/best-practices/websockets/#page","headline":"Use WebSockets","description":"Serve WebSocket connections from Durable Objects, including the standard and Hibernation APIs.","url":"https://developers.cloudflare.com/durable-objects/best-practices/websockets/","inLanguage":"en","image":"https://developers.cloudflare.com/durable-objects/best-practices/websockets/og.png?v=f6ee405dcdefa97c","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

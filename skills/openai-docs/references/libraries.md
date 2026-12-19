@@ -62,7 +62,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a one-sentence bedtime story about a unicorn.",
 });
 
@@ -109,7 +109,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a one-sentence bedtime story about a unicorn.",
 )
 
@@ -141,7 +141,7 @@ dotnet add package OpenAI
 ```
 
 
-An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) would look like this:
+An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) would look like this:
 
 Test a basic API request
 
@@ -153,7 +153,7 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     "Say 'this is a test.'"
 );
 
@@ -177,7 +177,7 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.0.1</version>
+  <version>5.10.0</version>
 </dependency>
 ```
 
@@ -185,7 +185,7 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 
 If you're upgrading from v4, see [Migrate to OpenAI SDK v5 for Java](https://developers.openai.com/api/docs/guides/java-sdk-migration.md).
 
-An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) looks like this:
+An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) looks like this:
 
 Test a basic API request
 
@@ -200,7 +200,7 @@ public class Main {
     OpenAIClient client = OpenAIOkHttpClient.fromEnv();
 
     ResponseCreateParams params =
-        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.2-astra").build();
+        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.3-astra").build();
 
     Response response = client.responses().create(params);
     response.output().stream()
@@ -230,7 +230,7 @@ Go
 
     
 
-Use the Go SDK to make your first request to the [Responses API](https://developers.openai.com/api/reference/resources/responses):
+Use the Go SDK to make your first request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create):
 
 Test a basic API request
 
@@ -249,7 +249,7 @@ func main() {
 	client := openai.NewClient()
 
 	resp, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Say this is a test")},
 	})
 	if err != nil {
@@ -298,7 +298,7 @@ require "openai"
 openai = OpenAI::Client.new
 
 response = openai.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a one-sentence bedtime story about a unicorn."
 )
 
@@ -339,7 +339,7 @@ Test a basic API request
 
 ```bash
 openai responses create \
-  --model "gpt-6.2-astra" \
+  --model "gpt-6.3-astra" \
   --input "Write a one-sentence bedtime story about a unicorn." \
   --raw-output \
   --transform 'output.#(type=="message").content.0.text'

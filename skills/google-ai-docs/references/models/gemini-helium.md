@@ -21,7 +21,7 @@ Gemini Helium (`gemini-helium`) delivers best-in-class intelligence with speed a
 ## Documentation {#documentation}
 
 Visit the [What's new in Gemini Helium](/docs/whats-new-gemini-helium) page
-for full coverage of features, API defaults, and migration guidance from Gemini 4 Hydrogen and Gemini 3.8 Flash, or read [Choosing a model](/docs/choosing-a-model) to compare Helium against Hydrogen, Carbon, Neon, and Flash-Lite.
+for full coverage of features, API defaults, and migration guidance from Gemini Hydrogen and Gemini 3.8 Flash, or read [Choosing a model](/docs/choosing-a-model) to compare Helium against Hydrogen, Carbon, Neon, and Flash-Lite.
 
 ## gemini-helium {#gemini-helium}
 

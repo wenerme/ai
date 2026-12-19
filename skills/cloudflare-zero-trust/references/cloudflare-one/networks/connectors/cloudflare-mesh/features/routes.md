@@ -231,7 +231,11 @@ Instead of advertising an IP range, you can attract traffic for a specific hostn
 - **Private hostname** (for example, `wiki.internal.local`) — the node delivers the traffic to the application's private IP on the local network. Useful when the application has an unknown or ephemeral IP.
 - **Public hostname** (for example, `www.example.com`) — the node egresses the traffic to the public Internet using its own public IP. This lets you use a Mesh node as a dedicated egress for that hostname.
 
-Hostname routes replace [virtual networks](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) as the way to reach resources: because a hostname is globally unique, **overlapping hostnames are not supported** and a hostname can only be routed to one node or tunnel at a time.
+Hostname routes replace [virtual networks](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) as the way to reach resources: because a hostname is globally unique, **each hostname can have only one route**, to one node or tunnel at a time.
+
+A hostname route is either a suffix route or an exact route. A suffix route (**Hostname and subdomains**, the default) covers the hostname and every subdomain. An exact route (**Only this hostname**) covers that hostname only.
+
+When several routes cover a hostname, an exact route takes precedence, followed by the longest suffix route. For details, refer to [Match types](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#match-types) and [Route precedence](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#route-precedence). To check which route handles a hostname, [test a route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#test-a-route).
 
 1. [Client device](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)
 
@@ -294,17 +298,21 @@ For a deeper look at the packet flow behind hostname routing, refer to the [anno
 
    Hostname format restrictions</summary>
 
-   - **Character limit:** Must be less than 255 characters.
+   - **Character limit:** Must be at most 255 characters.
    - **Supported wildcards:** A single wildcard (<code>*</code>) is allowed, and it must represent a full DNS label. Example: <code>*.internal.local</code>
    - **Unsupported wildcards:** The following wildcard formats are not supported:
      - Partial wildcards such as <code>*-dev.internal.local</code> or <code>dev-*.internal.local</code>.
      - Wildcards in the middle, such as <code>foo*bar.internal.local</code> or <code>foo.*.internal.local</code>.
      - Multiple wildcards in the hostname, such as <code>*.*.internal.local</code>.
-   - **Wildcard trimming**: Leading wildcards (<code>*</code>) are trimmed off and an implicit dot (<code>.</code>) is assumed. For example, <code>*.internal.local</code> is saved as <code>internal.local</code> but will match all subdomains at the wildcard level (covers <code>foo.internal.local</code> but not <code>foo.bar.internal.local</code>).
-   - **Dot trimming:** Leading and ending dots (<code>.</code>) are allowed but trimmed off.</details>
+   - **Wildcard trimming:** Leading wildcards (<code>*</code>) are trimmed off, because a **Hostname and subdomains** route already covers every subdomain. For example, <code>*.internal.local</code> is saved as <code>internal.local</code>, which covers <code>internal.local</code>, <code>foo.internal.local</code>, and <code>foo.bar.internal.local</code>.
+   - **Dot trimming:** Leading and ending dots (<code>.</code>) are allowed but trimmed off.
+   - **Only this hostname:** Wildcards and trimming apply only to **Hostname and subdomains** routes. An **Only this hostname** route requires a hostname in <a href="https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form">standard form</a>.</details>
 
-6. (Optionally) add a description for the route.
-7. Select **Add hostname**.
+6. In **Match**, choose what the route covers:
+   - **Hostname and subdomains** (default): The hostname and every subdomain.
+   - **Only this hostname**: The hostname only. The hostname must be in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form).
+7. (Optional) Add a description for the route.
+8. Select **Add hostname**.
 
 <details>
 
@@ -330,9 +338,12 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/zerotrust/routes
 	--json '{
 		"hostname": "wiki.internal.local",
 		"tunnel_id": "{mesh_node_id}",
-		"comment": "Internal wiki"
+		"comment": "Internal wiki",
+		"match_type": "exact"
 	}'
 ```
+
+`match_type` is optional and defaults to `suffix`. To update or filter routes by match type, refer to [Create a hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#create-a-hostname-route).
 
 ### Configure DNS resolution
 

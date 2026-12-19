@@ -27,7 +27,7 @@ This guide explains how to add MCP servers to Cloudflare Access, create an MCP p
 
 MCP server portals provide the following capabilities:
 
-- **Streamlined access to multiple MCP servers**: MCP server portals support both unauthenticated MCP servers and MCP servers secured using OAuth (for example, via [Access for SaaS](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/) or a [third-party OAuth provider](https://developers.cloudflare.com/agents/model-context-protocol/protocol/authorization/)). Users log in to the portal URL through Cloudflare Access and are prompted to authenticate separately to each server that requires OAuth.
+- **Streamlined access to multiple MCP servers**: MCP server portals support both unauthenticated MCP servers and MCP servers secured using OAuth (for example, via [Access for SaaS](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/) or a [third-party OAuth provider](https://developers.cloudflare.com/agents/model-context-protocol/protocol/authorization/)). With [Enterprise-Managed Authorization (EMA)](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/), users can connect to compatible upstream servers without signing in to each one separately.
 - **MCP protocol compatibility**: The portal supports stateless MCP `2026-07-28` and earlier 2025 Streamable HTTP clients and servers. The portal selects the supported protocol for each connection without requiring protocol settings.
 - **Skills over MCP**: Clients can [discover and read skills](#skills-over-mcp) from upstream servers through the portal.
 - **Customized tools per portal**: Admins can tailor an MCP portal to a particular use case by choosing the specific tools and prompt templates that they want to make available to users through the portal. This allows users to access a curated set of tools and prompts — the less external context exposed to the AI model, the better the AI responses tend to be.
@@ -290,7 +290,7 @@ End users never use the dashboard callback URL to authorize the upstream MCP ser
 
 #### Portal callback URL
 
-When a user authorizes an upstream MCP server that requires per-user OAuth, the portal performs an OAuth authorization code flow with the upstream server on the user's behalf. As part of this flow, the portal registers a callback URL (`redirect_uri`) with the upstream server. The upstream server redirects to this URL after the user authorizes access.
+When a user authorizes an upstream MCP server interactively, the portal performs an OAuth authorization code flow on the user's behalf. The upstream server redirects to the registered callback URL (`redirect_uri`) after the user authorizes access. [Enterprise-Managed Authorization (EMA)](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/) uses a token exchange instead of this redirect flow.
 
 When the **Use the Cloudflare-hosted OAuth callback** setting is off, the portal uses a callback URL on your portal domain:
 
@@ -330,7 +330,7 @@ To create an MCP server portal:
 4. Under **Custom domain**, select a domain from an active zone in your account. You can optionally specify a subdomain.
 5. [Add MCP servers](#add-an-mcp-server) to the portal.
 6. (Optional) Under **MCP servers**, [configure the tools and prompts](#manage-tools-and-prompts) available through the portal.
-7. (Optional) Configure **Require user auth** for servers that support OAuth: - `Enabled`: (default) User will be prompted to utilize their own login credentials to establish a connection with the MCP server. - `Disabled`: Users who are connected to the portal will automatically have access to the MCP server via its [admin credential](#reauthenticate-the-mcp-server).
+7. (Optional) Configure **Require user auth** for servers that support OAuth: - `Enabled`: (default) The portal connects using the user's own upstream authorization. The user may need to sign in to the server unless [Enterprise-Managed Authorization (EMA)](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/) completes the connection. - `Disabled`: The portal uses the server's [admin credential](#reauthenticate-the-mcp-server) instead of a per-user grant.
 8. Add [Access policies](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) to define the users who can connect to the portal URL.
 
    Caution
@@ -1032,7 +1032,7 @@ To test in Workers AI Playground:
 2. Under **MCP Servers**, enter `https://<subdomain>.<domain>/mcp` for the portal URL.
 3. Select **Connect**.
 4. In the popup window, log in to your Cloudflare Access identity provider.
-5. The popup window will list the MCP servers in the portal that require authentication. For each of these MCP servers, select **Connect** and follow the login prompts.
+5. For any MCP server that still needs authorization, select **Connect** and follow the sign-in prompts.
 6. Select **Done** to complete the portal authentication process.
 
 Workers AI Playground will show a **Connected** status and list the available tools. You can now ask the AI model to complete a task using an available tool. Requests made to an MCP server will appear in your [portal logs](#view-portal-logs).
@@ -1185,6 +1185,27 @@ The portal adds the upstream server ID to each skill and file URI. For example, 
 
 The portal does not support the optional `resources/directory/read` method. [Code Mode](#code-mode) and [context optimization](#optimize-context) do not turn off skill discovery, but they can change how the tools referenced by a skill are exposed to the client.
 
+## Events over MCP
+
+MCP server portals support push delivery through the beta [MCP Events extension ↗︎](https://modelcontextprotocol.io/seps/3415-events-extension) (`io.modelcontextprotocol/events`). Connect to your existing portal URL with an MCP client that supports push delivery on stateless MCP `2026-07-28`. Upstream servers must also support this protocol version over Streamable HTTP.
+
+1. Use `events/list` to discover event types from upstream servers that are enabled and that you are authorized to use. The portal prefixes each event name with the upstream server ID. For example, `incident.created` from the `ops` server becomes `ops_incident.created`.
+2. Use `events/stream` with the name returned by `events/list` to subscribe. The portal delivers events on the open response stream. If the stream disconnects, reconnect with the last cursor you received to resume where you left off.
+
+Portals do not support polling (`events/poll`), webhooks (`events/subscribe`), legacy MCP clients and servers, or event types without replay support. If an upstream event type does not provide a replay cursor, the portal rejects the stream with `-32026` (`Unsupported`).
+
+### Event access and shared credentials
+
+The portal checks access when a client opens a stream and while the stream is active. If a user loses access to the upstream server, the portal ends that user's subscription.
+
+If the portal connects to an upstream server with a shared credential instead of the user's own credential, every portal user authorized to use that server can receive the events visible to the shared credential. The upstream server does not filter those events by portal user. If the upstream server returns `-32024` (`Forbidden`) for the shared credential, subscriptions for all users relying on that credential end.
+
+### Gateway inspection for event streams
+
+When you [route traffic through Gateway](#route-portal-traffic-through-gateway) for the portal or server, Gateway inspects the upstream event stream. To apply data loss prevention (DLP), configure a [Gateway HTTP policy](#example-gateway-policy) that matches the upstream server hostname, not the portal hostname.
+
+A DLP block can end the stream and cause events to be dropped. Because Gateway scans the response as it forwards it, some event data can reach the client before the block takes effect. The portal ends a blocked stream with `-32024` (`Forbidden`) and the reason `dlp_blocked`.
+
 ## Optimize context
 
 MCP server portals support context optimization options that reduce how many tokens tool definitions consume in the model's context window. These options are useful when a portal aggregates many MCP servers or servers that expose a large number of tools.
@@ -1284,7 +1305,7 @@ If your MCP client does not display the reauthentication prompt, use its authent
 
 ### Authorize new servers
 
-When an admin adds a new upstream MCP server to a portal, the portal automatically prompts connected users to authorize the new server. The portal batches admin changes and redirects you to the authorization flow once, rather than interrupting for each individual server update.
+When an admin adds upstream MCP servers that require interactive authorization, the portal prompts connected users to authorize them. The portal batches these changes and redirects users to the authorization flow once, rather than interrupting them for each server update.
 
 ## View portal logs
 
@@ -1418,5 +1439,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#page","headline":"MCP server portals","description":"MCP server portals in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/og.png?v=0b257854e7de7b3f","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#page","headline":"MCP server portals","description":"MCP server portals in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/og.png?v=0b257854e7de7b3f","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
 ```

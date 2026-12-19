@@ -80,7 +80,7 @@ The organization resources manage your organization’s [workspaces](https://pla
 | `anthropic_federation_rule` | Archives the rule permanently. |
 | `anthropic_federation_rule_workspace` | Disables the rule in that workspace. A rule with `applies_to_all_workspaces` set to `true` stays enabled there, as [Federation rules](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#federation-rules) describes. |
 | `anthropic_external_key` | Deletes the key configuration, but only while no workspace, archived or not, uses the key. Attaching the key to a workspace is one-way. To stop managing the key, use a `removed` block with `lifecycle { destroy = false }`. |
-| `anthropic_beta_telemetry_destination` | Deletes the destination. |
+| `anthropic_telemetry_destination` | Deletes the destination. |
 
 The `anthropic_beta_claude_tag_*` resources manage Claude Tag in Slack for a Claude Enterprise organization. They take an Enterprise Admin API key, not the credentials under [Credentials for each resource](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Give them a configuration or a provider block of their own, pinned to the Claude Enterprise organization. If other provider blocks share the configuration, set `profile` in each, so that they don’t pick up that key from `ANTHROPIC_API_KEY` (see [Multiple identities](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). See [Manage settings with Terraform](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#manage-settings-with-terraform).
 
@@ -139,7 +139,7 @@ Of the resources in the tables under [Resources and what `terraform destroy` doe
 
 * `anthropic_workspace`
 * `anthropic_external_key`
-* `anthropic_beta_telemetry_destination`
+* `anthropic_telemetry_destination`
 * `anthropic_beta_agent`
 * `anthropic_beta_environment`
 * `anthropic_beta_vault`
@@ -151,6 +151,7 @@ Of the resources in the tables under [Resources and what `terraform destroy` doe
 You can also use these:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_telemetry_destination`
 * `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * The `anthropic_models` data source
@@ -159,7 +160,9 @@ You can also use these:
 
 Of the resources in the tables under [Resources and what `terraform destroy` does](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#resources-and-what-terraform-destroy-does), you can use these on this platform, and any data sources they have:
 
+* `anthropic_workspace`
 * `anthropic_external_key`
+* `anthropic_telemetry_destination`
 * `anthropic_beta_agent`
 * `anthropic_beta_environment`
 * `anthropic_beta_vault`
@@ -172,11 +175,12 @@ Of the resources in the tables under [Resources and what `terraform destroy` doe
 You can also use these:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_telemetry_destination`
+* `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * The `anthropic_models` data source
 * The `anthropic_rate_limits` data source
 * The `anthropic_workspace_rate_limits` data source
-* The `anthropic_workspaces` data source
 
 ### Claude Managed Agents on Amazon Bedrock
 

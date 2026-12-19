@@ -342,3 +342,24 @@ reverification sooner:
      relation.update_all(verification_state: 0)
    end
    ```
+
+#### Reverify all resources excluded from verification on the primary site
+
+In GitLab 19.8 and later, Geo returns resources that were
+[excluded from verification](datatypes.md#records-excluded-from-verification) to the pending state
+over time, after they become verifiable again.
+For a component with thousands of resources, you can manually trigger reverification sooner:
+
+1. SSH into a GitLab Rails node in the primary site.
+1. Open the [Rails console](../../operations/rails_console.md#starting-a-rails-console-session).
+1. Replacing `LfsObject` with any of the [Geo data type Model classes](#geo-data-type-model-classes),
+   mark all resources in the `verification_disabled` state as `pending verification`:
+
+   ```ruby
+   LfsObject.verification_state_table_class.where(verification_state: 4).each_batch do |relation|
+     relation.update_all(verification_state: 0, verification_failure: nil)
+   end
+   ```
+
+Geo makes one verification attempt for each resource that is still excluded from verification.
+Geo then moves these resources back to the `verification_disabled` state.

@@ -17,7 +17,7 @@ Native delegation skips a round trip through your app. With [custom delegation](
 
 ## Let Live delegate
 
-In one request, Live can ask Decisions to choose among actions you define and decide whether your app should call the [Responses API](https://developers.openai.com/api/reference/responses/overview).
+In one request, Live can ask Decisions to choose among actions you define and decide whether your app should call the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 Say you are building a voice assistant for a car. A driver can ask to turn the temperature up or down, turn the windshield defogger on or off, or get directions and find a place to eat. A choice of `none` leaves that cabin control unchanged.
 

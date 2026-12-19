@@ -203,7 +203,7 @@ To force the image generation tool call, you can set the parameter `tool_choice`
 
 ### Tool options
 
-You can configure the following output options as parameters for the [image generation tool](https://developers.openai.com/api/reference/resources/responses/methods/create#responses-create-tools):
+You can configure the following output options as parameters for the [image generation tool](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20tools%20%3E%20%28schema%29%20%3E%20%28items%29%20%3E%20%28variant%29%209):
 
 - Size: Image dimensions, for example, 1024 × 1024 or 1024 × 1536
 - Quality: Rendering quality, for example, low, medium, or high

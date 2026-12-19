@@ -119,8 +119,8 @@ models are supported:
 
 | Model | Contributor Tier |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/pricing#gemini-4-carbon) | ✔️ |
-| [Gemini 4 Neon](/docs/pricing#gemini-4-neon) | ✔️ |
+| [Gemini Carbon](/docs/pricing#gemini-4-carbon) | ✔️ |
+| [Gemini Neon](/docs/pricing#gemini-4-neon) | ✔️ |
 
 *   **Participating models and opt-out:** For enrolled projects, Contributor
     Tier pricing and [Unpaid Services](/docs/terms#unpaid-services) terms apply

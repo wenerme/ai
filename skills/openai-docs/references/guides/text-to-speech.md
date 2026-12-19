@@ -26,9 +26,9 @@ Our [usage policies](https://openai.com/policies/usage-policies) require you
 
 The `speech` endpoint takes three key inputs:
 
-1. The [model](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#audio-createspeech-model) you're using
-1. The [text](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#audio-createspeech-input) to be turned into audio
-1. The [voice](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#audio-createspeech-voice) that will speak the output
+1. The [model](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#%28resource%29%20audio.speech%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20model%20%3E%20%28schema%29) you're using
+1. The [text](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#%28resource%29%20audio.speech%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20input%20%3E%20%28schema%29) to be turned into audio
+1. The [voice](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#%28resource%29%20audio.speech%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20voice%20%3E%20%28schema%29) that will speak the output
 
 Here's an example request:
 

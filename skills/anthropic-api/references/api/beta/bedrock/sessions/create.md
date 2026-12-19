@@ -127,6 +127,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`

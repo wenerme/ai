@@ -3988,6 +3988,10 @@ puts(refused ? "\nRefused" : "\nCompleted")
 
 Structured Outputs supports a subset of the [JSON Schema](https://json-schema.org/docs) language.
 
+To check a strict schema locally, use `lint_schema` in the [Python example](https://github.com/openai/openai-python/blob/main/examples/README.md#check-job-inputs-offline) or `lintSchema` in the [TypeScript example](https://github.com/openai/openai-node/blob/main/examples/client/job-inputs.md#check-strict-schemas). Pass `text.format.schema` for Responses or `response_format.json_schema.schema` for Chat Completions. If you copy either script, keep `job_input_rules.json` alongside it.
+
+For example, `schema_required` at `/schema/properties/@0/items/required` points to the `required` list for an array's items. `@0` means the first property in JSON order. In the item schema, list each property name exactly once in `required`. The examples warn about common mistakes without changing the schema. The API still validates it.
+
 #### Supported types
 
 Structured Outputs supports these JSON Schema types and keywords.

@@ -54,14 +54,14 @@ prompt = "The quick brown fox jumps over the lazy dog."
 
 # Count tokens before sending
 total_tokens = client.models.count_tokens(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     contents=prompt
 )
 print("total_tokens:", total_tokens.total_tokens)
 
 # Get usage from interaction
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=prompt
 )
 print(interaction.usage)
@@ -78,14 +78,14 @@ const prompt = "The quick brown fox jumps over the lazy dog.";
 
 // Count tokens before sending
 const countResponse = await client.models.countTokens({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     contents: prompt,
 });
 console.log(countResponse.totalTokens);
 
 // Get usage from interaction
 const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: prompt,
 });
 console.log(interaction.usage);
@@ -107,13 +107,13 @@ String prompt = "The quick brown fox jumps over the lazy dog.";
 
 // Count tokens before sending
 CountTokensResponse countResponse =
-    client.models.countTokens("gemini-4-hydrogen", prompt, null);
+    client.models.countTokens("gemini-helium", prompt, null);
 System.out.println("total_tokens: " + countResponse.totalTokens().orElse(0));
 
 // Get usage from interaction
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of(prompt))
         .build();
 
@@ -142,7 +142,7 @@ func main() {
         log.Fatal(err)
     }
 
-    modelInfo, err := client.Models.Get(ctx, "gemini-4-hydrogen", nil)
+    modelInfo, err := client.Models.Get(ctx, "gemini-helium", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -162,13 +162,13 @@ var client = new Client();
 const string prompt = "The quick brown fox jumps over the lazy dog.";
 
 // Count tokens before sending
-var countResponse = await client.Models.CountTokensAsync("gemini-4-hydrogen", prompt);
+var countResponse = await client.Models.CountTokensAsync("gemini-helium", prompt);
 Console.WriteLine($"total_tokens: {countResponse.TotalTokens}");
 
 // Get usage from interaction
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(prompt),
 });
 
@@ -180,7 +180,7 @@ REST
 
 ```shell
 # Specifies the API revision to avoid breaking changes when they become default
-curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens" \
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:countTokens" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Api-Revision: 2026-05-20" \
@@ -197,13 +197,13 @@ Python
 # This will only work for SDK newer than 2.0.0
 # First interaction
 interaction1 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hi, my name is Bob"
 )
 
 # Second interaction continues the conversation
 interaction2 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What's my name?",
     previous_interaction_id=interaction1.id
 )
@@ -220,13 +220,13 @@ JavaScript
 // This will only work for SDK newer than 2.0.0
 // First interaction
 const interaction1 = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Hi, my name is Bob"
 });
 
 // Second interaction continues the conversation
 const interaction2 = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "What's my name?",
     previous_interaction_id: interaction1.id
 });
@@ -251,7 +251,7 @@ Client client = new Client();
 // First interaction
 CreateModelInteraction params1 =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Hi, my name is Bob"))
         .build();
 
@@ -261,7 +261,7 @@ Interaction interaction1 =
 // Second interaction continues the conversation
 CreateModelInteraction params2 =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("What's my name?"))
         .previousInteractionId(interaction1.id().orElse(""))
         .build();
@@ -303,7 +303,7 @@ func main() {
     prompt := "The quick brown fox jumps over the lazy dog."
 
     // Count input tokens before sending
-    totalTokens, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", genai.Text(prompt), nil)
+    totalTokens, err := client.Models.CountTokens(ctx, "gemini-helium", genai.Text(prompt), nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -312,7 +312,7 @@ func main() {
     // Create the interaction and inspect the returned usage metadata
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput(prompt),
         }),
     })
@@ -352,14 +352,14 @@ var client = new Client();
 // First interaction
 var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Hi, my name is Bob"),
 });
 
 // Second interaction continues the conversation
 var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What's my name?"),
     PreviousInteractionId = response1.Interaction?.Id,
 });
@@ -396,14 +396,14 @@ uploaded_file = client.files.upload(file="path/to/image.jpg")
 
 # Count tokens for image + text
 total_tokens = client.models.count_tokens(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     contents=["Tell me about this image", uploaded_file]
 )
 print(f"Total tokens: {total_tokens}")
 
 # Generate with image
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "text", "text": "Tell me about this image"},
         {"type": "image", "uri": uploaded_file.uri, "mime_type": uploaded_file.mime_type}
@@ -423,7 +423,7 @@ const uploadedFile = await client.files.upload({
 
 // Count tokens
 const countResponse = await client.models.countTokens({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     contents: [
         { text: "Tell me about this image" },
         { fileData: { fileUri: uploadedFile.uri, mimeType: uploadedFile.mimeType } }
@@ -461,7 +461,7 @@ File uploadedFile =
 // Count tokens for image + text
 CountTokensResponse countResponse =
     client.models.countTokens(
-        "gemini-4-hydrogen",
+        "gemini-helium",
         Arrays.asList(
             Content.fromParts(
                 Part.fromText("Tell me about this image"),
@@ -473,7 +473,7 @@ System.out.println("Total tokens: " + countResponse.totalTokens().orElse(0));
 // Generate with image
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(
             InteractionsInput.ofContent(
                 Arrays.asList(
@@ -514,7 +514,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:  interactions.Model("gemini-4-hydrogen"),
+            Model:  interactions.Model("gemini-helium"),
             Input:  interactions.NewInteractionsInput("Explain the history of the internet in 3 paragraphs."),
             Stream: genai.Ptr(true),
         }),
@@ -561,7 +561,7 @@ var uploadedFile = await client.Files.UploadAsync(
 
 // Count tokens for image + text
 var countResponse = await client.Models.CountTokensAsync(
-    "gemini-4-hydrogen",
+    "gemini-helium",
     new List<Types.Content>
     {
         new Types.Content
@@ -579,7 +579,7 @@ Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
 // Generate with image
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = "Tell me about this image" }),
@@ -605,7 +605,7 @@ with open('image.jpg', 'rb') as f:
     image_bytes = f.read()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "text", "text": "Describe this image"},
         {
@@ -642,7 +642,7 @@ String base64Image = Base64.getEncoder().encodeToString(imageBytes);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(
             InteractionsInput.ofContent(
                 Arrays.asList(
@@ -671,7 +671,7 @@ string base64Image = Convert.ToBase64String(imageBytes);
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = "Describe this image" }),
@@ -740,14 +740,14 @@ while not video_file.state or video_file.state.name != "ACTIVE":
 
 # A 60-second video is approximately 100 * 60 = 6,000 tokens
 total_tokens = client.models.count_tokens(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     contents=["Summarize this video", video_file]
 )
 print(f"Total tokens: {total_tokens}")
 
 # Generate with video
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "text", "text": "Summarize this video"},
         {"type": "video", "uri": video_file.uri, "mime_type": video_file.mime_type}
@@ -793,7 +793,7 @@ while (videoFile.state().isPresent()
 // A 60-second video is approximately 100 * 60 = 6,000 tokens
 CountTokensResponse countResponse =
     client.models.countTokens(
-        "gemini-4-hydrogen",
+        "gemini-helium",
         Arrays.asList(
             Content.fromParts(
                 Part.fromText("Summarize this video"),
@@ -805,7 +805,7 @@ System.out.println("Total tokens: " + countResponse.totalTokens().orElse(0));
 // Generate with video
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(
             InteractionsInput.ofContent(
                 Arrays.asList(
@@ -845,7 +845,7 @@ while (videoFile.State == Types.FileState.Processing)
 
 // A 60-second video is approximately 100 * 60 = 6,000 tokens
 var countResponse = await client.Models.CountTokensAsync(
-    "gemini-4-hydrogen",
+    "gemini-helium",
     new List<Types.Content>
     {
         new Types.Content
@@ -863,7 +863,7 @@ Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
 // Generate with video
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = "Summarize this video" }),
@@ -887,14 +887,14 @@ audio_file = client.files.upload(file="path/to/audio.mp3")
 
 # A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
 total_tokens = client.models.count_tokens(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     contents=["Transcribe this audio", audio_file]
 )
 print(f"Total tokens: {total_tokens}")
 
 # Generate with audio
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "text", "text": "Transcribe this audio"},
         {"type": "audio", "uri": audio_file.uri, "mime_type": audio_file.mime_type}
@@ -932,7 +932,7 @@ File audioFile =
 // A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
 CountTokensResponse countResponse =
     client.models.countTokens(
-        "gemini-4-hydrogen",
+        "gemini-helium",
         Arrays.asList(
             Content.fromParts(
                 Part.fromText("Transcribe this audio"),
@@ -944,7 +944,7 @@ System.out.println("Total tokens: " + countResponse.totalTokens().orElse(0));
 // Generate with audio
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(
             InteractionsInput.ofContent(
                 Arrays.asList(
@@ -976,7 +976,7 @@ var audioFile = await client.Files.UploadAsync(
 
 // A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
 var countResponse = await client.Models.CountTokensAsync(
-    "gemini-4-hydrogen",
+    "gemini-helium",
     new List<Types.Content>
     {
         new Types.Content
@@ -994,7 +994,7 @@ Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
 // Generate with audio
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = "Transcribe this audio" }),
@@ -1017,7 +1017,7 @@ Python
 ```python
 # This will only work for SDK newer than 2.0.0
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Hello!",
     system_instruction="You are a helpful assistant who speaks like a pirate."
 )
@@ -1040,7 +1040,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Hello!"))
         .systemInstruction("You are a helpful assistant who speaks like a pirate.")
         .build();
@@ -1065,7 +1065,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Hello!"),
     SystemInstruction = "You are a helpful assistant who speaks like a pirate.",
 });
@@ -1097,7 +1097,7 @@ tools = [
 ]
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What's the weather in Tokyo?",
     tools=tools
 )
@@ -1143,7 +1143,7 @@ Tool weatherTool =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("What's the weather in Tokyo?"))
         .tools(Arrays.asList(weatherTool))
         .build();
@@ -1182,7 +1182,7 @@ var weatherTool = Tool.CreateFunction(new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What's the weather in Tokyo?"),
     Tools = new List<Tool> { weatherTool },
 });
@@ -1205,7 +1205,7 @@ Python
 
 ```python
 # This will only work for SDK newer than 2.0.0
-model_info = client.models.get(model="gemini-4-hydrogen")
+model_info = client.models.get(model="gemini-helium")
 print(f"Input token limit: {model_info.input_token_limit}")
 print(f"Output token limit: {model_info.output_token_limit}")
 ```
@@ -1214,7 +1214,7 @@ JavaScript
 
 ```javascript
 // This will only work for SDK newer than 2.0.0
-const modelInfo = await client.models.get({ model: "gemini-4-hydrogen" });
+const modelInfo = await client.models.get({ model: "gemini-helium" });
 console.log(`Input token limit: ${modelInfo.inputTokenLimit}`);
 console.log(`Output token limit: ${modelInfo.outputTokenLimit}`);
 ```
@@ -1227,7 +1227,7 @@ import com.google.genai.types.Model;
 
 Client client = new Client();
 
-Model modelInfo = client.models.get("gemini-4-hydrogen", null);
+Model modelInfo = client.models.get("gemini-helium", null);
 System.out.println("Input token limit: " + modelInfo.inputTokenLimit().orElse(0));
 System.out.println("Output token limit: " + modelInfo.outputTokenLimit().orElse(0));
 ```
@@ -1268,7 +1268,7 @@ func main() {
         genai.NewPartFromText(prompt),
         genai.NewPartFromBytes(imageBytes, "image/jpeg"),
     }
-    totalTokens, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", []*genai.Content{
+    totalTokens, err := client.Models.CountTokens(ctx, "gemini-helium", []*genai.Content{
         genai.NewContentFromParts(parts, genai.RoleUser),
     }, nil)
     if err != nil {
@@ -1279,7 +1279,7 @@ func main() {
     // Create the multimodal interaction and inspect the usage metadata
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.TextContent{
                     Text: prompt,
@@ -1312,7 +1312,7 @@ using Google.GenAI;
 
 var client = new Client();
 
-var modelInfo = await client.Models.GetAsync("gemini-4-hydrogen");
+var modelInfo = await client.Models.GetAsync("gemini-helium");
 Console.WriteLine($"Input token limit: {modelInfo.InputTokenLimit}");
 Console.WriteLine($"Output token limit: {modelInfo.OutputTokenLimit}");
 ```

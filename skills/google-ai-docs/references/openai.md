@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     messages=[
         {   "role": "system",
             "content": "You are a helpful assistant."
@@ -49,7 +49,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.chat.completions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     messages: [
         {   role: "system",
             content: "You are a helpful assistant."
@@ -71,7 +71,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" 
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "messages": [
       {
         "role": "user",
@@ -90,7 +90,7 @@ What changed? Just three lines!
   tells the OpenAI library to send requests to the Gemini API endpoint instead of
   the default URL.
 
-* **`model="gemini-4-hydrogen"`**: Choose a compatible Gemini model
+* **`model="gemini-helium"`**: Choose a compatible Gemini model
 
 
 ## Thinking {#thinking}
@@ -134,7 +134,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     reasoning_effort="low",
     messages=[
         {   "role": "system",
@@ -161,7 +161,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.chat.completions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     reasoning_effort: "low",
     messages: [
         {   role: "system",
@@ -184,7 +184,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" 
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "reasoning_effort": "low",
     "messages": [
       {
@@ -213,7 +213,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     messages=[{"role": "user", "content": "Explain to me how AI works"}],
     extra_body={
       'extra_body': {
@@ -241,7 +241,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.chat.completions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     messages: [{role: "user", content: "Explain to me how AI works",}],
     extra_body: {
       "google": {
@@ -263,7 +263,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" 
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
         "messages": [{"role": "user", "content": "Explain to me how AI works"}],
         "extra_body": {
           "google": {
@@ -294,7 +294,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-  model="gemini-4-hydrogen",
+  model="gemini-helium",
   messages=[
     {
         "role": "system",
@@ -323,7 +323,7 @@ const openai = new OpenAI({
 
 async function main() {
   const completion = await openai.chat.completions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     messages: [
       {
           "role": "system",
@@ -352,7 +352,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" 
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "messages": [
           {"role": "user", "content": "Explain to me how AI works"}
       ],
@@ -398,7 +398,7 @@ tools = [
 
 messages = [{"role": "user", "content": "What's the weather like in Chicago today?"}]
 response = client.chat.completions.create(
-  model="gemini-4-hydrogen",
+  model="gemini-helium",
   messages=messages,
   tools=tools,
   tool_choice="auto"
@@ -441,7 +441,7 @@ async function main() {
   ];
 
   const response = await openai.chat.completions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     messages: messages,
     tools: tools,
     tool_choice: "auto",
@@ -460,7 +460,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" 
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer GEMINI_API_KEY" \
 -d '{
-  "model": "gemini-4-hydrogen",
+  "model": "gemini-helium",
   "messages": [
     {
       "role": "user",
@@ -519,7 +519,7 @@ def encode_image(image_path):
 base64_image = encode_image("Path/to/agi/image.jpeg")
 
 response = client.chat.completions.create(
-  model="gemini-4-hydrogen",
+  model="gemini-helium",
   messages=[
     {
       "role": "user",
@@ -587,7 +587,7 @@ async function main() {
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gemini-4-hydrogen",
+      model: "gemini-helium",
       messages: messages,
     });
 
@@ -609,7 +609,7 @@ bash -c '
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer GEMINI_API_KEY" \
     -d "{
-      \"model\": \"gemini-4-hydrogen\",
+      \"model\": \"gemini-helium\",
       \"messages\": [
         {
           \"role\": \"user\",
@@ -734,7 +734,7 @@ with open("/path/to/your/audio/file.wav", "rb") as audio_file:
   base64_audio = base64.b64encode(audio_file.read()).decode('utf-8')
 
 response = client.chat.completions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     messages=[
     {
       "role": "user",
@@ -774,7 +774,7 @@ const base64Audio = audioFile.toString('base64');
 
 async function main() {
   const response = await client.chat.completions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     messages: [
       {
         role: "user",
@@ -813,7 +813,7 @@ bash -c '
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer GEMINI_API_KEY" \
     -d "{
-      \"model\": \"gemini-4-hydrogen\",
+      \"model\": \"gemini-helium\",
       \"messages\": [
         {
           \"role\": \"user\",
@@ -854,7 +854,7 @@ class CalendarEvent(BaseModel):
     participants: list[str]
 
 completion = client.beta.chat.completions.parse(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     messages=[
         {"role": "system", "content": "Extract the event information."},
         {"role": "user", "content": "John and Susan are going to an AI conference on Friday."},
@@ -884,7 +884,7 @@ const CalendarEvent = z.object({
 });
 
 const completion = await openai.chat.completions.parse({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   messages: [
     { role: "system", content: "Extract the event information." },
     { role: "user", content: "John and Susan are going to an AI conference on Friday" },
@@ -963,8 +963,8 @@ their status using the OpenAI library.
 You'll need to prepare the JSONL file in OpenAI input format. For example:
 
 ```json
-{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-4-hydrogen", "messages": [{"role": "user", "content": "Tell me a one-sentence joke."}]}}
-{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-4-hydrogen", "messages": [{"role": "user", "content": "Why is the sky blue?"}]}}
+{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-helium", "messages": [{"role": "user", "content": "Tell me a one-sentence joke."}]}}
+{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-helium", "messages": [{"role": "user", "content": "Why is the sky blue?"}]}}
 ```
 
 OpenAI compatibility for Batch supports creating a batch,
@@ -1057,7 +1057,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-  model="gemini-4-hydrogen",
+  model="gemini-helium",
   messages=[
     {"role": "user", "content": "Write a short poem about clouds."}
   ],
@@ -1185,7 +1185,7 @@ client = OpenAI(
   base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
 )
 
-model = client.models.retrieve("gemini-4-hydrogen")
+model = client.models.retrieve("gemini-helium")
 print(model.id)
 ```
 
@@ -1200,7 +1200,7 @@ const openai = new OpenAI({
 });
 
 async function main() {
-  const model = await openai.models.retrieve("gemini-4-hydrogen");
+  const model = await openai.models.retrieve("gemini-helium");
   console.log(model.id);
 }
 
@@ -1210,7 +1210,7 @@ await main();
 REST
 
 ```bash
-curl https://generativelanguage.googleapis.com/v1beta/openai/models/gemini-4-hydrogen \
+curl https://generativelanguage.googleapis.com/v1beta/openai/models/gemini-helium \
 -H "Authorization: Bearer GEMINI_API_KEY"
 ```
 

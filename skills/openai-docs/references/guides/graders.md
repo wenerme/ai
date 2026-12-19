@@ -60,8 +60,8 @@ The `sample` namespace contains the following model output fields.
 
 - `output_text`, the model output content as a string.
 - `output_json`, the model output content as a JSON object, only if `response_format` is included in the sample.
-- `output_tools`, the model output `tool_calls`, which have the same structure as output tool calls in the [chat completions API](https://developers.openai.com/api/reference/resources/chat).
-- `choices`, the output choices, which has the same structure as output choices in the [chat completions API](https://developers.openai.com/api/reference/resources/chat).
+- `output_tools`, the model output `tool_calls`, which have the same structure as output tool calls in the [chat completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20choices%20%3E%20%28items%29%20%3E%20%28property%29%20message%20%2B%20%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion_message%20%3E%20%28schema%29%20%3E%20%28property%29%20tool_calls).
+- `choices`, the output choices, which has the same structure as output choices in the [chat completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20choices).
 - `output_audio`, the model audio output object containing Base64-encoded `data` and a `transcript`.
 
 For example, to access the model output content as a string, `{{ sample.output_text }}` can be used within the grader.

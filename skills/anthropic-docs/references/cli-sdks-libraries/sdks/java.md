@@ -15,7 +15,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.21.0")
+    implementation("com.anthropic:anthropic-java:3.25.0")
     ```
   </Tab>
 
@@ -24,7 +24,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.21.0</version>
+        <version>3.25.0</version>
     </dependency>
     ```
   </Tab>
@@ -37,8 +37,8 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.21.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.21.0")
+    implementation("com.anthropic:anthropic-java:3.25.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.25.0")
     ```
   </Tab>
 
@@ -47,12 +47,12 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.21.0</version>
+        <version>3.25.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.21.0</version>
+        <version>3.25.0</version>
     </dependency>
     ```
   </Tab>
@@ -388,7 +388,7 @@ A `BetaMessageAccumulator` is also available for the accumulation of a `BetaMess
 
 ## Structured outputs
 
-For complete structured outputs documentation including Java examples, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+For a first example, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). For more options, see [Java SDK helpers](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#java).
 
 ## Tool use
 
@@ -527,7 +527,7 @@ To use a different name, annotate the class with `@JsonTypeName`. The SDK uses t
 
 ### Local tool JSON schema validation
 
-The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
+The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
 
 ```java
 import com.anthropic.core.JsonSchemaLocalValidation;

@@ -244,6 +244,52 @@ The upload data types replace the legacy uploads data type, whose `geo_upload_re
 `geo_upload_force_primary_checksumming` feature flags are disabled by default.
 While `geo_upload_replication` is enabled, the upload data types do not replicate.
 
+## Records excluded from verification
+
+Geo verifies only records that are in the verification scope of their data type.
+A record is excluded from verification when:
+
+- The record's file is stored in object storage and the
+  [`geo_object_storage_verification` feature flag](object_storage.md#object-storage-verification)
+  is disabled.
+- The record no longer has data to verify. For example, GitLab moves old
+  [external merge request diff](../../merge_request_diffs.md) records to the `without_files`
+  state during storage optimization, and Geo cannot checksum them anymore.
+
+In GitLab 19.8 and later, Geo attempts verification of an excluded record once.
+Geo then moves the record to the `verification_disabled` state and does not retry it.
+When the record is no longer excluded, Geo returns the record to the pending state automatically
+over time. For example, a record is no longer excluded after you enable the feature flag again.
+
+On a secondary site, a record that becomes verifiable again can stay in the
+`verification_disabled` state until the primary site recalculates its checksum.
+
+To verify these records immediately, when the component does not have thousands of records:
+
+- On the primary site, [recalculate the primary site checksums](resync_reverify.md#reverify-one-component-on-all-sites).
+- On a secondary site, [reverify all resources for the component](resync_reverify.md#reverify-resources-for-the-selected-component).
+
+When the component has thousands of records, on the primary site,
+[reverify all resources excluded from verification](resync_reverify.md#reverify-all-resources-excluded-from-verification-on-the-primary-site)
+in the Rails console.
+
+In the **Admin** area, records in the `verification_disabled` state are counted as follows:
+
+- On the primary site, the records are not included in the checksummed or failed counts.
+  At first, the records are included in the total.
+  Over time, records that stay excluded from verification leave the total.
+- On secondary sites, the records are not included in the verification counts.
+
+[Issue 363669](https://gitlab.com/gitlab-org/gitlab/-/issues/363669) proposes to show a count of
+these records.
+
+In GitLab 19.7 and earlier, Geo retries verification of excluded records about every hour.
+The records stay in the failed state with the error
+`File is not checksummable - <ModelClass> <ID> is excluded from verification`. At a large scale,
+these retries can degrade the verification scheduling queries on the primary site. For
+troubleshooting, see
+[Message: `"Error during verification","error":"File is not checksummable"`](troubleshooting/synchronization_verification.md#message-error-during-verificationerrorfile-is-not-checksummable).
+
 ## Data types not replicated
 
 Geo doesn't replicate data for the following features:

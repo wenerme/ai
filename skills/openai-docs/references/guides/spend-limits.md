@@ -71,7 +71,7 @@ To remove the limit, edit the key, select **No limit**, and save. You can also s
 
 
 
-To automate key limits with an Admin API key, [update an API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/api_keys) using `POST /v1/organization/projects/{project_id}/api_keys/{api_key_id}`. Set `spend_limit` to an object such as `{"threshold_amount": 10000, "currency": "USD", "interval": "month"}` for a $100 monthly hard limit, or set it to `null` to remove the limit.
+To automate key limits with an Admin API key, [update an API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/api_keys/methods/update) using `POST /v1/organization/projects/{project_id}/api_keys/{api_key_id}`. Set `spend_limit` to an object such as `{"threshold_amount": 10000, "currency": "USD", "interval": "month"}` for a $100 monthly hard limit, or set it to `null` to remove the limit.
 
 You can also provide `spend_limit` when [creating a service account](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/service_accounts/methods/create) with an initial key or [issuing a service account API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/service_accounts/subresources/api_keys/methods/create). For a configured limit, returned keys include `spend_limit.enforcement.status`: `enforcing` while the limit blocks requests and `inactive` otherwise.
 

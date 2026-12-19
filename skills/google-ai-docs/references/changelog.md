@@ -83,11 +83,11 @@ This page documents updates to the Gemini API.
     to select in Google AI Studio. Effective December 15, 2026, API requests to
     `gemini-4-argon` from existing projects automatically route to
     [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-    [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+    [Gemini Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
     call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or use
     [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
     the
-    [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+    [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
 
 *   **Gemini Decision 2 (`gemini-decision-2`)**: Released
     [Gemini Decision 2](/docs/models/gemini-decision-2) alongside
@@ -337,16 +337,16 @@ This page documents updates to the Gemini API.
     2026, Gemini 4 Argon will no longer be available to select in Google AI
     Studio. All API requests to `gemini-4-argon` will automatically route to
     [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-    [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Both models share
+    [Gemini Carbon rates](/docs/pricing#gemini-4-carbon). Both models share
     the same API schema and rate limits, so existing integrations keep working.
     Standard, Batch, Flex, and Priority rates also match ($4.00 per 1M input
     tokens and $20.00 per 1M output tokens on Standard). `gemini-4-carbon` can
     spend more thinking tokens on complex tasks, which can raise your output
     token spend and latency per request. Review your `thinking_level`,
     `max_output_tokens`, and client timeouts before December 15, 2026. See the
-    [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+    [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
     For faster responses and lower per-turn token spend, see the
-    [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
+    [Gemini Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
     (`gemini-4-neon`).
 *   **Gemini 2.5 Pro deprecation and automatic routing**:
     [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is
@@ -368,14 +368,14 @@ This page documents updates to the Gemini API.
     for breaking API changes.
     [`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite) is not
     deprecated and remains available through the API.
-*   **Gemini 4 Carbon and Gemini 4 Argon standard pricing**: The introductory
-    pricing period for [Gemini 4 Carbon](/docs/models/gemini-4-carbon)
+*   **Gemini Carbon and Gemini 4 Argon standard pricing**: The introductory
+    pricing period for [Gemini Carbon](/docs/models/gemini-4-carbon)
     (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon)
     (`gemini-4-argon`) ended on November 30, 2026. Standard paid-tier rates are
     now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including
     thinking tokens), and $0.20 per 1M cached input tokens, with corresponding
     Batch, Flex, and Priority rates. See
-    [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon) and
+    [Gemini Carbon pricing](/docs/pricing#gemini-4-carbon) and
     [Gemini 4 Argon](/docs/models/gemini-4-argon).
 
 ## November 19, 2026 {#11-19-2026}
@@ -408,8 +408,8 @@ This page documents updates to the Gemini API.
 
 ## November 18, 2026 {#11-18-2026}
 
-*   **Gemini 4 Neon (`gemini-4-neon`) generally available (GA)**: Released
-    [Gemini 4 Neon](/docs/models/gemini-4-neon) (`gemini-4-neon`), bringing
+*   **Gemini Neon (`gemini-4-neon`) generally available (GA)**: Released
+    [Gemini Neon](/docs/models/gemini-4-neon) (`gemini-4-neon`), bringing
     frontier-level intelligence with fast end-to-end task completion across
     complex software engineering, knowledge work, and science workflows.
     Available on the paid tier at [pricing](/docs/pricing#gemini-4-neon) of
@@ -417,7 +417,7 @@ This page documents updates to the Gemini API.
     supports four [thinking levels](/docs/thinking#understanding-thinking-levels)
     (`low`, `medium`, default `high`, and `xhigh`), a unified 1M-token context
     window, and long decode up to 1M tokens. See
-    [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) to get started.
+    [What's new in Gemini Neon](/docs/whats-new-gemini-4-neon) to get started.
 
 *   **Multimodal file processing and slicing**: You can now pass Microsoft
     Office and OpenDocument files (Word, PowerPoint, and Excel) directly to the
@@ -443,8 +443,8 @@ This page documents updates to the Gemini API.
 
 ## November 12, 2026 {#11-12-2026}
 
-*   **Gemini 4 Hydrogen (`gemini-4-hydrogen`) generally available (GA)**: Released
-    [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`),
+*   **Gemini Hydrogen (`gemini-4-hydrogen`) generally available (GA)**: Released
+    [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`),
     bringing cutting-edge intelligence to everyone, with speed and efficiency
     for everyday coding and agentic workflows.
     Available on the free tier and at paid-tier
@@ -453,7 +453,7 @@ This page documents updates to the Gemini API.
     [`xhigh`](/docs/thinking#understanding-thinking-levels) thinking level alongside `low`,
     `medium`, and default `high`, and is now the default model for the
     [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents. See
-    [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) for API
+    [What's new in Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen) for API
     changes and migration guidance from Gemini 3.8 Flash.
 
 ## November 11, 2026 {#11-11-2026}
@@ -468,13 +468,13 @@ This page documents updates to the Gemini API.
 
 ## November 10, 2026 {#11-10-2026}
 
-*   **Gemini 4 Carbon (`gemini-4-carbon`) generally available (GA)**: Released
-    [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`), our
+*   **Gemini Carbon (`gemini-4-carbon`) generally available (GA)**: Released
+    [Gemini Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`), our
     most capable reasoning model built for sustained agentic coding, multimodal
     knowledge work, scientific reasoning, and cybersecurity defense, available
     at introductory [pricing](/docs/pricing#gemini-4-carbon) of $2.00 per 1M
     input tokens and $10.00 per 1M output tokens through November 30, 2026. See
-    [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) to get started.
+    [What's new in Gemini Carbon](/docs/whats-new-gemini-4-carbon) to get started.
 
 ## November 6, 2026 {#11-06-2026}
 

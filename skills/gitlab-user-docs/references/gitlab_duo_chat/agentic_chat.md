@@ -339,6 +339,11 @@ In the GitLab UI, all of the conversations in your chat history are visible.
 In your IDE, scroll down the chat history to load older conversations.
 In the classic layout, only the last 20 conversations are visible.
 
+Only you can read your conversations with the default GitLab Duo agent or a custom agent.
+Users with the `read_agent_artifacts` permission can still see the AI audit events for these conversations, which can include prompts and responses.
+They can also read the full content of your conversations with other foundational agents, like the Planner or Security Analyst.
+For more information, see [who can view a session](../duo_agent_platform/sessions/_index.md#who-can-view-a-session).
+
 ## Have multiple conversations
 
 - Multiple conversations [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/556875) in GitLab 18.3.

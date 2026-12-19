@@ -19,6 +19,25 @@ image: https://developers.cloudflare.com/rules/changelog/og.png?v=0e682d94f4e7c3
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/rules.xml)
 
+## 2026-12-18
+
+
+**Turn off Google tag gateway for specific hostnames with Configuration Rules**
+
+[Configuration Rules](https://developers.cloudflare.com/rules/configuration-rules/) now include a [Disable Google tag gateway](https://developers.cloudflare.com/rules/configuration-rules/settings/#disable-google-tag-gateway) setting, so you can choose which hostnames in a zone use [Google tag gateway for advertisers](https://developers.cloudflare.com/google-tag-gateway/).
+
+Google tag gateway is configured for the whole zone, and until now it applied to every hostname. If some of your hostnames run their own Google Tag Manager setup, you can keep Google tag gateway enabled for the zone and create a configuration rule that turns it off where it should not run. On matching requests, Google tag gateway does not inject the tag and does not proxy requests to the measurement path.
+
+For example, a rule with this expression and the Disable Google tag gateway setting keeps Google tag gateway running only on `shop.example.com`:
+
+```txt
+(http.host ne "shop.example.com")
+```
+
+The setting is available on all plans, in the dashboard and through the API (`"disable_google_tag_gateway": true`). If your own page code loads the Google tag from a hostname's measurement path, keep Google tag gateway on for that hostname; otherwise those requests go to your origin and the tags stop reporting.
+
+For details, refer to [Zone-level configuration](https://developers.cloudflare.com/google-tag-gateway/#zone-level-configuration).
+
 ## 2026-12-11
 
 

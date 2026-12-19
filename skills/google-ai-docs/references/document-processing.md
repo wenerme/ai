@@ -47,7 +47,7 @@ with open('path/to/document.pdf', 'rb') as f:
     pdf_bytes = f.read()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "document",
@@ -75,7 +75,7 @@ async function main() {
     });
 
     const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
             { type: "text", text: "Summarize this document" },
             {
@@ -126,7 +126,7 @@ List<Content> contents = Arrays.asList(docContent, textContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -167,7 +167,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.DocumentContent{
                     Data:     genai.Ptr(base64Pdf),
@@ -201,7 +201,7 @@ var base64Pdf = Convert.ToBase64String(pdfBytes);
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -232,7 +232,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 -H 'Content-Type: application/json' \
 -H "Api-Revision: 2026-05-20" \
 -d '{
-  "model": "gemini-4-hydrogen",
+  "model": "gemini-helium",
   "input": [
     {
       "type": "document",
@@ -262,7 +262,7 @@ client = genai.Client()
 uploaded_file = client.files.upload(file="file.pdf")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "document", "uri": uploaded_file.uri, "mime_type": uploaded_file.mime_type},
         {"type": "text", "text": "Summarize this document"}
@@ -285,7 +285,7 @@ async function main() {
     });
 
     const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
             { type: "text", text: "Summarize this document" },
             {
@@ -337,7 +337,7 @@ List<Content> contents = Arrays.asList(docContent, textContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -377,7 +377,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.DocumentContent{
                     URI:      genai.Ptr(uploadedFile.URI),
@@ -413,7 +413,7 @@ var uploadedFile = await client.Files.UploadAsync(
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -485,7 +485,7 @@ if sample_doc.state.name != "ACTIVE":
 prompt = "Summarize this document"
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "document", "uri": sample_doc.uri, "mime_type": sample_doc.mime_type},
         {"type": "text", "text": prompt}
@@ -529,7 +529,7 @@ async function main() {
     }
 
     const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: [
             { type: "document", uri: file.uri, mime_type: file.mimeType },
             { type: "text", text: "Summarize this document" }
@@ -601,7 +601,7 @@ List<Content> contents = Arrays.asList(docContent, textContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -670,7 +670,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.DocumentContent{
                     URI:      genai.Ptr(sampleDoc.URI),
@@ -724,7 +724,7 @@ var prompt = "Summarize this document";
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -779,7 +779,7 @@ echo "file_uri: ${file_uri}"
 
 cat << EOF > payload.json
 {
-"model": "gemini-4-hydrogen",
+"model": "gemini-helium",
 "input": [
   {"type": "text", "text": "${PROMPT}"},
   {"type": "document", "uri": "${file_uri}", "mime_type": "application/pdf"}
@@ -836,7 +836,7 @@ if sample_file.state.name != "ACTIVE":
     raise Exception(f"File processing failed: {sample_file.state.name}")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "document", "uri": sample_file.uri, "mime_type": sample_file.mime_type},
         {"type": "text", "text": "Summarize this document"}
@@ -874,7 +874,7 @@ async function main() {
     }
 
     const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: [
             { type: "document", uri: file.uri, mime_type: file.mimeType },
             { type: "text", text: "Summarize this document" }
@@ -936,7 +936,7 @@ List<Content> contents = Arrays.asList(docContent, textContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -989,7 +989,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.DocumentContent{
                     URI:      genai.Ptr(sampleFile.URI),
@@ -1037,7 +1037,7 @@ if (sampleFile.State != Google.GenAI.Types.FileState.Active)
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -1087,7 +1087,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -X POST \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {"type": "document", "uri": '$file_uri', "mime_type": "application/pdf"},
       {"type": "text", "text": "Can you add a few more lines to this poem?"}
@@ -1263,7 +1263,7 @@ sample_pdf_2 = client.files.upload(
 prompt = "What is the difference between each of the main benchmarks between these two papers? Output these in a table."
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "document", "uri": sample_pdf_1.uri, "mime_type": sample_pdf_1.mime_type},
         {"type": "document", "uri": sample_pdf_2.uri, "mime_type": sample_pdf_2.mime_type},
@@ -1315,7 +1315,7 @@ async function main() {
     const file2 = await uploadRemotePDF("https://arxiv.org/pdf/2403.05530", "PDF 2");
 
     const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: [
             { type: "document", uri: file1.uri, mime_type: file1.mimeType },
             { type: "document", uri: file2.uri, mime_type: file2.mimeType },
@@ -1392,7 +1392,7 @@ List<Content> contents = Arrays.asList(doc1Content, doc2Content, textContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -1466,7 +1466,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.DocumentContent{
                     URI:      genai.Ptr(samplePdf1.URI),
@@ -1519,7 +1519,7 @@ var prompt = "What is the difference between each of the main benchmarks between
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -1597,7 +1597,7 @@ file_uri_2=$(upload_pdf "${DOC_URL_2}" "${DISPLAY_NAME_2}")
 
 cat << EOF > payload_multi.json
 {
-"model": "gemini-4-hydrogen",
+"model": "gemini-helium",
 "input": [
   {"type": "document", "uri": "${file_uri_1}", "mime_type": "application/pdf"},
   {"type": "document", "uri": "${file_uri_2}", "mime_type": "application/pdf"},
@@ -1680,7 +1680,7 @@ deck = client.files.upload(
 )
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "document", "uri": deck.uri, "mime_type": deck.mime_type},
         {"type": "text", "text": "Summarize the key takeaways from each slide."},
@@ -1707,7 +1707,7 @@ async function main() {
   });
 
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: [
       { type: "document", uri: deck.uri, mime_type: deck.mimeType },
       { type: "text", text: "Summarize the key takeaways from each slide." },
@@ -1737,7 +1737,7 @@ var deck = await client.Files.UploadAsync(
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -1759,7 +1759,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "document",
@@ -1822,7 +1822,7 @@ client = genai.Client()
 uploaded_doc = client.files.upload(file="quarterly_report.pdf")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "document",
@@ -1861,7 +1861,7 @@ const uploadedDoc = await ai.files.upload({
 });
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "document",
@@ -1942,7 +1942,7 @@ List<Content> content =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(content))
         .build();
 
@@ -2004,7 +2004,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput(contents)),
         }),
     })
@@ -2032,7 +2032,7 @@ var uploadedDoc = await client.Files.UploadAsync(
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -2070,7 +2070,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "document",
@@ -2116,7 +2116,7 @@ client = genai.Client()
 workbook = client.files.upload(file="financial_model.xlsx")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "document",
@@ -2158,7 +2158,7 @@ const workbook = await ai.files.upload({
 });
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "document",
@@ -2247,7 +2247,7 @@ List<Content> content =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(content))
         .build();
 
@@ -2311,7 +2311,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: genai.Ptr(interactions.NewInteractionsInput(contents)),
         }),
     })
@@ -2342,7 +2342,7 @@ var workbook = await client.Files.UploadAsync(
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateDocument(new DocumentContent
@@ -2382,7 +2382,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "document",

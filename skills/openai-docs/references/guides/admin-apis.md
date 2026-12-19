@@ -6,7 +6,7 @@ Admin APIs let you automate organization management workflows such as user invit
 
 For the distinction between an administrative credential, a user-owned project key, and a workload's service account, see [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys.md).
 
-For endpoint details, see the [Administration API reference](https://developers.openai.com/api/reference/administration/overview), including [Admin API keys](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys), [Invites](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/invites), [Users](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/users), [Projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects), [Spend limits](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/spend_limit), and [Audit logs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs).
+Use the Administration API to [create an additional Admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys/methods/create), [invite a user](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/invites/methods/create), [list users](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/users/methods/list), [create a project](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/methods/create), [retrieve a spend limit](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/spend_limit/methods/retrieve), or [list audit logs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs/methods/list).
 
 ## Use an Admin API key with the SDK
 
@@ -156,7 +156,7 @@ puts(model_permissions.mode)
 
 ## Set an organization spend limit
 
-Use the [Spend Limits endpoint](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/spend_limit) to create or replace your organization's monthly hard spend limit. Set `threshold_amount` in cents. The following example sets a $100 monthly limit:
+Use the [Spend Limits endpoint](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/spend_limit/methods/update) to create or replace your organization's monthly hard spend limit. Set `threshold_amount` in cents. The following example sets a $100 monthly limit:
 
 ```bash
 curl -X POST https://api.openai.com/v1/organization/spend_limit \

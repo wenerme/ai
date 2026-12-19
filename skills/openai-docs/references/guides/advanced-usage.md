@@ -6,14 +6,14 @@ OpenAI's text generation models (often called generative pre-trained transformer
 
 ## Reproducible outputs
 
-Chat Completions are non-deterministic by default (which means model outputs may differ from request to request). That being said, we offer some control towards deterministic outputs by giving you access to the [`seed`](https://developers.openai.com/api/reference/resources/chat#chat-create-seed) parameter and the [`system_fingerprint`](https://developers.openai.com/api/reference/resources/completions#completions/object-system_fingerprint) response field.
+Chat Completions are non-deterministic by default (which means model outputs may differ from request to request). That being said, we offer some control towards deterministic outputs by giving you access to the [`seed`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20seed%20%3E%20%28schema%29) parameter and the [`system_fingerprint`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20system_fingerprint) response field.
 
 To receive (mostly) deterministic outputs across API calls, you can:
 
-- Set the [seed](https://developers.openai.com/api/reference/resources/chat#chat-create-seed) parameter to any integer of your choice and use the same value across requests you'd like deterministic outputs for.
+- Set the [seed](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20seed%20%3E%20%28schema%29) parameter to any integer of your choice and use the same value across requests you'd like deterministic outputs for.
 - Ensure all other parameters (like `prompt` or `temperature`) are the exact same across requests.
 
-Sometimes, determinism may be impacted due to necessary changes OpenAI makes to model configurations on our end. To help you keep track of these changes, we expose the [`system_fingerprint`](https://developers.openai.com/api/reference/resources/chat#chat/object-system_fingerprint) field. If this value is different, you may see different outputs due to changes we've made on our systems.
+Sometimes, determinism may be impacted due to necessary changes OpenAI makes to model configurations on our end. To help you keep track of these changes, we expose the [`system_fingerprint`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20system_fingerprint) field. If this value is different, you may see different outputs due to changes we've made on our systems.
 
 [Deterministic outputs](https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter)
 
@@ -660,7 +660,7 @@ Leave room in the context window for output tokens, and check the model's maximu
 
 ### Frequency and presence penalties
 
-The frequency and presence penalties found in the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat) and [Legacy Completions API](https://developers.openai.com/api/reference/resources/completions) can be used to reduce the likelihood of sampling repetitive sequences of tokens.
+The frequency and presence penalties found in the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) and [Legacy Completions API](https://developers.openai.com/api/reference/resources/completions/methods/create) can be used to reduce the likelihood of sampling repetitive sequences of tokens.
 
 
 
@@ -718,8 +718,8 @@ Reasonable values for the penalty coefficients are around 0.1 to 1 if the aim is
 
 ### Token log probabilities
 
-The [`logprobs`](https://developers.openai.com/api/reference/resources/chat#chat-create-logprobs) parameter found in the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat) and [Legacy Completions API](https://developers.openai.com/api/reference/resources/completions), when requested, provides the log probabilities of each output token, and a limited number of the most likely tokens at each token position alongside their log probabilities. This can be useful in some cases to assess the confidence of the model in its output, or to examine alternative responses the model might have given.
+The [`logprobs`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20logprobs%20%3E%20%28schema%29) parameter found in the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) and [Legacy Completions API](https://developers.openai.com/api/reference/resources/completions/methods/create), when requested, provides the log probabilities of each output token, and a limited number of the most likely tokens at each token position alongside their log probabilities. This can be useful in some cases to assess the confidence of the model in its output, or to examine alternative responses the model might have given.
 
 ### Other parameters
 
-See the full [API reference documentation](https://platform.openai.com/docs/api-reference/chat) to learn more.
+See the full [API reference documentation](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) to learn more.

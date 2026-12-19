@@ -4643,6 +4643,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `schema_compilation_rate_limit_exceeded` (HTTP status 429)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `cmek_key_unreachable` (HTTP status 503)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -30524,6 +30528,12 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `SchemaCompilationRateLimitExceededErrorDetails object`
+
+  - `error_code: "schema_compilation_rate_limit_exceeded"`
+
 ### Search Result Block Param
 
 - `SearchResultBlockParam object`
@@ -40660,6 +40670,18 @@ HTTP status 404
   - `details: ThreadNotFoundErrorDetails`
 
     - `error_code: "thread_not_found"`
+
+### schema_compilation_rate_limit_exceeded
+
+HTTP status 429
+
+- `error_code: "schema_compilation_rate_limit_exceeded"`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `details: SchemaCompilationRateLimitExceededErrorDetails`
+
+    - `error_code: "schema_compilation_rate_limit_exceeded"`
 
 ### compaction_unavailable
 

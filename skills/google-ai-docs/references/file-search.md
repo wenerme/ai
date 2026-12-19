@@ -59,7 +59,7 @@ while not operation.done:
     operation = client.operations.get(operation)
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Can you tell me about [insert question]",
     tools=[{
         "type": "file_search",
@@ -108,7 +108,7 @@ async function run() {
   }
 
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Can you tell me about [insert question]",
     tools: [{
       type: "file_search",
@@ -182,7 +182,7 @@ while (!operation.done().orElse(false)) {
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Can you tell me about [insert question]"))
         .tools(
             Arrays.asList(
@@ -277,7 +277,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -333,7 +333,7 @@ var client = new Client();
 // Query an existing File Search store (create and upload files to stores via the REST API).
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
     Tools = new List<Tool>
     {
@@ -404,7 +404,7 @@ while not operation.done:
     operation = client.operations.get(operation)
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Can you tell me about [insert question]",
     tools=[{
         "type": "file_search",
@@ -450,7 +450,7 @@ async function run() {
   }
 
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Can you tell me about [insert question]",
     tools: [{
       type: "file_search",
@@ -517,7 +517,7 @@ while (!operation.done().orElse(false)) {
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Can you tell me about [insert question]"))
         .tools(
             Arrays.asList(
@@ -600,7 +600,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -671,7 +671,7 @@ while (!isDone)
 // 3. Query the File Search store with the Interactions API
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
     Tools = new List<Tool>
     {
@@ -1377,7 +1377,7 @@ Python
 
 ```python
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Tell me about the book 'I, Claudius'",
     tools=[{
         "type": "file_search",
@@ -1397,7 +1397,7 @@ JavaScript
 
 ```javascript
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Tell me about the book 'I, Claudius'",
   tools: [{
     type: "file_search",
@@ -1437,7 +1437,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Tell me about the book 'I, Claudius'"))
         .tools(
             Arrays.asList(
@@ -1492,7 +1492,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Tell me about the book 'I, Claudius'"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -1531,7 +1531,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Tell me about the book 'I, Claudius'"),
     Tools = new List<Tool>
     {
@@ -1555,7 +1555,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
     -H "Api-Revision: 2026-05-20" \
     -X POST \
     -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": [{"type": "text", "text": "Tell me about the book I, Claudius"}],
             "tools": [{
                 "type": "file_search",
@@ -1747,7 +1747,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Can you tell me about [insert question]"))
         .tools(
             Arrays.asList(
@@ -1803,7 +1803,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -1842,7 +1842,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
     Tools = new List<Tool>
     {
@@ -1930,7 +1930,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Can you tell me about [insert question]"))
         .tools(
             Arrays.asList(
@@ -1993,7 +1993,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -2035,7 +2035,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
     Tools = new List<Tool>
     {
@@ -2155,7 +2155,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Can you tell me about [insert question]"))
         .tools(
             Arrays.asList(
@@ -2220,7 +2220,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -2267,7 +2267,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
     Tools = new List<Tool>
     {
@@ -2326,7 +2326,7 @@ Python
 
 ```python
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Tell me about [insert question]",
     tools=[{
         "type": "file_search",
@@ -2346,7 +2346,7 @@ JavaScript
 
 ```javascript
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Tell me about [insert question]",
   tools: [{
     type: "file_search",
@@ -2388,7 +2388,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Tell me about [insert question]"))
         .tools(
             Arrays.asList(
@@ -2446,7 +2446,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Tell me about [insert question]"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -2487,7 +2487,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Tell me about [insert question]"),
     Tools = new List<Tool>
     {
@@ -2525,7 +2525,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -X POST \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Tell me about [insert question]",
     "tools": [{
       "type": "file_search",
@@ -2580,7 +2580,7 @@ class Money(BaseModel):
     currency: str = Field(description="The currency of amount.")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What is the minimum hourly wage in Tokyo right now?",
     tools=[{
         "type": "file_search",
@@ -2614,7 +2614,7 @@ const moneySchema = z.fromJSONSchema(moneyJsonSchema);
 
 async function run() {
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "What is the minimum hourly wage in Tokyo right now?",
     tools: [{
       type: "file_search",
@@ -2681,7 +2681,7 @@ CreateModelInteractionResponseFormat format =
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("What is the minimum hourly wage in Tokyo right now?"))
         .tools(
             Arrays.asList(
@@ -2744,7 +2744,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("What is the minimum hourly wage in Tokyo right now?"),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.FileSearch{
@@ -2794,7 +2794,7 @@ var moneyJsonSchema = new Dictionary<string, object>
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What is the minimum hourly wage in Tokyo right now?"),
     Tools = new List<Tool>
     {
@@ -2823,7 +2823,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -X POST \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the minimum hourly wage in Tokyo right now?",
     "tools": [{
       "type": "file_search",
@@ -2850,10 +2850,10 @@ The following models support File Search:
 
 | Model | File Search |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon) | ✔️ |
 | [Gemini Helium](/docs/models/gemini-helium) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |

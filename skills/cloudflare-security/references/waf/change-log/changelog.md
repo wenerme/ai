@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset for PHP CVE-2026-150728. Supplementary information around the underlying vulnerability is available through Zero Wire PHP fixes gb18030 SQL injection and Apache module use-after-free in December 2026 release
+description: This release introduces new rules in the Cloudflare Managed Ruleset for Node.js CVE-2026-143945. Supplementary information around the underlying vulnerability is available through Zero Wire Node.js 26 JSON.parse() memory corruption lets remote attackers crash apps or run code.
 title: Changelog
 image: https://developers.cloudflare.com/og-docs.png
 ---
@@ -14,6 +14,18 @@ image: https://developers.cloudflare.com/og-docs.png
 # Changelog
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/waf.xml)
+
+## 2026-12-18
+
+
+**WAF Emergency Release - 2026-12-18**
+
+This release introduces new rules in the Cloudflare Managed Ruleset for Node.js [CVE-2026-143945 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-143945). Supplementary information around the underlying vulnerability is available through Zero Wire [Node.js 26 JSON.parse() memory corruption lets remote attackers crash apps or run code ↗︎](https://radar.cloudflare.com/zero-wire/node-js-26-json-parse-memory-corruption).
+
+| Ruleset | Rule ID | Description | Previous Action | New Action | Comments |
+| --- | --- | --- | --- | --- | --- |
+| Cloudflare Managed Ruleset | ...ee639fae | NodeJS - DoS - CVE: [CVE-2026-143945 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-143945) | N/A | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...dfed6ed0 | NodeJS - DoS - CVE: [CVE-2026-143945 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-143945) | N/A | Block | This is a new detection. |
 
 ## 2026-12-17
 
@@ -381,27 +393,8 @@ This emergency release updates the names and metadata of seven existing rules in
 
 For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
 
-## 2026-10-22
-
-
-**WAF Release - 2026-10-22 - Emergency - Cloudflare Free Ruleset**
-
-This emergency release updates the names and metadata of seven existing rules in the Cloudflare Free Ruleset to identify [CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618) and [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619). Detection logic and rule actions remain unchanged.
-
-| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cloudflare Free Ruleset | ...b5ccf32f | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Free Ruleset | ...bcd95984 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #2 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Free Ruleset | ...82dab691 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #3 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Free Ruleset | ...24b1a4c6 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #4 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Free Ruleset | ...302ede46 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #5 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Free Ruleset | ...7975ce1b | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #6 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Free Ruleset | ...e8d613fa | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #7 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-
-For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
-
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset for PHP CVE-2026-150728. Supplementary information around the underlying vulnerability is available through Zero Wire PHP fixes gb18030 SQL injection and Apache module use-after-free in December 2026 release","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new rules in the Cloudflare Managed Ruleset for Node.js CVE-2026-143945. Supplementary information around the underlying vulnerability is available through Zero Wire Node.js 26 JSON.parse() memory corruption lets remote attackers crash apps or run code.","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

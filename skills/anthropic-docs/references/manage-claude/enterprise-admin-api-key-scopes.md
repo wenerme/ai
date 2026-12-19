@@ -115,7 +115,7 @@ For the endpoints these scopes cover, see [Spend Limits API](https://platform.cl
   * Every Plugins API `GET` endpoint
   * Every [Connectors API](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests) `GET` endpoint (in beta)
 
-For the endpoints these scopes cover, see [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api).
+For the endpoints these scopes cover, see [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api). These scopes work only while the Compliance API is on.
 
 ### Across several APIs
 

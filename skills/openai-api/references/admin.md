@@ -24505,7 +24505,7 @@ Get costs details for the organization.
 
     - `list_amount: optional object { currency, value }  or null`
 
-      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null when the full list cost is unavailable.
+      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null for buckets before December 17, 2026 (UTC).
 
       - `currency: string`
 
@@ -24562,7 +24562,7 @@ Get costs details for the organization.
 ### Example
 
 ```http
-curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
+curl "https://api.openai.com/v1/organization/costs?start_time=1797465600" \
     -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
@@ -24574,12 +24574,16 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
   "data": [
     {
       "object": "bucket",
-      "start_time": 1796256000,
-      "end_time": 1796342400,
+      "start_time": 1797465600,
+      "end_time": 1797552000,
       "results": [
         {
           "object": "organization.costs.result",
           "amount": {
+            "value": 0.054,
+            "currency": "usd"
+          },
+          "list_amount": {
             "value": 0.06,
             "currency": "usd"
           },
@@ -24602,7 +24606,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
 ### Costs by line item and completion window
 
 ```http
-curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400&group_by=line_item&group_by=completion_window" \
+curl "https://api.openai.com/v1/organization/costs?start_time=1797465600&end_time=1797552000&group_by=line_item&group_by=completion_window" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -24615,12 +24619,16 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_tim
     "data": [
         {
             "object": "bucket",
-            "start_time": 1796256000,
-            "end_time": 1796342400,
+            "start_time": 1797465600,
+            "end_time": 1797552000,
             "results": [
                 {
                     "object": "organization.costs.result",
                     "amount": {
+                        "value": 0.054,
+                        "currency": "usd"
+                    },
+                    "list_amount": {
                         "value": 0.06,
                         "currency": "usd"
                     },
@@ -24644,7 +24652,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_tim
 ### Total costs
 
 ```http
-curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400" \
+curl "https://api.openai.com/v1/organization/costs?start_time=1797465600&end_time=1797552000" \
 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
 -H "Content-Type: application/json"
 ```
@@ -24657,12 +24665,16 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_tim
     "data": [
         {
             "object": "bucket",
-            "start_time": 1796256000,
-            "end_time": 1796342400,
+            "start_time": 1797465600,
+            "end_time": 1797552000,
             "results": [
                 {
                     "object": "organization.costs.result",
                     "amount": {
+                        "value": 0.054,
+                        "currency": "usd"
+                    },
+                    "list_amount": {
                         "value": 0.06,
                         "currency": "usd"
                     },
@@ -30533,7 +30545,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
     - `list_amount: optional object { currency, value }  or null`
 
-      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null when the full list cost is unavailable.
+      Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null for buckets before December 17, 2026 (UTC).
 
       - `currency: string`
 

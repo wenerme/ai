@@ -37,7 +37,7 @@ In that terminal, every `ant` command, such as `ant beta:agents list`, reaches y
 
 A session needs the ID of an agent and the ID of an environment:
 
-* **Agent:** Create one as [Create an agent](https://platform.claude.com/docs/en/managed-agents/agent-setup#create-an-agent) shows, with your client pointed at your server. If you send raw HTTP requests, replace `https://api.anthropic.com` in the URL with `$ANTHROPIC_BASE_URL`.
+* **Agent:** Create one as [Create an agent](https://platform.claude.com/docs/en/managed-agents/agent-setup#create-an-agent) shows, with your client pointed at your server. If you send raw HTTP requests, replace `https://api.anthropic.com` in the URL with `$ANTHROPIC_BASE_URL`. If your server refuses the model, see [Use a newer model](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#use-a-newer-model).
 * **Environment:** The quickstart stack creates one named `compose-sandbox`, and the Helm charts create one named `default`. `ant beta:environments list` prints each environment’s name and ID. For your own workers, it’s the ID that the admin CLI printed in [Run your own workers](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#point-a-worker-at-your-server).
 
 Put your two IDs in your shell, in place of these example IDs:

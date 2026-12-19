@@ -161,7 +161,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.24.0")
+  implementation("com.anthropic:anthropic-java:3.25.0")
   ```
 
   ```java Java
@@ -263,7 +263,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Releases](https://github.com/anthropics/anthropic-cli/releases)
 
   ```bash
-  brew install anthropics/tap/ant
+  curl -fsSL https://platform.claude.com/install/ant.sh | sh
   ```
 
   ```bash CLI
@@ -342,11 +342,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 18, 2026: [Images from MCP tools](https://platform.claude.com/docs/en/release-notes/overview#mcp-tool-images-beta) — We’ve launched images from MCP tools in beta for the MCP connector.
+  * December 18, 2026: [TLS certificates are changing to P-384 keys](https://platform.claude.com/docs/en/release-notes/overview#p-384-tls-certificates) — The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys.
+  * December 18, 2026: [Git-synced plugin updates can wait for their content scan](https://platform.claude.com/docs/en/release-notes/overview#plugins-api-synced-updates-wait-for-scan) — Git-synced updates to organization-owned plugins can now wait for their content scan while members keep the version they have.
   * December 17, 2026: [Enterprise Frontier Safeguards for your customers](https://platform.claude.com/docs/en/release-notes/overview#enterprise-frontier-safeguards-for-your-customers) — Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers.
   * December 16, 2026: [OpenTelemetry export is out of beta](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-out-of-beta) — OpenTelemetry export is out of beta, and the telemetry destinations API no longer requires the telemetry-destinations-2026-08-11 beta header.
-  * December 16, 2026: [Activity Feed records only the origin of telemetry destination URLs](https://platform.claude.com/docs/en/release-notes/overview#activity-feed-telemetry-destination-urls) — In the Compliance API Activity Feed, platform\_telemetry\_destination\_created and platform\_telemetry\_destination\_updated activities now record only the scheme, host, and any port of each destination URL, such as https\://collector.example.com.
-  * December 16, 2026: [Signing in with Claude](https://platform.claude.com/docs/en/release-notes/overview#sign-in-with-claude) — We’ve launched support for signing in with Claude in beta.
-  * December 16, 2026: [Self-serve apps for signing in with Claude](https://platform.claude.com/docs/en/release-notes/overview#sign-in-with-claude-self-serve) — You can now create an app for signing in with Claude in the Claude Console without requesting access.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

@@ -182,6 +182,7 @@ these parameters:
 - `dependency_scanning_sbom_scan_api_upload_limit`
 - `disable_personal_access_tokens`
 - `duo_agent_platform_enabled`
+- `duo_project_memory_enabled`
 - `duo_availability`
 - `duo_features_enabled`
 - `duo_remote_flows_enabled`
@@ -463,6 +464,7 @@ these parameters:
 - `delete_unconfirmed_users`
 - `unconfirmed_users_delete_after_days`
 - `duo_agent_platform_enabled`
+- `duo_project_memory_enabled`
 - `duo_availability`
 - `duo_features_enabled`
 - `lock_duo_features_enabled`
@@ -1136,6 +1138,7 @@ to configure other related settings. These requirements are in the `Required` co
 | `concurrent_relation_export_limit`       | integer          | no                                   | Maximum number of simultaneous project file exports to process. Default: 25. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `limit_concurrent_project_exports`. [Enabled by default](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273045) in GitLab 19.7. |
 | `asciidoc_max_includes`                  | integer          | no                                   | Maximum limit of AsciiDoc include directives being processed in any one document. Default: 32. Maximum: 64. |
 | `duo_agent_platform_enabled`             | boolean          | no                                   | Indicates whether GitLab Duo Agent Platform features are turned on for this instance. Default: `true`. GitLab Self-Managed, Premium and Ultimate only. |
+| `duo_project_memory_enabled`             | boolean          | no                                   | If `true`, allows project memory for this instance. Default: `false`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649165) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.8. |
 | `duo_availability`                       | string           | no                                   | GitLab Duo availability setting for this instance. Valid values are `always_on`, `default_on`, `default_off`, and `never_on`. `default_on` and `default_off` turn GitLab Duo on and off by default. `always_on` and `never_on` lock GitLab Duo on and off for a top-level group. `never_on` also turns off experiment and beta GitLab Duo features. Sets `duo_features_enabled` and `lock_duo_features_enabled`. GitLab Self-Managed, Premium and Ultimate only. |
 | `duo_code_review_default_level`           | string           | no                                   | Default review level for Code Review Flow. One of `lite` or `standard`. Default: `lite`. If `duo_code_review_level_allowed` is `false`, `standard` is saved as `lite`. See [review level](../user/duo_agent_platform/flows/foundational_flows/code_review/_index.md#review-level). Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `duo_code_review_deep_flow`. Disabled by default. Feature flag `duo_code_review_deep_flow` [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) to `duo_code_review_standard_flow` in GitLab 19.7. [Renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) from `duo_code_review_default_depth` in GitLab 19.7. Values `standard` and `deep` [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) to `lite` and `standard` in GitLab 19.7. [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268528) in GitLab 19.7. |
 | `duo_code_review_level_allowed`           | boolean          | no                                   | If `true`, Code Review Flow can run Standard reviews. Default: `true`. See [review level](../user/duo_agent_platform/flows/foundational_flows/code_review/_index.md#review-level). Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `duo_code_review_deep_flow`. Disabled by default. Feature flag `duo_code_review_deep_flow` [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) to `duo_code_review_standard_flow` in GitLab 19.7. [Renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23598) from `duo_code_review_depth_allowed` in GitLab 19.7. [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268528) in GitLab 19.7. |

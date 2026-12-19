@@ -55,11 +55,17 @@ For more information, see [session events for external agents connected with the
 AI audit events are available on the **Governance** page as the
  tab.
 
+Users with the `read_agent_artifacts` permission can also read the full content of most sessions.
+For more information, see [who can view a session](../duo_agent_platform/sessions/_index.md#who-can-view-a-session).
+
 Prerequisites:
 
-- You have the Owner or Security Manager role for the top-level group or project, or a custom role
-  with the `read_agent_artifacts` permission.
-  Without it, the  tab shows a message instead of the events.
+- You have one of the following:
+  - The Owner or Security Manager role for the project or top-level group.
+  - Auditor access or administrator access.
+  - A custom role with the `read_agent_artifacts` permission.
+
+  Without one of these, the  tab shows a message instead of the events.
 - [AI Governance turned on](externally-connected-agents.md#turn-on-ai-governance) for the group or project.
   It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
@@ -136,6 +142,10 @@ You can filter the session list to narrow results:
 - : Filter to sessions that called a tool.
   On GitLab Self-Managed and GitLab Dedicated, requires
   [ClickHouse for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics).
+
+The URL updates when you apply filters or open a session, so you can copy the URL to share or
+bookmark the view. Shared links open on the first page of results, so a linked session that is
+no longer on the first page does not open.
 
 ## View session details
 

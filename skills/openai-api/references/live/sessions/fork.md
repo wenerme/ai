@@ -20,7 +20,7 @@ Content type: `application/json`
 
   - `sdp: string`
 
-    Session Description Protocol message for the WebRTC connection.
+    SDP offer in the request or SDP answer in the response. The offer must include audio. For video input, include a video media section with H.264 enabled in the initial offer.
 
     `minLength: 1`
 
@@ -828,7 +828,7 @@ Content type: `application/json`
 
   - `sdp: string`
 
-    Session Description Protocol message for the WebRTC connection.
+    SDP offer in the request or SDP answer in the response. The offer must include audio. For video input, include a video media section with H.264 enabled in the initial offer.
 
     `minLength: 1`
 

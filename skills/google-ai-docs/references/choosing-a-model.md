@@ -8,9 +8,9 @@
 
 Pick a Gemini model by matching its reasoning depth, response speed, and token price to your task. Every general-purpose Gemini model accepts text, images, audio, video, and PDFs.
 
-![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
+![](https://www.gstatic.com/cloud-cms/c70a194a142a4dbf43e823953872079b.png)
 
-Compare [Gemini Helium](/docs/models/gemini-helium), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-2`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini Live 1](/docs/live-api) (voice and live video), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
+Compare [Gemini Helium](/docs/models/gemini-helium), [Gemini Neon](/docs/models/gemini-4-neon), [Gemini Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-2`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini Live 1](/docs/live-api) (voice and live video), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
 
 Send a request with the [Interactions API](/docs/interactions-overview), and swap `model` to test any tier on your prompts:
 
@@ -58,7 +58,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 ## General-purpose and reasoning models {#reasoning-models}
 
-Gemini 4 Carbon, Neon, and Helium share a unified 1M-token context window and built-in tools ([Google Search](/docs/google-search), [code execution](/docs/code-execution), [function calling](/docs/function-calling), [computer use](/docs/computer-use), and [structured outputs](/docs/structured-output)). They differ in how many thinking tokens they spend per turn, how fast they respond, and what they cost.
+Gemini Carbon, Neon, and Helium share a unified 1M-token context window and built-in tools ([Google Search](/docs/google-search), [code execution](/docs/code-execution), [function calling](/docs/function-calling), [computer use](/docs/computer-use), and [structured outputs](/docs/structured-output)). They differ in how many thinking tokens they spend per turn, how fast they respond, and what they cost.
 
 | Model | Speed | Thinking levels | Price per 1M tokens (input / output) |
 | :--- | :--- | :--- | :--- |
@@ -77,8 +77,8 @@ For full tier details and rate limits, see [Pricing](/docs/pricing) and [Rate li
 ### When to choose each model {#when-to-choose}
 
 * **Gemini Helium (`gemini-helium`):** Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks. Adds the `minimal` thinking level for lower-latency turns and defaults to automatic video processing (`auto`). Choose it for high-volume workloads, parallel worker subagents, computer use, sharper knowledge work, and multimodal document and video pipelines.
-* **Gemini 4 Neon (`gemini-4-neon`):** Built for complex, interactive software engineering, dense knowledge work, and science workflows. Neon delivers deeper reasoning than Helium while finishing faster with fewer output tokens than Carbon. Choose it for multi-file refactoring, repository-wide debugging, and analytical tasks where a developer or coding agent is waiting on the response.
-* **Gemini 4 Carbon (`gemini-4-carbon`):** Built for long-horizon asynchronous work and deep verification. Carbon spends more thinking tokens per turn to test hypotheses, isolate root causes across repositories, and check fixes against tests. Choose it for multi-hour background runs, deep research, formal proofs, and security audits, or escalate to Carbon when Neon at `high` or `xhigh` thinking gets stuck.
+* **Gemini Neon (`gemini-4-neon`):** Built for complex, interactive software engineering, dense knowledge work, and science workflows. Neon delivers deeper reasoning than Helium while finishing faster with fewer output tokens than Carbon. Choose it for multi-file refactoring, repository-wide debugging, and analytical tasks where a developer or coding agent is waiting on the response.
+* **Gemini Carbon (`gemini-4-carbon`):** Built for long-horizon asynchronous work and deep verification. Carbon spends more thinking tokens per turn to test hypotheses, isolate root causes across repositories, and check fixes against tests. Choose it for multi-hour background runs, deep research, formal proofs, and security audits, or escalate to Carbon when Neon at `high` or `xhigh` thinking gets stuck.
 * **Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`):** Our fastest, lowest-cost general model for high-volume tasks. Choose it for translation, summarization, and structured JSON extraction at scale, or when you have sub-second latency targets. If your code only needs a label, a yes/no, or a score to branch on (classification, routing, or moderation), consider [`gemini-decision-2`](/docs/decisions-api), which returns calibrated answers with zero output tokens.
 
 ## Pair models in multi-step workflows {#pair-models}
@@ -215,9 +215,9 @@ Use these targets when upgrading from deprecated or earlier Gemini models. Check
 | Current model | Recommended upgrade | Migration guide |
 | :--- | :--- | :--- |
 | `gemini-4-argon` | `gemini-4-carbon` (or `gemini-4-neon` for faster responses) | [Migrate from Gemini 4 Argon](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon) |
-| `gemini-4-hydrogen` | `gemini-helium` | [Migrate from Gemini 4 Hydrogen](/docs/whats-new-gemini-helium#migrate-from-gemini-4-hydrogen) |
+| `gemini-4-hydrogen` | `gemini-helium` | [Migrate from Gemini Hydrogen](/docs/whats-new-gemini-helium#migrate-from-gemini-4-hydrogen) |
 | `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3-flash-preview` | `gemini-helium` | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-helium#migrate-from-gemini-3-8-flash) |
-| `gemini-3.1-pro-preview` | `gemini-4-neon` (or `gemini-4-carbon` for your hardest problems) | [Gemini 4 Neon migration checklist](/docs/whats-new-gemini-4-neon#migration-checklist) |
+| `gemini-3.1-pro-preview` | `gemini-4-neon` (or `gemini-4-carbon` for your hardest problems) | [Gemini Neon migration checklist](/docs/whats-new-gemini-4-neon#migration-checklist) |
 | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | [Migrate to Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) |
 | `gemini-2.5-pro` | `gemini-helium` (or `gemini-4-carbon` for your hardest problems) | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-helium#migrate-from-gemini-3-8-flash) |
 | `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-helium` or `gemini-3.5-flash-lite` | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-helium#migrate-from-gemini-3-8-flash) |

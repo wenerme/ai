@@ -162,18 +162,18 @@ gemini-api generate "Explain how AI works in a few words" -m gemini-4-carbon
 
 Compare reasoning depth, latency, and cost across our lineup in [Choosing a model](/docs/choosing-a-model).
 
-Gemini 4 Carbon — Our most capable reasoning model with a shared 1M context window and long decodes up to 1M tokens.
+Gemini Carbon — Our strongest reasoning model for complex software engineering, multimodal knowledge work, science, and cybersecurity defense.
 
-*   *Model code* **gemini-4-carbon**
+*   *Model code* `gemini-4-carbon`
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon)
 
-Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a shared 1M context window and long decodes up to 1M tokens.
+Gemini Neon — Frontier-level intelligence with fast task completion across complex software engineering, knowledge work, and science workflows.
 
-*   *Model code* **gemini-4-neon**
+*   *Model code* `gemini-4-neon`
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
@@ -182,7 +182,7 @@ Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completi
 
 Gemini Helium — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 
-*   *Model code* **gemini-helium**
+*   *Model code* `gemini-helium`
 *   *Context* **1M tokens**
 *   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
@@ -191,7 +191,7 @@ Gemini Helium — Best-in-class intelligence with speed and efficiency for high-
 
 Gemini Decision — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
 
-*   *Model code* **gemini-decision-2**
+*   *Model code* `gemini-decision-2`
 *   *Context* **256K tokens**
 *   *Max output* **0 tokens (1,000 questions)**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
@@ -200,7 +200,7 @@ Gemini Decision — Specialized multimodal model for fast, calibrated yes/no, ch
 
 Nano Banana 3 — High-efficiency image generation and editing model with native alpha transparency, layer decomposition, and object segmentation.
 
-*   *Model code* **gemini-nano-banana-3**
+*   *Model code* `gemini-nano-banana-3`
 *   *Context* **128K tokens**
 *   *Max output* **64K tokens**
 *   *Modalities* **Text, Image, Video → Image, Text**

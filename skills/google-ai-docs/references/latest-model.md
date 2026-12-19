@@ -14,9 +14,9 @@ Build with Google's latest models for reasoning, coding, and native media genera
 
 Every Gemini model below accepts text, images, audio, video, and PDFs. All four models support [Google Search grounding](/docs/google-search), [code execution](/docs/code-execution), [function calling](/docs/function-calling), [computer use](/docs/computer-use), and [structured outputs](/docs/structured-output).
 
-Gemini 4 Carbon
+Gemini Carbon
 
-*   *Model ID* **`gemini-4-carbon`**
+*   *Model ID* `gemini-4-carbon`
 *   *Price (1M)* **$4.00 / $20.00**
 *   *Speed* **Deliberate**
 *   *Context* **1M unified tokens**
@@ -25,9 +25,9 @@ Gemini 4 Carbon
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon)
 
-Gemini 4 Neon
+Gemini Neon
 
-*   *Model ID* **`gemini-4-neon`**
+*   *Model ID* `gemini-4-neon`
 *   *Price (1M)* **$3.00 / $15.00**
 *   *Speed* **Moderate**
 *   *Context* **1M unified tokens**
@@ -38,7 +38,7 @@ Gemini 4 Neon
 
 Gemini Helium
 
-*   *Model ID* **`gemini-helium`**
+*   *Model ID* `gemini-helium`
 *   *Price (1M)* **$1.50 / $7.50**
 *   *Speed* **Fast**
 *   *Context* **1M unified tokens**
@@ -49,7 +49,7 @@ Gemini Helium
 
 Gemini 3.5 Flash-Lite
 
-*   *Model ID* **`gemini-3.5-flash-lite`**
+*   *Model ID* `gemini-3.5-flash-lite`
 *   *Price (1M)* **$0.30 / $2.50**
 *   *Speed* **Fastest**
 *   *Context* **1M input tokens**
@@ -62,9 +62,9 @@ Gemini 3.5 Flash-Lite
 
 Read the What's new guides for new features, API changes, code examples, and migration steps.
 
-[What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) — Our strongest reasoning model for agentic coding, multimodal precision, and scientific and security reasoning.
+[What's new in Gemini Carbon](/docs/whats-new-gemini-4-carbon) — Our strongest reasoning model for agentic coding, multimodal precision, and scientific and security reasoning.
 
-[What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
+[What's new in Gemini Neon](/docs/whats-new-gemini-4-neon) — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
 
 [What's new in Gemini Helium](/docs/whats-new-gemini-helium) — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 

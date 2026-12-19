@@ -528,10 +528,10 @@ guide](/docs/logs-datasets) for more.
 
 | Model Name | Type | Model ID |
 | :--- | :--- | :--- |
-| Gemini 4 Carbon | Model | `gemini-4-carbon` |
-| Gemini 4 Neon | Model | `gemini-4-neon` |
+| Gemini Carbon | Model | `gemini-4-carbon` |
+| Gemini Neon | Model | `gemini-4-neon` |
 | Gemini Helium | Model | `gemini-helium` |
-| Gemini 4 Hydrogen | Model | `gemini-4-hydrogen` |
+| Gemini Hydrogen | Model | `gemini-4-hydrogen` |
 | Gemini 3.8 Flash | Model | `gemini-3.8-flash` |
 | Gemini 3.6 Flash | Model | `gemini-3.6-flash` |
 | Gemini 3.1 Pro Preview | Model | `gemini-3.1-pro-preview` |

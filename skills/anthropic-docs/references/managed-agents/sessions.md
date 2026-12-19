@@ -636,7 +636,7 @@ The following example starts a session that overrides the model and clears the s
   ```php PHP
   $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
       id: $agent->id,
-      model: ['id' => 'claude-sonnet-5-5'],
+      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
   );
   // Clear the system prompt for this session. Array access is required here:
   // create() strips nulls from raw arrays and ::with() treats null args as omitted.
@@ -658,7 +658,7 @@ The following example starts a session that overrides the model and clears the s
     agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
       type: :agent_with_overrides,
       id: agent.id,
-      model: {id: "claude-sonnet-5-5"},
+      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
       system_: nil
     ),
     environment_id: environment.id

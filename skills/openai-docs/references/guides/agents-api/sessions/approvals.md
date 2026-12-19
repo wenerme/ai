@@ -42,7 +42,7 @@ Review does not override the environment's outbound network restrictions.
 
 
 
-[Sessions](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions)
+[Sessions](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create)
 
 `/v1/agents/sessions`
 
@@ -58,7 +58,7 @@ Set the review mode and inspect pending actions.
 
 
 
-[Agents](https://developers.openai.com/api/reference/resources/beta/subresources/agents)
+[Agents](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create)
 
 `/v1/agents`
 
@@ -74,7 +74,7 @@ Reuse the instructions and tools for the task.
 
 
 
-[Environment templates](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/templates)
+[Environment templates](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/templates/methods/create)
 
 `/v1/agents/environments/templates`
 
@@ -90,7 +90,7 @@ Reuse the execution environment's configuration.
 
 
 
-[Session events](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events)
+[Session events](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/stream)
 
 `/v1/agents/sessions/{session_id}/events`
 
@@ -146,7 +146,7 @@ manual approval.
 ## Prepare the execution environment
 
 For OpenAI-hosted execution, create the session with a new environment, optionally
-from an [environment template](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/templates).
+from an [environment template](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/templates/methods/create).
 Automatic review is not supported when reusing an existing hosted environment
 through `environment_id`.
 

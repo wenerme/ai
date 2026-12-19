@@ -8,7 +8,7 @@ OpenAI manages sessions, orchestration, context compaction, and recovery while y
 
 Agents can operate in a sandbox where they can execute code, edit files, connect to MCP servers, and produce artifacts.
 
-Start by [choosing a model](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#choose-a-model) and [running a session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md). See the [API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for endpoints, request parameters, and response fields.
+Start by [choosing a model](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#choose-a-model) and [running a session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md). For request parameters and response fields, see [Create an agent](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create) and [Create a session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create).
 
 **[Start the Agents API training](https://developers.openai.com/api/training/agents-api)** to learn how to run an agent in separate sessions, connect tools, and debug results with traces.
 

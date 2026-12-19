@@ -12,16 +12,16 @@
 > [deprecated](/docs/deprecations#gemini-4-models) and is no longer available to
 > select in Google AI Studio. Effective December 15, 2026, API requests to
 > `gemini-4-argon` from existing projects automatically route to
-> [Gemini 4 Carbon (`gemini-4-carbon`)](/docs/whats-new-gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> [Gemini Carbon (`gemini-4-carbon`)](/docs/whats-new-gemini-4-carbon) at
+> [Gemini Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
 > call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or
-> use [Gemini 4 Neon (`gemini-4-neon`)](/docs/whats-new-gemini-4-neon) for faster
+> use [Gemini Neon (`gemini-4-neon`)](/docs/whats-new-gemini-4-neon) for faster
 > responses. Review the
-> [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+> [Gemini Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
 > or the
-> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
+> [Gemini Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
-Gemini 4 Argon (`gemini-4-argon`) is a deprecated Gemini 4 frontier reasoning model. API requests from existing projects automatically route to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon). New projects cannot call `gemini-4-argon`. It supports a unified 1M-token context window, long decode up to 1M tokens, and tunable thinking levels (`low`, `medium`, `high`).
+Gemini 4 Argon (`gemini-4-argon`) is a deprecated Gemini 4 frontier reasoning model. API requests from existing projects automatically route to [Gemini Carbon](/docs/whats-new-gemini-4-carbon). New projects cannot call `gemini-4-argon`. It supports a unified 1M-token context window, long decode up to 1M tokens, and tunable thinking levels (`low`, `medium`, `high`).
 
 This guide is preserved for reference and explains the features, API changes, code examples, and migration details for Gemini 4 Argon.
 
@@ -29,9 +29,9 @@ This guide is preserved for reference and explains the features, API changes, co
 
 | Model | Model ID | Default thinking level | Pricing | Description |
 | :--- | :--- | :---: | :--- | :--- |
-| Gemini 4 Argon (Deprecated) | `gemini-4-argon` | `medium` | See [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). | Deprecated Gemini 4 frontier reasoning model. Effective December 15, 2026, API requests from existing projects automatically route to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon). New projects cannot call `gemini-4-argon`. |
+| Gemini 4 Argon (Deprecated) | `gemini-4-argon` | `medium` | See [Gemini Carbon rates](/docs/pricing#gemini-4-carbon). | Deprecated Gemini 4 frontier reasoning model. Effective December 15, 2026, API requests from existing projects automatically route to [Gemini Carbon](/docs/whats-new-gemini-4-carbon). New projects cannot call `gemini-4-argon`. |
 
-For complete details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon) and [Latest Gemini models](/docs/latest-model). For current rates, see [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon).
+For complete details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon) and [Latest Gemini models](/docs/latest-model). For current rates, see [Gemini Carbon pricing](/docs/pricing#gemini-4-carbon).
 
 ## Quickstart {#quickstart}
 
@@ -87,17 +87,17 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
 * **Agentic video understanding:** [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) is now generally available.
 * **Supported in Managed Agents:** The [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents now supports Gemini 4 Argon.
 
-For more details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon). For current rates, see [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon).
+For more details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon). For current rates, see [Gemini Carbon pricing](/docs/pricing#gemini-4-carbon).
 
 ## Choosing between Carbon, Argon, and other models {#choosing-between-models}
 
-Gemini 4 Argon and [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) share the same 1M unified context window, built-in tools, and per-token pricing. The main difference is how many thinking tokens each model spends per turn:
+Gemini 4 Argon and [Gemini Carbon](/docs/whats-new-gemini-4-carbon) share the same 1M unified context window, built-in tools, and per-token pricing. The main difference is how many thinking tokens each model spends per turn:
 
-* **Gemini 4 Carbon (`gemini-4-carbon`):** Built for tasks that push the limits of reasoning depth. Carbon spends more thinking tokens per turn to explore thoroughly and verify its work, which increases per-turn token use and latency compared to Argon. Use it for complex root-cause debugging, architectural design, dense multimodal synthesis, scientific proofs, and security auditing.
+* **Gemini Carbon (`gemini-4-carbon`):** Built for tasks that push the limits of reasoning depth. Carbon spends more thinking tokens per turn to explore thoroughly and verify its work, which increases per-turn token use and latency compared to Argon. Use it for complex root-cause debugging, architectural design, dense multimodal synthesis, scientific proofs, and security auditing.
 
 * **Gemini 4 Argon (`gemini-4-argon`):** Our efficient Gemini 4 frontier reasoning model, ideal for most advanced software engineering and knowledge work tasks. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to Carbon on interactive coding, day-to-day feature work, and fast production loops.
 
-* **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Fast and cost-efficient ($1.50 / $7.50 per 1M tokens, plus a Free tier) for everyday coding, interactive apps, multimodal documents, and parallel subagent execution.
+* **Gemini Hydrogen (`gemini-4-hydrogen`):** Fast and cost-efficient ($1.50 / $7.50 per 1M tokens, plus a Free tier) for everyday coding, interactive apps, multimodal documents, and parallel subagent execution.
 
 
 For side-by-side comparisons and multi-model orchestration examples, see [Choosing a model](/docs/choosing-a-model) and [Latest Gemini models](/docs/latest-model#compare-models).
@@ -372,16 +372,16 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
 Gemini 4 Argon is deprecated, so this page no longer lists steps for moving to it. Follow one of these guides instead:
 
-* [Migrate from Gemini 4 Argon to Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
-* [Migrate to Gemini 4 Neon](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
+* [Migrate from Gemini 4 Argon to Gemini Carbon](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+* [Migrate to Gemini Neon](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
 
 ## Other models {#other-models}
 
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
-* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
-* [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
-* [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
+* [Gemini Neon](/docs/whats-new-gemini-4-neon)
+* [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen)
+* [Gemini Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)
@@ -391,4 +391,4 @@ Gemini 4 Argon is deprecated, so this page no longer lists steps for moving to i
 * Read the [long decode guide](/docs/long-decode) for streaming, reconnection, and token counting.
 * Learn how thinking levels and thought summaries work in the [thinking guide](/docs/thinking).
 * Learn about long-running jobs in the [background execution guide](/docs/background-execution).
-* Test and refine prompts with Gemini 4 Carbon in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon).
+* Test and refine prompts with Gemini Carbon in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon).

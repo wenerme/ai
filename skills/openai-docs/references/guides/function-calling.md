@@ -943,7 +943,7 @@ end
 
 The result you pass in the `function_call_output` message should typically be a string, where the format is up to you (JSON, error codes, plain text, etc.). The model will interpret that string as needed.
 
-For functions that return images or files, you can pass an [array of image or file objects](https://developers.openai.com/api/reference/resources/responses/methods/create#responses_create-input-input_item_list-item-function_tool_call_output-output) instead of a string.
+For functions that return images or files, you can pass an [array of image or file objects](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response_input%20%3E%20%28schema%29%20%3E%20%28items%29%20%3E%20%28variant%29%208%20%3E%20%28property%29%20output) instead of a string.
 
 If your function has no return value (for example, `send_email`), return a string that indicates success or failure, such as `"success"`.
 

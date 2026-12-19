@@ -280,6 +280,12 @@ The error `"Error during verification","error":"File is not checksummable"` is c
   Records stored in object storage are also excluded from verification when the
   `geo_object_storage_verification` feature flag is disabled, even though their files exist.
 
+  In GitLab 19.8 and later, Geo attempts verification of a record that is excluded from
+  verification once, moves the record to the `verification_disabled` state, and stops retrying it.
+  In GitLab 19.7 and earlier, Geo retries verification of these records about every hour.
+  For the conditions that exclude a record from verification and how to resume verification, see
+  [Records excluded from verification](../datatypes.md#records-excluded-from-verification).
+
 In GitLab 18.8 and earlier, the error message does not include the cause, so records that are
 excluded from verification are indistinguishable from records with missing files.
 Before you

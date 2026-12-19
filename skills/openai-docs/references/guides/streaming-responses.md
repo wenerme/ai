@@ -139,7 +139,7 @@ end
 
 The Responses API uses semantic events for streaming. Each event is typed with a predefined schema, so you can listen for events you care about.
 
-For a full list of event types, see the [API reference for streaming](https://developers.openai.com/api/reference/resources/responses). Here are a few examples:
+For a full list of event types, see the [API reference for streaming](https://developers.openai.com/api/reference/resources/responses/streaming-events). Here are a few examples:
 
 ```typescript
 for await (const event of stream) {
@@ -255,7 +255,7 @@ After iteration ends, check whether you received a response completion, failure,
 
 For a response created with `background: true` and `stream: true`, [resume the same response's stream](https://developers.openai.com/api/docs/guides/background.md#streaming-a-background-response) from the last saved event cursor instead of creating a second response.
 
-For a full list of events you can listen for, see the [API reference for streaming](https://developers.openai.com/api/reference/resources/responses).
+For a full list of events you can listen for, see the [API reference for streaming](https://developers.openai.com/api/reference/resources/responses/streaming-events).
 
 
 

@@ -18,7 +18,7 @@ View the full list of webhook events.
 
 
 
-Below are examples of servers capable of ingesting webhooks from OpenAI, specifically for the [`response.completed`](https://developers.openai.com/api/reference/resources/webhooks) event.
+Below are examples of servers capable of ingesting webhooks from OpenAI, specifically for the [`response.completed`](https://developers.openai.com/api/reference/resources/webhooks#response.completed) event.
 
 For the Ruby examples, install the required dependencies with
 `gem install openai webrick`, then set `OPENAI_API_KEY` and
@@ -402,7 +402,7 @@ curl https://api.openai.com/v1/responses \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY" \
 -d '{
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "input": "Write a very long novel about otters in space.",
   "background": true
 }'
@@ -413,7 +413,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const resp = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true,
 });
@@ -427,7 +427,7 @@ from openai import OpenAI
 client = OpenAI()
 
 resp = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a very long novel about otters in space.",
     background=True,
 )
@@ -450,7 +450,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:      "gpt-6.2-astra",
+		Model:      "gpt-6.3-astra",
 		Background: openai.Bool(true),
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Write a very long novel about otters in space."),
@@ -471,7 +471,7 @@ import com.openai.models.responses.ResponseCreateParams;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Write a detailed market analysis.")
         .background(true)
         .build();
@@ -489,7 +489,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     BackgroundModeEnabled = true,
 };
 options.InputItems.Add(
@@ -505,7 +505,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a detailed market analysis.",
   background: true
 )

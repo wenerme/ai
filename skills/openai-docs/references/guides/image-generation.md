@@ -8,25 +8,22 @@ The API lets you generate and edit images from text prompts using `gpt-image-2.5
 
 ### Image API
 
-The [Image API](https://developers.openai.com/api/reference/resources/images) provides two endpoints, each with distinct capabilities:
+The Image API has two endpoints:
 
-- **Generations**: [Generate images](#generate-images) from scratch based on a text prompt
-- **Edits**: [Modify existing images](#edit-images) using a new prompt, either partially or entirely
+- **[Generations](https://developers.openai.com/api/reference/resources/images/methods/generate)**: [Generate images](#generate-images) from scratch based on a text prompt
+- **[Edits](https://developers.openai.com/api/reference/resources/images/methods/edit)**: [Modify existing images](#edit-images) using a new prompt, either partially or entirely
 
 ### Responses API
 
-The [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create#responses-create-tools) allows you to generate images as part of conversations or multi-step flows. It supports image generation as a [built-in tool](https://developers.openai.com/api/docs/guides/tools.md?api-mode=responses), and accepts image inputs and outputs within context.
+The [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20tools%20%3E%20%28schema%29%20%3E%20%28items%29%20%3E%20%28variant%29%209) allows you to generate images as part of conversations or multi-step flows. It supports image generation as a [built-in tool](https://developers.openai.com/api/docs/guides/tools.md?api-mode=responses), and accepts image inputs and outputs within context.
 
-Compared to the Image API, it adds:
-
-- **Multi-turn editing**: Iteratively make high fidelity edits to images with prompting
-- **Flexible inputs**: Accept image [File](https://developers.openai.com/api/reference/resources/files) IDs as input images, not just bytes
+Use [multi-turn image generation](#multi-turn-image-generation) to edit images in the context of a conversation. You can include input images by [file ID](https://developers.openai.com/api/reference/resources/files/methods/create).
 
 For mainline models that can call the image generation tool, refer to [supported models](#supported-models).
 
 ### Choosing the right API
 
-- If you only need to generate or edit a single image from one prompt, the Image API is your best choice.
+- Use the Image API to generate or edit images directly. [Stable multi-turn edits](#stable-multi-turn-edits) can help preserve details across edits.
 - If you want to build conversational, editable image experiences with GPT Image, go with the Responses API.
 
 With the Image API, set `model` to `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` directly. With the Responses API, select a supported mainline model at the top level and specify `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` in the image generation tool's `model` field.
@@ -117,7 +114,7 @@ when available.
 
 ## Generate Images
 
-You can use the [image generation endpoint](https://developers.openai.com/api/reference/resources/images) to create images based on text prompts, or the [image generation tool](https://developers.openai.com/api/docs/guides/tools.md?api-mode=responses) in the Responses API to generate images as part of a conversation.
+You can use the [image generation endpoint](https://developers.openai.com/api/reference/resources/images/methods/generate) to create images based on text prompts, or the [image generation tool](https://developers.openai.com/api/docs/guides/tools.md?api-mode=responses) in the Responses API to generate images as part of a conversation.
 
 To learn more about customizing the output (size, quality, format, compression), refer to the [customize image output](#customize-image-output) section below.
 
@@ -289,7 +286,7 @@ import OpenAI from "openai";
 const openai = new OpenAI();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input:
     "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
@@ -315,7 +312,7 @@ import base64
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Generate an image of gray tabby cat hugging an otter with an orange scarf",
     tools=[{"type": "image_generation", "model": "gpt-image-2.5-sunburst"}],
 )
@@ -348,7 +345,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Generate an image of gray tabby cat hugging an otter with an orange scarf"),
 		},
@@ -389,7 +386,7 @@ import java.util.Base64;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Generate an image of a gray tabby cat hugging an otter with an orange scarf.")
         .addTool(Tool.ImageGeneration.builder().build())
         .build();
@@ -411,7 +408,7 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
+CreateResponseOptions options = new() { Model = "gpt-6.3-astra" };
 options.InputItems.Add(
     ResponseItem.CreateUserMessageItem(
         "Generate an image of a gray tabby cat hugging an otter with an orange scarf."
@@ -433,7 +430,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Generate an image of a gray tabby cat hugging an otter with an orange scarf.",
   tools: [
     {
@@ -470,7 +467,7 @@ import OpenAI from "openai";
 const openai = new OpenAI();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input:
     "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [
@@ -498,7 +495,7 @@ import base64
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Generate an image of gray tabby cat hugging an otter with an orange scarf",
     tools=[
         {"type": "image_generation", "model": "gpt-image-2.5-sunburst", "action": "generate"}
@@ -533,7 +530,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Generate an image of gray tabby cat hugging an otter with an orange scarf"),
 		},
@@ -571,7 +568,7 @@ import java.util.Base64;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Generate an image of a gray tabby cat hugging an otter with an orange scarf.")
         .addTool(
             Tool.ImageGeneration.builder().action(Tool.ImageGeneration.Action.GENERATE).build())
@@ -595,7 +592,7 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
+CreateResponseOptions options = new() { Model = "gpt-6.3-astra" };
 options.InputItems.Add(
     ResponseItem.CreateUserMessageItem(
         "Generate an image of a gray tabby cat hugging an otter with an orange scarf."
@@ -622,7 +619,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Generate an image of a gray tabby cat hugging an otter with an orange scarf.",
   tools: [
     {
@@ -660,7 +657,7 @@ import OpenAI from "openai";
 const openai = new OpenAI();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input:
     "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
@@ -680,7 +677,7 @@ if (imageData.length > 0) {
 // Follow up
 
 const response_fwup = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   previous_response_id: response.id,
   input: "Now make it look realistic",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
@@ -708,7 +705,7 @@ import base64
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Generate an image of gray tabby cat hugging an otter with an orange scarf",
     tools=[{"type": "image_generation", "model": "gpt-image-2.5-sunburst"}],
 )
@@ -729,7 +726,7 @@ if image_data:
 # Follow up
 
 response_fwup = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     previous_response_id=response.id,
     input="Now make it look realistic",
     tools=[{"type": "image_generation", "model": "gpt-image-2.5-sunburst"}],
@@ -762,7 +759,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	first, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Generate an image of gray tabby cat hugging an otter with an orange scarf"),
 		},
@@ -774,7 +771,7 @@ func main() {
 	saveFirstGeneratedImage(first, "cat_and_otter.png")
 
 	followUp, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:              "gpt-6.2-astra",
+		Model:              "gpt-6.3-astra",
 		PreviousResponseID: openai.String(first.ID),
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Now make it look realistic"),
@@ -819,7 +816,7 @@ var first =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .input(
                     "Generate an image of a gray tabby cat hugging an otter with an orange scarf.")
                 .addTool(Tool.ImageGeneration.builder().build())
@@ -842,7 +839,7 @@ var second =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .input("Now make it look realistic.")
                 .previousResponseId(first.id())
                 .addTool(Tool.ImageGeneration.builder().build())
@@ -871,7 +868,7 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClientOptions clientOptions = new() { NetworkTimeout = TimeSpan.FromMinutes(5) };
 ResponsesClient client = new(new ApiKeyCredential(key), clientOptions);
 
-CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
+CreateResponseOptions options = new() { Model = "gpt-6.3-astra" };
 options.Tools.Add(ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.5-sunburst"));
 options.InputItems.Add(
     ResponseItem.CreateUserMessageItem(
@@ -887,7 +884,7 @@ await File.WriteAllBytesAsync("cat_and_otter.png", initialImage.ImageResultBytes
 
 CreateResponseOptions followUp = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     PreviousResponseId = first.Id,
 };
 followUp.Tools.Add(ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.5-sunburst"));
@@ -909,7 +906,7 @@ require "openai"
 
 client = OpenAI::Client.new
 first = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Generate an image of a gray tabby cat hugging an otter with an orange scarf.",
   tools: [
     {
@@ -930,7 +927,7 @@ encoded_image = first_image.result or raise "No image returned"
 File.binwrite("cat_and_otter.png", Base64.strict_decode64(encoded_image))
 
 follow_up = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Now make it look realistic.",
   previous_response_id: first.id,
   tools: [
@@ -966,7 +963,7 @@ import OpenAI from "openai";
 const openai = new OpenAI();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input:
     "Generate an image of gray tabby cat hugging an otter with an orange scarf",
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst" }],
@@ -988,7 +985,7 @@ if (imageData.length > 0) {
 // Follow up
 
 const response_fwup = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -1022,7 +1019,7 @@ import openai
 import base64
 
 response = openai.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Generate an image of gray tabby cat hugging an otter with an orange scarf",
     tools=[{"type": "image_generation", "model": "gpt-image-2.5-sunburst"}],
 )
@@ -1043,7 +1040,7 @@ if image_data:
 # Follow up
 
 response_fwup = openai.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -1085,7 +1082,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	first, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Generate an image of gray tabby cat hugging an otter with an orange scarf"),
 		},
@@ -1103,7 +1100,7 @@ func main() {
 	))
 
 	followUp, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: input},
 		Tools: []responses.ToolUnionParam{{OfImageGeneration: &responses.ToolImageGenerationParam{Model: "gpt-image-2.5-sunburst"}}},
 	})
@@ -1163,7 +1160,7 @@ var first =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .input(
                     "Generate an image of a gray tabby cat hugging an otter with an orange scarf.")
                 .addTool(Tool.ImageGeneration.builder().build())
@@ -1186,7 +1183,7 @@ var second =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .inputOfResponse(
                     List.of(
                         ResponseInputItem.ofMessage(
@@ -1221,7 +1218,7 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
+CreateResponseOptions options = new() { Model = "gpt-6.3-astra" };
 options.Tools.Add(ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.5-sunburst"));
 options.InputItems.Add(
     ResponseItem.CreateUserMessageItem(
@@ -1235,7 +1232,7 @@ ImageGenerationCallResponseItem initialImage = first
     .First();
 await File.WriteAllBytesAsync("cat_and_otter.png", initialImage.ImageResultBytes.ToArray());
 
-CreateResponseOptions followUp = new() { Model = "gpt-6.2-astra" };
+CreateResponseOptions followUp = new() { Model = "gpt-6.3-astra" };
 followUp.Tools.Add(ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.5-sunburst"));
 followUp.InputItems.Add(ResponseItem.CreateUserMessageItem("Now make it look realistic."));
 followUp.InputItems.Add(ResponseItem.CreateReferenceItem(initialImage.Id));
@@ -1256,7 +1253,7 @@ require "openai"
 
 client = OpenAI::Client.new
 first = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Generate an image of a gray tabby cat hugging an otter with an orange scarf.",
   tools: [
     {
@@ -1277,7 +1274,7 @@ encoded_image = first_image.result or raise "No image returned"
 File.binwrite("cat_and_otter.png", Base64.strict_decode64(encoded_image))
 
 follow_up = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :user,
@@ -1381,7 +1378,7 @@ function saveBase64Image(filename: string, imageBase64: string | null) {
 }
 
 const stream = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input:
     "Draw a gorgeous image of a river made of white owl feathers, snaking its way through a serene winter landscape",
   stream: true,
@@ -1420,7 +1417,7 @@ def save_base64_image(filename, image_base64):
 
 
 stream = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Draw a gorgeous image of a river made of white owl feathers, snaking its way through a serene winter landscape",
     stream=True,
     tools=[
@@ -1459,7 +1456,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	stream := client.Responses.NewStreaming(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Draw a gorgeous image of a river made of white owl feathers, snaking its way through a serene winter landscape"),
 		},
@@ -1509,7 +1506,7 @@ import java.util.Base64;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Generate an image of a river made of white owl feathers.")
         .addTool(Tool.ImageGeneration.builder().partialImages(2).build())
         .build();
@@ -1550,7 +1547,7 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-CreateResponseOptions options = new() { Model = "gpt-6.2-astra", StreamingEnabled = true };
+CreateResponseOptions options = new() { Model = "gpt-6.3-astra", StreamingEnabled = true };
 options.InputItems.Add(ResponseItem.CreateUserMessageItem("Draw a gorgeous image of a river made of white owl feathers, snaking its way through a serene winter landscape"));
 options.Tools.Add(new ImageGenerationTool { Model = "gpt-image-2.5-sunburst", PartialImageCount = 2 });
 bool completed = false;
@@ -1576,7 +1573,7 @@ require "openai"
 
 client = OpenAI::Client.new
 stream = client.responses.stream(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Generate an image of a river made of white owl feathers.",
   tools: [
     {
@@ -1795,11 +1792,72 @@ Revised prompt response
 
 ## Edit Images
 
-The [image edits](https://developers.openai.com/api/reference/resources/images) endpoint lets you:
+The [image edits](https://developers.openai.com/api/reference/resources/images/methods/edit) endpoint lets you:
 
 - Edit existing images
 - Generate new images using other images as a reference
 - Edit parts of an image by uploading an image and mask that identifies the areas to replace
+
+### Stable multi-turn edits
+
+Stable multi-turn edits use the original image and the previous turn as context. This can help preserve details like a person's face or a product's shape. Details can still change. The extra [input tokens](#cost-and-latency) increase the cost of each follow-up edit.
+
+#### Continue a saved edit by request ID
+
+If your organization has access to stored edits, use `previous_request_id` to continue an edit without uploading the image again. If Zero Data Retention (ZDR) applies to your organization or project, [use edit state](#continue-an-edit-with-zero-data-retention) instead.
+
+Send the first [edit](https://developers.openai.com/api/reference/resources/images/methods/edit) as JSON to `POST /v1/images/edits` with `store` set to `true`. For example, replace `<base64_png>` with your base64-encoded product photo.
+
+```json snippet=reference reason="JSON request to save the first image edit"
+{
+  "model": "gpt-image-2.6-sunburst",
+  "images": [{ "image_url": "data:image/png;base64,<base64_png>" }],
+  "prompt": "Make the background white.",
+  "store": true
+}
+```
+
+For each follow-up edit, copy the value of the latest saved edit's `x-request-id` response header into `previous_request_id`. Send the new prompt to the same endpoint in the same project. Omit `images` to reuse the saved images.
+
+```json snippet=reference reason="JSON request to continue the latest saved image edit"
+{
+  "previous_request_id": "req_example",
+  "prompt": "Add a soft shadow under the product."
+}
+```
+
+If your project supports stored edits, the API saves eligible first edits sent as JSON with `gpt-image-2.6-sunburst` and follow-up edits with `previous_request_id` by default. Set `store` to `false` to skip saving that edit. All request IDs in the sequence expire 30 days after the first saved edit.
+
+#### Continue an edit with Zero Data Retention
+
+Under [ZDR](https://developers.openai.com/api/docs/guides/your-data.md#v1images), the API ignores `store` and `previous_request_id` and doesn't save the edit. Send the latest image and its matching `encrypted_edit_state` with each follow-up edit. We recommend `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`. Both support image generation and editing under ZDR.
+
+**Requirements for edit state**
+
+- Request one PNG, JPEG, or WebP image per turn (`n` set to `1`).
+- Turn off streaming and partial images. Omit masks and markup.
+- Use the same organization, project, and region for every request.
+
+1. Start with an [edit](https://developers.openai.com/api/reference/resources/images/methods/edit) or a [generation](https://developers.openai.com/api/reference/resources/images/methods/generate). For example, edit a product photo with the prompt “Make the background white.”
+2. Check `data[0].encrypted_edit_state`. If it's missing or empty, stop and review the requirements above. Otherwise, save it with `data[0].b64_json` from the same response.
+3. Send both values unchanged with your next prompt to `POST /v1/images/edits`. Repeat steps 2 and 3 after each edit.
+
+For a PNG result, the next JSON request body looks like this.
+
+```json snippet=reference reason="JSON image edit request with the output and edit state from the previous turn"
+{
+  "model": "gpt-image-2.6-sunburst",
+  "images": [{ "image_url": "data:image/png;base64,<b64_json>" }],
+  "encrypted_edit_state": "<encrypted_edit_state>",
+  "prompt": "Add a soft shadow under the product."
+}
+```
+
+For a multipart request, decode `b64_json` into image bytes. Upload the bytes as a file in the `image` field. Send `encrypted_edit_state` as a text field.
+
+You can send one reference image after the image you're editing. The edit state keeps only the first image from the first turn as the original. For each edit that should use the reference image, send it again.
+
+Protect the edit state as you would the image. If the state is missing or no longer valid, you can start a new sequence by sending the latest image without `encrypted_edit_state`.
 
 ### Create a new image using image references
 
@@ -1815,7 +1873,7 @@ With the Responses API, you can provide input images in 3 different ways:
 
 - By providing a fully qualified URL
 - By providing an image as a Base64-encoded data URL
-- By providing a file ID (created with the [Files API](https://developers.openai.com/api/reference/resources/files))
+- By providing a file ID (created with the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create))
 
 #### Create a File
 
@@ -2024,7 +2082,7 @@ const fileId1 = await createFile("fixtures/bath-bomb.png");
 const fileId2 = await createFile("fixtures/incense-kit.png");
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -2097,7 +2155,7 @@ file_id1 = create_file("bath-bomb.png")
 file_id2 = create_file("incense-kit.png")
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -2157,7 +2215,7 @@ func main() {
 	incenseKitID := uploadImage(client, "incense-kit.png")
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: responses.ResponseInputParam{
 			responses.ResponseInputItemParamOfMessage(
 				responses.ResponseInputMessageContentListParam{
@@ -2284,7 +2342,7 @@ var response =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .inputOfResponse(List.of(input))
                 .addTool(Tool.ImageGeneration.builder().build())
                 .build());
@@ -2311,7 +2369,7 @@ OpenAIFileClient files = new(key);
 
 OpenAIFile bathBomb = await files.UploadFileAsync("bath-bomb.png", FileUploadPurpose.Vision);
 OpenAIFile incense = await files.UploadFileAsync("incense-kit.png", FileUploadPurpose.Vision);
-CreateResponseOptions options = new("gpt-6.2-astra", [ResponseItem.CreateUserMessageItem([
+CreateResponseOptions options = new("gpt-6.3-astra", [ResponseItem.CreateUserMessageItem([
     ResponseContentPart.CreateInputTextPart("Generate a photorealistic image of a gift basket on a white background labeled 'Relax & Unwind' with a ribbon and handwriting-like font, containing all the items in the reference pictures."),
     ResponseContentPart.CreateInputImagePart(BinaryData.FromBytes(await File.ReadAllBytesAsync("body-lotion.png"), "image/png")),
     ResponseContentPart.CreateInputImagePart(BinaryData.FromBytes(await File.ReadAllBytesAsync("soap.png"), "image/png")),
@@ -2343,7 +2401,7 @@ prompt = <<~PROMPT
   containing all the items in the reference pictures.
 PROMPT
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :user,
@@ -2866,7 +2924,7 @@ const fileId = await createFile("fixtures/sunlit_lounge.png");
 const maskId = await createFile("fixtures/mask.png");
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -2923,7 +2981,7 @@ fileId = create_file("sunlit_lounge.png")
 maskId = create_file("mask.png")
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -2980,7 +3038,7 @@ func main() {
 	imageID := uploadImage(client, "sunlit_lounge.png")
 	maskID := uploadImage(client, "mask.png")
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: responses.ResponseInputParam{
 			responses.ResponseInputItemParamOfMessage(
 				responses.ResponseInputMessageContentListParam{
@@ -3071,7 +3129,7 @@ var response =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .inputOfResponse(
                     List.of(
                         ResponseInputItem.ofMessage(
@@ -3113,7 +3171,7 @@ OpenAIFileClient files = new(key);
 
 OpenAIFile lounge = await files.UploadFileAsync("sunlit_lounge.png", FileUploadPurpose.Vision);
 OpenAIFile mask = await files.UploadFileAsync("mask.png", FileUploadPurpose.Vision);
-CreateResponseOptions options = new("gpt-6.2-astra", [ResponseItem.CreateUserMessageItem([
+CreateResponseOptions options = new("gpt-6.3-astra", [ResponseItem.CreateUserMessageItem([
     ResponseContentPart.CreateInputTextPart("generate an image of the same sunlit indoor lounge area with a pool but the pool should contain a flamingo"),
     ResponseContentPart.CreateInputImagePart(lounge.Id),
 ])]);
@@ -3137,7 +3195,7 @@ client = OpenAI::Client.new
 image = client.files.create(file: Pathname("sunlit_lounge.png"), purpose: :vision)
 mask = client.files.create(file: Pathname("mask.png"), purpose: :vision)
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :user,

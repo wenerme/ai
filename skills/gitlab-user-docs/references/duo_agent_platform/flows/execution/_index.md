@@ -355,6 +355,7 @@ see [OpenID Connect (OIDC) authentication using ID tokens](../../../../ci/secret
 ## Configure runners to execute flows
 
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269262) in GitLab 19.7 to clone the repository with native `git clone`, which can start from [Git bundles](../../../../administration/gitaly/bundle_uris.md).
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644325) in GitLab 19.7.1 and 19.8 to download file contents only when a flow needs them, unless a [reference repository](#start-sessions-from-a-reference-repository) is configured.
 
 Flows that use CI/CD run on runners.
 

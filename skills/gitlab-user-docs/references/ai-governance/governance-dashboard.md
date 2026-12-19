@@ -56,11 +56,17 @@ offers it, for connected agents. Connected agents are external coding agents suc
 Cursor, and OpenCode that report their sessions to GitLab. By default, the dashboard covers the last
 7 days. You can change the date range to the last 30 days.
 
+Users with the `read_agent_artifacts` permission can also read the full content of most sessions.
+For more information, see [who can view a session](../duo_agent_platform/sessions/_index.md#who-can-view-a-session).
+
 Prerequisites:
 
-- You have the Owner or Security Manager role for the top-level group or project, or a custom role
-  with the `read_agent_artifacts` permission.
-  Without it, the **Dashboard** tab shows a message instead of the dashboard.
+- You have one of the following:
+  - The Owner or Security Manager role for the project or top-level group.
+  - Auditor access or administrator access.
+  - A custom role with the `read_agent_artifacts` permission.
+
+  Without one of these, the  tab shows a message instead of the dashboard.
 - On GitLab Self-Managed and GitLab Dedicated, [ClickHouse is configured and enabled for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics).
   Without it, the  tile does not show, and the tool call cards
   and the  card show an empty state.
@@ -80,7 +86,7 @@ For a click-through demo, see [AI Governance Dashboard](https://click-through-de
 
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **AI** > **Governance**.
-1. Select the **Dashboard** tab.
+1. Select the  tab.
 
 ## Filter the dashboard
 
@@ -306,7 +312,7 @@ The button opens the first setting that is off, in this order:
 Prerequisites:
 
 - The Owner role for the top-level group.
--  turned on [for the instance or top-level group](../duo_agent_platform/environment_sandbox.md#configure-network-access-controls-for-your-instance-or-group).
+-  turned on [for the top-level group](../duo_agent_platform/environment_sandbox.md#configure-top-level-group-network-access-controls-gitlabcom).
 
 To turn on Skill Analyzer for a group:
 

@@ -865,17 +865,17 @@ The model can then adjust future diffs (for example, by re-reading a file in you
   <td>
     
 
-      [Responses](https://developers.openai.com/api/reference/resources/responses)
+      [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
     
 
     
 
-      [Chat Completions](https://developers.openai.com/api/reference/resources/chat)
+      [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
     
 
     
 
-      [Assistants](https://developers.openai.com/api/reference/resources/beta/subresources/assistants)
+      [Assistants (retired)](https://developers.openai.com/api/docs/assistants/migration.md)
     
 
   </td>

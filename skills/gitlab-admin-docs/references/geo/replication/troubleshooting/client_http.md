@@ -44,7 +44,7 @@ Check the NGINX logs for errors similar to this example:
 
 To resolve this issue:
 
-1. Set `nginx['proxy_custom_buffer_size'] = '8k'` in `/etc/gitlab.rb` on all web nodes on the secondary site.
+1. Set `nginx['proxy_custom_buffer_size'] = '8k'` in `/etc/gitlab/gitlab.rb` on all web nodes on the secondary site.
 1. Reconfigure the secondary using `sudo gitlab-ctl reconfigure`.
 
 If you still get this error, you can further increase the buffer size by repeating the previous steps

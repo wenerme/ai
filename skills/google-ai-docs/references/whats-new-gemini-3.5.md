@@ -1252,7 +1252,7 @@ Learn more about prompt design strategies in the
 ## Limitations {#limitations}
 
 *   Image segmentation is not supported in Gemini 3.x. For segmentation
-    workloads, use [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) or
+    workloads, use [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) or
     [Gemini Robotics ER 2](/docs/robotics-overview).
 
 ## FAQ {#faq}
@@ -1282,9 +1282,9 @@ Learn more about prompt design strategies in the
 ## Other models {#other-models}
 
 *   [Latest Gemini models](/docs/latest-model)
-*   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
-*   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
-*   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
+*   [Gemini Neon](/docs/whats-new-gemini-4-neon)
+*   [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen)
+*   [Gemini Carbon](/docs/whats-new-gemini-4-carbon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 *   [See all models](/docs/models)
