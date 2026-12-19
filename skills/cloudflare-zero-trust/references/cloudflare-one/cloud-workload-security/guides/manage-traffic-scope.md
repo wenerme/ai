@@ -48,6 +48,18 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 
 Use `example.com` for an exact domain match. Use `.example.com` to match the parent domain and its subdomains.
 
+### Overlapping entries
+
+Starting in `cws-proxy` 0.4.0, when more than one entry matches a destination, the most specific entry applies, regardless of the order of the entries:
+
+1. An exact domain, such as `api.example.com`, takes precedence over a parent-domain entry, such as `.example.com`.
+2. Between entries of the same kind, the longer domain takes precedence. For example, `.prod.example.com` takes precedence over `.example.com`.
+3. If equally specific entries have different actions, **Block** applies.
+
+For example, with a default action of **Allow**, an entry that blocks `.example.com` and an entry that allows `api.example.com` let the proxy reach `api.example.com` while blocking `www.example.com`.
+
+Earlier proxy versions apply the first matching entry. Review domain ACLs with overlapping entries before upgrading.
+
 ## Attach a domain ACL
 
 1. In the Cloudflare dashboard, go to **Cloud Workload Security** > **Deployments** and open the deployment. [Go to **Deployments** ↗](https://dash.cloudflare.com/?to=/:account/one/cloud-workload-security/deployments)
@@ -157,5 +169,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/#page","headline":"Manage traffic scope","description":"Control domain access for Cloud Workload Security deployments and create or rotate Basic Auth credential secrets.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/og.png?v=23e090d53d1bde2e","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/#page","headline":"Manage traffic scope","description":"Control domain access for Cloud Workload Security deployments and create or rotate Basic Auth credential secrets.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/og.png?v=23e090d53d1bde2e","dateModified":"2026-12-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

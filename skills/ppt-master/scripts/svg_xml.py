@@ -26,6 +26,11 @@ from xml.parsers import expat
 SVG_NS = "http://www.w3.org/2000/svg"
 COMPONENT_ATTR = "data-pptx-component"
 COMPONENT_FIX = "Run svg_components.py expand <project> before processing the slide."
+MERMAID_ATTR = "data-pptx-mermaid"
+MERMAID_FIX = "Run mermaid_to_svg.py expand <project> before processing the slide."
+BOOLEAN_ATTR = "data-pptx-boolean"
+BOOLEAN_FIX = "Run shape_boolean_svg.py expand <project> before processing the slide."
+_OPEN_RE = re.compile(rb"""<([^\s/>]+)(?:[^<>"']|"[^"]*"|'[^']*')*>""")
 _XML_ENCODING_RE = re.compile(r"""<\?xml\s+[^?]*?encoding\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 
 
@@ -46,7 +51,7 @@ def is_svg_element(
     return local_name is None or tag == local_name
 
 
-def parse_expansion_svg(source: bytes) -> ET.Element:
+def parse_expansion_svg(source: bytes, *, preserve_markup: bool = False) -> ET.Element:
     """Check the host encoding before splicing UTF-8 fragments into the original bytes."""
     try:
         text = source.decode("utf-8-sig")
@@ -55,7 +60,8 @@ def parse_expansion_svg(source: bytes) -> ET.Element:
     declared = _XML_ENCODING_RE.match(text)
     if "\x00" in text or (declared and declared.group(1).lower() != "utf-8"):
         raise ValueError("Save the SVG and its XML declaration as UTF-8 before expanding")
-    root = ET.fromstring(source)
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True)) if preserve_markup else None
+    root = ET.fromstring(source, parser=parser)
     if not is_svg_element(root, "svg"):
         raise ValueError("Expected an SVG document")
     return root
@@ -70,6 +76,35 @@ def reject_component_stubs(root: ET.Element, *, source: str) -> None:
     """Keep consumers independent of project-local component definitions."""
     if component_stubs(root):
         raise ValueError(f"{source}: Unexpanded {COMPONENT_ATTR}. {COMPONENT_FIX}")
+
+
+def boolean_stubs(root: ET.Element) -> list[ET.Element]:
+    """Include empty and misplaced declarations, ignoring expanded groups."""
+    return [elem for elem in root.iter() if BOOLEAN_ATTR in elem.attrib]
+
+
+def reject_boolean_stubs(root: ET.Element, *, source: str) -> None:
+    """Reject missing Boolean geometry without loading its optional engine."""
+    if boolean_stubs(root):
+        raise ValueError(f"{source}: Unexpanded {BOOLEAN_ATTR}. {BOOLEAN_FIX}")
+
+
+def mermaid_stubs(root: ET.Element) -> list[ET.Element]:
+    """Include misplaced declarations while ignoring expansion provenance."""
+    return [elem for elem in root.iter() if MERMAID_ATTR in elem.attrib]
+
+
+def reject_mermaid_stubs(root: ET.Element, *, source: str) -> None:
+    """Keep consumers independent of the Mermaid compiler."""
+    if mermaid_stubs(root):
+        raise ValueError(f"{source}: Unexpanded {MERMAID_ATTR}. {MERMAID_FIX}")
+
+
+def reject_fragment_stubs(root: ET.Element, *, source: str) -> None:
+    """Require materialized fragments before preview, finalization or export."""
+    reject_component_stubs(root, source=source)
+    reject_boolean_stubs(root, source=source)
+    reject_mermaid_stubs(root, source=source)
 
 
 @dataclass
@@ -147,3 +182,24 @@ def svg_element_spans(
     if next(elements, None) is not None or stack or list(spans) != selected:
         raise ValueError(f"{label} do not match parsed SVG byte offsets")
     return spans
+
+
+def svg_defs_edit(
+    source: bytes, span: SvgElementSpan, parent: ET.Element, definitions: list[ET.Element],
+) -> tuple[int, int, bytes]:
+    """Splice only at the literal opening tag, including prefixed or self-closing defs."""
+    opening = _OPEN_RE.match(source, span.start)
+    if not opening:
+        raise ValueError("Cannot locate the opening SVG or defs tag")
+    tag, end = opening[1], opening.end()
+    if is_svg_element(parent, "svg"):
+        wrapper = ET.Element("defs")
+        wrapper.extend(definitions)
+        definitions = [wrapper]
+    if b":" in tag:
+        for node in definitions:
+            node.set("xmlns", SVG_NS)
+    payload = b"".join(ET.tostring(node, encoding="utf-8") for node in definitions)
+    if opening[0].endswith(b"/>"):
+        return end - 2, end, b">" + payload + b"</" + tag + b">"
+    return end, end, payload

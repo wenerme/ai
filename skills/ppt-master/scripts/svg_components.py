@@ -39,6 +39,7 @@ configure_utf8_stdio()
 
 from compact_svg_coordinates import format_coordinate  # noqa: E402
 from fragment_batch import load_fragment_object  # noqa: E402
+from pptx_to_svg.preset_authoring import validate_authored_preset_group, validate_authored_preset_tree  # noqa: E402
 from slide_roster import discover_slide_svgs  # noqa: E402
 from svg_write_guard import guarded_svg_batch, reject_svg_symlinks  # noqa: E402
 from svg_xml import (  # noqa: E402
@@ -48,6 +49,7 @@ from svg_xml import (  # noqa: E402
     is_svg_element,
     parse_expansion_svg,
     reject_component_stubs,
+    svg_defs_edit,
     svg_element_spans,
 )
 
@@ -66,7 +68,6 @@ _CHILDREN = {
 }
 _SLOT_RE = re.compile(r"\{\{([\w.-]+)\}\}|\{\{|\}\}")
 _URL_RE = re.compile(r"""url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)""", re.IGNORECASE)
-_OPEN_RE = re.compile(rb"""<([^\s/>]+)(?:[^<>"']|"[^"]*"|'[^']*')*>""")
 
 
 def describe() -> dict:
@@ -140,33 +141,66 @@ def _template(name, spec, project):
             defs.extend(block)
             parent.remove(block)
     group = root
+    inherited = {}
     if root.tag == "svg":
         if len(root) != 1:
             raise ValueError(f"{name}: supply exactly one visible <g> inside <svg>")
         group = root[0]
         group.tail = None
-        for key, value in root.items():
-            if key not in {"id", "viewBox", "width", "height", "x", "y", "version", "preserveAspectRatio"}:
-                group.attrib.setdefault(key, value)
+        inherited = root.attrib
+    if group.get("data-pptx-authoring") == "preset":
+        # Keep inherited SVG attributes, placement and instance metadata off the atomic preset.
+        wrapper = ET.Element("g")
+        wrapper.append(group)
+        group = wrapper
+    for key, value in inherited.items():
+        if key not in {"id", "viewBox", "width", "height", "x", "y", "version", "preserveAspectRatio"}:
+            group.attrib.setdefault(key, value)
     if not any(node.tag not in {"g", "tspan"} for node in group.iter()):
         raise ValueError(f"{name}: template must contain geometry or text")
     if "file" in spec:
         # Only the importer may mark a group. A batch of marks can be one
         # compound path, which the native converter would otherwise flatten.
         for node in group.iter("g"):
-            if node.get("id") and len(node) == 1:
+            if node.get("id") and len(node) == 1 and node.get("data-pptx-authoring") != "preset":
                 node.set("data-pptx-object", "group")
     return group, defs
+
+
+_PRESET_ATOM_ATTRS = frozenset({
+    "data-pptx-authoring",
+    "data-pptx-prst",
+    "data-pptx-frame",
+    "data-pptx-object",
+    "data-pptx-shape-name",
+})
+
+
+def _is_preset_atom_attr(node, attr, in_preset_atom):
+    if node.tag == "g" and node.get("data-pptx-authoring") == "preset":
+        return attr in _PRESET_ATOM_ATTRS or attr.startswith("data-pptx-av-")
+    return in_preset_atom and node.tag == "path" and attr == "data-pptx-path-index"
 
 
 def _validate_fragment(name, root):
     if component_stubs(root):
         raise ValueError(f"{name}: nested or recursive components are forbidden. Inline the geometry.")
+    preset_atoms = {
+        node for node in root.iter()
+        if node.tag == "g" and node.get("data-pptx-authoring") == "preset"
+    }
+    preset_children = {child for atom in preset_atoms for child in atom}
+    for atom in preset_atoms:
+        errors = validate_authored_preset_group(atom)
+        if errors:
+            raise ValueError(f"{name}: invalid preset fragment: {'; '.join(errors)}")
     for node in root.iter():
         for child in node:
             if child.tag not in _CHILDREN.get(node.tag, ()):
                 raise ValueError(f"{name}: invalid <{child.tag}> inside <{node.tag}>")
         for attr in node.attrib:
+            if _is_preset_atom_attr(node, attr, node in preset_children):
+                continue
             if (attr.lower().startswith(("on", "data-pptx-", "{"))
                     or attr.lower() in {"style", "class", "href", "display", "visibility"}):
                 raise ValueError(f"{name}: unsupported template attribute {attr!r}")
@@ -297,25 +331,6 @@ def _place(stub, group, namespace):
     return ET.tostring(group, encoding="utf-8")
 
 
-def _defs_edit(source, span, parent, definitions):
-    """Splice only at the literal opening tag, including prefixed or self-closing defs."""
-    opening = _OPEN_RE.match(source, span.start)
-    if not opening:
-        raise ValueError("Cannot locate the opening SVG or defs tag")
-    tag, end = opening[1], opening.end()
-    if is_svg_element(parent, "svg"):
-        wrapper = ET.Element("defs")
-        wrapper.extend(definitions)
-        definitions = [wrapper]
-    if b":" in tag:
-        for node in definitions:
-            node.set("xmlns", SVG_NS)
-    payload = b"".join(ET.tostring(node, encoding="utf-8") for node in definitions)
-    if opening[0].endswith(b"/>"):
-        return end - 2, end, b">" + payload + b"</" + tag + b">"
-    return end, end, payload
-
-
 def _materialize(source, root, stubs, components):
     container = next((e for e in root if is_svg_element(e, "defs", root=root)), root)
     targets = {container, *stubs}
@@ -347,7 +362,7 @@ def _materialize(source, root, stubs, components):
             definitions.extend(defs)
         edits.append((span.start, span.end, _place(stub, group, span.namespace)))
     if definitions:
-        edits.append(_defs_edit(source, spans[container], container, definitions))
+        edits.append(svg_defs_edit(source, spans[container], container, definitions))
 
     chunks = []
     offset = 0
@@ -357,6 +372,9 @@ def _materialize(source, root, stubs, components):
     result = b"".join([*chunks, source[offset:]])
     host = ET.fromstring(result)
     reject_component_stubs(host, source="Expanded SVG")
+    errors = validate_authored_preset_tree(host)
+    if errors:
+        raise ValueError(f"Invalid preset after component expansion: {'; '.join(errors)}")
     ids = Counter(e.get("id") for e in host.iter() if e.get("id"))
     for key, count in ids.items():
         if count > 1:

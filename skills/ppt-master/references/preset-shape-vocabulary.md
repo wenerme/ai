@@ -1,15 +1,8 @@
 # Native Preset Shape Vocabulary
 
-This is Executor's complete authoring-side map of the 187 registered DrawingML
-preset names. Read it once, completely, with the executor core before the first page
-(Generate) or at authored-mode entry (Create Template). The Office categories and family descriptions expose what exists and
-what each contour objectively depicts; the current page's meaning, visual
-system, and composition determine whether and how to use it.
+Complete map of the 187 registered DrawingML presets. Strategist reads this for capability awareness only ([`plan-core.md`](./plan-core.md) §5). Executor selects contours at composition time ([`executor-base.md`](./executor-base.md) §3.0). Read once with the Executor core before P01 or at authored-mode entry in Create Template.
 
-**Reference — not a constraint**: the order and families are browse aids, not
-rankings, recommendations, whitelists, quotas, or automatic selections. Choose
-by objective contour fit alongside primitives, compound geometry, and necessary
-freeforms.
+**Visual roles** — §2 corner treatments for recurring card or photo identity · §3 tapered tiers for hierarchy and brackets for grouping · §4 pointed stages and curved arrows for direction · §8 leader callouts for annotations.
 
 **Hard rule — registered identities and behavior boundaries**:
 
@@ -19,11 +12,7 @@ freeforms.
 - `chartX`, `chartStar`, and `chartPlus` are partition symbols, not data charts.
 - Literal pictograms and mathematical operators retain the identity named here.
 
-**When to run**: run `preset_shape_svg.py describe <name> --compact` only when
-an exact candidate needs objective adjustment, connector, path,
-connection-site, or text rectangle facts (`--frame X Y W H` adds the text rectangle in page px; ribbon, chevron, arrow, and callout bodies hold far less text than their frame, so read that rectangle before sizing a label). Authoring syntax and fragment
-contracts remain in
-[`native-shape-authoring.md`](./native-shape-authoring.md).
+For DrawingML text layout references, adjustments, connection sites and authoring examples see [`native-shape-authoring.md`](./native-shape-authoring.md) §1.
 
 ## 1. Lines
 

@@ -259,7 +259,7 @@ from google import genai
 client = genai.Client(api_key="YOUR_API_KEY")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Explain how AI works in a few words"
 )
 print(interaction.output_text)
@@ -274,7 +274,7 @@ const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY" });
 
 async function main() {
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Explain how AI works in a few words",
   });
   console.log(interaction.output_text);
@@ -297,7 +297,7 @@ Client client = Client.builder().apiKey("YOUR_API_KEY").build();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.of("Explain how AI works in a few sentences."))
         .build();
 
@@ -333,7 +333,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput("Explain how AI works in a few sentences."),
         }),
     })
@@ -358,7 +358,7 @@ var client = new Client(apiKey: "YOUR_API_KEY");
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Explain how AI works in a few sentences."),
 });
 
@@ -374,7 +374,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Api-Revision: 2026-05-20" \
   -X POST \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Explain how AI works in a few words"
   }'
 ```

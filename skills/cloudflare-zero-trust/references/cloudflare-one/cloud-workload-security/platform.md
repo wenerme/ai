@@ -34,8 +34,35 @@ CWS classifies and evaluates API requests to these cloud providers. Use the appl
 | Cloudflare | `Cloudflare` |
 | Amazon Web Services (AWS) | `AWS` |
 | Google Cloud | `GCP` |
+| Nebius | `Nebius` |
 
 Use **Visual Builder** to select available services and operations for each application. For filter examples, refer to [Configure policies](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/).
+
+### Cloudflare
+
+Workload filters, policy filters, and Rego policies can use these fields for Cloudflare API requests. In Rego, prefix each field with `input.`:
+
+| Field | Description |
+| --- | --- |
+| `application.cloudflare.account_id` | Account ID that the request path names after `/client/v4/accounts/`. Starting in `cws-proxy` 0.4.0, when the path names only a zone, the account that contains the zone in a Cloudflare tenant structure. |
+| `application.cloudflare.zone_id` | Zone ID that the request path names after `/client/v4/.../zones/`, such as `0123456789abcdef0123456789abcdef`. Requires 0.4.0 or later. |
+| `application.cloudflare.org_ids` | IDs of the organizations that contain the account in a Cloudflare tenant structure. |
+| `application.cloudflare.org_names` | Names of the same organizations, in the same order as `org_ids`. |
+| `application.cloudflare.root_id` | ID of the top-level organization in the tenant structure. |
+
+For example, this policy filter selects Cloudflare requests for one zone:
+
+```txt
+application.name == "Cloudflare" and application.cloudflare.zone_id == "0123456789abcdef0123456789abcdef"
+```
+
+These fields describe the resource that a request targets. They do not identify the caller. The proxy reads `zone_id` only from the path of a known operation that names a single zone. A request that lists zones, names a zone only in its query string or body, or does not match a known operation does not set `zone_id`.
+
+When the path names an account, that account sets `account_id`, even if the request also names a zone. When the path names only a zone, the proxy looks up the zone's account in your Cloudflare [tenant structures](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/#create-a-tenant-structure). If no structure contains the zone, or structures place the zone under different accounts, the proxy reports `zone_id` without an account or organization fields.
+
+Upgrade proxies first
+
+Upgrade every proxy that uses a deployment to 0.4.0 or later before you use `application.cloudflare.zone_id` in that deployment's workload or policy filters. Earlier versions cannot load a deployment configuration whose filters use this field.
 
 ### Amazon Web Services
 
@@ -52,8 +79,11 @@ Workload filters, policy filters, and Rego policies can use these fields for Goo
 | Field | Description |
 | --- | --- |
 | `application.gcp.project_id` | Project ID that the request names, such as `my-project`. |
-| `application.gcp.project_number` | Project number, such as `415104041262`, when the request names its project by number. A request sets either the project ID or the project number, not both. |
+| `application.gcp.project_number` | Project number, such as `415104041262`, when the request names its project by number. |
 | `application.gcp.location` | Zone, region, multi-region, or `global` scope that the request names, exactly as written. For example, `us-central1-a`, `us-central1`, or `global`. A zone is not converted to its region. |
+| `application.gcp.organization_id` | Numeric ID of the organization that contains the project, such as `1234567890`, without the `organizations/` prefix. Requires 0.4.0 or later. |
+| `application.gcp.folder_ids` | Numeric IDs of the folders that contain the project, from the top-level folder to the project's parent, without the `folders/` prefix. Requires 0.4.0 or later. |
+| `application.gcp.folder_names` | Display names of the same folders, in the same order as `folder_ids`. A folder without a name contributes an empty string. Requires 0.4.0 or later. |
 
 For example, this workload filter selects Google Cloud requests for one project:
 
@@ -63,6 +93,14 @@ application.name == "GCP" and application.gcp.project_id == "my-project"
 
 These fields describe the resource that a request targets. They do not identify the caller. A field is absent when the request does not name that value or does not match a known operation.
 
+Starting in `cws-proxy` 0.4.0, the organization and folder fields come from a GCP [tenant structure](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/#create-a-tenant-structure) in your account. When a request names a project that a structure contains, by ID or by number, the proxy reports both `project_id` and `project_number`, together with the project's organization and folders. The structure does not need a package path. The organization and folder fields are absent for standalone projects and for projects that no structure contains. A request for an unknown project reports only the project ID or project number that the request names.
+
+For example, this workload filter selects GCP requests for any project in one organization:
+
+```txt
+application.name == "GCP" and application.gcp.organization_id == "1234567890"
+```
+
 The proxy also applies these rules to Google Cloud requests:
 
 - **Batch requests**: The proxy evaluates each part of a `multipart/mixed` batch request as its own request, with its own project and location. If one part is blocked, the proxy blocks the whole batch. The proxy also blocks a batch that is malformed or larger than 10 MiB, regardless of the deployment's **Default mode**.
@@ -70,7 +108,25 @@ The proxy also applies these rules to Google Cloud requests:
 
 Upgrade proxies first
 
-Upgrade every proxy that uses a deployment to 0.2.0 or later before you use `application.gcp` fields in that deployment's workload or policy filters. Earlier versions cannot load a deployment configuration whose filters use these fields.
+Upgrade every proxy that uses a deployment to 0.2.0 or later before you use `application.gcp` fields in that deployment's workload or policy filters. The `organization_id`, `folder_ids`, and `folder_names` fields require 0.4.0 or later. Earlier versions cannot load a deployment configuration whose filters use fields they do not support.
+
+### Nebius
+
+Nebius support requires `cws-proxy` 0.4.0 or later.
+
+Nebius APIs use native gRPC. The proxy classifies each gRPC call by service and operation. When the operation defines a request message schema, the proxy decodes the request message into `input.http.request.body` for Rego policies. The proxy forwards the original request unchanged.
+
+The proxy applies these rules to Nebius gRPC requests:
+
+- **Denied requests**: When CWS blocks a gRPC request, the client receives gRPC status `7` ( `PERMISSION_DENIED`).
+- **Inspection failures**: When an operation defines a request message schema and the proxy cannot decode the request message, the proxy blocks the request with gRPC status `13` ( `INTERNAL`), regardless of the deployment's **Default mode**. For example, the message is incomplete, malformed, uses an unsupported compression, or contains fields that the schema does not define. The proxy inspects request messages up to 10 MiB.
+- **Transport**: Send gRPC requests over HTTP/2. The proxy rejects a request for an operation with a request message schema that uses gRPC-Web or HTTP/1.1, with HTTP status `415`.
+
+For example, this workload filter selects Nebius requests:
+
+```txt
+application.name == "Nebius"
+```
 
 ## Limits
 
@@ -152,7 +208,7 @@ Clients must use the proxy and trust its CA certificate. Keep the matching priva
 
 Clients on other hosts or in separate containers need a reachable proxy address. A loopback address such as `127.0.0.1` only reaches processes in the same network namespace.
 
-Domain ACLs control destination access separately from request policies. An allowed destination does not bypass policy checks.
+Domain ACLs control destination access separately from request policies. An allowed destination does not bypass policy checks. Starting in `cws-proxy` 0.4.0, the most specific matching domain ACL entry applies. Refer to [Create a domain ACL](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/#create-a-domain-acl).
 
 ### Forwarded request headers
 
@@ -194,5 +250,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#page","headline":"Platform","description":"Review Cloud Workload Security Beta availability, supported cloud providers, resource limits, proxy deployment options, and traffic and certificate requirements.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#page","headline":"Platform","description":"Review Cloud Workload Security Beta availability, supported cloud providers, resource limits, proxy deployment options, and traffic and certificate requirements.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488","dateModified":"2026-12-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

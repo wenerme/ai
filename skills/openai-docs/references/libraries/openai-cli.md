@@ -438,6 +438,8 @@ Create an MP3 locally with the speech API:
 
 Command:
 
+Legacy command
+
 ```bash
 openai audio:speech create \
   --model gpt-4o-mini-tts \
@@ -460,6 +462,8 @@ afplay speech.mp3
 ```
 
 Use `--instructions` to shape delivery and `--input` for the words that should be spoken. Instructions work well for cues such as pace, energy, warmth, formality, emphasis, or audience:
+
+Legacy command
 
 ```bash
 openai audio:speech create \
@@ -510,6 +514,8 @@ For word-level timing, request the verbose transcription shape:
 
 Command:
 
+Legacy command
+
 ```bash
 openai audio:transcriptions create \
   --model whisper-1 \
@@ -539,6 +545,8 @@ Output:
 For speaker-labeled output, use the diarization model and request `diarized_json`:
 
 Command:
+
+Legacy command
 
 ```bash
 openai audio:transcriptions create \

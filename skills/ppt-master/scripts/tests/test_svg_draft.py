@@ -10,7 +10,7 @@ Examples:
     python3 -m unittest tests.test_svg_draft.DraftTests
 
 Dependencies:
-    Standard library and the local drafting helper.
+    Standard library and the local drafting helper. Boolean tests use skia-pathops.
 """
 
 import base64
@@ -92,6 +92,75 @@ class DraftTests(unittest.TestCase):
         self.assertEqual([dots.get("d").count(op) for op in "MCZ"], [2, 8, 2])
         self.assertIn("10 12 C", dots.get("d"))
 
+    def test_boolean_punch_and_preset_contour_use_local_paint(self) -> None:
+        cut = {"type": "circle", "cx": 65, "cy": 55, "r": 18}
+        card = {"type": "rect", "frame": [0, 0, 160, 110], "rx": 8}
+        badge = {"type": "preset", "preset": "hexagon", "frame": (0, 0, 160, 110)}
+        with self.d.group("panel", tx=10):
+            self.d.boolean("subtract", [card, cut], fill=("#0f766e", 0.35), fill_rule="nonzero",
+                           stroke="#123456", stroke_width=1.5, dash=[3, 2], elem_id="punched")
+            self.d.boolean("subtract", [badge, cut], fill="#112233")
+        xml = self.d.to_xml()
+        self.assertNotIn("style=", xml)
+        self.assertNotIn("rgba(", xml)
+        first, second = ET.fromstring(xml)[0][0]
+        self.assertEqual(first.get("id"), "punched")
+        self.assertEqual((first.get("fill"), first.get("fill-opacity")), ("#0F766E", "0.35"))
+        self.assertEqual((first.get("stroke-width"), first.get("stroke-dasharray")), ("1.5", "3 2"))
+        self.assertEqual(first.get("fill-rule"), "nonzero")
+        for path in (first, second):
+            self.assertTrue(path.tag.endswith("path"))
+            self.assertEqual(path.get("d").count("M"), 2)
+            self.assertEqual(path.get("d").count("Z"), 2)
+
+    def test_boolean_venn_lens_supports_gradient_and_alpha(self) -> None:
+        paint = self.d.linear_gradient("tint", [(0, "#0F766E"), (1, ("#CCFFEE", 0.5))])
+        circles = [{"type": "circle", "cx": x, "cy": 70, "r": 45} for x in (65, 120)]
+        self.d.boolean("intersect", circles, fill=paint, stroke=("#123456", 0.25), elem_id="lens")
+        defs, root = ET.fromstring(self.d.to_xml())
+        lens, = root
+        self.assertEqual(defs[0][1].get("stop-opacity"), "0.5")
+        self.assertEqual((lens.get("fill"), lens.get("stroke-opacity")), ("url(#tint)", "0.25"))
+        self.assertEqual((lens.get("id"), lens.get("d").count("M")), ("lens", 1))
+
+    def test_boolean_fragment_cycles_piece_paints_and_groups_only_named_results(self) -> None:
+        operands = [{"type": "rect", "frame": [x, 20, 80, 80]} for x in (0, 40)]
+        paints = [("#0F766E", 0.35), "#CCCCCC"]
+        self.d.boolean("fragment", operands, piece_fills=paints, elem_id="pieces")
+        self.d.boolean("partition", operands, piece_fills=paints)
+        group, a, b = ET.fromstring(self.d.to_xml())[0]
+        self.assertEqual(group.attrib, {"id": "pieces"})
+        self.assertEqual([path.get("fill") for path in group], ["#0F766E", "#CCCCCC", "#0F766E"])
+        self.assertEqual([path.get("fill-opacity") for path in group], ["0.35", None, "0.35"])
+        self.assertEqual([path.get("fill") for path in (a, b)], ["#0F766E", "#CCCCCC"])
+        self.assertTrue(all(path.get("id") is None for path in [*group, a, b]))
+        with self.assertRaisesRegex(ValueError, "piece_fills"):
+            self.d.boolean("fragment", operands, piece_fills=[])
+        before = self.d.to_xml()
+        with self.assertRaises(ValueError):
+            self.d.boolean("fragment", operands, piece_fills=["#123456", "invalid"], elem_id="invalid")
+        self.assertEqual(self.d.to_xml(), before)
+
+    def test_boolean_alias_and_closed_operand_forms(self) -> None:
+        operands = [{"type": "path", "d": "M0 0H100V80H0Z"},
+                    {"type": "polygon", "points": self.d.cut_rect_pts(60, 20, 60, 40, 5)},
+                    {"type": "ellipse", "cx": 40, "cy": 30, "rx": 10, "ry": 5}]
+        for op in ("union", "combine", "xor"):
+            self.d.boolean(op, operands, fill="#124578")
+        union, combine, xor = ET.fromstring(self.d.to_xml())[0]
+        self.assertEqual(combine.get("d"), xor.get("d"))
+        self.assertNotEqual(union.get("d"), xor.get("d"))
+
+    def test_pathops_is_required_only_for_boolean(self) -> None:
+        operands = [{"type": "circle", "cx": x, "cy": 70, "r": 45} for x in (65, 120)]
+        with patch.dict(sys.modules, {"pathops": None}):
+            with self.assertRaisesRegex(RuntimeError, "skia-pathops"):
+                self.d.boolean("union", operands, fill="#123456")
+        with patch.dict(sys.modules, {"svg_to_pptx.shape_boolean": None, "pathops": None}):
+            self.d.rect(0, 0, 40, 20, fill="#112233")
+            self.assertEqual(len(ET.fromstring(self.d.to_xml())[0]), 1)
+            self.assertIn("piece_fills", draft.describe()["primitives"]["boolean"])
+
     def test_drafting_marks(self) -> None:
         self.d.band((0, 0), (3, 4), 10)
         self.d.arrow([(0, 0), (40, 0), (40, 30)], both=True, elem_id="measure")
@@ -170,16 +239,90 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(len(ET.fromstring(self.d.to_xml())[0]), 0)
 
     def test_describe_cli(self) -> None:
-        result = subprocess.run([sys.executable, str(SCRIPTS_DIR / "svg_draft.py"), "describe"],
+        result = subprocess.run([sys.executable, "-S", str(SCRIPTS_DIR / "svg_draft.py"), "describe"],
                                 check=True, capture_output=True, encoding="utf-8")
         description = json.loads(result.stdout)
         self.assertIn("root_id", description["Draft"])
         self.assertIn("top_fill", description["primitives"]["iso_slab"])
+        self.assertIn("operands", description["primitives"]["boolean"])
+        self.assertIn("rect/circle/ellipse/polygon/path/preset/text", description["boolean"])
         self.assertIn("svg_components.py expand", description["handoff"]["command"])
         self.assertEqual(description["handoff"]["preview"],
                          "svg_draft.py preview <fragment.svg> -o <out.png> [--bg #HEX]")
+        self.assertIn("sketch_rect", description["primitives"])
+        self.assertIn("sketch_oval", description["primitives"])
+        self.assertIn("sketch_arrow", description["primitives"])
+        self.assertIn("hachure", description["sketch"])
+        self.assertIn("preset", description["primitives"])
+        self.assertIn("text_rect", description["preset"])
         component = description["handoff"]["svg_components.json"]["components"]["part"]
         self.assertEqual(component["file"], "fragments/part.svg")
+
+    def test_preset_primitive_returns_text_rect_and_expands_to_native_prst(self) -> None:
+        from svg_to_pptx.drawingml.converter import convert_svg_to_slide_shapes
+
+        with tempfile.TemporaryDirectory() as td:
+            proj = Path(td)
+            (proj / "fragments").mkdir()
+            (proj / "svg_output").mkdir()
+            d = draft.Draft("rail", 480, 120)
+            tr1 = d.preset("homePlate", 10, 20, 200, 80, fill="#2A5C45", stroke="#1E3A2F", stroke_width=1.5)
+            tr2 = d.preset("chevron", 220, 20, 220, 80, adjustments={"adj": "25%"}, fill=("#C87A35", 0.9))
+            self.assertEqual(tr1, (10.0, 20.0, 180.0, 80.0))
+            self.assertEqual(tr2, (240.0, 20.0, 180.0, 80.0))
+            d.save(proj / "fragments" / "rail.svg")
+            (proj / "svg_components.json").write_text(
+                json.dumps({"components": {"rail": {"file": "fragments/rail.svg"}}}),
+                encoding="utf-8",
+            )
+            slide = proj / "svg_output" / "01_slide.svg"
+            slide.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">'
+                '<rect width="1280" height="720" fill="#F7F5EE"/>'
+                '<g id="slot" data-pptx-bounds="120 200 480 120" data-pptx-component="rail" '
+                'data-pptx-component-x="120" data-pptx-component-y="200"/></svg>',
+                encoding="utf-8",
+            )
+            import svg_components
+            self.assertEqual(svg_components.main(["expand", str(proj)]), 0)
+            slide_xml = convert_svg_to_slide_shapes(slide, resource_root=proj)[0]
+            self.assertIn('prst="homePlate"', slide_xml)
+            self.assertIn('prst="chevron"', slide_xml)
+            self.assertIn('fmla="val 25000"', slide_xml)
+        with self.assertRaises(ValueError):
+            draft.Draft("bad", 100, 100).preset("chevron", 0, 0, -10, 40)
+
+    def test_sketch_primitives_are_deterministic_and_clean_svg(self) -> None:
+        def build() -> str:
+            d = draft.Draft("whiteboard", 320, 220)
+            d.sketch_rect(20, 20, 120, 70, rx=8, fill=("#FEF3C7", 0.9), hachure=("#F59E0B", 0.45),
+                          stroke="#1E293B", seed=7, elem_id="card")
+            d.sketch_oval(230, 60, 42, 30, fill="#E0F2FE", hachure="#0284C7", cross_hatch=True,
+                          stroke="#0F172A", seed=9, elem_id="badge")
+            d.sketch_poly([(30, 140), (110, 130), (95, 195), (25, 185)], hachure="#10B981",
+                          stroke="#064E3B", seed=11)
+            d.sketch_line([(140, 55), (185, 55)], stroke="#334155", seed=13)
+            d.sketch_arrow([(120, 160), (220, 160), (220, 100)], both=True, stroke="#DC2626", seed=15)
+            return d.to_xml()
+
+        first, second = build(), build()
+        self.assertEqual(first, second)
+        self.assertNotIn("style=", first)
+        self.assertNotIn("rgba(", first)
+        root = ET.fromstring(first)[0]
+        card = root.find("{http://www.w3.org/2000/svg}g[@id='card']")
+        self.assertIsNotNone(card)
+        # Solid fill polygon + single compound hachure path + single compound stroke path
+        self.assertEqual(len(card), 3)
+        badge = root.find("{http://www.w3.org/2000/svg}g[@id='badge']")
+        self.assertIsNotNone(badge)
+        self.assertEqual(len(badge), 3)
+        with self.assertRaises(ValueError):
+            draft.Draft("bad", 100, 100).sketch_rect(0, 0, -5, 10)
+        with self.assertRaises(ValueError):
+            draft.Draft("bad", 100, 100).sketch_oval(0, 0, 0)
+        with self.assertRaises(ValueError):
+            draft.Draft("bad", 100, 100).sketch_arrow([(0, 0)])
 
 
 class PreviewTests(unittest.TestCase):

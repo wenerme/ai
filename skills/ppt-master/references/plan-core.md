@@ -59,7 +59,7 @@ With notes disabled, all required meaning stays on the slide or confirmed presen
 
 ## 5. Resources
 
-During roster planning, identify pages needing prepared images, decorative lettering or illustrated icons and flag native illustrations worth drafting upfront (§5.1). Leave each page's carrier mix, shapes, presets, Boolean operations, coordinates and construction to Executor.
+During roster planning, identify pages needing prepared images, decorative lettering or illustrated icons. Flag native illustrations worth drafting upfront (§5.1). When contours clarify hierarchy, direction, grouping or identity, describe the visual intent in §III `Theme` or Quick context (e.g. interlocking directional stages, tiers narrowing toward the top, or a recurring edge treatment across related photos). Suggest page opportunities in §IX `Composition` as References. Leave preset names, geometry and carrier choices to Executor.
 
 | Communication job | Prepared resource or information model |
 |---|---|
@@ -91,11 +91,13 @@ Sources: `none` (no meaningful image job), `provided` (user/extracted authoritat
   | World, city or regional basemap with exact image-space overlay coordinates | `geo_map.py` (unlabeled PNG/SVG with coastlines, city roads and water, or highlighted regions + `--coords-out` JSON for Executor's native SVG pins, arcs and labels) | Placed `script` row (`Status: Rendered`) + coords JSON under `analysis/` |
   | Non-chart deterministic visual plate (QR/barcode plate, procedural/geometric reference visual) | Saved reproducible generator in `project/scripts/` emitting one asset into `project/images/` | Placed `script` row (`Status: Rendered`; never a whole slide, value-driven Chart, Table, or multi-photo composite) |
   | Intricate procedural native vector illustrations (isometric stacks, engineering cutaways, architectural cross-sections, multi-part schematics) | `svg_draft.py` via `project/scripts/<name>.py` → `project/fragments/<name>.svg` upfront or on demand | `svg_components.json` `"file"` + optional `svg_draft.py preview` |
+  | Shared or cut contours, e.g. notched cards, Venn overlap lenses, punched cutaways, merged silhouettes, segmented rings | Boolean geometry | Optional composition cue only |
+  | Familiar contours, e.g. cut corners on related photos, interlocking stages or tapered tiers | Native Office presets | Optional visual cue (§5) |
   | Transparent ornaments, illustrated icons, or exact-string decorative lettering | `Illustration Sheet` (`ai`) + `slice_images.py` | Placed `slice` rows (`images/`, never `icons/`) |
   | Foreground subject crossing native content or layered base + subject | Clean full-canvas base + registered `no-crop` RGBA layers | Matching-frame base + RGBA rows |
   | Real or AI animated loop | Supplied or supported-backend `.gif` (`no-crop`) | Placed `.gif` row |
 
-  Purely native treatments — non-rectangular `<clipPath>` / preset / Boolean image shaping (`M1`), directional scrims/fades (`M2`), print framing and contour echoes (`M3`), image-as-canvas annotations/detail lenses (`P2`), foreground cutouts, 54 preset patterns, 187 Office presets, and 6 Booleans — require no prepared file and remain first-class Executor tools; use `--crop-aspect` only where a fixed rectangular banner or strip needs pre-cropped focus, never as a default substitute for native shaping or tonal craft.
+  The 187 Office presets, six Boolean operations, shaped image clips (`M1`), scrims/fades (`M2`), print framing and contour echoes (`M3`), image annotations/detail lenses (`P2`), foreground cutouts and 54 preset patterns require no prepared file. Use `--crop-aspect` only for fixed rectangular banners or strips needing pre-cropped focus.
 - **Illustration families, illustrated icons & decorative lettering**: batch compatible transparent AI illustrations, illustrated-icon cues, or exact-string decorative lettering through Illustration Sheets ([`image-generator.md`](./image-generator.md) §4.3) when AI is permitted and they win over plain text/icons. Selecting zero is always valid; never trim titles to feel wordmark-like; keep a separate native title whenever searchable/outline text is needed; chrome and body stay native.
 
 ### 5.2 Chart and Table References
@@ -140,4 +142,6 @@ Precedence: user/brand → active template → project-specific proposal (60-30-
 
 ### 6.3 Icons
 
-Single-select base identity (**A** Emoji · **B** Built-in generic SVG library · **C** Custom/template/imported SVG icons · **D** None), not a material whitelist. Library rules, `icon_sync.py`, drawable-object search, and the `simple-icons` brand-mark exception live in [`../templates/icons/README.md`](../templates/icons/README.md). One primary stylistic library per pool (`stroke_width` ∈ `{1.5, 2, 3}` for `tabler-outline`); search concepts with `icon_sync.py search <term> --library <lib>` before syncing a curated pool (unassigned to pages). When an SVG icon library is active, do not substitute emoji for semantic icons (preserve literal source text). AI illustrated icons are §VIII image slices (`images/`), never `icons/`.
+Single-select base identity (**A** Emoji · **B** Built-in generic SVG library · **C** Custom/template/imported SVG icons · **D** None), not a material whitelist. One primary stylistic library per pool (`stroke_width` ∈ `{1.5, 2, 3}` for `tabler-outline`). When an SVG icon library is active, do not substitute emoji for semantic icons (preserve literal source text). AI illustrated icons are §VIII image slices (`images/`), never `icons/`.
+
+For multiple concepts run `icon_sync.py search-batch` once per library before syncing a curated pool unassigned to pages. See [`../templates/icons/README.md`](../templates/icons/README.md) for drawable-object search and the `simple-icons` brand exception.

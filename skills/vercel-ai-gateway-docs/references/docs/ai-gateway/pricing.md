@@ -61,7 +61,7 @@ BYOK is available on the paid tier. When a request with your credentials fails, 
 
 API credits claimed through eligible [ChatGPT subscriptions](https://vercel.com/i/chatgpt-api-credits-ai-gateway) or [Claude subscriptions](https://vercel.com/i/claude-api-credits-ai-gateway) stay in the linked provider organization. Use that organization's key with BYOK for eligible provider-billed requests. These grants don't top up your AI Gateway Credits balance or replace the purchased-credit requirement for BYOK.
 
-Exhausting a grant doesn't necessarily stop requests. A provider's purchased balance or automatic recharge can fund further usage, and AI Gateway can charge its own balance after a fallback to Vercel's provider keys. [AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) exclude BYOK spend, so configure provider-side spending controls as well. The [BYOK without fallback](#byok-without-fallback) fee is the exception.
+Exhausting a grant doesn't necessarily stop requests. A provider's purchased balance or automatic recharge can fund further usage, and AI Gateway can charge its own balance after a fallback to Vercel's provider keys. [AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets#budgets-and-credits) exclude BYOK spend. The [BYOK without fallback](#byok-without-fallback) fee always counts. Configure spending controls with your provider as well.
 
 ## Add-on surcharges
 

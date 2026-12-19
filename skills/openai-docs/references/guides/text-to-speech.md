@@ -10,7 +10,7 @@ The `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` models are deprecated and will
   shutdown. See the [deprecation
   notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
 
-The Audio API provides a [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint based on our [GPT-4o mini TTS (text-to-speech) model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts). Available voices depend on the model; see [Voice options](#voice-options). You can use the endpoint to:
+For new integrations, use the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). For existing integrations, the Audio API [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint supports [GPT-4o mini TTS](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts), `tts-1`, and `tts-1-hd`. [Available voices](#voice-options) depend on the model. You can use the endpoint to:
 
 - Narrate a written blog post
 - Produce spoken audio in multiple languages
@@ -32,7 +32,7 @@ The `speech` endpoint takes three key inputs:
 
 Here's an example request:
 
-Generate spoken audio from input text
+Legacy example—Generate spoken audio from input text
 
 ```typescript
 import fs from "fs";
@@ -241,7 +241,7 @@ If you forward `response.body` to another client, you don't need `ffplay`.
 
 
 
-Stream spoken audio from input text directly to your speakers
+Legacy example—Stream spoken audio from input text directly to your speakers
 
 ```typescript
 import OpenAI from "openai";
