@@ -1154,10 +1154,10 @@
   "openai-docs/guides/predicted-outputs.md": {
     "url": "https://developers.openai.com/api/docs/guides/predicted-outputs.md",
     "skill": "openai-docs",
-    "etag": "W/\"25eea143e93a1bf8c3a4873f0e76191c\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:49 GMT",
-    "size": 18753,
-    "updatedAt": "2026-12-19T05:01:49.858Z"
+    "etag": "W/\"f5a47f4748af5be1ebbf76ecf7ff95a1\"",
+    "lastModified": "Sat, 19 Dec 2026 12:37:14 GMT",
+    "size": 18783,
+    "updatedAt": "2026-12-19T15:36:05.591Z"
   },
   "openai-docs/guides/private-link.md": {
     "url": "https://developers.openai.com/api/docs/guides/private-link.md",
@@ -1346,10 +1346,10 @@
   "openai-docs/guides/reasoning.md": {
     "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
     "skill": "openai-docs",
-    "etag": "W/\"53b7a392ad0b204801502bc8b751e383\"",
-    "lastModified": "Sat, 19 Dec 2026 05:00:56 GMT",
-    "size": 76647,
-    "updatedAt": "2026-12-19T05:01:55.891Z"
+    "etag": "W/\"99b6d1184cba23d8abaa6c94466cd17a\"",
+    "lastModified": "Sat, 19 Dec 2026 12:13:49 GMT",
+    "size": 77233,
+    "updatedAt": "2026-12-19T15:36:10.972Z"
   },
   "openai-docs/guides/red-teaming.md": {
     "url": "https://developers.openai.com/api/docs/guides/red-teaming.md",
@@ -1450,10 +1450,10 @@
   "openai-docs/guides/speech-to-text.md": {
     "url": "https://developers.openai.com/api/docs/guides/speech-to-text.md",
     "skill": "openai-docs",
-    "etag": "W/\"4dac2c1b9dcae858567162fb66378247\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:59 GMT",
-    "size": 51257,
-    "updatedAt": "2026-12-19T05:01:59.067Z"
+    "etag": "W/\"aaa29cbf2eadf7a7cd88fbc0332242ac\"",
+    "lastModified": "Sat, 19 Dec 2026 12:28:29 GMT",
+    "size": 51292,
+    "updatedAt": "2026-12-19T15:36:13.876Z"
   },
   "openai-docs/guides/spend-limits.md": {
     "url": "https://developers.openai.com/api/docs/guides/spend-limits.md",
@@ -1482,10 +1482,10 @@
   "openai-docs/guides/structured-outputs.md": {
     "url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
     "skill": "openai-docs",
-    "etag": "W/\"623f5ec8a85979efa15d716acf4e47e3\"",
-    "lastModified": "Sat, 19 Dec 2026 05:02:00 GMT",
-    "size": 156137,
-    "updatedAt": "2026-12-19T05:02:00.194Z"
+    "etag": "W/\"c08d7b0f15542f1c8934a02ebfb82720\"",
+    "lastModified": "Sat, 19 Dec 2026 12:18:49 GMT",
+    "size": 156324,
+    "updatedAt": "2026-12-19T15:36:14.804Z"
   },
   "openai-docs/guides/supervised-fine-tuning.md": {
     "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md",
@@ -1546,10 +1546,10 @@
   "openai-docs/guides/text-to-speech.md": {
     "url": "https://developers.openai.com/api/docs/guides/text-to-speech.md",
     "skill": "openai-docs",
-    "etag": "W/\"4a11eb37553e9f1765b515adf401b12f\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:12 GMT",
-    "size": 15313,
-    "updatedAt": "2026-12-19T05:02:01.969Z"
+    "etag": "W/\"3762b696887da3b92203c53100d7c7df\"",
+    "lastModified": "Sat, 19 Dec 2026 12:24:56 GMT",
+    "size": 15443,
+    "updatedAt": "2026-12-19T15:36:16.563Z"
   },
   "openai-docs/guides/text.md": {
     "url": "https://developers.openai.com/api/docs/guides/text.md",
@@ -1906,10 +1906,10 @@
   "openai-docs/libraries/openai-cli.md": {
     "url": "https://developers.openai.com/api/docs/libraries/openai-cli.md",
     "skill": "openai-docs",
-    "etag": "W/\"6e10046b52b6a078bb119dbb44f8250b\"",
-    "lastModified": "Wed, 16 Dec 2026 02:13:35 GMT",
-    "size": 18461,
-    "updatedAt": "2026-12-16T04:54:43.552Z"
+    "etag": "W/\"486c59e440d1e2986706e9e81e8f613c\"",
+    "lastModified": "Sat, 19 Dec 2026 12:37:18 GMT",
+    "size": 18525,
+    "updatedAt": "2026-12-19T15:36:26.776Z"
   },
   "openai-docs/mcp.md": {
     "url": "https://developers.openai.com/api/docs/mcp.md",

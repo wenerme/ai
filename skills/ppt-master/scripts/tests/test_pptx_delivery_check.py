@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -204,6 +205,23 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(compact["checks"]["pdf"]["status"], "skipped")
         self.assertEqual(compact["checks"]["charts"]["status"], "passed")
         self.assertEqual(self.deck.read_bytes(), original)
+
+    def test_read_only_deck_directory_uses_system_temp(self) -> None:
+        # Deny extraction beside the deck even when tests run as root.
+        mkdir = os.mkdir
+        folder = self.deck.parent.resolve()
+
+        def read_only_parent(path, *args, **kwargs):
+            if Path(path).resolve().is_relative_to(folder):
+                raise PermissionError("Read-only delivery directory")
+            return mkdir(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as scratch, patch.object(tempfile, "tempdir", scratch):
+            with patch("os.mkdir", side_effect=read_only_parent):
+                result = self._cli("--json")
+            self.assertEqual(result["status"], "passed")
+            self.assertEqual(list(Path(scratch).iterdir()), [])
+        self.assertEqual(list(self.deck.parent.iterdir()), [self.deck])
 
     def test_crc_and_invalid_zip(self) -> None:
         self.deck.write_bytes(self.deck.read_bytes().replace(b"Revenue", b"RevenUe", 1))
@@ -418,7 +436,10 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(report["checks"]["pdf"]["status"], "skipped")
         self.assertEqual(report["issues"][0]["code"], "pdf_unavailable")
 
-    def _render(self, text: str, *, x: int = 10, pages: int = 1, replace: bool = False) -> None:
+    def _render(
+        self, text: str, *fragments: tuple[int, int, str, str],
+        x: int = 10, pages: int = 1, replace: bool = False,
+    ) -> list[tuple]:
         try:
             import pymupdf
         except ImportError:
@@ -429,6 +450,8 @@ class DeliveryTests(unittest.TestCase):
         with pymupdf.open() as doc:
             page = doc.new_page(width=200, height=120)
             page.insert_text((x, 35), text)
+            for left, baseline, fragment, font in fragments:
+                page.insert_text((left, baseline), fragment, fontname=font)
             if replace:
                 # Map X to U+FFFD independently of fonts installed on the host.
                 font = page.get_fonts()[0][0]
@@ -440,12 +463,76 @@ class DeliveryTests(unittest.TestCase):
             for _ in range(pages - 1):
                 doc.new_page()
             doc.save(str(self.pdf))
+            return doc[0].get_text("words")
 
     def test_pdf_normalization_and_tolerance(self) -> None:
         self._change(_SLIDE, "Revenue", "\uff32e ve nue \u2192")
         self._render("Revenue", x=-2)
         report = self._cli("--pdf", str(self.pdf), "--json")
         self.assertEqual(report["checks"]["pdf"]["status"], "passed")
+
+    def test_pdf_fallback_glyph_written_after_both_neighbors(self) -> None:
+        for glyph in ("④", "Σ"):
+            with self.subTest(glyph=glyph):
+                self._change(_SLIDE, "Revenue", f"A {glyph} 58 mm")
+                self._render("A", (37, 35, "58 mm", "helv"), (22, 35, glyph, "china-s"))
+                report = self._cli("--pdf", str(self.pdf), "--json")
+                self.assertEqual(report["checks"]["pdf"]["status"], "passed")
+
+    def test_pdf_missing_fallback_glyph(self) -> None:
+        for glyph in ("④", "Σ"):
+            with self.subTest(glyph=glyph):
+                label = f"A {glyph} 58 mm"
+                self._change(_SLIDE, "Revenue", label)
+                self._render("A", (37, 35, "58 mm", "helv"))
+                self._blocked(self._cli("--pdf", str(self.pdf), status=1), "pdf_missing_text", label)
+
+    def test_pdf_fallback_glyph_with_missing_character(self) -> None:
+        label = "A Σ 58 mm"
+        self._change(_SLIDE, "Revenue", label)
+        # Neither draw order spells "mm". Only a cross-line or cross-column join could.
+        glyph, value = (82, 35, "Σ", "china-s"), (97, 35, "58 m", "helv")
+        for x, y in ((70, 85), (10, 35), (180, 35)):
+            stray = (x, y, "m", "helv")
+            for fragments in ((value, glyph, stray), (glyph, stray, value)):
+                with self.subTest(fragments=fragments):
+                    self._render("A", *fragments, x=70)
+                    report = self._cli("--pdf", str(self.pdf), status=1)
+                    self._blocked(report, "pdf_missing_text", label)
+
+    def test_pdf_late_glyph_cannot_supply_the_next_label(self) -> None:
+        self._change(_SLIDE, "Revenue", "Σ 3.5min</a:t></a:r><a:r><a:t>Σ 14.6min")
+        # Write the glyph last so it cannot prefix the second value in output order.
+        self._render("3.5min", (25, 85, "14.6min", "helv"), (10, 35, "Σ", "china-s"), x=25)
+        report = self._cli("--pdf", str(self.pdf), "--json", status=1)
+        self.assertEqual(report["issues"][0]["code"], "pdf_missing_text")
+        self.assertEqual(report["issues"][0]["missing"], ["Σ 14.6min"])
+
+    def test_pdf_wrapped_run(self) -> None:
+        self._render("Reve\nnue")
+        report = self._cli("--pdf", str(self.pdf), "--json")
+        self.assertEqual(report["checks"]["pdf"]["status"], "passed")
+
+    def test_pdf_page_number_wrapped_across_blocks(self) -> None:
+        self._change(_SLIDE, "Revenue", "02\u3000/\u300011")
+        words = self._render("02 /", (10, 85, "11", "helv"))
+        self.assertNotEqual(words[0][5], words[-1][5])  # Distinct PDF text blocks.
+        report = self._cli("--pdf", str(self.pdf), "--json")
+        self.assertEqual(report["checks"]["pdf"]["status"], "passed")
+
+    def test_pdf_output_and_visual_order_on_one_page(self) -> None:
+        # Only output order joins the title. Only visual order restores the late glyph.
+        self._change(_SLIDE, "Revenue", "Annual report</a:t></a:r><a:r><a:t>Σ 3.5min")
+        self._render("Annual", (10, 85, "report", "helv"), (110, 35, "3.5min", "helv"),
+                     (95, 35, "Σ", "china-s"))
+        report = self._cli("--pdf", str(self.pdf), "--json")
+        self.assertEqual(report["checks"]["pdf"]["status"], "passed")
+
+    def test_pdf_reordered_text_does_not_count_a_run_twice(self) -> None:
+        run = "<a:r><a:t>Revenue</a:t></a:r>"
+        self._change(_SLIDE, run, run * 2)
+        self._render("Revenue")
+        self._blocked(self._cli("--pdf", str(self.pdf), status=1), "pdf_missing_text", "Revenue")
 
     def test_pdf_missing_and_overflowing_text(self) -> None:
         self._render("Different", x=196)

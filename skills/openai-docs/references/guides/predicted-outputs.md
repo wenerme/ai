@@ -38,7 +38,7 @@ Most of the file will be unchanged, except for the property declaration. If you 
 
 Below is an example of using the `prediction` parameter in our SDKs to predict that the final output of the model will be similar to our original code file, which we use as the prediction text.
 
-Refactor a JavaScript class with a Predicted Output
+Legacy example—Refactor a JavaScript class with a Predicted Output
 
 ```typescript
 import OpenAI from "openai";
@@ -328,7 +328,7 @@ Note that any rejected tokens are still billed like other completion tokens
 
 The latency gains of Predicted Outputs are even greater when you use streaming for API responses. Here is an example of the same code refactoring use case, but using streaming in the OpenAI SDKs instead.
 
-Predicted Outputs with streaming
+Legacy example—Predicted Outputs with streaming
 
 ```typescript
 import OpenAI from "openai";

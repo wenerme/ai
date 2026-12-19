@@ -101,17 +101,28 @@ To set up fast lookup with OpenSSH:
    sudo systemctl reload sshd
    ```
 
-1. Confirm that SSH is working:
+1. Verify fast lookup with a temporary SSH key:
 
-   1. Comment out your user's key in the `authorized_keys` file. To do this, start the line with `#`.
-   1. From your local machine, attempt to pull a repository or run:
+   1. Generate an SSH key pair and add the public key to your GitLab account for authentication.
+      Save the private key under a new filename, for example, `~/.ssh/gitlab_test`.
+      For instructions, see [SSH keys](../../user/ssh.md).
+   1. Skip this step on a Geo secondary site or if writes to `authorized_keys` are disabled.
+      Otherwise, wait for the temporary public key to appear in the `git` user's
+      `authorized_keys` file on the server.
+      Comment out the line for the temporary key by adding `#` at the start of the line.
+   1. From your local machine, connect with only the temporary key.
+      Use the path to your temporary private key and the hostname of your GitLab instance.
+      If OpenSSH uses a custom port, add `-p <port>` before the hostname.
 
       ```shell
-      ssh -T git@gitlab.example.com
+      ssh -T -F /dev/null -o IdentitiesOnly=yes -o IdentityFile=~/.ssh/gitlab_test git@gitlab.example.com
       ```
 
-      A successful pull or [welcome message](../../user/ssh.md#verify-your-ssh-connection)
-      means that GitLab found the key in the database because the key is not present in the file.
+      A welcome message with your username confirms that fast lookup works.
+   1. If you commented out the line for the temporary key, uncomment it.
+   1. Delete the temporary key from your GitLab account.
+      If the key was in the `authorized_keys` file, wait for GitLab to remove it from the file.
+   1. Delete the temporary key pair from your local machine.
 
 If there are lookup failures, the `authorized_keys` file is still scanned.
 Git SSH performance might still be slow for many users, as long as the large file exists.
@@ -126,12 +137,19 @@ To resolve this, you can disable writes to the `authorized_keys` file:
    1. Expand **Performance optimization**.
    1. Clear the **Use `authorized_keys` file to authenticate SSH keys** checkbox.
    1. Select **Save changes**.
+   1. Wait for the application settings cache to expire (60 seconds by default).
 
-1. Verify the change:
+1. Verify that GitLab no longer writes to the `authorized_keys` file:
 
-   1. Remove your SSH key in the UI.
-   1. Add a new key.
-   1. Try to pull a repository.
+   1. Generate a new temporary SSH key pair and add the public key to your GitLab account
+      for authentication.
+      Save the private key as `~/.ssh/gitlab_test`.
+   1. On the server, confirm that the new public key is absent from the `git` user's
+      `authorized_keys` file.
+   1. Run the previous `ssh` command with the new private key.
+      Confirm that the welcome message includes your username.
+   1. Delete the temporary key from your GitLab account.
+      Delete the temporary key pair from your local machine.
 
 1. Back up and delete your `authorized_keys` file.
    The current users' keys are already present in the database, so there is no need for migration

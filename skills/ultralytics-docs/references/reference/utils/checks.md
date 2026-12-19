@@ -74,6 +74,10 @@ keywords: Ultralytics, YOLO, utility functions, version checks, requirements, im
 
 <hr>
 
+## ::: ultralytics.utils.checks.check_coreai_requirements
+
+<hr>
+
 ## ::: ultralytics.utils.checks.check_tensorrt
 
 <hr>

@@ -187,11 +187,13 @@ curl https://api.openai.com/v1/responses \
 
 The `reasoning.effort` parameter guides the model on how much to think when performing a task.
 
-Supported values are model-dependent and can include `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Lower effort favors speed and lower token usage, while at higher effort the model thinks more completely to provide higher quality responses. The models also reason adaptively across reasoning efforts, using fewer tokens for simpler tasks and thinking harder for complex tasks.
+Supported values depend on the model and API and can include `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Lower effort favors speed and lower token usage, while at higher effort the model thinks more completely to provide higher quality responses. The models also reason adaptively across reasoning efforts, using fewer tokens for simpler tasks and thinking harder for complex tasks.
 
-[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) supports `low`, `medium`,
-  `high`, `xhigh`, and `max`. Set `reasoning.effort` in the Responses API or
-  `reasoning_effort` in Chat Completions.
+For a text request without tools using [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
+  set `reasoning_effort` in Chat Completions to `low`, `medium`, `high`, or `xhigh`.
+  If Chat Completions rejects `max` with HTTP 400 (`unsupported_value`), try `xhigh`.
+  The Responses API accepts those four values and `max` for `reasoning.effort`.
+  When you omit effort in either API, the model defaults to `medium`.
 
 [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) does not support `none` reasoning
 effort. Setting `reasoning.effort` (Responses) or `reasoning_effort` (Chat
@@ -203,6 +205,12 @@ does not support `none` or `minimal` and defaults to `medium`.
 Use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) for function
 calling. Chat Completions does not support function calling with GPT-6 Astra or
 GPT-6.1 Sol.
+
+For a text request without tools using `gpt-5.4`, both APIs reject `minimal`.
+Choose `low` to keep reasoning enabled. If you also set `temperature` to
+`0.5` and `top_p` to `0.8`, remove both sampling fields. Keeping either can
+cause another HTTP 400 error. In the Responses API, setting `top_p` to
+`1` can fail even when the same request succeeds without it.
 
 Defaults are also model-dependent rather than universal. `gpt-5.5` defaults to `medium` reasoning effort. This is the best starting point for `gpt-5.5`’s full balance of quality, reliability and performance.
 

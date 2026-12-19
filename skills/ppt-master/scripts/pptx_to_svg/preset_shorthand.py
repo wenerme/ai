@@ -2,7 +2,7 @@
 """
 PPT Master - Declarative Preset Shorthand Expander
 
-Expand concise inline SVG preset shorthands (``<rect data-pptx-preset="..."/>``
+Expand concise inline SVG preset shorthands (``<rect>``, framed ``<g>``,
 and ``<clipPath id="..." data-pptx-preset="..." data-pptx-frame="..."/>``) into
 canonical authored preset ``<g data-pptx-authoring="preset">`` and
 ``<clipPath><path .../></clipPath>`` fragments without altering untouched markup
@@ -40,6 +40,8 @@ from .preset_authoring import (
     _ID_RE,
     _STYLE_ATTRS,
     _TEMPLATE_ATOM_ATTRS,
+    authored_preset_layout,
+    normalize_preset_adjustments,
     render_preset_clip_path_fragment,
     render_preset_shape_fragment,
     validate_authored_preset_tree,
@@ -94,14 +96,45 @@ _CLIP_ALLOWED_ATTRS = frozenset({
 
 @dataclass(frozen=True)
 class ExpandStats:
-    """Counts of expanded preset shorthands within one SVG document."""
+    """Counts and evaluated text-box metadata of expanded preset shorthands."""
 
     shapes: int = 0
     clips: int = 0
+    items: tuple[dict[str, object], ...] = ()
 
     @property
     def total(self) -> int:
         return self.shapes + self.clips
+
+
+def _expanded_item_meta(
+    kind: str,
+    element_id: str,
+    preset: str,
+    frame: tuple[float, float, float, float],
+    *,
+    object_kind: str = "shape",
+    adjustments: dict[str, str] | None = None,
+    rotate: float | None = None,
+) -> dict[str, object]:
+    """Return compact placement and evaluated text-rectangle metadata for one shorthand."""
+    item: dict[str, object] = {
+        "id": element_id,
+        "preset": preset,
+        "kind": kind,
+        "frame": [round(float(v), 2) for v in frame],
+    }
+    if object_kind == "connector":
+        item["text_rect_px"] = None
+    elif kind == "shape":
+        layout = authored_preset_layout(
+            preset, frame, adjustments=normalize_preset_adjustments(adjustments or {}), rotate=rotate,
+        )
+        item["text_rect_px"] = list(layout.text_rect_px) if layout.text_rect_px else None
+        if layout.transform:
+            item["transform"] = layout.transform
+            item["text_corners_px"] = layout.text_corners_px or None
+    return item
 
 
 def _local_name(tag: str) -> str:
@@ -375,14 +408,16 @@ def _render_shorthand_element(
     *,
     used_ids: set[str],
     duplicate_ids: set[str],
-) -> tuple[str, str]:
-    """Validate one shorthand element and return ``(kind, canonical_fragment)``."""
+) -> tuple[str, str, dict[str, object]]:
+    """Validate one shorthand and return its kind, canonical fragment and placement metadata."""
     tag = _local_name(elem.tag)
-    if tag not in {"rect", "clipPath"}:
+    if tag not in {"rect", "g", "clipPath"}:
         raise ValueError(
-            f"{PRESET_SHORTHAND_ATTR} is supported only on <rect> (shapes/connectors) "
+            f"{PRESET_SHORTHAND_ATTR} is supported only on <rect>, framed <g> (shapes/connectors) "
             f"and <clipPath> (image clips), got <{tag}>"
         )
+    if tag == "g" and "data-pptx-frame" not in elem.attrib:
+        raise ValueError('Preset <g> requires data-pptx-frame="X Y W H". Use shape x/y/width/height only on <rect>.')
     if list(elem) or (elem.text or "").strip():
         raise ValueError(
             f"Preset shorthand <{tag}> must be empty (no children, comments, processing instructions or text)"
@@ -412,7 +447,7 @@ def _render_shorthand_element(
             element_id=raw_id,
             rotate=rotate,
         )
-        return "clip", fragment
+        return "clip", fragment, _expanded_item_meta("clip", raw_id, preset, frame)
 
     _check_unexpected_attrs(elem, _SHAPE_ALLOWED_ATTRS, is_clip=False)
     element_id = raw_id if raw_id else _allocate_id(preset, used_ids)
@@ -453,7 +488,16 @@ def _render_shorthand_element(
         filter_id=filter_id,
         rotate=rotate,
     )
-    return "shape", fragment
+    meta = _expanded_item_meta(
+        "shape",
+        element_id,
+        preset,
+        frame,
+        object_kind=object_kind,
+        adjustments=adjustments,
+        rotate=rotate,
+    )
+    return "shape", fragment, meta
 
 
 def _render_shorthands(
@@ -474,11 +518,12 @@ def _render_shorthands(
     parents = {child: parent for parent in root.iter() for child in parent}
     warnings: list[dict[str, str]] = []
     fragments: dict[ET.Element, str] = {}
+    items_meta: list[dict[str, object]] = []
     clips = 0
     for elem in elements:
         try:
             _check_reuse(elem, root, parents, targets)
-            kind, fragment = _render_shorthand_element(
+            kind, fragment, meta = _render_shorthand_element(
                 elem, used_ids=used_ids, duplicate_ids=duplicate_ids,
             )
             # A standalone preview fragment needs its own namespace binding.
@@ -486,6 +531,7 @@ def _render_shorthands(
             if spans is not None:
                 namespace = spans[elem].namespace
             fragments[elem] = _restore_metadata(fragment, elem, namespace)
+            items_meta.append(meta)
             if kind == "clip":
                 clips += 1
         except (ValueError, OverflowError) as exc:
@@ -496,7 +542,7 @@ def _render_shorthands(
                 "element_id": elem.get("id") or "",
                 "reason": str(exc),
             })
-    return fragments, ExpandStats(shapes=len(fragments) - clips, clips=clips), warnings
+    return fragments, ExpandStats(shapes=len(fragments) - clips, clips=clips, items=tuple(items_meta)), warnings
 
 
 def prepare_preview_presets(root: ET.Element) -> tuple[dict[ET.Element, ET.Element], list[dict[str, str]]]:

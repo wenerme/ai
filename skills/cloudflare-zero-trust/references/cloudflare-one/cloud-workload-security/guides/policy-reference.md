@@ -130,11 +130,13 @@ For this example, a policy can read `data.metadata.bucket_rules.require_private_
 
 ## Create a tenant structure
 
-Tenant structures describe an AWS or Cloudflare resource hierarchy. An optional **Package path** exposes the hierarchy to Rego, such as `data.tenant.aws.production`.
+Tenant structures describe an AWS, Cloudflare, or GCP resource hierarchy. An optional **Package path** exposes the hierarchy to Rego, such as `data.tenant.aws.production`.
+
+GCP tenant structures require `cws-proxy` 0.4.0 or later. The proxy uses every GCP structure in your account to populate the [GCP organization and folder fields](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#google-cloud), whether or not the structure has a package path.
 
 1. In the Cloudflare dashboard, go to **Cloud Workload Security** > **Policy reference** > **Tenant structures**. [Go to **Tenant structures** ↗](https://dash.cloudflare.com/?to=/:account/one/cloud-workload-security/tenant-structures)
-2. Select **Add tenant structure**. Enter a **Name** and select **AWS** or **Cloudflare** for **Application**.
-3. (Optional) Enter a **Package path** using `tenant.aws.<NAME>` or `tenant.cloudflare.<NAME>`, matching your selected application.
+2. Select **Add tenant structure**. Enter a **Name** and select **AWS**, **Cloudflare**, or **GCP** for **Application**.
+3. (Optional) Enter a **Package path** using `tenant.aws.<NAME>`, `tenant.cloudflare.<NAME>`, or `tenant.gcp.<NAME>`, matching your selected application.
 4. In **Nodes**, select **Import nodes** and choose a `.json` file. Review the imported nodes in **Table view** or **JSON view**.
 5. Select **Add tenant structure** to save the structure and nodes.
 
@@ -149,7 +151,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
      --import-path tenant.aws.production
    ```
 
-   - `--application`: **Application**. `aws` or `cloudflare`. You cannot change it after creation.
+   - `--application`: **Application**. `aws`, `cloudflare`, or `gcp`. You cannot change it after creation.
    - `--import-path`: (Optional) **Package path**, in the format `tenant.<APPLICATION>.<NAME>`.
 
    Note the `id` in the output.
@@ -203,13 +205,53 @@ This AWS example places an account under a root. Replace the example IDs with yo
 }
 ```
 
-AWS supports `root`, `ou`, and `account` nodes. Cloudflare supports `org`, `account`, and `zone` nodes. Native IDs must be unique, and each parent must exist in the structure.
+AWS supports `root`, `ou`, and `account` nodes. Cloudflare supports `org`, `account`, and `zone` nodes. Place each Cloudflare zone directly under its account. Starting in `cws-proxy` 0.4.0, the proxy uses a zone's account to populate [Cloudflare account and organization fields](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#cloudflare) for requests that name only the zone. GCP supports `organization`, `folder`, and `project` nodes. Native IDs must be unique, and each parent must exist in the structure.
+
+### GCP nodes
+
+GCP native IDs use GCP resource names:
+
+| Node kind | Native ID format | Parent |
+| --- | --- | --- |
+| `organization` | `organizations/<ORGANIZATION_ID>` | None. The organization is the root of the structure. |
+| `folder` | `folders/<FOLDER_ID>` | The organization or another folder. |
+| `project` | `projects/<PROJECT_NUMBER>` | The organization or a folder. Omit `parent` for a standalone project. |
+
+A project node can also include `gcp_project_id`, the project's ID, such as `my-project`. With it, a request that names the project by ID or by number resolves to the same node. Without it, the proxy matches the project only by number. Only project nodes can include `gcp_project_id`, and each project number and project ID can appear in only one tenant structure in your account.
+
+A structure contains either one organization with its folders and projects, or a single standalone project. A folder can have at most 10 ancestors, a project at most 11, and a folder at most 300 child folders.
+
+This GCP example places a project in a folder under an organization:
+
+*nodes.jsonjson*
+
+```json
+{
+	"organizations/1234567890": {
+		"node_kind": "organization",
+		"name": "Example organization"
+	},
+	"folders/111111111111": {
+		"node_kind": "folder",
+		"name": "Production",
+		"parent": "organizations/1234567890"
+	},
+	"projects/415104041262": {
+		"node_kind": "project",
+		"name": "Production project",
+		"gcp_project_id": "my-project",
+		"parent": "folders/111111111111"
+	}
+}
+```
+
+If a GCP structure breaks these rules, the proxy rejects the deployment configuration and keeps the configuration it already loaded. Refer to [Refresh fails and the proxy retains its previous configuration](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#refresh-fails-and-the-proxy-retains-its-previous-configuration).
 
 ### Edit nodes
 
 Open an existing tenant structure to add, edit, or delete nodes in **Table view**. Select **Save** to apply the changes. **JSON view** is read-only.
 
-Policies read mounted nodes by native ID. For example, `data.tenant.aws.production.nodes["123456789012"]` returns the example account node.
+Policies read mounted nodes by native ID. For example, `data.tenant.aws.production.nodes["123456789012"]` returns the example account node. For a GCP structure with the package path `tenant.gcp.production`, `data.tenant.gcp.production.nodes["projects/415104041262"]` returns the example project node.
 
 Was this helpful?
 
@@ -220,5 +262,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/#page","headline":"Manage policy reference resources","description":"Create reusable Rego modules, JSON metadata, and tenant structures for Cloud Workload Security policies.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/og.png?v=0f427c51826a0cb4","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/#page","headline":"Manage policy reference resources","description":"Create reusable Rego modules, JSON metadata, and tenant structures for Cloud Workload Security policies.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/og.png?v=0f427c51826a0cb4","dateModified":"2026-12-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

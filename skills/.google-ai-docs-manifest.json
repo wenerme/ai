@@ -1190,8 +1190,8 @@
   "google-ai-docs/api-key.md": {
     "url": "https://aistudio.google.com/docs/api-key",
     "skill": "google-ai-docs",
-    "size": 19150,
-    "updatedAt": "2026-12-18T05:09:58.769Z"
+    "size": 19126,
+    "updatedAt": "2026-12-19T15:40:14.148Z"
   },
   "google-ai-api/batch-api/batch-generate-content.md": {
     "url": "https://aistudio.google.com/api-reference/batch-api/batch-generate-content",

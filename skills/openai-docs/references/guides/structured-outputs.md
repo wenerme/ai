@@ -4416,17 +4416,17 @@ On its own, `"type": ["string", "null"]` also allows an empty string (`""`). Tel
 
 #### Objects have limitations on nesting depth and size
 
-A schema may have up to 5000 object properties total, with up to 10 levels of nesting.
+The root schema and each definition have separate limits of 5,000 object properties. Include properties of inline objects in the same count as their parent. Count each definition once, even if you reuse it with `$ref`. Schemas support up to 10 levels of nesting.
 
 #### Limitations on total string size
 
-In a schema, total string length of all property names, definition names, enum values, and `const` values cannot exceed 120,000 characters.
+Across the schema, property names, definition names, and string values in `enum` and `const` can total up to 120,000 Unicode code points.
 
 #### Limitations on enum size
 
-A schema may have up to 1000 enum values across all enum properties.
+All enum values, including `null`, count toward the limit of 1,000 values per schema. Only string enum values count toward the string size limits.
 
-For a single enum property with string values, the total string length of all enum values cannot exceed 15,000 characters when there are more than 250 enum values.
+If an enum has more than 250 values, its string values can total up to 15,000 Unicode code points.
 
 #### `additionalProperties: false` must always be set in objects
 

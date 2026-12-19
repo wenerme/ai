@@ -102140,6 +102140,7 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         parent_id:
           type: integer
           format: int64
@@ -102178,6 +102179,7 @@ components:
               type: integer
         marked_for_deletion_on:
           type: string
+          format: date
         root_storage_statistics:
           description: Storage statistics for a top-level group. Returned only when
             `statistics` is `true` and the user is an administrator. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/469254)
@@ -111279,6 +111281,7 @@ components:
           nullable: true
         enterprise_group_associated_at:
           type: string
+          format: date-time
     APIEntitiesDeployKey:
       type: object
       properties:
@@ -121067,6 +121070,7 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         tags:
           type: array
           items:
@@ -121790,6 +121794,7 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         domain:
           type: string
         enabled:
@@ -121824,6 +121829,7 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         domain:
           type: string
         enabled:
@@ -123782,10 +123788,12 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         created_by:
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         expires_at:
           type: string
+          format: date
         two_factor_enabled:
           type: boolean
           description: If `true`, the user has two-factor authentication enabled.
@@ -124605,8 +124613,10 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         expires_at:
           type: string
+          format: date
         invite_email:
           type: string
         invite_token:
@@ -124943,6 +124953,7 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         domain:
           type: string
         enabled:
@@ -127858,6 +127869,7 @@ components:
           type: string
         created_at:
           type: string
+          format: date-time
         parent_id:
           type: integer
           format: int64
@@ -127896,6 +127908,7 @@ components:
               type: integer
         marked_for_deletion_on:
           type: string
+          format: date
         root_storage_statistics:
           description: Storage statistics for a top-level group. Returned only when
             `statistics` is `true` and the user is an administrator. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/469254)

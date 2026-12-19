@@ -319,7 +319,7 @@ Request the `diarized_json` response format to receive segments with `speaker`, 
 
 You can optionally supply up to four short audio references with `known_speaker_names[]` and `known_speaker_references[]` to map segments onto known speakers. Provide reference clips between 2–10 seconds in any input format supported by the main audio upload; encode them as [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs) when using multipart form data.
 
-Diarize a meeting recording
+Legacy example—Identify speakers in a recording
 
 ```typescript
 import fs from "fs";
@@ -576,7 +576,7 @@ For `whisper-1`, consult the [Whisper language list](https://github.com/openai/w
 
 Existing integrations can use the deprecated `whisper-1` model for word or segment timestamps until February 26, 2027. The [`timestamp_granularities[]` parameter](/api/reference/resources/audio/subresources/transcriptions/methods/create#%28resource%29%20audio.transcriptions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20timestamp_granularities%20%3E%20%28schema%29) returns structured timestamp data for captioning and video editing.
 
-Timestamp options
+Legacy example—Timestamp options
 
 ```typescript
 import fs from "fs";
