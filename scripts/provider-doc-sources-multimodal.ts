@@ -60,10 +60,11 @@ export const multimodalProviderSources: readonly ProviderSource[] = [
     discovery: { kind: "llms", path: "/ark/llms.txt" },
     ...indexedSelection("/ark/region:ap-southeast-1/docs/", [
       "base-url-and-authentication.md", "region-availability.md", "model-list.md", "model-pricing.md",
-      "seedance-2-0.md", "video-generation-tutorial.md", "create-video-generation-task-api.md",
+      "seedance-2-5-and-2-6.md", "seedance-2-0.md", "video-generation-tutorial.md", "create-video-generation-task-api.md",
       "get-video-generation-task-api.md", "list-video-generation-tasks-api.md",
       "cancel-or-delete-video-generation-tasks-api.md", "seedream-5-5.md", "image-generation-api.md",
       "image-generation-streaming-responses.md", "get-inference-task-usage-api.md",
+      "model-release-announcement.md", "product-update-announcements.md",
     ]),
   },
 ];

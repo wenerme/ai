@@ -1,31 +1,37 @@
-# Doubao-Seedance-2.5 系列教程
+# Doubao-Seedance-2.6 与 2.5 系列教程
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
-Doubao-Seedance-2.5 系列（下文简称 Seedance-2.5 系列）包含 Seedance-2.5 和 Seedance-2.5-flash，是新一代视频创作模型，在长叙事能力、全模态参考能力和编辑能力上全面提升。单次生成时长提升至 30 秒并支持多轮延长，单次参考多模态素材上限大幅提升，提供基于时间戳的精准编辑控制。画面质感全面优化，成片更接近实拍的影视质感。本文介绍 Seedance-2.5 系列模型的特色能力与使用方法，帮助您快速实现 [创建视频生成任务 API](https://ark.volcengine.com/docs/create-video-generation-task-api) 调用。
+Doubao-Seedance-2.6 和 Doubao-Seedance-2.5 系列均支持文生视频、首帧生视频、首尾帧生视频，以及基于全模态参考素材生成、编辑和延长视频，单次生成的视频最长为 30 秒。本文介绍这些模型的特色能力与使用方法，帮助您快速实现 [创建视频生成任务 API](https://ark.volcengine.com/docs/create-video-generation-task-api) 调用。
+
+> **注意：模型上新**
+>
+> **Doubao-Seedance-2.6** 已公开上线，支持 [在线体验](https://ark.volcengine.com/region:cn-beijing/experience/gen_video?model=doubao-seedance-2-6-261215) 与 [API 调用](https://ark.volcengine.com/docs/create-video-generation-task-api)。
+>
+> **Doubao-Seedance-2.6-flash** 模型信息详见 [模型详情页](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6-flash)，在线体验与 API 调用即将开放，敬请期待。
 
 > **说明：模型开通条件**
 >
-> 开通 Seedance-2.5 系列模型前，请确保您满足以下任一条件：
+> 满足以下任一条件，即可开通 Seedance-2.6 或 Seedance-2.5 系列模型：
 > * **【推荐】账户余额 > 200 元**（[前往充值](https://console.volcengine.com/finance/fund/recharge)）
-> * **【推荐】购买 200 元档位及以上专属节省计划**，购买入口：[购买节省计划](https://console.volcengine.com/common-buy/AI-SavingsPlans%7C%7Cd682ppeeq1mp7kd5q0e0)。
-> * 已购买 Seedance-2.5 系列资源包且有可用余量 （[前往购买](https://console.volcengine.com/common-buy/ark_bd%7C%7Cd9li7rchmjlhari755h0)）
+> * **【推荐】购买 200 元档位及以上专属节省计划，且当前有余额**（[购买节省计划](https://console.volcengine.com/common-buy/AI-SavingsPlans%7C%7Cd682ppeeq1mp7kd5q0e0)）
+> * 已购买对应模型的资源包且有可用余量 （[前往购买](https://console.volcengine.com/common-buy/ark_bd%7C%7Cd9li7rchmjlhari755h0)）
 >
-> 详细规则见 [Seedance-2.5 系列与 Seedance-2.0 系列模型开通、使用与退订说明](https://ark.volcengine.com/docs/seedance-model-activation-usage-and-refund)。
+> 详细规则见 [Seedance 模型开通、使用与退订说明](https://ark.volcengine.com/docs/seedance-model-activation-usage-and-refund)。
 
 <span id="2.5_compatibility"></span>
 ## 使用前必读
 
-> **说明**
+> **说明：使用前必读**
 >
-> Seedance-2.5 系列模型在视频编辑、首帧/首尾帧、视频延长任务下存在特殊限制，如不遵循将触发 [报错](#2.5_error_handling)。
+> Seedance-2.6 和 Seedance-2.5 系列在视频编辑、首帧/首尾帧、视频延长任务下存在特殊限制，如不遵循将触发 [报错](#2.5_error_handling)。
 >
 > **请务必在调用模型前仔细阅读下文，确保任务类型、提示词意图和参数配置一致。**
 
 <span id="2.5_task_type_intro"></span>
 ### 任务类型与限制
 
-Seedance-2.5 系列模型会根据输入素材和提示词意图判断任务类型。任务类型包括文生视频、首帧/首尾帧生视频，以及**全模态参考生视频任务**；其中全模态参考生视频任务根据提示词意图进一步分为参考生视频、视频编辑和视频延长 3 类子任务。
+Seedance-2.6 与 Seedance-2.5 系列 会根据输入素材和提示词意图判断任务类型。任务类型包括文生视频、首帧/首尾帧生视频，以及**全模态参考生视频任务**；其中全模态参考生视频任务根据提示词意图进一步分为参考生视频、视频编辑和视频延长 3 类子任务。
 
 |任务类型 ||触发条件 |特殊限制 |
 |---|---|---|---|
@@ -87,7 +93,7 @@ Seedance-2.5 系列模型会根据输入素材和提示词意图判断任务类�
 <span id="2.5_error_handling"></span>
 ### 报错机制
 
-Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
+Seedance-2.6 和 Seedance-2.5 系列 存在以下两种参数校验与报错机制。
 
 <span id="2.5_sync_error"></span>
 #### 同步报错（提交任务时）
@@ -116,15 +122,15 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 > * 若您想快速体验 API 调用，推荐使用<a href="https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01">API Explorer</a>，内置预设参数模板，可一键发起 API 调用；同时也支持灵活调整参数（例如设置视频水印等），满足多样化的测试和使用场景。
 > * 若您想真正开始编程开发，但苦于搭建开发环境、依赖安装等问题，推荐阅读本节内容。
 
-本入门教程专为 **API 新手用户** 设计，帮助您一键搭建  Python  开发环境、完成虚拟环境创建和方舟 SDK 安装，并提供直接可运行的 Seedance-2.5 系列调用代码，您只需修改对应的输入素材，即可开始您的视频生成创作。
+本入门教程专为 **API 新手用户** 设计，帮助您一键搭建  Python  开发环境、完成虚拟环境创建和方舟 SDK 安装，并提供直接可运行的调用代码，您只需修改对应的输入素材，即可开始您的视频生成创作。
 **1. 准备工作**
 在开始之前，请确保您已经完成以下准备：
 1. **注册账号**：确保您拥有火山引擎账号并已 [登录](https://console.volcengine.com/)。
 2. **获取 API Key**：访问 [API Key 管理页面](https://ark.volcengine.com/region:cn-beijing/apikey)，点击 **创建 API Key**，并复制保存您的 API Key。注意请妥善保管您的 API Key，不要泄露给他人。
-3. [**开通模型**](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&advancedActiveKey=model&projectName=default&tab=ComputerVision)：请确保您的账户余额大于等于 200 元，或已 [购买资源包](https://console.volcengine.com/common-buy/ark_bd%7C%7Cd9li7rchmjlhari755h0)，否则无法开通 Seedance-2.5 系列模型。
+3. [**开通模型**](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&advancedActiveKey=model&projectName=default&tab=ComputerVision)：选择需要调用的模型并开通。
 4. **下载并解压文件**：点击下方链接下载，将其解压到您的本地目录（如桌面或“下载”文件夹）。
 
-    [ark_seedance2.5_quickstart_package.zip](https://arkdocs.tos-cn-beijing.volces.com/files/video-generation/ark_seedance2.5_quickstart_package_arkruntime-20260909.zip)
+    [ark_seedance2.5_quickstart_package.zip](https://asset.ark-doc-resources.cn/files/video-generation/ark_seedance2.5_quickstart_package_arkruntime-20260909.zip)
 
 **2.操作步骤**
 
@@ -183,7 +189,9 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 | 能力升级 | 升级亮点 | 了解详情 |
 | --- | --- | --- |
 | **生成视频时长翻倍** | 生成视频时长上限由 15 秒延长至 **30 秒**。 | [查看详情](#2.5_30s_video) |
-| **参考素材数量增加** | 参考图片：9 张 → **30 张**（Seedance-2.5）/ **10 张**（Seedance-2.5-flash）<br>参考音频、视频：3 个 → **10 个**（Seedance-2.5）/ **5 个**（Seedance-2.5-flash）<br>参考音频、视频总时长：15 秒 → **30 秒** | [查看详情](#2.5_50_reference) |
+| **参考素材数量增加** | 参考图片：9 张 → **30 张**（Seedance-2.6、Seedance-2.5）/ **10 张**（Seedance-2.5-flash） | [查看详情](#2.5_50_reference) | \
+|  | 参考音频、视频：3 个 → **10 个**（Seedance-2.6、Seedance-2.5）/ **5 个**（Seedance-2.5-flash） |  | \
+|  | 参考音频、视频总时长：15 秒 → **30 秒** |  |
 | **更智能的宽高比/时长控制** | 视频编辑任务自动保持输出视频的宽高比、时长与输入视频一致；视频延长、首帧/首尾帧任务自动保持输出视频的宽高比与输入视频一致。 | [查看详情](#2.5_smart_ratio_duration) |
 | **新增 mov 输出格式** | 新增 mov 格式（H.264 视频编码 + yuv444p 色度采样 + PCM 音频编码），提升视频编辑和视频延长场景下的色彩保真度与声画一致性。 | [查看详情](#2.5_output_format) |
 | **原生多语言** | 支持中文、英语、西班牙语、印度尼西亚语、马来语、泰语、阿拉伯语、葡萄牙语、越南语、日语、韩语等 **11 种语言**。 | [查看详情](#2.5_multi_language) |
@@ -191,46 +199,46 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 <span id="2.5_capability_overview"></span>
 ## 能力概述
 
-|模型 / 能力 |[Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5&projectName=default) |[Seedance-2.5-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash&projectName=default) |[Seedance-2.0](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |[Seedance-2.0-fast](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast&projectName=default) |[Seedance-2.0-mini](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini&projectName=default) |
-|---|---|---|---|---|---|
-|**模型 ID** |doubao-seedance-2-5-260628 |doubao-seedance-2-5-flash-261115 |doubao-seedance-2-0-260128 |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 |
-|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |◉ |◉ |
-|**[首帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |◉ |◉ |
-|**[首尾帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |◉ |◉ |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ |◉ |◉ | \
-|**↳ 图片参考** | | | | | |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ |◉ |◉ | \
-|**↳ 视频参考** | | | | | |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◐ |◐ |◐ | \
-|**↳ 音频参考** | | | | | |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ |◉ |◉ | \
-|**↳ 组合参考** | | | | | |
-|**[编辑视频](#2.5_edit)** |◉ |◉ |◉ |◉ |◉ |
-|**[延长视频](#2.5_extend)** |◉ |◉ |◉ |◉ |◉ |
-|**[原生多语言视频](#2.5_multi_language)** |◉ |◉ |◉ |◉ |◉ |
-|**参考素材数量上限** |50 |20 |15 |15 |15 | \
-| |30 张图 |10 张图 |9 张图 |9 张图 |9 张图 | \
-| |10 个视频 |5 个视频 |3 个视频 |3 个视频 |3 个视频 | \
-| |10 个音频 |5 个音频 |3 个音频 |3 个音频 |3 个音频 |
-|**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)** |◉ |◉ |◉ |◉ |◉ |
-|**[样片模式](#2.5_draft_mode)** |◉ |◯ |◯ |◯ |◯ |
-|**[返回尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |◉ |◉ |
-|**[输出视频规格](#2.5_video_output_specs)** |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
-|**↳ [分辨率](#2.5_resolution)** |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
-| |1080p（10bit 位深） | |1080p（8bit 位深） | | | \
-| |4K（10bit 位深） | |4K（10bit 位深） | | |
-|**[输出视频规格](#2.5_video_output_specs)** |21:9 |21:9 |21:9 |21:9 |21:9 | \
-|**↳ [宽高比](#2.5_ratio)** |16:9 |16:9 |16:9 |16:9 |16:9 | \
-| |4:3 |4:3 |4:3 |4:3 |4:3 | \
-| |1:1 |1:1 |1:1 |1:1 |1:1 | \
-| |3:4 |3:4 |3:4 |3:4 |3:4 | \
-| |9:16 |9:16 |9:16 |9:16 |9:16 | \
-| |adaptive |adaptive |adaptive |adaptive |adaptive |
-|**[输出视频规格](#2.5_video_output_specs)** |4~30 秒； |4~30 秒； |4~15 秒； |4~15 秒； |4~15 秒； | \
-|**↳ [时长](#2.5_duration)** |-1 |-1 |-1 |-1 |-1 |
-|**[输出视频规格](#2.5_video_output_specs)** |mp4 |mp4 |mp4 |mp4 |mp4 | \
-|**↳ [视频格式](#2.5_output_format)** |mov |mov | | | |
-|**离线推理** |◯ |◯ |◯ |◯ |◯ |
+|模型 / 能力 |[Seedance-2.6](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6&projectName=default) |[Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5&projectName=default) |[Seedance-2.5-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash&projectName=default) |
+|---|---|---|---|
+|**模型 ID** |doubao-seedance-2-6-261215 |doubao-seedance-2-5-260628 |doubao-seedance-2-5-flash-261115 |
+|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |
+|**[首帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
+|**[首尾帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |
+|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**↳ 图片参考** | | | |
+|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**↳ 视频参考** | | | |
+|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**↳ 音频参考** | | | |
+|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**↳ 组合参考** | | | |
+|**[编辑视频](#2.5_edit)** |◉ |◉ |◉ |
+|**[延长视频](#2.5_extend)** |◉ |◉ |◉ |
+|**[原生多语言视频](#2.5_multi_language)** |◉ |◉ |◉ |
+|**参考素材数量上限** |50 |50 |20 | \
+| |30 张图 |30 张图 |10 张图 | \
+| |10 个视频 |10 个视频 |5 个视频 | \
+| |10 个音频 |10 个音频 |5 个音频 |
+|**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)** |◉ |◉ |◉ |
+|**[样片模式](#2.5_draft_mode)** |◯ |◉ |◯ |
+|**[返回尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |
+|**[输出视频规格](#2.5_video_output_specs)** |720p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
+|**↳ [分辨率](#2.5_resolution)** |1080p（10bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
+| |4K（10bit 位深） |1080p（10bit 位深） | | \
+| | |4K（10bit 位深） | |
+|**[输出视频规格](#2.5_video_output_specs)** |21:9 |21:9 |21:9 | \
+|**↳ [宽高比](#2.5_ratio)** |16:9 |16:9 |16:9 | \
+| |4:3 |4:3 |4:3 | \
+| |1:1 |1:1 |1:1 | \
+| |3:4 |3:4 |3:4 | \
+| |9:16 |9:16 |9:16 | \
+| |adaptive |adaptive |adaptive |
+|**[输出视频规格](#2.5_video_output_specs)** |4~30 秒； |4~30 秒； |4~30 秒； | \
+|**↳ [时长](#2.5_duration)** |-1 |-1 |-1 |
+|**[输出视频规格](#2.5_video_output_specs)** |mp4 |mp4 |mp4 | \
+|**↳ [视频格式](#2.5_output_format)** |mov |mov |mov |
+|**离线推理** |◯ |◯ |◯ |
 
 ◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 
@@ -240,11 +248,11 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 <span id="2.5_30s_video"></span>
 ### 30 秒视频连贯直出
 
-Seedance-2.5 系列视频生成时长上限由 Seedance-2.0 系列的 15 秒延长至 30 秒，支持一次性生成长达 30 秒的连贯视频，无需多段拼接即可呈现完整故事。
+Seedance-2.6 和 Seedance-2.5 系列视频生成时长上限由 Seedance-2.0 系列的 15 秒延长至 30 秒，支持一次性生成长达 30 秒的连贯视频，无需多段拼接即可呈现完整故事。
 
 |输入：文本 + 8 张图片 ||||输出 |
 |---|---|---|---|---|
-|<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;">![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference1.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference2.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference3.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference4.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference5.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference6.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference7.png)![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference8.png)<blockquote style="grid-column: 1 / -1;">提示词：一镜到底，镜头平稳跟随一个穿黑色大衣的人从左向右穿过六个相连的不同色调、不同氛围的房间...（详见下方代码示例中的完整提示词）</blockquote></div> ||||[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_30s_output1.mp4) |
+|<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;">![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference1.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png)<blockquote style="grid-column: 1 / -1;">提示词：一镜到底，镜头平稳跟随一个穿黑色大衣的人从左向右穿过六个相连的不同色调、不同氛围的房间...（详见下方代码示例中的完整提示词）</blockquote></div> ||||[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_30s_output1.mp4) |
 
 **选项：Curl**
 
@@ -270,49 +278,49 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference2.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference3.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference4.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference5.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference6.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference7.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference8.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png"
             }
         }
     ],
@@ -342,13 +350,13 @@ if __name__ == "__main__":
     prompt = "一镜到底，镜头平稳跟随一个穿黑色大衣的人（参考【图片 1】）从左向右穿过六个相连的不同色调、不同氛围的房间。每个房间结构相同：白墙、人字拼浅色木地板、法式双开落地窗、白纱帘，参考【图片 2】但窗外风景和室内氛围完全不同。主角全程匀速走动，穿过墙壁上敞开的每一扇门。0-5秒，第一个房间，主题为美漫打斗，主角进入屋内与人物（【图片 3】）打斗，人物落败；5-10秒，第二个房间，主题为温暖，毛毡风格，窗外场景为向日葵田（【图片 4】），室内光线暖橙柔光，有一个画家正在画向日葵（【图片 5】）。主角进入后也变成毛毡风格；10-15秒，第三个房间，主题为悲伤，整个画面为黑白漫画定格动画风格，窗外阴雨，室内光线冷灰低沉，一个人独自坐在空房间中央地板上，低头抱膝，身旁一只手机亮着无人接听的通话界面。主角进入房间后关上房间的灯，马上开灯，房间内变为彩色，瞬间生长出满屋鲜花；15-20秒，第四个房间，主题为欢乐，整个场景为浸泡在海里的房间，参考【图片 6】，主角游进房间，身旁有美丽的珊瑚礁和鱼群；20-25秒，第五个房间，主题为惊喜，窗外场景漫天烟花夜空，参考【图片 7】，室内光线彩色闪烁映射，主角被卷入欢呼气氛。25-30秒，最后主角来到一个空白房间，站在中央打了个响指，同时音效为响指声，画面整体黑屏，中间出现“seedance”字样，参考【图片 8】。整体电影质感，高级时装广告风格，光线完全由窗外场景决定形成强烈情绪反差，画面无文字。"
     reference_images = [
         "asset://asset-20260831133727-94rtr",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference2.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference3.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference4.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference5.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference6.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference7.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference8.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png",
     ]
     content = [{"type": "text", "text": prompt}]
     content.extend(
@@ -428,13 +436,13 @@ public class ContentGenerationTaskExample {
         // Example resource URLs
         final String[] referenceImages = {
                 "asset://asset-20260831133727-94rtr",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference2.png",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference3.png",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference4.png",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference5.png",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference6.png",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference7.png",
-                "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference8.png"
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png"
         };
 
         // Output video parameters
@@ -555,13 +563,13 @@ func main() {
 	// Example resource URLs
 	referenceImages := []string{
 		"asset://asset-20260831133727-94rtr",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference2.png",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference3.png",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference4.png",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference5.png",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference6.png",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference7.png",
-		"https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_30s_reference8.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png",
 	}
 
 	// Output video parameters
@@ -643,10 +651,10 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_50_reference"></span>
 ### 更多全模态参考素材输入
 
-Seedance-2.5 系列模型单次支持输入的素材数量上限得到大幅提升（详见下表），可自由组合图片、视频、音频等多模态素材，实现更丰富的创意表达。同时支持纯音频参考生成视频，无需搭配图片或视频素材。
+Seedance-2.6 和 Seedance-2.5 系列均支持组合使用图片、视频和音频作为参考素材，也支持仅以音频为参考生成视频。单次输入的素材数量上限见下表。
 
 |素材类型 |输入数量上限 |||
-|^^ |Seedance-2.5 |Seedance-2.5-flash |Seedance-2.0 系列 |
+|^^ |Seedance-2.6、Seedance-2.5 |Seedance-2.5-flash |Seedance-2.0 系列 |
 |---|---|---|---|
 |图片 |30 张 |10 张 |9 张 |
 |视频 |10 个 |5 个 |3 个 |
@@ -654,9 +662,9 @@ Seedance-2.5 系列模型单次支持输入的素材数量上限得到大幅提�
 
 |输入：文本 + 1 张图片 + 6 段视频 |||输出 |
 |---|---|---|---|
-|![](https://arkdocs.tos-cn-beijing.volces.com/images/resources/seedacne2.5_reference1.png) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_reference2.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_reference3.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/eedacne2.5_reference_output.mp4) | \
-| |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_reference4.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_reference5.mp4) | | \
-| |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_reference6.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_reference7.mp4) | | \
+|![](https://asset.ark-doc-resources.cn/images/resources/seedacne2.5_reference1.png) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference2.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference3.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/eedacne2.5_reference_output.mp4) | \
+| |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference4.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference5.mp4) | | \
+| |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference6.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference7.mp4) | | \
 | | | | | \
 |<blockquote>提示词：明亮多彩的广告片风格，果味饼干为主角...（详见下方代码示例中的完整提示词）</blockquote> | | | |
 
@@ -676,49 +684,49 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
             },
             "role": "reference_image"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference2.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference3.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference4.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference5.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference6.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference7.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
             },
             "role": "reference_video"
         }
@@ -759,49 +767,49 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference4.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference5.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference6.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference7.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
                 },
                 "role": "reference_video",
             },
@@ -893,13 +901,13 @@ public class ContentGenerationTaskExample {
         final String prompt = "明亮多彩的广告片风格，果味饼干为主角，包含草莓、苹果、葡萄、橙子四种口味，草莓味参考@图像1，饼干与对应水果以强秩序感的几何阵列排布，整体画面干净、高级、节奏强。开场水果快速建立视觉聚焦，参考@视频1的构图，音乐重拍切入。随后不同口味饼干整齐排列，切特写，参考@视频2的动态和运镜。高潮段一块饼干被折断，瞬间进入慢动作，果味夹心爆开，碎屑飞溅，果汁感与颗粒冲击被放大展示，参考@视频3的冲击感。横向阵列，形成节奏抛物感，参考@视频4的运动，突出秩序美感与产品丰富度。随后迅速回到快节奏剪辑。结尾英文文字 One bite of crispness, a heart full of delight 快速分词切换入画，配合强节奏文字运动与产品定格，参考@视频5，最终品牌感收束，饼干和水果向四周发散，参考@视频6画面充满年轻、活力、好吃、想分享的广告氛围。";
 
         // Example resource URLs
-        final String refImage1 = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png";
-        final String refVideo1 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference2.mp4";
-        final String refVideo2 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference3.mp4";
-        final String refVideo3 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference4.mp4";
-        final String refVideo4 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference5.mp4";
-        final String refVideo5 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference6.mp4";
-        final String refVideo6 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference7.mp4";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4";
+        final String refVideo4 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4";
+        final String refVideo5 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4";
+        final String refVideo6 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1074,13 +1082,13 @@ func main() {
 	prompt := "明亮多彩的广告片风格，果味饼干为主角，包含草莓、苹果、葡萄、橙子四种口味，草莓味参考@图像1，饼干与对应水果以强秩序感的几何阵列排布，整体画面干净、高级、节奏强。开场水果快速建立视觉聚焦，参考@视频1的构图，音乐重拍切入。随后不同口味饼干整齐排列，切特写，参考@视频2的动态和运镜。高潮段一块饼干被折断，瞬间进入慢动作，果味夹心爆开，碎屑飞溅，果汁感与颗粒冲击被放大展示，参考@视频3的冲击感。横向阵列，形成节奏抛物感，参考@视频4的运动，突出秩序美感与产品丰富度。随后迅速回到快节奏剪辑。结尾英文文字 One bite of crispness, a heart full of delight 快速分词切换入画，配合强节奏文字运动与产品定格，参考@视频5，最终品牌感收束，饼干和水果向四周发散，参考@视频6画面充满年轻、活力、好吃、想分享的广告氛围。"
 
 	// Example resource URLs
-	refImage1 := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
-	refVideo1 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference2.mp4"
-	refVideo2 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference3.mp4"
-	refVideo3 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference4.mp4"
-	refVideo4 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference5.mp4"
-	refVideo5 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference6.mp4"
-	refVideo6 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_reference7.mp4"
+	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
+	refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
+	refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
+	refVideo4 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
+	refVideo5 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
+	refVideo6 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
 
 	// Output video parameters
 	generateAudio := true
@@ -1208,12 +1216,12 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_smart_ratio_duration"></span>
 ### 更智能的时长和宽高比控制
 
-Seedance-2.5 系列模型支持通过配置`ratio` 为 `adaptive`、`duration` 为 `-1`以智能控制输出视频的宽高比和时长；但在**视频编辑、视频延长、首帧或首尾帧生视频**任务中，具有特殊的控制行为，详情参考以下示例。
+Seedance-2.6 和 Seedance-2.5 系列均支持将 `ratio` 设为 `adaptive`、`duration` 设为 `-1`，由模型自动确定输出视频的宽高比和时长。但在**视频编辑、视频延长、首帧生视频和首尾帧生视频**任务中，具有特殊的控制行为，详情参考以下示例。
 
 <span id="2.5_edit"></span>
 #### 使用示例-视频编辑
 
-在视频编辑任务中，Seedance-2.5 系列模型会根据提示词意图选定待编辑视频，并自动保持输出视频宽高比、时长和待编辑视频一致（参数 `ratio` 默认且仅支持配置为 `adaptive`，参数 `duration` 默认且仅支持配置为 `-1`，均不支持另行设置）。
+在视频编辑任务中，模型会根据提示词意图选定待编辑视频，并自动保持输出视频宽高比、时长和待编辑视频一致（参数 `ratio` 默认且仅支持配置为 `adaptive`，参数 `duration` 默认且仅支持配置为 `-1`，均不支持另行设置）。
 
 > **说明**
 >
@@ -1221,7 +1229,7 @@ Seedance-2.5 系列模型支持通过配置`ratio` 为 `adaptive`、`duration` �
 
 |输入：文本 + 视频（宽高比 5:4，时长 16 秒） |输出（宽高比 5:4，时长 16 秒） |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_edit_input.mov) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_edit_output.mov) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_output.mov) | \
 |<blockquote>提示词：视频编辑：删除 @视频1中的所有人，除了主角。</blockquote> |<blockquote><strong>输出视频宽高比自动和待编辑视频的 5:4 保持一致；输出视频时长和待编辑视频的 16 秒基本一致</strong></blockquote> |
 
 **选项：Curl**
@@ -1240,7 +1248,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_edit_input.mov"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
             },
             "role": "reference_video"
         }
@@ -1281,7 +1289,7 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_edit_input.mov"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
                 },
                 "role": "reference_video",
             },
@@ -1373,7 +1381,7 @@ public class ContentGenerationTaskExample {
         final String prompt = "视频编辑：删除 @视频1中的所有人，除了主角。";
 
         // Example resource URLs
-        final String refVideo = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_edit_input.mov";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1494,7 +1502,7 @@ func main() {
 	prompt := "视频编辑：删除 @视频1中的所有人，除了主角。"
 
 	// Example resource URLs
-	refVideo := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance2.5_edit_input.mov"
+	refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
 
 	// Output video parameters
 	generateAudio := true
@@ -1580,13 +1588,13 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_extend"></span>
 #### 使用示例-视频延长
 
-在视频延长任务中，Seedance-2.5 系列模型会根据提示词意图选定待延长视频，并自动保持输出视频宽高比和待延长视频一致（参数 `ratio` 默认且仅支持配置为 `adaptive`）。视频输出时长可以自行设置或由模型智能判断（参数 `duration` 支持配置为 `[4, 30]` 或 `-1`）。
+在视频延长任务中，模型会根据提示词意图选定待延长视频，并自动保持输出视频宽高比和待延长视频一致（参数 `ratio` 默认且仅支持配置为 `adaptive`）。视频输出时长可以自行设置或由模型智能判断（参数 `duration` 支持配置为 `[4, 30]` 或 `-1`）。
 
 |输入：文本 + 视频（视频1宽高比 7:5，视频2、视频3宽高比 16:9） ||输出（宽高比 7:5）|
 |---|---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1_75.mov) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_output_75.mov) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_output_75.mov) | \
 | | | | \
-|<blockquote>提示词：延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内</blockquote> |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4) |<blockquote><strong>输出视频宽高比自动和待延长视频的 7:5 保持一致</strong></blockquote> |
+|<blockquote>提示词：延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内</blockquote> |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4) |<blockquote><strong>输出视频宽高比自动和待延长视频的 7:5 保持一致</strong></blockquote> |
 
 **选项：Curl**
 
@@ -1604,21 +1612,21 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1_75.mov"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
             },
             "role": "reference_video"
         }
@@ -1659,21 +1667,21 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1_75.mov"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
                 },
                 "role": "reference_video",
             },
@@ -1765,9 +1773,9 @@ public class ContentGenerationTaskExample {
         final String prompt = "延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内";
 
         // Example resource URLs
-        final String refVideo1 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1_75.mov";
-        final String refVideo2 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4";
-        final String refVideo3 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1906,9 +1914,9 @@ func main() {
 	prompt := "延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内"
 
 	// Example resource URLs
-	refVideo1 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1_75.mov"
-    refVideo2 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4"
-    refVideo3 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
+    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
 
 	// Output video parameters
 	generateAudio := true
@@ -2008,7 +2016,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_first-last-frame"></span>
 #### 使用示例-首帧/首尾帧生视频
 
-在首帧/首尾帧生视频任务中，Seedance-2.5 系列模型会自动保持输出视频宽高比和 `first_frame` 指定的首帧图片一致（参数 `ratio` 默认且仅支持配置为 `adaptive`）。视频输出时长可以自行设置或由模型智能判断（参数 `duration` 支持配置为 `[4, 30]` 或 `-1`）。
+在首帧/首尾帧生视频任务中，模型会自动保持输出视频宽高比和 `first_frame` 指定的首帧图片一致（参数 `ratio` 默认且仅支持配置为 `adaptive`）。视频输出时长可以自行设置或由模型智能判断（参数 `duration` 支持配置为 `[4, 30]` 或 `-1`）。
 
 |输入：文本 + 首帧（宽高比 1:1） + 尾帧 ||输出（宽高比 1:1）|
 |---|---|---|
@@ -2032,14 +2040,14 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
             },
             "role": "first_frame"
         },
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
             },
             "role": "last_frame"
         }
@@ -2078,14 +2086,14 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
                 },
                 "role": "first_frame",
             },
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
                 },
                 "role": "last_frame",
             },
@@ -2151,8 +2159,8 @@ public class ContentGenerationTaskExample {
         final String prompt = "草莓夹心饼干缓慢旋转一周，镜头平滑环绕，保持产品居中";
 
         // Example resource URLs
-        final String firstFrameUrl = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png";
-        final String lastFrameUrl = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png";
+        final String firstFrameUrl = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
+        final String lastFrameUrl = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -2276,8 +2284,8 @@ func main() {
 	prompt := "草莓夹心饼干缓慢旋转一周，镜头平滑环绕，保持产品居中"
 
 	// Example resource URLs
-	firstFrameURL := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
-	lastFrameURL := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_reference1.png"
+	firstFrameURL := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+	lastFrameURL := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
 
 	// Output video parameters
 	generateAudio := true
@@ -2361,11 +2369,11 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_multi_language"></span>
 ### 原生多语言生成
 
-Seedance-2.5 系列原生支持多种语言的提示词输入和有声视频生成，覆盖支持中文、英语、西班牙语、印度尼西亚语、马来语、泰语、阿拉伯语、葡萄牙语、越南语、日语、韩语。
+Seedance-2.6 和 Seedance-2.5 系列均支持多语言提示词输入和有声视频生成，支持中文、英语、西班牙语、印度尼西亚语、马来语、泰语、阿拉伯语、葡萄牙语、越南语、日语和韩语。
 
 |输入：文本 + 图片 |输出 |
 |---|---|
-|![](https://arkdocs.tos-cn-beijing.volces.com/images/resources/seedacne2.5_muti_language_input.png) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/resources/seedacne2.5_muti_language_output.mp4) | \
+|![](https://asset.ark-doc-resources.cn/images/resources/seedacne2.5_muti_language_input.png) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_muti_language_output.mp4) | \
 | | | \
 |<blockquote>提示词：电影级 hip-hop / 说唱音乐视频，歌词覆盖 8 种语言...（详见下方代码示例中的完整提示词）</blockquote> | |
 
@@ -2385,7 +2393,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_multi_language_input.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png"
             },
             "role": "reference_image"
         }
@@ -2424,7 +2432,7 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_multi_language_input.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png"
                 },
                 "role": "reference_image",
             },
@@ -2492,7 +2500,7 @@ public class ContentGenerationTaskExample {
         final String prompt = "电影级 hip-hop / 说唱音乐视频，真实照片级质感，高端调性，海边场景。以@图像1构建画面：一支乐队在金色沙滩、海浪拍岸的岸边表演 —— 一名主唱手握麦克风、麦架立于湿沙上激情演唱，一名吉他手立于画面左侧，一名吉他手立于画面右侧，一名鼓手坐在后方的架子鼓后敲击；辽阔的海岸线在身后展开，滚滚海浪层层涌来，巨大而温暖的黄金时刻夕阳斜掠过沙滩、在水面上粼粼闪耀，空气中漂浮着海雾与咸湿水汽。 红色运动服的主唱对着镜头充满节奏感地 RAP 演唱 —— 口型与下颌随每一个字精准对位，头随节拍用力点动，带动整段 flow。乐手们随节奏摇摆律动，身后海浪层层拍岸。这是一首明快带劲的说唱曲 —— 语速快、自信、节拍强劲。踩着节拍硬切（HARD CUT），每次切换双重反差（景别与镜头类型同时改变）。 歌词（主唱依次演唱以下每种语言的「你好」，精准对口型）： 英语：\"Hello\" 中文：\"你好\" 日语：\"こんにちは\" 韩语：\"안녕하세요\" 葡萄牙语：\"Olá\" 泰语：\"สวัสดี\" 西班牙语：\"Hola\" 阿拉伯语：\"مرحبا\" 镜头 1 [0:00–0:03] —— 低角度大远景定场，斯坦尼康在黄金夕照与海雾中缓缓推进，海浪在乐队身后翻涌。歌词第 1 句（英语「Hello」）。硬切。镜头 2 [0:03–0:05] —— 红运动服主唱对镜头 RAP 的特写，手持甩镜切入，身后海面虚焦粼粼波光。歌词第 2 句（中文「你好」）。硬切。镜头 3 [0:05–0:08] —— 微距插入镜头，固定机位，吉他手的手指在弦上快速拨动，沙粒与咸湿水雾从画面前掠过。歌词第 3 句（日语「こんにちは」）。硬切。镜头 4 [0:08–0:10] —— 对某位乐手的 3/4 侧中景，缓慢潜行环绕，乐器金属件与湿润高光映着海面低斜的夕阳。歌词第 4 句（韩语「안녕하세요」）。硬切。镜头 5 [0:10–0:13] —— 岸边一名乐手，快速横移轨道掠过他，他转向镜头，身后一道浪花破碎。歌词第 5 句（葡萄牙语「Olá」）。硬切。镜头 6 [0:13–0:15] —— 水边的鼓手，手持快速上摇，海风与水花吹动他的头发，他随节拍律动敲击。歌词第 6 句（泰语「สวัสดี」）。硬切。镜头 7 [0:15–0:18] —— 对红运动服主唱 flow 正酣时的紧凑猛推，富攻击性的手持，身后暮色海面衬着乐队剪影。歌词第 7 句（西班牙语「Hola」）。硬切。镜头 8 [0:18–0:20] —— 全乐队英雄式大远景，富攻击性的手持推进，主唱与乐手踩着节拍向镜头迈步，海浪拍碎、金色夕光在整支乐队身后炸开光晕。歌词第 8 句（阿拉伯语「مرحبا」）。 白平衡 4000K，青橙（teal-and-amber）调色，35mm，浅景深，胶片颗粒，弥漫的海雾，黄金时刻光晕。质感扎实、高级、高端。节奏感说唱表演，精准对口型，头随节拍点动。无字幕、无文字叠加、无叠化转场、无重复人物，仅用硬切。总时长 20 秒。";
 
         // Example resource URLs
-        final String refImage1 = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_multi_language_input.png";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -2608,7 +2616,7 @@ func main() {
 	prompt := "电影级 hip-hop / 说唱音乐视频，真实照片级质感，高端调性，海边场景。以@图像1构建画面：一支乐队在金色沙滩、海浪拍岸的岸边表演 —— 一名主唱手握麦克风、麦架立于湿沙上激情演唱，一名吉他手立于画面左侧，一名吉他手立于画面右侧，一名鼓手坐在后方的架子鼓后敲击；辽阔的海岸线在身后展开，滚滚海浪层层涌来，巨大而温暖的黄金时刻夕阳斜掠过沙滩、在水面上粼粼闪耀，空气中漂浮着海雾与咸湿水汽。 红色运动服的主唱对着镜头充满节奏感地 RAP 演唱 —— 口型与下颌随每一个字精准对位，头随节拍用力点动，带动整段 flow。乐手们随节奏摇摆律动，身后海浪层层拍岸。这是一首明快带劲的说唱曲 —— 语速快、自信、节拍强劲。踩着节拍硬切（HARD CUT），每次切换双重反差（景别与镜头类型同时改变）。 歌词（主唱依次演唱以下每种语言的「你好」，精准对口型）： 英语：\"Hello\" 中文：\"你好\" 日语：\"こんにちは\" 韩语：\"안녕하세요\" 葡萄牙语：\"Olá\" 泰语：\"สวัสดี\" 西班牙语：\"Hola\" 阿拉伯语：\"مرحبا\" 镜头 1 [0:00–0:03] —— 低角度大远景定场，斯坦尼康在黄金夕照与海雾中缓缓推进，海浪在乐队身后翻涌。歌词第 1 句（英语「Hello」）。硬切。镜头 2 [0:03–0:05] —— 红运动服主唱对镜头 RAP 的特写，手持甩镜切入，身后海面虚焦粼粼波光。歌词第 2 句（中文「你好」）。硬切。镜头 3 [0:05–0:08] —— 微距插入镜头，固定机位，吉他手的手指在弦上快速拨动，沙粒与咸湿水雾从画面前掠过。歌词第 3 句（日语「こんにちは」）。硬切。镜头 4 [0:08–0:10] —— 对某位乐手的 3/4 侧中景，缓慢潜行环绕，乐器金属件与湿润高光映着海面低斜的夕阳。歌词第 4 句（韩语「안녕하세요」）。硬切。镜头 5 [0:10–0:13] —— 岸边一名乐手，快速横移轨道掠过他，他转向镜头，身后一道浪花破碎。歌词第 5 句（葡萄牙语「Olá」）。硬切。镜头 6 [0:13–0:15] —— 水边的鼓手，手持快速上摇，海风与水花吹动他的头发，他随节拍律动敲击。歌词第 6 句（泰语「สวัสดี」）。硬切。镜头 7 [0:15–0:18] —— 对红运动服主唱 flow 正酣时的紧凑猛推，富攻击性的手持，身后暮色海面衬着乐队剪影。歌词第 7 句（西班牙语「Hola」）。硬切。镜头 8 [0:18–0:20] —— 全乐队英雄式大远景，富攻击性的手持推进，主唱与乐手踩着节拍向镜头迈步，海浪拍碎、金色夕光在整支乐队身后炸开光晕。歌词第 8 句（阿拉伯语「مرحبا」）。 白平衡 4000K，青橙（teal-and-amber）调色，35mm，浅景深，胶片颗粒，弥漫的海雾，黄金时刻光晕。质感扎实、高级、高端。节奏感说唱表演，精准对口型，头随节拍点动。无字幕、无文字叠加、无叠化转场、无重复人物，仅用硬切。总时长 20 秒。"
 
 	// Example resource URLs
-	refImage1 := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance2.5_multi_language_input.png"
+	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png"
 
 	// Output video parameters
 	generateAudio := true
@@ -2685,16 +2693,16 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_more_capabilities"></span>
 ## 更多能力
 
-Seedance-2.5 系列同样支持以下基础能力，详细使用方式和代码示例请参考对应链接：
+Seedance-2.6 和 Seedance-2.5 系列各模型支持的其他能力及代码示例请参考对应链接：
 
 - [**文生视频**](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)：输入文本提示词生成一段视频。
-- **[4K 视频生成](#2.5_resolution)**（仅 Seedance-2.5 支持）：将 `resolution` 设置为 `4k`，生成 10bit 位深的 4K 视频。
+- **[4K 视频生成](#2.5_resolution)**（Seedance-2.6、Seedance-2.5 支持）：将 `resolution` 设置为 `4k`，生成 10bit 位深的 4K 视频。
 - [**使用联网搜索**](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)：根据提示词自主判断是否搜索互联网内容（如商品、天气等）。提升生成视频的时效性。
 - [**样片模式**](#2.5_draft_mode)（仅 Seedance-2.5 支持）：先生成 480p Draft 视频验证效果，再基于 Draft 视频生成高质量成片。
 
 <span id="2.5_draft_mode"></span>
 ### 样片模式支持
-> 仅 Seedance-2.5 支持样片模式，Seedance-2.5-flash 不支持。
+> 仅 Seedance-2.5 支持样片模式，Seedance-2.6 和 Seedance-2.5-flash 不支持。
 
 **样片（Draft）模式是一种“先快速验证效果，再生成高质量成片”的两步式视频生成方式**。开启该功能后，您可以更快速地生成一段低分辨率的预览视频，用于验证其场景结构、镜头调度、主体动作和提示词意图等关键要素；确认结果符合预期后，再使用 Draft 视频任务 ID 生成高质量成片。
 
@@ -2737,7 +2745,7 @@ Seedance-2.5 系列同样支持以下基础能力，详细使用方式和代码�
           {
             "type": "image_url",
             "image_url": {
-              "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_foxrgirl.png"
+              "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
             }
           }
         ],
@@ -2790,7 +2798,7 @@ if __name__ == "__main__":
                 # The URL of the first frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_foxrgirl.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
                 }
             }
         ],
@@ -2899,7 +2907,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png")
 
                         .build())
                 .build());
@@ -2986,7 +2994,7 @@ func main() {
 
 	modelID := "doubao-seedance-2-5-260628"
 	prompt := "女孩抱着狐狸，女孩睁开眼，温柔地看向镜头，镜头缓缓拉远"
-	firstFrameImageURL := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_foxrgirl.png"
+	firstFrameImageURL := "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
 
 	fmt.Println("----- create request -----")
 	createReq := &model.CreateContentGenerationTaskRequest{
@@ -3418,12 +3426,13 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 可选值按模型区分：
 
+* **Seedance-2.6**：`720p`（8bit 位深）、`1080p`（10bit 位深）、`4k`（10bit 位深）。
 * **Seedance-2.5**：`480p`（8bit 位深）、`720p`（8bit 位深）、`1080p`（10bit 位深）、`4k`（10bit 位深）。
 * **Seedance-2.5-flash**：`480p`（8bit 位深）、`720p`（8bit 位深）。
 
 > **说明**
 >
-> **Seedance-2.5 输出的 1080p、4k 视频均采用 10bit 位深与 H.265/HEVC 编码**。
+> **Seedance-2.6 和 Seedance-2.5 输出的 1080p、4K 视频均采用 10bit 位深与 H.265/HEVC 编码**。
 > * 相较于 8bit 位深，10bit 位深能够保留更丰富的色彩层次与更平滑的渐变过渡。
 > * H.265/HEVC 编码在少数播放环境中可能不兼容。如遇问题，建议升级系统、更换设备，或使用 VLC、MPV、QuickTime Player 等 [播放器](https://ark.volcengine.com/docs/seedance-2-0#4k_player) 查看。
 
@@ -3431,7 +3440,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 ### 宽高比
 
-通过 **ratio** 参数指定输出视频的宽高比。
+通过 **ratio** 参数指定输出视频的宽高比。在视频编辑、视频延长、首帧 / 首尾帧生视频任务中，仅支持配置 `ratio` 为 `adaptive`，不可指定具体宽高比。
 
 * 默认值：`adaptive`：即模型根据输入的提示词和参考素材，自动适配视频宽高比。
 * 可选值：`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`、`adaptive`
@@ -3442,15 +3451,11 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 > * **首帧 / 首尾帧生视频**：保持输出视频宽高比和 `first_frame` 指定的首帧图片一致。
 > * **文生视频/参考生视频**：根据提示词选择可选宽高比中（`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`）最合适的宽高比。
 
-> **说明**
->
-> `Seedance-2.5 系列`在视频编辑、视频延长、首帧 / 首尾帧生视频任务中，仅支持配置 `ratio` 为 `adaptive`，不可指定具体宽高比。
-
 不同宽高比对应的宽高像素值：
 
 | 分辨率 | 宽高比 | 像素尺寸（宽×高） |
 | --- | --- | --- |
-| 480p | 16:9 | 854×480 |
+| 480p<br>（Seedance-2.6 不支持） | 16:9 | 854×480 |
 | ^^ | 4:3 | 752×560 |
 | ^^ | 1:1 | 640×640 |
 | ^^ | 3:4 | 560×752 |
@@ -3479,7 +3484,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 ### 视频时长
 
-通过 **duration** 参数指定生成视频的时长（单位：秒）。
+通过 **duration** 参数指定生成视频的时长（单位：秒）。在视频编辑任务中仅支持将 `duration` 设置为 `-1` 且待编辑视频时长须为 4–30 秒，否则会触发报错。
 
 * 默认值：`-1`：即模型根据输入的提示词和参考素材，自动适配视频时长。
 * 取值范围：`[4, 30]` 或 `-1`
@@ -3490,10 +3495,6 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 >   * 输出视频可能是非整数秒
 >   * 输出视频可能略短于待编辑视频，误差不超过 0.4 秒
 > * 其他生视频任务：模型在 `[4, 30]` 范围内，自主选择合适的视频长度（整数秒）。
-
-> **说明**
->
-> `Seedance-2.5 系列`在视频编辑任务仅支持配置 `duration` 为 `-1`，不可指定具体时长；且传入的待编辑视频时长需在 `[4, 30]s` 内，否则将触发报错。
 
 <span id="2.5_output_format"></span>
 
@@ -3526,11 +3527,11 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 <span id="2.5_convenient_creation"></span>
 ## 便利创作含肖像视频
 
-Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，详细教程请参见 [Doubao-Seedance 便利创作含肖像视频](https://ark.volcengine.com/docs/seedance-portrait-asset-guide)：
+如需使用肖像素材生成视频，可按素材来源选择以下方式。详细教程请参见 [Doubao-Seedance 便利创作含肖像视频](https://ark.volcengine.com/docs/seedance-portrait-asset-guide)。
 
 |方案 |介绍 |
 |---|---|
-|[信任模型产物作为输入素材](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#trust-model-output) | 本账号下部分模型生成的含人脸原始产物可作为输入素材，再次调用 Seedance-2.5 系列模型进行二次创作，不会触发输入审核拦截。 |
+|[信任模型产物作为输入素材](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#trust-model-output) | 本账号下部分模型生成的含人脸原始产物可作为输入素材，再次调用 Seedance-2.6 或 Seedance-2.5 系列模型进行二次创作，不会触发输入审核拦截。 |
 | [使用预置虚拟人像](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#preset-avatar) |平台预置虚拟人像库，为创作者提供免费、合规、丰富多样的肖像素材。适用于需真人风格人脸但无需指定具体人物，追求零合规风险、快速创作的场景。 |
 |[使用已授权真人素材](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#authorized-real-person) |支持使用已获得授权的真人肖像素材进行视频生成。 |
 
@@ -3544,7 +3545,7 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
 
    ```Bash
    npx --yes skills@latest add \
-     "https://arkdocs.tos-cn-beijing.volces.com/skills/" \
+     "https://asset.ark-doc-resources.cn/skills/" \
      --skill sd25-pe \
      --yes
    ```
@@ -3564,9 +3565,9 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
 <span id="2.5_multimodal_input"></span>
 ### 全模态输入
 
-> **注意**
+> **注意：真人肖像素材使用限制**
 >
-> Seedance-2.5 系列不支持直接上传含有真人人脸的参考图/视频。
+> Seedance-2.6 和 Seedance-2.5 系列不支持直接上传含有真人人脸的参考图片或视频。
 > 为了便利创作者对肖像的使用，平台推出了一系列解决方案，详情参见 [Doubao-Seedance 便利创作含肖像视频](https://ark.volcengine.com/docs/seedance-portrait-asset-guide)。
 
 **图片要求**
@@ -3581,7 +3582,7 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
   - **图生视频-首帧**：1 张
   - **图生视频-首尾帧**：2 张
   - **全模态参考生视频**：
-    - **Seedance-2.5**：30 张
+    - **Seedance-2.6、Seedance-2.5**：30 张
     - **Seedance-2.5-flash**：10 张
 
 **视频要求**
@@ -3592,14 +3593,14 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
 - **分辨率**：480p、720p、1080p、4K
 - **时长**：
   - 单段视频时长 [2, 30] s，所有视频总时长不超过 30 s。
-  - 在 **[视频编辑任务](https://ark.volcengine.com/docs/seedance-2-5#2.5_task_type_intro)** 中，被模型判定为待编辑的视频时长必须为 [4, 30] s。
+  - 在 **[视频编辑任务](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_task_type_intro)** 中，被模型判定为待编辑的视频时长必须为 [4, 30] s。
 - **单个视频尺寸**：
   - **宽高比（宽/高）**：[0.4, 2.5]
   - **宽高长度（px）**：[300, 6000]
   - **总像素数**：[614 × 664 = 407696, 4096 × 2160 = 8847360]
 
 - **数量上限**：
-  - **Seedance-2.5**：10 个
+  - **Seedance-2.6、Seedance-2.5**：10 个
   - **Seedance-2.5-flash**：5 个
 - **大小**：单个视频不超过 200 MB。
 - **帧率（FPS）**：[24, 60]
@@ -3617,7 +3618,7 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
 - **音频格式**：wav、mp3
 - **时长**：单段音频时长 [2, 30] s，所有音频总时长不超过 30 s。
 - **数量上限**：
-  - **Seedance-2.5**：10 段
+  - **Seedance-2.6、Seedance-2.5**：10 段
   - **Seedance-2.5-flash**：5 段
 - **大小**：单段音频不超过 15 MB，请求体大小不超过 64 MB。大文件请勿使用 Base64 编码。
 
@@ -3642,7 +3643,7 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
   |---|---|---|---|
   |非 4K |最大 RPM |600 |180 |
   |^^ |最大并发数 |10 |3 |
-  |4K（仅 Seedance-2.5） |最大 RPM |15 |15 |
+  |4K |最大 RPM |15 |15 |
   |^^ |最大并发数 |1 |1 |
 
 #### 非推理 API 请求频率限制

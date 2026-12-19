@@ -225,6 +225,11 @@
 | | |输入不含视频 |输入包含视频 | \
 | | |元/M token |元/M token |
 |:---|:---|---:|---:|
+|Doubao-Seedance-2.6 |720p |70.00 |42.00 |
+|^^ |1080p |77.00 |46.00 |
+|^^ |4K |31.00 |19.00 |
+|Doubao-Seedance-2.6-flash |720p |28.00 |17.00 |
+|^^ |1080p |25.00 |15.00 |
 |Doubao-Seedance-2.5 |480p、720p |70.00 |42.00 |
 |^^ |1080p |77.00 |46.00 |
 |^^ |4K |31.00 |19.00 |
@@ -241,7 +246,7 @@
 * 仅对成功生成的视频计费。因审核等原因导致生成失败的，不收取费用。
 * 视频价格估算公式：`token 单价 × token 用量`
 * token 用量估算公式：`(输入视频时长+输出视频时长) × 输出视频的宽 × 输出视频的高 × 输出视频的帧率/1024`，该计算结果为估算值，准确 token 用量以调用 API 后返回的 usage.**completion_tokens** 字段为准。
-* [Doubao-Seedance-2.5 样片（Draft）模式](https://ark.volcengine.com/docs/seedance-2-5#2.5_draft_mode) 包含两步任务，每个任务独立计费：
+* [Doubao-Seedance-2.5 样片（Draft）模式](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_draft_mode) 包含两步任务，每个任务独立计费：
   * Step 1：生成 Draft 视频，按 480p 视频计费。
   * Step 2：基于 Draft 生成正式视频，按目标分辨率计费：
       * token 单价**根据 Step 1 是否包含输入视频确定**。
@@ -254,9 +259,34 @@
 
 > **说明：最低 token 用量限制说明**
 >
-> 对于 Doubao-Seedance-2.0 系列、Doubao-Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制：
+> Doubao-Seedance-2.6 系列、Doubao-Seedance-2.5 系列和 Doubao-Seedance-2.0 系列在输入包含视频时均有最低 token 用量限制：
 > * 如果估算 token 用量 ＜ 最低 token 用量，则按最低 token 用量计算视频价格。
 > * 最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 [Doubao-Seedance-2.0 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 、[Doubao-Seedance-2.5 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 或使用 [Seedance-2.0 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) 、[Seedance-2.5 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh) 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage.**completion_tokens** 字段为准。
+
+<span id="sd26_price"></span>
+#### Doubao-Seedance-2.6 系列
+
+**选项：输入不含视频**
+
+以下价格均按 16:9、输出视频时长 5 秒估算。
+
+|模型 |价格口径 |720p |1080p |4K |
+|:---|:---|---:|---:|---:|
+|Doubao-Seedance-2.6 |视频单价<br>元/个 |7.56 |18.71 |30.13 |
+|^^ |折合价格<br>元/秒 |1.51 |3.74 |6.03 |
+|Doubao-Seedance-2.6-flash |视频单价<br>元/个 |3.02 |6.08 |不支持 |
+|^^ |折合价格<br>元/秒 |0.60 |1.22 |不支持 |
+
+**选项：输入包含视频**
+
+以下价格均按 16:9、输入视频时长 2～30 秒、输出视频时长 5 秒估算。价格下限对应输入 2～4 秒，价格上限对应输入 30 秒。
+
+|模型 |视频价格范围 |视频价格范围 |视频价格范围 | \
+| |720p |1080p |4K | \
+| |元/个 |元/个 |元/个 |
+|:---|---:|---:|---:|
+|Doubao-Seedance-2.6 |8.16～31.75 |20.12～78.25 |33.24～129.28 |
+|Doubao-Seedance-2.6-flash |3.30～12.85 |6.56～25.52 |不支持 |
 
 <span id="sd25_price"></span>
 #### Doubao-Seedance-2.5 系列
@@ -267,10 +297,14 @@
 
 |模型 |价格口径 |480p |720p |1080p |4K |
 |:---|:---|---:|---:|---:|---:|
-|Doubao-Seedance-2.5 |视频单价<br>元/个 |3.36 |7.56 |18.71 |30.13 |
-|^^ |折合价格<br>元/秒 |0.67 |1.51 |3.74 |6.03 |
-|Doubao-Seedance-2.5-flash |视频单价<br>元/个 |2.21 |4.97 |不支持 |不支持 |
-|^^ |折合价格<br>元/秒 |0.44 |0.99 |不支持 |不支持 |
+| Doubao-Seedance-2.5 | 视频单价 | 3.36 | 7.56 | 18.71 | 30.13 | \
+|  | 元/个 |  |  |  |  |
+| ^^ | 折合价格 | 0.67 | 1.51 | 3.74 | 6.03 | \
+|  | 元/秒 |  |  |  |  |
+| Doubao-Seedance-2.5-flash | 视频单价 | 2.21 | 4.97 | 不支持 | 不支持 | \
+|  | 元/个 |  |  |  |  |
+| ^^ | 折合价格 | 0.44 | 0.99 | 不支持 | 不支持 | \
+|  | 元/秒 |  |  |  |  |
 
 **选项：输入包含视频**
 
@@ -294,12 +328,18 @@
 
 |模型 |价格口径 |480p |720p |1080p |4K |
 |:---|:---|---:|---:|---:|---:|
-|Doubao-Seedance-2.0 |视频单价<br>元/个 |2.31 |4.97 |12.39 |25.27 |
-|^^ |折合价格<br>元/秒 |0.46 |0.99 |2.48 |5.05 |
-|Doubao-Seedance-2.0-fast |视频单价<br>元/个 |1.86 |4.00 |不支持 |不支持 |
-|^^ |折合价格<br>元/秒 |0.37 |0.80 |不支持 |不支持 |
-|Doubao-Seedance-2.0-mini |视频单价<br>元/个 |1.16 |2.48 |不支持 |不支持 |
-|^^ |折合价格<br>元/秒 |0.23 |0.50 |不支持 |不支持 |
+| Doubao-Seedance-2.0 | 视频单价 | 2.31 | 4.97 | 12.39 | 25.27 | \
+|  | 元/个 |  |  |  |  |
+| ^^ | 折合价格 | 0.46 | 0.99 | 2.48 | 5.05 | \
+|  | 元/秒 |  |  |  |  |
+| Doubao-Seedance-2.0-fast | 视频单价 | 1.86 | 4.00 | 不支持 | 不支持 | \
+|  | 元/个 |  |  |  |  |
+| ^^ | 折合价格 | 0.37 | 0.80 | 不支持 | 不支持 | \
+|  | 元/秒 |  |  |  |  |
+| Doubao-Seedance-2.0-mini | 视频单价 | 1.16 | 2.48 | 不支持 | 不支持 | \
+|  | 元/个 |  |  |  |  |
+| ^^ | 折合价格 | 0.23 | 0.50 | 不支持 | 不支持 | \
+|  | 元/秒 |  |  |  |  |
 
 **选项：输入包含视频**
 

@@ -13,11 +13,11 @@ Seedream-5.5 的特色能力如下。
 
 | 特色能力 | 能力介绍 | 效果预览 |
 | --- | --- | --- |
-| [多轮编辑一致性](#consistent-editing) | 支持基于同一主体进行连续编辑，在多轮修改中保持主体特征、画面结构和视觉风格的一致性。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4) | \
+| [多轮编辑一致性](#consistent-editing) | 支持基于同一主体进行连续编辑，在多轮修改中保持主体特征、画面结构和视觉风格的一致性。 | [视频](https://asset.ark-doc-resources.cn/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4) | \
 |  |  |  |
-| [原生 RGBA 图片](#native-rgba) | 支持文生图和图生图直接生成带透明通道的原生 RGBA 图片，适用于贴纸、图标、商品素材等需要透明通道的场景。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-rgba-demo-cn.mp4) | \
+| [原生 RGBA 图片](#native-rgba) | 支持文生图和图生图直接生成带透明通道的原生 RGBA 图片，适用于贴纸、图标、商品素材等需要透明通道的场景。 | [视频](https://asset.ark-doc-resources.cn/videos/image-generation/seedream-5-5-rgba-demo-cn.mp4) | \
 |  |  |  |
-| [更精细的图层拆分](#fine-layer-decomposition) 及 [富文本 OCR](#rich-text-ocr) | 支持将单张图片拆分为 1 张底图和最多 99 个可独立编辑的图层，并支持设置最大输出图片数。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-ocr-demo-cn.mp4) | \
+| [更精细的图层拆分](#fine-layer-decomposition) 及 [富文本 OCR](#rich-text-ocr) | 支持将单张图片拆分为 1 张底图和最多 99 个可独立编辑的图层，并支持设置最大输出图片数。 | [视频](https://asset.ark-doc-resources.cn/videos/image-generation/seedream-5-5-ocr-demo-cn.mp4) | \
 |  | 模型为规整文字图层返回文字内容、位置和近似样式等富文本 OCR 信息，供设计工具或应用完成文字图层的二次编辑与合成。 |  |
 
 <span id="capability-overview"></span>
@@ -25,28 +25,30 @@ Seedream-5.5 的特色能力如下。
 
 Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力基础上，重点增强多轮编辑一致性，并扩展 RGBA 图片生成的场景和输入范围，支持更精细的图层拆分和富文本 OCR。三款模型的主要能力区别如下：
 
-| 模型名称 || [Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) | [Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) | [Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
+| **模型名称** || [Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) | [Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) | [Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 | --- | --- | --- | --- | --- |
-| Model ID || doubao-seedream-5-5-261028 | doubao-seedream-5-0-pro-260628 | doubao-seedream-5-0-flash-260915 |
-| [文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195) || ◉ | ◉ | ◉ |
-| [单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063) || ◉ | ◉ | ◉ |
-| [多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f) || ◉，最多输入 10 张参考图 | ◉，最多输入 10 张参考图 | ◉，最多输入 10 张参考图 |
-| 图层拆分|| ◉，1 张底图 + 最多 99 个图层 | ◉，1 张底图 + 最多 16 个图层 | ◉，1 张底图 + 最多 16 个图层 |
-| [原生 RGBA 图片](#native-rgba) | 文生图 | ◉ | ◯ | ◯ |
+| **Model ID** || doubao-seedream-5-5-261028 | doubao-seedream-5-0-pro-260628 | doubao-seedream-5-0-flash-260915 |
+| **[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** || ◉ | ◉ | ◉ |
+| **[单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** || ◉ | ◉ | ◉ |
+| **[多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)** || ◉ | ◉ | ◉ |
+| **图层拆分**|| ◉ | ◉ | ◉ |
+| **[原生 RGBA 图片](#native-rgba)** | **↳ 文生图** | ◉ | ◯ | ◯ |
 | ^^ |  |  |  |  | \
-|  | 图生图 | ◉，最多输入 10 张参考图，输入图无需带透明通道 | ◉，仅支持输入 1 张带透明通道的 PNG 参考图 | ◉，仅支持输入 1 张带透明通道的 PNG 参考图 |
-| 设置最大输出图片数<blockquote>图层拆分</blockquote> || ◉，支持指定 2–100 张，包含底图和图层 | ◯ | ◯ |
-| [富文本 OCR](#rich-text-ocr) || ◉ | ◯ | ◯ |
-| 模型参数 | 分辨率<blockquote>图片生成</blockquote> | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
+|  | **↳ 图生图** | ◉ | ◉ | ◉ |
+| **设置最大输出图片数**<blockquote>图层拆分</blockquote> || ◉ | ◯ | ◯ |
+| **[富文本 OCR](#rich-text-ocr)** || ◉ | ◯ | ◯ |
+| **模型参数** | **分辨率**<blockquote>图片生成</blockquote> | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
 |  |  | 方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] | 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] | 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
 | ^^ |  |  |  |  | \
-|  | 分辨率<blockquote>图层拆分</blockquote> | 1K、1.5K、2K、auto（默认值） | 1K、1.5K、2K、auto（默认值） | 1K、1.5K、2K、auto（默认值） |
+|  | **分辨率**<blockquote>图层拆分</blockquote> | 1K、1.5K、2K、auto（默认值） | 1K、1.5K、2K、auto（默认值） | 1K、1.5K、2K、auto（默认值） |
 | ^^ |  |  |  |  | \
-|  | 图片文件格式 | png（默认值）、jpeg | png、jpeg（默认值） | png、jpeg（默认值） |
+|  | **图片文件格式** | png（默认值）、jpeg | png、jpeg（默认值） | png、jpeg（默认值） |
 | ^^ |  |  |  |  | \
-|  | 背景类型<blockquote>图片生成</blockquote> | auto（默认值）、transparent、opaque | transparent、opaque（默认值） | transparent、opaque（默认值） |
+|  | **背景类型**<blockquote>图片生成</blockquote> | auto（默认值）、transparent、opaque | transparent、opaque（默认值） | transparent、opaque（默认值） |
 | ^^ |  |  |  |  | \
-|  | 提示词优化模式 | 标准模式（默认值） | 标准模式（默认值）, 极速模式 | 标准模式（默认值） |
+|  | **提示词优化模式** | 标准模式（默认值） | 标准模式（默认值）, 极速模式 | 标准模式（默认值） |
+
+◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 
 <span id="basic-usage"></span>
 ## 基础使用
@@ -74,7 +76,7 @@ Seedream-5.5 支持对同一图片进行连续编辑，并增强多轮编辑中�
 
 | 原始输入 | 第一轮<blockquote>添加泡泡糖</blockquote> | 第二轮<blockquote>添加太阳镜</blockquote> | 第三轮<blockquote>更改太阳镜款式</blockquote> | 多轮编辑效果 |
 | --- | --- | --- | --- | --- |
-| ![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png) | ![第一轮添加泡泡糖](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-round-1-20261103.png) | ![第二轮添加太阳镜](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-round-2-20261103.png) | ![第三轮更改太阳镜款式](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-round-3-sunglasses-20261103.png) | ![多轮编辑效果](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-demo2.gif) |
+| ![](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-input.png) | ![第一轮添加泡泡糖](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-round-1-20261103.png) | ![第二轮添加太阳镜](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-round-2-20261103.png) | ![第三轮更改太阳镜款式](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-round-3-sunglasses-20261103.png) | ![多轮编辑效果](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-demo2.gif) |
 
 **选项：cURL**
 
@@ -85,7 +87,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "让人物用嘴吹出一个圆润、半透明的粉色泡泡糖泡泡。保持人物身份、面部特征、视线、发型、珍珠耳饰、服装、姿态、蓝色背景、构图和画面风格不变。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-input.png",
     "size": "2K",
     "output_format": "png",
     "background": "opaque",
@@ -110,7 +112,7 @@ client = Ark(
 response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="让人物用嘴吹出一个圆润、半透明的粉色泡泡糖泡泡。保持人物身份、面部特征、视线、发型、珍珠耳饰、服装、姿态、蓝色背景、构图和画面风格不变。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-input.png",
     size="2K",
     output_format="png",
     background="opaque",
@@ -146,7 +148,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-5-261028")
                 .prompt("让人物用嘴吹出一个圆润、半透明的粉色泡泡糖泡泡。保持人物身份、面部特征、视线、发型、珍珠耳饰、服装、姿态、蓝色背景、构图和画面风格不变。")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-input.png"))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .background(Background.OPAQUE)
@@ -186,7 +188,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:          "doubao-seedream-5-5-261028",
 		Prompt:         model.NewOptString("让人物用嘴吹出一个圆润、半透明的粉色泡泡糖泡泡。保持人物身份、面部特征、视线、发型、珍珠耳饰、服装、姿态、蓝色背景、构图和画面风格不变。"),
-		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png")),
+		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-input.png")),
 		Size:           model.NewOptString("2K"),
 		OutputFormat:   model.NewOptOutputFormat(model.OutputFormatPNG),
 		Background:     model.NewOptBackground(model.BackgroundOpaque),
@@ -223,7 +225,7 @@ response = client.images.generate(
     background="opaque",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-multi-round-editing-input.png",
         "watermark": True,
     },
 )
@@ -251,7 +253,7 @@ Seedream-5.5 支持通过文生图和图生图直接生成带透明通道的 RGB
 
 | 提示词 | 输出图 |
 | --- | --- |
-| 透明亚克力立牌，圣诞主题，矩形轮廓，四周有一圈白色细描边衬托透明基材。整体是手账拼贴风：中心是一张红绿双色黑胶唱片 + 金色边圈，唱片周围环绕立体感的橡果叶片 & 松枝圣诞花环，花环四周点缀着手绘感的红色浆果、金色四角星、驯鹿、雪花小贴纸；下方叠印一条极简白色音乐播放 UI——播放/暂停控制按钮、进度条（01:24 / 04:32）、音量图标。色调以复古红、森林绿、香槟金 + 米白为主。立牌上偶有亚克力厚度带来的高光折射，营造真实产品质感。设为透明背景。 | ![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-text-to-image-output.png) |
+| 透明亚克力立牌，圣诞主题，矩形轮廓，四周有一圈白色细描边衬托透明基材。整体是手账拼贴风：中心是一张红绿双色黑胶唱片 + 金色边圈，唱片周围环绕立体感的橡果叶片 & 松枝圣诞花环，花环四周点缀着手绘感的红色浆果、金色四角星、驯鹿、雪花小贴纸；下方叠印一条极简白色音乐播放 UI——播放/暂停控制按钮、进度条（01:24 / 04:32）、音量图标。色调以复古红、森林绿、香槟金 + 米白为主。立牌上偶有亚克力厚度带来的高光折射，营造真实产品质感。设为透明背景。 | ![](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-text-to-image-output.png) |
 
 **选项：cURL**
 
@@ -408,7 +410,7 @@ for item in response.data:
 
 | 提示词 | 输入图 1 | 输入图 2 | 输出图 |
 | --- | --- | --- | --- |
-| 分别提取图1和图2中的贴纸元素，将提取出的所有贴纸放在同一张透明背景图片中。保留每个贴纸原有的文字、颜色、形状和细节，去除贴纸以外的背景；各贴纸独立摆放、互不重叠，边缘清晰完整。 | ![用于提取贴纸元素的第一张参考图](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test3.png) | ![用于提取贴纸元素的第二张参考图](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test4.png) | ![从两张参考图提取贴纸后生成的透明背景图片](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-transparent-stickers-output-20261103.png) |
+| 分别提取图1和图2中的贴纸元素，将提取出的所有贴纸放在同一张透明背景图片中。保留每个贴纸原有的文字、颜色、形状和细节，去除贴纸以外的背景；各贴纸独立摆放、互不重叠，边缘清晰完整。 | ![用于提取贴纸元素的第一张参考图](https://asset.ark-doc-resources.cn/images/image-generation/ocr-test3.png) | ![用于提取贴纸元素的第二张参考图](https://asset.ark-doc-resources.cn/images/image-generation/ocr-test4.png) | ![从两张参考图提取贴纸后生成的透明背景图片](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-transparent-stickers-output-20261103.png) |
 
 **选项：cURL**
 
@@ -420,8 +422,8 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
     "model": "doubao-seedream-5-5-261028",
     "prompt": "分别提取图1和图2中的贴纸元素，将提取出的所有贴纸放在同一张透明背景图片中。保留每个贴纸原有的文字、颜色、形状和细节，去除贴纸以外的背景；各贴纸独立摆放、互不重叠，边缘清晰完整。",
     "image": [
-      "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test3.png",
-      "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test4.png"
+      "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test3.png",
+      "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test4.png"
     ],
     "size": "2K",
     "output_format": "png",
@@ -448,8 +450,8 @@ response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="分别提取图1和图2中的贴纸元素，将提取出的所有贴纸放在同一张透明背景图片中。保留每个贴纸原有的文字、颜色、形状和细节，去除贴纸以外的背景；各贴纸独立摆放、互不重叠，边缘清晰完整。",
     image=[
-        "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test3.png",
-        "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test4.png",
+        "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test3.png",
+        "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test4.png",
     ],
     size="2K",
     output_format="png",
@@ -488,8 +490,8 @@ public class ImageGenerationsExample {
                 .model("doubao-seedream-5-5-261028")
                 .prompt("分别提取图1和图2中的贴纸元素，将提取出的所有贴纸放在同一张透明背景图片中。保留每个贴纸原有的文字、颜色、形状和细节，去除贴纸以外的背景；各贴纸独立摆放、互不重叠，边缘清晰完整。")
                 .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
-                        "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test3.png",
-                        "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test4.png")))
+                        "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test3.png",
+                        "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test4.png")))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .background(Background.TRANSPARENT)
@@ -530,8 +532,8 @@ func main() {
 		Model:  "doubao-seedream-5-5-261028",
 		Prompt: model.NewOptString("分别提取图1和图2中的贴纸元素，将提取出的所有贴纸放在同一张透明背景图片中。保留每个贴纸原有的文字、颜色、形状和细节，去除贴纸以外的背景；各贴纸独立摆放、互不重叠，边缘清晰完整。"),
 		Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
-			"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test3.png",
-			"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test4.png",
+			"https://asset.ark-doc-resources.cn/images/image-generation/ocr-test3.png",
+			"https://asset.ark-doc-resources.cn/images/image-generation/ocr-test4.png",
 		})),
 		Size:           model.NewOptString("2K"),
 		OutputFormat:   model.NewOptOutputFormat(model.OutputFormatPNG),
@@ -570,8 +572,8 @@ response = client.images.generate(
     response_format="url",
     extra_body={
         "image": [
-            "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test3.png",
-            "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test4.png",
+            "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test3.png",
+            "https://asset.ark-doc-resources.cn/images/image-generation/ocr-test4.png",
         ],
         "watermark": True,
     },
@@ -604,13 +606,13 @@ Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方�
 
 | 输入图 | 输出底图 | 输出图层总览 |
 | --- | --- | --- |
-| ![包含多只动物的山林、河流和露营场景插画](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/animal-test.jpeg) | ![动物场景插画的底图](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-base-20261104.png) | ![32 个独立动物图层，按 z_index 排序，每行展示 4 张](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layers-overview-transparent-20261104.png) |
+| ![包含多只动物的山林、河流和露营场景插画](https://asset.ark-doc-resources.cn/images/image-generation/animal-test.jpeg) | ![动物场景插画的底图](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-base-20261104.png) | ![32 个独立动物图层，按 z_index 排序，每行展示 4 张](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layers-overview-transparent-20261104.png) |
 
 **查看完整输出结果**
 
 > **说明**
 >
-> 下载 [完整示例包（ZIP，约 67 MB）](https://arkdocs.tos-cn-beijing.volces.com/files/image-generation/seedream-5-5-animal-layers-20261104-v2.zip)，获取底图、32 个透明动物图层及交互演示页面。
+> 下载 [完整示例包（ZIP，约 67 MB）](https://asset.ark-doc-resources.cn/files/image-generation/seedream-5-5-animal-layers-20261104-v2.zip)，获取底图、32 个透明动物图层及交互演示页面。
 >
 > 解压后，在浏览器中打开 `preview.html`，点击动物图层卡片，可逐一隐藏或显示图层，查看图层还原效果。
 
@@ -620,11 +622,11 @@ Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方�
 
 | 图层 1：白头海雕 | 图层 7：大熊猫 | 图层 11：斑马 |
 | --- | --- | --- |
-| ![图层 1，展翅飞行的白头海雕](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layer-01-20261104.png) | ![图层 7，趴在树枝上的大熊猫](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layer-07-20261104.png) | ![图层 11，站在木桥上的斑马](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layer-11-20261104.png) |
+| ![图层 1，展翅飞行的白头海雕](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layer-01-20261104.png) | ![图层 7，趴在树枝上的大熊猫](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layer-07-20261104.png) | ![图层 11，站在木桥上的斑马](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layer-11-20261104.png) |
 
 | 图层 17：狮子 | 图层 24：狐狸 | 图层 32：青蛙 |
 | --- | --- | --- |
-| ![图层 17，在草地上行走的狮子](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layer-17-20261104.png) | ![图层 24，坐在篝火旁的狐狸](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layer-24-20261104.png) | ![图层 32，站在荷叶上的青蛙](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-animal-layer-32-20261104.png) |
+| ![图层 17，在草地上行走的狮子](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layer-17-20261104.png) | ![图层 24，坐在篝火旁的狐狸](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layer-24-20261104.png) | ![图层 32，站在荷叶上的青蛙](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-animal-layer-32-20261104.png) |
 
 ### 调用示例
 
@@ -639,7 +641,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/images/generations" \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "每只动物作为一个完整的独立图层，同种动物分别拆分；保留造型、颜色、姿态、白色描边及原位置；非动物元素统一保留在底图，并自然补全移除动物后的区域。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/animal-test.jpeg",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/animal-test.jpeg",
     "layer_decomposition": true,
     "layer_decomposition_options": {
       "max_images": 40,
@@ -668,7 +670,7 @@ client = Ark(
 response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="每只动物作为一个完整的独立图层，同种动物分别拆分；保留造型、颜色、姿态、白色描边及原位置；非动物元素统一保留在底图，并自然补全移除动物后的区域。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/animal-test.jpeg",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/animal-test.jpeg",
     layer_decomposition=True,
     layer_decomposition_options={
         "max_images": 40,
@@ -708,7 +710,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-5-261028")
                 .prompt("每只动物作为一个完整的独立图层，同种动物分别拆分；保留造型、颜色、姿态、白色描边及原位置；非动物元素统一保留在底图，并自然补全移除动物后的区域。")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/animal-test.jpeg"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/animal-test.jpeg"))
                 .layerDecomposition(true)
                 .layerDecompositionOptions(LayerDecompositionOptions.builder()
                         .maxImages(40)
@@ -752,7 +754,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "doubao-seedream-5-5-261028",
 		Prompt:             model.NewOptString("每只动物作为一个完整的独立图层，同种动物分别拆分；保留造型、颜色、姿态、白色描边及原位置；非动物元素统一保留在底图，并自然补全移除动物后的区域。"),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/animal-test.jpeg")),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://asset.ark-doc-resources.cn/images/image-generation/animal-test.jpeg")),
 		LayerDecomposition: model.NewOptBool(true),
 		LayerDecompositionOptions: model.NewOptLayerDecompositionOptions(model.LayerDecompositionOptions{
 			MaxImages:       model.NewOptInt32(40),
@@ -792,7 +794,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/animal-test.jpeg",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/animal-test.jpeg",
         "layer_decomposition": True,
         "layer_decomposition_options": {
             "max_images": 40,
@@ -811,7 +813,7 @@ for item in response.data:
 
 Seedream 5.5 支持在图层拆分时，为规整文字图层提供文字内容、位置、文本行旋转角，以及相似字体、文字重建字号、附加字符间距等富文本 OCR 信息。这些信息可与拆分后的图层结合，供设计工具或应用实现文字修改、本地化和模板复用。
 
-![Seedream 5.5 拆分原图，返回底图、独立图层和规整文字的 OCR 结果，供应用或设计工具编辑文字并重新合成图层](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview-v2.svg)
+![Seedream 5.5 拆分原图，返回底图、独立图层和规整文字的 OCR 结果，供应用或设计工具编辑文字并重新合成图层](https://asset.ark-doc-resources.cn/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview-v2.svg)
 
 ### 效果示例
 
@@ -821,7 +823,15 @@ Seedream 5.5 支持在图层拆分时，为规整文字图层提供文字内容�
 
 | 输入图 | 文字图层 | OCR 识别结果 |
 | --- | --- | --- |
-| ![包含倾斜的 THANK YOU 和 SO MUCH! 文字的输入海报](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png) | ![SO MUCH! 文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) | **文字**：<code>SO MUCH!</code><br>**文本行边界框（轴对齐）**：<code>[138, 688, 783, 883]</code><br>**文本行未旋转边界框**：<code>[149, 719, 771, 826]</code><br>**文本行旋转角**：<code>-6.5°</code>（逆时针）<br>**相似字体**：Barlow<br>**文字重建字号**：<code>142.9 px</code><br>**附加字符间距**：<code>0 px</code><br>**文字颜色**：<code>#1B3B8F</code><br>**粗体 / 斜体**：<code>true / false</code> |
+| ![包含倾斜的 THANK YOU 和 SO MUCH! 文字的输入海报](https://asset.ark-doc-resources.cn/images/image-generation/ocr-xuanzhaun2.png) | ![SO MUCH! 文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) | **文字**：<code>SO MUCH!</code> | \
+|  |  | **文本行边界框（轴对齐）**：<code>[138, 688, 783, 883]</code> | \
+|  |  | **文本行未旋转边界框**：<code>[149, 719, 771, 826]</code> | \
+|  |  | **文本行旋转角**：<code>-6.5°</code>（逆时针） | \
+|  |  | **相似字体**：Barlow | \
+|  |  | **文字重建字号**：<code>142.9 px</code> | \
+|  |  | **附加字符间距**：<code>0 px</code> | \
+|  |  | **文字颜色**：<code>#1B3B8F</code> | \
+|  |  | **粗体 / 斜体**：<code>true / false</code> |
 
 **文字图层响应示例**
 
@@ -881,27 +891,27 @@ Seedream 5.5 支持在图层拆分时，为规整文字图层提供文字内容�
 以下编号对应本次响应中的 `z_index`。
 **输出底图**
 
-![海报拆分后生成的底图](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-base-20261202.png)
+![海报拆分后生成的底图](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-base-20261202.png)
 
 **返回 OCR 结果的图层**
 
 | 图层 2：日期 | 图层 4：标题文字“THANK YOU” | 图层 5：标题文字“SO MUCH!” |
 | --- | --- | --- |
-| ![日期图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-date-20261202.png) | ![返回 OCR 结果的 THANK YOU 标题文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-thank-you-20261202.png) | ![返回 OCR 结果的 SO MUCH 标题文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |
+| ![日期图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-date-20261202.png) | ![返回 OCR 结果的 THANK YOU 标题文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-thank-you-20261202.png) | ![返回 OCR 结果的 SO MUCH 标题文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |
 
 | 图层 6：演示者 | 图层 7：获赠者 | 图层 9：邮箱 |
 | --- | --- | --- |
-| ![演示者文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-by-20261202.png) | ![获赠者文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-to-20261202.png) | ![邮箱文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-email-20261202.png) |
+| ![演示者文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-presented-by-20261202.png) | ![获赠者文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-presented-to-20261202.png) | ![邮箱文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-email-20261202.png) |
 
 | 图层 10：社交媒体 | 图层 11：电话号码 | 图层 12：网站 |
 | --- | --- | --- |
-| ![社交媒体文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-social-media-20261202.png) | ![电话号码文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-phone-number-20261202.png) | ![网站文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-website-20261202.png) |
+| ![社交媒体文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-social-media-20261202.png) | ![电话号码文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-phone-number-20261202.png) | ![网站文字图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-website-20261202.png) |
 
 **未返回 OCR 结果的图层**
 
 | 图层 1：品牌标识 | 图层 3：建筑主体 | 图层 8：箭头 |
 | --- | --- | --- |
-| ![品牌标识图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-brand-20261202.png) | ![建筑主体图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-big-ben-20261202.png) | ![箭头图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-arrow-20261202.png) |
+| ![品牌标识图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-brand-20261202.png) | ![建筑主体图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-big-ben-20261202.png) | ![箭头图层](https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-ocr-rotated-arrow-20261202.png) |
 
 <!--
 
@@ -913,7 +923,7 @@ Seedream 5.5 支持在图层拆分时，为规整文字图层提供文字内容�
 
 以下示例包使用本节的海报和 OCR 数据，默认选中文字图层“SO MUCH!”，用于体验文字编辑、倾斜文字重建和图层合成。
 
-下载 [完整示例包（ZIP，约 8.6 MB）](https://arkdocs.tos-cn-beijing.volces.com/files/image-generation/seedream-5-5-ocr-interactive-example-20261202-v4.zip)。包内包含输入海报、底图、12 个非水印图层、OCR 数据、离线字体及交互页面。
+下载 [完整示例包（ZIP，约 8.6 MB）](https://asset.ark-doc-resources.cn/files/image-generation/seedream-5-5-ocr-interactive-example-20261202-v4.zip)。包内包含输入海报、底图、12 个非水印图层、OCR 数据、离线字体及交互页面。
 
 - **打开示例**：解压后，用浏览器打开 `seedream-55-ocr-preview.html`，保持解压后的目录结构不变。
 - **查看参数**：选择文字图层和文字行，查看 `bounding_box`、`unrotated_bounding_box`、`rotation_angle` 及 10 项样式，并切换文字框以对照几何信息。
@@ -946,7 +956,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "将图片中的元素拆分成独立图层",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/ocr-xuanzhaun2.png",
     "layer_decomposition": true,
     "layer_decomposition_options": {
       "max_images": 15,
@@ -975,7 +985,7 @@ client = Ark(
 response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="将图片中的元素拆分成独立图层",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/ocr-xuanzhaun2.png",
     layer_decomposition=True,
     layer_decomposition_options={
         "max_images": 15,
@@ -1017,7 +1027,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-5-261028")
                 .prompt("将图片中的元素拆分成独立图层")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/ocr-xuanzhaun2.png"))
                 .layerDecomposition(true)
                 .layerDecompositionOptions(LayerDecompositionOptions.builder()
                         .maxImages(15)
@@ -1067,7 +1077,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "doubao-seedream-5-5-261028",
 		Prompt:             model.NewOptString("将图片中的元素拆分成独立图层"),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png")),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://asset.ark-doc-resources.cn/images/image-generation/ocr-xuanzhaun2.png")),
 		LayerDecomposition: model.NewOptBool(true),
 		LayerDecompositionOptions: model.NewOptLayerDecompositionOptions(model.LayerDecompositionOptions{
 			MaxImages:       model.NewOptInt32(15),
@@ -1116,7 +1126,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/ocr-xuanzhaun2.png",
         "layer_decomposition": True,
         "layer_decomposition_options": {
             "max_images": 15,
@@ -1152,7 +1162,7 @@ for item in response.data:
 
 | 响应层级 | 字段名 | 含义 |
 | --- | --- | --- |
-| ![富文本 OCR 字段层级：文本行包含文本行边界框（轴对齐）、文本行未旋转边界框、文本行旋转角和文本片段；片段样式包含相似字体、文字重建字号、附加字符间距、文字颜色及布尔样式字段](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-field-hierarchy-v1.svg) | `text_recognition` | 当前文字图层的富文本 OCR 结果。 |
+| ![富文本 OCR 字段层级：文本行包含文本行边界框（轴对齐）、文本行未旋转边界框、文本行旋转角和文本片段；片段样式包含相似字体、文字重建字号、附加字符间距、文字颜色及布尔样式字段](https://asset.ark-doc-resources.cn/flowcharts/image-generation/seedream-5-5-ocr-field-hierarchy-v1.svg) | `text_recognition` | 当前文字图层的富文本 OCR 结果。 |
 | ^^ | `text_recognition.text` | 当前图层的完整纯文本，按从上到下、从左到右的顺序排列，行间以 `\n` 分隔。 |
 | ^^ | `text_recognition.lines[]` | 按顺序排列的文本行列表，每个元素对应一个文本行，包含位置和按样式划分的文本片段。 |
 | ^^ | `lines[].bounding_box` | 文本行边界框（轴对齐），用于定位文本行在底图中的覆盖范围。包含绝对坐标 `absolute` 和归一化坐标 `normalized`。 |
@@ -1192,7 +1202,7 @@ for item in response.data:
 
 下图以与底图水平轴存在旋转角度的 `SO MUCH!` 的实际 OCR 结果为例，展示三个几何信息参数的区别及使用方式：
 
-![SO MUCH! 的三栏几何示意：左栏虚线框为 bounding_box，框定文字覆盖范围，倾斜实线框为文本行未旋转边界框旋转后的位置，非 bounding_box；unrotated_bounding_box 提供未旋转的位置和尺寸参考；rotation_angle 为 -6.5°，表示绕文本行未旋转边界框的中心逆时针旋转整行文字；图中的坐标为绝对坐标值](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-so-much-geometry-v2.svg)
+![SO MUCH! 的三栏几何示意：左栏虚线框为 bounding_box，框定文字覆盖范围，倾斜实线框为文本行未旋转边界框旋转后的位置，非 bounding_box；unrotated_bounding_box 提供未旋转的位置和尺寸参考；rotation_angle 为 -6.5°，表示绕文本行未旋转边界框的中心逆时针旋转整行文字；图中的坐标为绝对坐标值](https://asset.ark-doc-resources.cn/flowcharts/image-generation/seedream-5-5-ocr-so-much-geometry-v2.svg)
 
 - **左图**：虚线框 `[138, 688, 783, 883]` 是 `bounding_box` 标示的文字覆盖范围；倾斜实线框是文本行未旋转边界框旋转后的位置，两者表示的范围不同。
 - **中图**：实线框 `[149, 719, 771, 826]` 是 `unrotated_bounding_box` 标示的文本行未旋转时的边界范围，可作为重建文本行的位置与尺寸参考。
@@ -1333,7 +1343,7 @@ for item in response.data:
 
 * 图片 URL：请确保图片 URL 可被访问。
 
-  示例：`https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-transparent-input.png`
+  示例：`https://asset.ark-doc-resources.cn/images/image-generation/seedream-5-5-transparent-input.png`
 
 * Base64 编码：请遵循格式 `data:image/<IMAGE_FORMAT>;base64,<BASE64_ENCODING>`。将 `<IMAGE_FORMAT>` 替换为小写图片格式（如 `png`），例如 `data:image/png;base64,<BASE64_IMAGE>`。
 

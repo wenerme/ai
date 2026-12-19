@@ -375,7 +375,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/image_process_1.jpg"  # Enter the image URL.
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/image_process_1.jpg"  # Enter the image URL.
                 },
                 {
                     "type": "input_text",

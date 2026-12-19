@@ -1093,7 +1093,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png",
     "layer_decomposition": true,
     "size": "2K",
     "output_format": "jpeg",
@@ -1155,7 +1155,7 @@ client = Ark(
 response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png",
     layer_decomposition=True,
     size="2K",
     output_format="jpeg",
@@ -1229,7 +1229,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-5-261028")
                 .prompt("将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png"))
                 .layerDecomposition(true)
                 .size("2K")
                 .outputFormat(OutputFormat.JPEG)
@@ -1306,7 +1306,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "doubao-seedream-5-5-261028",
 		Prompt:             model.NewOptString("将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。"),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png"})),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png"})),
 		LayerDecomposition: model.NewOptBool(true),
 		Size:               model.NewOptString("2K"),
 		OutputFormat:       model.NewOptOutputFormat(model.OutputFormatJpeg),
@@ -1379,7 +1379,7 @@ response = client.images.generate(
     output_format="jpeg",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png",
         "layer_decomposition": True,
         "watermark": True,
     },
@@ -1437,7 +1437,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png",
     "size": "2K",
     "output_format": "png",
     "response_format": "url",
@@ -1483,7 +1483,7 @@ client = Ark(
 response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png",
     size="2K",
     output_format="png",
     response_format="url",
@@ -1540,7 +1540,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-5-261028")
                 .prompt("根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png"))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .responseFormat(ResponseFormat.URL)
@@ -1601,7 +1601,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:          "doubao-seedream-5-5-261028",
 		Prompt:         model.NewOptString("根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。"),
-		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png"})),
+		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png"})),
 		Size:           model.NewOptString("2K"),
 		OutputFormat:   model.NewOptOutputFormat(model.OutputFormatPNG),
 		ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -1656,7 +1656,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png",
         "watermark": True,
     },
 )
@@ -1970,7 +1970,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "保持模特姿势和液态服装的流动形状不变。将服装材质从银色金属改为完全透明的清水（或玻璃）。透过液态水流，可以看到模特的皮肤细节。光影从反射变为折射。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imageToimage.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imageToimage.png",
     "size": "2K",
     "output_format":"png",
     "watermark": true
@@ -2017,7 +2017,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-5-5-261028",
     prompt="保持模特姿势和液态服装的流动形状不变。将服装材质从银色金属改为完全透明的清水（或玻璃）。透过液态水流，可以看到模特的皮肤细节。光影从反射变为折射。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imageToimage.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imageToimage.png",
     size="2K",
     output_format="png",
     response_format="url",
@@ -2082,7 +2082,7 @@ public class ImageGenerationsExample {
                 .model("doubao-seedream-5-5-261028") // Replace with Model ID
                 .prompt("保持模特姿势和液态服装的流动形状不变。将服装材质从银色金属改为完全透明的清水（或玻璃）。透过液态水流，可以看到模特的皮肤细节。光影从反射变为折射。")
 
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imageToimage.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imageToimage.png"))
 
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
@@ -2147,7 +2147,7 @@ func main() {
        Model:          "doubao-seedream-5-5-261028",
        Prompt:         model.NewOptString("保持模特姿势和液态服装的流动形状不变。将服装材质从银色金属改为完全透明的清水（或玻璃）。透过液态水流，可以看到模特的皮肤细节。光影从反射变为折射。"),
 
-       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imageToimage.png"})),
+       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imageToimage.png"})),
 
        Size:           model.NewOptString("2K"),
        OutputFormat: model.NewOptOutputFormat(outputFormat),
@@ -2207,7 +2207,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body = {
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imageToimage.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imageToimage.png",
         "watermark": True
     }
 )
@@ -2248,7 +2248,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "将图1的服装换为图2的服装",
-    "image": ["https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimage_1.png", "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
+    "image": ["https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimage_1.png", "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imagesToimage_2.png"],
     "size": "2K",
     "output_format":"png",
     "watermark": true
@@ -2294,7 +2294,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-5-5-261028",
     prompt="将图1的服装换为图2的服装",
-    image=["https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimage_1.png", "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
+    image=["https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimage_1.png", "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imagesToimage_2.png"],
     size="2K",
     output_format="png",
     response_format="url",
@@ -2360,8 +2360,8 @@ public class ImageGenerationsExample {
                 .prompt("将图1的服装换为图2的服装")
 
                 .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
-                    "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimage_1.png",
-                    "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"
+                    "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimage_1.png",
+                    "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imagesToimage_2.png"
                 )))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
@@ -2426,8 +2426,8 @@ func main() {
        Prompt:         model.NewOptString("将图1的服装换为图2的服装"),
 
        Image:         model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
-           "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimage_1.png",
-           "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png",
+           "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimage_1.png",
+           "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imagesToimage_2.png",
 
 
        })),
@@ -2489,7 +2489,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body = {
-        "image": ["https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimage_1.png", "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
+        "image": ["https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimage_1.png", "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imagesToimage_2.png"],
         "watermark": True,
     }
 )
@@ -2530,7 +2530,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-4-0-260415",
     "prompt": "生成3张女孩和奶牛玩偶在游乐园开心地坐过山车的图片，涵盖早晨、中午、晚上",
-    "image": ["https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
+    "image": ["https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_1.png", "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_2.png"],
     "sequential_image_generation": "auto",
     "sequential_image_generation_options": {
         "max_images": 3
@@ -2590,7 +2590,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-4-0-260415",
     prompt="生成3张女孩和奶牛玩偶在游乐园开心地坐过山车的图片，涵盖早晨、中午、晚上",
-    image=["https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
+    image=["https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_1.png", "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_2.png"],
     size="2K",
     sequential_image_generation="auto",
     sequential_image_generation_options=SequentialImageGenerationOptionsParam(max_images=3),
@@ -2670,8 +2670,8 @@ public class ImageGenerationsExample {
                  .prompt("生成3张女孩和奶牛玩偶在游乐园开心地坐过山车的图片，涵盖早晨、中午、晚上")
 
                  .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
-                     "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_1.png",
-                     "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_2.png"
+                     "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_1.png",
+                     "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_2.png"
                  )))
                  .size("2K")
                  .sequentialImageGeneration(SequentialImageGenerationMode.AUTO)
@@ -2761,8 +2761,8 @@ func main() {
        Prompt:         model.NewOptString("生成3张女孩和奶牛玩偶在游乐园开心地坐过山车的图片，涵盖早晨、中午、晚上"),
 
        Image:         model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
-           "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_1.png",
-           "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_2.png",
+           "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_1.png",
+           "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_2.png",
 
 
        })),
@@ -2850,7 +2850,7 @@ imagesResponse = client.images.generate(
     size="2K",
     response_format="url",
     extra_body={
-        "image": ["https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
+        "image": ["https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_1.png", "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imagesToimages_2.png"],
         "watermark": True,
         "sequential_image_generation": "auto",
         "sequential_image_generation_options": {
@@ -2906,7 +2906,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-4-0-260415",
     "prompt": "参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imageToimages_1.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png",
     "sequential_image_generation": "auto",
     "sequential_image_generation_options": {
         "max_images": 4
@@ -2987,7 +2987,7 @@ if __name__ == "__main__":
         # Replace with Model ID
     model="doubao-seedream-4-0-260415",
         prompt="参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖",
-        image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imageToimages_1.png",
+        image="https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png",
         size="2K",
         sequential_image_generation="auto",
         sequential_image_generation_options=SequentialImageGenerationOptionsParam(max_images=4),
@@ -3099,7 +3099,7 @@ public class ImageGenerationsExample {
                  .model("doubao-seedream-4-0-260415") // Replace with Model ID
                  .prompt("参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖")
 
-                 .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imageToimages_1.png"))
+                 .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png"))
 
                  .size("2K")
                  .sequentialImageGeneration(SequentialImageGenerationMode.AUTO)
@@ -3219,7 +3219,7 @@ func main() {
        Model:          "doubao-seedream-4-0-260415",
        Prompt:         model.NewOptString("参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖"),
 
-       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imageToimages_1.png"})),
+       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png"})),
 
        Size:           model.NewOptString("2K"),
        ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -3336,7 +3336,7 @@ if __name__ == "__main__":
         response_format="b64_json",
         stream=True,
         extra_body={
-            "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_imageToimages_1.png",
+            "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png",
             "watermark": True,
             "sequential_image_generation": "auto",
             "sequential_image_generation_options": {

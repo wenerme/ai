@@ -17,8 +17,17 @@ update-anthropic-docs:
     bun scripts/fetch-anthropic-api-docs.ts
 
 # Fetch OpenAI developer docs (api, sdk, docs)
-update-openai-docs:
-    bun scripts/fetch-openai-docs.ts
+[positional-arguments]
+update-openai-docs *args:
+    bun scripts/fetch-openai-docs.ts "$@"
+
+# Preview exact official RSS/Atom sources without writing a mirror or a ledger.
+[positional-arguments]
+preview-official-feeds *sources:
+    bun scripts/official-feeds.ts "$@"
+
+test-official-sources:
+    bun test scripts/official-feeds.test.ts scripts/openai-model-discovery.test.ts
 
 # Test and refresh selected providers' official Markdown/API specs.
 test-provider-docs:

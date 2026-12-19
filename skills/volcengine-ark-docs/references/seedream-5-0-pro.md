@@ -11,9 +11,9 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 支持的特色功能如下：
 
 |特色能力 |能力介绍 |效果预览 |
 |---|---|---|
-|[交互编辑](#interactive_edit) |支持通过坐标、框选、箭头等多种方式指定编辑位置，精准编辑图片，实现局部元素替换、物品定位、区域生成等精细化操作。 |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/edite-model.mov) |
-|[图层拆分](#layer_decomposition) |支持将单张图片的主体、背景、文字、装饰元素等内容自动拆解为 1 张底图和最多 16 个独立且带透明通道的图层，便于移动、缩放、替换、调色等二次编辑。 |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_output2.gif) |
-|原生多语种生成 |新增支持俄语、阿拉伯语、菲律宾语、泰语、土耳其语、韩语、马来语、西班牙语、葡萄牙语、印尼语、法语、德语、越南语、日语等 14 种语言的原生文字生成能力。 |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
+|[交互编辑](#interactive_edit) |支持通过坐标、框选、箭头等多种方式指定编辑位置，精准编辑图片，实现局部元素替换、物品定位、区域生成等精细化操作。 |[视频](https://asset.ark-doc-resources.cn/videos/image-generation/edite-model.mov) |
+|[图层拆分](#layer_decomposition) |支持将单张图片的主体、背景、文字、装饰元素等内容自动拆解为 1 张底图和最多 16 个独立且带透明通道的图层，便于移动、缩放、替换、调色等二次编辑。 |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_output2.gif) |
+|原生多语种生成 |新增支持俄语、阿拉伯语、菲律宾语、泰语、土耳其语、韩语、马来语、西班牙语、葡萄牙语、印尼语、法语、德语、越南语、日语等 14 种语言的原生文字生成能力。 |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
 
 <span id="pro_overview"></span>
 ## 能力概述
@@ -23,21 +23,21 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持通过坐标、框选、箭头�
 * **Seedream-5.0-pro**：**生图质量更高**，适合对画质要求更高的场景。
 * **Seedream-5.0-flash**：**生图速度更快、价格更低**，适合对时延与成本敏感的场景。
 
-|模型名称 ||[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
+|**模型名称** ||[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 |---|---|---|---|
-|模型 ID (Model ID) ||doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
-|[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195) ||◉ |◉ |
-|[单 / 多图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063) ||◉ |◉ |
-|[交互编辑](#interactive_edit) ||◉ |◉ |
-|[图层拆分](#layer_decomposition) ||◉ |◉ |
-|原生多语种生成 ||◉ |◉ |
-|模型参数 |分辨率 |1K, 1.5K, 2K |1K, 1.5K, 2K |
+|**模型 ID (Model ID)** ||doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
+|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** ||◉ |◉ |
+|**[单 / 多图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** ||◉ |◉ |
+|**[交互编辑](#interactive_edit)** ||◉ |◉ |
+|**[图层拆分](#layer_decomposition)** ||◉ |◉ |
+|**原生多语种生成** ||◉ |◉ |
+|**模型参数** |**分辨率** |1K, 1.5K, 2K |1K, 1.5K, 2K |
 |^^| | | | \
-| |输出格式 |png, jpeg |png, jpeg |
+| |**输出格式** |png, jpeg |png, jpeg |
 |^^| | | | \
 | |提示词优化模式 |标准模式, 极速模式 |标准模式 |
-|^^| | | | \
-| |生成数量限制 |支持生成单图/<br>多张图层( 1张底图+16张图层)  |支持生成单图/<br>多张图层( 1张底图+16张图层)  |
+| ^^ | 生成数量限制 | 支持生成单图/ | 支持生成单图/ | \
+|  |  | 多张图层( 1张底图+16张图层) | 多张图层( 1张底图+16张图层) |
 |限流 IPM（张 / 分钟） ||500 |500 |
 
 <span id="pro_basic_usage"></span>
@@ -67,7 +67,7 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 支持通过**框选、点位、箭头�
 
 |提示词 |输入图 |输出 |
 |---|---|---|
-|根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。 |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_output2.png) |
+|根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。 |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_output2.png) |
 
 **选项：Curl**
 
@@ -78,7 +78,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-0-pro-260628",
     "prompt": "根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png",
     "size": "2K",
     "output_format": "png",
     "watermark": true
@@ -106,7 +106,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-5-0-pro-260628",
     prompt="根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png",
     size="2K",
     output_format="png",
     response_format="url",
@@ -145,7 +145,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-0-pro-260628") // Replace with Model ID
                 .prompt("根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png"))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .responseFormat(ResponseFormat.URL)
@@ -186,7 +186,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
         Model:          "doubao-seedream-5-0-pro-260628",
         Prompt:         model.NewOptString("根据手绘草图对图像进行编辑。在左下角标记区域添加一叠真实的杂志或艺术画册，并在右侧标记区域添加一个带杯碟的陶瓷杯咖啡。移除所有草图线条。保持构图不变。让新添加的物体自然融入原有场景中。"),
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png"})),
         Size:           model.NewOptString("2K"),
         OutputFormat: model.NewOptOutputFormat(outputFormat),
         ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -223,7 +223,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_input2.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_input2.png",
         "watermark": True,
     },
 )
@@ -237,7 +237,7 @@ print(imagesResponse.data[0].url)
 
 |提示词 |输入图 |输出 |
 |---|---|---|
-|将图 1 ` <bbox> 179 283 796 986</bbox> `的主体放到图 2 `<bbox> 118 331 933 871</bbox>` 位置。 |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/image-20260711-161109-398.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/edit-image.png) |
+|将图 1 ` <bbox> 179 283 796 986</bbox> `的主体放到图 2 `<bbox> 118 331 933 871</bbox>` 位置。 |![](https://asset.ark-doc-resources.cn/images/image-generation/image-20260711-161109-398.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/edit-image.png) |
 
 ### 使用说明
 
@@ -263,7 +263,7 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持将单张输入图片中的主�
 
 图层拆分功能的使用链路如下：
 
-![new-202608111128.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/new-202608111128.svg)
+![new-202608111128.flowchart](https://asset.ark-doc-resources.cn/flowcharts/image-generation/new-202608111128.svg)
 
 ### 拆分单张图片
 
@@ -285,10 +285,10 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持将单张输入图片中的主�
 
 |1 张输入图（不传 **prompt**） |输出底图 |输出图层 |||
 |---|---|---|---|---|
-|![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_0_base.jpeg) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_1.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_2.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_3.png) |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_4.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_5.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_6.png) |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_7.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_8.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_9.png) |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_10.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_11.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_auto_12.png) |
+|![](https://asset.ark-doc-resources.cn/images/image-generation/layer_auto.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_0_base.jpeg) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_1.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_2.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_3.png) |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_4.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_5.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_6.png) |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_7.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_8.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_9.png) |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_10.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_11.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_auto_12.png) |
 
 **选项：Curl**
 
@@ -298,7 +298,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
     "model": "doubao-seedream-5-0-pro-260628",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/layer_auto.png",
     "size": "2K",
     "layer_decomposition": true,
     "watermark": true
@@ -325,7 +325,7 @@ client = Ark(
 imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-5-0-pro-260628",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/layer_auto.png",
     size="2K",
     layer_decomposition=True,
     response_format="url",
@@ -364,7 +364,7 @@ public class ImageGenerationsExample {
         // CreateImageGenerationRequestImage requires ark-runtime 0.6.0 or later.
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-0-pro-260628") // Replace with Model ID
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/layer_auto.png"))
                 .size("2K")
                 .layerDecomposition(true)
                 .responseFormat(ResponseFormat.URL)
@@ -403,7 +403,7 @@ func main() {
 
     generateReq := &model.CreateImageGenerationRequest{
         Model:              "doubao-seedream-5-0-pro-260628",
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/layer_auto.png"})),
         Size:               model.NewOptString("2K"),
         LayerDecomposition: model.NewOptBool(true),
         ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -443,7 +443,7 @@ imagesResponse = client.post(
         "model": "doubao-seedream-5-0-pro-260628",
         "size": "2K",
         "response_format": "url",
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/layer_auto.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/layer_auto.png",
         "layer_decomposition": True,
         "watermark": True,
     },
@@ -459,12 +459,12 @@ for item in imagesResponse.data:
 
 |1 张输入图 + 提示词（归一化坐标指定拆分元素） |输出底图 |输出图层 ||
 |---|---|---|---|
-|![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png)<br><blockquote>将图片中的内容拆成 7 个图层，包括 6 组文字：<br>`<bbox>180 64 812 198</bbox>`、`<bbox>757 210 939 280</bbox>`、`<bbox>63 212 320 282</bbox>`、`<bbox>178 714 826 810</bbox>`、`<bbox>814 819 949 894</bbox>`、`<bbox>326 824 669 930</bbox>`；<br>1 只鹦鹉：`<bbox>347 305 642 997</bbox>`。</blockquote> |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_0.jpeg) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_1.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4.png) |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_2.png) |^^ |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_3.png) |^^ |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_6.png) |^^ |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_5.png) |^^ |
-|^^ |^^ |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_7.png) |^^ |
+| ![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png)<blockquote>将图片中的内容拆成 7 个图层，包括 6 组文字：`<bbox>180 64 812 198</bbox>`、`<bbox>757 210 939 280</bbox>`、`<bbox>63 212 320 282</bbox>`、`<bbox>178 714 826 810</bbox>`、`<bbox>814 819 949 894</bbox>`、`<bbox>326 824 669 930</bbox>`；1 只鹦鹉：`<bbox>347 305 642 997</bbox>`。</blockquote> | ![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_0.jpeg) | ![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_1.png) | ![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4.png) |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_2.png) |^^ |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_3.png) |^^ |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_6.png) |^^ |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_5.png) |^^ |
+|^^ |^^ |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_7.png) |^^ |
 
 **选项：Curl**
 
@@ -475,7 +475,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-0-pro-260628",
     "prompt": "将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png",
     "layer_decomposition": true,
     "size": "2K",
     "output_format": "jpeg",
@@ -505,7 +505,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-5-0-pro-260628",
     prompt="将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png",
     layer_decomposition=True,
     size="2K",
     output_format="jpeg",
@@ -546,7 +546,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-0-pro-260628") // Replace with Model ID
                 .prompt("将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png"))
                 .layerDecomposition(true)
                 .size("2K")
                 .outputFormat(OutputFormat.JPEG)
@@ -588,7 +588,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
         Model:              "doubao-seedream-5-0-pro-260628",
         Prompt:             model.NewOptString("将图片进行精确图层分离，需分离的文字坐标为<bbox>180 64 812 198</bbox>、<bbox>757 210 939 280</bbox>、<bbox>63 212 320 282</bbox>、<bbox>178 714 826 810</bbox>、<bbox>814 819 949 894</bbox>、<bbox>326 824 669 930</bbox>；鹦鹉的坐标为<bbox>347 305 642 997</bbox>。"),
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png"})),
         LayerDecomposition: model.NewOptBool(true),
         Size:               model.NewOptString("2K"),
         OutputFormat: model.NewOptOutputFormat(outputFormat),
@@ -628,7 +628,7 @@ imagesResponse = client.images.generate(
     output_format="jpeg",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+        "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_input.png",
         "layer_decomposition": True,
         "watermark": True,
     },
@@ -760,7 +760,7 @@ h = (bottom - top) / 1000 × H
 
 |提示词 |输入图层 |输出 |
 |---|---|---|
-|将图片中的鹦鹉改为孔雀 |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4.png) |![](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4_re.png) |
+|将图片中的鹦鹉改为孔雀 |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4.png) |![](https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4_re.png) |
 
 **选项：Curl**
 
@@ -771,7 +771,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-0-pro-260628",
     "prompt": "将图片中的鹦鹉改为孔雀",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4.png",
+    "image": "https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4.png",
     "size": "2K",
     "background": "transparent",
     "watermark": true
@@ -799,7 +799,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="doubao-seedream-5-0-pro-260628",
     prompt="将图片中的鹦鹉改为孔雀",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4.png",
+    image="https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4.png",
     size="2K",
     background="transparent",
     response_format="url",
@@ -834,7 +834,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
         Model:          "doubao-seedream-5-0-pro-260628",
         Prompt:         model.NewOptString("将图片中的鹦鹉改为孔雀"),
-        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4.png"})),
+        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4.png"})),
         Size:           model.NewOptString("2K"),
 
         ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -881,7 +881,7 @@ public class ImageGenerationsExample {
                 .model("doubao-seedream-5-0-pro-260628") // Replace with Model ID
                 .prompt("将图片中的鹦鹉改为孔雀")
                 .image(CreateImageGenerationRequestImage.ofString(
-                        "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/Seedream50_layer_4.png"))
+                        "https://asset.ark-doc-resources.cn/images/image-generation/Seedream50_layer_4.png"))
                 .size("2K")
                 .background(Background.TRANSPARENT)
                 .responseFormat(ResponseFormat.URL)
@@ -1079,7 +1079,7 @@ public class ImageGenerationsExample {
 
 * 图片 URL：请确保图片 URL 可被访问。
 
-  示例：`https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream4_5_imageToimage.png`
+  示例：`https://asset.ark-doc-resources.cn/images/image-generation/seedream4_5_imageToimage.png`
 
 * Base64 编码：请遵循格式`data:image/<图片格式>;base64,<Base64编码>`。注意：`<图片格式>` 必须采用小写字母，例如 `data:image/png;base64,<base64_image>`。
 

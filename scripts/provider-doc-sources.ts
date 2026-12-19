@@ -163,9 +163,10 @@ export const providerSources: readonly ProviderSource[] = [
       "responses-api-migration.md", "responses-api-text-generation.md", "responses-api-structured-output.md", "responses-api-deep-thinking.md",
       "responses-api-tool-calling.md", "create-model-responses-api.md", "list-model-responses-api.md", "delete-model-responses-api.md",
       "streaming-responses-tools.md", "messages-api.md", "messages-count-tokens-api.md", "error-codes.md",
-      "seedance-2-5.md", "seedance-2-0.md", "seedream-5-5.md", "seedream-5-0-pro.md", "image-generation-api.md",
+      // The former seedance-2-5.md permanently redirects to this indexed guide.
+      "seedance-2-5-and-2-6.md", "seedance-2-0.md", "seedream-5-5.md", "seedream-5-0-pro.md", "image-generation-api.md",
       "create-video-generation-task-api.md", "get-video-generation-task-api.md", "list-video-generation-tasks-api.md",
-      "cancel-or-delete-video-generation-tasks-api.md", "model-release-announcement.md",
+      "cancel-or-delete-video-generation-tasks-api.md", "model-release-announcement.md", "product-update-announcements.md",
     ]),
   },
   {

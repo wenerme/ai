@@ -52,11 +52,11 @@ $env:ARK_API_KEY = "your_api_key_here"
 
 **推荐模型**
 
-**[Doubao-Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5)**
-高性能视频生成模型，全模态参考输入
+**[Doubao-Seedance-2.6](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6)**
+用文字、图片、视频或音频做参考，生成或编辑最长 30 秒视频
 
 **模型 ID**
-`doubao-seedance-2-5-260628`
+`doubao-seedance-2-6-261215`
 **输入**
 文本/图片/视频/音频
 **输出**
@@ -67,13 +67,13 @@ $env:ARK_API_KEY = "your_api_key_here"
 视频延长
 **产物**
 时长 4–30 秒
-分辨率 480P/720P/1080P/4K
+分辨率 720P/1080P/4K
 帧率 24 fps
 **限流**
 最大 RPM 600
 最大并发 10
 **价格**
-480P/720P 70 元/M token
+720P 70 元/M token
 1080P 77 元/M token
 4K 31 元/M token
 
@@ -336,7 +336,7 @@ for item in response.output:
 
 |输入 |输出预览 |
 | --- | --- |
-|![](https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png) |思考：表格列出了水星、金星、地球、火星、木星、土星、天王星和海王星，共 8 颗行星。地球位于第 3 个数据行。 | \
+|![](https://asset.ark-doc-resources.cn/images/advanced-usage/planet_comparison.png) |思考：表格列出了水星、金星、地球、火星、木星、土星、天王星和海王星，共 8 颗行星。地球位于第 3 个数据行。 | \
 | |回答：表格中列出了 8 颗行星。地球位于第 3 个数据行；如果把表头算作第 1 行，则地球位于第 4 行。 | \
 |> 根据图片，表格中列出了多少颗行星，地球位于哪一行？ | |
 
@@ -359,7 +359,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -395,7 +395,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -434,7 +434,7 @@ func main() {
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.cn/images/advanced-usage/planet_comparison.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "根据图片，表格中列出了多少颗行星，地球位于哪一行？"})},
                     },
                 ),
@@ -472,7 +472,7 @@ public class demo {
         .model("doubao-seed-2-2-turbo-261215")
         .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
                 MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder()
-                        .imageUrl("https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("根据图片，表格中列出了多少颗行星，地球位于哪一行？").build())))
+                        .imageUrl("https://asset.ark-doc-resources.cn/images/advanced-usage/planet_comparison.png").build(), ContentItemText.builder().text("根据图片，表格中列出了多少颗行星，地球位于哪一行？").build())))
                 .build())))
         .build();
     Response resp = arkService.createResponse(request);
@@ -502,7 +502,7 @@ response = client.responses.create(
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/planet_comparison.png"
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/planet_comparison.png"
                 },
                 {
                     "type": "input_text",
@@ -933,7 +933,7 @@ print(imagesResponse.data[0].url)
 
 |输入：文本 |输出：音频 |
 |---|---|
-|音频以悠长线条合成器开始，电子鼓组进入……（完整提示词见下方代码） |<audio src="https://arkdocs.tos-cn-beijing.volces.com/files/audio/seed-audio-1-5-t2a-cn.wav" title="中文文生音频示例" controls></audio> |
+|音频以悠长线条合成器开始，电子鼓组进入……（完整提示词见下方代码） |<audio src="https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-t2a-cn.wav" title="中文文生音频示例" controls></audio> |
 
 **选项：Curl**
 

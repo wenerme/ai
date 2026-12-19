@@ -14,7 +14,7 @@
 
 上下文缓存让支持的模型复用重复输入前缀。你不需要先选择模式，也不需要额外的缓存开关：第一轮请求预热缓存，第二轮保持相同长前缀、只替换末尾问题，对比两轮 `usage` 就能直接看到缓存收益。下面的示例使用 Responses API 的隐式缓存。
 
-|输入 |输出预览（usage）|说明 |
+|输入 |输出预览（**usage**）|说明 |
 | --- | --- | --- |
 |首次请求：固定前缀（重复 30 次）+ 第一轮问题 |`{"usage": {"input_tokens_details": {"cached_tokens": 0}}}` |首次请求没有可复用缓存输入，全部输入按普通输入单价计费，并写入缓存。 |
 |第二次请求：相同固定前缀 + 第二轮问题 |`{"usage": {"input_tokens_details": {"cached_tokens": 1336}}}` |命中前缀按缓存输入单价计费，重复前缀不再计算；相比不使用缓存，可降低模型使用成本，并在前缀较长且稳定命中时提升回复速度。 |
@@ -188,7 +188,7 @@ class ContextCachePromptCacheKey {
 
 先判断是否需要主动控制缓存，再结合模型支持范围和是否存在稳定重复前缀确定路径。隐式缓存即使没有稳定前缀也会自动启用，但命中概率不稳定，无法保证命中率。
 
-![上下文缓存模式选择决策图](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/context-cache-mode-selection-v1.svg)
+![上下文缓存模式选择决策图](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/context-cache-mode-selection-v1.svg)
 
 <span id="mode-comparison"></span>
 
@@ -303,7 +303,7 @@ Session 缓存按轮次续接，适合多轮对话和连续工具调用：
 
 #### Session 缓存原理
 
-![Session 缓存未使用与使用时的计算存储对比原理图](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/context-cache-session-principle-v1.svg)
+![Session 缓存未使用与使用时的计算存储对比原理图](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/context-cache-session-principle-v1.svg)
 
 1. **未使用缓存**：未使用 Session 缓存时，初始信息、前 N 轮对话和第 N+1 轮问题都需要重新计算并生成 Tokens。
 2. **使用缓存**：使用 Session 缓存时，初始信息和前 N 轮对话以缓存 Tokens 直接复用；第 N+1 轮问题单独计算。
@@ -641,7 +641,7 @@ Prefix 缓存将固定长前缀写入缓存，再由多个请求复用，适合�
 
 #### Prefix 缓存原理
 
-![Prefix 缓存未使用与使用时的计算存储对比原理图](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/context-cache-prefix-principle-v1.svg)
+![Prefix 缓存未使用与使用时的计算存储对比原理图](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/context-cache-prefix-principle-v1.svg)
 
 1. **未使用缓存**：未使用 Prefix 缓存时，初始信息、前 N 轮历史和第 N+1 轮输入都参与计算。
 2. **使用缓存**：使用 Prefix 缓存时，初始信息作为固定前缀直接复用缓存 Tokens，不再重复计算；前 N 轮历史和第 N+1 轮输入继续计算。
@@ -1245,7 +1245,7 @@ print(response)
 
 下图展示删除第 3 轮缓存后，第 4、5、6 轮信息如何重新计算并重新缓存。
 
-![删除第3轮缓存后第4到6轮信息重新计算并重新缓存](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/context-cache-delete-principle-v1.svg)
+![删除第3轮缓存后第4到6轮信息重新计算并重新缓存](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/context-cache-delete-principle-v1.svg)
 
 删除后核对返回的 `id`、`object=response` 和 `deleted`，并在后续请求核对 `cached_tokens` 与重算输入。删除后的状态变化：
 
@@ -1268,7 +1268,7 @@ print(response)
 
 #### 存储费用与轮次
 
-![多轮请求中命中缓存与新增缓存的轮次示意图](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/context-cache-storage-rounds-v1.svg)
+![多轮请求中命中缓存与新增缓存的轮次示意图](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/context-cache-storage-rounds-v1.svg)
 
 图中橙色表示命中的缓存。第 2 轮复用第 1 轮的系统提示词和问题；第 3 轮继续复用前两轮已缓存内容，并只新增本轮内容。每轮新增的缓存内容才计入当小时存储费用。
 

@@ -117,8 +117,3 @@ For the full supported model list, see [Model catalog](https://ai.byteplus.com/d
 | Project configuration | ◉ | ◉ |
 
 <span id="21181d17"></span>
-## Related documents
-
-* [Quick start](https://ai.byteplus.com/docs/quick-start)
-* [BytePlus ModelArk Data Processing](https://ai.byteplus.com/docs/BytePlus_ModelArk_Data_Processing)
-* [International Availability for BytePlus Model Service](https://ai.byteplus.com/docs/availability)

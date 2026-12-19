@@ -14,12 +14,17 @@
  *   api/reference/typescript/resources/audio/subresources/speech/...    → audio/speech/create.md
  */
 
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from "fs";
-import { join, dirname } from "path";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, mkdtempSync, realpathSync, rmSync } from "fs";
+import { join, dirname, relative } from "path";
+import { spawnSync } from "node:child_process";
+import {
+  discoverOpenAiModels, fetchOpenAiModelCards, isOpenAiModelSlug, type OpenAiModelCard,
+} from "./openai-model-discovery.ts";
 
 const SITEMAP_URL = "https://developers.openai.com/sitemap-0.xml";
 const BASE_URL = "https://developers.openai.com";
-const SKILLS_DIR = join(import.meta.dir, "../skills");
+const ROOT = join(import.meta.dir, "..");
+const SKILLS_DIR = join(ROOT, "skills");
 const MANIFEST_PATH = join(SKILLS_DIR, ".openai-docs-manifest.json");
 const RATE_LIMIT_MS = 200;
 
@@ -47,9 +52,113 @@ interface ManifestEntry {
   lastModified?: string;
   size: number;
   updatedAt: string;
+  contentFingerprint?: string;
 }
 
 type Manifest = Record<string, ManifestEntry>;
+
+const MODEL_KEY_PREFIX = "openai-docs/models/";
+
+function isModelKey(key: string): boolean {
+  return key.startsWith(MODEL_KEY_PREFIX) && key.endsWith(".md")
+    && isOpenAiModelSlug(key.slice(MODEL_KEY_PREFIX.length, -3));
+}
+
+function modelManifest(manifest: Manifest): Manifest {
+  return Object.fromEntries(Object.entries(manifest).filter(([key]) => isModelKey(key)));
+}
+
+/** No deletes: a missing card fetch or index link is not a lifecycle decision. */
+export function planOpenAiModelOverlay(
+  manifest: Manifest,
+  cards: readonly OpenAiModelCard[],
+  readCurrent: (slug: string) => string | undefined,
+  checkedAt: string,
+) {
+  const overlay = modelManifest(manifest);
+  const seen = new Set<string>();
+  const results = cards.map(card => {
+    if (!isOpenAiModelSlug(card.slug)) throw new Error("Invalid OpenAI model slug for overlay");
+    const key = `${MODEL_KEY_PREFIX}${card.slug}.md`;
+    seen.add(key);
+    const current = readCurrent(card.slug);
+    if (card.state === "unconfirmed") {
+      return { ...card, storage: current === undefined ? "missing" : "retained" } as const;
+    }
+    const { content, ...metadata } = card;
+    const old = overlay[key];
+    const storage = current === undefined ? "new" : current === content ? "unchanged" : "updated";
+    if (!old || old.url !== card.markdownUrl || old.skill !== "openai-docs"
+      || old.contentFingerprint !== card.contentFingerprint || storage !== "unchanged") {
+      overlay[key] = {
+        url: card.markdownUrl, skill: "openai-docs", size: content.length, // Keep legacy manifest units; report bytes separately.
+        updatedAt: checkedAt, contentFingerprint: card.contentFingerprint,
+      };
+    }
+    return { ...metadata, storage };
+  });
+  const notInIndex = Object.entries(overlay).filter(([key]) => !seen.has(key)).map(([key, old]) => {
+    const slug = key.slice(MODEL_KEY_PREFIX.length, -3);
+    return { slug, markdownUrl: old.url, storage: readCurrent(slug) === undefined ? "missing" : "retained" };
+  });
+  return { overlay, results, notInIndex };
+}
+
+function readCurrentModel(slug: string): string | undefined {
+  const path = join(SKILLS_DIR, "openai-docs/references/models", `${slug}.md`);
+  try { return readFileSync(path, "utf-8"); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
+}
+
+function stageModelCandidate(cards: readonly OpenAiModelCard[], overlay: Manifest, report: object): string {
+  // One local-only destination. Check each component before descending to avoid writing
+  // through a symlink into another worktree or outside the checkout.
+  let base = realpathSync(ROOT);
+  for (const name of [".agents", "tmp", "openai-models"]) {
+    base = join(base, name);
+    if (!existsSync(base)) mkdirSync(base, { mode: 0o700 });
+    if (realpathSync(base) !== base) throw new Error("OpenAI model candidate directory must not be a symlink");
+  }
+  const dir = mkdtempSync(join(base, "candidate-"));
+  const writeJson = (name: string, value: unknown) => writeFileSync(join(dir, name), `${JSON.stringify(value, null, 2)}\n`, { flag: "wx" });
+  try {
+    const modelDir = join(dir, "models");
+    mkdirSync(modelDir);
+    for (const card of cards) {
+      if (card.state === "verified") writeFileSync(join(modelDir, `${card.slug}.md`), card.content, { flag: "wx" });
+    }
+    writeJson("manifest-overlay.json", overlay);
+    writeJson("report.json", report);
+    const scan = spawnSync("gitleaks", ["dir", "--config", join(import.meta.dir, "provider-docs-gitleaks.toml"),
+      "--redact=100", "--exit-code", "1", "--ignore-gitleaks-allow", "--timeout", "30", "."],
+      { cwd: dir, stdio: ["ignore", "ignore", "inherit"], timeout: 35_000 });
+    if (scan.error || scan.status !== 0) {
+      throw new Error("OpenAI model candidate failed gitleaks or gitleaks is unavailable; candidate discarded");
+    }
+    return relative(ROOT, dir);
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+async function runModelMode(mode: "--preview-models" | "--verify-models" | "--stage-models") {
+  const checkedAt = new Date().toISOString();
+  const { targets, ...index } = await discoverOpenAiModels();
+  if (mode === "--preview-models") {
+    console.log(JSON.stringify({ checkedAt, ...index, discovered: targets.length, targets }, null, 2));
+    return;
+  }
+  const { results: cards, ...count } = await fetchOpenAiModelCards(targets);
+  const { overlay, results, notInIndex } = planOpenAiModelOverlay(loadManifest(), cards, readCurrentModel, checkedAt);
+  const report = { checkedAt, ...index, ...count, results, notInIndex };
+  const candidateDir = mode === "--stage-models" ? stageModelCandidate(cards, overlay, report) : undefined;
+  console.log(JSON.stringify({ ...report, ...(candidateDir && { candidateDir, gitleaks: "passed" }) }, null, 2));
+  if (count.unconfirmed) process.exitCode = 1;
+}
 
 function loadManifest(): Manifest {
   if (existsSync(MANIFEST_PATH)) {
@@ -168,6 +277,11 @@ async function fetchMd(
 }
 
 async function main() {
+  const [mode, ...extra] = process.argv.slice(2);
+  if (!extra.length && (mode === "--preview-models" || mode === "--verify-models" || mode === "--stage-models")) {
+    return runModelMode(mode);
+  }
+  if (mode !== undefined) throw new Error("Usage: fetch-openai-docs.ts [--preview-models | --verify-models | --stage-models]");
   const manifest = loadManifest();
   const newManifest: Manifest = {};
   const stats: Record<string, { updated: number; unchanged: number; failed: number }> = {};
@@ -181,7 +295,8 @@ async function main() {
   for (const u of allUrls) {
     const path = new URL(u).pathname;
     const route = routeUrl(path);
-    if (route) routes.push(route);
+    // Even if the sitemap later lists details, only the validated model-card lane may handle them.
+    if (route && !isModelKey(`${route.skill}/${route.filepath}`)) routes.push(route);
     else skipped++;
   }
   console.log(`Routable: ${routes.length}, Skipped: ${skipped}\n`);
@@ -220,6 +335,8 @@ async function main() {
     if (i < routes.length - 1) await new Promise((r) => setTimeout(r, RATE_LIMIT_MS));
   }
 
+  // The separate model lane owns these entries. Legacy sitemap refresh never drops them.
+  Object.assign(newManifest, modelManifest(manifest));
   saveManifest(newManifest);
   console.log(`\n--- Summary ---`);
   for (const [skill, s] of Object.entries(stats).sort(([a], [b]) => a.localeCompare(b))) {
@@ -230,4 +347,4 @@ async function main() {
   console.log(`Total: ${Object.keys(newManifest).length} files`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (import.meta.main) main().catch((e) => { console.error(e); process.exit(1); });

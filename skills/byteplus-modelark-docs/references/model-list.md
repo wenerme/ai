@@ -13,11 +13,11 @@ ModelArk provides models for text and code, video, image, audio, 3D, and embeddi
 * **Key capabilities:** Deep reasoning, multimodal understanding, tool use, and structured output
 * **Key limits:** 256K context, 256K max output (incl. CoT), and 0.5K max RPM
 
-**[Dreamina-Seedance-2.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5)**
+**[Dreamina-Seedance-2.6](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6)**
 
 * **Best for:** Video generation and editing
-* **Key capabilities:** Reference-to-video, video editing, video extension, image-to-video, and text-to-video
-* **Key limits:** Up to 4K, 4-30 seconds, and 0.6K default max RPM for enterprise users
+* **Key capabilities:** Reference-to-video, video editing, video extension, image-to-video, and text-to-video; Up to 4K (10-bit) output
+* **Key limits:** 4-30 seconds, and 0.6K default max RPM for enterprise users
 
 **[Dola-Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5)**
 
@@ -163,7 +163,7 @@ API documentation: [Chat API](https://ai.byteplus.com/docs/chat-api) | [Response
 <span id="video-generation"></span>
 ## Video generation
 
-Tutorials: [Video generation tutorial](https://ai.byteplus.com/docs/video-generation-tutorial) | [Dreamina-Seedance-2.5 series tutorial](https://ai.byteplus.com/docs/seedance-2-5) | [Dreamina-Seedance-2.5 series prompt guide](https://ai.byteplus.com/docs/seedance-2-5-prompt-guide)
+Tutorials: [Video generation tutorial](https://ai.byteplus.com/docs/video-generation-tutorial) | [Dreamina-Seedance-2.6 and 2.5 series tutorial](https://ai.byteplus.com/docs/seedance-2-5-and-2-6) | [Dreamina-Seedance-2.5 series prompt guide](https://ai.byteplus.com/docs/seedance-2-5-prompt-guide)
 API documentation: [Create task](https://ai.byteplus.com/docs/create-video-generation-task-api) | [List tasks](https://ai.byteplus.com/docs/list-video-generation-tasks-api) | [Get task](https://ai.byteplus.com/docs/get-video-generation-task-api) | [Cancel or delete task](https://ai.byteplus.com/docs/cancel-or-delete-video-generation-tasks-api)
 
 <span id="video-generation-capabilities"></span>
@@ -171,6 +171,7 @@ API documentation: [Create task](https://ai.byteplus.com/docs/create-video-gener
 
 | Model ID | Text-to-video | First-frame-to-video | First-last-frame-to-video | Reference-to-video | Video editing | Video extension |
 | --- | --- | --- | --- | --- | --- | --- |
+| [`dreamina-seedance-2-6-261215`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ |
 | [`dreamina-seedance-2-5-flash-261115`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ |
 | [`dreamina-seedance-2-5-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ |
 | [`dreamina-seedance-2-0-mini-260615`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ |
@@ -184,6 +185,9 @@ API documentation: [Create task](https://ai.byteplus.com/docs/create-video-gener
 
 | Model ID | Format | Resolution | Frame rate | Duration |
 | --- | --- | --- | --- | --- |
+| [`dreamina-seedance-2-6-261215`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) | `.mp4` | 720p (8-bit) | 24 fps | 4-30 seconds | \
+| | `.mov` | 1080p (10-bit) | | | \
+| | | 4K (10-bit) | | |
 | [`dreamina-seedance-2-5-flash-261115`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) | `.mp4` | 480p (8-bit) | 24 fps | 4-30 seconds | \
 | | `.mov` | 720p (8-bit) | | |
 | [`dreamina-seedance-2-5-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) | `.mp4` | 480p (8-bit) | 24 fps | 4-30 seconds | \
@@ -211,10 +215,14 @@ API documentation: [Create task](https://ai.byteplus.com/docs/create-video-gener
 | Model ID | Default || Flex |
 | --- | --- | --- | --- |
 | | Max RPM | Max concurrency | |
+| [`dreamina-seedance-2-6-261215`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-6) | Non-4K enterprise: 600 | Non-4K enterprise: 10 | ◯ | \
+| | Non-4K individual: 180 | Non-4K individual: 3 | | \
+| | 4K, all users: 15 | 4K, all users: 1 | |
 | [`dreamina-seedance-2-5-flash-261115`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5-flash) | Enterprise: 600 | Enterprise: 10 | ◯ | \
 | | Individual: 180 | Individual: 3 | |
-| [`dreamina-seedance-2-5-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) | Enterprise: 600 | Enterprise: 10 | ◯ | \
-| | Individual: 180 | Individual: 3 | |
+| [`dreamina-seedance-2-5-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-5) | Non-4K enterprise: 600 | Non-4K enterprise: 10 | ◯ | \
+| | Non-4K individual: 180 | Non-4K individual: 3 | | \
+| | 4K, all users: 15 | 4K, all users: 1 | |
 | [`dreamina-seedance-2-0-mini-260615`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) | Enterprise: 600 | Enterprise: 10 | ◯ | \
 | | Individual: 180 | Individual: 3 | |
 | [`dreamina-seedance-2-0-fast-260128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) | Enterprise: 600 | Enterprise: 10 | ◯ | \
@@ -236,28 +244,28 @@ API documentation: [Generate images](https://ai.byteplus.com/docs/image-generati
 
 | Model ID | Interactive editing | Layer decomposition | Single-image generation | Batch-image generation |
 | --- | --- | --- | --- | --- |
-| [`dola-seedream-5-5-261028`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) | ◉ | 1 base image + up to 99 layers (rich-text OCR supported) | * Text-to-image | ◯ | \
-| | | | * Single-reference image-to-image | | \
-| | | | * Multi-reference image-to-image | | \
-| | | | * Native RGBA images are supported for all three task types. | |
-| [`dola-seedream-5-0-flash-260915`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) | ◉ | 1 base image + up to 16 layers | * Text-to-image | ◯ | \
-| | | | * Single-reference image-to-image | | \
-| | | | * Multi-reference image-to-image | | \
-| | | | * Native RGBA images are supported only for single-reference image-to-image. | |
-| [`dola-seedream-5-0-pro-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) | ◉ | 1 base image + up to 16 layers | * Text-to-image | ◯ | \
-| | | | * Single-reference image-to-image | | \
-| | | | * Multi-reference image-to-image | | \
-| | | | * Native RGBA images are supported only for single-reference image-to-image. | |
-| [`seedream-5-0-260128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0) | ◯ | ◯ | * Text-to-image | * Text-to-multiple images | \
-| | | | * Single-reference image-to-image | * Single-reference image-to-multiple images | \
-| | | | * Multi-reference image-to-image | * Multi-reference image-to-multiple images | \
-| Also supports `seedream-5-0-lite-260128` | | | * Web search supported. | |
-| [`seedream-4-5-251128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) | ◯ | ◯ | * Text-to-image | * Text-to-multiple images | \
-| | | | * Single-reference image-to-image | * Single-reference image-to-multiple images | \
-| | | | * Multi-reference image-to-image | * Multi-reference image-to-multiple images |
-| [`seedream-4-0-250828`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) | ◯ | ◯ | * Text-to-image | * Text-to-multiple images | \
-| | | | * Single-reference image-to-image | * Single-reference image-to-multiple images | \
-| | | | * Multi-reference image-to-image | * Multi-reference image-to-multiple images |
+| [`dola-seedream-5-5-261028`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) | ◉ | 1 base image + up to 99 layers (rich-text OCR supported) | Text-to-image | ◯ | \
+| | | | Single-reference image-to-image | | \
+| | | | Multi-reference image-to-image | | \
+| | | | Native RGBA images are supported for all three task types. | |
+| [`dola-seedream-5-0-flash-260915`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) | ◉ | 1 base image + up to 16 layers | Text-to-image | ◯ | \
+| | | | Single-reference image-to-image | | \
+| | | | Multi-reference image-to-image | | \
+| | | | Native RGBA images are supported only for single-reference image-to-image. | |
+| [`dola-seedream-5-0-pro-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) | ◉ | 1 base image + up to 16 layers | Text-to-image | ◯ | \
+| | | | Single-reference image-to-image | | \
+| | | | Multi-reference image-to-image | | \
+| | | | Native RGBA images are supported only for single-reference image-to-image. | |
+| [`seedream-5-0-260128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-5-0) | ◯ | ◯ | Text-to-image | Text-to-multiple images | \
+| | | | Single-reference image-to-image | Single-reference image-to-multiple images | \
+| | | | Multi-reference image-to-image | Multi-reference image-to-multiple images | \
+| Also supports `seedream-5-0-lite-260128` | | | Web search supported. | |
+| [`seedream-4-5-251128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-5) | ◯ | ◯ | Text-to-image | Text-to-multiple images | \
+| | | | Single-reference image-to-image | Single-reference image-to-multiple images | \
+| | | | Multi-reference image-to-image | Multi-reference image-to-multiple images |
+| [`seedream-4-0-250828`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=seedream-4-0) | ◯ | ◯ | Text-to-image | Text-to-multiple images | \
+| | | | Single-reference image-to-image | Single-reference image-to-multiple images | \
+| | | | Multi-reference image-to-image | Multi-reference image-to-multiple images |
 
 <span id="image-generation-limits"></span>
 ### Limits
@@ -267,8 +275,8 @@ API documentation: [Generate images](https://ai.byteplus.com/docs/image-generati
 | [`dola-seedream-5-5-261028`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) | 50 | \
 | | <Tip title="Rate limit adjustment"> | \
 | | All times below are in UTC+8. | \
-| | * **Accounts with this model enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM. | \
-| | * **Accounts with this model enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM. | \
+| | **Accounts with this model enabled at or after 21:00 on November 30, 2026** have a default rate limit of 50 IPM. | \
+| | **Accounts with this model enabled before that time** retain their existing rate limit through December 4, 2026 (inclusive). Starting December 5, 2026, the rate limit is adjusted to 50 IPM. | \
 | | </Tip> |
 | [`dola-seedream-5-0-flash-260915`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) | 500 |
 | [`dola-seedream-5-0-pro-260628`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) | 500 |
@@ -288,10 +296,10 @@ API documentation: [Audio generation API](https://ai.byteplus.com/docs/generate-
 
 | Model ID | Input | Tasks | Output |
 | --- | --- | --- | --- |
-| [`dola-seed-audio-1-5-261128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) | * Video | * Text-to-audio | * Audio | \
-| | * Image | * Multimodal reference-to-audio | * Video | \
-| | * Audio | * Audio track separation | | \
-| | * Text | * Video translation and dubbing | |
+| [`dola-seed-audio-1-5-261128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) | Video | Text-to-audio | Audio | \
+| | Image | Multimodal reference-to-audio | Video | \
+| | Audio | Audio track separation | | \
+| | Text | Video translation and dubbing | |
 
 Input and output combinations depend on the task. See the audio generation API for supported combinations.
 
@@ -300,8 +308,8 @@ Input and output combinations depend on the task. See the audio generation API f
 
 | Model ID | Audio format | Sample rates (kHz) | Default sample rate (kHz) | Subtitle formats |
 | --- | --- | --- | --- | --- |
-| [`dola-seed-audio-1-5-261128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) | .mp3 | 8, 16, 24, 32, 44.1, 48 | 44.1 | * .srt | \
-| | | | | * .jsonl |
+| [`dola-seed-audio-1-5-261128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) | .mp3 | 8, 16, 24, 32, 44.1, 48 | 44.1 | .srt | \
+| | | | | .jsonl |
 | ^^ | .wav | 8, 16, 24, 32, 44.1, 48 | 44.1 | ^^ |
 | ^^ | .pcm | 8, 16, 24, 32, 44.1, 48 | 44.1 | ^^ |
 | ^^ | .ogg (Opus) | 48 (fixed) | 48 | ^^ |
@@ -313,8 +321,8 @@ Subtitle output is optional for text-to-audio, multimodal reference-to-audio, an
 
 | Model ID | Max RPM | Max Concurrency | Maximum output duration |
 | --- | --- | --- | --- |
-| [`dola-seed-audio-1-5-261128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) | 120 | 5 | * Audio: 6 min | \
-| | | | * Video (optional): 6 min |
+| [`dola-seed-audio-1-5-261128`](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seed-audio-1-5) | 120 | 5 | Audio: 6 min | \
+| | | | Video (optional): 6 min |
 
 <span id="3d-generation"></span>
 ## 3D generation

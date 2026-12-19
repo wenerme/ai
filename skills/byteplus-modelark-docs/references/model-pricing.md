@@ -166,8 +166,8 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 | Model | Online inference |||| Offline inference |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | | 480p | 720p | 1080p | 4K | |
-| dreamina-seedance-2-6-261215 | Not supported | $11.30 | $12.40 | $5.00 | Not supported |
-| dreamina-seedance-2-6-flash-261215 | Not supported | $4.50 | $4.00 | Not supported | Not supported |
+| dreamina-seedance-2-6-261215 | Not supported | $11.70 | $12.80 | $5.20 | Not supported |
+| dreamina-seedance-2-6-flash-261215 | Not supported | $4.70 | $4.20 | Not supported | Not supported |
 | dreamina-seedance-2-5-flash-261115 | $7.00 | $7.00 | Not supported | Not supported | Not supported |
 | dreamina-seedance-2-5-260628 | $10.70 | $10.70 | $11.70 | $4.70 | Not supported |
 | dreamina-seedance-2-0-260128 | $7.00 | $7.00 | $7.70 | $4.00 | Not supported |
@@ -181,8 +181,8 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 | Model | Online inference |||| Offline inference |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | | 480p | 720p | 1080p | 4K | |
-| dreamina-seedance-2-6-261215 | Not supported | $6.80 | $7.40 | $3.10 | Not supported |
-| dreamina-seedance-2-6-flash-261215 | Not supported | $2.70 | $2.40 | Not supported | Not supported |
+| dreamina-seedance-2-6-261215 | Not supported | $7.00 | $7.70 | $3.20 | Not supported |
+| dreamina-seedance-2-6-flash-261215 | Not supported | $2.80 | $2.50 | Not supported | Not supported |
 | dreamina-seedance-2-5-flash-261115 | $4.30 | $4.30 | Not supported | Not supported | Not supported |
 | dreamina-seedance-2-5-260628 | $6.40 | $6.40 | $7.00 | $2.90 | Not supported |
 | dreamina-seedance-2-0-260128 | $4.30 | $4.30 | $4.70 | $2.40 | Not supported |
@@ -202,7 +202,7 @@ A request to `seed-2-0-lite-260428` with 200K input tokens and 14K output tokens
 
 > **Note: Minimum token consumption**
 >
-> For the Dreamina-Seedance-2.0 series and Dreamina-Seedance-2.5 series, minimum token consumption applies when the input includes video:
+> For the Dreamina-Seedance-2.6 series, Dreamina-Seedance-2.5 series, and Dreamina-Seedance-2.0 series, minimum token consumption applies when the input includes video:
 >
 > * If estimated token consumption is below the minimum, the video is billed at the minimum token consumption.
 > * The minimum depends on resolution, aspect ratio, and output duration. Check the [Dreamina-Seedance-2.0 series minimum token consumption table](https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblnV1KjhYJO12Zh&view=vewWPcN5zJ) or [Dreamina-Seedance-2.5 minimum token consumption table](https://bytedance.larkoffice.com/wiki/H0fUwHPxtiHayOk6CVpcZzKqnHJ?table=tblTUnmKaxBSqpU7&view=vewpCgsiHf).
@@ -223,10 +223,10 @@ The following estimated prices illustrate typical input and output specification
 | :--- | :--- | :--- | :--- | :--- |
 | Aspect ratio | 16:9 | 16:9 | 16:9 | 16:9 |
 | Output video duration (seconds) | 5 | 5 | 5 | 5 |
-| Dreamina-Seedance-2.6 | Not supported | * $1.220 per video | * $3.013 per video | * $4.860 per video | \
-| | | * $0.244 per second | * $0.603 per second | * $0.972 per second |
-| Dreamina-Seedance-2.6-flash | Not supported | * $0.486 per video | * $0.972 per video | Not supported | \
-| | | * $0.097 per second | * $0.194 per second | |
+| Dreamina-Seedance-2.6 | Not supported | $1.264 per video | $3.110 per video | $5.054 per video | \
+| | | $0.253 per second | $0.622 per second | $1.011 per second |
+| Dreamina-Seedance-2.6-flash | Not supported | $0.508 per video | $1.021 per video | Not supported | \
+| | | $0.102 per second | $0.204 per second | |
 
 **Tab: Input with video**
 
@@ -237,12 +237,12 @@ The following estimated prices illustrate typical input and output specification
 | Aspect ratio | 16:9 | 16:9 | 16:9 | 16:9 |
 | Input duration (seconds) | 2-30 | 2-30 | 2-30 | 2-30 |
 | Output duration (seconds) | 5 | 5 | 5 | 5 |
-| Dreamina-Seedance-2.6 | Not supported | $1.322-$5.141 | $3.237-$12.587 | $5.424-$21.092 | \
-| | | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | \
-| | | * Highest price: 30 seconds input | * Highest price: 30 seconds input | * Highest price: 30 seconds input |
-| Dreamina-Seedance-2.6-flash | Not supported | $0.525-$2.041 | $1.050-$4.082 | Not supported | \
-| | | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | | \
-| | | * Highest price: 30 seconds input | * Highest price: 30 seconds input | |
+| Dreamina-Seedance-2.6 | Not supported | $1.361-$5.292 | $3.368-$13.098 | $5.599-$21.773 | \
+| | | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | \
+| | | Highest price: 30 seconds input | Highest price: 30 seconds input | Highest price: 30 seconds input |
+| Dreamina-Seedance-2.6-flash | Not supported | $0.544-$2.117 | $1.094-$4.253 | Not supported | \
+| | | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | | \
+| | | Highest price: 30 seconds input | Highest price: 30 seconds input | |
 
 <span id="dreamina-seedance-2-5-price-examples"></span>
 #### Dreamina-Seedance-2.5 series
@@ -255,10 +255,10 @@ The following estimated prices illustrate typical input and output specification
 | :--- | :--- | :--- | :--- | :--- |
 | Aspect ratio | 16:9 | 16:9 | 16:9 | 16:9 |
 | Output video duration (seconds) | 5 | 5 | 5 | 5 |
-| Dreamina-Seedance-2.5 | * $0.514 per video | * $1.156 per video | * $2.843 per video | * $4.568 per video | \
-| | * $0.103 per second | * $0.231 per second | * $0.569 per second | * $0.914 per second |
-| Dreamina-Seedance-2.5-flash | * $0.34 per video | * $0.76 per video | Not supported | Not supported | \
-| | * $0.07 per second | * $0.15 per second | | |
+| Dreamina-Seedance-2.5 | $0.514 per video | $1.156 per video | $2.843 per video | $4.568 per video | \
+| | $0.103 per second | $0.231 per second | $0.569 per second | $0.914 per second |
+| Dreamina-Seedance-2.5-flash | $0.34 per video | $0.76 per video | Not supported | Not supported | \
+| | $0.07 per second | $0.15 per second | | |
 
 **Tab: Input with video**
 
@@ -270,11 +270,11 @@ The following estimated prices illustrate typical input and output specification
 | Input duration (seconds) | 2-30 | 2-30 | 2-30 | 2-30 |
 | Output duration (seconds) | 5 | 5 | 5 | 5 |
 | Dreamina-Seedance-2.5 | $0.553-$2.152 | $1.244-$4.838 | $3.062-$11.907 | $5.074-$19.732 | \
-| | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | \
-| | * Highest price: 30 seconds input | * Highest price: 30 seconds input | * Highest price: 30 seconds input | * Highest price: 30 seconds input |
+| | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | \
+| | Highest price: 30 seconds input | Highest price: 30 seconds input | Highest price: 30 seconds input | Highest price: 30 seconds input |
 | Dreamina-Seedance-2.5-flash | $0.37-$1.45 | $0.84-$3.25 | Not supported | Not supported | \
-| | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | | | \
-| | * Highest price: 30 seconds input | * Highest price: 30 seconds input | | |
+| | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | | | \
+| | Highest price: 30 seconds input | Highest price: 30 seconds input | | |
 
 <span id="dreamina-seedance-2-0-price-examples"></span>
 #### Dreamina-Seedance-2.0 series
@@ -285,12 +285,12 @@ The following estimated prices illustrate typical input and output specification
 | :--- | :--- | :--- | :--- | :--- |
 | Aspect ratio | 16:9 | 16:9 | 16:9 | 16:9 |
 | Output video duration (seconds) | 5 | 5 | 5 | 5 |
-| Dreamina-Seedance-2.0 | * $0.35 per video | * $0.76 per video | * $1.87 per video | * $3.89 per video | \
-|  | * $0.07 per second | * $0.15 per second | * $0.37 per second | * $0.78 per second |
-| Dreamina-Seedance-2.0-fast | * $0.28 per video | * $0.60 per video | Not supported | Not supported | \
-|  | * $0.06 per second | * $0.12 per second |  |  |
-| Dreamina-Seedance-2.0-mini | * $0.18 per video | * $0.38 per video | Not supported | Not supported | \
-|  | * $0.04 per second | * $0.08 per second |  |  |
+| Dreamina-Seedance-2.0 | $0.35 per video | $0.76 per video | $1.87 per video | $3.89 per video | \
+|  | $0.07 per second | $0.15 per second | $0.37 per second | $0.78 per second |
+| Dreamina-Seedance-2.0-fast | $0.28 per video | $0.60 per video | Not supported | Not supported | \
+|  | $0.06 per second | $0.12 per second |  |  |
+| Dreamina-Seedance-2.0-mini | $0.18 per video | $0.38 per video | Not supported | Not supported | \
+|  | $0.04 per second | $0.08 per second |  |  |
 
 **Tab: Input with video**
 
@@ -302,14 +302,14 @@ The following estimated prices illustrate typical input and output specification
 | Input duration (seconds) | 2-15 | 2-15 | 2-15 | 2-15 |
 | Output duration (seconds) | 5 | 5 | 5 | 5 |
 | Dreamina-Seedance-2.0 | $0.39-$0.86 | $0.84-$1.86 | $2.06-$4.57 | $4.20-$9.33 | \
-| | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | \
-| | * Highest price: 15 seconds input | * Highest price: 15 seconds input | * Highest price: 15 seconds input | * Highest price: 15 seconds input |
+| | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | \
+| | Highest price: 15 seconds input | Highest price: 15 seconds input | Highest price: 15 seconds input | Highest price: 15 seconds input |
 | Dreamina-Seedance-2.0-fast | $0.30-$0.66 | $0.64-$1.43 | Not supported | Not supported | \
-| | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | | | \
-| | * Highest price: 15 seconds input | * Highest price: 15 seconds input | | |
+| | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | | | \
+| | Highest price: 15 seconds input | Highest price: 15 seconds input | | |
 | Dreamina-Seedance-2.0-mini | $0.19-$0.42 | $0.41-$0.91 | Not supported | Not supported | \
-| | * Lowest price: 2-4 seconds input | * Lowest price: 2-4 seconds input | | | \
-| | * Highest price: 15 seconds input | * Highest price: 15 seconds input | | |
+| | Lowest price: 2-4 seconds input | Lowest price: 2-4 seconds input | | | \
+| | Highest price: 15 seconds input | Highest price: 15 seconds input | | |
 
 <span id="seedance-1-0-pro-price-examples"></span>
 #### Seedance-1.0-pro
@@ -425,15 +425,15 @@ To get more estimated prices, please use the [Price Calculator - SD 1.0 Pro](htt
 
 | Model ID | Input image | Output image |
 | :--- | :--- | :--- |
-| `dola-seedream-5-5-261028` | $0.008 | * 921,600 ≤ P ≤ 1536² × 1.05² (2,601,123.84): $0.020 | \
-|  |  | * 1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05² (4,624,220.16): $0.035 | \
-|  |  | * 2048² × 1.05² (4,624,220.16) < P ≤ 2880² (8,294,400): $0.079 |
-| `dola-seedream-5-0-pro-260628` | * First image: Free | * Single-image generation: | \
-|  | * From the second image: $0.003 |   * P ≤ 2.61 million (1.5K or lower): $0.045 | \
-|  | > Pricing varies by image generation scenario. |   * P > 2.61 million (higher than 1.5K): $0.09 | \
-|  |  | * Layer decomposition: | \
-|  |  |   * P ≤ 2.61 million (1.5K or lower): $0.0225 | \
-|  |  |   * P > 2.61 million (higher than 1.5K): $0.045 |
+| `dola-seedream-5-5-261028` | $0.008 | 921,600 ≤ P ≤ 1536² × 1.05² (2,601,123.84): $0.020 | \
+|  |  | 1536² × 1.05² (2,601,123.84) < P ≤ 2048² × 1.05² (4,624,220.16): $0.035 | \
+|  |  | 2048² × 1.05² (4,624,220.16) < P ≤ 2880² (8,294,400): $0.079 |
+| `dola-seedream-5-0-pro-260628` | First image: Free | Single-image generation: | \
+|  | From the second image: $0.003 |   - P ≤ 2.61 million (1.5K or lower): $0.045 | \
+|  | > Pricing varies by image generation scenario. |   - P > 2.61 million (higher than 1.5K): $0.09 | \
+|  |  | Layer decomposition: | \
+|  |  |   - P ≤ 2.61 million (1.5K or lower): $0.0225 | \
+|  |  |   - P > 2.61 million (higher than 1.5K): $0.045 |
 | `dola-seedream-5-0-flash-260915` | Free | $0.018 |
 | `seedream-5-0-lite-260128` | Free | $0.035 |
 | `seedream-4-5-251128` | Free | $0.04 |
@@ -482,10 +482,10 @@ Billing formula: `Cost per request = Σ (each input image × input image unit pr
 
 | Provider | Model ID | Generation mode | Price | Calculation formula |
 | :--- | :--- | :--- | ---: | :--- |
-| Deemos | `hyper3d-gen2-260112` | * White model | $0.399 | 30K tokens per call × $0.0133 per K tokens | \
-|  |  | * Textured model | | | \
-|  |  | * PBR material model | | | \
-|  |  | * Textured PBR material model | | |
+| Deemos | `hyper3d-gen2-260112` | White model | $0.399 | 30K tokens per call × $0.0133 per K tokens | \
+|  |  | Textured model | | | \
+|  |  | PBR material model | | | \
+|  |  | Textured PBR material model | | |
 | Hitem3D | `hitem3d-2-0-251223` | Standard white model | $0.8 | 40K tokens per call × $0.020 per K tokens |
 | ^^ | ^^ | Standard textured model | $1.4 | 70K tokens per call × $0.020 per K tokens |
 | ^^ | ^^ | High-precision white model | $1.2 | 60K tokens per call × $0.020 per K tokens |
@@ -553,8 +553,8 @@ Billing is calculated as the sum of three items: Tokens actually consumed during
 | :--- | :--- | :--- | :--- |
 | Model invocation | Fees incurred by the agent invoking the model. | Postpaid based on token usage. The unit price is subject to the actually invoked model. Only Standard inference is supported. Bills are generated hourly. | See the **Standard** tab under [Large language models](#large-language-models) |
 | Agent runtime | The cloud-isolated sandbox of the agent. It is used to execute code, read and write files, and run command line tools within a session, and is automatically reclaimed after the session ends. | Billing only applies when the session status is `running`. No billing applies when the status is `idle` (waiting for the user's next message or tool confirmation), `rescheduling`, or `terminated`. Runtime is accurate to the second, and bills are generated hourly. | $0.08/hour |
-| Tool calling | Fees incurred by the agent invoking tools. Currently supported tools include `web_search` (real-time internet search, returns web page titles, abstracts, and links) and `web_fetch` (web content crawling, returns body Markdown or refined text). | Billed based on the actual number of invocations by the agent, with bills generated hourly. | * `web_search`: $0.006/request | \
-| | | | * `web_fetch`: Free for a limited time |
+| Tool calling | Fees incurred by the agent invoking tools. Currently supported tools include `web_search` (real-time internet search, returns web page titles, abstracts, and links) and `web_fetch` (web content crawling, returns body Markdown or refined text). | Billed based on the actual number of invocations by the agent, with bills generated hourly. | `web_search`: $0.006/request | \
+| | | | `web_fetch`: Free for a limited time |
 
 <span id="managed-agents-billing-rules"></span>
 ### Billing rules

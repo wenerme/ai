@@ -16,6 +16,7 @@
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
 |---|---|---|---|---|
+|字节跳动 |doubao-seedance-2-6-261215 |视频生成模型 |新发布 |Seedance 系列的新一代模型，在高动态表现、画面美感和指令遵循方面进一步提升。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |本次升级围绕多模态理解与 Agent 能力展开：新增音频输入，模型可统一理解文本、图像、视频与音频；面向专业办公与创作类任务，任务规划、工具编排与成果交付进一步成熟。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |doubao-seed-2-2-turbo-261215 |深度思考模型 |新发布 |Seed 系列的新一代模型，在通用 Agent、办公与知识工作、多模态理解等方向均有升级。模型具备稳定的任务规划与工具调用能力，可端到端完成信息调研、数据分析与长文档交付，同时在推理效率与单位任务成本上进行了优化，更适配企业高频、规模化的业务场景。思考强度采用新的默认档位与兼容映射规则，详见 [调节思考长度](https://ark.volcengine.com/docs/deep-thinking#fc5eac89)。图片理解采用新的 `detail` 档位规则与上传限制，详见 [通过 detail 字段（图片理解）](https://ark.volcengine.com/docs/image-understanding#885d96dc)。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |coze-2-2-turbo-261215 |深度思考模型 |新发布 |Coze 系列首款模型，专门面向企业生产场景进行增强。模型在 Coding 与 Agent 两条主线上同步提升，并且在能力增强的同时 Token 效率进一步增强。在全栈开发、游戏开发、芯片开发等工程场景客户已充分验证，在通用办公与营销类 Agent 场景保持稳定表现。思考强度采用新的默认档位与兼容映射规则，详见 [调节思考长度](https://ark.volcengine.com/docs/deep-thinking#fc5eac89)。图片理解采用新的 `detail` 档位规则与上传限制，详见 [通过 detail 字段（图片理解）](https://ark.volcengine.com/docs/image-understanding#885d96dc)。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
@@ -31,7 +32,7 @@
 |---|---|---|---|---|
 |字节跳动 |doubao-seed-audio-1-5-261128 |音频生成模型 |新发布 |面向内容创作者的专业级多模态音频生成模型。可基于自然语言 Prompt、参考音频、参考视频或图片输入，端到端生成包含角色对白、情绪表达、环境音、音效与配乐的完整音频内容；支持文生音频、参考音频生音频、参考视频生音频、参考音视频生音频能力，并支持独立的分轨生成和视频翻配能力；覆盖广播剧、有声书、播客、品牌音频、影视短剧、漫剧等多类创作场景。调用指南请参考[Seed-Audio-1.5 教程](https://ark.volcengine.com/docs/seed-audio-1-5)。 |
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |Seed-Evolving 版本更新：本次升级集中在 Agent 复杂任务执行与抗幻觉能力：多步骤任务的任务规划与结果验收更完整，工具调用与事实一致性明显改善；多数场景的响应时延与单次成本同步下降。版本升级自动生效，通过统一 Model ID `doubao-seed-evolving` 调用即可获取最新版本的模型服务。模型详情请参考 [Seed-Evolving](https://ark.volcengine.com/docs/latest-model)。 |
-|字节跳动 |doubao-seedance-2-5-flash-261115 |视频生成模型 |新发布 |Doubao-Seedance-2.5 系列视频生成模型，支持文生视频、首帧/首尾帧生视频、全模态参考生视频、视频编辑和视频延长，不支持样片模式，支持 480p、720p 分辨率。调用指南请参考 [Doubao-Seedance-2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5)。 |
+|字节跳动 |doubao-seedance-2-5-flash-261115 |视频生成模型 |新发布 |Doubao-Seedance-2.5 系列视频生成模型，支持文生视频、首帧/首尾帧生视频、全模态参考生视频、视频编辑和视频延长，不支持样片模式，支持 480p、720p 分辨率。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 
 <span id="202610"></span>
 ## 202610
@@ -82,7 +83,7 @@
 |字节跳动 |doubao-seed-2-1-pro-260628 |深度思考模型 |新发布 |面向 Coding 与 Agent 时代打造的新一代旗舰模型，在 Coding 工程交付、Agent 长链路任务执行与多模态理解三大方向全面升级，具备更强的需求理解、长期规划与持续修复能力。适用于复杂 Coding、长链路 Agent、多步骤工程交付等高复杂度任务探索及高价值生产场景。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |doubao-seed-2-1-turbo-260628 |深度思考模型 |新发布 |面向规模化生产场景的低成本、低时延版本，功能齐备，效果比肩 `Doubao-Seed-2.1-pro`。适用于需要稳定承接大量线上调用的 Coding、Agent 与多模态理解任务，以及成本、吞吐与批量调用优先的企业级部署场景。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |doubao-seed-character-260628 |角色模型 |新发布 |面向泛娱乐场景全面升级，角色扮演的剧情推理、对话节奏与情感递进能力显著增强，并新增 Human-like 自然聊天、thinking 与 VLM 多模态理解（视频/图片/表情包）能力，可主动激活对话并贴合语境回复。同时增强格式遵循与 function call/tool use 调用，覆盖更多泛娱乐场景，并支持透明缓存，进一步降本增效。调用指南请参考 [文本生成](https://ark.volcengine.com/docs/text-generation)。 |
-|字节跳动 |doubao-seedance-2-5-260628 |视频生成模型 |新发布 |新一代视频创作模型，在长叙事能力、全模态参考能力和编辑能力上全面提升。单次生成时长提升至 30 秒并支持多轮延长，单次参考多模态素材上限提升至 50 个，提供基于时间戳的精准编辑控制。调用指南请参考 [Doubao-Seedance-2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5)。 |
+|字节跳动 |doubao-seedance-2-5-260628 |视频生成模型 |新发布 |新一代视频创作模型，在长叙事能力、全模态参考能力和编辑能力上全面提升。单次生成时长提升至 30 秒并支持多轮延长，单次参考多模态素材上限提升至 50 个，提供基于时间戳的精准编辑控制。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 |字节跳动 |doubao-seedream-5-0-pro-260628 |图片生成模型 |新发布 |面向高精度图片生成场景，提供更精准的位置与元素控制能力。支持文生图、单张/多张参考图生图，以及通过交互编辑实现精准坐标定位和任意标记编辑，并新增支持 14 种语言的原生文字生成能力。调用指南请参考 [Doubao-Seedream-5.0 系列教程](https://ark.volcengine.com/docs/seedream-5-0-pro)。 |
 
 <span id="b6d74f2a"></span>

@@ -62,6 +62,51 @@ describe("provider discovery", () => {
     expect(discoverRoutes({ ...source, aliases: ["https://old.example.invalid"], selected: ["/cn/guide.md"] }, input)).toEqual([guide]);
   });
 
+  test("pins the combined Seedance guide and separate current announcements to each Ark region", () => {
+    const regions = [
+      ["volcengine-ark-docs", "https://ark.volcengine.com/region:cn-beijing/docs/"],
+      ["byteplus-modelark-docs", "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/"],
+    ] as const;
+    const added = ["seedance-2-5-and-2-6.md", "model-release-announcement.md", "product-update-announcements.md"];
+    const retired = "seedance-2-5.md";
+    for (const [skill, canonical] of regions) {
+      const registry = providerSources.find((source) => source.skill === skill)!;
+      const required = registry.required.filter((path) => !added.includes(path) && path !== retired);
+      const crossRegion = canonical.replace(/cn-beijing|ap-southeast-1/, skill === regions[0][0] ? "ap-southeast-1" : "cn-beijing");
+      const otherPublisher = regions.find(([name]) => name !== skill)![1];
+      const makeIndex = (paths: string[]) => ["# Ark docs",
+        ...paths.map((path) => `- [Canonical](${canonical}${path})`),
+        ...[retired, "model-release-announcement-2025.md", "product-update-announcement-2025.md"]
+          .map((path) => `- [Unselected](${canonical}${path})`),
+        ...[crossRegion, otherPublisher].flatMap((base) => added.map((path) => `- [Other](${base}${path})`)),
+      ].join("\n");
+      const routes = discoverRoutes(registry, makeIndex([...required, ...added]));
+      expect(routes.filter(({ path }) => added.includes(path))).toEqual(
+        [...added].sort().map((path) => ({ path, url: canonical + path })),
+      );
+      expect(routes.map(({ path }) => path)).not.toContain(retired);
+      for (const missing of added) {
+        expect(() => discoverRoutes(registry, makeIndex([...required, ...added.filter((path) => path !== missing)]))).toThrow("expected");
+      }
+      const index = renderIndex(registry, routes.map((route) => parsePage(route, "text/markdown", markdown)));
+      for (const path of added) expect(index).toContain(`](${path}) · [source](<${canonical}${path}>)`);
+      expect(index).not.toContain(`](${retired})`);
+    }
+  });
+
+  test("a new canonical page does not excuse shrinking or dropping another reference", () => {
+    const oldPath = "seedance-2-5.md";
+    const otherPath = "seedance-2-0.md";
+    const before = new Map([[oldPath, markdown], [otherPath, markdown.repeat(40)]]);
+    const after = new Map([["seedance-2-5-and-2-6.md", markdown], [otherPath, before.get(otherPath)!]]);
+    expect(() => validateChange(before, after, false)).toThrow(oldPath);
+    // The one-time Git migration deletes only the retired file before refresh.
+    before.delete(oldPath);
+    expect(() => validateChange(before, after, false)).not.toThrow();
+    expect(() => validateChange(before, new Map([...after].filter(([path]) => path !== otherPath)), false)).toThrow(otherPath);
+    expect(() => validateChange(before, new Map(after).set(otherPath, markdown), false)).toThrow(otherPath);
+  });
+
   test("uses only explicit same-origin native pages for a curated source without a usable index", () => {
     const curated = { ...source, discovery: { kind: "curated", path: "/cn/" } as const, selected: ["/cn/guide.md"] };
     expect(discoverRoutes(curated, "# Unused Index\n- [Unlisted](/cn/unlisted.md)")).toEqual([guide]);

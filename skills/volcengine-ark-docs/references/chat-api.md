@@ -3052,7 +3052,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
             "content": [
                 {
                     "image_url": {
-                        "url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg"
+                        "url": "https://asset.ark-doc-resources.cn/images/advanced-usage/view.jpeg"
                     },
                     "type": "image_url"
                 },
@@ -3120,7 +3120,7 @@ client = Ark(
 if __name__ == "__main__":
     resp = client.chat.completions.create(
         model="doubao-seed-2-2-turbo-261215",
-        messages=[{"content":[{"image_url":{"url":"https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg"},"type":"image_url"},{"text":"图片主要讲了什么?","type":"text"}],"role":"user"}],
+        messages=[{"content":[{"image_url":{"url":"https://asset.ark-doc-resources.cn/images/advanced-usage/view.jpeg"},"type":"image_url"},{"text":"图片主要讲了什么?","type":"text"}],"role":"user"}],
     )
     print(resp.choices[0].message.content)
 ```
@@ -3185,7 +3185,7 @@ func main() {
         Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
             imageMessage(
-                "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg",
+                "https://asset.ark-doc-resources.cn/images/advanced-usage/view.jpeg",
                 "图片主要讲了什么？",
             ),
         },
@@ -3319,7 +3319,7 @@ public class Sample {
                 imageUrlForElementForContentForElementForMessagesForReqList00 =
                         ChatCompletionContentPartImageImageUrl.builder().build();
         imageUrlForElementForContentForElementForMessagesForReqList00.setUrl(
-                "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg");
+                "https://asset.ark-doc-resources.cn/images/advanced-usage/view.jpeg");
         ChatCompletionContentPart elementForContentForElementForMessagesForReqList00 =
                 ChatCompletionContentPartImage.builder()
                         .type(ChatCompletionContentPartType.IMAGE_URL)
@@ -3408,7 +3408,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
         {
             "role": "user",
             "content": [
-                {"type": "video_url","video_url": {"url":  "https://arkdocs.tos-cn-beijing.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4"},"fps": "2"},
+                {"type": "video_url","video_url": {"url":  "https://asset.ark-doc-resources.cn/videos/advanced-usage/ark_vlm_video_input.mp4"},"fps": "2"},
                 {"type": "text", "text": "What is in the video?"}
             ]
         }
@@ -3478,7 +3478,7 @@ completion = client.chat.completions.create(
                 {
                     "type": "video_url",
                     "video_url": {
-                        "url":  "https://arkdocs.tos-cn-beijing.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4",
+                        "url":  "https://asset.ark-doc-resources.cn/videos/advanced-usage/ark_vlm_video_input.mp4",
                         "fps": 2,
                     }
                 },
@@ -3554,7 +3554,7 @@ func main() {
                 chat.ChatCompletionContentPartVideo{
                     Type: chat.ChatCompletionContentPartVideoTypeVideoURL,
                     VideoURL: chat.ChatCompletionContentPartVideoVideoUrl{
-                        URL: chat.NewOptString("https://arkdocs.tos-cn-beijing.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4"),
+                        URL: chat.NewOptString("https://asset.ark-doc-resources.cn/videos/advanced-usage/ark_vlm_video_input.mp4"),
                         Fps: chat.NewOptFloat64(2),
                     },
                 },
@@ -3671,7 +3671,7 @@ public class VideoSample {
 
     contentParts.add(ChatCompletionContentPartVideo.builder()
         .type(ChatCompletionContentPartType.VIDEO_URL)
-        .videoUrl(ChatCompletionContentPartVideoVideoUrl.builder().url("https://arkdocs.tos-cn-beijing.volces.com/videos/advanced-usage/ark_vlm_video_input.mp4").fps(2.0).build())
+        .videoUrl(ChatCompletionContentPartVideoVideoUrl.builder().url("https://asset.ark-doc-resources.cn/videos/advanced-usage/ark_vlm_video_input.mp4").fps(2.0).build())
 
         .build());
 
@@ -3755,7 +3755,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
                 {
                     "type": "input_audio",
                     "input_audio": {
-                        "url": "https://arkdocs.tos-cn-beijing.volces.com/audio/advanced-usage/ark_demo_audio.mp3",
+                        "url": "https://asset.ark-doc-resources.cn/audio/advanced-usage/ark_demo_audio.mp3",
                         "format": "mp3"
                     }
                 },
@@ -3833,7 +3833,7 @@ completion = client.chat.completions.create(
                 {
                     "type": "input_audio",
                     "input_audio": {
-                        "url": "https://arkdocs.tos-cn-beijing.volces.com/audio/advanced-usage/ark_demo_audio.mp3",
+                        "url": "https://asset.ark-doc-resources.cn/audio/advanced-usage/ark_demo_audio.mp3",
                         "format": "mp3"
                     }
                 },
@@ -3918,7 +3918,7 @@ public class Sample {
         List<ChatCompletionContentPart> contentParts = new ArrayList<>();
 
         ChatCompletionContentPartAudioInputAudio inputAudio = new ChatCompletionContentPartAudioInputAudio();
-        inputAudio.setUrl("https://arkdocs.tos-cn-beijing.volces.com/audio/advanced-usage/ark_demo_audio.mp3");
+        inputAudio.setUrl("https://asset.ark-doc-resources.cn/audio/advanced-usage/ark_demo_audio.mp3");
         inputAudio.setFormat("mp3");
 
         contentParts.add(ChatCompletionContentPartAudio.builder()

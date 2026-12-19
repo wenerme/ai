@@ -1197,7 +1197,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Precisely decompose the image into layers. The text coordinates to separate are <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>. The parrot coordinates are <bbox>347 305 642 997</bbox>.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png",
     "layer_decomposition": true,
     "size": "2K",
     "output_format": "jpeg",
@@ -1260,7 +1260,7 @@ client = Ark(
 response = client.images.generate(
     model="dola-seedream-5-5-261028",
     prompt="Precisely decompose the image into layers. The text coordinates to separate are <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>. The parrot coordinates are <bbox>347 305 642 997</bbox>.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png",
     layer_decomposition=True,
     size="2K",
     output_format="jpeg",
@@ -1334,7 +1334,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-5-261028")
                 .prompt("Precisely decompose the image into layers. The text coordinates to separate are <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>. The parrot coordinates are <bbox>347 305 642 997</bbox>.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png"))
                 .layerDecomposition(true)
                 .size("2K")
                 .outputFormat(OutputFormat.JPEG)
@@ -1412,7 +1412,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "dola-seedream-5-5-261028",
 		Prompt:             model.NewOptString("Precisely decompose the image into layers. The text coordinates to separate are <bbox>180 64 812 198</bbox>, <bbox>757 210 939 280</bbox>, <bbox>63 212 320 282</bbox>, <bbox>178 714 826 810</bbox>, <bbox>814 819 949 894</bbox>, and <bbox>326 824 669 930</bbox>. The parrot coordinates are <bbox>347 305 642 997</bbox>."),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png"})),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png"})),
 		LayerDecomposition: model.NewOptBool(true),
 		Size:               model.NewOptString("2K"),
 		OutputFormat:       model.NewOptOutputFormat(model.OutputFormatJpeg),
@@ -1486,7 +1486,7 @@ response = client.images.generate(
     output_format="jpeg",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_layer_input.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_layer_input.png",
         "layer_decomposition": True,
         "watermark": True,
     },
@@ -1545,7 +1545,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Blend the new objects naturally into the original scene.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png",
     "size": "2K",
     "output_format": "png",
     "response_format": "url",
@@ -1592,7 +1592,7 @@ client = Ark(
 response = client.images.generate(
     model="dola-seedream-5-5-261028",
     prompt="Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Blend the new objects naturally into the original scene.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png",
     size="2K",
     output_format="png",
     response_format="url",
@@ -1649,7 +1649,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-5-261028")
                 .prompt("Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Blend the new objects naturally into the original scene.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png"))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .responseFormat(ResponseFormat.URL)
@@ -1711,7 +1711,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:          "dola-seedream-5-5-261028",
 		Prompt:         model.NewOptString("Edit the image based on the hand-drawn sketch. Add a stack of realistic magazines or art books in the marked area at the lower left, and add a ceramic cup of coffee with a saucer in the marked area on the right. Remove all sketch lines. Keep the composition unchanged. Blend the new objects naturally into the original scene."),
-		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png"})),
+		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png"})),
 		Size:           model.NewOptString("2K"),
 		OutputFormat:   model.NewOptOutputFormat(model.OutputFormatPNG),
 		ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -1767,7 +1767,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream_50_pro_input2.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream_50_pro_input2.png",
         "watermark": True,
     },
 )
@@ -2084,7 +2084,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Keep the model’s pose and the flowing shape of the liquid dress unchanged. Change the clothing material from silver metal to completely transparent clear water (or glass). Through the liquid water, the model’s skin details are visible. Lighting changes from reflection to refraction.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imageToimage.png",
     "size": "2K",
     "output_format":"png",
     "watermark": true
@@ -2132,7 +2132,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="dola-seedream-5-5-261028",
     prompt="Keep the model's pose and the flowing shape of the liquid dress unchanged. Change the clothing material from silver metal to completely transparent clear water (or glass). Through the liquid water, the model's skin details are visible. Lighting changes from reflection to refraction.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imageToimage.png",
     size="2K",
     output_format="png",
     response_format="url",
@@ -2198,7 +2198,7 @@ public class ImageGenerationsExample {
                 .model("dola-seedream-5-5-261028") // Replace with Model ID
                 .prompt("Keep the model's pose and the flowing shape of the liquid dress unchanged. Change the clothing material from silver metal to completely transparent clear water (or glass). Through the liquid water, the model's skin details are visible. Lighting changes from reflection to refraction.")
 
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imageToimage.png"))
 
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
@@ -2264,7 +2264,7 @@ func main() {
        Model:          "dola-seedream-5-5-261028",
        Prompt:         model.NewOptString("Keep the model's pose and the flowing shape of the liquid dress unchanged. Change the clothing material from silver metal to completely transparent clear water (or glass). Through the liquid water, the model's skin details are visible. Lighting changes from reflection to refraction."),
 
-       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png"})),
+       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imageToimage.png"})),
 
        Size:           model.NewOptString("2K"),
        OutputFormat: model.NewOptOutputFormat(outputFormat),
@@ -2324,7 +2324,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body = {
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imageToimage.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imageToimage.png",
         "watermark": True
     }
 )
@@ -2365,7 +2365,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Replace the clothing in image 1 with the outfit from image 2.",
-    "image": ["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimage_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
+    "image": ["https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimage_1.png", "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
     "size": "2K",
     "output_format":"png",
     "watermark": true
@@ -2412,7 +2412,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="dola-seedream-5-5-261028",
     prompt="Replace the clothing in image 1 with the outfit from image 2.",
-    image=["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimage_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
+    image=["https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimage_1.png", "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
     size="2K",
     output_format="png",
     response_format="url",
@@ -2479,8 +2479,8 @@ public class ImageGenerationsExample {
                 .prompt("Replace the clothing in image 1 with the outfit from image 2.")
 
                 .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
-                    "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimage_1.png",
-                    "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"
+                    "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimage_1.png",
+                    "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imagesToimage_2.png"
                 )))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
@@ -2546,8 +2546,8 @@ func main() {
        Prompt:         model.NewOptString("Replace the clothing in image 1 with the outfit from image 2."),
 
        Image:         model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
-           "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimage_1.png",
-           "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png",
+           "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimage_1.png",
+           "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imagesToimage_2.png",
 
 
        })),
@@ -2609,7 +2609,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body = {
-        "image": ["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimage_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
+        "image": ["https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimage_1.png", "https://asset.ark-doc-resources.com/images/image-generation/seedream4_5_imagesToimage_2.png"],
         "watermark": True,
     }
 )
@@ -2650,7 +2650,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "seedream-5-0-260128",
     "prompt": "Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
-    "image": ["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
+    "image": ["https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_1.png", "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_2.png"],
     "sequential_image_generation": "auto",
     "sequential_image_generation_options": {
         "max_images": 3
@@ -2711,7 +2711,7 @@ imagesResponse = client.images.generate(
     # Replace with Model ID
     model="seedream-5-0-260128",
     prompt="Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.",
-    image=["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
+    image=["https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_1.png", "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_2.png"],
     size="2K",
     sequential_image_generation="auto",
     sequential_image_generation_options=SequentialImageGenerationOptionsParam(max_images=3),
@@ -2792,8 +2792,8 @@ public class ImageGenerationsExample {
                  .model("seedream-5-0-260128") // Replace with Model ID
                  .prompt("Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night.")
                  .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
-                     "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png",
-                     "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png"
+                     "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_1.png",
+                     "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_2.png"
                  )))
                  .outputFormat(OutputFormat.PNG)
                  .size("2K")
@@ -2885,8 +2885,8 @@ func main() {
        Model:          "seedream-5-0-260128",
        Prompt:         model.NewOptString("Generate 3 images of a girl and a cow plushie happily riding a roller coaster in an amusement park, depicting morning, noon, and night."),
        Image:         model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
-           "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png",
-           "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png",
+           "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_1.png",
+           "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_2.png",
        })),
 
        Size:           model.NewOptString("2K"),
@@ -2974,7 +2974,7 @@ imagesResponse = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": ["https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_1.png", "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imagesToimages_2.png"],
+        "image": ["https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_1.png", "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imagesToimages_2.png"],
         "watermark": True,
         "sequential_image_generation": "auto",
         "sequential_image_generation_options": {
@@ -3030,7 +3030,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "seedream-5-0-260128",
     "prompt": "Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imageToimages_1.png",
     "sequential_image_generation": "auto",
     "sequential_image_generation_options": {
         "max_images": 4
@@ -3113,7 +3113,7 @@ if __name__ == "__main__":
         # Replace with Model ID
         model="seedream-5-0-260128",
         prompt="Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops",
-        image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png",
+        image="https://asset.ark-doc-resources.com/images/image-generation/seedream4_imageToimages_1.png",
         size="2K",
         sequential_image_generation="auto",
         sequential_image_generation_options=SequentialImageGenerationOptionsParam(max_images=4),
@@ -3225,7 +3225,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                  .model("seedream-5-0-260128") // Replace with Model ID.
                  .prompt("Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops")
-                 .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png"))
+                 .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream4_imageToimages_1.png"))
                  .size("2K")
                  .sequentialImageGeneration(SequentialImageGenerationMode.AUTO)
                  .sequentialImageGenerationOptions(sequentialImageGenerationOptions)
@@ -3346,7 +3346,7 @@ func main() {
     generateReq := &model.CreateImageGenerationRequest{
        Model:          "seedream-5-0-260128",
        Prompt:         model.NewOptString("Referring to Figure 1, generate four images with characters wearing sunglasses, riding motorcycles, wearing hats, and holding lollipops"),
-       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png"})),
+       Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.com/images/image-generation/seedream4_imageToimages_1.png"})),
        Size:           model.NewOptString("2K"),
        OutputFormat: model.NewOptOutputFormat(outputFormat),
        ResponseFormat: model.NewOptResponseFormat(model.ResponseFormatURL),
@@ -3464,7 +3464,7 @@ if __name__ == "__main__":
         response_format="b64_json",
         stream=True,
         extra_body={
-            "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream4_imageToimages_1.png",
+            "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream4_imageToimages_1.png",
             "watermark": True,
             "sequential_image_generation": "auto",
             "sequential_image_generation_options": {
