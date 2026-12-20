@@ -1,6 +1,6 @@
 # Visual Styles — Index
 
-A **visual style** is how the deck **looks** — shape language, decoration density, whitespace rhythm, typographic character, texture / elevation. Resolve **one per deck**; Default locks it, while Quick keeps it only in active context. It anchors the aesthetic of the SVG layout itself (cards, dividers, spacing, corner radius, shadow use).
+A **visual style** is how the deck **looks** — surface temperament, shape character, decoration density, whitespace rhythm, typographic character, and texture / elevation. Resolve **one per deck**; Default locks it, while Quick keeps it only in active context. It anchors cross-page visual identity (polarity, surface tone, typographic pairing, whitespace rhythm, structural coherence) while leaving per-page corner geometry, contours, overlays, and image treatments to Executor.
 
 **Hard rule — capability boundary**: A style governs treatment, visual weight,
 density, recurrence, and coherence across native contours, clipping, overlays,
@@ -10,15 +10,13 @@ Boolean, necessary-freeform, image-treatment, or overlay authoring vocabulary.
 Page purpose selects the carriers and construction; the style makes the chosen
 forms belong to one visual system.
 
-> **Styles carry NO fixed HEX and define no palette.** Default core color identity and recurring role behavior live in `design_spec.colors` / `spec_lock.colors` (confirmation `e`); Quick resolves equivalent palette anchors in active context. A visual style describes how those anchors behave in SVG composition and may call for contextual tints, gradients, effects, or material transitions; it does not substitute an unrelated palette. Generated images follow the same anchor model through [`image-renderings/`](../image-renderings/). [`image-palettes/`](../image-palettes/) is legacy compatibility material only.
->
-> A visual style is *not* a mode. **Visual style = how it looks; mode = how you argue** (see [`modes/_index.md`](../modes/_index.md)). Resolve them independently — any style pairs with any mode.
+> **Styles carry NO fixed HEX and define no palette.** Default core color identity and recurring role behavior live in `design_spec.colors` / `spec_lock.colors` (confirmation `e`); Quick resolves equivalent palette anchors in active context. A visual style describes how those anchors behave in SVG composition and may call for contextual tints, gradients, effects, or material transitions; it does not substitute an unrelated palette. Generated images follow the same anchor model through [`image-renderings/`](../image-renderings/). Independent of [`modes/_index.md`](../modes/_index.md).
 
 ---
 
 ## 1. Catalog
 
-Each style keeps its own authoritative file with: shape & decoration, typography character, color-usage discipline (no HEX), texture / elevation, and the paired image-rendering. Read this index alone while choosing a direction. Only after a preset or custom bases are fixed may the active role read the selected sibling files: one file for a preset, every exact `visual_style_references` file for a catalog-based custom, and none for a novel custom. Never glob the directory or read an unselected sibling. The catalog mirrors [`image-renderings`](../image-renderings/_index.md): each style's "Paired rendering" names the illustration family that shares its aesthetic.
+Each style keeps its own authoritative file (shape & decoration, typography character, color-usage discipline without HEX, texture / elevation, paired rendering). Selected-only loading after direction freeze is owned by [`strategist.md`](../strategist.md) §d / [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2. The catalog mirrors [`image-renderings`](../image-renderings/_index.md): "Paired rendering" names the illustration family that shares its aesthetic.
 
 > The **`visual_style` value is only ever a first-column `id`** (`swiss-minimal`, `editorial`, …). The "Paired rendering" column lists **image-rendering** names (`flat`, `minimalist-swiss`, `digital-dashboard`, …) — never treat one of those as the `visual_style`. Default records rendering under confirmation h; Quick keeps the selected rendering only in active context and any required image manifest.
 >
@@ -108,7 +106,7 @@ an exact authoring preset here.
 
 ## 3. Editable `custom` projection
 
-Each Default Stage-2 direction authors one visible, non-empty `custom` aesthetic under [`strategist.md`](../strategist.md) §d — its executable shape language, composition geometry, decoration density, whitespace, typography character, and texture — naming only the catalog bases it actually uses. Quick resolves one preset or custom behavior under [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2 and persists nothing.
+Each Default Stage-2 direction authors one visible, non-empty `custom` aesthetic under [`strategist.md`](../strategist.md) §d — its cross-page visual identity (surface temperament, composition energy, density, whitespace rhythm, typography character, texture, and structural coherence), never generic filler ("modern/clean/minimal"), avoidance lists, per-page corner-radius/shadow/clipping/overlay bans outside the capability boundary above (prohibitions belong only to explicit user, material, or template constraints), or a lowest-common-denominator collapse when blending multiple references — naming only the catalog bases it actually uses. Quick resolves one preset or custom behavior under [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2 and persists nothing.
 
 ---
 

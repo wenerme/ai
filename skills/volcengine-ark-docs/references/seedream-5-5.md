@@ -25,28 +25,29 @@ Seedream-5.5 的特色能力如下。
 
 Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力基础上，重点增强多轮编辑一致性，并扩展 RGBA 图片生成的场景和输入范围，支持更精细的图层拆分和富文本 OCR。三款模型的主要能力区别如下：
 
-| **模型名称** || [Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) | [Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) | [Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
-| --- | --- | --- | --- | --- |
-| **Model ID** || doubao-seedream-5-5-261028 | doubao-seedream-5-0-pro-260628 | doubao-seedream-5-0-flash-260915 |
-| **[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** || ◉ | ◉ | ◉ |
-| **[单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** || ◉ | ◉ | ◉ |
-| **[多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)** || ◉ | ◉ | ◉ |
-| **图层拆分**|| ◉ | ◉ | ◉ |
-| **[原生 RGBA 图片](#native-rgba)** | **↳ 文生图** | ◉ | ◯ | ◯ |
-| ^^ |  |  |  |  | \
-|  | **↳ 图生图** | ◉ | ◉ | ◉ |
-| **设置最大输出图片数**<blockquote>图层拆分</blockquote> || ◉ | ◯ | ◯ |
-| **[富文本 OCR](#rich-text-ocr)** || ◉ | ◯ | ◯ |
-| **模型参数** | **分辨率**<blockquote>图片生成</blockquote> | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
-|  |  | 方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] | 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] | 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
-| ^^ |  |  |  |  | \
-|  | **分辨率**<blockquote>图层拆分</blockquote> | 1K、1.5K、2K、auto（默认值） | 1K、1.5K、2K、auto（默认值） | 1K、1.5K、2K、auto（默认值） |
-| ^^ |  |  |  |  | \
-|  | **图片文件格式** | png（默认值）、jpeg | png、jpeg（默认值） | png、jpeg（默认值） |
-| ^^ |  |  |  |  | \
-|  | **背景类型**<blockquote>图片生成</blockquote> | auto（默认值）、transparent、opaque | transparent、opaque（默认值） | transparent、opaque（默认值） |
-| ^^ |  |  |  |  | \
-|  | **提示词优化模式** | 标准模式（默认值） | 标准模式（默认值）, 极速模式 | 标准模式（默认值） |
+|模型 / 能力 |[Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) |[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
+|---|---|---|---|
+|**Model ID** |doubao-seedream-5-5-261028 |doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
+|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** |◉ |◉ |◉ |
+|**[单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** |◉ |◉ |◉ |
+|**[多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)** |◉ |◉ |◉ |
+|**图层拆分** |◉ |◉ |◉ |
+|**[原生 RGBA 图片](#native-rgba)** |◉ |◯ |◯ | \
+|**↳ 文生图** | | | |
+|**[原生 RGBA 图片](#native-rgba)** |◉ |◉ |◉ | \
+|**↳ 图生图** | | | |
+|**设置最大输出图片数**<blockquote>图层拆分</blockquote> |◉ |◯ |◯ |
+|**[富文本 OCR](#rich-text-ocr)** |◉ |◯ |◯ |
+|**模型参数** |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
+|**↳ 分辨率**<blockquote>图片生成</blockquote> |方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] |方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
+|**模型参数** |1K、1.5K、2K、auto（默认值） |1K、1.5K、2K、auto（默认值） |1K、1.5K、2K、auto（默认值） | \
+|**↳ 分辨率**<blockquote>图层拆分</blockquote> | | | |
+|**模型参数** |png（默认值）、jpeg |png、jpeg（默认值） |png、jpeg（默认值） | \
+|**↳ 图片文件格式** | | | |
+|**模型参数** |auto（默认值）、transparent、opaque |transparent、opaque（默认值） |transparent、opaque（默认值） | \
+|**↳ 背景类型**<blockquote>图片生成</blockquote> | | | |
+|**模型参数** |标准模式（默认值） |标准模式（默认值）, 极速模式 |标准模式（默认值） | \
+|**↳ 提示词优化模式** | | | |
 
 ◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 

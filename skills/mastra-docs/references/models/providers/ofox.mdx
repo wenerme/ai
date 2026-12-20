@@ -5,7 +5,7 @@ description: "Browse Ofox model IDs, capabilities, context windows, and pricing.
 
 # [Ofox logo]Ofox
 
-Access 105 Ofox models through Mastra's model router. Authentication is handled automatically using the `OFOX_API_KEY` environment variable.
+Access 106 Ofox models through Mastra's model router. Authentication is handled automatically using the `OFOX_API_KEY` environment variable.
 
 Learn more in the [Ofox documentation](https://ofox.ai/docs).
 
@@ -506,6 +506,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 3.4,
     "outputCost": 17
+  },
+  {
+    "model": "ofox/google/gemini-4-helium",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 1.575,
+    "outputCost": 7.875
   },
   {
     "model": "ofox/google/gemini-4-hydrogen",

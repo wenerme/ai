@@ -332,7 +332,7 @@ for await (const chunk of stream.textStream) {
     "imageInput": true,
     "audioInput": false,
     "videoInput": true,
-    "toolUsage": true,
+    "toolUsage": false,
     "reasoning": true,
     "contextWindow": 65536,
     "maxOutput": 4096,
@@ -528,8 +528,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 131072,
-    "inputCost": 0.149865,
-    "outputCost": 0.49955
+    "inputCost": 0.15,
+    "outputCost": 0.5
   },
   {
     "model": "saygm/glm-5.3-flash-tee",

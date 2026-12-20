@@ -211,7 +211,7 @@
 > * 高分辨率的单条视频价格 > 低分辨率
 > * 含输入视频的单条视频价格 > 不含输入视频
 >
-> 每条视频的价格可使用 [Seedance-2.0 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) 、[Seedance-2.5 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh) 估算，也可参考下方 [价格示例](#video-generation-price-examples) 了解典型场景的视频价格。
+> 每条视频的价格可使用 **价格计算器估算**（ [Seedance-2.6 系列](https://bytedance.larkoffice.com/share/base/form/shrcntRVrgBH95WNFYUSxxHhPnd)、[Seedance-2.5 系列](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh)、[Seedance-2.0 系列](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) ），也可参考下方 [价格示例](#video-generation-price-examples) 了解典型场景的视频价格。
 
 <span id="2864f00a"></span>
 ### 按 token 单价
@@ -255,13 +255,16 @@
 <span id="video-generation-price-examples"></span>
 ### 价格示例
 
-基于 token 用量公式估算的视频单价，方便您直观了解不同规格的视频成本。更多价格示例请参见 [火山方舟视频生成模型价格快查表](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblns3WjGMNbR8sL&view=vewPa39Do4#CategoryScheduledTask)。
+基于 token 用量公式估算的视频单价，方便您直观了解不同规格的视频成本。更多价格示例请参见 [火山方舟视频生成模型价格快查表](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblHozYh7SpQknWK&view=vewymH2c1I)。
 
 > **说明：最低 token 用量限制说明**
 >
-> Doubao-Seedance-2.6 系列、Doubao-Seedance-2.5 系列和 Doubao-Seedance-2.0 系列在输入包含视频时均有最低 token 用量限制：
+> Doubao-Seedance-2.6、2.5 和 2.0 系列在输入包含视频时，均有最低 token 用量限制：
 > * 如果估算 token 用量 ＜ 最低 token 用量，则按最低 token 用量计算视频价格。
-> * 最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 [Doubao-Seedance-2.0 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 、[Doubao-Seedance-2.5 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask) 或使用 [Seedance-2.0 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) 、[Seedance-2.5 系列价格计算器](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh) 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage.**completion_tokens** 字段为准。
+> * 最低 token 用量与分辨率、宽高比、视频输出时长有关，可通过下表查询最低 token 用量或使用价格计算器估算；实际 token 用量以 API 响应中的`usage.completion_tokens` 为准。
+>   * [Doubao-Seedance-2.6 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblI6WAiGqjOjPVz&view=vewPa39Do4)
+>   * [Doubao-Seedance-2.5 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask)
+>   * [Doubao-Seedance-2.0 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask)
 
 <span id="sd26_price"></span>
 #### Doubao-Seedance-2.6 系列

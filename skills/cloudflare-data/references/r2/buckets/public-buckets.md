@@ -59,6 +59,10 @@ Caution
 
 Disable public access to your [`r2.dev` subdomain](#disable-public-development-url) when using products like WAF or Cloudflare Access. If you do not disable public access, your bucket will remain publicly available through your `r2.dev` subdomain.
 
+Access policies and WAF rules are checked before the cache, but they are not part of the cache key. Cloudflare caches responses to authorized requests like any other response, including objects with a [default cached file extension](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions) such as `.pdf` or `.png` that have no `Cache-Control` header. If you later remove the Access application, anyone can read those cached responses until they expire. If you loosen the policy, newly allowed users can read them too, including versions you have since overwritten or deleted.
+
+To keep protected objects out of the cache, set `Cache-Control: private` or `no-store` on them, and make sure no [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/) or [Page Rule](https://developers.cloudflare.com/rules/page-rules/) overrides it. The new header does not change responses that are already cached. To remove or loosen a policy safely, set the header, [purge the cache](https://developers.cloudflare.com/cache/how-to/purge-cache/), and only then change the policy.
+
 ### Minimum TLS Version & Cipher Suites
 
 To customise the minimum TLS version or cipher suites of a custom hostname of an R2 bucket, you can issue an API call to edit [R2 custom domain settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). You will need to add the optional `minTLS` and `ciphers` parameters to the request body. For a list of the cipher suites you can specify, refer to [Supported cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites/).
@@ -103,7 +107,11 @@ A zone hold would prevent the custom subdomain from activating.
 
 ## Disable domain access
 
-Disabling a domain will turn off public access to your bucket through that domain. Access through other domains or the managed `r2.dev` subdomain are unaffected. The specified domain will also remain connected to R2 until you remove it or delete the bucket.
+Disabling a domain stops requests through that domain from reaching your bucket. Access through other domains or the managed `r2.dev` subdomain is unaffected. The specified domain will also remain connected to R2 until you remove it or delete the bucket.
+
+Caution
+
+Disabling a domain does not purge [Cloudflare Cache](https://developers.cloudflare.com/cache/). Responses already cached for the domain continue to be served until they expire, or longer if the objects set `stale-while-revalidate`. To stop serving them immediately, [purge the cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/) after you disable the domain.
 
 To disable a domain:
 
@@ -115,6 +123,10 @@ To disable a domain:
 ## Remove domain
 
 Removing a custom domain will disconnect it from your bucket and delete its configuration from the dashboard. Your bucket will remain publicly accessible through any other enabled access method, but the domain will no longer appear in the connected domains list.
+
+Note
+
+Removing a domain does not purge [Cloudflare Cache](https://developers.cloudflare.com/cache/). Responses cached for the domain stay in the cache until they expire. Before you connect the domain again, to this bucket or another one, or point the hostname at any other origin, [purge the cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/).
 
 To remove a domain:
 
@@ -171,5 +183,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/public-buckets/#page","headline":"Public buckets","description":"Expose R2 bucket contents to the Internet via a custom domain or r2.dev subdomain.","url":"https://developers.cloudflare.com/r2/buckets/public-buckets/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/public-buckets/og.png?v=953795c817dac50d","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/public-buckets/#page","headline":"Public buckets","description":"Expose R2 bucket contents to the Internet via a custom domain or r2.dev subdomain.","url":"https://developers.cloudflare.com/r2/buckets/public-buckets/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/public-buckets/og.png?v=953795c817dac50d","dateModified":"2026-12-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

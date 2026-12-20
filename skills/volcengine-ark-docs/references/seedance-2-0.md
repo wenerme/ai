@@ -81,50 +81,64 @@ Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedanc
 - 兼顾成本与生成速度，不要求极致品质，推荐使用 Seedance-2.0-fast；
 - 追求更低成本，推荐使用 Seedance-2.0-mini。
 
-|**模型名称**  | |[Seedance-2.0](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |[Seedance-2.0-fast](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast&projectName=default) |[Seedance-2.0-mini](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini&projectName=default) |
-|---|---|---|---|---|
-|**Model ID**  | |doubao-seedance-2-0-260128  |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 | \
-| | | | | |
-|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** | |◉ |◉ |◉ |
-|**[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** | |◉ |◉ |◉ |
-|**[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)**  | |◉ |◉ |◉ |
-|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)**【New】 |**↳ 图片参考** |◉ |◉ |◉ |
-|^^ |**↳ 视频参考** |◉ |◉ |◉ |
-|^^ |**↳ 音频参考** |◐ |◐ |◐ |
-|^^ |**↳ 组合参考** |◉ |◉ |◉ |
-|**参考素材数量上限** | |15 |15 |15 | \
-| | |9 张图 |9 张图 |9 张图 | \
-| | |3 个视频 |3 个视频 |3 个视频 | \
-| | |3 个音频 |3 个音频 |3 个音频 |
-|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)**【New】 | |◉ |◉ |◉ |
-|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)**【New】 | |◉ |◉ |◉ |
-|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)**<blockquote>"generate_audio": "true"</blockquote> | |◉ |◉ |◉ |
-|**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)**【New】 | |◉ |◉ |◉ |
-|**[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8)** | |◯ |◯ |◯ |
-|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)**<blockquote>"return_last_frame": "true"</blockquote> | |◉ |◉ |◉ |
-|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |**↳ 输出分辨率**<blockquote>"resolution": "720p"</blockquote> |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
-| | |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
-| | |1080p（8bit 位深） | | | \
-| | |4K（10bit 位深） | | |
-|^^ |**↳ 输出宽高比**<blockquote>"ratio":"16:9"</blockquote> |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |
-|^^ |**↳ 输出时长**<blockquote>"duration": 5</blockquote> |4~15 秒 |4~15 秒 |4~15 秒 |
-|^^ |**↳ 输出视频格式** |mp4 |mp4 |mp4 |
-|**离线推理**<blockquote>"service_tier": "flex"</blockquote>  | |◯ |◯ |◯ |
-|**在线推理限流**  |最大 RPM |非 4K 分辨率： |企业用户：600 |企业用户：600 | \
-| | |企业用户：600 |个人用户：180 |个人用户：180 | \
-| | |个人用户：180 | | | \
-| | |  | | | \
-| | |4K 分辨率： | | | \
-| | |企业用户：15 | | | \
-| | |个人用户：15 | | |
-|^^ |最大并发数 |非 4K 分辨率： |企业用户：10 |企业用户：10 | \
-| | |企业用户：10 |个人用户：3 |个人用户：3 | \
-| | |个人用户：3 | | | \
-| | |  | | | \
-| | |4K 分辨率： | | | \
-| | |企业用户：1 | | | \
-| | |个人用户：1 | | |
-|**离线推理限流**  |TPD |◯  |◯  |◯  |
+|模型 / 能力 |[Seedance-2.0](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |[Seedance-2.0-fast](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast&projectName=default) |[Seedance-2.0-mini](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini&projectName=default) |
+|---|---|---|---|
+|**Model ID** |doubao-seedance-2-0-260128 |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 | \
+| | | | |
+|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |
+|**[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
+|**[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)**【New】 |◉ |◉ |◉ | \
+|**↳ 图片参考** | | | |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**↳ 视频参考** | | | |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◐ |◐ |◐ | \
+|**↳ 音频参考** | | | |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**↳ 组合参考** | | | |
+|**参考素材数量上限** |15 |15 |15 | \
+| |9 张图 |9 张图 |9 张图 | \
+| |3 个视频 |3 个视频 |3 个视频 | \
+| |3 个音频 |3 个音频 |3 个音频 |
+|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)**【New】 |◉ |◉ |◉ |
+|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)**【New】 |◉ |◉ |◉ |
+|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)**<blockquote>"generate_audio": "true"</blockquote> |◉ |◉ |◉ |
+|**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)**【New】 |◉ |◉ |◉ |
+|**[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8)** |◯ |◯ |◯ |
+|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)**<blockquote>"return_last_frame": "true"</blockquote> |◉ |◉ |◉ |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
+|**↳ 输出分辨率**<blockquote>"resolution": "720p"</blockquote> |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
+| |1080p（8bit 位深） | | | \
+| |4K（10bit 位深） | | |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |21:9 |21:9 |21:9 | \
+|**↳ 输出宽高比**<blockquote>"ratio":"16:9"</blockquote> |16:9 |16:9 |16:9 | \
+| |4:3 |4:3 |4:3 | \
+| |1:1 |1:1 |1:1 | \
+| |3:4 |3:4 |3:4 | \
+| |9:16 |9:16 |9:16 |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |24 fps |24 fps |24 fps | \
+|**↳ 输出帧率** | | | |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |4~15 秒 |4~15 秒 |4~15 秒 | \
+|**↳ 输出时长**<blockquote>"duration": 5</blockquote> | | | |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |mp4 |mp4 |mp4 | \
+|**↳ 输出视频格式** | | | |
+|**离线推理**<blockquote>"service_tier": "flex"</blockquote> |◯ |◯ |◯ |
+|**在线推理限流** |非 4K 分辨率： |企业用户：600 |企业用户：600 | \
+|**↳ 最大 RPM** |企业用户：600 |个人用户：180 |个人用户：180 | \
+| |个人用户：180 | | | \
+| | | | | \
+| |4K 分辨率： | | | \
+| |企业用户：15 | | | \
+| |个人用户：15 | | |
+|**在线推理限流** |非 4K 分辨率： |企业用户：10 |企业用户：10 | \
+|**↳ 最大并发数** |企业用户：10 |个人用户：3 |个人用户：3 | \
+| |个人用户：3 | | | \
+| | | | | \
+| |4K 分辨率： | | | \
+| |企业用户：1 | | | \
+| |个人用户：1 | | |
+|**离线推理限流** |◯ |◯ |◯ | \
+|**↳ TPD** | | | |
 
 ◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 

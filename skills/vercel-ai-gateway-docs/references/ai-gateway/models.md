@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 520 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 553 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
+> List of all 516 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 549 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -24,12 +24,12 @@
 | alibaba/qwen3.5-plus | chat | 1M | $0.40/1M | $2.40/1M | alibaba | vision, file-input, reasoning, tool-use, explicit-caching |
 | alibaba/qwen3.6-27b | chat | 256K | $0.60/1M | $3.60/1M | alibaba | reasoning, tool-use, file-input, vision, open-weights |
 | alibaba/qwen3.6-35b-a3b | chat | 262.1K | $0.10/1M | $0.90/1M | parasail, alibaba | implicit-caching, reasoning, tool-use, open-weights |
-| alibaba/qwen3.6-plus | chat | 1M | $0.50/1M | $3.00/1M | alibaba, togetherai | reasoning, tool-use, vision, file-input, explicit-caching |
+| alibaba/qwen3.6-plus | chat | 1M | $0.50/1M | $3.00/1M | alibaba | reasoning, tool-use, vision, file-input, explicit-caching |
 | alibaba/qwen3.7-flash | chat | 991K | $0.03/1M | $0.13/1M | alibaba | reasoning, tool-use, implicit-caching, file-input, vision, explicit-caching, structured-output |
 | alibaba/qwen3.7-max | chat | 991K | $2.50/1M | $7.50/1M | alibaba | implicit-caching, reasoning, tool-use, explicit-caching, structured-output |
 | alibaba/qwen3.7-plus | chat | 1M | $0.40/1M | $1.60/1M | alibaba | reasoning, tool-use, implicit-caching, file-input, vision, explicit-caching |
 | alibaba/qwen3.8-2.4t-a95b | chat | 262.1K | $2.00/1M | $6.00/1M | fireworks, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| alibaba/qwen3.8-27b | chat | 1M | $0.15/1M | $1.49/1M | cerebras, runinfra, deepinfra, alibaba, parasail, novita, wafer | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
+| alibaba/qwen3.8-27b | chat | 1M | $0.15/1M | $1.49/1M | cerebras, deepinfra, alibaba, parasail, novita, wafer | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | alibaba/qwen3.8-flash | chat | 991K | $0.15/1M | $0.47/1M | alibaba | reasoning, tool-use, implicit-caching, file-input, vision, explicit-caching, structured-output |
 | alibaba/qwen3.8-max | chat | 1M | $2.00/1M | $6.00/1M | alibaba, fireworks | reasoning, tool-use, implicit-caching, vision, explicit-caching, structured-output |
 | alibaba/qwen3.8-max-0902 | chat | 991K | $2.00/1M | $6.00/1M | alibaba | reasoning, tool-use, vision, file-input, implicit-caching, explicit-caching, structured-output |
@@ -47,7 +47,7 @@
 | alibaba/wan-v2.7-t2v | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video |
 | alibaba/wan-v3.0-video | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video, image-to-video, reference-to-video, audio-generation, vision, video-input, audio-input |
 | alibaba/wan-v3.0-video-prime | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video, image-to-video, reference-to-video, audio-generation, vision, video-input, audio-input |
-| amazon/ergo-1.0 | chat | 1.0M | $0.77/1M | $2.29/1M | bedrock, morph, inference-net, boundless, wafer, relace | explicit-caching, implicit-caching, reasoning, structured-output, tool-use, open-weights |
+| amazon/ergo-1.0 | chat | 1.0M | $0.77/1M | $2.29/1M | bedrock, morph, inference-net, boundless, wafer | explicit-caching, implicit-caching, reasoning, structured-output, tool-use, open-weights |
 | amazon/nova-2-lite | chat | 1M | $0.33/1M | $2.75/1M | bedrock | file-input, reasoning, tool-use, vision, structured-output |
 | amazon/nova-lite | chat | 300K | $0.06/1M | $0.24/1M | bedrock | file-input, tool-use, vision, structured-output |
 | amazon/nova-micro | chat | 128K | $0.04/1M | $0.14/1M | bedrock | tool-use, structured-output |
@@ -132,8 +132,8 @@
 | deepseek/deepseek-v4-flash-vision-exp | chat | 1.0M | $0.22/1M | $0.65/1M | deepinfra | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | deepseek/deepseek-v4-pro | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, novita, deepinfra, baseten, azure, alibaba | reasoning, tool-use, implicit-caching, open-weights |
 | deepseek/deepseek-v4-pro-0813 | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, baseten, alibaba, parasail, digitalocean, streamlake, deepinfra, novita, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| deepseek/deepseek-v4.1-flash | chat | 1.0M | $0.04/1M | $0.30/1M | deepseek, novita, deepinfra, morph, fireworks, parasail, baseten, wafer, modal, particle, togetherai, alibaba, relace, inference-net, runinfra, vertex, pareto, digitalocean, tencent | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
-| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.29/1M | deepinfra, inference-net, morph, runinfra, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| deepseek/deepseek-v4.1-flash | chat | 1.0M | $0.04/1M | $0.30/1M | deepseek, novita, deepinfra, morph, fireworks, parasail, baseten, wafer, modal, particle, togetherai, alibaba, relace, inference-net, vertex, pareto, digitalocean, tencent | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
+| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.29/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.29/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
@@ -205,7 +205,7 @@
 | google/gemini-omni-flash-preview | chat | 1M | $1.50/1M | $9.00/1M | vertex | file-input, reasoning, vision, video-generation, video-input, structured-output |
 | google/gemini-transcribe-1 | transcription | 0 | $1.25/1M | $7.50/1M | google | transcription |
 | google/gemini-transcribe-live-1 | transcription | 0 | $0.38/hr | — | google | websockets |
-| google/gemma-4-26b-a4b-it | chat | 262.1K | $0.13/1M | $0.40/1M | novita, parasail, vertex | file-input, reasoning, tool-use, vision, structured-output, open-weights |
+| google/gemma-4-26b-a4b-it | chat | 262.1K | $0.13/1M | $0.40/1M | parasail, vertex | tool-use, vision, structured-output, open-weights |
 | google/gemma-4-31b-it | chat | 262.1K | $0.14/1M | $0.40/1M | parasail, friendli | tool-use, vision, structured-output, open-weights |
 | google/text-embedding-005 | embedding | 0 | $0.03/1M | $0.00/1M | vertex |  |
 | google/text-multilingual-embedding-002 | embedding | 0 | $0.03/1M | $0.00/1M | vertex |  |
@@ -249,13 +249,14 @@
 | liquid/lfm2.5-24b-a2b | chat | 128K | $0.05/1M | $0.70/1M | liquid | implicit-caching, reasoning, structured-output, tool-use |
 | meituan/longcat-2.5 | chat | 1.0M | $0.30/1M | $1.20/1M | meituan | implicit-caching, reasoning, structured-output, tool-use, vision |
 | meta/llama-3.1-70b | chat | 128K | $0.72/1M | $0.72/1M | bedrock | tool-use, open-weights |
-| meta/llama-3.1-8b | chat | 128K | $0.02/1M | $0.05/1M | bedrock, novita | tool-use, open-weights |
+| meta/llama-3.1-8b | chat | 128K | $0.22/1M | $0.22/1M | bedrock | tool-use, open-weights |
 | meta/llama-3.3-70b | chat | 128K | $0.72/1M | $0.72/1M | bedrock | tool-use, open-weights |
 | meta/llama-4-maverick | chat | 128K | $0.24/1M | $0.97/1M | bedrock | tool-use, vision, open-weights |
 | meta/llama-4-scout | chat | 131.1K | $0.17/1M | $0.66/1M | deepinfra, bedrock | tool-use, vision, structured-output, open-weights |
 | meta/llama-guard-4-12b | chat | 163.8K | $0.18/1M | $0.18/1M | deepinfra | vision, open-weights |
 | meta/muse-ember | chat | 1.0M | $0.10/1M | $0.50/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
 | meta/muse-ember-1.1 | chat | 1.0M | $0.07/1M | $0.35/1M | meta | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, web-search |
+| meta/muse-glimmer-1.5 | chat | 1.0M | $0.30/1M | $1.20/1M | deepinfra | file-input, implicit-caching, reasoning, structured-output, tool-use, video-input, vision, open-weights |
 | meta/muse-glimmer-30b | chat | 131.1K | $0.35/1M | $1.50/1M | togetherai | vision, implicit-caching, reasoning, tool-use, structured-output |
 | meta/muse-image-1.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
 | meta/muse-image-2.0 | image | 0 | $0.00/1M | $0.00/1M | meta | image-generation, vision |
@@ -285,9 +286,8 @@
 | minimax/minimax-h3-max | video | 0 | $0.00/1M | $0.00/1M | minimax | video-generation, text-to-video, image-to-video, vision, open-weights |
 | minimax/minimax-m2.1 | chat | 204.8K | $0.30/1M | $1.20/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
 | minimax/minimax-m2.5 | chat | 1M | $0.30/1M | $1.20/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
-| minimax/minimax-m2.7 | chat | 204.8K | $0.30/1M | $1.20/1M | novita | reasoning, tool-use, implicit-caching, open-weights |
 | minimax/minimax-m3 | chat | 1.0M | $0.30/1M | $1.20/1M | minimax, fireworks, nebius | implicit-caching, reasoning, tool-use, vision, file-input, structured-output, open-weights |
-| minimax/minimax-m3.1-flash | chat | 1.0M | $0.10/1M | $0.50/1M | minimax, fireworks, togetherai, inference-net, parasail, novita, nebius, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
+| minimax/minimax-m3.1-flash | chat | 1.0M | $0.10/1M | $0.50/1M | minimax, fireworks, togetherai, inference-net, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | minimax/minimax-m4 | chat | 1.0M | $0.80/1M | $3.10/1M | minimax, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | mistral/codestral | chat | 128K | $0.30/1M | $0.90/1M | mistral | tool-use, structured-output |
 | mistral/codestral-embed | embedding | 0 | $0.15/1M | $0.00/1M | mistral |  |
@@ -307,12 +307,11 @@
 | mistral/voxtral-small-transcribe-3 | transcription | 65.5K | $0.24/hr | — | mistral | transcription |
 | mixedbread/toast-1 | chat | 131K | $0.30/1M | $0.72/1M | mixedbread | implicit-caching, tool-use, structured-output |
 | modaic/mo | decision | 262.1K | $0.04/1M | $0.00/1M | modaic | decision, vision |
-| moonshotai/kimi-k2 | chat | 131.1K | $0.57/1M | $2.30/1M | novita | tool-use, open-weights |
-| moonshotai/kimi-k2.5 | chat | 262.1K | $0.60/1M | $3.00/1M | novita, bedrock | reasoning, vision, tool-use, implicit-caching, open-weights |
+| moonshotai/kimi-k2.5 | chat | 256K | $0.60/1M | $3.00/1M | bedrock | reasoning, vision, tool-use, structured-output, open-weights |
 | moonshotai/kimi-k2.6 | chat | 262.1K | $0.75/1M | $3.40/1M | moonshotai, novita, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, video-input, open-weights |
 | moonshotai/kimi-k2.7-code | chat | 256K | $0.95/1M | $4.00/1M | moonshotai | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, open-weights |
 | moonshotai/kimi-k2.7-code-highspeed | chat | 262.1K | $1.90/1M | $8.00/1M | moonshotai | reasoning, tool-use, vision, file-input, implicit-caching, video-input, structured-output, open-weights |
-| moonshotai/kimi-k3 | chat | 1.0M | $0.45/1M | $9.00/1M | moonshotai, fireworks, baseten, morph, nebius, togetherai, digitalocean, modal, wafer, alibaba, deepinfra, parasail, inference-net, bedrock, relace | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, open-weights |
+| moonshotai/kimi-k3 | chat | 1.0M | $1.18/1M | $9.00/1M | moonshotai, fireworks, baseten, morph, nebius, togetherai, digitalocean, modal, wafer, alibaba, deepinfra, parasail, inference-net, bedrock | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, open-weights |
 | moonshotai/kimi-k3-fast | chat | 1M | $4.50/1M | $22.50/1M | fireworks, morph | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, open-weights |
 | moonshotai/kimi-k3.1-pro | chat | 1.0M | $0.79/1M | $3.94/1M | moonshotai, togetherai, inference-net, nebius, morph, alibaba, baseten, modal, fireworks, parasail, runware, wafer, deepinfra, boundless, relace, digitalocean, pareto, particle | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | moonshotai/kimi-k3.1-pro-highspeed | chat | 1.0M | $4.00/1M | $20.00/1M | moonshotai, bedrock, alibaba, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
@@ -321,7 +320,7 @@
 | nace-ai/drex-max-v2 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
 | nvidia/nemotron-3-super-120b-a12b | chat | 256K | $0.15/1M | $0.65/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
 | nvidia/nemotron-3-ultra-550b-a55b | chat | 1M | $0.50/1M | $2.20/1M | deepinfra, baseten, fireworks | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| nvidia/nemotron-3.5-lightning | chat | 262.1K | $0.05/1M | $0.15/1M | runinfra, deepinfra | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| nvidia/nemotron-3.5-lightning | chat | 262.1K | $0.06/1M | $0.16/1M | deepinfra | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | nvidia/nemotron-3.5-lightning-free | chat | 1M | Free | Free | nvidia | reasoning, tool-use, structured-output, implicit-caching, open-weights, free |
 | nvidia/nemotron-3.5-super-vl | chat | 1.0M | $0.15/1M | $0.50/1M | baseten, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | nvidia/nemotron-nano-12b-v2-vl | chat | 131.1K | $0.20/1M | $0.60/1M | bedrock | vision, reasoning, tool-use, open-weights |
@@ -402,9 +401,7 @@
 | openai/gpt-realtime-mini | realtime | 0 | $0.60/1M | $2.40/1M | openai | realtime |
 | openai/gpt-realtime-whisper | transcription | 0 | $1.02/hr | — | openai | websockets |
 | openai/gpt-transcribe | transcription | 0 | $0.27/hr | — | openai | websockets |
-| openai/o1 | chat | 200K | $15.00/1M | $60.00/1M | azure | file-input, reasoning, tool-use, vision, implicit-caching, structured-output, web-search |
 | openai/o3-mini | chat | 200K | $1.10/1M | $4.40/1M | azure | implicit-caching, reasoning, tool-use, structured-output, web-search |
-| openai/o4-mini | chat | 200K | $1.10/1M | $4.40/1M | azure | file-input, implicit-caching, reasoning, tool-use, vision, structured-output, web-search |
 | openai/text-embedding-3-large | embedding | 0 | $0.13/1M | $0.00/1M | azure, openai |  |
 | openai/text-embedding-3-small | embedding | 0 | $0.02/1M | $0.00/1M | azure, openai |  |
 | openai/text-embedding-ada-002 | embedding | 0 | $0.10/1M | $0.00/1M | azure, openai |  |
@@ -438,7 +435,7 @@
 | recraft/recraft-v4.1-utility | image | 0 | $0.00/1M | $0.00/1M | recraft | image-generation |
 | recraft/recraft-v4.1-utility-pro | image | 0 | $0.00/1M | $0.00/1M | recraft | image-generation |
 | recursive/flint-v1.1 | chat | 262.1K | Free | Free | recursive | reasoning, structured-output, tool-use, open-weights, free |
-| reflection/beam | chat | 1.0M | $0.13/1M | $0.40/1M | reflection, baseten, togetherai, nebius | implicit-caching, reasoning, structured-output, tool-use, open-weights |
+| reflection/beam | chat | 1.0M | $0.13/1M | $0.40/1M | reflection, baseten, nebius | implicit-caching, reasoning, structured-output, tool-use, open-weights |
 | reflection/beam-contributor | chat | 1.0M | Free | Free | reflection | implicit-caching, reasoning, structured-output, tool-use, open-weights, free |
 | sakana/fugu-max | chat | 1M | $2.00/1M | $6.00/1M | sakana | reasoning, tool-use, vision, implicit-caching, structured-output |
 | sakana/fugu-ultra | chat | 1M | $5.00/1M | $30.00/1M | sakana | vision, tool-use, reasoning, structured-output |
@@ -480,7 +477,6 @@
 | tencent/hy4 | chat | 1.0M | $0.42/1M | $1.25/1M | tencent | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-flash | chat | 1.0M | $0.07/1M | $0.28/1M | fireworks, tencent | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
-| thinkingmachines/inkling | chat | 256K | $1.00/1M | $4.05/1M | thinkingmachines | reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | thinkingmachines/inkling-2-mini | chat | 1.0M | $0.03/1M | $0.14/1M | deepinfra, fireworks, boundless | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-2-small | chat | 1.0M | $0.30/1M | $1.00/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-small | chat | 1M | $0.30/1M | $1.20/1M | deepinfra, thinkingmachines | reasoning, tool-use, vision, file-input, implicit-caching, structured-output, open-weights |
@@ -510,7 +506,7 @@
 | xiaomi/mimo-v2.6-pro-ultraspeed | chat | 1.0M | $4.35/1M | $8.70/1M | xiaomi | audio-input, implicit-caching, reasoning, structured-output, tool-use, video-input, vision, open-weights |
 | zai/glm-4.5 | chat | 128K | $0.60/1M | $2.20/1M | zai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-4.5-air | chat | 128K | $0.20/1M | $1.10/1M | zai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-4.5v | chat | 66K | $0.60/1M | $1.80/1M | novita, zai | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
+| zai/glm-4.5v | chat | 66K | $0.60/1M | $1.80/1M | zai | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | zai/glm-4.6 | chat | 204.8K | $0.60/1M | $2.20/1M | zai, deepinfra, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-4.7 | chat | 204.8K | $0.40/1M | $1.75/1M | zai, novita, deepinfra, bedrock | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-4.7-flash | chat | 200K | $0.07/1M | $0.40/1M | zai, bedrock | implicit-caching, reasoning, tool-use, structured-output, open-weights |
@@ -520,9 +516,9 @@
 | zai/glm-5.1 | chat | 204.8K | $1.38/1M | $4.40/1M | zai, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2 | chat | 1.0M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, nebius, friendli, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2-fast | chat | 1M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.3 | chat | 1.0M | $0.25/1M | $1.32/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, runinfra, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| zai/glm-5.3 | chat | 1.0M | $0.25/1M | $1.32/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-fast | chat | 1.0M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, runinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, relace, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
+| zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx | chat | 1M | $0.37/1M | $1.25/1M | zai | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx-legal | chat | 1M | $0.37/1M | $1.25/1M | zai | implicit-caching, reasoning, structured-output, tool-use, vision |
 | zai/glm-5.4 | chat | 1.0M | $1.40/1M | $4.40/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius | implicit-caching, reasoning, structured-output, tool-use, vision |
@@ -2500,7 +2496,7 @@ An update to Meta Llama 3 70B Instruct that includes an expanded 128K context le
 
 An update to Meta Llama 3 8B Instruct that includes an expanded 128K context length, multilinguality and improved reasoning capabilities.
 
-- **Max output tokens:** 16.4K
+- **Max output tokens:** 8.2K
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **HIPAA compliant:** available
@@ -2560,6 +2556,14 @@ Muse Ember 1.1 is Meta's multimodal language model for conversational, reasoning
 - **Cached input cost:** $0.002/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/meta/muse-ember-1.1>
+
+### meta/muse-glimmer-1.5
+
+Muse Glimmer 1.5 is Meta's 30-billion-parameter open-weight multimodal model for agentic coding and tool use, served by DeepInfra. It accepts text, image, video and PDF input, reasons by default with low, medium, high or xhigh effort, and supports tool calling, structured outputs and implicit prompt caching across a 1,048,576-token context window.
+
+- **Max output tokens:** 1.0M
+- **Cached input cost:** $0.04/1M
+- **Details:** <https://vercel.com/ai-gateway/models/meta/muse-glimmer-1.5>
 
 ### meta/muse-glimmer-30b
 
@@ -2801,14 +2805,6 @@ MiniMax M2.5 is an agent-native frontier model trained explicitly to reason effi
 - **HIPAA compliant:** available
 - **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m2.5>
 
-### minimax/minimax-m2.7
-
-M2.7 delivers outstanding performance in real-world software engineering, including end-to-end full project delivery, log analysis and bug troubleshooting, code security, machine learning, and more.
-
-- **Max output tokens:** 131.1K
-- **Cached input cost:** $0.06/1M
-- **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m2.7>
-
 ### minimax/minimax-m3
 
 MiniMax-M3 is a frontier-class foundation model that unites the three capabilities defining today's frontier: a 1M-token context window, frontier coding and agentic performance, and native multimodality — the first open-weight model to deliver all three in a single system.
@@ -2985,19 +2981,11 @@ Mo is Modaic's System One decision model for zero-shot judgments over text, JSON
 
 - **Details:** <https://vercel.com/ai-gateway/models/modaic/mo>
 
-### moonshotai/kimi-k2
-
-Kimi K2 is a state-of-the-art mixture-of-experts (MoE) language model with 32 billion activated parameters and 1 trillion total parameters. Trained with the Muon optimizer, Kimi K2 achieves exceptional performance across frontier knowledge, reasoning, and coding tasks while being meticulously optimized for agentic capabilities.
-
-- **Max output tokens:** 131.1K
-- **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k2>
-
 ### moonshotai/kimi-k2.5
 
 kimi-k2.5 is Kimi's most versatile model to date, featuring a native multimodal architecture that supports both visual and text input, thinking and non-thinking modes, and dialogue and agent tasks.
 
-- **Max output tokens:** 262.1K
-- **Cached input cost:** $0.10/1M
+- **Max output tokens:** 256K
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **HIPAA compliant:** available
@@ -3115,12 +3103,10 @@ A 550B parameter (55B active) open reasoning model from NVIDIA, built for long-r
 
 ### nvidia/nemotron-3.5-lightning
 
-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 is a large language model (LLM) trained by NVIDIA.
-
-The model employs a hybrid Mixture-of-Experts architecture, utilizing interleaved Mamba-2 and MoE layers, along with select Attention layers. The Lightning 3.5 model is released alongside a number of speculative decoding methods for faster text generation. The model has 3B active parameters and 30B parameters in total.
+NVIDIA Nemotron 3.5 Lightning is NVIDIA's fastest open model for always-on agents and high-volume specialized tasks. It delivers a substantial leap in agentic capability over its predecessor Nemotron 3 Nano, with up to 4x higher throughput on a 1M-token context.
 
 - **Max output tokens:** 131.1K
-- **Cached input cost:** $0.01/1M
+- **Cached input cost:** $0.03/1M
 - **Details:** <https://vercel.com/ai-gateway/models/nvidia/nemotron-3.5-lightning>
 
 ### nvidia/nemotron-3.5-lightning-free
@@ -3866,16 +3852,6 @@ GPT Transcribe is a high-accuracy speech-to-text model for completed audio files
 - **Transcription duration cost:** $0.27/hr
 - **Details:** <https://vercel.com/ai-gateway/models/openai/gpt-transcribe>
 
-### openai/o1
-
-o1 is OpenAI's flagship reasoning model, designed for complex problems that require deep thinking. It provides strong reasoning capabilities with improved accuracy for complex multi-step tasks.
-
-- **Max output tokens:** 100K
-- **Cached input cost:** $7.50/1M
-- **Zero data retention:** available
-- **Audited zero data retention:** available
-- **Details:** <https://vercel.com/ai-gateway/models/openai/o1>
-
 ### openai/o3-mini
 
 o3-mini is OpenAI's most recent small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini.
@@ -3885,16 +3861,6 @@ o3-mini is OpenAI's most recent small reasoning model, providing high intelligen
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/openai/o3-mini>
-
-### openai/o4-mini
-
-OpenAI's o4-mini delivers fast, cost-efficient reasoning with exceptional performance for its size, particularly excelling in math (best-performing on AIME benchmarks), coding, and visual tasks.
-
-- **Max output tokens:** 100K
-- **Cached input cost:** $0.28/1M
-- **Zero data retention:** available
-- **Audited zero data retention:** available
-- **Details:** <https://vercel.com/ai-gateway/models/openai/o4-mini>
 
 ### openai/text-embedding-3-large
 
@@ -4474,14 +4440,6 @@ Tencent Hy4 preview is Tencent Hy’s open-source large language model, featurin
 - **Cached input cost:** $0.04/1M
 - **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4-preview>
 
-### thinkingmachines/inkling
-
-Inkling is a multimodal MoE model (975B total, 41B active, 256k context) reasoning over text, image, and audio inputs.
-
-- **Max output tokens:** 256K
-- **Cached input cost:** $0.17/1M
-- **Details:** <https://vercel.com/ai-gateway/models/thinkingmachines/inkling>
-
 ### thinkingmachines/inkling-2-mini
 
 Inkling 2 Mini is Thinking Machines Lab's small multimodal Mixture-of-Experts model, with 26.4 billion total parameters and 3.4 billion active per token. Its looped architecture runs the middle layers three times per token for stronger reasoning at low cost, and it accepts text and image input with a 1M-token context window.
@@ -4690,7 +4648,7 @@ GLM-4.5 and GLM-4.5-Air are our latest flagship models, purpose-built as foundat
 
 Built on the GLM-4.5-Air base model, GLM-4.5V inherits proven techniques from GLM-4.1V-Thinking while achieving effective scaling through a powerful 106B-parameter MoE architecture.
 
-- **Max output tokens:** 16.4K
+- **Max output tokens:** 16K
 - **Cached input cost:** $0.11/1M
 - **Details:** <https://vercel.com/ai-gateway/models/zai/glm-4.5v>
 

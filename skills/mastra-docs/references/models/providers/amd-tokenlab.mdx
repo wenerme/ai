@@ -5,7 +5,7 @@ description: "Browse AMD Token Lab (Global) model IDs, capabilities, and context
 
 # [AMD Token Lab (Global) logo]AMD Token Lab (Global)
 
-Access 7 AMD Token Lab (Global) models through Mastra's model router. Authentication is handled automatically using the `AMD_TOKENLAB_API_KEY` environment variable.
+Access 8 AMD Token Lab (Global) models through Mastra's model router. Authentication is handled automatically using the `AMD_TOKENLAB_API_KEY` environment variable.
 
 Learn more in the [AMD Token Lab (Global) documentation](https://notebooks.amd.com/tokenlab).
 
@@ -83,7 +83,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 200000,
-    "maxOutput": 200000,
+    "maxOutput": 32768,
     "inputCost": null,
     "outputCost": null
   },
@@ -95,7 +95,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 262144,
+    "maxOutput": 32768,
     "inputCost": null,
     "outputCost": null
   },
@@ -120,6 +120,18 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "amd-tokenlab/Qwen4-35B-A3B",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
     "inputCost": null,
     "outputCost": null
   }
@@ -162,7 +174,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "amd-tokenlab/Qwen3.8-27B"
+      ? "amd-tokenlab/Qwen4-35B-A3B"
       : "amd-tokenlab/DeepSeek-V4-Flash";
   }
 });

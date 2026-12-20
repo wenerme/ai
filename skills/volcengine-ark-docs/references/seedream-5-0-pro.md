@@ -23,22 +23,23 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持通过坐标、框选、箭头�
 * **Seedream-5.0-pro**：**生图质量更高**，适合对画质要求更高的场景。
 * **Seedream-5.0-flash**：**生图速度更快、价格更低**，适合对时延与成本敏感的场景。
 
-|**模型名称** ||[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
-|---|---|---|---|
-|**模型 ID (Model ID)** ||doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
-|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** ||◉ |◉ |
-|**[单 / 多图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** ||◉ |◉ |
-|**[交互编辑](#interactive_edit)** ||◉ |◉ |
-|**[图层拆分](#layer_decomposition)** ||◉ |◉ |
-|**原生多语种生成** ||◉ |◉ |
-|**模型参数** |**分辨率** |1K, 1.5K, 2K |1K, 1.5K, 2K |
-|^^| | | | \
-| |**输出格式** |png, jpeg |png, jpeg |
-|^^| | | | \
-| |提示词优化模式 |标准模式, 极速模式 |标准模式 |
-| ^^ | 生成数量限制 | 支持生成单图/ | 支持生成单图/ | \
-|  |  | 多张图层( 1张底图+16张图层) | 多张图层( 1张底图+16张图层) |
-|限流 IPM（张 / 分钟） ||500 |500 |
+|模型 / 能力 |[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
+|---|---|---|
+|**模型 ID (Model ID)** |doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
+|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** |◉ |◉ |
+|**[单 / 多图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** |◉ |◉ |
+|**[交互编辑](#interactive_edit)** |◉ |◉ |
+|**[图层拆分](#layer_decomposition)** |◉ |◉ |
+|**原生多语种生成** |◉ |◉ |
+|**模型参数** |1K, 1.5K, 2K |1K, 1.5K, 2K | \
+|**↳ 分辨率** | | |
+|**模型参数** |png, jpeg |png, jpeg | \
+|**↳ 输出格式** | | |
+|**模型参数** |标准模式, 极速模式 |标准模式 | \
+|**↳ 提示词优化模式** | | |
+|**模型参数** |支持生成单图/ |支持生成单图/ | \
+|**↳ 生成数量限制** |多张图层( 1张底图+16张图层) |多张图层( 1张底图+16张图层) |
+|**限流 IPM（张 / 分钟）** |500 |500 |
 
 <span id="pro_basic_usage"></span>
 ## 基础使用

@@ -1415,6 +1415,12 @@
     "size": 17153,
     "updatedAt": "2026-12-17T05:35:47.032Z"
   },
+  "anthropic-docs/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md": {
+    "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
+    "skill": "anthropic-docs",
+    "size": 10617,
+    "updatedAt": "2026-12-18T05:05:15.253Z"
+  },
   "anthropic-docs/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
     "skill": "anthropic-docs",
@@ -2636,14 +2642,14 @@
   "anthropic-api/api/messages.md": {
     "url": "https://platform.claude.com/docs/en/api/messages",
     "skill": "anthropic-api",
-    "size": 1348953,
-    "updatedAt": "2026-12-19T04:56:31.372Z"
+    "size": 1348502,
+    "updatedAt": "2026-12-20T04:45:19.299Z"
   },
   "anthropic-api/api/messages/create.md": {
     "url": "https://platform.claude.com/docs/en/api/messages/create",
     "skill": "anthropic-api",
-    "size": 156007,
-    "updatedAt": "2026-12-19T04:56:31.749Z"
+    "size": 156168,
+    "updatedAt": "2026-12-20T04:45:19.719Z"
   },
   "anthropic-api/api/messages/count_tokens.md": {
     "url": "https://platform.claude.com/docs/en/api/messages/count_tokens",
@@ -2654,8 +2660,8 @@
   "anthropic-api/api/messages/batches.md": {
     "url": "https://platform.claude.com/docs/en/api/messages/batches",
     "skill": "anthropic-api",
-    "size": 300900,
-    "updatedAt": "2026-12-15T19:25:01.464Z"
+    "size": 300492,
+    "updatedAt": "2026-12-20T04:45:20.384Z"
   },
   "anthropic-api/api/messages/batches/create.md": {
     "url": "https://platform.claude.com/docs/en/api/messages/batches/create",
@@ -2690,8 +2696,8 @@
   "anthropic-api/api/messages/batches/results.md": {
     "url": "https://platform.claude.com/docs/en/api/messages/batches/results",
     "skill": "anthropic-api",
-    "size": 42426,
-    "updatedAt": "2026-12-10T00:50:27.930Z"
+    "size": 42324,
+    "updatedAt": "2026-12-20T04:45:22.403Z"
   },
   "anthropic-api/api/models.md": {
     "url": "https://platform.claude.com/docs/en/api/models",
@@ -2810,8 +2816,8 @@
   "anthropic-api/api/user_profiles.md": {
     "url": "https://platform.claude.com/docs/en/api/user_profiles",
     "skill": "anthropic-api",
-    "size": 106279,
-    "updatedAt": "2026-12-09T11:00:18.442Z"
+    "size": 106692,
+    "updatedAt": "2026-12-20T04:45:29.039Z"
   },
   "anthropic-api/api/user_profiles/create.md": {
     "url": "https://platform.claude.com/docs/en/api/user_profiles/create",
@@ -2840,8 +2846,8 @@
   "anthropic-api/api/user_profiles/delete.md": {
     "url": "https://platform.claude.com/docs/en/api/user_profiles/delete",
     "skill": "anthropic-api",
-    "size": 1678,
-    "updatedAt": "2026-11-24T20:41:23.797Z"
+    "size": 1912,
+    "updatedAt": "2026-12-20T04:45:30.709Z"
   },
   "anthropic-api/api/user_profiles/action_urls.md": {
     "url": "https://platform.claude.com/docs/en/api/user_profiles/action_urls",
@@ -2858,8 +2864,8 @@
   "anthropic-api/api/organization.md": {
     "url": "https://platform.claude.com/docs/en/api/organization",
     "skill": "anthropic-api",
-    "size": 699720,
-    "updatedAt": "2026-12-18T05:02:01.191Z"
+    "size": 704193,
+    "updatedAt": "2026-12-20T04:45:31.809Z"
   },
   "anthropic-api/api/organization/retrieve.md": {
     "url": "https://platform.claude.com/docs/en/api/organization/retrieve",
@@ -2870,8 +2876,8 @@
   "anthropic-api/api/organization/api_keys.md": {
     "url": "https://platform.claude.com/docs/en/api/organization/api_keys",
     "skill": "anthropic-api",
-    "size": 24696,
-    "updatedAt": "2026-12-15T07:36:42.833Z"
+    "size": 22893,
+    "updatedAt": "2026-12-20T04:45:32.451Z"
   },
   "anthropic-api/api/organization/api_keys/list.md": {
     "url": "https://platform.claude.com/docs/en/api/organization/api_keys/list",
@@ -2890,12 +2896,6 @@
     "skill": "anthropic-api",
     "size": 6173,
     "updatedAt": "2026-12-15T07:36:43.802Z"
-  },
-  "anthropic-api/api/organization/api_keys/delete.md": {
-    "url": "https://platform.claude.com/docs/en/api/organization/api_keys/delete",
-    "skill": "anthropic-api",
-    "size": 1658,
-    "updatedAt": "2026-12-15T07:36:44.137Z"
   },
   "anthropic-api/api/organization/external_keys.md": {
     "url": "https://platform.claude.com/docs/en/api/organization/external_keys",
@@ -3761,11 +3761,29 @@
     "size": 2062,
     "updatedAt": "2026-12-16T19:57:05.589Z"
   },
+  "anthropic-api/api/organization/academy.md": {
+    "url": "https://platform.claude.com/docs/en/api/organization/academy",
+    "skill": "anthropic-api",
+    "size": 6120,
+    "updatedAt": "2026-12-20T04:46:22.468Z"
+  },
+  "anthropic-api/api/organization/academy/enrollments.md": {
+    "url": "https://platform.claude.com/docs/en/api/organization/academy/enrollments",
+    "skill": "anthropic-api",
+    "size": 11009,
+    "updatedAt": "2026-12-20T04:46:22.787Z"
+  },
+  "anthropic-api/api/organization/academy/enrollments/list.md": {
+    "url": "https://platform.claude.com/docs/en/api/organization/academy/enrollments/list",
+    "skill": "anthropic-api",
+    "size": 6105,
+    "updatedAt": "2026-12-20T04:46:23.104Z"
+  },
   "anthropic-api/api/beta.md": {
     "url": "https://platform.claude.com/docs/en/api/beta",
     "skill": "anthropic-api",
-    "size": 6054332,
-    "updatedAt": "2026-12-19T04:57:37.508Z"
+    "size": 6061217,
+    "updatedAt": "2026-12-20T04:46:23.618Z"
   },
   "anthropic-api/api/beta/models.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/models",
@@ -3788,14 +3806,14 @@
   "anthropic-api/api/beta/messages.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/messages",
     "skill": "anthropic-api",
-    "size": 3583744,
-    "updatedAt": "2026-12-19T04:57:39.148Z"
+    "size": 3582375,
+    "updatedAt": "2026-12-20T04:46:25.128Z"
   },
   "anthropic-api/api/beta/messages/create.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/messages/create",
     "skill": "anthropic-api",
-    "size": 339829,
-    "updatedAt": "2026-12-19T04:57:39.544Z"
+    "size": 339888,
+    "updatedAt": "2026-12-20T04:46:25.472Z"
   },
   "anthropic-api/api/beta/messages/count_tokens.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/messages/count_tokens",
@@ -3806,8 +3824,8 @@
   "anthropic-api/api/beta/messages/batches.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches",
     "skill": "anthropic-api",
-    "size": 853056,
-    "updatedAt": "2026-12-19T04:57:40.249Z"
+    "size": 852240,
+    "updatedAt": "2026-12-20T04:46:26.271Z"
   },
   "anthropic-api/api/beta/messages/batches/create.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/create",
@@ -3842,8 +3860,8 @@
   "anthropic-api/api/beta/messages/batches/results.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/results",
     "skill": "anthropic-api",
-    "size": 165304,
-    "updatedAt": "2026-12-19T04:57:42.318Z"
+    "size": 165100,
+    "updatedAt": "2026-12-20T04:46:28.325Z"
   },
   "anthropic-api/api/beta/agents.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/agents",
@@ -3992,8 +4010,8 @@
   "anthropic-api/api/beta/sessions.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/sessions",
     "skill": "anthropic-api",
-    "size": 1362972,
-    "updatedAt": "2026-12-19T04:57:51.098Z"
+    "size": 1363196,
+    "updatedAt": "2026-12-20T04:46:36.927Z"
   },
   "anthropic-api/api/beta/sessions/create.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/sessions/create",
@@ -4058,8 +4076,8 @@
   "anthropic-api/api/beta/sessions/resources.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources",
     "skill": "anthropic-api",
-    "size": 37734,
-    "updatedAt": "2026-12-19T04:57:54.819Z"
+    "size": 38122,
+    "updatedAt": "2026-12-20T04:46:40.737Z"
   },
   "anthropic-api/api/beta/sessions/resources/add.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/add",
@@ -4088,8 +4106,8 @@
   "anthropic-api/api/beta/sessions/resources/delete.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/delete",
     "skill": "anthropic-api",
-    "size": 3638,
-    "updatedAt": "2026-12-19T04:57:56.506Z"
+    "size": 3862,
+    "updatedAt": "2026-12-20T04:46:42.481Z"
   },
   "anthropic-api/api/beta/sessions/threads.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads",
@@ -4208,8 +4226,8 @@
   "anthropic-api/api/beta/vaults.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults",
     "skill": "anthropic-api",
-    "size": 89755,
-    "updatedAt": "2026-12-19T04:58:03.738Z"
+    "size": 90349,
+    "updatedAt": "2026-12-20T04:46:49.520Z"
   },
   "anthropic-api/api/beta/vaults/create.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/create",
@@ -4238,8 +4256,8 @@
   "anthropic-api/api/beta/vaults/delete.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/delete",
     "skill": "anthropic-api",
-    "size": 3579,
-    "updatedAt": "2026-12-19T04:58:05.441Z"
+    "size": 3779,
+    "updatedAt": "2026-12-20T04:46:51.185Z"
   },
   "anthropic-api/api/beta/vaults/archive.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/archive",
@@ -4250,8 +4268,8 @@
   "anthropic-api/api/beta/vaults/credentials.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials",
     "skill": "anthropic-api",
-    "size": 98330,
-    "updatedAt": "2026-12-19T04:58:06.114Z"
+    "size": 98752,
+    "updatedAt": "2026-12-20T04:46:51.884Z"
   },
   "anthropic-api/api/beta/vaults/credentials/create.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/create",
@@ -4280,8 +4298,8 @@
   "anthropic-api/api/beta/vaults/credentials/delete.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete",
     "skill": "anthropic-api",
-    "size": 3786,
-    "updatedAt": "2026-12-19T04:58:07.803Z"
+    "size": 4026,
+    "updatedAt": "2026-12-20T04:46:53.620Z"
   },
   "anthropic-api/api/beta/vaults/credentials/archive.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/archive",
@@ -4502,8 +4520,8 @@
   "anthropic-api/api/beta/user_profiles.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles",
     "skill": "anthropic-api",
-    "size": 184953,
-    "updatedAt": "2026-12-19T04:58:20.343Z"
+    "size": 185366,
+    "updatedAt": "2026-12-20T04:47:06.553Z"
   },
   "anthropic-api/api/beta/user_profiles/create.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/create",
@@ -4532,8 +4550,8 @@
   "anthropic-api/api/beta/user_profiles/delete.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/delete",
     "skill": "anthropic-api",
-    "size": 3862,
-    "updatedAt": "2026-12-19T04:58:22.068Z"
+    "size": 4096,
+    "updatedAt": "2026-12-20T04:47:08.342Z"
   },
   "anthropic-api/api/beta/user_profiles/create_enrollment_url.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url",
@@ -4718,14 +4736,14 @@
   "anthropic-api/api/beta/compliance.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/compliance",
     "skill": "anthropic-api",
-    "size": 208126,
-    "updatedAt": "2026-12-19T04:58:32.703Z"
+    "size": 208088,
+    "updatedAt": "2026-12-20T04:47:18.971Z"
   },
   "anthropic-api/api/beta/compliance/review.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/compliance/review",
     "skill": "anthropic-api",
-    "size": 208289,
-    "updatedAt": "2026-12-19T04:58:33.085Z"
+    "size": 208251,
+    "updatedAt": "2026-12-20T04:47:19.359Z"
   },
   "anthropic-api/api/beta/compliance/review/cases.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/cases",
@@ -4766,20 +4784,20 @@
   "anthropic-api/api/beta/compliance/review/items.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/items",
     "skill": "anthropic-api",
-    "size": 969057,
-    "updatedAt": "2026-12-19T04:58:35.557Z"
+    "size": 967999,
+    "updatedAt": "2026-12-20T04:47:21.773Z"
   },
   "anthropic-api/api/beta/compliance/review/items/retrieve.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve",
     "skill": "anthropic-api",
-    "size": 175540,
-    "updatedAt": "2026-12-19T04:58:35.918Z"
+    "size": 175502,
+    "updatedAt": "2026-12-20T04:47:22.122Z"
   },
   "anthropic-api/api/beta/organization.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/organization",
     "skill": "anthropic-api",
-    "size": 1625419,
-    "updatedAt": "2026-12-19T04:58:36.288Z"
+    "size": 1632095,
+    "updatedAt": "2026-12-20T04:47:22.500Z"
   },
   "anthropic-api/api/beta/organization/retrieve.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/organization/retrieve",
@@ -4790,8 +4808,8 @@
   "anthropic-api/api/beta/organization/api_keys.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys",
     "skill": "anthropic-api",
-    "size": 24105,
-    "updatedAt": "2026-12-15T07:38:27.108Z"
+    "size": 22289,
+    "updatedAt": "2026-12-20T04:47:23.227Z"
   },
   "anthropic-api/api/beta/organization/api_keys/list.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/list",
@@ -4810,12 +4828,6 @@
     "skill": "anthropic-api",
     "size": 6222,
     "updatedAt": "2026-12-15T07:38:28.081Z"
-  },
-  "anthropic-api/api/beta/organization/api_keys/delete.md": {
-    "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete",
-    "skill": "anthropic-api",
-    "size": 1667,
-    "updatedAt": "2026-12-15T07:38:28.395Z"
   },
   "anthropic-api/api/beta/organization/external_keys.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/organization/external_keys",
@@ -5921,6 +5933,24 @@
     "size": 9849,
     "updatedAt": "2026-12-19T04:59:41.012Z"
   },
+  "anthropic-api/api/beta/organization/academy.md": {
+    "url": "https://platform.claude.com/docs/en/api/beta/organization/academy",
+    "skill": "anthropic-api",
+    "size": 8332,
+    "updatedAt": "2026-12-20T04:48:27.772Z"
+  },
+  "anthropic-api/api/beta/organization/academy/enrollments.md": {
+    "url": "https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments",
+    "skill": "anthropic-api",
+    "size": 13361,
+    "updatedAt": "2026-12-20T04:48:28.099Z"
+  },
+  "anthropic-api/api/beta/organization/academy/enrollments/list.md": {
+    "url": "https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments/list",
+    "skill": "anthropic-api",
+    "size": 8317,
+    "updatedAt": "2026-12-20T04:48:28.417Z"
+  },
   "anthropic-api/api/beta/organization/connectors.md": {
     "url": "https://platform.claude.com/docs/en/api/beta/organization/connectors",
     "skill": "anthropic-api",
@@ -6704,26 +6734,26 @@
   "anthropic-api/api/compliance.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance",
     "skill": "anthropic-api",
-    "size": 4821486,
-    "updatedAt": "2026-12-19T05:00:26.425Z"
+    "size": 4830903,
+    "updatedAt": "2026-12-20T04:49:14.286Z"
   },
   "anthropic-api/api/compliance/activities.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/activities",
     "skill": "anthropic-api",
-    "size": 8997111,
-    "updatedAt": "2026-12-19T05:00:27.037Z"
+    "size": 9015209,
+    "updatedAt": "2026-12-20T04:49:14.879Z"
   },
   "anthropic-api/api/compliance/activities/list.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/activities/list",
     "skill": "anthropic-api",
-    "size": 4601313,
-    "updatedAt": "2026-12-19T05:00:27.519Z"
+    "size": 4610640,
+    "updatedAt": "2026-12-20T04:49:15.326Z"
   },
   "anthropic-api/api/compliance/organizations.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/organizations",
     "skill": "anthropic-api",
-    "size": 48884,
-    "updatedAt": "2026-12-19T05:00:27.860Z"
+    "size": 48974,
+    "updatedAt": "2026-12-20T04:49:15.648Z"
   },
   "anthropic-api/api/compliance/organizations/list.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/organizations/list",
@@ -6788,14 +6818,14 @@
   "anthropic-api/api/compliance/organizations/settings.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings",
     "skill": "anthropic-api",
-    "size": 40662,
-    "updatedAt": "2026-12-19T05:00:31.482Z"
+    "size": 40846,
+    "updatedAt": "2026-12-20T04:49:19.386Z"
   },
   "anthropic-api/api/compliance/organizations/settings/retrieve.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve",
     "skill": "anthropic-api",
-    "size": 21129,
-    "updatedAt": "2026-12-19T05:00:31.826Z"
+    "size": 21219,
+    "updatedAt": "2026-12-20T04:49:19.711Z"
   },
   "anthropic-api/api/compliance/organizations/security_posture.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/organizations/security_posture",
@@ -7402,12 +7432,6 @@
     "skill": "anthropic-docs",
     "size": 16490,
     "updatedAt": "2026-12-16T19:59:46.363Z"
-  },
-  "anthropic-docs/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md": {
-    "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
-    "skill": "anthropic-docs",
-    "size": 10617,
-    "updatedAt": "2026-12-18T05:05:15.253Z"
   },
   "anthropic-docs/managed-agents/accept-workload-authorization-grants.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants",

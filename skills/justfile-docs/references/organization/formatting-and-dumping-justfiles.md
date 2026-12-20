@@ -49,13 +49,13 @@ $ just --dump > formatted-justfile
 The `--dump` command can be used with `--dump-format json` to print a JSON
 representation of a `justfile`.
 
-Comments inside delimiters, such as `[]` and `()` are ignored.<sup>master</sup>
+Comments inside delimiters, such as `[]` and `()` are ignored.<sup>1.60.0</sup>
 However, they are not preserved by the formatter. To prevent comments from being
 silently dropped, the formatter will return an error if the justfile has
 comments which it cannot preserve.
 
 Files other than the current justfile can be formatted by passing them as
-arguments to `--fmt-files`<sup>master</sup>:
+arguments to `--fmt-files`<sup>1.60.0</sup>:
 
 ```console
 $ just --fmt-files foo bar

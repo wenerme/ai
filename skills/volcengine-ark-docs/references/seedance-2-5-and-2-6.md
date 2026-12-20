@@ -205,39 +205,39 @@ Seedance-2.6 和 Seedance-2.5 系列 存在以下两种参数校验与报错机�
 |**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |
 |**[首帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
 |**[首尾帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_50_reference)** |◉ |◉ |◉ | \
 |**↳ 图片参考** | | | |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_50_reference)** |◉ |◉ |◉ | \
 |**↳ 视频参考** | | | |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_50_reference)** |◉ |◉ |◉ | \
 |**↳ 音频参考** | | | |
-|**[全模态参考](#2.5_50_reference)** |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_50_reference)** |◉ |◉ |◉ | \
 |**↳ 组合参考** | | | |
-|**[编辑视频](#2.5_edit)** |◉ |◉ |◉ |
-|**[延长视频](#2.5_extend)** |◉ |◉ |◉ |
-|**[原生多语言视频](#2.5_multi_language)** |◉ |◉ |◉ |
+|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_edit)** |◉ |◉ |◉ |
+|**[延长视频](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_extend)** |◉ |◉ |◉ |
+|**[原生多语言视频](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_multi_language)** |◉ |◉ |◉ |
 |**参考素材数量上限** |50 |50 |20 | \
 | |30 张图 |30 张图 |10 张图 | \
 | |10 个视频 |10 个视频 |5 个视频 | \
 | |10 个音频 |10 个音频 |5 个音频 |
 |**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)** |◉ |◉ |◉ |
-|**[样片模式](#2.5_draft_mode)** |◯ |◉ |◯ |
+|**[样片模式](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_draft_mode)** |◯ |◉ |◯ |
 |**[返回尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |
-|**[输出视频规格](#2.5_video_output_specs)** |720p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
-|**↳ [分辨率](#2.5_resolution)** |1080p（10bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
+|**[输出视频规格](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_video_output_specs)** |720p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
+|**↳ [分辨率](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_resolution)** |1080p（10bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
 | |4K（10bit 位深） |1080p（10bit 位深） | | \
 | | |4K（10bit 位深） | |
-|**[输出视频规格](#2.5_video_output_specs)** |21:9 |21:9 |21:9 | \
-|**↳ [宽高比](#2.5_ratio)** |16:9 |16:9 |16:9 | \
+|**[输出视频规格](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_video_output_specs)** |21:9 |21:9 |21:9 | \
+|**↳ [宽高比](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_ratio)** |16:9 |16:9 |16:9 | \
 | |4:3 |4:3 |4:3 | \
 | |1:1 |1:1 |1:1 | \
 | |3:4 |3:4 |3:4 | \
 | |9:16 |9:16 |9:16 | \
 | |adaptive |adaptive |adaptive |
-|**[输出视频规格](#2.5_video_output_specs)** |4~30 秒； |4~30 秒； |4~30 秒； | \
-|**↳ [时长](#2.5_duration)** |-1 |-1 |-1 |
-|**[输出视频规格](#2.5_video_output_specs)** |mp4 |mp4 |mp4 | \
-|**↳ [视频格式](#2.5_output_format)** |mov |mov |mov |
+|**[输出视频规格](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_video_output_specs)** |4~30 秒； |4~30 秒； |4~30 秒； | \
+|**↳ [时长](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_duration)** |-1 |-1 |-1 |
+|**[输出视频规格](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_video_output_specs)** |mp4 |mp4 |mp4 | \
+|**↳ [视频格式](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_output_format)** |mov |mov |mov |
 |**离线推理** |◯ |◯ |◯ |
 
 ◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
