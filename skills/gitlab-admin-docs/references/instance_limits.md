@@ -1107,10 +1107,7 @@ Issues and merge requests enforce these maximums:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/606182) in GitLab 19.5 [with a feature flag](feature_flags/_index.md) named `limit_labels_per_work_item`. Disabled by default.
 - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/issues/634342) in GitLab 19.6.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/634343) in GitLab 19.8. Feature flag `limit_labels_per_work_item` removed.
 
 Work items (issues, epics, and tasks) can have a maximum of 100 labels.
 Work items that already have more than 100 labels are not affected. You can

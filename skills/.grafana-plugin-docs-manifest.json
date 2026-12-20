@@ -1571,8 +1571,8 @@
   },
   "grafana-pathfinder-app/administrators-reference.md": {
     "url": "https://grafana.com/docs/plugins/grafana-pathfinder-app/latest/administrators-reference.md",
-    "size": 14353,
-    "updatedAt": "2026-11-21T07:02:12.744Z"
+    "size": 17337,
+    "updatedAt": "2026-12-20T15:54:50.778Z"
   },
   "grafana-pathfinder-app/architecture.md": {
     "url": "https://grafana.com/docs/plugins/grafana-pathfinder-app/latest/architecture.md",
@@ -1581,13 +1581,13 @@
   },
   "grafana-pathfinder-app/block-editor.md": {
     "url": "https://grafana.com/docs/plugins/grafana-pathfinder-app/latest/block-editor.md",
-    "size": 26704,
-    "updatedAt": "2026-12-17T16:44:59.411Z"
+    "size": 27494,
+    "updatedAt": "2026-12-20T15:54:51.128Z"
   },
   "grafana-pathfinder-app/getting-started.md": {
     "url": "https://grafana.com/docs/plugins/grafana-pathfinder-app/latest/getting-started.md",
-    "size": 7930,
-    "updatedAt": "2026-12-17T16:44:59.624Z"
+    "size": 7810,
+    "updatedAt": "2026-12-20T15:54:51.297Z"
   },
   "grafana-pathfinder-app/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-pathfinder-app/latest.md",
@@ -1601,8 +1601,8 @@
   },
   "grafana-pathfinder-app/upgrade-notes.md": {
     "url": "https://grafana.com/docs/plugins/grafana-pathfinder-app/latest/upgrade-notes.md",
-    "size": 7640,
-    "updatedAt": "2026-12-17T16:45:00.292Z"
+    "size": 8021,
+    "updatedAt": "2026-12-20T15:54:51.874Z"
   },
   "grafana-prometheusalerting-app/alerting-rules.md": {
     "url": "https://grafana.com/docs/plugins/grafana-prometheusalerting-app/latest/alerting-rules.md",

@@ -1,0 +1,175 @@
+---
+title: "Hi3D 3.0 in ComfyUI: 3D Model Generation, Texturing, and 3D Printing"
+description: "Use the Hi3D 3.0 partner nodes in ComfyUI to build 3D models from images or views, repaint textures, cut models into parts and prepare meshes for printing."
+---
+
+Hi3D 3.0 is a 3D generation model available in ComfyUI through partner nodes. It builds a mesh from one image or up to four views, repaints an existing GLB from reference images, turns a picture into a printable relief, splits a model into parts, and reduces a model to a few flat colours for multicolour printing. Its workflows return a GLB, STL, or 3MF file.
+
+## Hi3D 3.0: Image to Model {#api_hi3d_image_to_model}
+
+Turn one picture of an object into a 3D mesh. The workflow saves a single file: GLB with its texture and PBR maps, or STL for printing.
+
+[Hi3D 3.0: Image to Model workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Image to Model" in Template Library
+  
+
+**Input material**
+
+  
+    Load into the `LoadImage` node. A picture of the object to rebuild
+  
+
+## Hi3D 3.0: Multi-View to Model {#api_hi3d_multiview_to_model}
+
+Build a mesh from a front view plus optional back, left and right views. Extra angles fill in the surfaces one picture cannot see.
+
+[Hi3D 3.0: Multi-View to Model workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Multi-View to Model" in Template Library
+  
+
+**Input materials**
+
+  
+    The front view. The only required view
+  
+  
+    The back view. Optional
+  
+  
+    The left view. Optional
+  
+  
+    The right view. Optional
+  
+
+## Hi3D 3.0: Texture Model {#api_hi3d_texture_model}
+
+Repaint an existing GLB model from one reference image. The geometry is kept and only the surface changes, so the workflow re-skins a scan or a clay model without remeshing.
+
+[Hi3D 3.0: Texture Model workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Texture Model" in Template Library
+  
+
+**Input materials**
+
+  
+    Load into the `Load3D` node. The geometry to paint
+  
+  
+    Load into the `LoadImage` node. A view that shows the main colours
+  
+
+## Hi3D 3.0: Texture Model (Multi-View) {#api_hi3d_texture_model_multiview}
+
+Repaint an existing GLB model from a front view plus optional back, left and right views. The geometry stays as it is and the views only guide the texture.
+
+[Hi3D 3.0: Texture Model (Multi-View) workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Texture Model (Multi-View)" in Template Library
+  
+
+**Input materials**
+
+  
+    Load into the `Load3D` node. The geometry to paint
+  
+  
+    The front reference view. Required
+  
+  
+    The left reference view. Optional
+  
+  
+    The right reference view. Optional
+  
+  
+    The back reference view. Optional
+  
+
+## Hi3D 3.0: Image to Relief {#api_hi3d_image_to_relief}
+
+Turn a picture into a printable relief mesh. Sizes are set in millimetres, and the `format` option writes GLB or STL. Pick `STL` when your slicer cannot import GLB.
+
+[Hi3D 3.0: Image to Relief workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Image to Relief" in Template Library
+  
+
+**Input material**
+
+  
+    Load into the `LoadImage` node. The picture to turn into a relief
+  
+
+## Hi3D 3.0: Split Model {#api_hi3d_split_model}
+
+Cut a model into printable parts. Every part is a separate mesh inside one GLB, so it opens as a kit in any 3D viewer and in slicers that can import GLB. For a slicer that cannot, such as PrusaSlicer, convert the parts to STL or 3MF first.
+
+[Hi3D 3.0: Split Model workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Split Model" in Template Library
+  
+
+**Input material**
+
+  
+    Load into the `Load3D` node. The model to split
+  
+
+## Hi3D 3.0: Multicolor Model {#api_hi3d_multicolor_model}
+
+Reduce a textured model to a few flat colours for multi-material 3D printing. Each colour region comes back as its own mesh so a slicer can assign a filament to it.
+
+[Hi3D 3.0: Multicolor Model workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search "Hi3D 3.0: Multicolor Model" in Template Library
+  
+
+**Input material**
+
+  
+    Load into the `Load3D` node. A textured GLB model
+  
+
+## What to know
+
+- **Tiers**: `Flash` picks the face count automatically and is the fastest. `Quality` targets 100,000 to 2,000,000 faces and `Master` up to 5,000,000. Multi-View to Model offers `Quality` and `Master` only.
+- **Texture**: `geometry only` skips texturing, `texture` adds the colour map, and `texture + PBR` adds a metallic-roughness map. Texture Model writes a 4096 px texture with `Flash` and 8192 px with `Quality`.
+- **Input files**: Texture Model takes a GLB only. Multicolor Model needs a textured GLB. Split Model accepts GLB, STL or OBJ up to 200 MB.
+- **Relief size**: `width_mm` covers the whole image from 20 to 600 mm, transparent margins included, and `height_mm` sets the relief height from 0.1 to 50 mm. `emboss` raises the subject and `engrave` cuts it in.
+- **Background and base**: with `background` set to `remove`, the mesh is cut to the subject outline. With `keep`, a base plate is added and `base_shape` and `base_thickness_mm` set it.
+- **Split modes**: `character` splits a figure into 2 to 6 parts with `none`, `ball`, `dovetail` or `pin` joints, and `merge_joints` attaches the joints to the parts. `general` splits any mesh by shape, with `detail` at `low`, `medium` or `high`.
+- **Multicolor**: `colors` from 0 to 8, where `0` uses as many colours as the model needs. `GLB` previews in ComfyUI and `3MF` opens in slicers.
+- **Seed**: only decides whether the node re-runs. Results are non-deterministic.
+- **Version**: The workflows need ComfyUI 0.49.2 or later.
