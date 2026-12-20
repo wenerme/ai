@@ -6,13 +6,16 @@ Render unlabeled world, city and regional maps with matching coordinates for
 native slide overlays. See scripts/docs/geo-map.md for sources and attribution.
 
 Usage:
-    python3 scripts/geo_map.py project --coords PATH --frame X,Y,W,H [--fit meet|slice] [--points PATH|JSON]
-    python3 scripts/geo_map.py [--output PATH] [--svg-out PATH] [--coords-out PATH] [options]
+    python3 scripts/geo_map.py project --coords PATH --frame X,Y,W,H [--fit meet|slice] [--regions KEYS] [options]
+    python3 scripts/geo_map.py [--output PATH] [--svg-out PATH] [--fragment-out PATH] [--coords-out PATH] [options]
 
 Examples:
     python3 scripts/geo_map.py --size 1160x440 --output images/world.png --bg transparent
     python3 scripts/geo_map.py --bounds=-10,35,40,65 --svg-out images/europe.svg
     python3 scripts/geo_map.py --source china-admin --adcode 500000 --svg-out images/region.svg
+    python3 scripts/geo_map.py --source gbopen --country DEU --adm 1 --svg-out images/states.svg
+    python3 scripts/geo_map.py --source ne-admin --country FRA,DEU --fills colors.json --svg-out countries.svg
+    python3 scripts/geo_map.py --source geojson --geojson areas.json --only A,B --fragment-out fragments/areas.svg
     python3 scripts/geo_map.py --points cities.json --arcs routes.json --coords-out coords.json \
         --slide-frame 60,140,1160,440 --output images/world.png
 
@@ -32,7 +35,9 @@ import sys
 import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import chain, groupby, pairwise
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
@@ -45,10 +50,10 @@ configure_utf8_stdio()
 
 _LAND = _SCRIPTS_DIR / "geo_data" / "ne_110m_land.json"
 _TILED = ("city", "esri-light", "esri-dark")
-_REGIONAL = ("china-admin", "geojson")
+_REGIONAL = ("china-admin", "geojson", "gbopen", "ne-admin")
 _VECTOR_REQUIRED = (
     "--svg-out requires a vector source: natural-earth, city via OpenFreeMap, "
-    "china-admin or geojson. Omit --svg-out for an Esri PNG."
+    "china-admin, geojson, gbopen or ne-admin. Omit --svg-out for an Esri PNG."
 )
 _THEMES = {
     "light": dict(bg="#F6F5F0", water="#93C7DB", road="#D0C5B7", park="#DCE9D8",
@@ -117,9 +122,11 @@ def _record_source(raw: str | None, option: str) -> Path | str | None:
     if raw is None:
         return None
     if not raw.strip():
-        raise ValueError(f"{option} requires a non-empty file path or inline JSON array")
+        kind = "object" if option == "--fills" else "array"
+        raise ValueError(f"{option} requires a non-empty file path or inline JSON {kind}")
     path = Path(raw)
-    if not raw.lstrip().startswith(("[", "{")):
+    # Let --fills diagnose JSON scalars as non-objects while giving existing files priority.
+    if option != "--fills" and not raw.lstrip().startswith(("[", "{")):
         return path
     try:
         path.stat()
@@ -136,24 +143,73 @@ def _record_source(raw: str | None, option: str) -> Path | str | None:
     return path
 
 
-def _records(source: Path | str | None, option: str) -> list[dict]:
-    if source is None:
-        return []
+def _read_json(source: Path | str, option: str) -> object:
     if isinstance(source, str):
         try:
-            rows = json.loads(source)
+            return json.loads(source)
         except ValueError as exc:
             looks_like_path = source.lower().endswith(".json") or "/" in source or "\\" in source
             hint = "file not found or " if looks_like_path else ""
             raise ValueError(f"{option}: {hint}invalid inline JSON: {exc}") from exc
-    else:
-        try:
-            rows = json.loads(source.read_text(encoding="utf-8"))
-        except ValueError as exc:
-            raise ValueError(f"{option}: invalid JSON in {source}: {exc}") from exc
+    try:
+        return json.loads(source.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise ValueError(f"{option}: invalid JSON in {source}: {exc}") from exc
+
+
+def _records(source: Path | str | None, option: str) -> list[dict]:
+    if source is None:
+        return []
+    rows = _read_json(source, option)
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         raise ValueError(f"{option} must contain a JSON array of objects")
     return rows
+
+
+def _fills(source: Path | str) -> dict[str, str]:
+    fills = _read_json(source, "--fills")
+    if not isinstance(fills, dict):
+        raise ValueError("--fills must contain a JSON object mapping region keys to #RRGGBB colors")
+    for key, color in fills.items():
+        if not key.strip():
+            raise ValueError("--fills keys must be non-empty strings")
+        try:
+            _color(color)
+        except argparse.ArgumentTypeError as exc:
+            raise ValueError(f"--fills[{key!r}]: {exc}") from exc
+    return fills
+
+
+def _region_keys(region: sources.Region | dict) -> tuple[str | None, ...]:
+    """Return the same lookup keys in paint priority order for features and saved rows."""
+    if isinstance(region, sources.Region):
+        values = region.region_id, region.adcode, region.name
+    else:
+        values = region.get("id"), region.get("adcode"), region.get("name")
+    return tuple(str(value) if value is not None else None for value in values)
+
+
+def _requested_keys(value: str, option: str) -> set[str]:
+    keys = {key.strip() for key in value.split(",") if key.strip()}
+    if not keys:
+        raise ValueError(f"{option} requires at least one region ID, adcode or name")
+    return keys
+
+
+def _select_regions(rows, requested: set[str], option: str):
+    selected = []
+    missing = requested.copy()
+    for row in rows:
+        matches = requested.intersection(_region_keys(row))
+        if matches:
+            selected.append(row)
+            missing.difference_update(matches)
+    if missing:
+        keys = ", ".join(sorted(missing))
+        if option == "--only":
+            raise ValueError(f"Unknown --only region keys: {keys}")
+        print(f"Warning: unmatched {option} keys: {keys}", file=sys.stderr)
+    return selected
 
 
 def _number(value, field):
@@ -250,6 +306,7 @@ class _Layer:
     fill: str = "none"
     dashed: bool = False
     even_odd: bool = False
+    feature_index: int | None = None
 
 
 def _layers(args, pixel, latitudes):
@@ -308,7 +365,7 @@ def _city_layers(args: argparse.Namespace, grid: sources.TileGrid) -> list[_Laye
 def _ring_moments(ring: sources.Line) -> tuple[float, float, float]:
     """Return signed double area and area-weighted centroid in image space."""
     area = mx = my = 0.0
-    for (x, y), (u, v) in zip(ring, ring[1:]):
+    for (x, y), (u, v) in pairwise(ring):
         cross = x * v - u * y
         area += cross
         mx += (x + u) * cross
@@ -316,11 +373,65 @@ def _ring_moments(ring: sources.Line) -> tuple[float, float, float]:
     return area, mx / 3, my / 3
 
 
-def _region_layers(args: argparse.Namespace, pixel: _Pixel,
-                   features: list[sources.Region]) -> tuple[list[_Layer], list[dict]]:
+def _inside_ring(point: sources.Point, ring: sources.Line) -> bool:
+    """Count horizontal ray crossings using a half-open interval at each vertex."""
+    x, y = point
+    inside = False
+    for (ax, ay), (bx, by) in pairwise(ring):
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            inside = not inside
+    return inside
+
+
+def _cross(a: sources.Point, b: sources.Point, c: sources.Point) -> float:
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _path_visible(path: sources.Line, border: sources.Line) -> bool:
+    """Test the actual projected clip path, including curved Robinson meridians."""
+    if _inside_ring(path[0], border):
+        return True
+    for a, b in pairwise(path):
+        left, right = sorted((a[0], b[0]))
+        top, bottom = sorted((a[1], b[1]))
+        for c, d in pairwise(border):
+            if ((c[0] < left and d[0] < left) or (c[0] > right and d[0] > right)
+                    or (c[1] < top and d[1] < top) or (c[1] > bottom and d[1] > bottom)):
+                continue
+            # With overlapping boxes, each segment must straddle the other
+            # segment's line. Include touches and collinear overlap.
+            if (_cross(a, b, c) * _cross(a, b, d) <= 0
+                    and _cross(c, d, a) * _cross(c, d, b) <= 0):
+                return True
+    return False
+
+
+def _polygon_visible(rings: sources.Polygon, border: sources.Line) -> bool:
+    if any(_path_visible(ring, border) for ring in rings):
+        return True
+    # No edges meet. The entire viewport may be in the fill or in a hole.
+    return _inside_ring(border[0], rings[0]) and not any(
+        _inside_ring(border[0], hole) for hole in rings[1:]
+    )
+
+
+def _region_layers(
+    args: argparse.Namespace, pixel: _Pixel, features: list[sources.Region],
+    clip: sources.Line | None = None,
+) -> tuple[list[_Layer], list[dict]]:
     layers, regions, lines = [], [], []
-    for feature in features:
-        fill = args.highlight_fill if feature.name in args.highlight else args.land
+    width, height = args.size
+    fills = args.fills or {}
+    unmatched = set(fills)
+    for index, feature in enumerate(features):
+        keys = _region_keys(feature)
+        # A key still matches when a higher-priority color wins or the crop hides the feature.
+        unmatched.difference_update(keys)
+        if not args.highlight.isdisjoint(keys):
+            fill = args.highlight_fill
+        else:
+            fill = next((fills[key] for key in keys if key in fills), args.land)
+        visible = False
         area = mx = my = 0.0
         for polygon in feature.polygons:
             rings = []
@@ -336,12 +447,26 @@ def _region_layers(args: argparse.Namespace, pixel: _Pixel,
                 area += a
                 mx += x
                 my += y
-            layers.append(_Layer(paths=rings, stroke=args.coast, width=args.coast_width,
-                                 fill=fill, even_odd=True))
-        if area > 0:
-            regions.append({"name": feature.name, "adcode": feature.adcode,
-                            **_position(args, mx / area, my / area)})
-        lines.extend([pixel(*p) for p in line] for line in feature.lines)
+            # Keep the full feature centroid even when only one island is visible.
+            if clip is None or _polygon_visible(rings, clip):
+                visible = True
+                layers.append(_Layer(paths=rings, stroke=args.coast, width=args.coast_width,
+                                     fill=fill, even_odd=True, feature_index=index))
+        if area > 0 and visible:
+            px, py = mx / area, my / area
+            region_id, adcode, name = keys
+            regions.append({
+                "name": name, "adcode": feature.adcode, "id": region_id or adcode,
+                **({"fill": fill} if args.fills is not None else {}),
+                "in_bounds": 0 <= px <= width and 0 <= py <= height,
+                **_position(args, px, py),
+            })
+        for line in feature.lines:
+            path = [pixel(*p) for p in line]
+            if clip is None or _path_visible(path, clip):
+                lines.append(path)
+    if unmatched:
+        print(f"Warning: unmatched --fills keys: {', '.join(sorted(unmatched))}", file=sys.stderr)
     if lines:
         color = args.boundary if args.boundary != "none" else args.coast
         layers.append(_Layer(paths=lines, stroke=color, width=args.coast_width))
@@ -371,6 +496,42 @@ def _write_svg(args, border, layers):
         )
     parts.extend(["</g>", "</svg>", ""])
     args.svg_out.write_text("\n".join(parts), encoding="utf-8")
+
+
+def _write_fragment(args: argparse.Namespace, features: list[sources.Region], layers: list[_Layer]) -> None:
+    """Combine each feature's normalized rings into one editable, unclipped path."""
+    w, h = args.size
+    root = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", viewBox=f"0 0 {w} {h}",
+                      width=str(w), height=str(h))
+    group = ET.SubElement(root, "g", id="geo-map-regions")
+    used = set()
+    # Polygon layers are contiguous per feature. Names and business IDs need not be unique.
+    for index, batch in groupby(layers, key=lambda layer: layer.feature_index):
+        parts = list(batch)
+        layer = parts[0]
+        path = ET.SubElement(group, "path", fill=layer.fill, stroke=layer.stroke)
+        if layer.stroke != "none":
+            path.set("stroke-width", str(layer.width))
+        if index is None:
+            path.set("id", "geo-map-boundaries")
+        else:
+            key, adcode, name = _region_keys(features[index])
+            region_id = key or adcode
+            slug = re.sub(r"[^A-Za-z0-9_.-]+", "-", region_id or name).strip("-") or str(index + 1)
+            base = svg_id = f"region-{slug}"
+            suffix = 2
+            while svg_id in used:
+                svg_id = f"{base}-{suffix}"
+                suffix += 1
+            used.add(svg_id)
+            path.set("id", svg_id)
+            path.set("data-pptx-shape-name", name or region_id or svg_id)
+            if region_id:
+                path.set("data-region-id", region_id)
+            if name:
+                path.set("data-region-name", name)
+        path.set("d", " ".join(_svg_path(line, index is not None) for part in parts for line in part.paths))
+    args.fragment_out.write_text(ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
 
 
 def _write_png(args, border, layers):
@@ -433,7 +594,7 @@ def _rectangle(value):
 
 
 def _color(value, keyword=None):
-    if value == keyword or re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+    if isinstance(value, str) and (value == keyword or re.fullmatch(r"#[0-9a-fA-F]{6}", value)):
         return value
     extra = f" or {keyword!r}" if keyword else ""
     raise argparse.ArgumentTypeError(f"expected #RRGGBB{extra}")
@@ -456,6 +617,8 @@ def build_parser() -> argparse.ArgumentParser:
     project_parser.add_argument("--coords", type=Path, required=True, help="Saved --coords-out JSON")
     project_parser.add_argument("--frame", type=_rectangle, required=True, metavar="X,Y,W,H")
     project_parser.add_argument("--fit", choices=("meet", "slice"), default="meet")
+    project_parser.add_argument("--regions", metavar="KEYS",
+                                help="Filter by comma-separated region IDs, adcodes or names without refitting.")
     project_parser.add_argument(
         "--points",
         help="Extra points JSON file path or inline JSON array with unique id, lon and lat",
@@ -463,14 +626,26 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--source", choices=("natural-earth", *_TILED, *_REGIONAL),
                         default="natural-earth", help="Basemap source (default: offline natural-earth).")
     parser.add_argument("--projection", choices=("robinson", "equirectangular", "mercator"),
-                        help="Natural Earth defaults to Robinson. Other sources default to Web Mercator.")
+                        help="Defaults to Robinson for natural-earth and global ne-admin, otherwise Web Mercator.")
     parser.add_argument("--bounds", type=_rectangle, metavar="LON_MIN,LAT_MIN,LON_MAX,LAT_MAX",
-                        help="Crop in degrees (Natural Earth: -180,-60,180,82). Otherwise fit points or regions.")
+                        help="Crop in degrees (natural-earth and global ne-admin: -180,-60,180,82). "
+                             "Otherwise fit points or regions.")
     parser.add_argument("--cache-dir", type=Path, help="Public data cache (default: <tempdir>/ppt_master_geo_cache).")
     parser.add_argument("--adcode", help="Six-digit DataV administrative code for china-admin.")
     parser.add_argument("--geojson", type=Path, help="Local GeoJSON for --source geojson.")
-    parser.add_argument("--highlight", help="Comma-separated region names to highlight.")
+    parser.add_argument("--country", metavar="ISO3[,ISO3...]",
+                        help="One required ISO3 code for gbopen, optional comma-separated codes for ne-admin.")
+    parser.add_argument("--adm", type=int, choices=(0, 1, 2),
+                        help="Administrative level (gbopen defaults to 1, ne-admin supports only 0).")
+    parser.add_argument("--name-field", metavar="FIELD", help="GeoJSON property for region names.")
+    parser.add_argument("--id-field", metavar="FIELD", help="GeoJSON property for regional IDs.")
+    parser.add_argument("--only", metavar="KEYS",
+                        help="Select comma-separated region IDs, adcodes or names before fitting the map.")
+    parser.add_argument("--highlight", help="Comma-separated region names, IDs or adcodes.")
     parser.add_argument("--highlight-fill", type=_color, help="Highlight color #RRGGBB.")
+    parser.add_argument("--fills", metavar="PATH|JSON",
+                        help="File or inline JSON object mapping regional IDs, adcodes or names to #RRGGBB. "
+                             "Explicit highlights take precedence.")
     parser.add_argument("--include-antarctica", action="store_true",
                         help="Extend the default southern limit to -90. Explicit --bounds takes precedence.")
     parser.add_argument("--size", type=_size, default=(1160, 440), metavar="WxH",
@@ -503,15 +678,24 @@ def build_parser() -> argparse.ArgumentParser:
                         help="On-slide rectangle (default: 0,0,width,height).")
     parser.add_argument("--output", type=Path, help="PNG basemap path.")
     parser.add_argument("--svg-out", type=Path, help="Vector SVG path, reusable as an external <image> asset.")
-    parser.add_argument("--coords-out", type=Path, help="Projected points and quadratic arcs JSON path.")
+    parser.add_argument("--fragment-out", type=Path, metavar="PATH",
+                        help="Auto-fitted SVG component with one editable path per region. Omit --bounds.")
+    parser.add_argument("--coords-out", type=Path, help="Projected points, regions and arcs JSON.")
     return parser
 
 
 def _defaults(args: argparse.Namespace) -> None:
-    world = args.source == "natural-earth"
+    world = args.source == "natural-earth" or (
+        args.source == "ne-admin" and args.country is None and args.bounds is None and args.only is None
+    )
     args.projection = args.projection or ("robinson" if world else "mercator")
     args.cache_dir = args.cache_dir or Path(tempfile.gettempdir()) / "ppt_master_geo_cache"
-    if world and not args.bounds:
+    if args.source == "gbopen" and args.adm is None:
+        args.adm = 1
+    if args.source == "ne-admin" and args.adm is None:
+        args.adm = 0
+    # A global region fragment also needs the full feature extent, including Antarctica.
+    if world and not args.bounds and not args.fragment_out:
         args.bounds = (-180, -90 if args.include_antarctica else -60, 180, 82)
     palette = _THEMES.get(args.theme, {})
     if not args.bg and args.source == "city":
@@ -541,6 +725,22 @@ def _validate_bounds(args):
 def _validate(args: argparse.Namespace) -> list[Path]:
     args.points = _record_source(args.points, "--points")
     args.arcs = _record_source(args.arcs, "--arcs")
+    if args.source not in _REGIONAL and (
+        args.fills is not None or args.highlight or args.name_field or args.id_field
+        or args.only is not None or args.fragment_out
+    ):
+        raise ValueError(
+            "--only, --fragment-out, --fills, --highlight, --name-field and --id-field require "
+            "--source china-admin, geojson, gbopen or ne-admin"
+        )
+    if args.fragment_out and args.bounds is not None:
+        raise ValueError(
+            "--fragment-out requires unclipped, auto-fitted regions for native editing. "
+            "Use --only or --country for subsets, or --svg-out/--output for arbitrary --bounds crops."
+        )
+    if args.only is not None:
+        args.only = _requested_keys(args.only, "--only")
+    args.fills = _record_source(args.fills, "--fills")
     if args.source == "natural-earth" and args.projection == "mercator":
         raise ValueError("Natural Earth supports --projection robinson or equirectangular")
     if args.source in _TILED and args.projection != "mercator":
@@ -555,24 +755,34 @@ def _validate(args: argparse.Namespace) -> list[Path]:
         sources.validate_adcode(args.adcode)
     elif args.adcode is not None:
         raise ValueError("--adcode requires --source china-admin")
-    if args.highlight and args.source not in _REGIONAL:
-        raise ValueError("--highlight requires --source china-admin or geojson")
-    outputs = [p for p in (args.output, args.svg_out, args.coords_out) if p is not None]
+    if args.source == "gbopen":
+        args.country = sources.validate_gbopen(args.country, args.adm)
+    elif args.source == "ne-admin":
+        args.countries = sources.validate_ne_admin(args.country, args.adm)
+    elif args.country is not None or args.adm is not None:
+        raise ValueError("--country and --adm require --source gbopen or ne-admin")
+    fields = (("--name-field", args.name_field), ("--id-field", args.id_field))
+    for option, field in fields:
+        if field is not None and not field.strip():
+            raise ValueError(f"{option} requires a non-empty GeoJSON property name")
+    outputs = [p for p in (args.output, args.svg_out, args.fragment_out, args.coords_out) if p is not None]
     if not outputs:
-        raise ValueError("select at least one of --output, --svg-out or --coords-out")
+        raise ValueError("select at least one of --output, --svg-out, --fragment-out or --coords-out")
     if (args.arcs or args.slide_frame or (args.points and args.source not in _TILED)) and not args.coords_out:
         raise ValueError("use --coords-out to save --points, --arcs or --slide-frame coordinates")
     if args.arcs and not args.points:
         raise ValueError("--arcs requires --points for endpoint IDs")
     reserved = {
         _LAND.resolve(),
-        *(p.resolve() for p in (args.points, args.arcs, args.geojson) if isinstance(p, Path)),
+        *(p.resolve() for p in (args.points, args.arcs, args.fills, args.geojson) if isinstance(p, Path)),
     }
     for path in outputs:
         resolved = path.resolve()
         if resolved in reserved or path.is_dir():
             raise ValueError(f"select a distinct output file for each input and output: {path}")
         reserved.add(resolved)
+    if args.fills is not None:
+        args.fills = _fills(args.fills)
     _validate_bounds(args)
     args.slide_frame = args.slide_frame or (0, 0, *args.size)
     if min(args.slide_frame[2:]) <= 0:
@@ -630,10 +840,14 @@ def _project_frame(args: argparse.Namespace) -> dict:
             raise ValueError(f"--coords requires {count} numbers for {name}")
         for value in values:
             _number(value, name)
-    for name in ("points", "arcs"):
+    for name in ("points", "arcs", "regions"):
         rows = saved.get(name, [])
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise ValueError(f"--coords {name} must be an array of objects")
+    if args.regions is not None:
+        if "regions" not in saved:
+            raise ValueError("--regions requires a --coords file with a regions list")
+        args.regions = _requested_keys(args.regions, "--regions")
 
     args.size, args.bounds, args.projection = saved["size"], saved["bounds"], saved.get("projection")
     _validate_bounds(args)
@@ -646,24 +860,34 @@ def _project_frame(args: argparse.Namespace) -> dict:
     iw, ih = width * scale, height * scale
     args.slide_frame = (x + (w - iw) / 2, y + (h - ih) / 2, iw, ih)
 
+    def reposition(row):
+        px, py = (_number(row.get(k), k) for k in ("image_x", "image_y"))
+        return {**row, **_position(args, px, py)}
+
     points = {}
     for row in saved.get("points", []):
         key = row.get("id")
         if not isinstance(key, str) or not key.strip() or key in points:
             raise ValueError("--coords point IDs must be unique non-empty strings")
-        px, py = (_number(row.get(k), k) for k in ("image_x", "image_y"))
-        points[key] = {**row, **_position(args, px, py)}
+        points[key] = reposition(row)
     extra = _points(args)
     if points.keys() & extra.keys():
         raise ValueError("--points IDs must differ from saved IDs")
     _place_points(args, pixel, extra)
     points.update(extra)
-    for row in points.values():
+    regions = [reposition(row) for row in saved.get("regions", [])]
+    for row in chain(points.values(), regions):
         row["in_frame"] = x <= row["slide_x"] <= x + w and y <= row["slide_y"] <= y + h
     arcs = _arcs(points, saved.get("arcs", []))
     for arc in arcs:
         arc["in_frame"] = _arc_in_frame(arc, args.frame)
-    return dict(frame=args.frame, fit=args.fit, image_box=args.slide_frame, points=list(points.values()), arcs=arcs)
+    result = dict(frame=args.frame, fit=args.fit, image_box=args.slide_frame,
+                  points=list(points.values()), arcs=arcs)
+    if "regions" in saved:
+        if args.regions is not None:
+            regions = _select_regions(regions, args.regions, "--regions")
+        result["regions"] = regions
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -685,8 +909,28 @@ def main(argv: list[str] | None = None) -> int:
         _defaults(args)
         outputs = _validate(args)
         points = _points(args)
+        source = None
+        explicit_bounds = args.bounds is not None
         if args.source in _REGIONAL:
-            features = sources.regions(args.geojson, args.adcode, args.cache_dir)
+            fields = {"name_field": args.name_field, "id_field": args.id_field}
+            if args.source == "gbopen":
+                features, source = sources.gbopen_regions(
+                    args.country, args.adm, args.cache_dir, **fields,
+                )
+            elif args.source == "ne-admin":
+                if not args.countries:
+                    print(
+                        "Notice: Natural Earth uses de facto international boundaries and is not "
+                        "an official PRC standard map for public display of Chinese territory.",
+                        file=sys.stderr,
+                    )
+                features, source = sources.ne_admin_regions(args.countries, args.cache_dir, **fields)
+            else:
+                features = sources.regions(args.geojson, args.adcode, args.cache_dir, **fields)
+            if args.only is not None:
+                features = _select_regions(features, args.only, "--only")
+                if source is not None:
+                    source["feature_count"] = len(features)
             args.bounds = args.bounds or sources.region_bounds(features, args.projection)
         elif args.source in _TILED and not args.bounds:
             args.bounds = sources.point_bounds([(p["lon"], p["lat"]) for p in points.values()], args.size)
@@ -696,9 +940,12 @@ def main(argv: list[str] | None = None) -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
         layers = None
         if args.source in _REGIONAL:
-            layers, regions = _region_layers(args, pixel, features)
-            if regions:
+            clip = border if explicit_bounds else None
+            layers, regions = _region_layers(args, pixel, features, clip)
+            if regions or explicit_bounds:
                 coords["regions"] = regions
+            if source is not None:
+                coords["source"] = source
         elif args.output or args.svg_out:
             if args.source in _TILED:
                 layers = _render_tiles(args, border)
@@ -711,6 +958,8 @@ def main(argv: list[str] | None = None) -> int:
                 _write_png(args, border, layers)
             if args.svg_out:
                 _write_svg(args, border, layers)
+            if args.fragment_out:
+                _write_fragment(args, features, layers)
         if args.coords_out:
             args.coords_out.write_text(payload, encoding="utf-8")
     except MemoryError:
@@ -720,6 +969,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 
+    if args.source == "ne-admin":
+        print(
+            f"Natural Earth {source['dataset']} ({source['version']}): "
+            f"{source['feature_count']} features, license {source['license']}",
+            file=sys.stderr,
+        )
+    elif source is not None:
+        print(
+            f"geoBoundaries gbOpen {args.country} ADM{args.adm}: "
+            f"{source['feature_count']} features, year {source['year'] or 'unknown'}, "
+            f"source {source['data_source'] or 'unknown'}, "
+            f"license {source['license'] or 'unknown'}",
+            file=sys.stderr,
+        )
     print(json.dumps({
         "projection": args.projection, "size": args.size, "points": len(coords["points"]),
         "arcs": len(coords["arcs"]), "outputs": [str(p) for p in outputs],

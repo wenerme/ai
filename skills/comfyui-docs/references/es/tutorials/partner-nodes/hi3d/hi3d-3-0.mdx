@@ -1,0 +1,187 @@
+---
+title: "Hi3D 3.0 en ComfyUI: generación de modelos 3D, texturizado e impresión 3D"
+description: "Usa los nodos asociados de Hi3D 3.0 en ComfyUI para crear modelos 3D desde imágenes, repintar texturas, dividir modelos y preparar mallas para imprimir."
+translationSourceHash: a7f62a6b
+translationFrom: tutorials/partner-nodes/hi3d/hi3d-3-0.mdx
+translationBlockHashes:
+  "_intro": b288039f
+  "Hi3D 3.0: Image to Model {#api_hi3d_image_to_model}": ee099806
+  "Hi3D 3.0: Multi-View to Model {#api_hi3d_multiview_to_model}": 9c873a21
+  "Hi3D 3.0: Texture Model {#api_hi3d_texture_model}": c67c4514
+  "Hi3D 3.0: Texture Model (Multi-View) {#api_hi3d_texture_model_multiview}": 2c534308
+  "Hi3D 3.0: Image to Relief {#api_hi3d_image_to_relief}": 8caa4ce1
+  "Hi3D 3.0: Split Model {#api_hi3d_split_model}": 7eafc208
+  "Hi3D 3.0: Multicolor Model {#api_hi3d_multicolor_model}": 31ef8bbe
+  "What to know": ea774187
+---
+
+Hi3D 3.0 es un modelo de generación 3D disponible en ComfyUI mediante nodos asociados. Construye una malla a partir de una imagen o de hasta cuatro vistas, repinta un GLB existente a partir de imágenes de referencia, convierte una imagen en un relieve imprimible, divide un modelo en partes y reduce un modelo a unos pocos colores planos para impresión multicolor. Sus flujos de trabajo devuelven un archivo GLB, STL o 3MF.
+
+## Hi3D 3.0: De imagen a modelo {#api_hi3d_image_to_model}
+
+Convierte una sola imagen de un objeto en una malla 3D. El flujo de trabajo guarda un único archivo: GLB con su textura y sus mapas PBR, o STL para imprimir.
+
+[Vista previa del flujo de trabajo Hi3D 3.0: De imagen a modelo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hi3D 3.0: Image to Model" en la biblioteca de plantillas
+  
+
+**Material de entrada**
+
+  
+    Cárgala en el nodo `LoadImage`. Una imagen del objeto que quieres reconstruir
+  
+
+## Hi3D 3.0: de varias vistas a modelo {#api_hi3d_multiview_to_model}
+
+Crea una malla a partir de una vista de frente y vistas opcionales trasera, izquierda y derecha. Los ángulos adicionales completan las superficies que una sola imagen no puede ver.
+
+[Vista previa del flujo de trabajo Hi3D 3.0: de varias vistas a modelo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hi3D 3.0: Multi-View to Model" en la biblioteca de plantillas
+  
+
+**Materiales de entrada**
+
+  
+    La vista de frente. La única vista requerida
+  
+  
+    La vista trasera. Opcional
+  
+  
+    La vista izquierda. Opcional
+  
+  
+    La vista derecha. Opcional
+  
+
+## Hi3D 3.0: Modelo de textura {#api_hi3d_texture_model}
+
+Repinta un modelo GLB existente a partir de una sola imagen de referencia. La geometría se conserva y solo cambia la superficie, así que el flujo de trabajo vuelve a texturizar un escaneo o un modelo de arcilla sin remallar.
+
+[Vista previa del flujo de trabajo Hi3D 3.0: Modelo de textura]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hi3D 3.0: Texture Model" en la Biblioteca de plantillas
+  
+
+**Materiales de entrada**
+
+  
+    Cárgalo en el nodo `Load3D`. La geometría que vas a pintar
+  
+  
+    Cárgalo en el nodo `LoadImage`. Una vista que muestre los colores principales
+  
+
+## Hi3D 3.0: modelo de textura (multivista) {#api_hi3d_texture_model_multiview}
+
+Vuelve a pintar un modelo GLB existente a partir de una vista de frente y vistas opcionales de espalda, izquierda y derecha. La geometría permanece tal como está y las vistas solo guían la textura.
+
+[Vista previa del flujo de trabajo Hi3D 3.0: modelo de textura (multivista)]
+
+  
+    Abre en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hi3D 3.0: Texture Model (Multi-View)" en la Biblioteca de plantillas
+  
+
+**Materiales de entrada**
+
+  
+    Cárgalo en el nodo `Load3D`. La geometría que se va a pintar
+  
+  
+    La vista de referencia frontal. Requerida
+  
+  
+    La vista de referencia izquierda. Opcional
+  
+  
+    La vista de referencia derecha. Opcional
+  
+  
+    La vista de referencia trasera. Opcional
+  
+
+## Hi3D 3.0: de imagen a relieve {#api_hi3d_image_to_relief}
+
+Convierte una imagen en una malla de relieve imprimible. Los tamaños se establecen en milímetros y la opción `format` escribe GLB o STL. Elige `STL` cuando tu slicer no pueda importar GLB.
+
+[Hi3D 3.0: de imagen a relieve, vista previa del flujo de trabajo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hi3D 3.0: Image to Relief" en la biblioteca de plantillas
+  
+
+**Material de entrada**
+
+  
+    Cárgala en el nodo `LoadImage`. La imagen que convertirás en un relieve
+  
+
+## Hi3D 3.0: Dividir el modelo {#api_hi3d_split_model}
+
+Corta un modelo en partes imprimibles. Cada parte es una malla separada dentro de un mismo GLB, así que se abre como un kit en cualquier visor 3D y en los slicers que pueden importar GLB. Para un slicer que no pueda importar GLB, como PrusaSlicer, convierte primero las partes a STL o 3MF.
+
+[Vista previa del flujo de trabajo Hi3D 3.0: Dividir el modelo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hi3D 3.0: Split Model" en la biblioteca de plantillas
+  
+
+**Material de entrada**
+
+  
+    Cárgalo en el nodo `Load3D`. Es el modelo que vas a dividir
+  
+
+## Hi3D 3.0: Modelo multicolor {#api_hi3d_multicolor_model}
+
+Reduce un modelo con texturas a unos pocos colores planos para impresión 3D multimaterial. Cada región de color regresa como su propia malla para que un slicer pueda asignarle un filamento.
+
+[Vista previa del flujo de trabajo Hi3D 3.0: Modelo multicolor]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descargar JSON o buscar "Hi3D 3.0: Multicolor Model" en la biblioteca de plantillas
+  
+
+**Material de entrada**
+
+  
+    Cárgalo en el nodo `Load3D`. Un modelo GLB con texturas
+  
+
+## Qué debes saber
+
+- **Niveles**: `Flash` elige la cantidad de caras automáticamente y es el más rápido. `Quality` apunta a entre 100,000 y 2,000,000 de caras, y `Master` hasta 5,000,000. Multi-View to Model solo ofrece `Quality` y `Master`.
+- **Textura**: `geometry only` omite el texturizado, `texture` agrega el mapa de color y `texture + PBR` agrega un mapa de metalicidad-rugosidad. Texture Model escribe una textura de 4096 px con `Flash` y de 8192 px con `Quality`.
+- **Archivos de entrada**: Texture Model solo acepta GLB. Multicolor Model necesita un GLB texturizado. Split Model acepta GLB, STL u OBJ de hasta 200 MB.
+- **Tamaño del relieve**: `width_mm` cubre toda la imagen de 20 a 600 mm, incluidos los márgenes transparentes, y `height_mm` establece la altura del relieve de 0.1 a 50 mm. `emboss` eleva el motivo y `engrave` lo graba hacia adentro.
+- **Fondo y base**: con `background` en `remove`, la malla se recorta al contorno del motivo. Con `keep`, se agrega una placa base y `base_shape` y `base_thickness_mm` la definen.
+- **Modos de división**: `character` divide una figura en 2 a 6 partes con uniones `none`, `ball`, `dovetail` o `pin`, y `merge_joints` adhiere las uniones a las partes. `general` divide cualquier malla por forma, con `detail` en `low`, `medium` o `high`.
+- **Multicolor**: `colors` de 0 a 8, donde `0` usa tantos colores como necesite el modelo. `GLB` se previsualiza en ComfyUI y `3MF` se abre en programas de laminado.
+- **Semilla**: solo decide si el nodo se vuelve a ejecutar. Los resultados no son deterministas.
+- **Versión**: Los flujos de trabajo necesitan ComfyUI 0.49.2 o posterior.

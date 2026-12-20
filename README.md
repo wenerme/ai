@@ -1759,7 +1759,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 158 skills, 62868 files, 680 MiB total
+> 158 skills, 62883 files, 680 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1803,7 +1803,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 924 | 11 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 985 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15233 | 101 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15240 | 101 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 450 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 73 | 663 KiB |
@@ -1838,7 +1838,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 200 | 5.3 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 654 | 7.3 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
-| [hono-docs](./skills/hono-docs/SKILL.md) | 96 | 415 KiB |
+| [hono-docs](./skills/hono-docs/SKILL.md) | 97 | 418 KiB |
 | [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 349 KiB |
 | [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 374 | 2.4 MiB |
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 21 KiB |
@@ -1880,7 +1880,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13220 | 40 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13225 | 40 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 327 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1911,7 +1911,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.4 MiB |
 | [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.7 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
-| [waku-docs](./skills/waku-docs/SKILL.md) | 41 | 343 KiB |
+| [waku-docs](./skills/waku-docs/SKILL.md) | 43 | 346 KiB |
 | [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |
