@@ -11,7 +11,7 @@ Doubao-Seedance-2.0 系列（下文简称 Seedance-2.0 系列）模型支持图�
 > * **【推荐】购买 200 元档位及以上专属节省计划**，购买入口：[购买节省计划](https://console.volcengine.com/common-buy/AI-SavingsPlans%7C%7Cd682ppeeq1mp7kd5q0e0)。
 > * 已购买 Seedance-2.0 系列资源包且有可用余量 （[前往购买](https://console.volcengine.com/common-buy/fast/ark_bd%7C%7Cd682ppeeq1mp7kd5q0e0)）
 >
-> 详细规则见 [Seedance-2.5 系列与 Seedance-2.0 系列模型开通、使用与退订说明](https://ark.volcengine.com/docs/seedance-model-activation-usage-and-refund)。
+> 详细规则见 [Seedance 模型开通、使用与退订说明](https://ark.volcengine.com/docs/seedance-model-activation-usage-and-refund)。
 
 <span id="e000144b"></span>
 ## 新手入门
@@ -22,7 +22,7 @@ Doubao-Seedance-2.0 系列（下文简称 Seedance-2.0 系列）模型支持图�
 1. **注册账号**：确保您拥有火山引擎账号并已 [登录](https://console.volcengine.com/)。
 2. **获取 API Key**：访问 [API Key 管理页面](https://ark.volcengine.com/region:cn-beijing/apikey)，点击 **创建 API Key**，并复制保存您的 API Key。注意请妥善保管您的 API Key，不要泄露给他人。
 3. [**开通模型**](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&advancedActiveKey=model&projectName=default&tab=ComputerVision)：请确保您的账户余额大于等于 200 元，或已 [购买资源包](https://console.volcengine.com/common-buy/fast/ark_bd%7C%7Cd682ppeeq1mp7kd5q0e0)，否则无法开通 Seedance-2.0 系列模型。
-4. **下载并解压文件**：点击 [此处](https://arkdocs.tos-cn-beijing.volces.com/files/video-generation/ark_seedance2.0_quickstart_package_arkruntime-20260909.zip) 下载附件，将其解压到您的本地目录（如桌面或“下载”文件夹）。
+4. **下载并解压文件**：点击 [此处](https://asset.ark-doc-resources.cn/files/video-generation/ark_seedance2.0_quickstart_package_arkruntime-20260909.zip) 下载附件，将其解压到您的本地目录（如桌面或“下载”文件夹）。
 
 **2.操作步骤**
 
@@ -81,59 +81,66 @@ Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedanc
 - 兼顾成本与生成速度，不要求极致品质，推荐使用 Seedance-2.0-fast；
 - 追求更低成本，推荐使用 Seedance-2.0-mini。
 
-|模型名称  | |[Seedance-2.0](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |[Seedance-2.0-fast](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast&projectName=default) |[Seedance-2.0-mini](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini&projectName=default) |
-|---|---|---|---|---|
-|Model ID  | |doubao-seedance-2-0-260128  |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 | \
-| | | | | |
-|[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee) | |◉ |◉ |◉ |
-|[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28) | |◉ |◉ |◉ |
-|[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)  | |◉ |◉ |◉ |
-|[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)【New】 |图片参考 |◉ |◉ |◉ |
-|^^| | | | | \
-| |视频参考 |◉ |◉ |◉ |
-|^^| | | | | \
-| |组合参考 |◉ |◉ |◉ | \
-| | | | | | \
-| |图片 + 音频 | | | | \
-| |图片 + 视频 | | | | \
-| |视频 + 音频 | | | | \
-| |图片 + 视频 + 音频 | | | |
-|[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)【New】 | |◉ |◉ |◉ |
-|[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)【New】 | |◉ |◉ |◉ |
-|[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28) | |◉ |◉ |◉ | \
-|> "generate_audio": "true" | | | | |
-|[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)【New】 | |◉ |◉ |◉ |
-|[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8) | |◯ |◯ |◯ |
-|[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa) | |◉ |◉ |◉ | \
-|> "return_last_frame":  | | | | | \
-|> "true" | | | | |
-|[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0) |输出分辨率 |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
-| | |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
-| | |1080p（8bit 位深） | | | \
-| | |4K（10bit 位深） | | | \
-| |> "resolution": "720p" | | | |
-| |输出宽高比 |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, | \
-| |> "ratio":"16:9" | 1:1, 3:4, 9:16  | 1:1, 3:4, 9:16  | 1:1, 3:4, 9:16  |
-| |输出时长 |4~15 秒  |4~15 秒  |4~15 秒  | \
-| |> "duration": 5 | | | |
-| |输出视频格式 |mp4  |mp4  |mp4  |
-|离线推理  | |◯ |◯ |◯ | \
-|> "service_tier": "flex" | | | | |
-|在线推理限流  |最大 RPM |非 4K 分辨率： |企业用户：600 |企业用户：600 | \
-| | |企业用户：600 |个人用户：180 |个人用户：180 | \
-| | |个人用户：180 | | | \
-| | |  | | | \
-| | |4K 分辨率： | | | \
-| | |企业用户：15 | | | \
-| | |个人用户：15 | | |
-| |最大并发数 |非 4K 分辨率： |企业用户：10 |企业用户：10 | \
-| | |企业用户：10 |个人用户：3 |个人用户：3 | \
-| | |个人用户：3 | | | \
-| | |  | | | \
-| | |4K 分辨率： | | | \
-| | |企业用户：1 | | | \
-| | |个人用户：1 | | |
-|离线推理限流  |TPD |◯  |◯  |◯  |
+|模型 / 能力 |[Seedance-2.0](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |[Seedance-2.0-fast](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast&projectName=default) |[Seedance-2.0-mini](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini&projectName=default) |
+|---|---|---|---|
+|**Model ID** |doubao-seedance-2-0-260128 |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 | \
+| | | | |
+|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |
+|**[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
+|**[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)**【New】 |◉ |◉ |◉ | \
+|**↳ 图片参考** | | | |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**↳ 视频参考** | | | |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◐ |◐ |◐ | \
+|**↳ 音频参考** | | | |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**↳ 组合参考** | | | |
+|**参考素材数量上限** |15 |15 |15 | \
+| |9 张图 |9 张图 |9 张图 | \
+| |3 个视频 |3 个视频 |3 个视频 | \
+| |3 个音频 |3 个音频 |3 个音频 |
+|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)**【New】 |◉ |◉ |◉ |
+|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)**【New】 |◉ |◉ |◉ |
+|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)**<blockquote>"generate_audio": "true"</blockquote> |◉ |◉ |◉ |
+|**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)**【New】 |◉ |◉ |◉ |
+|**[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8)** |◯ |◯ |◯ |
+|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)**<blockquote>"return_last_frame": "true"</blockquote> |◉ |◉ |◉ |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
+|**↳ 输出分辨率**<blockquote>"resolution": "720p"</blockquote> |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
+| |1080p（8bit 位深） | | | \
+| |4K（10bit 位深） | | |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |21:9 |21:9 |21:9 | \
+|**↳ 输出宽高比**<blockquote>"ratio":"16:9"</blockquote> |16:9 |16:9 |16:9 | \
+| |4:3 |4:3 |4:3 | \
+| |1:1 |1:1 |1:1 | \
+| |3:4 |3:4 |3:4 | \
+| |9:16 |9:16 |9:16 |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |24 fps |24 fps |24 fps | \
+|**↳ 输出帧率** | | | |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |4~15 秒 |4~15 秒 |4~15 秒 | \
+|**↳ 输出时长**<blockquote>"duration": 5</blockquote> | | | |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |mp4 |mp4 |mp4 | \
+|**↳ 输出视频格式** | | | |
+|**离线推理**<blockquote>"service_tier": "flex"</blockquote> |◯ |◯ |◯ |
+|**在线推理限流** |非 4K 分辨率： |企业用户：600 |企业用户：600 | \
+|**↳ 最大 RPM** |企业用户：600 |个人用户：180 |个人用户：180 | \
+| |个人用户：180 | | | \
+| | | | | \
+| |4K 分辨率： | | | \
+| |企业用户：15 | | | \
+| |个人用户：15 | | |
+|**在线推理限流** |非 4K 分辨率： |企业用户：10 |企业用户：10 | \
+|**↳ 最大并发数** |企业用户：10 |个人用户：3 |个人用户：3 | \
+| |个人用户：3 | | | \
+| | | | | \
+| |4K 分辨率： | | | \
+| |企业用户：1 | | | \
+| |个人用户：1 | | |
+|**离线推理限流** |◯ |◯ |◯ | \
+|**↳ TPD** | | | |
+
+◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 
 <span id="dcb767c3"></span>
 ## 基础使用
@@ -182,28 +189,28 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_tea_pic1.jpg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic1.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_tea_pic2.jpg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic2.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_tea_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_tea_video1.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "audio_url",
                 "audio_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/audio/video-generation/r2v_tea_audio1.mp3"
+                    "url": "https://asset.ark-doc-resources.cn/audio/video-generation/r2v_tea_audio1.mp3"
                 },
                 "role": "reference_audio",
             },
@@ -275,10 +282,10 @@ public class ContentGenerationTaskExample {
                 "背景声音统一为女生音色。";
 
         // Example resource URLs
-        final String refImage1 = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_tea_pic1.jpg";
-        final String refImage2 = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_tea_pic2.jpg";
-        final String refVideo = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_tea_video1.mp4";
-        final String refAudio = "https://arkdocs.tos-cn-beijing.volces.com/audio/video-generation/r2v_tea_audio1.mp3";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic1.jpg";
+        final String refImage2 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic2.jpg";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_tea_video1.mp4";
+        final String refAudio = "https://asset.ark-doc-resources.cn/audio/video-generation/r2v_tea_audio1.mp3";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -426,10 +433,10 @@ func main() {
         "背景声音统一为女生音色。"
 
     // Example resource URLs
-    refImage1 := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_tea_pic1.jpg"
-    refImage2 := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_tea_pic2.jpg"
-    refVideo := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_tea_video1.mp4"
-    refAudio := "https://arkdocs.tos-cn-beijing.volces.com/audio/video-generation/r2v_tea_audio1.mp3"
+    refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic1.jpg"
+    refImage2 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic2.jpg"
+    refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_tea_video1.mp4"
+    refAudio := "https://asset.ark-doc-resources.cn/audio/video-generation/r2v_tea_audio1.mp3"
 
     // Output video parameters
     generateAudio := true
@@ -583,14 +590,14 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_edit_pic1.jpg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v_edit_pic1.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_edit_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_edit_video1.mp4"
                 },
                 "role": "reference_video",
             },
@@ -657,8 +664,8 @@ public class ContentGenerationTaskExample {
         final String prompt = "将视频1礼盒中的香水替换成图片1中的面霜，运镜不变";
 
         // Example resource URLs
-        final String refImage1 = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_edit_pic1.jpg";
-        final String refVideo = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_edit_video1.mp4";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v_edit_pic1.jpg";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_edit_video1.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -783,8 +790,8 @@ func main() {
     prompt := "将视频1礼盒中的香水替换成图片1中的面霜，运镜不变"
 
     // Example resource URLs
-    refImage1 := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/r2v_edit_pic1.jpg"
-    refVideo1 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_edit_video1.mp4"
+    refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v_edit_pic1.jpg"
+    refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_edit_video1.mp4"
 
     // Output video parameters
     generateAudio := true
@@ -915,21 +922,21 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
                 },
                 "role": "reference_video",
             },
@@ -996,9 +1003,9 @@ public class ContentGenerationTaskExample {
         final String prompt = "视频1中的拱形窗户打开，进入美术馆室内，接视频2，之后镜头进入画内，接视频3";
 
         // Example resource URLs
-        final String refVideo1 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1.mp4";
-        final String refVideo2 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4";
-        final String refVideo3 = "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1.mp4";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1132,9 +1139,9 @@ func main() {
     prompt := "视频1中的拱形窗户打开，进入美术馆室内，接视频2，之后镜头进入画内，接视频3"
 
     // Example resource URLs
-    refVideo1 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video1.mp4"
-    refVideo2 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video2.mp4"
-    refVideo3 := "https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+    refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1.mp4"
+    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
 
     // Output video parameters
     generateAudio := true
@@ -1242,7 +1249,7 @@ Seedance-2.0 支持输出 4K 视频，并采用 10bit 位深编码，能够完�
 
 |效果预览1 |效果预览2 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance-4k-makeup-music.mov) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance-4k-motorcycle-music.mov) |
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance-4k-makeup-music.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance-4k-motorcycle-music.mov) |
 
 > 注：效果展示视频由 Seedance-2.0 生成的多个分镜拼接而成，非下述示例代码直接生成。
 
@@ -1273,7 +1280,7 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_4k.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_4k.png"
                 },
                 "role": "reference_image",
             },
@@ -1349,7 +1356,7 @@ public class ContentGenerationTaskExample {
                 "全片同一名骑手、同一辆车、同一条赛道，镜头景别和角度区分清楚，不重复，动作连贯,画面有真实越野跟拍抖动感、速度感、扬土感和夕阳逆光竞技氛围。";
 
         // Example resource URLs
-        final String refImage = "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_4k.png";
+        final String refImage = "https://asset.ark-doc-resources.cn/images/video-generation/i2v_4k.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1474,7 +1481,7 @@ func main() {
         "全片同一名骑手、同一辆车、同一条赛道，镜头景别和角度区分清楚，不重复，动作连贯,画面有真实越野跟拍抖动感、速度感、扬土感和夕阳逆光竞技氛围。"
 
     // Example resource URLs
-    refImage := "https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/i2v_4k.png"
+    refImage := "https://asset.ark-doc-resources.cn/images/video-generation/i2v_4k.png"
 
     // Output video parameters
     generateAudio := true
@@ -1848,14 +1855,14 @@ Seedance-2.0 系列模型不支持直接上传含有真人人脸的参考图/视
 * **配置方式**：推荐在本地项目中运行以下命令，通过方舟文档 Skills catalog 安装 `sd2-pe`：
 
   ```bash
-  npx --yes skills@latest add "https://arkdocs.tos-cn-beijing.volces.com/skills/" \
+  npx --yes skills@latest add "https://asset.ark-doc-resources.cn/skills/" \
     --skill sd2-pe \
     --yes
   ```
 
   如需手动安装，可以下载以下 `SKILL.md` 文件。以 OpenClaw 为例，将文件完整内容复制到对话输入框中，并发送“请帮我安装这个技能”，等待工具完成安装。
 
-  [SKILL.md](https://arkdocs.tos-cn-beijing.volces.com/files/video-generation/SKILL.md)
+  [SKILL.md](https://asset.ark-doc-resources.cn/files/video-generation/SKILL.md)
 
 * **使用方式**：在 AI 对话框输入 `/sd2-pe + 你的提示词内容`，开始调试提示词。
 

@@ -1439,9 +1439,9 @@ existing fixed advances for monospaced faces.
   is re-estimated with the rates. Quick projects have no Design Spec, so
   the column stays empty there and the table says so. The checker's overflow
   diagnostic prints that line's average px per character, which is not a
-  reusable rate. A lock role without its own
-  `<role>_family` resolves to `title_family` when the role name contains
-  `title` or `numeral`, otherwise to `body_family`. Add `--outline` to include
+  reusable rate. Without `<role>_family`, lock roles matching `cover` or
+  `chapter` exactly or containing `title` or `numeral` use `title_family`.
+  Others use `body_family`. Both fall back to `font_family`. Add `--outline` to include
   the longest planned line per mapped role from Design Spec §IX; a Content
   value joined by spaced `·`, `•`, `|`, `/` separators or by semicolons counts
   each block as its own line.
@@ -1483,11 +1483,17 @@ Warnings are advisory and require no modification or acknowledgement. Only error
 block the quality gate.
 
 `--receipt json` writes the full fingerprinted report and prints one compact JSON
-object on stdout, with or without `--json`. It includes `stage`, `status`, `ok`,
-`report_path`, `files_checked`, `blocking_count`, `warning_count` (introduced),
-`mechanical_auto_count`, `mechanical_fix_cmd` (null when unavailable)
-and aggregate `carriers` (zero counters omitted from maps). Identical errors in `blocking` share a record with
-`file`, `rule`, `message`, `fix_hint` and `count`. A pass returns an empty list.
+object to stdout regardless of `--json`. It includes `stage`, `status`, `ok`,
+`report_path`, `files_checked`, `blocking_count`, `mechanical_auto_count`,
+`mechanical_fix_cmd` (null if unavailable) and aggregate `carriers` (maps omit
+zero counts). `blocking` lists `file`, `rule`, `message`, `fix_hint` and `count`
+per distinct error (`[]` on success).
+
+`warning_summary` groups introduced warnings by `rule` and `repair_kind`.
+Each group reports `count` (including repeats), `sample` (first message) and
+`files` (unique SVG basenames, `project/filename` under `--all`). Counts sum to
+`warning_count`. Project-level warnings add no files (`files: []` for
+project-only groups).
 
 In `carriers.totals`, read `expressive_preset_shapes` (excluding connectors,
 `rect`, `roundRect`, `ellipse`) alongside `shaped_clips` (visible clipped images,

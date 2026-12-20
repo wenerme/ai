@@ -7,11 +7,11 @@
 <span id="b4dabf9a"></span>
 ## 模型推荐
 
-**[Doubao-Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5)**
-高性能视频生成模型，全模态参考输入
+**[Doubao-Seedance-2.6](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6)**
+用文字、图片、视频或音频做参考，生成或编辑最长 30 秒视频
 
 **模型 ID**
-`doubao-seedance-2-5-260628`
+`doubao-seedance-2-6-261215`
 **输入**
 文本/图片/视频/音频
 **输出**
@@ -22,13 +22,13 @@
 视频延长
 **产物**
 时长 4–30 秒
-分辨率 480P/720P/1080P/4K
+分辨率 720P/1080P/4K
 帧率 24 fps
 **限流**
 最大 RPM 600
 最大并发 10
 **价格**
-480P/720P 70 元/M token
+720P 70 元/M token
 1080P 77 元/M token
 4K 31 元/M token
 
@@ -148,10 +148,10 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 384K |最大并发（每 1M TPM）: 15 | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
-|[deepseek-v4-pro-ga-260813](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-pro-ga) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
-| |工具调用 |最大输出: 384K<br/>最大思维链: 128K | | \
-| |结构化输出 | | |
+| [deepseek-v4-pro-ga-260813](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-pro-ga) | 深度思考 | 上下文窗口: 1024K | 最大 RPM: 500 | \
+|  | 文本生成 | 最大输入: 1024K | 最大 TPM: 1000000 | \
+|  | 工具调用 | 最大输出: 384K |  | \
+|  | 结构化输出 | 最大思维链: 128K |  |
 |[glm-5-4-261123](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-4) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
 | |多模态理解 |最大输出: 128K | | \
@@ -224,10 +224,10 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 384K | | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
-|[deepseek-v4-flash-ga-260731](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-flash-ga) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
-| |工具调用 |最大输出: 384K<br/>最大思维链: 128K | | \
-| |结构化输出 | | |
+| [deepseek-v4-flash-ga-260731](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-flash-ga) | 深度思考 | 上下文窗口: 1024K | 最大 RPM: 500 | \
+|  | 文本生成 | 最大输入: 1024K | 最大 TPM: 1000000 | \
+|  | 工具调用 | 最大输出: 384K |  | \
+|  | 结构化输出 | 最大思维链: 128K |  |
 |[glm-5-3-flash-260828](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-3-flash) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
 | |多模态理解 |最大输出: 128K | | \
@@ -500,7 +500,8 @@ low/medium/high/minimal
 
 |**模型 ID（Model ID）** |**函数调用** |**知识库** |**MCP** |**联网内容插件** |**豆包搜索** |**图像处理** |**豆包助手** |**Apply Patch** |
 |---|---|---|---|---|---|---|---|---|
-|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<br/><span style="display: block; margin-top: 8px; padding-left: 8px; border-left: 3px solid #d0d7de; color: #6a737d;">快速迭代模型</span> |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
+| [doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | \
+| <span style="display: block; margin-top: 8px; padding-left: 8px; border-left: 3px solid #d0d7de; color: #6a737d;">快速迭代模型</span> |  |  |  |  |  |  |  |  |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
 |[doubao-seed-2-1-pro-260915](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
@@ -747,20 +748,35 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 384K | | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
-|[deepseek-v4-pro-ga-260813](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-pro-ga) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
-| |工具调用 |最大输出: 384K<br/>最大思维链: 128K | | \
-| |结构化输出 | | |
-|[deepseek-v4-flash-ga-260731](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-flash-ga) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
-| |工具调用 |最大输出: 384K<br/>最大思维链: 128K | | \
-| |结构化输出 | | |
+| [deepseek-v4-pro-ga-260813](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-pro-ga) | 深度思考 | 上下文窗口: 1024K | 最大 RPM: 500 | \
+|  | 文本生成 | 最大输入: 1024K | 最大 TPM: 1000000 | \
+|  | 工具调用 | 最大输出: 384K |  | \
+|  | 结构化输出 | 最大思维链: 128K |  |
+| [deepseek-v4-flash-ga-260731](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-flash-ga) | 深度思考 | 上下文窗口: 1024K | 最大 RPM: 500 | \
+|  | 文本生成 | 最大输入: 1024K | 最大 TPM: 1000000 | \
+|  | 工具调用 | 最大输出: 384K |  | \
+|  | 结构化输出 | 最大思维链: 128K |  |
 
 <span id="video-generation"></span>
 ## 视频生成能力
 教程: [Doubao-Seedance-2.0 系列教程](https://ark.volcengine.com/docs/seedance-2-0) | API: [Video Generation API](https://ark.volcengine.com/docs/create-video-generation-task-api)
 |**模型 ID（Model ID）** |**模型能力** |**输出视频格式** |  在线推理限流 |
 |---|---|---|---|
+|[doubao-seedance-2-6-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6) |全模态参考生视频 |分辨率： |非 4K 分辨率： | \
+| |   - 参考生视频 |   - 720p（8bit 位深） |最大 RPM: | \
+| |   - 编辑视频 |   - 1080p（10bit 位深） |   - 企业用户: 600 | \
+| |   - 延长视频 |   - 4K（10bit 位深） |   - 个人用户: 180 | \
+| |首尾帧生视频 |帧率：24 fps |最大并发: | \
+| |首帧生视频 |时长：4–30 秒 |   - 企业用户: 10 | \
+| |文生视频 |视频格式：mp4, mov |   - 个人用户: 3 | \
+| | | | | \
+| | | |4K 分辨率： | \
+| | | |最大 RPM | \
+| | | |   - 企业用户：15 | \
+| | | |   - 个人用户：15 | \
+| | | |最大并发 | \
+| | | |   - 企业用户：1 | \
+| | | |   - 个人用户：1 |
 |[doubao-seedance-2-5-260628](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5) |全模态参考生视频 |分辨率: |非 4K 分辨率： | \
 | |   - 参考生视频 |   - 480p（8bit 位深） |最大 RPM: | \
 | | |   - 720p（8bit 位深） | | \

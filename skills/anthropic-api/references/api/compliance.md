@@ -31,7 +31,7 @@ so keep paging until `has_more` is `false`.
 
 #### Query parameters
 
-- `"activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 704 more`
+- `"activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 705 more`
 
   Filter activities by type. See the response `data` schema for the additional fields each type returns. Cannot be combined with `exclude_activity_types[]`.
 
@@ -448,7 +448,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_code_credential_revoked"`
 
-    A Claude Code credential (runner pool key, runner token, or session token) was revoked. The credential itself is never recorded.
+    A Claude Code credential (runner pool key, agent proxy key, runner token, or session token) was revoked. The credential itself is never recorded.
 
   - `"claude_code_review_config_updated"`
 
@@ -481,6 +481,10 @@ so keep paging until `has_more` is `false`.
   - `"claude_code_runner_pool_deleted"`
 
     A self-hosted runner pool was deleted.
+
+  - `"claude_code_runner_pool_proxy_key_minted"`
+
+    An administrator minted an agent proxy key for a self-hosted runner pool: a key a customer-run agent proxy trades for short-lived proxy tokens. It cannot register runners. The key itself is never recorded.
 
   - `"claude_code_runner_pool_secret_minted"`
 
@@ -2921,7 +2925,7 @@ so keep paging until `has_more` is `false`.
 
     format: date-time
 
-- `"exclude_activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 704 more`
+- `"exclude_activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 705 more`
 
   Exclude activities of these types. Cannot be combined with `activity_types[]`.
 
@@ -3338,7 +3342,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_code_credential_revoked"`
 
-    A Claude Code credential (runner pool key, runner token, or session token) was revoked. The credential itself is never recorded.
+    A Claude Code credential (runner pool key, agent proxy key, runner token, or session token) was revoked. The credential itself is never recorded.
 
   - `"claude_code_review_config_updated"`
 
@@ -3371,6 +3375,10 @@ so keep paging until `has_more` is `false`.
   - `"claude_code_runner_pool_deleted"`
 
     A self-hosted runner pool was deleted.
+
+  - `"claude_code_runner_pool_proxy_key_minted"`
+
+    An administrator minted an agent proxy key for a self-hosted runner pool: a key a customer-run agent proxy trades for short-lived proxy tokens. It cannot register runners. The key itself is never recorded.
 
   - `"claude_code_runner_pool_secret_minted"`
 
@@ -5809,7 +5817,7 @@ so keep paging until `has_more` is `false`.
 
 #### Returns
 
-- `data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 704 more`
+- `data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 705 more`
 
   List of activity records. Each element's `type` field identifies which activity it is and which additional fields are present.
 
@@ -31854,7 +31862,7 @@ so keep paging until `has_more` is `false`.
 
   - `ClaudeCodeCredentialRevoked object`
 
-    A Claude Code credential (runner pool key, runner token, or session token) was revoked. The credential itself is never recorded.
+    A Claude Code credential (runner pool key, agent proxy key, runner token, or session token) was revoked. The credential itself is never recorded.
 
     - `type: optional "claude_code_credential_revoked"`
 
@@ -32066,9 +32074,11 @@ so keep paging until `has_more` is `false`.
 
         - `user_agent: optional string or null`
 
-    - `credential_type: "runner_pool_key" or "runner_token" or "session_token" or "unspecified"`
+    - `credential_type: "agent_proxy_key" or "runner_pool_key" or "runner_token" or 2 more`
 
       The kind of credential the revoked target identifies, when known. Subject-targeted revocations cascade to every credential delegated from the target regardless of kind; this field describes the target itself, not the full set of credentials the cascade reached. For a revocation submitted as a pasted credential the kind is best-effort and may be inaccurate; the recorded jti and the revocation itself are unaffected.
+
+      - `"agent_proxy_key"`
 
       - `"runner_pool_key"`
 
@@ -32388,6 +32398,10 @@ so keep paging until `has_more` is `false`.
 
       Per-review spend limit in USD before the change. Absent when no configuration existed before this update or no limit was set.
 
+    - `previous_repo_monthly_limit_usd_cents: optional number or null`
+
+      Default monthly Code Review spend limit before the change, in US cents. It applied to each repository that didn't have its own limit. Absent when a default wasn't set.
+
     - `previous_review_level: optional string or null`
 
       Review level set for the organization's code reviews before the change: "low" (Quick), "medium" (Standard) or "high" (Deep). Absent when no configuration existed before this update or no level was set.
@@ -32399,6 +32413,10 @@ so keep paging until `has_more` is `false`.
     - `previous_verification_enabled: optional boolean or null`
 
       Whether the verification stage of code review was enabled for the organization before the change. Absent when no configuration existed before this update or no preference was set.
+
+    - `repo_monthly_limit_usd_cents: optional number or null`
+
+      Default monthly Code Review spend limit after the change, in US cents. It applies to each repository that doesn't have its own limit. Absent when a default isn't set.
 
     - `review_level: optional string or null`
 
@@ -33386,6 +33404,10 @@ so keep paging until `has_more` is `false`.
 
       format: date-time
 
+    - `monthly_limit_usd_cents: optional number or null`
+
+      This repository's monthly Code Review spend limit after the change, in US cents. Absent when the repository doesn't have its own limit. In that case, the organization's default (repo_monthly_limit_usd_cents on claude_code_review_config_updated) applies if one is set.
+
     - `organization_id: optional string or null`
 
       Organization ID this activity is associated with
@@ -33397,6 +33419,10 @@ so keep paging until `has_more` is `false`.
     - `previous_approvals_enabled: optional boolean or null`
 
       Whether Claude Approvals was turned on before the change. Absent when no value was saved (a repository then followed its GitHub organization's value), or when it was off before and after the change.
+
+    - `previous_monthly_limit_usd_cents: optional number or null`
+
+      Monthly Code Review spend limit, in US cents, set for this repository before the change. Absent when none was set.
 
     - `previous_review_level: optional string or null`
 
@@ -34125,6 +34151,252 @@ so keep paging until `has_more` is `false`.
     - `display_name: optional string or null`
 
       The pool's display name at deletion time.
+
+    - `organization_id: optional string or null`
+
+      Organization ID this activity is associated with
+
+    - `organization_uuid: optional string or null`
+
+      Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+  - `ClaudeCodeRunnerPoolProxyKeyMinted object`
+
+    An administrator minted an agent proxy key for a self-hosted runner pool: a key a customer-run agent proxy trades for short-lived proxy tokens. It cannot register runners. The key itself is never recorded.
+
+    - `type: optional "claude_code_runner_pool_proxy_key_minted"`
+
+      default: claude_code_runner_pool_proxy_key_minted
+
+    - `actor: APIActor or UserActor or UnauthenticatedUserActor or 8 more`
+
+      - `APIActor object`
+
+        - `type: optional "api_actor"`
+
+          default: api_actor
+
+        - `api_key_id: string`
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+      - `UserActor object`
+
+        - `type: optional "user_actor"`
+
+          default: user_actor
+
+        - `email_address: string`
+
+          format: email
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+        - `user_id: string`
+
+      - `UnauthenticatedUserActor object`
+
+        - `type: optional "unauthenticated_user_actor"`
+
+          default: unauthenticated_user_actor
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+        - `unauthenticated_email_address: optional string or null`
+
+          format: email
+
+      - `AnthropicActor object`
+
+        - `type: optional "anthropic_actor"`
+
+          default: anthropic_actor
+
+        - `email_address: optional string or null`
+
+          format: email
+
+      - `SystemActor object`
+
+        Automated background processing performed by Anthropic systems, acting
+        without a user or customer credential.
+
+        - `type: optional "system_actor"`
+
+          default: system_actor
+
+        - `service: optional string or null`
+
+          Name of the automated process that performed the action, when known.
+
+      - `AdminAPIKeyActor object`
+
+        - `type: optional "admin_api_key_actor"`
+
+          default: admin_api_key_actor
+
+        - `admin_api_key_id: string`
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+      - `ServiceAccountActor object`
+
+        - `type: optional "service_account_actor"`
+
+          default: service_account_actor
+
+        - `ip_address: string`
+
+        - `service_account_id: string`
+
+        - `user_agent: string`
+
+      - `ScimDirectorySyncActor object`
+
+        - `type: optional "scim_directory_sync_actor"`
+
+          default: scim_directory_sync_actor
+
+        - `directory_id: string`
+
+        - `workos_event_id: string`
+
+        - `idp_connection_type: optional string or null`
+
+      - `FederatedIdentityActor object`
+
+        A federated external workload authenticated via a verified OIDC token.
+
+        Carries the verified issuer, subject, and audience claims from the
+        presented JWT.
+
+        - `type: optional "federated_identity_actor"`
+
+          default: federated_identity_actor
+
+        - `issuer: string`
+
+        - `subject: string`
+
+        - `audience: optional array of string`
+
+        - `ip_address: optional string or null`
+
+        - `user_agent: optional string or null`
+
+      - `FederatedActor object`
+
+        An external identity asserted by a trusted provider — a cloud-provider
+        gateway or a customer-registered federation issuer — acting without an
+        Anthropic-provisioned account or service account.
+
+        - `type: optional "federated_actor"`
+
+          default: federated_actor
+
+        - `provider: Aws or Azure or Gcp or Oidc`
+
+          - `Aws object`
+
+            Asserting party: the AWS account the organization is bound to.
+
+            - `type: optional "aws"`
+
+              default: aws
+
+            - `account_id: string`
+
+            - `signed_principal: string`
+
+              The AWS-signed ARN of the IAM principal that requested the token.
+
+          - `Azure object`
+
+            Asserting party: the Azure subscription the organization is bound to.
+
+            - `type: optional "azure"`
+
+              default: azure
+
+            - `subscription_id: string`
+
+          - `Gcp object`
+
+            Asserting party: the GCP project the organization is bound to.
+
+            - `type: optional "gcp"`
+
+              default: gcp
+
+            - `project_number: string`
+
+          - `Oidc object`
+
+            Asserting party: a customer-registered OIDC federation issuer.
+
+            - `type: optional "oidc"`
+
+              default: oidc
+
+            - `issuer: optional string or null`
+
+              The federation issuer's URL. Null when the presented credential failed verification.
+
+        - `ip_address: optional string or null`
+
+        - `subject: optional string or null`
+
+          The provider's verified identifier for the caller; its form depends on the provider.
+
+        - `user_agent: optional string or null`
+
+      - `AttestedDeviceActor object`
+
+        An attested mobile device authenticated via Apple App Attest.
+
+        - `type: optional "attested_device_actor"`
+
+          default: attested_device_actor
+
+        - `external_client_id: string`
+
+        - `kid_hash: string`
+
+        - `ip_address: optional string or null`
+
+        - `user_agent: optional string or null`
+
+    - `jti: string`
+
+      The minted key's unique identifier (its JWT `jti` claim), usable to revoke that key later.
+
+    - `runner_pool_id: string`
+
+      The runner pool the key was minted for, e.g. "ccpool_01HX...".
+
+    - `id: optional string`
+
+      Unique identifier for the activity e.g. 'activity_abcd1234'
+
+    - `created_at: optional string`
+
+      When this activity occurred.
+
+      format: date-time
+
+    - `expires_at: optional string or null`
+
+      When the minted key expires.
+
+      format: date-time
 
     - `organization_id: optional string or null`
 
@@ -83670,9 +83942,15 @@ so keep paging until `has_more` is `false`.
 
       default: mcp_directory_server_updated
 
-    - `action: "edited" or "pending_edit_discarded" or "submitted" or "unspecified"`
+    - `action: "credential_cleared" or "credential_rotated" or "credential_set" or 4 more`
 
-      What changed (values may be added over time): `edited` (the listing, or the information kept for its review, was saved; most edits to a published listing then wait for review), `submitted` (a draft listing was sent for review) or `pending_edit_discarded` (an edit that was not yet published was discarded)
+      What changed (values may be added over time): `edited` (the listing, or the information kept for its review, was saved; most edits to a published listing then wait for review), `submitted` (a draft listing was sent for review), `pending_edit_discarded` (an edit that was not yet published was discarded), `credential_set` (a sign-in credential was stored for the listing), `credential_rotated` (a stored credential was replaced) or `credential_cleared` (a stored credential was removed). When it isn't known what was stored before, `credential_set` can also mean a client ID that was already there, `credential_rotated` a credential stored for the first time, and `credential_cleared` a removal of something that wasn't there.
+
+      - `"credential_cleared"`
+
+      - `"credential_rotated"`
+
+      - `"credential_set"`
 
       - `"edited"`
 
@@ -83901,6 +84179,18 @@ so keep paging until `has_more` is `false`.
       When this activity occurred.
 
       format: date-time
+
+    - `credential_types: optional array of "client_id" or "client_secret" or "header" or "unspecified"`
+
+      For a credential action, the kinds of credential that changed. Values, client IDs and header names aren't recorded.
+
+      - `"client_id"`
+
+      - `"client_secret"`
+
+      - `"header"`
+
+      - `"unspecified"`
 
     - `organization_id: optional string or null`
 
@@ -91222,6 +91512,18 @@ so keep paging until `has_more` is `false`.
 
       Unique identifier for the activity e.g. 'activity_abcd1234'
 
+    - `attestations: optional array of object`
+
+      Legal attestations given with this change, such as "safe_for_phi"; empty when the request carried none.
+
+      - `type: string`
+
+        Attestation type, such as "safe_for_phi" (may be used with protected health information).
+
+      - `content_hash: string`
+
+        Digest of the legal text that was accepted, identifying its version, as the actor's client reported it (not verified against a known document).
+
     - `created_at: optional string`
 
       When this activity occurred.
@@ -91709,6 +92011,18 @@ so keep paging until `has_more` is `false`.
     - `id: optional string`
 
       Unique identifier for the activity e.g. 'activity_abcd1234'
+
+    - `attestations: optional array of object`
+
+      Legal attestations given with this change, such as "safe_for_phi"; empty when the request carried none.
+
+      - `type: string`
+
+        Attestation type, such as "safe_for_phi" (may be used with protected health information).
+
+      - `content_hash: string`
+
+        Digest of the legal text that was accepted, identifying its version, as the actor's client reported it (not verified against a known document).
 
     - `created_at: optional string`
 
@@ -185659,7 +185973,7 @@ on for this organization, and is omitted on plans without the Compliance API.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 119 more`
 
       - `"access_transparency_enabled"`
 
@@ -185800,6 +186114,10 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"computer_access_enabled"`
 
       - `"connector_domain_guard_enabled"`
+
+      - `"connector_file_downloads_enabled"`
+
+      - `"connector_file_uploads_enabled"`
 
       - `"connector_requests_enabled"`
 

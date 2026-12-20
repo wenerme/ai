@@ -90,51 +90,48 @@ The Seedance-2.0 series models currently include Dreamina-Seedance-2.0 (hereinaf
 * For a balance of cost and generation speed when top-tier quality is not required, use Seedance-2.0-fast.
 * For the best cost performance, use Seedance-2.0-mini.
 
-| Model Name |  | [Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) | [Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) | [Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
+| **Model Name** |  | [Seedance-2.0](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0) | [Seedance-2.0-fast](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-fast) | [Seedance-2.0-mini](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dreamina-seedance-2-0-mini) |
 | --- | --- | --- | --- | --- |
-| Model ID |  | dreamina-seedance-2-0-260128 | dreamina-seedance-2-0-fast-260128 | dreamina-seedance-2-0-mini-260615 |
-| [Text to video](https://ai.byteplus.com/docs/video-generation-tutorial#4e74bcee) |  | ◉ | ◉ | ◉ |
-| [Image to video (first frame)](https://ai.byteplus.com/docs/video-generation-tutorial#979b2d28) |  | ◉ | ◉ | ◉ |
-| [Image to video (first and last frames)](https://ai.byteplus.com/docs/video-generation-tutorial#0d55ca07) |  | ◉ | ◉ | ◉ |
-| [Omni reference](https://ai.byteplus.com/docs/seedance-2-0#50e1b4ea) [New] | Image reference | ◉ | ◉ | ◉ |
-| ^^ | Video reference | ◉ | ◉ | ◉ |
-| ^^ | Combined reference | ◉ | ◉ | ◉ | \
-|  | * Image + audio |  |  |  | \
-|  | * Image + video |  |  |  | \
-|  | * Video + audio |  |  |  | \
-|  | * Image + video + audio |  |  |  |
-| [Edit video](https://ai.byteplus.com/docs/seedance-2-0#75a28782) [New] |  | ◉ | ◉ | ◉ |
-| [Extend video](https://ai.byteplus.com/docs/seedance-2-0#46d77653) [New] |  | ◉ | ◉ | ◉ |
-| [Generate videos with audio](https://ai.byteplus.com/docs/video-generation-tutorial#979b2d28) |  | ◉ | ◉ | ◉ | \
-| > "generate_audio": "true" |  |  |  |  |
-| [Draft mode](https://ai.byteplus.com/docs/video-generation-tutorial#5acd28c8) |  | ◯ | ◯ | ◯ |
-| [Return the last frame of the generated video](https://ai.byteplus.com/docs/video-generation-tutorial#141cf7fa) |  | ◉ | ◉ | ◉ | \
-| > "return_last_frame": "true" |  |  |  |  |
-| [Output video specifications](https://ai.byteplus.com/docs/video-generation-tutorial#9fe4cce0) | Resolution | * 480p (8-bit color depth) | * 480p (8-bit color depth) | * 480p (8-bit color depth) | \
-|  |  | * 720p (8-bit color depth) | * 720p (8-bit color depth) | * 720p (8-bit color depth) | \
-|  |  | * 1080p (8-bit color depth) |  |  | \
-|  |  | * 4k (10-bit color depth) |  |  | \
-|  | > "resolution": "720p" |  |  |  |
-| ^^ | Aspect ratio | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | \
-|  | > "ratio":"16:9" |  |  |  |
-| ^^ | Duration | 4–15 seconds | 4–15 seconds | 4–15 seconds | \
-|  | > "duration": 5 |  |  |  |
-| ^^ | Video format | mp4 | mp4 | mp4 |
-| [Offline inference](https://ai.byteplus.com/docs/video-generation-tutorial#a0badaae) |  | ◯ | ◯ | ◯ | \
-| > "service_tier": "flex" |  |  |  |  |
-| Online inference rate limits | Max. RPM | **Non-4K**: | * Enterprise users: 600 | * Enterprise users: 600 | \
-|  |  | * Enterprise users: 600 | * Individual users: 180 | * Individual users: 180 | \
-|  |  | * Individual users: 180 |  |  | \
+| **Model ID** |  | dreamina-seedance-2-0-260128 | dreamina-seedance-2-0-fast-260128 | dreamina-seedance-2-0-mini-260615 |
+| **[Text to video](https://ai.byteplus.com/docs/video-generation-tutorial#4e74bcee)** |  | ◉ | ◉ | ◉ |
+| **[Image to video (first frame)](https://ai.byteplus.com/docs/video-generation-tutorial#979b2d28)** |  | ◉ | ◉ | ◉ |
+| **[Image to video (first and last frames)](https://ai.byteplus.com/docs/video-generation-tutorial#0d55ca07)** |  | ◉ | ◉ | ◉ |
+| **[Omni reference](https://ai.byteplus.com/docs/seedance-2-0#50e1b4ea)** [New] | **↳ Image reference** | ◉ | ◉ | ◉ |
+| ^^ | **↳ Video reference** | ◉ | ◉ | ◉ |
+| ^^ | **↳ Audio reference** | ◐ | ◐ | ◐ |
+| ^^ | **↳ Combined reference** | ◉ | ◉ | ◉ |
+| **Maximum number of reference assets** |  | 15 | 15 | 15 | \
+|  |  | 9 images | 9 images | 9 images | \
+|  |  | 3 videos | 3 videos | 3 videos | \
+|  |  | 3 audios | 3 audios | 3 audios |
+| **[Edit video](https://ai.byteplus.com/docs/seedance-2-0#75a28782)** [New] |  | ◉ | ◉ | ◉ |
+| **[Extend video](https://ai.byteplus.com/docs/seedance-2-0#46d77653)** [New] |  | ◉ | ◉ | ◉ |
+| **[Generate videos with audio](https://ai.byteplus.com/docs/video-generation-tutorial#979b2d28)**<blockquote>"generate_audio": "true"</blockquote> |  | ◉ | ◉ | ◉ |
+| **[Draft mode](https://ai.byteplus.com/docs/video-generation-tutorial#5acd28c8)** |  | ◯ | ◯ | ◯ |
+| **[Return the last frame of the generated video](https://ai.byteplus.com/docs/video-generation-tutorial#141cf7fa)**<blockquote>"return_last_frame": "true"</blockquote> |  | ◉ | ◉ | ◉ |
+| **[Output video specifications](https://ai.byteplus.com/docs/video-generation-tutorial#9fe4cce0)** | **↳ Resolution**<blockquote>"resolution": "720p"</blockquote> | 480p (8-bit color depth) | 480p (8-bit color depth) | 480p (8-bit color depth) | \
+|  |  | 720p (8-bit color depth) | 720p (8-bit color depth) | 720p (8-bit color depth) | \
+|  |  | 1080p (8-bit color depth) |  |  | \
+|  |  | 4k (10-bit color depth) |  |  |
+| ^^ | **↳ Aspect ratio**<blockquote>"ratio":"16:9"</blockquote> | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 | 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 |
+| ^^ | **↳ Duration**<blockquote>"duration": 5</blockquote> | 4–15 seconds | 4–15 seconds | 4–15 seconds |
+| ^^ | **↳ Video format** | mp4 | mp4 | mp4 |
+| **[Offline inference](https://ai.byteplus.com/docs/video-generation-tutorial#a0badaae)**<blockquote>"service_tier": "flex"</blockquote> |  | ◯ | ◯ | ◯ |
+| **Online inference rate limits** | Max. RPM | **Non-4K**: | Enterprise users: 600 | Enterprise users: 600 | \
+|  |  | Enterprise users: 600 | Individual users: 180 | Individual users: 180 | \
+|  |  | Individual users: 180 |  |  | \
 |  |  | **4K**: |  |  | \
-|  |  | * Enterprise users: 15 |  |  | \
-|  |  | * Individual users: 15 |  |  |
-| ^^ | Max. concurrency | **Non-4K**: | * Enterprise users: 10 | * Enterprise users: 10 | \
-|  |  | * Enterprise users: 10 | * Individual users: 3 | * Individual users: 3 | \
-|  |  | * Individual users: 3 |  |  | \
+|  |  | Enterprise users: 15 |  |  | \
+|  |  | Individual users: 15 |  |  |
+| ^^ | Max. concurrency | **Non-4K**: | Enterprise users: 10 | Enterprise users: 10 | \
+|  |  | Enterprise users: 10 | Individual users: 3 | Individual users: 3 | \
+|  |  | Individual users: 3 |  |  | \
 |  |  | **4K**: |  |  | \
-|  |  | * Enterprise users: 1 |  |  | \
-|  |  | * Individual users: 1 |  |  |
-| Offline inference rate limits | Max. TPD | ◯ | ◯ | ◯ |
+|  |  | Enterprise users: 1 |  |  | \
+|  |  | Individual users: 1 |  |  |
+| **Offline inference rate limits** | Max. TPD | ◯ | ◯ | ◯ |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 <span id="dcb767c3"></span>
 ## Basic usage
@@ -185,28 +182,28 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_tea_pic1.jpg"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/r2v_tea_pic1.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_tea_pic2.jpg"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/r2v_tea_pic2.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_tea_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.com/videos/video-generation/r2v_tea_video1.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "audio_url",
                 "audio_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/video-generation/r2v_tea_audio1.mp3"
+                    "url": "https://asset.ark-doc-resources.com/audio/video-generation/r2v_tea_audio1.mp3"
                 },
                 "role": "reference_audio",
             },
@@ -279,10 +276,10 @@ public class ContentGenerationTaskExample {
                 "All background voice audio uses a female voice.";
 
         // Example resource URLs
-        final String refImage1 = "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_tea_pic1.jpg";
-        final String refImage2 = "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_tea_pic2.jpg";
-        final String refVideo = "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_tea_video1.mp4";
-        final String refAudio = "https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/video-generation/r2v_tea_audio1.mp3";
+        final String refImage1 = "https://asset.ark-doc-resources.com/images/video-generation/r2v_tea_pic1.jpg";
+        final String refImage2 = "https://asset.ark-doc-resources.com/images/video-generation/r2v_tea_pic2.jpg";
+        final String refVideo = "https://asset.ark-doc-resources.com/videos/video-generation/r2v_tea_video1.mp4";
+        final String refAudio = "https://asset.ark-doc-resources.com/audio/video-generation/r2v_tea_audio1.mp3";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -430,10 +427,10 @@ func main() {
                 "All background voice audio uses a female voice."
 
     // Example resource URLs
-    refImage1 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_tea_pic1.jpg"
-    refImage2 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_tea_pic2.jpg"
-    refVideo := "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_tea_video1.mp4"
-    refAudio := "https://arkdocs-en.tos-ap-southeast-1.volces.com/audio/video-generation/r2v_tea_audio1.mp3"
+    refImage1 := "https://asset.ark-doc-resources.com/images/video-generation/r2v_tea_pic1.jpg"
+    refImage2 := "https://asset.ark-doc-resources.com/images/video-generation/r2v_tea_pic2.jpg"
+    refVideo := "https://asset.ark-doc-resources.com/videos/video-generation/r2v_tea_video1.mp4"
+    refAudio := "https://asset.ark-doc-resources.com/audio/video-generation/r2v_tea_audio1.mp3"
 
     // Output video parameters
     generateAudio := true
@@ -586,14 +583,14 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_edit_pic1.jpg"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/r2v_edit_pic1.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_edit_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.com/videos/video-generation/r2v_edit_video1.mp4"
                 },
                 "role": "reference_video",
             },
@@ -661,8 +658,8 @@ public class ContentGenerationTaskExample {
         final String prompt = "Replace the cat in [Video 1] with the lion from [Image 1]. The lion lies on its side across the girl’s legs, gently interacting with her in a warm and tender way.";
 
         // Example resource URLs
-        final String refImage1 = "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_edit_pic1.jpg";
-        final String refVideo = "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_edit_video1.mp4";
+        final String refImage1 = "https://asset.ark-doc-resources.com/images/video-generation/r2v_edit_pic1.jpg";
+        final String refVideo = "https://asset.ark-doc-resources.com/videos/video-generation/r2v_edit_video1.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -787,8 +784,8 @@ func main() {
     prompt := "Replace the cat in [Video 1] with the lion from [Image 1]. The lion lies on its side across the girl’s legs, gently interacting with her in a warm and tender way."
 
     // Example resource URLs
-    refImage1 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/r2v_edit_pic1.jpg"
-    refVideo1 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_edit_video1.mp4"
+    refImage1 := "https://asset.ark-doc-resources.com/images/video-generation/r2v_edit_pic1.jpg"
+    refVideo1 := "https://asset.ark-doc-resources.com/videos/video-generation/r2v_edit_video1.mp4"
 
     // Output video parameters
     generateAudio := true
@@ -917,21 +914,21 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video1.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video2.mp4"
+                    "url": "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+                    "url": "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video3.mp4"
                 },
                 "role": "reference_video",
             },
@@ -998,9 +995,9 @@ public class ContentGenerationTaskExample {
         final String prompt = "The arched window in [Video 1] opens, and the camera moves into the interior of the art museum, transitioning into [Video 2]. After that, the camera enters the painting itself, transitioning into [Video 3].";
 
         // Example resource URLs
-        final String refVideo1 = "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video1.mp4";
-        final String refVideo2 = "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video2.mp4";
-        final String refVideo3 = "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video3.mp4";
+        final String refVideo1 = "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video1.mp4";
+        final String refVideo2 = "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video2.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video3.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1134,9 +1131,9 @@ func main() {
     prompt := "The arched window in [Video 1] opens, and the camera moves into the interior of the art museum, transitioning into [Video 2]. After that, the camera enters the painting itself, transitioning into [Video 3]."
 
     // Example resource URLs
-    refVideo1 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video1.mp4"
-    refVideo2 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video2.mp4"
-    refVideo3 := "https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/r2v_extend_video3.mp4"
+    refVideo1 := "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video1.mp4"
+    refVideo2 := "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video2.mp4"
+    refVideo3 := "https://asset.ark-doc-resources.com/videos/video-generation/r2v_extend_video3.mp4"
 
     // Output video parameters
     generateAudio := true
@@ -1244,7 +1241,7 @@ Seedance-2.0 supports 4K video output and uses 10-bit encoding, preserving rich 
 
 |Preview 1 |Preview 2 |
 |---|---|
-|[Video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/seedance-4k-makeup-music.mov) |[Video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/video-generation/seedance-4k-motorcycle-music.mov) |
+|[Video](https://asset.ark-doc-resources.com/videos/video-generation/seedance-4k-makeup-music.mov) |[Video](https://asset.ark-doc-resources.com/videos/video-generation/seedance-4k-motorcycle-music.mov) |
 | Note: The preview videos are stitched from multiple shots generated by Seedance-2.0, and are not directly generated by the following sample code. | |
 
 **Tab: Python**
@@ -1274,7 +1271,7 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_4k.png"
+                    "url": "https://asset.ark-doc-resources.com/images/video-generation/i2v_4k.png"
                 },
                 "role": "reference_image",
             },
@@ -1351,7 +1348,7 @@ public class ContentGenerationTaskExample {
                 "and create a realistic off-road tracking-shot feel with camera shake, speed, flying dirt, and a sunset backlit racing atmosphere.";
 
         // Example resource URLs
-        final String refImage = "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_4k.png";
+        final String refImage = "https://asset.ark-doc-resources.com/images/video-generation/i2v_4k.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1477,7 +1474,7 @@ func main() {
         "and create a realistic off-road tracking-shot feel with camera shake, speed, flying dirt, and a sunset backlit racing atmosphere."
 
     // Example resource URLs
-    refImage := "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/video-generation/i2v_4k.png"
+    refImage := "https://asset.ark-doc-resources.com/images/video-generation/i2v_4k.png"
 
     // Output video parameters
     generateAudio := true
@@ -1585,7 +1582,7 @@ The following section describes typical prompt formulas for omni reference, vide
 > * How to install: Run the following command in your local project to install `sd2-pe` from the ModelArk documentation Skills catalog:
 >
 >   ```bash
->   npx --yes skills@latest add "https://arkdocs-en.tos-ap-southeast-1.volces.com/skills/" \
+>   npx --yes skills@latest add "https://asset.ark-doc-resources.com/skills/" \
 >     --skill sd2-pe \
 >     --yes
 >   ```

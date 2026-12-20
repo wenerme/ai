@@ -1380,7 +1380,7 @@ curl https://ark.cn-beijing.volces.com/api/compatible/v1/messages \
             "type": "image",
             "source": {
               "type": "url",
-              "url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/view.jpeg"
+              "url": "https://asset.ark-doc-resources.cn/images/advanced-usage/view.jpeg"
             }
           },
           {

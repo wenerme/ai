@@ -983,7 +983,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 
   |流程图 |说明 |
   | --- | --- |
-  |![](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |在每一轮对话过程中，深度思考模型会输出思维链内容（COT）和最终回答（Answer）。 | \
+  |![](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/deep-thinking-01.svg) |在每一轮对话过程中，深度思考模型会输出思维链内容（COT）和最终回答（Answer）。 | \
   | |在下一轮对话中，之前输出的思维链内容不会被拼接到上下文中。 | \
   | |> 思维链内容展现的是模型处理问题的过程，包括将问题拆分为多个问题进行处理，生成多种回复综合得出更好回答等过程。 |
 
@@ -993,7 +993,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 
   |流程图 |说明 |
   | --- | --- |
-  |![](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
+  |![](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
   | |开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
 
 <span id="bcd721c6"></span>

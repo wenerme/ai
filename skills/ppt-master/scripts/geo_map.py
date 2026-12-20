@@ -6,7 +6,7 @@ Render unlabeled world, city and regional maps with matching coordinates for
 native slide overlays. See scripts/docs/geo-map.md for sources and attribution.
 
 Usage:
-    python3 scripts/geo_map.py project --coords PATH --frame X,Y,W,H [--fit meet|slice] [--points PATH]
+    python3 scripts/geo_map.py project --coords PATH --frame X,Y,W,H [--fit meet|slice] [--points PATH|JSON]
     python3 scripts/geo_map.py [--output PATH] [--svg-out PATH] [--coords-out PATH] [options]
 
 Examples:
@@ -24,6 +24,7 @@ Dependencies:
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import math
 import re
@@ -111,13 +112,45 @@ def _viewport(projection, bounds, size):
     return pixel, latitudes, [pixel(*p) for p in border + border[:1]]
 
 
-def _records(path, option):
-    if path is None:
-        return []
+def _record_source(raw: str | None, option: str) -> Path | str | None:
+    """Resolve paths once so collision checks and record loading agree."""
+    if raw is None:
+        return None
+    if not raw.strip():
+        raise ValueError(f"{option} requires a non-empty file path or inline JSON array")
+    path = Path(raw)
+    if not raw.lstrip().startswith(("[", "{")):
+        return path
     try:
-        rows = json.loads(path.read_text(encoding="utf-8"))
-    except ValueError as exc:
-        raise ValueError(f"{option}: invalid JSON in {path}: {exc}") from exc
+        path.stat()
+    except (FileNotFoundError, NotADirectoryError):
+        return raw
+    except OSError as exc:
+        # Prefer the native Windows code since unrelated failures can map to EINVAL.
+        winerror = getattr(exc, "winerror", None)
+        if winerror in {123, 206} or (
+            winerror is None and exc.errno in {errno.ENAMETOOLONG, errno.EINVAL}
+        ):
+            return raw
+        raise OSError(f"{option}: cannot check input path: {exc}") from exc
+    return path
+
+
+def _records(source: Path | str | None, option: str) -> list[dict]:
+    if source is None:
+        return []
+    if isinstance(source, str):
+        try:
+            rows = json.loads(source)
+        except ValueError as exc:
+            looks_like_path = source.lower().endswith(".json") or "/" in source or "\\" in source
+            hint = "file not found or " if looks_like_path else ""
+            raise ValueError(f"{option}: {hint}invalid inline JSON: {exc}") from exc
+    else:
+        try:
+            rows = json.loads(source.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise ValueError(f"{option}: invalid JSON in {source}: {exc}") from exc
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         raise ValueError(f"{option} must contain a JSON array of objects")
     return rows
@@ -423,7 +456,10 @@ def build_parser() -> argparse.ArgumentParser:
     project_parser.add_argument("--coords", type=Path, required=True, help="Saved --coords-out JSON")
     project_parser.add_argument("--frame", type=_rectangle, required=True, metavar="X,Y,W,H")
     project_parser.add_argument("--fit", choices=("meet", "slice"), default="meet")
-    project_parser.add_argument("--points", type=Path, help="Extra points with unique id, lon and lat")
+    project_parser.add_argument(
+        "--points",
+        help="Extra points JSON file path or inline JSON array with unique id, lon and lat",
+    )
     parser.add_argument("--source", choices=("natural-earth", *_TILED, *_REGIONAL),
                         default="natural-earth", help="Basemap source (default: offline natural-earth).")
     parser.add_argument("--projection", choices=("robinson", "equirectangular", "mercator"),
@@ -454,9 +490,15 @@ def build_parser() -> argparse.ArgumentParser:
                         help="30-degree graticule #RRGGBB or none (default).")
     parser.add_argument("--equator", type=lambda s: _color(s, "none"), default="none",
                         help="Dashed equator #RRGGBB or none (default).")
-    parser.add_argument("--points", type=Path, help="JSON array with id, optional label, and lon/lat or query.")
+    parser.add_argument(
+        "--points",
+        help="JSON file path or inline JSON array with id, optional label, and lon/lat or query.",
+    )
     parser.add_argument("--geocode-region", default="", help="Append a region to short Nominatim queries.")
-    parser.add_argument("--arcs", type=Path, help='JSON array of {"from":"01","to":"02","lift":0.15}.')
+    parser.add_argument(
+        "--arcs",
+        help='JSON file path or inline JSON array of {"from":"01","to":"02","lift":0.15}.',
+    )
     parser.add_argument("--slide-frame", type=_rectangle, metavar="X,Y,W,H",
                         help="On-slide rectangle (default: 0,0,width,height).")
     parser.add_argument("--output", type=Path, help="PNG basemap path.")
@@ -497,6 +539,8 @@ def _validate_bounds(args):
 
 
 def _validate(args: argparse.Namespace) -> list[Path]:
+    args.points = _record_source(args.points, "--points")
+    args.arcs = _record_source(args.arcs, "--arcs")
     if args.source == "natural-earth" and args.projection == "mercator":
         raise ValueError("Natural Earth supports --projection robinson or equirectangular")
     if args.source in _TILED and args.projection != "mercator":
@@ -520,7 +564,10 @@ def _validate(args: argparse.Namespace) -> list[Path]:
         raise ValueError("use --coords-out to save --points, --arcs or --slide-frame coordinates")
     if args.arcs and not args.points:
         raise ValueError("--arcs requires --points for endpoint IDs")
-    reserved = {_LAND.resolve(), *(p.resolve() for p in (args.points, args.arcs, args.geojson) if p)}
+    reserved = {
+        _LAND.resolve(),
+        *(p.resolve() for p in (args.points, args.arcs, args.geojson) if isinstance(p, Path)),
+    }
     for path in outputs:
         resolved = path.resolve()
         if resolved in reserved or path.is_dir():
@@ -572,7 +619,8 @@ def _arc_in_frame(arc, frame):
     return True
 
 
-def _project_frame(args):
+def _project_frame(args: argparse.Namespace) -> dict:
+    args.points = _record_source(args.points, "--points")
     saved = json.loads(args.coords.read_text(encoding="utf-8"))
     if not isinstance(saved, dict):
         raise ValueError("--coords requires a saved coordinate object")

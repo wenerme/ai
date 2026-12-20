@@ -45,6 +45,17 @@ Checked 2026-12-18. HappyWan and Wan 3.0 are separate product lines with distinc
 
 Official sources: [HappyWan API](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference), [Wan 3.0 API](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference), [Model Studio pricing](https://help.aliyun.com/zh/model-studio/model-pricing).
 
+### ComfyUI Partner Nodes
+
+Checked 2026-12-20. The v0.49.3 update lists two hosted video changes. Partner Nodes use a Comfy account and credits, not direct API credentials or locally downloaded weights.
+
+| Comfy model or node | Output and routing notes |
+| --- | --- |
+| ByteDance Seedance 2.6 | Use the Seedance 2.6 templates for text, first/last-frame, or reference input. Generates 4–30 second clips in 720p, 1080p, or native 4K with synchronized audio. Editing preserves the input clip's length and aspect ratio. |
+| HappyWan `happywan-prime` | Select `4K` or `4K HDR` in the HappyWan node. Use SDR for reference video even when selecting HDR output. The standard `happywan` option does not list 4K. |
+
+Official sources: [v0.49.3 changelog](https://docs.comfy.org/changelog), [Seedance 2.6 node guide](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6), [HappyWan node update](https://github.com/Comfy-Org/ComfyUI/pull/18545), [Partner Node requirements](https://docs.comfy.org/tutorials/partner-nodes/overview).
+
 ### Kling 4.5 Preview (Direct Overseas API)
 
 Checked 2026-12-18. The overseas Kling API launched `kling-4.5-preview` in beta on December 15. Text-to-video and image-to-video support 3–45 seconds at 480p or 1080p. Draft mode makes a 480p draft first, then uses its unexpired `draft_id` for a 1080p finish; those steps are billed separately. Use the direct API's model path and pricing, not the Comfy Router model ID or Comfy credits.

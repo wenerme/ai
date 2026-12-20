@@ -13,40 +13,42 @@ Seedream-5.5 provides the following featured capabilities.
 
 | Featured capability | Description | Preview |
 | --- | --- | --- |
-| [Multi-turn editing consistency](#consistent-editing) | * Supports continuous editing of the same subject while preserving subject features, composition, and visual style across multiple turns. | [Video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4) | \
+| [Multi-turn editing consistency](#consistent-editing) | Supports continuous editing of the same subject while preserving subject features, composition, and visual style across multiple turns. | [Video](https://asset.ark-doc-resources.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4) | \
 |  |  |  |
-| [Native RGBA images](#native-rgba) | * Generates native RGBA images with alpha channels from text or images, for stickers, icons, product materials, and other alpha channel scenarios. | [Video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-rgba-demo-en.mp4) | \
+| [Native RGBA images](#native-rgba) | Generates native RGBA images with alpha channels from text or images, for stickers, icons, product materials, and other alpha channel scenarios. | [Video](https://asset.ark-doc-resources.com/videos/image-generation/seedream-5-5-rgba-demo-en.mp4) | \
 |  |  |  |
-| [Fine-grained layer decomposition](#fine-layer-decomposition) and [rich-text OCR](#rich-text-ocr) | * Decomposes one image into one base image and up to 99 independently editable layers, and lets you configure the maximum output image count. | [Video](https://arkdocs-en.tos-ap-southeast-1.volces.com/videos/image-generation/seedream-5-5-ocr-demo-en.mp4) | \
-|  |   * The model returns rich-text OCR information for regular text layers, including text content, position, and approximate styling, enabling design tools or applications to further edit and composite the text layers. |  |
+| [Fine-grained layer decomposition](#fine-layer-decomposition) and [rich-text OCR](#rich-text-ocr) | Decomposes one image into one base image and up to 99 independently editable layers, and lets you configure the maximum output image count. | [Video](https://asset.ark-doc-resources.com/videos/image-generation/seedream-5-5-ocr-demo-en.mp4) | \
+|  |   - The model returns rich-text OCR information for regular text layers, including text content, position, and approximate styling, enabling design tools or applications to further edit and composite the text layers. |  |
 
 <span id="capability-overview"></span>
 ## Capability overview
 
 Seedream-5.5 builds on the image-generation and layer-decomposition capabilities of Seedream-5.0-pro / flash. It improves multi-turn editing consistency, expands RGBA image-generation scenarios and input support, and provides finer layer decomposition and rich-text OCR.
 
-| Model || [Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) | [Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) | [Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
+| **Model** || [Seedream-5.5](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-5) | [Seedream-5.0-pro](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-pro) | [Seedream-5.0-flash](https://ai.byteplus.com/ark/region:ap-southeast-1/model/detail?Id=dola-seedream-5-0-flash) |
 | --- | --- | --- | --- | --- |
-| Model ID || dola-seedream-5-5-261028 | dola-seedream-5-0-pro-260628 | dola-seedream-5-0-flash-260915 |
-| [Text-to-image](https://ai.byteplus.com/docs/image-generation-tutorial#9695d195) || ◉ | ◉ | ◉ |
-| [Single-image-to-image](https://ai.byteplus.com/docs/image-generation-tutorial#8bc49063) || ◉ | ◉ | ◉ |
-| [Multi-reference-to-image](https://ai.byteplus.com/docs/image-generation-tutorial#4a35e28f) || ◉, up to 10 images | ◉, up to 10 images | ◉, up to 10 images |
-| Layer decomposition || 1 base image + up to 99 layers | 1 base image + up to 16 layers | 1 base image + up to 16 layers |
-| [Native RGBA images](#native-rgba) | Text-to-image | ◉ | ◯ | ◯ |
+| **Model ID** || dola-seedream-5-5-261028 | dola-seedream-5-0-pro-260628 | dola-seedream-5-0-flash-260915 |
+| **[Text-to-image](https://ai.byteplus.com/docs/image-generation-tutorial#9695d195)** || ◉ | ◉ | ◉ |
+| **[Single-image-to-image](https://ai.byteplus.com/docs/image-generation-tutorial#8bc49063)** || ◉ | ◉ | ◉ |
+| **[Multi-reference-to-image](https://ai.byteplus.com/docs/image-generation-tutorial#4a35e28f)** || ◉ | ◉ | ◉ |
+| **Layer decomposition** || ◉ | ◉ | ◉ |
+| **[Native RGBA images](#native-rgba)** | **↳ Text-to-image** | ◉ | ◯ | ◯ |
 | ^^ |  |  |  |  | \
-|  | Image-to-image | ◉, up to 10 reference images; no alpha channel required for inputs | ◉, one PNG reference image with an alpha channel | ◉, one PNG reference image with an alpha channel |
-| Maximum output count for layer decomposition || ◉, 2-100 images including the base image and layers | ◯ | ◯ |
-| [Rich-text OCR](#rich-text-ocr) || ◉ | ◯ | ◯ |
-| Model parameters | Resolution<blockquote>Image generation</blockquote> | * Method 1: Resolution preset: `1K`, `1.5K`, `2K` | * Method 1: Resolution preset: `1K`, `1.5K`, `2K` | * Method 1: Resolution preset: `1K`, `1.5K`, `2K` | \
-|  |  | * Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] | * Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] | * Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
+|  | **↳ Image-to-image** | ◉ | ◉ | ◉ |
+| **Maximum output count for layer decomposition** || ◉ | ◯ | ◯ |
+| **[Rich-text OCR](#rich-text-ocr)** || ◉ | ◯ | ◯ |
+| **Model parameters** | **Resolution**<blockquote>Image generation</blockquote> | Method 1: Resolution preset: `1K`, `1.5K`, `2K` | Method 1: Resolution preset: `1K`, `1.5K`, `2K` | Method 1: Resolution preset: `1K`, `1.5K`, `2K` | \
+|  |  | Method 2: Width and height in pixels: [`1280x720`, `2880x2880`] | Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] | Method 2: Width and height in pixels: [`1280x720`, `2048x2048x1.1025`] |
 | ^^ |  |  |  |  | \
-|  | Resolution<blockquote>Layer decomposition</blockquote> | 1K, 1.5K, 2K, auto (default) | 1K, 1.5K, 2K, auto (default) | 1K, 1.5K, 2K, auto (default) |
+|  | **Resolution**<blockquote>Layer decomposition</blockquote> | 1K, 1.5K, 2K, auto (default) | 1K, 1.5K, 2K, auto (default) | 1K, 1.5K, 2K, auto (default) |
 | ^^ |  |  |  |  | \
-|  | Output format | png (default), jpeg | png, jpeg (default) | png, jpeg (default) |
+|  | **Output format** | png (default), jpeg | png, jpeg (default) | png, jpeg (default) |
 | ^^ |  |  |  |  | \
-|  | Background type<blockquote>Image generation</blockquote> | auto (default), transparent, opaque | transparent, opaque (default) | transparent, opaque (default) |
+|  | **Background type**<blockquote>Image generation</blockquote> | auto (default), transparent, opaque | transparent, opaque (default) | transparent, opaque (default) |
 | ^^ |  |  |  |  | \
-|  | Prompt optimization | standard mode (default) | standard mode (default), fast mode | standard mode (default) |
+|  | **Prompt optimization** | standard mode (default) | standard mode (default), fast mode | standard mode (default) |
+
+◯ Not supported / Not applicable　◐ Partially supported　◉ Supported
 
 <span id="basic-usage"></span>
 ## Basic usage
@@ -75,7 +77,7 @@ The following example edits the same portrait continuously. Each turn uses the p
 
 | Original input | Turn 1<blockquote>Add bubble gum</blockquote> | Turn 2<blockquote>Add sunglasses</blockquote> | Turn 3<blockquote>Change the sunglasses</blockquote> | Result |
 | --- | --- | --- | --- | --- |
-| ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png) | ![First turn, add bubble gum](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-round-1-20261103.png) | ![Second turn, add sunglasses](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-round-2-20261103.png) | ![Third turn, change sunglasses](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-round-3-sunglasses-20261103.png) | ![Multi-turn editing result](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-demo2.gif) |
+| ![](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-input.png) | ![First turn, add bubble gum](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-round-1-20261103.png) | ![Second turn, add sunglasses](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-round-2-20261103.png) | ![Third turn, change sunglasses](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-round-3-sunglasses-20261103.png) | ![Multi-turn editing result](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-demo2.gif) |
 
 **Tab: cURL**
 
@@ -86,7 +88,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Have the person blow a round, semi-transparent pink bubblegum bubble. Preserve the identity, facial features, gaze, hairstyle, pearl earrings, clothing, pose, blue background, composition, and visual style of the person.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
     "size": "2K",
     "output_format": "png",
     "background": "opaque",
@@ -111,7 +113,7 @@ client = Ark(
 response = client.images.generate(
     model="dola-seedream-5-5-261028",
     prompt="Have the person blow a round, semi-transparent pink bubblegum bubble. Preserve the identity, facial features, gaze, hairstyle, pearl earrings, clothing, pose, blue background, composition, and visual style of the person.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
     size="2K",
     output_format="png",
     background="opaque",
@@ -147,7 +149,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-5-261028")
                 .prompt("Have the person blow a round, semi-transparent pink bubblegum bubble. Preserve the identity, facial features, gaze, hairstyle, pearl earrings, clothing, pose, blue background, composition, and visual style of the person.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-input.png"))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .background(Background.OPAQUE)
@@ -187,7 +189,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:          "dola-seedream-5-5-261028",
 		Prompt:         model.NewOptString("Have the person blow a round, semi-transparent pink bubblegum bubble. Preserve the identity, facial features, gaze, hairstyle, pearl earrings, clothing, pose, blue background, composition, and visual style of the person."),
-		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png")),
+		Image:          model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-input.png")),
 		Size:           model.NewOptString("2K"),
 		OutputFormat:   model.NewOptOutputFormat(model.OutputFormatPNG),
 		Background:     model.NewOptBackground(model.BackgroundOpaque),
@@ -205,7 +207,7 @@ func main() {
 }
 ```
 
-**Tab: OpenAI**
+**Tab: OpenAI SDK**
 
 ```Python
 import os
@@ -224,7 +226,7 @@ response = client.images.generate(
     background="opaque",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-multi-round-editing-input.png",
         "watermark": True,
     },
 )
@@ -252,7 +254,7 @@ Do not pass `image`. Describe the subject and transparent-background requirement
 
 | Prompt | Output |
 | --- | --- |
-| A transparent acrylic standee with a Christmas theme, a rectangular outline, and a thin white edge on all sides that brings out the transparent material. Use a scrapbook collage style: place a red-and-green two-tone vinyl record with a golden rim at the center, surrounded by a dimensional Christmas wreath of acorn leaves and pine branches. Decorate the wreath with hand-drawn red berries, golden four-pointed stars, reindeer, and snowflake stickers. Overlay a minimalist white music-player UI below, with play/pause controls, a progress bar (01:24 / 04:32), and a volume icon. Use vintage red, forest green, champagne gold, and off-white. Add occasional highlights refracted by the acrylic thickness for a realistic product finish. Set a transparent background. | ![](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-text-to-image-output.png) |
+| A transparent acrylic standee with a Christmas theme, a rectangular outline, and a thin white edge on all sides that brings out the transparent material. Use a scrapbook collage style: place a red-and-green two-tone vinyl record with a golden rim at the center, surrounded by a dimensional Christmas wreath of acorn leaves and pine branches. Decorate the wreath with hand-drawn red berries, golden four-pointed stars, reindeer, and snowflake stickers. Overlay a minimalist white music-player UI below, with play/pause controls, a progress bar (01:24 / 04:32), and a volume icon. Use vintage red, forest green, champagne gold, and off-white. Add occasional highlights refracted by the acrylic thickness for a realistic product finish. Set a transparent background. | ![](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-text-to-image-output.png) |
 
 **Tab: cURL**
 
@@ -378,7 +380,7 @@ func main() {
 }
 ```
 
-**Tab: OpenAI**
+**Tab: OpenAI SDK**
 
 ```Python
 import os
@@ -409,7 +411,7 @@ Pass one reference image or up to 10 reference images with `image`. This example
 
 | Prompt | Input image 1 | Input image 2 | Output |
 | --- | --- | --- | --- |
-| Extract the sticker elements from Image 1 and Image 2 separately, then place all extracted stickers in one transparent-background image. Preserve each sticker's original text, colors, shapes, and details; remove all background content other than the stickers. Arrange the stickers separately without overlap, with sharp and intact edges. | ![First reference image for sticker extraction](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test3.png) | ![Second reference image for sticker extraction](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test4.png) | ![Transparent-background image generated from two reference images](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-transparent-stickers-output-20261103.png) |
+| Extract the sticker elements from Image 1 and Image 2 separately, then place all extracted stickers in one transparent-background image. Preserve each sticker's original text, colors, shapes, and details; remove all background content other than the stickers. Arrange the stickers separately without overlap, with sharp and intact edges. | ![First reference image for sticker extraction](https://asset.ark-doc-resources.com/images/image-generation/ocr-test3.png) | ![Second reference image for sticker extraction](https://asset.ark-doc-resources.com/images/image-generation/ocr-test4.png) | ![Transparent-background image generated from two reference images](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-transparent-stickers-output-20261103.png) |
 
 **Tab: cURL**
 
@@ -421,8 +423,8 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
     "model": "dola-seedream-5-5-261028",
     "prompt": "Extract the sticker elements from Image 1 and Image 2 separately, then place all extracted stickers in one transparent-background image. Preserve the original text, colors, shapes, and details of each sticker; remove all background content other than the stickers. Arrange the stickers separately without overlap, with sharp and intact edges.",
     "image": [
-      "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test3.png",
-      "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test4.png"
+      "https://asset.ark-doc-resources.com/images/image-generation/ocr-test3.png",
+      "https://asset.ark-doc-resources.com/images/image-generation/ocr-test4.png"
     ],
     "size": "2K",
     "output_format": "png",
@@ -449,8 +451,8 @@ response = client.images.generate(
     model="dola-seedream-5-5-261028",
     prompt="Extract the sticker elements from Image 1 and Image 2 separately, then place all extracted stickers in one transparent-background image. Preserve the original text, colors, shapes, and details of each sticker; remove all background content other than the stickers. Arrange the stickers separately without overlap, with sharp and intact edges.",
     image=[
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test3.png",
-        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test4.png",
+        "https://asset.ark-doc-resources.com/images/image-generation/ocr-test3.png",
+        "https://asset.ark-doc-resources.com/images/image-generation/ocr-test4.png",
     ],
     size="2K",
     output_format="png",
@@ -489,8 +491,8 @@ public class ImageGenerationsExample {
                 .model("dola-seedream-5-5-261028")
                 .prompt("Extract the sticker elements from Image 1 and Image 2 separately, then place all extracted stickers in one transparent-background image. Preserve the original text, colors, shapes, and details of each sticker; remove all background content other than the stickers. Arrange the stickers separately without overlap, with sharp and intact edges.")
                 .image(CreateImageGenerationRequestImage.ofList(Arrays.asList(
-                        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test3.png",
-                        "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test4.png")))
+                        "https://asset.ark-doc-resources.com/images/image-generation/ocr-test3.png",
+                        "https://asset.ark-doc-resources.com/images/image-generation/ocr-test4.png")))
                 .size("2K")
                 .outputFormat(OutputFormat.PNG)
                 .background(Background.TRANSPARENT)
@@ -531,8 +533,8 @@ func main() {
 		Model:  "dola-seedream-5-5-261028",
 		Prompt: model.NewOptString("Extract the sticker elements from Image 1 and Image 2 separately, then place all extracted stickers in one transparent-background image. Preserve the original text, colors, shapes, and details of each sticker; remove all background content other than the stickers. Arrange the stickers separately without overlap, with sharp and intact edges."),
 		Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{
-			"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test3.png",
-			"https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test4.png",
+			"https://asset.ark-doc-resources.com/images/image-generation/ocr-test3.png",
+			"https://asset.ark-doc-resources.com/images/image-generation/ocr-test4.png",
 		})),
 		Size:           model.NewOptString("2K"),
 		OutputFormat:   model.NewOptOutputFormat(model.OutputFormatPNG),
@@ -551,7 +553,7 @@ func main() {
 }
 ```
 
-**Tab: OpenAI**
+**Tab: OpenAI SDK**
 
 ```Python
 import os
@@ -571,8 +573,8 @@ response = client.images.generate(
     response_format="url",
     extra_body={
         "image": [
-            "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test3.png",
-            "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-test4.png",
+            "https://asset.ark-doc-resources.com/images/image-generation/ocr-test3.png",
+            "https://asset.ark-doc-resources.com/images/image-generation/ocr-test4.png",
         ],
         "watermark": True,
     },
@@ -591,8 +593,8 @@ The **layer-decomposition workflow, prompting, and layer reconstruction** are th
 | --- | --- |
 | More layers | A request can return up to 100 images: one base image and up to 99 layers. |
 | Maximum output image count | Set `layer_decomposition_options.max_images` to control the total number of base image and layers. | \
-|  | * Range: [2, 100] | \
-|  | * Default: 30, which returns at most one base image and 29 layers. | \
+|  | Range: [2, 100] | \
+|  | Default: 30, which returns at most one base image and 29 layers. | \
 |  | **Decomposition rules**<blockquote>When a prompt does not specify how to decompose the image, the model plans a result based on `max_images` and input-image complexity. Larger `max_images` values generally produce finer decomposition results.</blockquote> |
 
 ### Example output
@@ -603,13 +605,13 @@ This example decomposes every animal in an illustrated scene into an individual 
 
 | Input | Base image | Layer overview |
 | --- | --- | --- |
-| ![Illustrated forest, river, and camping scene with animals](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/animal-test.jpeg) | ![Base image of the animal scene](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-base-20261104.png) | ![32 independent animal layers ordered by z_index](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layers-overview-transparent-20261104.png) |
+| ![Illustrated forest, river, and camping scene with animals](https://asset.ark-doc-resources.com/images/image-generation/animal-test.jpeg) | ![Base image of the animal scene](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-base-20261104.png) | ![32 independent animal layers ordered by z_index](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layers-overview-transparent-20261104.png) |
 
 **View complete outputs**
 
 > **Note: Tip**
 >
-> Download the [full example package (ZIP, approximately 67 MB)](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/image-generation/seedream-5-5-animal-layers-20261104-v3.zip) for the base image, 32 transparent animal layers, and an interactive preview page.
+> Download the [full example package (ZIP, approximately 67 MB)](https://asset.ark-doc-resources.com/files/image-generation/seedream-5-5-animal-layers-20261104-v3.zip) for the base image, 32 transparent animal layers, and an interactive preview page.
 >
 > After extracting the package, open `preview.html` in a browser. Select animal-layer cards to show or hide them and inspect the reconstructed image.
 
@@ -619,11 +621,11 @@ The following table shows selected original transparent PNG layers. The numbers 
 
 | Layer 1: Bald eagle | Layer 7: Giant panda | Layer 11: Zebra |
 | --- | --- | --- |
-| ![Layer 1, bald eagle in flight](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layer-01-20261104.png) | ![Layer 7, giant panda on a branch](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layer-07-20261104.png) | ![Layer 11, zebra on a wooden bridge](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layer-11-20261104.png) |
+| ![Layer 1, bald eagle in flight](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layer-01-20261104.png) | ![Layer 7, giant panda on a branch](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layer-07-20261104.png) | ![Layer 11, zebra on a wooden bridge](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layer-11-20261104.png) |
 
 | Layer 17: Lion | Layer 24: Fox | Layer 32: Frog |
 | --- | --- | --- |
-| ![Layer 17, lion walking in grass](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layer-17-20261104.png) | ![Layer 24, fox by a campfire](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layer-24-20261104.png) | ![Layer 32, frog on a lily pad](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-animal-layer-32-20261104.png) |
+| ![Layer 17, lion walking in grass](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layer-17-20261104.png) | ![Layer 24, fox by a campfire](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layer-24-20261104.png) | ![Layer 32, frog on a lily pad](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-animal-layer-32-20261104.png) |
 
 ### Request example
 
@@ -638,7 +640,7 @@ curl "https://ark.ap-southeast.bytepluses.com/api/v3/images/generations" \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Separate each animal into a complete, independent layer, including animals of the same species. Preserve the appearance, colors, pose, white outline, and original position of each animal. Keep all non-animal elements in the base image and naturally fill the areas left after the animals are removed.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/animal-test.jpeg",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/animal-test.jpeg",
     "layer_decomposition": true,
     "layer_decomposition_options": {
       "max_images": 40,
@@ -667,7 +669,7 @@ client = Ark(
 response = client.images.generate(
     model="dola-seedream-5-5-261028",
     prompt="Separate each animal into a complete, independent layer, including animals of the same species. Preserve the appearance, colors, pose, white outline, and original position of each animal. Keep all non-animal elements in the base image and naturally fill the areas left after the animals are removed.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/animal-test.jpeg",
+    image="https://asset.ark-doc-resources.com/images/image-generation/animal-test.jpeg",
     layer_decomposition=True,
     layer_decomposition_options={
         "max_images": 40,
@@ -707,7 +709,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-5-261028")
                 .prompt("Separate each animal into a complete, independent layer, including animals of the same species. Preserve the appearance, colors, pose, white outline, and original position of each animal. Keep all non-animal elements in the base image and naturally fill the areas left after the animals are removed.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/animal-test.jpeg"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/animal-test.jpeg"))
                 .layerDecomposition(true)
                 .layerDecompositionOptions(LayerDecompositionOptions.builder()
                         .maxImages(40)
@@ -751,7 +753,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "dola-seedream-5-5-261028",
 		Prompt:             model.NewOptString("Separate each animal into a complete, independent layer, including animals of the same species. Preserve the appearance, colors, pose, white outline, and original position of each animal. Keep all non-animal elements in the base image and naturally fill the areas left after the animals are removed."),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/animal-test.jpeg")),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://asset.ark-doc-resources.com/images/image-generation/animal-test.jpeg")),
 		LayerDecomposition: model.NewOptBool(true),
 		LayerDecompositionOptions: model.NewOptLayerDecompositionOptions(model.LayerDecompositionOptions{
 			MaxImages:       model.NewOptInt32(40),
@@ -773,7 +775,7 @@ func main() {
 }
 ```
 
-**Tab: OpenAI**
+**Tab: OpenAI SDK**
 
 ```Python
 import os
@@ -791,7 +793,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/animal-test.jpeg",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/animal-test.jpeg",
         "layer_decomposition": True,
         "layer_decomposition_options": {
             "max_images": 40,
@@ -810,7 +812,7 @@ for item in response.data:
 
 During layer decomposition, Seedream-5.5 can return rich-text OCR results for regular text layers, including text content, position, text-line rotation angles, similar fonts, font sizes for text reconstruction, and additional letter spacing. Design tools and applications can combine these results with the decomposed layers to modify text, localize content, and reuse templates.
 
-![Seedream 5.5 returns a base image, layers, and OCR results for regular text; an application or design tool edits the text and composites the layers](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview-en-v1.svg)
+![Seedream 5.5 returns a base image, layers, and OCR results for regular text; an application or design tool edits the text and composites the layers](https://asset.ark-doc-resources.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview-en-v1.svg)
 
 ### Example output
 
@@ -820,7 +822,15 @@ For example, the `SO MUCH!` text layer (`z_index: 5`) returns the text content, 
 
 | Input image | Text layer | OCR results |
 | --- | --- | --- |
-| ![Input poster with tilted THANK YOU and SO MUCH! text](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png) | ![SO MUCH! text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) | **Text**: <code>SO MUCH!</code><br>**Text-line bounding box (axis-aligned)**: <code>[138, 688, 783, 883]</code><br>**Unrotated text-line bounding box**: <code>[149, 719, 771, 826]</code><br>**Text-line rotation angle**: <code>-6.5°</code> (counterclockwise)<br>**Similar font**: Barlow<br>**Font size for text reconstruction**: <code>142.9 px</code><br>**Additional letter spacing**: <code>0 px</code><br>**Text color**: <code>#1B3B8F</code><br>**Bold / italic**: <code>true / false</code> |
+| ![Input poster with tilted THANK YOU and SO MUCH! text](https://asset.ark-doc-resources.com/images/image-generation/ocr-xuanzhaun2.png) | ![SO MUCH! text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) | **Text**: <code>SO MUCH!</code> | \
+|  |  | **Text-line bounding box (axis-aligned)**: <code>[138, 688, 783, 883]</code> | \
+|  |  | **Unrotated text-line bounding box**: <code>[149, 719, 771, 826]</code> | \
+|  |  | **Text-line rotation angle**: <code>-6.5°</code> (counterclockwise) | \
+|  |  | **Similar font**: Barlow | \
+|  |  | **Font size for text reconstruction**: <code>142.9 px</code> | \
+|  |  | **Additional letter spacing**: <code>0 px</code> | \
+|  |  | **Text color**: <code>#1B3B8F</code> | \
+|  |  | **Bold / italic**: <code>true / false</code> |
 
 **Text-layer response example**
 
@@ -880,27 +890,27 @@ The following example corresponds to the `SO MUCH!` text layer (`z_index: 5`) ab
 The numbers below correspond to `z_index` in this response.
 **Output base image**
 
-![Base image generated by decomposing the poster](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-base-20261202.png)
+![Base image generated by decomposing the poster](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-base-20261202.png)
 
 **Layers with OCR results**
 
 | Layer 2: Date | Layer 4: Title text “THANK YOU” | Layer 5: Title text “SO MUCH!” |
 | --- | --- | --- |
-| ![Date layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-date-20261202.png) | ![THANK YOU title text layer with OCR results](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-thank-you-20261202.png) | ![SO MUCH title text layer with OCR results](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |
+| ![Date layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-date-20261202.png) | ![THANK YOU title text layer with OCR results](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-thank-you-20261202.png) | ![SO MUCH title text layer with OCR results](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |
 
 | Layer 6: Presented by | Layer 7: Presented to | Layer 9: Email |
 | --- | --- | --- |
-| ![Presented-by text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-by-20261202.png) | ![Presented-to text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-to-20261202.png) | ![Email text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-email-20261202.png) |
+| ![Presented-by text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-presented-by-20261202.png) | ![Presented-to text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-presented-to-20261202.png) | ![Email text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-email-20261202.png) |
 
 | Layer 10: Social media | Layer 11: Phone number | Layer 12: Website |
 | --- | --- | --- |
-| ![Social media text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-social-media-20261202.png) | ![Phone number text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-phone-number-20261202.png) | ![Website text layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-website-20261202.png) |
+| ![Social media text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-social-media-20261202.png) | ![Phone number text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-phone-number-20261202.png) | ![Website text layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-website-20261202.png) |
 
 **Layers without OCR results**
 
 | Layer 1: Brand logo | Layer 3: Building | Layer 8: Arrow |
 | --- | --- | --- |
-| ![Brand logo layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-brand-20261202.png) | ![Building layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-big-ben-20261202.png) | ![Arrow layer](https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-ocr-rotated-arrow-20261202.png) |
+| ![Brand logo layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-brand-20261202.png) | ![Building layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-big-ben-20261202.png) | ![Arrow layer](https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-ocr-rotated-arrow-20261202.png) |
 
 <!--
 
@@ -912,7 +922,7 @@ The numbers below correspond to `z_index` in this response.
 
 This example package uses the poster and OCR data in this section. The “SO MUCH!” text layer is selected by default so that you can try text editing, tilted-text reconstruction, and layer compositing.
 
-Download the [complete example package (ZIP, approximately 8.6 MB)](https://arkdocs-en.tos-ap-southeast-1.volces.com/files/image-generation/seedream-5-5-ocr-interactive-example-20261202-v4.zip). The package contains the input poster, base image, 12 layers without watermarks, OCR data, offline fonts, and an interactive page.
+Download the [complete example package (ZIP, approximately 8.6 MB)](https://asset.ark-doc-resources.com/files/image-generation/seedream-5-5-ocr-interactive-example-20261202-v4.zip). The package contains the input poster, base image, 12 layers without watermarks, OCR data, offline fonts, and an interactive page.
 
 - **Open the example**: Extract the package and open `seedream-55-ocr-preview.html` in a browser. Keep the extracted directory structure unchanged.
 - **View parameters**: Select a text layer and text line to view `bounding_box`, `unrotated_bounding_box`, `rotation_angle`, and 10 style attributes. Switch between text boxes to compare their geometry.
@@ -945,7 +955,7 @@ curl https://ark.ap-southeast.bytepluses.com/api/v3/images/generations \
   -d '{
     "model": "dola-seedream-5-5-261028",
     "prompt": "Decompose the elements in the image into independent layers.",
-    "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+    "image": "https://asset.ark-doc-resources.com/images/image-generation/ocr-xuanzhaun2.png",
     "layer_decomposition": true,
     "layer_decomposition_options": {
       "max_images": 15,
@@ -974,7 +984,7 @@ client = Ark(
 response = client.images.generate(
     model="dola-seedream-5-5-261028",
     prompt="Decompose the elements in the image into independent layers.",
-    image="https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+    image="https://asset.ark-doc-resources.com/images/image-generation/ocr-xuanzhaun2.png",
     layer_decomposition=True,
     layer_decomposition_options={
         "max_images": 15,
@@ -1016,7 +1026,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("dola-seedream-5-5-261028")
                 .prompt("Decompose the elements in the image into independent layers.")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.com/images/image-generation/ocr-xuanzhaun2.png"))
                 .layerDecomposition(true)
                 .layerDecompositionOptions(LayerDecompositionOptions.builder()
                         .maxImages(15)
@@ -1066,7 +1076,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "dola-seedream-5-5-261028",
 		Prompt:             model.NewOptString("Decompose the elements in the image into independent layers."),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png")),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://asset.ark-doc-resources.com/images/image-generation/ocr-xuanzhaun2.png")),
 		LayerDecomposition: model.NewOptBool(true),
 		LayerDecompositionOptions: model.NewOptLayerDecompositionOptions(model.LayerDecompositionOptions{
 			MaxImages:       model.NewOptInt32(15),
@@ -1096,7 +1106,7 @@ func main() {
 }
 ```
 
-**Tab: OpenAI**
+**Tab: OpenAI SDK**
 
 ```Python
 import json
@@ -1115,7 +1125,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/ocr-xuanzhaun2.png",
+        "image": "https://asset.ark-doc-resources.com/images/image-generation/ocr-xuanzhaun2.png",
         "layer_decomposition": True,
         "layer_decomposition_options": {
             "max_images": 15,
@@ -1151,7 +1161,7 @@ For complete field definitions, coordinate rules, and response structures, see [
 
 | Response hierarchy | Field | Meaning |
 | --- | --- | --- |
-| ![Rich-text OCR field hierarchy: text lines contain an axis-aligned bounding box, an unrotated bounding box, a rotation angle, and text runs; run styles contain a similar font, font size for text reconstruction, additional letter spacing, text color, and boolean style fields](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-field-hierarchy-v1.svg) | `text_recognition` | Rich-text OCR results for the current text layer. |
+| ![Rich-text OCR field hierarchy: text lines contain an axis-aligned bounding box, an unrotated bounding box, a rotation angle, and text runs; run styles contain a similar font, font size for text reconstruction, additional letter spacing, text color, and boolean style fields](https://asset.ark-doc-resources.com/flowcharts/image-generation/seedream-5-5-ocr-field-hierarchy-v1.svg) | `text_recognition` | Rich-text OCR results for the current text layer. |
 | ^^ | `text_recognition.text` | The complete plain text of the current layer, ordered from top to bottom and left to right, with lines separated by `\n`. |
 | ^^ | `text_recognition.lines[]` | An ordered list of text lines. Each element corresponds to one text line and contains its position and text segments grouped by style. |
 | ^^ | `lines[].bounding_box` | The text-line bounding box (axis-aligned), used to locate the line's coverage in the base image. Contains absolute coordinates `absolute` and normalized coordinates `normalized`. |
@@ -1191,7 +1201,7 @@ In an application or design tool, use the appropriate geometry to reconstruct te
 
 The diagram below uses the actual OCR results for `SO MUCH!`, which is rotated relative to the base image's horizontal axis, to illustrate the differences between the three geometry parameters and how to use them:
 
-![SO MUCH! text-line geometry: bounding_box marks text coverage; the tilted solid box shows the unrotated bounding box after rotation; unrotated_bounding_box provides position and size; rotation_angle is -6.5 degrees counterclockwise about the box center; coordinates are absolute pixel values](https://arkdocs-en.tos-ap-southeast-1.volces.com/flowcharts/image-generation/seedream-5-5-ocr-so-much-geometry-en-v1.svg)
+![SO MUCH! text-line geometry: bounding_box marks text coverage; the tilted solid box shows the unrotated bounding box after rotation; unrotated_bounding_box provides position and size; rotation_angle is -6.5 degrees counterclockwise about the box center; coordinates are absolute pixel values](https://asset.ark-doc-resources.com/flowcharts/image-generation/seedream-5-5-ocr-so-much-geometry-en-v1.svg)
 
 - **Left panel**: The dashed box `[138, 688, 783, 883]` is the text coverage marked by `bounding_box`. The tilted solid box shows the unrotated text-line bounding box after rotation. The two boxes represent different areas.
 - **Middle panel**: The solid box `[149, 719, 771, 826]` is the text line's boundary before rotation, marked by `unrotated_bounding_box`. Use it as a position and size reference when reconstructing the line.
@@ -1329,7 +1339,7 @@ For both scenarios, pass images in either of the following forms:
 
 - **Image URL**: Ensure that the image URL is accessible.
 
-  Example: `https://arkdocs-en.tos-ap-southeast-1.volces.com/images/image-generation/seedream-5-5-transparent-input.png`
+  Example: `https://asset.ark-doc-resources.com/images/image-generation/seedream-5-5-transparent-input.png`
 
 - **Base64 encoding**: Use the format `data:image/<IMAGE_FORMAT>;base64,<BASE64_ENCODING>`. Replace `<IMAGE_FORMAT>` with a lowercase image format, for example `data:image/png;base64,<BASE64_IMAGE>`.
 

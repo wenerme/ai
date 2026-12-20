@@ -12,7 +12,7 @@
 >     * **Draft 视频任务 ID**：2026 年 10 月 28 日 10:00（UTC+8）及之后创建的 Draft 视频任务 ID 有效期为 14 天，此前创建的 Draft 视频任务 ID 有效期仍为 7 天。超出有效期后，无法使用该 Draft 视频生成正式视频。
 >     * **其他视频任务 ID**：有效期均为 7 天。
 > * 视频 URL 有效期为 24 小时，请及时下载或转存。
-> * Seedance-2.5 系列模型生成的产物 URL 下载次数上限为 100 次。
+> * Seedance-2.6 和 Seedance-2.5 系列生成的视频 URL 下载次数上限为 100 次。
 
 ## 鉴权
 
@@ -120,7 +120,7 @@
 
 `items.content.last_frame_url`
 
-视频的尾帧图像 URL。有效期为 24 小时，请及时下载或转存。 Seedance-2.5 系列模型生成的视频 URL 下载次数上限为 100 次。
+视频的尾帧图像 URL。有效期为 24 小时，请及时下载或转存。 Seedance-2.6 和 Seedance-2.5 系列生成的尾帧图像 URL 下载次数上限为 100 次。
 
 说明：[创建视频生成任务](https://ark.volcengine.com/docs/create-video-generation-task-api) 时设置 `"return_last_frame": true` 时，会返回该参数。
 
@@ -128,7 +128,7 @@
 
 `items.content.video_url`
 
-生成视频的 URL。有效期为 24 小时，请及时下载或转存。 Seedance-2.5 系列模型生成的视频 URL 下载次数上限为 100 次。
+生成视频的 URL。有效期为 24 小时，请及时下载或转存。 Seedance-2.6 和 Seedance-2.5 系列生成的视频 URL 下载次数上限为 100 次。
 
 推荐配置火山引擎 TOS 提供的数据订阅功能，将您的模型推理产物自动转存到自己的 TOS 桶中，便于长期备份或二次加工。详细介绍请参见 [TOS 数据订阅](https://docs.volcengine.com/docs/torch-object-storage/data-subscription?lang=zh)。
 
@@ -164,7 +164,7 @@
 
 > **说明**
 >
-> Seedance-2.5 系列模型在特定的任务类型中，需排队等待到任务被消费时，才会返回报错信息。详情参考 [报错机制](https://ark.volcengine.com/docs/seedance-2-5#2.5_error_handling)。
+> Seedance-2.6 和 Seedance-2.5 系列模型在特定的任务类型中，需排队等待到任务被消费时，才会返回报错信息。详情参考 [报错机制](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_error_handling)。
 
 **code** `string` | 错误码
 
@@ -205,6 +205,7 @@
 
 **模型支持**：
 
+* `Seedance-2.6`
 * `Seedance-2.5 系列`
 * `Seedance-2.0 系列`
 
@@ -216,6 +217,7 @@
 
 **模型支持**：
 
+* `Seedance-2.6`
 * `Seedance-2.5 系列`
 
 **priority** `integer` | 执行优先级
@@ -226,6 +228,7 @@
 
 **模型支持**：
 
+* `Seedance-2.6`
 * `Seedance-2.5`
 * `Seedance-2.0 系列`
 
@@ -261,6 +264,7 @@
 
 **模型支持**：
 
+* `Seedance-2.6`
 * `Seedance-2.5 系列`
 * `Seedance-2.0 系列`
 
@@ -292,7 +296,7 @@
 
 > **说明**
 >
-> `Seedance-2.5 系列`和`Seedance-2.0 系列`模型存在最低 token 用量限制，如果实际 token 用量 ＜ 最低 token 用量，本字段会返回最低 token 用量，平台按最低 token 用量计费。
+> Seedance-2.6、Seedance-2.5 系列和 Seedance-2.0 系列在输入包含视频时存在最低 token 用量限制。如果实际 token 用量低于最低 token 用量，本字段返回最低 token 用量，平台按该用量计费。
 
 **total_tokens** `integer` | 总 token 数
 

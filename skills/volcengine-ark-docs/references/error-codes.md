@@ -8,7 +8,7 @@
 ## 推理错误码
 
 | HTTP  | 错误类型  | 错误码  | 错误信息  | 含义  | \
-| 状态码  | Type  | Code  | Message  |   |
+| 状态码  | **Type**  | **Code**  | **Message**  |   |
 | --- | --- | --- | --- | --- |
 | 400  | BadRequest  | MissingParameter  | The request failed because it is missing one or multiple required parameters. Request ID: {id}.  | 请求缺少必要参数，请查阅 API 文档。  |
 | 400  | BadRequest  | InvalidParameter  | One or more parameters specified in the request are not valid. Request ID: {id}.  | 请求包含非法参数，请查阅 API 文档。  |
@@ -154,7 +154,7 @@
 
 客户端建立实时连接、进行交互或等待会话结束时，可能收到以下错误码。
 
-| 阶段 | 错误类型（Type） | 错误码（Code） | 错误信息（Message） | 含义与处理方式 |
+| 阶段 | 错误类型（**Type**） | 错误码（**Code**） | 错误信息（**Message**） | 含义与处理方式 |
 | --- | --- | --- | --- | --- |
 | 客户端建连 | Unauthorized | AuthenticationError | The token in the request is missing or invalid. | 连接凭证缺失或无效。请检查是否传入了创建会话时返回的连接凭证。 |
 | 客户端建连 | Unauthorized | TokenExpired | The token has expired. Please request a new token. | 连接凭证已过期，请重新获取凭证。 |
@@ -177,7 +177,7 @@
 ### HTTP 阶段错误码
 
 |HTTP |错误类型 |错误码 |错误信息 |含义 | \
-|状态码 |Type |Code |Message | |
+|状态码 |**Type** |**Code** |**Message** | |
 |---|---|---|---|---|
 |400 |BadRequest |InvalidParameter |One or more parameters specified in the request are not valid. |请求中存在一个或多个非法参数。请对照 API 文档核对参数名、类型、取值范围及参数间依赖关系后重试。 |
 |400 |BadRequest |MissingParameter |The request failed because it is missing `%s` parameter. |请求缺少必填参数 `%s`。请补齐后重试。 |
@@ -281,7 +281,7 @@ data: {"type": "session.error", "id": "sevt-...", "processed_at": "2026-07-17T15
 * `error.code` 是可选的稳定原因码，用于细分具体原因。客户端不识别该码时，仍应按 `type`、`message` 和 `retry_status` 处理。
 * `error.message` 仅供展示，不作为程序分类依据。
 
-|error.type |含义 |
+|**error.type** |含义 |
 |---|---|
 |model_overloaded_error |模型上游过载。 |
 |model_rate_limited_error |模型触发限流。 |
@@ -303,7 +303,7 @@ data: {"type": "session.error", "id": "sevt-...", "processed_at": "2026-07-17T15
 
 **retry_status.type 取值**：
 
-|retry_status.type |含义与客户端动作 |
+|**retry_status.type** |含义与客户端动作 |
 |---|---|
 |retrying |服务端正在自动重试。客户端应等待，同一错误类型可能以 `retrying` 再次下发；重试预算用尽时会再以 `exhausted` 下发一次。 |
 |exhausted |本轮已终止，排队中的输入被清空，会话回到 idle。客户端可发送新 prompt。 |
@@ -313,7 +313,7 @@ data: {"type": "session.error", "id": "sevt-...", "processed_at": "2026-07-17T15
 
 `error.code` 是可选字段，例如 `content_filter`、`context_window_exceeded`、`request_too_large`、`turn_timeout`、`sandbox_disk_full`。客户端应按字符串精确匹配，不识别时回退到 `error.type` + `retry_status` 处理。常见取值包括：
 
-|分类 |error.code |含义 |
+|分类 |**error.code** |含义 |
 |---|---|---|
 |模型请求 |content_filter |输入或输出命中内容安全策略 |
 |模型请求 |too_many_images |单次请求的图片数量超过上限 |

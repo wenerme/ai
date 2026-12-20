@@ -581,7 +581,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
             "content": [
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/ark_demo_img_1.png"
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/ark_demo_img_1.png"
                 },
                 {
                     "type": "input_text",
@@ -618,7 +618,7 @@ response = client.responses.create(
 
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/ark_demo_img_1.png"
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/ark_demo_img_1.png"
                 },
                 {
                     "type": "input_text",
@@ -663,7 +663,7 @@ func main() {
                 Role: responses.NewOptMessageRole(responses.MessageRoleUser),
                 Content: responses.NewContentItemArrayMessageContent(
                     []responses.ContentItem{
-            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/ark_demo_img_1.png")})},
+            responses.ContentItem{OneOf: responses.NewContentItemImageContentItemSum(responses.ContentItemImage{Type: responses.ContentItemImageTypeInputImage, ImageURL: responses.NewOptString("https://asset.ark-doc-resources.cn/images/advanced-usage/ark_demo_img_1.png")})},
             responses.ContentItem{OneOf: responses.NewContentItemTextContentItemSum(responses.ContentItemText{Type: responses.ContentItemTextTypeInputText, Text: "你看见了什么？"})},
                     },
                 ),
@@ -702,7 +702,7 @@ public class demo {
         ResponsesRequest request = ResponsesRequest.builder()
                 .model("doubao-seed-2-2-turbo-261215")
                 .input(ResponsesInput.ofList(java.util.Arrays.asList(ItemEasyMessage.builder().role(MessageRole.USER).content(
-                                MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/ark_demo_img_1.png").build(), ContentItemText.builder().text("你看见了什么？").build()))
+                                MessageContent.ofList(java.util.Arrays.asList(ContentItemImage.builder().imageUrl("https://asset.ark-doc-resources.cn/images/advanced-usage/ark_demo_img_1.png").build(), ContentItemText.builder().text("你看见了什么？").build()))
                         ).build())))
                 .thinking(Thinking.builder().type(ThinkingMode.ENABLED).build())
                 .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
@@ -738,7 +738,7 @@ response = client.responses.create(
 
                 {
                     "type": "input_image",
-                    "image_url": "https://arkdocs.tos-cn-beijing.volces.com/images/advanced-usage/ark_demo_img_1.png"
+                    "image_url": "https://asset.ark-doc-resources.cn/images/advanced-usage/ark_demo_img_1.png"
                 },
                 {
                     "type": "input_text",
@@ -892,7 +892,7 @@ print(response)
 
   |流程图 |说明 |
   | --- | --- |
-  |![deep-thinking-01.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-01.svg) |在每一轮对话过程中，深度思考模型会输出思维链内容（CoT）和最终回答（Answer）。 | \
+  |![deep-thinking-01.flowchart](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/deep-thinking-01.svg) |在每一轮对话过程中，深度思考模型会输出思维链内容（CoT）和最终回答（Answer）。 | \
   | |在下一轮对话中，之前输出的思维链内容不会被拼接到上下文中。 | \
   | |> 思维链内容展现的是模型处理问题的过程，包括将问题拆分为多个问题进行处理，生成多种回复综合得出更好回答等过程。 |
 
@@ -902,7 +902,7 @@ print(response)
 
   |流程图 |说明 |
   | --- | --- |
-  |![deep-thinking-02.flowchart](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
+  |![deep-thinking-02.flowchart](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
   | |开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
 
 <span id="d3e6f353"></span>

@@ -21,6 +21,7 @@ import shlex
 import shutil
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from contextlib import nullcontext, redirect_stdout
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -135,7 +136,26 @@ def _default_json_report_path(
     return base / report_name
 
 
-def _compact_receipt(report: dict, path: Path, args: argparse.Namespace) -> dict:
+def _receipt_warnings(
+    findings: list[dict], results: list[dict], all_dir: str | None,
+) -> Iterator[tuple[dict, str | None]]:
+    """Keep each file's diagnostics with its path, even when projects share basenames."""
+    for result in results:
+        page = result["file"]
+        if all_dir is not None:
+            project = Path(result["path"]).relative_to(all_dir).parts[0]
+            page = f"{project}/{page}"
+        for item in result["diagnostics"]:
+            if item["severity"] == "warning":
+                yield item, page
+    for item in findings:
+        if item["page"] is None and item["severity"] == "warning":
+            yield item, None
+
+
+def _compact_receipt(
+    report: dict, path: Path, args: argparse.Namespace, results: list[dict],
+) -> dict:
     """Group identical errors and retain only deck-level facts on success."""
     findings = report["diagnostics"]
     groups = Counter(
@@ -150,6 +170,27 @@ def _compact_receipt(report: dict, path: Path, args: argparse.Namespace) -> dict
         fix_cmd = shlex.join([sys.executable, str(script), *sys.argv[1:], *flags])
     categories = report["categories"]
     blocking = categories["blocking"]["count"]
+    warning_buckets: dict[tuple[str, str], dict[str, object]] = {}
+    # Inherited and source-import issues are separate from warning diagnostics.
+    for item, page in _receipt_warnings(findings, results, args.all):
+        key = (item["rule"], item["repair_kind"])
+        bucket = warning_buckets.setdefault(
+            key,
+            {
+                "rule": item["rule"],
+                "repair_kind": item["repair_kind"],
+                "count": 0,
+                "files": [],
+                "sample": item["message"],
+            },
+        )
+        bucket["count"] = int(bucket["count"]) + 1
+        if page and page not in bucket["files"]:
+            bucket["files"].append(page)
+    warning_summary = sorted(
+        warning_buckets.values(),
+        key=lambda entry: (-int(entry["count"]), str(entry["rule"])),
+    )
     carriers = {}
     for key, value in report["carrier_receipt"].items():
         if isinstance(value, dict):
@@ -164,6 +205,7 @@ def _compact_receipt(report: dict, path: Path, args: argparse.Namespace) -> dict
         "files_checked": report["summary"]["total"],
         "blocking_count": blocking,
         "warning_count": categories["introduced"]["count"],
+        "warning_summary": warning_summary,
         "blocking": [
             dict(file=file, rule=rule, message=message, fix_hint=hint, count=count)
             for (file, rule, message, hint), count in groups.items()
@@ -358,7 +400,7 @@ def main() -> None:
         if args.json_output and args.json_output.resolve() != json_output.resolve():
             args.json_output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(json_output, args.json_output)
-        receipt = _compact_receipt(report, json_output, args)
+        receipt = _compact_receipt(report, json_output, args, checker.results)
         print(json.dumps(receipt, ensure_ascii=False, separators=(",", ":")))
         sys.exit(0 if receipt["ok"] else 1)
     sys.exit(1 if checker.summary["errors"] else 0)
