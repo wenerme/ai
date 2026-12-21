@@ -364,9 +364,11 @@ The Decisions API is available in all supported API regions. Regional processing
 
 ### /v1/live/sessions
 
-GPT-Live sessions are eligible for Zero Data Retention. With Zero Data Retention enabled, `store` is treated as `false`, even if a request sets it to `true`.
+For GPT-Live sessions, `store` defaults to `false`. To save a recording, set `store: true` when you create the session.
 
-Session storage is disabled by default. For projects with session storage enabled, `store: true` retains the completed session recording for 30 days so that it can be downloaded or used to start a forked session. Stored sessions and their index expire after 30 days. Recording downloads and forking require a data policy that permits persistence and are not available with Zero Data Retention.
+GPT-Live sessions are eligible for Zero Data Retention (ZDR). If your project uses ZDR, the API overrides `store: true` with `store: false`. You can't download recordings or fork sessions with ZDR.
+
+If your project's data policy permits persistence, you can download a saved recording or use it to start a forked session. Stored sessions and their index expire after 30 days.
 
 Setting `store: false` on a fork prevents storage of the new session; it does not delete the source recording or remove the authorization required to read it. The API does not provide a public stored-session deletion endpoint.
 

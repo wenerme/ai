@@ -180,7 +180,7 @@ npx skills add wenerme/ai --skill <skill-name>
 npx skills add wenerme/ai --skill agent-browser
 ```
 
-Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to "open a website", "fill out a form", "click a button", "take a screenshot", "scrape data from a page", "test this web app", "login to a site", "automate browser actions", or any task requiring programmatic web interaction. Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify), checking Slack unreads, sending Slack messages, searching Slack conversations, running browser automation in Vercel Sandbox microVMs, or using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in browser automation or web tools.
+Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to "open a website", "fill out a form", "click a button", "take a screenshot", "scrape data from a page", "test this web app", "login to a site", "automate browser actions", or any task requiring programmatic web interaction. Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify), running browser automation in Vercel Sandbox microVMs, or using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in browser automation or web tools.
 
 </details>
 <details>
@@ -1759,19 +1759,19 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 158 skills, 62883 files, 680 MiB total
+> 158 skills, 62912 files, 681 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
-| [agent-browser](./skills/agent-browser/SKILL.md) | 1 | 3.2 KiB |
+| [agent-browser](./skills/agent-browser/SKILL.md) | 1 | 3.5 KiB |
 | [ai-sdk](./skills/ai-sdk/SKILL.md) | 1 | 5.7 KiB |
-| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.6 MiB |
+| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.5 MiB |
 | [aliyun-cli-docs](./skills/aliyun-cli-docs/SKILL.md) | 27 | 183 KiB |
 | [alpine-aports-docs](./skills/alpine-aports-docs/SKILL.md) | 7 | 41 KiB |
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
 | [anthropic-agent-sdk](./skills/anthropic-agent-sdk/SKILL.md) | 30 | 614 KiB |
 | [anthropic-api](./skills/anthropic-api/SKILL.md) | 927 | 57 MiB |
-| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 551 | 16 MiB |
+| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 596 | 17 MiB |
 | [anthropic-sdk-csharp](./skills/anthropic-sdk-csharp/SKILL.md) | 159 | 8.8 MiB |
 | [anthropic-sdk-go](./skills/anthropic-sdk-go/SKILL.md) | 159 | 11 MiB |
 | [anthropic-sdk-java](./skills/anthropic-sdk-java/SKILL.md) | 159 | 9.0 MiB |
@@ -1833,7 +1833,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 177 | 2.1 MiB |
 | [gitlab-user-docs](./skills/gitlab-user-docs/SKILL.md) | 942 | 9.6 MiB |
 | [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
-| [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 763 KiB |
+| [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 764 KiB |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | 37 | 1.8 MiB |
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 200 | 5.3 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 654 | 7.3 MiB |
@@ -1851,11 +1851,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 606 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 609 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
-| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1174 | 11 MiB |
+| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1174 | 12 MiB |
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | 185 | 568 KiB |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
@@ -1897,7 +1897,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [tea-cli](./skills/tea-cli/SKILL.md) | 26 | 83 KiB |
 | [tencent-cls](./skills/tencent-cls/SKILL.md) | 4 | 12 KiB |
 | [terraform-docs](./skills/terraform-docs/SKILL.md) | 43 | 170 KiB |
-| [threejs-docs](./skills/threejs-docs/SKILL.md) | 837 | 2.2 MiB |
+| [threejs-docs](./skills/threejs-docs/SKILL.md) | 821 | 2.2 MiB |
 | [threejs-guide](./skills/threejs-guide/SKILL.md) | 11 | 134 KiB |
 | [tmux-session-manager](./skills/tmux-session-manager/SKILL.md) | 1 | 1.7 KiB |
 | [together-ai-docs](./skills/together-ai-docs/SKILL.md) | 9 | 1.2 MiB |

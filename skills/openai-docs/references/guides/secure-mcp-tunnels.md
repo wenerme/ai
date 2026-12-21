@@ -77,7 +77,11 @@ A tunnel can be associated with one or more Platform organizations or ChatGPT wo
 
 For personal accounts, use the personal Platform organization that belongs to that account. For ChatGPT and Codex testing, associate the tunnel with the target ChatGPT workspace and the Platform organization that Codex will use. A tunnel associated only with a personal Platform organization doesn't automatically appear in an Enterprise/Edu workspace.
 
-If the Platform organization and ChatGPT workspace are already linked, you can add the missing organization or workspace in [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels). If your enterprise setup can't be verified automatically, such as when the Platform organization has no corresponding ChatGPT workspace, contact your OpenAI account team to request a reviewed manual association override for the enterprise account mapping that should use the tunnel.
+If the Platform organization and ChatGPT workspace are already linked, you can add the missing organization or workspace in [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels).
+
+If automatic verification fails, select the intended Platform organization and check that your account can manage tunnels there. In each target workspace, check that the same account has permission to manage tunnels or is a workspace owner or admin.
+
+If verification still fails, ask your OpenAI account team to review the association. If you use ChatGPT Business and don't have an account team, request a review from [OpenAI Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support). Include the Platform organization ID, the ChatGPT workspace ID, the exact error, and the request ID if available.
 
 ## Network requirements
 

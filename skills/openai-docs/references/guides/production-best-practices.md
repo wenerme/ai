@@ -28,7 +28,7 @@ Readers:
 
 - Can make API requests.
 - Can view basic organization information.
-- Can create, update, and delete resources (like Assistants) in the organization, unless otherwise noted.
+- Can create, update, and delete resources in the organization, unless otherwise noted.
 
 Owners:
 

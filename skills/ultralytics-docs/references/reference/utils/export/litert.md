@@ -18,6 +18,14 @@ keywords: Ultralytics, LiteRT, model export, PyTorch to LiteRT, TFLite, edge dep
 
 <hr>
 
+## ::: ultralytics.utils.export.litert._litert_depth_forward
+
+<hr>
+
+## ::: ultralytics.utils.export.litert._litert_obb_decode_bboxes
+
+<hr>
+
 ## ::: ultralytics.utils.export.litert.torch2litert
 
 <hr>

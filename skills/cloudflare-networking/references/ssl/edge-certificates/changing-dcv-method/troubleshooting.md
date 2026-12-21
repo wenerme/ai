@@ -153,7 +153,7 @@ Selecting a different CA is only available with [Advanced Certificate Manager](h
 
 ### Rate limiting
 
-As mentioned in [Certificate authorities](https://developers.cloudflare.com/ssl/reference/certificate-authorities/), specific CAs may have their own limitations. If you use Let’s Encrypt and receive the error below, it means you hit the [duplicate certificate limit ↗︎](https://letsencrypt.org/docs/duplicate-certificate-limit/) imposed by Let's Encrypt.
+As mentioned in [Certificate authorities](https://developers.cloudflare.com/ssl/reference/certificate-authorities/), specific CAs may have their own limitations. If you use Let’s Encrypt and receive the error below, it means you hit the [duplicate certificate limit ↗︎](https://letsencrypt.org/docs/rate-limits/#new-certificates-per-exact-set-of-identifiers) imposed by Let's Encrypt.
 
 `The authority has rate limited these domains. Please wait for the rate limit to expire or try another authority.`
 

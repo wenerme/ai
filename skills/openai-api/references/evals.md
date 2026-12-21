@@ -4044,13 +4044,21 @@ The Evals API shut down on November 30, 2026.
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `"none"`
 
@@ -4254,13 +4262,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `temperature: optional number or null`
 
@@ -4416,13 +4432,21 @@ The Evals API shut down on November 30, 2026.
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       - `seed: optional integer (default: 42)`
 
@@ -6423,13 +6447,21 @@ Content type: `application/json`
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `"none"`
 
@@ -6633,13 +6665,21 @@ Content type: `application/json`
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `temperature: optional number or null`
 
@@ -6795,13 +6835,21 @@ Content type: `application/json`
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       - `seed: optional integer (default: 42)`
 
@@ -8695,13 +8743,21 @@ Content type: `application/json`
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `"none"`
 
@@ -8905,13 +8961,21 @@ Content type: `application/json`
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `temperature: optional number or null`
 
@@ -9067,13 +9131,21 @@ Content type: `application/json`
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       - `seed: optional integer (default: 42)`
 
@@ -11145,13 +11217,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `"none"`
 
@@ -11355,13 +11435,21 @@ The Evals API shut down on November 30, 2026.
 
           - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-            Constrains effort on reasoning for reasoning models. Currently supported
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-            Reducing reasoning effort can result in faster responses and fewer tokens
-            used on reasoning in a response. Not all reasoning models support every
-            value. See the
-            [reasoning guide](/api/docs/guides/reasoning)
-            for model-specific support.
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
+
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
+
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `temperature: optional number or null`
 
@@ -11517,13 +11605,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `seed: optional integer (default: 42)`
 
@@ -13554,13 +13650,21 @@ The Evals API shut down on November 30, 2026.
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `"none"`
 
@@ -13764,13 +13868,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `temperature: optional number or null`
 
@@ -13926,13 +14038,21 @@ The Evals API shut down on November 30, 2026.
 
       - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       - `seed: optional integer (default: 42)`
 
@@ -15872,13 +15992,21 @@ The Evals API shut down on November 30, 2026.
 
     - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-      Constrains effort on reasoning for reasoning models. Currently supported
-      values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-      Reducing reasoning effort can result in faster responses and fewer tokens
-      used on reasoning in a response. Not all reasoning models support every
-      value. See the
-      [reasoning guide](/api/docs/guides/reasoning)
-      for model-specific support.
+      Controls how much the model reasons. Lower effort can reduce latency and
+      reasoning token use. Supported values and defaults depend on the model
+      and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+      `xhigh`, and `max`.
+
+      The schema lists `medium` as the default. If you omit this field, the
+      model's default can be `none`. If you need `medium`, set it explicitly
+      when supported. A client that inserts `medium` can enable reasoning and
+      cause the API to reject a custom `temperature` or `top_p`.
+
+      When creating a response, use `reasoning.effort`. In Chat Completions,
+      use `reasoning_effort`. The same model can accept `max` on Responses
+      and reject it on Chat Completions. Chat Completions can reject an
+      explicit `null`. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       - `"none"`
 
@@ -16585,13 +16713,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `"none"`
 
@@ -16795,13 +16931,21 @@ The Evals API shut down on November 30, 2026.
 
           - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-            Constrains effort on reasoning for reasoning models. Currently supported
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-            Reducing reasoning effort can result in faster responses and fewer tokens
-            used on reasoning in a response. Not all reasoning models support every
-            value. See the
-            [reasoning guide](/api/docs/guides/reasoning)
-            for model-specific support.
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
+
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
+
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `temperature: optional number or null`
 
@@ -16957,13 +17101,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `seed: optional integer (default: 42)`
 
@@ -18961,13 +19113,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `"none"`
 
@@ -19171,13 +19331,21 @@ The Evals API shut down on November 30, 2026.
 
           - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-            Constrains effort on reasoning for reasoning models. Currently supported
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-            Reducing reasoning effort can result in faster responses and fewer tokens
-            used on reasoning in a response. Not all reasoning models support every
-            value. See the
-            [reasoning guide](/api/docs/guides/reasoning)
-            for model-specific support.
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
+
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
+
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `temperature: optional number or null`
 
@@ -19333,13 +19501,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `seed: optional integer (default: 42)`
 
@@ -21347,13 +21523,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `"none"`
 
@@ -21557,13 +21741,21 @@ The Evals API shut down on November 30, 2026.
 
           - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-            Constrains effort on reasoning for reasoning models. Currently supported
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-            Reducing reasoning effort can result in faster responses and fewer tokens
-            used on reasoning in a response. Not all reasoning models support every
-            value. See the
-            [reasoning guide](/api/docs/guides/reasoning)
-            for model-specific support.
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
+
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
+
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `temperature: optional number or null`
 
@@ -21719,13 +21911,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `seed: optional integer (default: 42)`
 
@@ -23723,13 +23923,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `"none"`
 
@@ -23933,13 +24141,21 @@ The Evals API shut down on November 30, 2026.
 
           - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-            Constrains effort on reasoning for reasoning models. Currently supported
-            values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-            Reducing reasoning effort can result in faster responses and fewer tokens
-            used on reasoning in a response. Not all reasoning models support every
-            value. See the
-            [reasoning guide](/api/docs/guides/reasoning)
-            for model-specific support.
+            Controls how much the model reasons. Lower effort can reduce latency and
+            reasoning token use. Supported values and defaults depend on the model
+            and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+            `xhigh`, and `max`.
+
+            The schema lists `medium` as the default. If you omit this field, the
+            model's default can be `none`. If you need `medium`, set it explicitly
+            when supported. A client that inserts `medium` can enable reasoning and
+            cause the API to reject a custom `temperature` or `top_p`.
+
+            When creating a response, use `reasoning.effort`. In Chat Completions,
+            use `reasoning_effort`. The same model can accept `max` on Responses
+            and reject it on Chat Completions. Chat Completions can reject an
+            explicit `null`. See the
+            [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
           - `temperature: optional number or null`
 
@@ -24095,13 +24311,21 @@ The Evals API shut down on November 30, 2026.
 
         - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-          Constrains effort on reasoning for reasoning models. Currently supported
-          values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-          Reducing reasoning effort can result in faster responses and fewer tokens
-          used on reasoning in a response. Not all reasoning models support every
-          value. See the
-          [reasoning guide](/api/docs/guides/reasoning)
-          for model-specific support.
+          Controls how much the model reasons. Lower effort can reduce latency and
+          reasoning token use. Supported values and defaults depend on the model
+          and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+          `xhigh`, and `max`.
+
+          The schema lists `medium` as the default. If you omit this field, the
+          model's default can be `none`. If you need `medium`, set it explicitly
+          when supported. A client that inserts `medium` can enable reasoning and
+          cause the API to reject a custom `temperature` or `top_p`.
+
+          When creating a response, use `reasoning.effort`. In Chat Completions,
+          use `reasoning_effort`. The same model can accept `max` on Responses
+          and reject it on Chat Completions. Chat Completions can reject an
+          explicit `null`. See the
+          [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `seed: optional integer (default: 42)`
 

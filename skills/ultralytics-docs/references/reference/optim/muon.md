@@ -19,3 +19,11 @@ keywords: Muon optimizer, MuSGD, Newton-Schulz iteration, orthogonalization, mom
 <hr>
 
 ## ::: ultralytics.optim.muon.muon_update
+
+<hr>
+
+## ::: ultralytics.optim.muon._muon_update
+
+<hr>
+
+## ::: ultralytics.optim.muon._orthogonalize

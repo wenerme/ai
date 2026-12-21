@@ -151,7 +151,7 @@ Below are some standard build commands and directories for popular frameworks an
 | React (Vite) | <code>npm run build</code> | <code>dist</code> |
 | Gatsby | <code>npx gatsby build</code> | <code>public</code> |
 | Next.js (Static HTML Export) | <code>npx next build</code> | <code>out</code> |
-| Nuxt.js | <code>npm run build</code> | <code>dist</code> |
+| Nuxt | <code>npm run build</code> | <code>dist</code> |
 | Qwik | <code>npm run build</code> | <code>dist</code> |
 | Remix | <code>npm run build</code> | <code>build/client</code> |
 | Svelte | <code>npm run build</code> | <code>public</code> |

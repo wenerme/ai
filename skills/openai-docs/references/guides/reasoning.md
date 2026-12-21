@@ -283,7 +283,8 @@ It's important to ensure there's enough space in the context window for reasonin
   "usage": {
     "input_tokens": 75,
     "input_tokens_details": {
-      "cached_tokens": 0
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
     },
     "output_tokens": 1186,
     "output_tokens_details": {
