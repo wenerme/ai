@@ -51,6 +51,7 @@
     "gemini-cli-docs": { "repo": "google-gemini/gemini-cli" },
     "gemini-enterprise-agent-platform-docs": { "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform" },
     "ghostty-docs": { "repo": "ghostty-org/website" },
+    "gitea-cli": { "url": "https://gitea.com/gitea/cli/raw/commit/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878/skills/gt/SKILL.md" },
     "gitea-docs": { "url": "https://gitea.com/gitea/docs" },
     "glab-cli": { "repo": "gitlab-org/cli" },
     "gitlab-admin-docs": { "repo": "gitlab-org/gitlab", "host": "gitlab.com", "path": "doc/administration", "ref": "master" },

@@ -1,12 +1,14 @@
 ---
 name: tea-cli
-description: "tea CLI documentation — Gitea's official command-line tool. Covers login/auth, issues, pull requests (checkout, merge, review), labels, milestones, releases, repositories, branches, organizations, time tracking, actions (secrets, variables, runs), webhooks, notifications, admin commands, and direct API calls. USE THIS SKILL WHEN the user asks about tea CLI, Gitea CLI, tea command, tea login, tea pr, tea issues, or interacting with Gitea from the terminal."
+description: "Use when maintaining an existing installation of Gitea's legacy tea CLI or a script that still runs tea login, tea issues, tea pulls, or tea actions. For the current Gitea CLI or migrating to gt, use the gitea-cli skill."
 version: 0.1.0
 ---
 
 # tea CLI Documentation
 
-Official docs for [tea](https://gitea.com/gitea/tea) — Gitea's command-line productivity helper.
+Compatibility reference for [tea](https://gitea.com/gitea/tea), the archived Gitea client.
+The current official Gitea CLI is [`gt`](https://gitea.com/gitea/cli). Use the `gitea-cli` skill
+for current commands or see the [official migration guide](https://gitea.com/gitea/cli/raw/tag/v2.3.0/docs/migrating-from-tea.md).
 
 CRITICAL: grep `references/` for keywords before answering.
 

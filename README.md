@@ -10,7 +10,7 @@ npx skills add wenerme/ai --skill <skill-name>
 <!--region skills-->
 ## Skills
 
-> 158 skills available
+> 159 skills available
 
 | Skill | Description | Source |
 |-------|-------------|--------|
@@ -78,6 +78,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [gemini-cli-docs](./skills/gemini-cli-docs/SKILL.md) | Use when working with Gemini CLI (Google's AI coding agent): CLI commands, authentication, settings, sandbox mode, model... | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | Use when working with Google Cloud Gemini Enterprise Agent Platform: Agent Studio, Agent Runtime, Managed Agents API,... | [docs.cloud.google.com](https://docs.cloud.google.com/gemini-enterprise-agent-platform) |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | Ghostty terminal emulator documentation — fast, native, cross-platform GPU-accelerated terminal. Covers configuration... | [ghostty-org/website](https://github.com/ghostty-org/website) |
+| [gitea-cli](./skills/gitea-cli/SKILL.md) | Use when working with gt, the official Gitea CLI, for authentication, repositories, issues, pull requests, Gitea Actions... | [gitea.com](https://gitea.com/gitea/cli/raw/commit/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878/skills/gt/SKILL.md) |
 | [gitea-docs](./skills/gitea-docs/SKILL.md) | Gitea documentation — self-hosted Git service (lightweight GitHub/GitLab alternative) written in Go. Covers installation... | [gitea.com](https://gitea.com/gitea/docs) |
 | [gitlab-admin-docs](./skills/gitlab-admin-docs/SKILL.md) | Use when administering GitLab Self-Managed or Dedicated: installation, configuration, Admin area settings, users, auth,... | [gitlab-org/gitlab/doc/administration](https://gitlab.com/gitlab-org/gitlab/-/tree/master/doc/administration) |
 | [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | Use when working with GitLab API docs: REST API endpoints, GraphQL API, authentication, pagination, rate limits, groups,... | [gitlab-org/gitlab/doc/api](https://gitlab.com/gitlab-org/gitlab/-/tree/master/doc/api) |
@@ -145,7 +146,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | Use when building, configuring, upgrading, testing, documenting, or publishing Storybook component workbenches,... | [storybookjs/storybook/docs](https://github.com/storybookjs/storybook/tree/next/docs) |
 | [swift-ms-docs](./skills/swift-ms-docs/SKILL.md) | USE THIS SKILL WHEN working with ms-swift (ModelScope Swift): fine-tuning LLMs/VLMs, LoRA/QLoRA/DoRA training, GRPO... | [modelscope/swift](https://github.com/modelscope/swift) |
 | [tavily-docs](./skills/tavily-docs/SKILL.md) | Use when integrating Tavily Search, Extract, Crawl, Map, or Research, including research task polling and streaming, API... | [docs.tavily.com](https://docs.tavily.com/llms.txt) |
-| [tea-cli](./skills/tea-cli/SKILL.md) | tea CLI documentation — Gitea's official command-line tool. Covers login/auth, issues, pull requests (checkout, merge,... | [gitea.com](https://gitea.com/gitea/tea) |
+| [tea-cli](./skills/tea-cli/SKILL.md) | Use when maintaining an existing installation of Gitea's legacy tea CLI or a script that still runs tea login, tea... | [gitea.com](https://gitea.com/gitea/tea) |
 | [tencent-cls](./skills/tencent-cls/SKILL.md) | Use when querying or analyzing Tencent Cloud CLS (Cloud Log Service) logs: writing CQL search queries, performing SQL... | [cloud.tencent.com](https://cloud.tencent.com/document/product/614) |
 | [terraform-docs](./skills/terraform-docs/SKILL.md) | Use when working with the terraform-docs CLI for generating Terraform module documentation:... | [terraform-docs/terraform-docs/docs](https://github.com/terraform-docs/terraform-docs/tree/master/docs) |
 | [threejs-docs](./skills/threejs-docs/SKILL.md) | Three.js API reference documentation — 769 class/module docs covering Scene, Camera (Perspective/Orthographic/Array),... | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
@@ -811,6 +812,16 @@ npx skills add wenerme/ai --skill ghostty-docs
 ```
 
 Ghostty terminal emulator documentation — fast, native, cross-platform GPU-accelerated terminal. Covers configuration reference, keybindings, shell integration, themes, AppleScript automation, installation (binary/package/build from source), release notes, Linux/systemd setup, troubleshooting (GTK OpenGL, macOS login shells, terminfo, tiling WMs), and VT100/xterm virtual terminal reference (CSI, ESC, OSC, DCS, mode sequences). USE THIS SKILL WHEN the user asks about Ghostty config, keybindings, themes, terminal escape sequences, or installation.
+
+</details>
+<details>
+<summary><code>gitea-cli</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill gitea-cli
+```
+
+Use when working with gt, the official Gitea CLI, for authentication, repositories, issues, pull requests, Gitea Actions checks and logs, releases, wiki, JSON output, or API calls, or when migrating from tea to gt.
 
 </details>
 <details>
@@ -1493,7 +1504,7 @@ Use when integrating Tavily Search, Extract, Crawl, Map, or Research, including 
 npx skills add wenerme/ai --skill tea-cli
 ```
 
-tea CLI documentation — Gitea's official command-line tool. Covers login/auth, issues, pull requests (checkout, merge, review), labels, milestones, releases, repositories, branches, organizations, time tracking, actions (secrets, variables, runs), webhooks, notifications, admin commands, and direct API calls. USE THIS SKILL WHEN the user asks about tea CLI, Gitea CLI, tea command, tea login, tea pr, tea issues, or interacting with Gitea from the terminal.
+Use when maintaining an existing installation of Gitea's legacy tea CLI or a script that still runs tea login, tea issues, tea pulls, or tea actions. For the current Gitea CLI or migrating to gt, use the gitea-cli skill.
 
 </details>
 <details>
@@ -1759,7 +1770,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 158 skills, 62912 files, 681 MiB total
+> 159 skills, 62921 files, 681 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1827,6 +1838,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [gemini-cli-docs](./skills/gemini-cli-docs/SKILL.md) | 91 | 834 KiB |
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 428 | 5.9 MiB |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | 104 | 637 KiB |
+| [gitea-cli](./skills/gitea-cli/SKILL.md) | 9 | 42 KiB |
 | [gitea-docs](./skills/gitea-docs/SKILL.md) | 105 | 736 KiB |
 | [gitlab-admin-docs](./skills/gitlab-admin-docs/SKILL.md) | 377 | 5.1 MiB |
 | [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | 262 | 16 MiB |
