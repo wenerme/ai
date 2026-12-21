@@ -25,11 +25,11 @@ Note
 
 Workers VPC is currently in beta. Features and APIs may change before general availability. While in beta, Workers VPC is available for free to all Workers plans.
 
+## Required roles
+
+Use **Connectivity Directory Admin** on the Worker's account for all VPC Network bindings. This includes `cf1:network`, `cf1:vnet:<UUID>`, and direct Cloudflare Tunnel bindings. If you use an API token, include **Connectivity Directory Admin** in the token's account permissions. For details, refer to [Workers VPC required roles](https://developers.cloudflare.com/workers-vpc/api/#required-roles).
+
 ## Bind to a Cloudflare Tunnel
-
-Note
-
-Binding directly to a Cloudflare Tunnel through a VPC Network binding requires the **Connectivity Directory Admin** role.
 
 Reference a specific Cloudflare Tunnel directly by its UUID:
 
@@ -48,7 +48,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-21",
   	env: {
   		MY_VPC: bindings.vpcNetwork({
   			tunnelId: "550e8400-e29b-41d4-a716-446655440000",
@@ -125,7 +125,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-21",
   	env: {
   		MY_VPC: bindings.vpcNetwork({
   			networkId: "cf1:network",
@@ -178,7 +178,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-21",
   	env: {
   		EGRESS: bindings.vpcNetwork({
   			networkId: "cf1:network",
@@ -268,7 +268,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-21",
   	env: {
   		PRODUCTION: bindings.vpcNetwork({
   			networkId: "cf1:vnet:<PRODUCTION_VNET_UUID>",
@@ -480,5 +480,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#page","headline":"VPC Networks","description":"Bind Workers to an entire Cloudflare Tunnel or Cloudflare Mesh without pre-registering hosts.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/og.png?v=5276f4b158e0621f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#page","headline":"VPC Networks","description":"Bind Workers to an entire Cloudflare Tunnel or Cloudflare Mesh without pre-registering hosts.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/og.png?v=5276f4b158e0621f","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

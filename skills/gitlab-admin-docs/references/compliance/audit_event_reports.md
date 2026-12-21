@@ -13,8 +13,8 @@ features.
 You can view audit events from user actions across an entire GitLab instance.
 To view instance audit events:
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Monitoring** > **Audit events**.
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
 1. Filter by the following:
    - User the action was performed on
    - Group the action was performed on
@@ -31,10 +31,10 @@ Instance audit events can also be accessed using the [instance audit events API]
 You can export the current view (including filters) of your instance audit events as a
 CSV (comma-separated values) file. To export the instance audit events to CSV:
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Monitoring** > **Audit events**.
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
 1. Select the available search filters.
-1. Select **Export as CSV**.
+1. Select .
 
 A download confirmation dialog then appears for you to download the CSV file. The exported CSV is limited
 to a maximum of 100000 events. The remaining records are truncated when this limit is reached.

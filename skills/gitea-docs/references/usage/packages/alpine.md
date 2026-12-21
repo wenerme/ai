@@ -4,49 +4,41 @@ date: "2023-03-25T00:00:00+00:00"
 
 # Alpine Package Registry
 
-Publish [Alpine](https://pkgs.alpinelinux.org/) packages for your user or organization.
+## Configure the registry
 
-## Requirements
+1. Add the registry URL to `/etc/apk/repositories`.
 
-To work with the Alpine registry, you need to use a HTTP client like `curl` to upload and a package manager like `apk` to consume packages.
+   ```
+   https://gitea.example.com/api/packages/{owner}/alpine/<branch>/<repository>
+   ```
 
-The following examples use `apk`.
+   For private registries, include your password or a [personal access token](development/api-usage.md#authentication).
 
-## Configuring the package registry
+   ```
+   https://{username}:{your_password_or_token}@gitea.example.com/api/packages/{owner}/alpine/<branch>/<repository>
+   ```
 
-To register the Alpine registry add the url to the list of known apk sources (`/etc/apk/repositories`):
+2. Run this in `/etc/apk/keys/` to download the RSA public key.
 
-```
-https://gitea.example.com/api/packages/{owner}/alpine/<branch>/<repository>
-```
+   ```shell
+   curl -JO https://gitea.example.com/api/packages/{owner}/alpine/key
+   ```
+
+3. Update the package index.
+
+   ```shell
+   apk update
+   ```
 
 | Placeholder  | Description |
 | ------------ | ----------- |
-| `owner`      | The owner of the packages. |
-| `branch`     | The branch to use. |
-| `repository` | The repository to use. |
-
-If the registry is private, provide credentials in the url. You can use a password or a [personal access token](development/api-usage.md#authentication):
-
-```
-https://{username}:{your_password_or_token}@gitea.example.com/api/packages/{owner}/alpine/<branch>/<repository>
-```
-
-The Alpine registry files are signed with a RSA key which must be known to apk. Download the public key and store it in `/etc/apk/keys/`:
-
-```shell
-curl -JO https://gitea.example.com/api/packages/{owner}/alpine/key
-```
-
-Afterwards update the local package index:
-
-```shell
-apk update
-```
+| `owner`      | User or organization |
+| `branch`     | Alpine branch |
+| `repository` | Alpine repository |
 
 ## Publish a package
 
-To publish an Alpine package (`*.apk`), perform a HTTP `PUT` operation with the package content in the request body.
+Upload the `.apk` file in the request body.
 
 ```
 PUT https://gitea.example.com/api/packages/{owner}/alpine/{branch}/{repository}
@@ -54,11 +46,11 @@ PUT https://gitea.example.com/api/packages/{owner}/alpine/{branch}/{repository}
 
 | Parameter    | Description |
 | ------------ | ----------- |
-| `owner`      | The owner of the package. |
-| `branch`     | The branch may match the release version of the OS, ex: `v3.17`. |
-| `repository` | The repository can be used [to group packages](https://wiki.alpinelinux.org/wiki/Repositories) or just `main` or similar. |
+| `owner`      | Package owner |
+| `branch`     | Alpine branch, such as `v3.17` |
+| `repository` | [Package group](https://wiki.alpinelinux.org/wiki/Repositories), such as `main` |
 
-Example request using HTTP Basic authentication:
+For 2FA or OAuth, use a [personal access token](development/api-usage.md#authentication).
 
 ```shell
 curl --user your_username:your_password_or_token \
@@ -66,21 +58,15 @@ curl --user your_username:your_password_or_token \
      https://gitea.example.com/api/packages/testuser/alpine/v3.17/main
 ```
 
-If you are using 2FA or OAuth use a [personal access token](development/api-usage.md#authentication) instead of the password.
-
-You cannot publish a file with the same name twice to a package. You must delete the existing package file first.
-
-The server responds with the following HTTP Status codes.
-
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `201 Created`     | The package has been published. |
-| `400 Bad Request` | The package name, version, branch, repository or architecture are invalid. |
-| `409 Conflict`    | A package file with the same combination of parameters exist already in the package. |
+| `201 Created`     | Package published |
+| `400 Bad Request` | Invalid name, version, branch, repository or architecture |
+| `409 Conflict`    | Delete the file before replacing it |
 
 ## Delete a package
 
-To delete an Alpine package perform a HTTP `DELETE` operation. This will delete the package version too if there is no file left.
+Deleting the last file deletes the version.
 
 ```
 DELETE https://gitea.example.com/api/packages/{owner}/alpine/{branch}/{repository}/{architecture}/{filename}
@@ -88,33 +74,30 @@ DELETE https://gitea.example.com/api/packages/{owner}/alpine/{branch}/{repositor
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `owner`        | The owner of the package. |
-| `branch`       | The branch to use. |
-| `repository`   | The repository to use. |
-| `architecture` | The package architecture. |
-| `filename`     | The file to delete. |
-
-Example request using HTTP Basic authentication:
+| `owner`        | Package owner |
+| `branch`       | Alpine branch |
+| `repository`   | Alpine repository |
+| `architecture` | Package architecture |
+| `filename`     | `{package_name}-{package_version}.apk` |
 
 ```shell
 curl --user your_username:your_token_or_password -X DELETE \
-     https://gitea.example.com/api/packages/testuser/alpine/v3.17/main/test-package-1.0.0.apk
+     https://gitea.example.com/api/packages/testuser/alpine/v3.17/main/x86_64/test-package-1.0.0-r0.apk
 ```
-
-The server responds with the following HTTP Status codes.
 
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `204 No Content`  | Success |
-| `404 Not Found`   | The package or file was not found. |
+| `204 No Content`  | File deleted |
+| `404 Not Found`   | Package or file not found |
 
 ## Install a package
 
-To install a package from the Alpine registry, execute the following commands:
+```shell
+apk add {package_name}
+```
+
+**Specific version**
 
 ```shell
-# use latest version
-apk add {package_name}
-# use specific version
 apk add {package_name}={package_version}
 ```

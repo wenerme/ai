@@ -24,7 +24,6 @@ As an alternative workflow, you can create a locally-managed tunnel by running `
 - [Create a locally-managed tunnel](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/create-local-tunnel/)
 - [Configuration file](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/configuration-file/)
 - [Run as a service](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/as-a-service/)
-- [Useful commands](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/tunnel-useful-commands/)
 - [Tunnel permissions](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/tunnel-permissions/)
 - [Useful terms](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/local-tunnel-terms/)
 

@@ -213,6 +213,7 @@ def _compact_receipt(
         "mechanical_auto_count": mechanical,
         "mechanical_fix_cmd": fix_cmd,
         "carriers": carriers,
+        "typography": report["typography"],
     }
 
 
@@ -233,13 +234,17 @@ def print_usage() -> None:
     print("  python3 scripts/svg_quality_checker.py templates/decks/中国电信/templates --template-mode")
     print("\nOptions:")
     print("  --format <ppt169|ppt43|...>   Expected canvas format")
+    print("  --no-animations                Check only slide advance timings in animations.json")
+    print("  --animation-config <path>      Check the selected project animation sidecar")
     print("  --stage <early|first-page|page|final>")
     print("                                  early checks every authored SVG so far, each")
     print("                                  under the partial structure rules (the mid-roster")
     print("                                  gate); first-page checks only the first authored")
     print("                                  SVG; page checks only --page with the same partial")
     print("                                  structure rules; final (default) requires the")
-    print("                                  complete declared page roster.")
+    print("                                  complete page roster. With no outline, check")
+    print("                                  unique page numbers early and continuous")
+    print("                                  numbering within Page Count at the final gate.")
     print("  --page <basename|path>         Required with --stage page; must resolve under")
     print("                                  the target project's svg_output/ directory.")
     print("  --json                         Write the JSON report and keep the default text summary")
@@ -250,9 +255,9 @@ def print_usage() -> None:
     print("  --json-output <path>           Override the report path (extra copy with --receipt json)")
     print("  --export                       Write a plain-text quality report")
     print("  --output <path>                Override the plain-text report path")
-    print("  --quick-generate               Validate lockless Quick SVGs; infer flat or")
-    print("                                 structured output from the complete roster;")
-    print("                                  ignore design_spec.md and spec_lock.md.")
+    print("  --quick-generate               Validate Quick Mode SVGs. Ignore design_spec.md")
+    print("                                  and spec_lock.md. Infer flat or structured output")
+    print("                                  from the complete roster.")
     print("  --roundtrip                    Validate edited-text capacity on the resolved")
     print("                                  authoring-svg-flat/ output roster; uses")
     print("                                  page_plan.json when present and skips")
@@ -281,6 +286,9 @@ def _options() -> argparse.Namespace:
     parser.add_argument("--stage", choices=("early", "first-page", "page", "final"))
     parser.add_argument("--page")
     parser.add_argument("--format")
+    motion = parser.add_mutually_exclusive_group()
+    motion.add_argument("--no-animations", action="store_true")
+    motion.add_argument("--animation-config")
     parser.add_argument("--receipt", choices=("text", "json"), default="text")
     parser.add_argument("--json-output", type=Path)
     parser.add_argument("--output", type=Path, default=Path("svg_quality_report.txt"))
@@ -355,6 +363,8 @@ def main() -> None:
         template_mode=template_mode,
         quick_generate=quick_generate,
         canonical_authoring=canonical_authoring,
+        no_animations=args.no_animations,
+        animation_config=args.animation_config,
     )
 
     target = args.target if args.all is None else "--all"
@@ -419,6 +429,7 @@ def _check(
         projects = find_all_projects(base_dir)
 
         for project in projects:
+            checker.typography_prefix = f"{project.name}/"
             print(f"\n{'=' * 80}")
             print(f"Checking project: {project.name}")
             print("=" * 80)

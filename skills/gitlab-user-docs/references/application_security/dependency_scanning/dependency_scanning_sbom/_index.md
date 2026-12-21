@@ -2121,7 +2121,7 @@ When using the dependency scanning CI/CD component, the analyzer can be customiz
 ### Bringing your own SBOM
 
 > [!warning]
-> Third-party SBOM support is technically possible but highly subject to change as we complete official support with this [epic](https://www.gitlab.com/groups/gitlab-org/-/epics/14760).
+> Third-party SBOM support is technically possible but highly subject to change as we complete official support with this [epic](https://gitlab.com/groups/gitlab-org/-/work_items/14760).
 
 Use your own CycloneDX SBOM document generated with a third-party CycloneDX SBOM generator or a custom tool as [a CI/CD artifact report](../../../../ci/yaml/artifacts_reports.md#artifactsreportscyclonedx) in a custom CI job.
 

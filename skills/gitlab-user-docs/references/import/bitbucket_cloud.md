@@ -5,7 +5,7 @@ Migrate from Bitbucket Cloud to GitLab.
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
-- An **Imported** badge on some imported items [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461210) in GitLab 17.2.
+- An  badge on some imported items [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461210) in GitLab 17.2.
 - Wiki import [deprecated](https://gitlab.com/gitlab-org/gitlab/-/work_items/601061) in GitLab 19.1 and [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/601065) in GitLab 19.6.
 - Issue import deprecated in GitLab 19.1 and [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/601064) in GitLab 19.6.
 
@@ -42,7 +42,7 @@ When Bitbucket Cloud items are imported:
 - Links in pull request comments to other pull requests and to files in the repository are converted to GitLab links.
   Links to Bitbucket issues are left unchanged.
 - Repository public access is retained. If a repository is private in Bitbucket Cloud, it's created as private in GitLab.
-- Imported merge requests and comments have an **Imported** badge in GitLab.
+- Imported merge requests and comments have an  badge in GitLab.
 
 When importing pull requests and comments, the Bitbucket Cloud importer:
 
@@ -84,27 +84,28 @@ To use the import API to import a Bitbucket Cloud repository, you must create a 
 To generate a Bitbucket Cloud API token:
 
 1. Go to <https://id.atlassian.com/manage-profile/security/api-tokens>.
-1. Select **Create API token with scopes**.
-1. Enter a token name and expiration date, then select **Next**.
-1. Select **Bitbucket** and then **Next**.
+1. Select .
+1. Enter a token name and expiration date, then select .
+1. Select  and then .
 1. Select at least the following scopes:
 
    - `read:repository:bitbucket`
    - `read:pullrequest:bitbucket`
 
-1. Select **Create token** and copy the token.
+1. Select  and copy the token.
 
 ## Import your Bitbucket Cloud repositories
 
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
-1. Select **Import project**.
+1. In the upper-right corner, select  () and .
+1. Select .
 1. Select **Bitbucket Cloud**.
-1. Sign in to Bitbucket, then select **Grant access** to give GitLab access to your Bitbucket account.
+1. Sign in to Bitbucket, then select  to give GitLab access to your Bitbucket account.
 1. Select the projects you want to import, or import all projects. You can filter projects by name and select the
    namespace each project is imported for.
 1. To import a project:
-   - For the first time, select **Import**.
-   - Subsequent times, select **Re-import**. Specify a new name and select **Re-import** again. Re-importing creates a
+   - For the first time, select .
+   - Subsequent times, select  () > .
+     Specify a new name and select  again. Re-importing creates a
      new copy of the source project.
 
 ## Troubleshooting

@@ -6,238 +6,176 @@ aliases:
 
 # Installation from binary
 
-All downloads come with SQLite, MySQL and PostgreSQL support, and are built with
-embedded assets. This can be different from Gogs.
-
 ## Download
 
-You can find the file matching your platform from the [downloads page](https://dl.gitea.com/gitea/) after navigating to the version you want to download.
+Choose your version and platform on the [downloads page](https://dl.gitea.com/gitea/).
 
-### Choosing the right file
+| Platform | File suffix |
+| --- | --- |
+| Linux | `linux-amd64` for 64-bit Intel/AMD, `linux-arm64`, `linux-arm-6` for ARMv6 or ARMv7, `linux-arm-5` or `linux-riscv64` |
+| Windows | `windows-amd64.exe` or `windows-arm64.exe` |
+| macOS | `darwin-arm64` for Apple silicon or `darwin-amd64` for Intel |
+| FreeBSD | `freebsd-amd64` for 64-bit Intel/AMD |
 
-**For Linux**, you will likely want `linux-amd64`. It's for 64-bit Intel/AMD platforms, but there are other platforms available, including `arm64` (e.g. Raspberry PI 4), `386` (i.e. 32-bit), `arm-5`, and `arm-6`.
+Download Gitea @version@ for Linux AMD64 with `wget`.
 
-**For Windows**, you will likely want `windows-4.0-amd64`. It's for all modern versions of Windows, but there is also a `386` platform available designed for older, 32-bit versions of Windows.
-
-> **info**: There is also a `gogit-windows` file available that was created to help with some [performance problems](https://github.com/go-gitea/gitea/pull/15482) reported by some Windows users on older systems/versions. You should consider using this file if you're experiencing performance issues, and let us know if it improves performance.
-
-**For macOS**, you should choose `darwin-arm64` if your hardware uses Apple Silicon, or `darwin-amd64` for Intel.
-
-**For FreeBSD**, you should choose `freebsd12-amd64` for 64-bit Intel/AMD platforms.
-
-### Downloading with wget
-
-Copy the commands below and replace the URL within the one you wish to download.
-
-```shell
-wget -O gitea https://dl.gitea.com/gitea/@version@/gitea-@version@-linux-amd64
-chmod +x gitea
+```sh
+wget https://dl.gitea.com/gitea/@version@/gitea-@version@-linux-amd64
 ```
-
-Note that the above command will download Gitea @version@ for 64-bit Linux.
 
 ## Verify signature
 
+Keep the original filename. Verify with Sigstore or GPG.
+
 ### Sigstore
 
-Starting with v1.27 Gitea signs all binaries using [sigstore](https://sigstore.dev/) to prevent against unwanted modification of binaries.
-To validate the binary, download the bundle file which ends in `sigstore.json` for the binary you downloaded and use the [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) command line tool.
+Download the [Sigstore](https://sigstore.dev/) bundle (`.sigstore.json`) and run [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/).
 
 ```sh
 cosign verify-blob gitea-@version@-linux-amd64 --bundle gitea-@version@-linux-amd64.sigstore.json --certificate-oidc-issuer=https://token.actions.githubusercontent.com --certificate-identity-regexp="https://github.com/go-gitea/gitea/.github/workflows/release-.*"
 ```
 
-If the command outputs `Verified OK`, binary was not modified.
-
-> **note**: The above command will match any release workflow. You may choose to restrict the identity further by requiring a specific branch or workflow to be matched. For example this url will match only nightly builds made on main branch: `https://github.com/go-gitea/gitea/.github/workflows/release-nightly.yml@refs/heads/main`
+> **note**: Look for `Verified OK`.
 
 ### GPG
 
-Gitea signs all binaries with a [GPG key](https://keys.openpgp.org/search?q=teabot%40gitea.io) to prevent against unwanted modification of binaries.
-To validate the binary, download the signature file which ends in `.asc` for the binary you downloaded and use the GPG command line tool.
+Download the matching `.asc` file and verify it with [Gitea's GPG key](https://keys.openpgp.org/search?q=teabot%40gitea.io).
 
 ```sh
 gpg --keyserver hkps://keys.openpgp.org --recv 7C9E68152594688862D62AF62D9AE806EC1592E2
 gpg --verify gitea-@version@-linux-amd64.asc gitea-@version@-linux-amd64
 ```
 
-Look for the text `Good signature from "Teabot <teabot@gitea.io>"` to assert a good binary,
-despite warnings like `This key is not certified with a trusted signature!`.
+Look for `Good signature from "Teabot <teabot@gitea.io>"`.
 
 ## Recommended server configuration
 
-> **note**: Many of the following directories can be configured using [Environment Variables](../administration/environment-variables.md) as well!
-Of note, configuring `GITEA_WORK_DIR` will tell Gitea where to base its working directory, as well as ease installation.
+> **note**: Change the default directories with [environment variables](../administration/environment-variables.md).
 
-### Prepare environment
+1. Check for Git 2.43.0 or later.
 
-Check that Git is installed on the server. If it is not, install it first. Gitea requires Git version >= 2.43.
+   ```sh
+   git --version
+   ```
 
-```sh
-git --version
-```
+2. Create a dedicated `git` account.
 
-Create a user to run Gitea (e.g. `git`)
+   **Ubuntu or Debian**
 
-```sh
-# On Ubuntu/Debian:
-adduser \
-   --system \
-   --shell /bin/bash \
-   --gecos 'Git Version Control' \
-   --group \
-   --disabled-password \
-   --home /home/git \
-   git
+   ```sh
+   adduser \
+      --system \
+      --shell /bin/bash \
+      --gecos 'Git Version Control' \
+      --group \
+      --disabled-password \
+      --home /home/git \
+      git
+   ```
 
-# On Fedora/RHEL/CentOS:
-groupadd --system git
-adduser \
-   --system \
-   --shell /bin/bash \
-   --comment 'Git Version Control' \
-   --gid git \
-   --home-dir /home/git \
-   --create-home \
-   git
-```
+   **Fedora, RHEL or CentOS**
 
-### Create required directory structure
+   ```sh
+   groupadd --system git
+   adduser \
+      --system \
+      --shell /bin/bash \
+      --comment 'Git Version Control' \
+      --gid git \
+      --home-dir /home/git \
+      --create-home \
+      git
+   ```
 
-```sh
-mkdir -p /var/lib/gitea/{custom,data,log}
-chown -R git:git /var/lib/gitea/
-chmod -R 750 /var/lib/gitea/
-mkdir /etc/gitea
-chown root:git /etc/gitea
-chmod 770 /etc/gitea
-```
+3. Create the directories and let `git` write to `/etc/gitea` during setup.
 
-> **note**: > `/etc/gitea` is temporarily set with write permissions for user `git` so that the web installer can write the configuration file. After the installation is finished, it is recommended to set permissions to read-only using:
+   ```sh
+   mkdir -p /var/lib/gitea/{custom,data,log}
+   chown -R git:git /var/lib/gitea/
+   chmod -R 750 /var/lib/gitea/
+   mkdir /etc/gitea
+   chown root:git /etc/gitea
+   chmod 770 /etc/gitea
+   ```
 
->
-> ```sh
-> chmod 750 /etc/gitea
-> chmod 640 /etc/gitea/app.ini
-> ```
+4. Set the working directory.
 
-If you don't want the web installer to be able to write to the config file, it is possible to make the config file read-only for the Gitea user (owner/group `root:git`, mode `0640`) however you will need to edit your config file manually to:
+   ```sh
+   export GITEA_WORK_DIR=/var/lib/gitea/
+   ```
 
-* Set `INSTALL_LOCK= true`,
-* Ensure all database configuration details are set correctly
-* Ensure that the `SECRET_KEY` and `INTERNAL_TOKEN` values are set. (You may want to use the `gitea generate secret` to generate these secret keys.)
-* Ensure that any other secret keys you need are set.
+   :::note
+   Keep `GITEA_WORK_DIR` set across restarts unless you use the supplied systemd service.
+   :::
 
-See the [command line documentation](../administration/command-line.md) for information on using `gitea generate secret`.
+5. Install the verified binary.
 
-### Configure Gitea's working directory
+   ```sh
+   mv gitea-@version@-linux-amd64 gitea
+   chmod +x gitea
+   cp gitea /usr/local/bin/gitea
+   ```
 
-> **note**: If you plan on running Gitea as a Linux service, you can skip this step, as the service file allows you to set `WorkingDirectory`. Otherwise, consider setting this environment variable (semi-)permanently so that Gitea consistently uses the correct working directory.
-```sh
-export GITEA_WORK_DIR=/var/lib/gitea/
-```
+### Adding shell autocompletion
 
-### Copy the Gitea binary to a global location
+Use `bash`, `fish`, `pwsh` or `zsh` for `<shell>`.
 
-```sh
-cp gitea /usr/local/bin/gitea
-```
-
-### Adding shell autocompletion (from 1.25)
-
-Shell completion can be generated directly from binary with:
 ```sh
 gitea completion <shell>
 ```
 
-Supported values for `<shell>` are `bash`, `fish`, `pwsh` and `zsh`. Details on how to load the completion for your shell can be found in the completion command help.
-
 ## Running Gitea
 
-After you complete the above steps, you can run Gitea two ways:
+> **note**: If SELinux is enforcing, [label the binary and data directory](selinux.md) and check the requirements for ports below 1024.
 
-> **note**: On a distribution with SELinux in enforcing mode (Fedora, RHEL, CentOS Stream,
-Rocky Linux, AlmaLinux and others), the binary and the data directory need
-labels the default policy does not give them, and binding to a port below 1024
-takes an extra step. See [running Gitea with SELinux](selinux.md).
+To skip the web installer, edit `/etc/gitea/app.ini` before startup.
 
-### 1. Creating a service file to start Gitea automatically (recommended)
+1. Configure the database.
+2. Generate the required secrets with [`gitea generate secret`](../administration/command-line.md#generate).
+3. Set `INSTALL_LOCK = true`, `SECRET_KEY` and `INTERNAL_TOKEN` under `[security]`.
 
-See how to create [Linux service](installation/run-as-service-in-ubuntu.md)
-
-### 2. Running from command-line/terminal
+Run Gitea as a [Linux service](run-as-service-in-ubuntu.md) or start it as `git`.
 
 ```sh
 GITEA_WORK_DIR=/var/lib/gitea/ /usr/local/bin/gitea web -c /etc/gitea/app.ini
 ```
 
-## Updating to a new version
+> **note**: After setup, make `app.ini` read-only for `git`.
 
-You can update to a new version of Gitea by stopping Gitea, replacing the binary at `/usr/local/bin/gitea` and restarting the instance.
-The binary file name should not be changed during the update to avoid problems in existing repositories.
+```sh
+chmod 750 /etc/gitea
+chown root:git /etc/gitea/app.ini
+chmod 640 /etc/gitea/app.ini
+```
 
-It is recommended that you make a [backup](../administration/backup-and-restore.md) before updating your installation.
+## Upgrading
 
-If you have carried out the installation steps as described above, the binary should
-have the generic name `gitea`. Do not change this, i.e. to include the version number.
+[Back up Gitea](../administration/backup-and-restore.md) and [upgrade the binary](upgrade-from-gitea.md#upgrade-from-binary).
+Keep the binary at `/usr/local/bin/gitea` to preserve repository hooks.
 
-### 1. Restarting Gitea with systemd (recommended)
+- With systemd, run `systemctl restart gitea`.
+- Without systemd, run `kill -1 $GITEA_PID` or `killall -1 gitea` to restart.
+- To stop gracefully, run `kill $GITEA_PID` or `killall gitea`.
 
-As we explained before, we recommend to use systemd as the service manager. In this case, `systemctl restart gitea` should be fine.
-
-### 2. Restarting Gitea without systemd
-
-To restart your Gitea instance, we recommend to use SIGHUP signal. If you know your Gitea PID, use `kill -1 $GITEA_PID`, otherwise you can use `killall -1 gitea`.
-
-To gracefully stop the Gitea instance, a simple `kill $GITEA_PID` or `killall gitea` is enough.
-
-> **note**: We don't recommend to use the SIGKILL signal (`-9`); you may be forcefully stopping some of Gitea's internal tasks, and it will not gracefully stop (tasks in queues, indexers, etc.)
-
-See below for troubleshooting instructions to repair broken repositories after
-an update of your Gitea version.
+> **note**: Avoid `SIGKILL` (`-9`).
 
 ## Troubleshooting
 
-### Old glibc versions
+### Port already in use
 
-Older Linux distributions (such as Debian 7 and CentOS 6) may not be able to load the
-Gitea binary, usually producing an error such as `./gitea: /lib/x86_64-linux-gnu/libc.so.6:
-version 'GLIBC\_2.14' not found (required by ./gitea)`. This is due to the integrated
-SQLite support in the binaries provided by dl.gitea.com. In this situation, it is usually
-possible to [install from source](installation/from-source.md), without including
-SQLite support.
+For `bind: address already in use`, check for another instance.
+Choose a free `HTTP_PORT` under `[server]` in `app.ini` and update `ROOT_URL` as needed.
+For HTTP, use `./gitea web -p $PORT` only if Gitea can write `app.ini`.
 
-### Running Gitea on another port
+### Pushes fail after an upgrade
 
-For errors like `702 runWeb()] [E] Failed to start server: listen tcp 0.0.0.0:3000:
-bind: address already in use`, Gitea needs to be started on another free port. This
-is possible using `./gitea web -p $PORT`. It's possible another instance of Gitea
-is already running.
+Moving or renaming the binary can break Git hooks.
 
-### Running Gitea on Raspbian
-
-As of v1.8, there is a problem with the arm7 version of Gitea, and it doesn't run on Raspberry Pis and similar devices.
-
-It is recommended to switch to the arm6 version, which has been tested and shown to work on Raspberry Pis and similar devices.
-
-### Git error after updating to a new version of Gitea
-
-If during the update, the binary file name has been changed to a new version of Gitea,
-Git Hooks in existing repositories will not work any more. In that case, a Git
-error will be displayed when pushing to the repository.
-
-```
+```text
 remote: ./hooks/pre-receive.d/gitea: line 2: [...]: No such file or directory
 ```
 
-The `[...]` part of the error message will contain the path to your previous Gitea
-binary.
+Resynchronizing overwrites edits to `hooks/<name>` and `hooks/<name>.d/gitea`.
 
-To solve this, go to the admin options and run the task `Resynchronize pre-receive,
-update and post-receive hooks of all repositories` to update all hooks to contain
-the new binary path. Please note that this overwrites all Git Hooks, including ones
-with customizations made.
-
-If you aren't using the Gitea built-in SSH server, you will also need to re-write
-the authorized key file by running the `Update the '.ssh/authorized_keys' file with
-Gitea SSH keys.` task in the admin options.
+1. In **Site Administration**, run **Resynchronize git hooks of all repositories (pre-receive, update, post-receive, proc-receive, ...)**.
+2. For external SSH, run **Update the '.ssh/authorized_keys' file with Gitea SSH keys**.

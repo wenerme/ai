@@ -683,7 +683,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -692,49 +692,49 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4"
                 },
                 "role": "reference_video",
             },
@@ -838,18 +838,18 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) throws IOException {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "明亮多彩的广告片风格，果味饼干为主角，包含草莓、苹果、葡萄、橙子四种口味，草莓味参考@图像1，饼干与对应水果以强秩序感的几何阵列排布，整体画面干净、高级、节奏强。开场水果快速建立视觉聚焦，参考@视频1的构图，音乐重拍切入。随后不同口味饼干整齐排列，切特写，参考@视频2的动态和运镜。高潮段一块饼干被折断，瞬间进入慢动作，果味夹心爆开，碎屑飞溅，果汁感与颗粒冲击被放大展示，参考@视频3的冲击感。横向阵列，形成节奏抛物感，参考@视频4的运动，突出秩序美感与产品丰富度。随后迅速回到快节奏剪辑。结尾英文文字 One bite of crispness, a heart full of delight 快速分词切换入画，配合强节奏文字运动与产品定格，参考@视频5，最终品牌感收束，饼干和水果向四周发散，参考@视频6画面充满年轻、活力、好吃、想分享的广告氛围。";
 
         // Example resource URLs
-        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
-        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4";
-        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4";
-        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4";
-        final String refVideo4 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4";
-        final String refVideo5 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4";
-        final String refVideo6 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4";
+        final String refVideo4 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4";
+        final String refVideo5 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4";
+        final String refVideo6 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1036,18 +1036,18 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "明亮多彩的广告片风格，果味饼干为主角，包含草莓、苹果、葡萄、橙子四种口味，草莓味参考@图像1，饼干与对应水果以强秩序感的几何阵列排布，整体画面干净、高级、节奏强。开场水果快速建立视觉聚焦，参考@视频1的构图，音乐重拍切入。随后不同口味饼干整齐排列，切特写，参考@视频2的动态和运镜。高潮段一块饼干被折断，瞬间进入慢动作，果味夹心爆开，碎屑飞溅，果汁感与颗粒冲击被放大展示，参考@视频3的冲击感。横向阵列，形成节奏抛物感，参考@视频4的运动，突出秩序美感与产品丰富度。随后迅速回到快节奏剪辑。结尾英文文字 One bite of crispness, a heart full of delight 快速分词切换入画，配合强节奏文字运动与产品定格，参考@视频5，最终品牌感收束，饼干和水果向四周发散，参考@视频6画面充满年轻、活力、好吃、想分享的广告氛围。"
 
 	// Example resource URLs
-	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
-	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
-	refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
-	refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
-	refVideo4 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
-	refVideo5 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
-	refVideo6 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
+	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
+	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4"
+	refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4"
+	refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4"
+	refVideo4 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4"
+	refVideo5 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4"
+	refVideo6 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4"
 
 	// Output video parameters
 	generateAudio := true
@@ -1196,7 +1196,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -1205,49 +1205,49 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
             },
             "role": "reference_image"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4"
             },
             "role": "reference_video"
         }
@@ -1298,7 +1298,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -1307,7 +1307,7 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov"
                 },
                 "role": "reference_video",
             },
@@ -1411,12 +1411,12 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) throws IOException {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "视频编辑：删除 @视频1中的所有人，除了主角。";
 
         // Example resource URLs
-        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1549,12 +1549,12 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "视频编辑：删除 @视频1中的所有人，除了主角。"
 
 	// Example resource URLs
-	refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
+	refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov"
 
 	// Output video parameters
 	generateAudio := true
@@ -1661,7 +1661,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -1670,7 +1670,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov"
             },
             "role": "reference_video"
         }
@@ -1721,7 +1721,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -1730,21 +1730,21 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
                 },
                 "role": "reference_video",
             },
@@ -1848,14 +1848,14 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) throws IOException {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内";
 
         // Example resource URLs
-        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov";
-        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4";
-        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -2006,14 +2006,14 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内"
 
 	// Example resource URLs
-	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
-    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
-    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov"
+    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
+    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
 
 	// Output video parameters
 	generateAudio := true
@@ -2134,7 +2134,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -2143,21 +2143,21 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
             },
             "role": "reference_video"
         }
@@ -2197,7 +2197,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -2206,7 +2206,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png"
             }
         }
     ],
@@ -2240,7 +2240,7 @@ client = Ark(base_url="https://ark.cn-beijing.volces.com/api/v3", api_key=os.env
 if __name__ == "__main__":
     print("----- create request -----")
     resp = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "text": (
@@ -2251,7 +2251,7 @@ if __name__ == "__main__":
             {
                 "image_url": {
                     "url": (
-                        "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
+                        "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png"
                     )
                 },
                 "type": "image_url"
@@ -2305,7 +2305,7 @@ public class ContentGenerationTaskExample {
            .build();
 
     public static void main(String[] args) {
-        String model = "doubao-seedance-2-5-260628"; // Replace with Model ID
+        String model = "doubao-seedance-2-6-261215"; // Replace with Model ID
         Boolean generateAudio = true;
         String ratio = "adaptive";
         Long duration = 5L;
@@ -2322,7 +2322,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png")
                         .build())
                 .build());
 
@@ -2380,7 +2380,7 @@ func main() {
     )
     ctx := context.Background()
     // Replace with Model ID
-    modelEp := "doubao-seedance-2-5-260628"
+    modelEp := "doubao-seedance-2-6-261215"
 
     // Generate a task
     fmt.Println("----- create request -----")
@@ -2400,7 +2400,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png",
+                    URL: "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png",
                 }),
             },
         },
@@ -2435,7 +2435,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
          {
             "type": "text",
@@ -2444,14 +2444,14 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seepro_first_frame.jpeg"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-first-frame.jpeg"
             },
             "role": "first_frame"
         },
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seepro_last_frame.jpeg"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-last-frame.jpeg"
             },
             "role": "last_frame"
         }
@@ -2494,7 +2494,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 # Combination of text prompt and parameters
@@ -2505,7 +2505,7 @@ if __name__ == "__main__":
                 # The URL of the first frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seepro_first_frame.jpeg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-first-frame.jpeg"
                 },
                 "role": "first_frame"
             },
@@ -2513,7 +2513,7 @@ if __name__ == "__main__":
                 # The URL of the last frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seepro_last_frame.jpeg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-last-frame.jpeg"
                 },
                 "role": "last_frame"
             }
@@ -2565,7 +2565,7 @@ public class ContentGenerationTaskExample {
            .build();
 
     public static void main(String[] args) {
-        String model = "doubao-seedance-2-5-260628"; // Replace with Model ID
+        String model = "doubao-seedance-2-6-261215"; // Replace with Model ID
         Boolean generateAudio = true;
         String ratio = "adaptive";
         Long duration = 5L;
@@ -2582,7 +2582,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://asset.ark-doc-resources.cn/images/video-generation/seepro_first_frame.jpeg")
+                        .url("https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-first-frame.jpeg")
                         .build())
                 .role("first_frame")
                 .build());
@@ -2591,7 +2591,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://asset.ark-doc-resources.cn/images/video-generation/seepro_last_frame.jpeg")
+                        .url("https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-last-frame.jpeg")
                         .build())
                 .role("last_frame")
                 .build());
@@ -2678,7 +2678,7 @@ func main() {
     )
     ctx := context.Background()
     // Replace with Model ID
-    modelEp := "doubao-seedance-2-5-260628"
+    modelEp := "doubao-seedance-2-6-261215"
 
     // Generate a task
     fmt.Println("----- create request -----")
@@ -2698,7 +2698,7 @@ func main() {
                 // The URL of the first frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://asset.ark-doc-resources.cn/images/video-generation/seepro_first_frame.jpeg",
+                    URL: "https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-first-frame.jpeg",
                 }),
                 Role: model.NewOptString("first_frame"),
             },
@@ -2706,7 +2706,7 @@ func main() {
                 // The URL of the last frame image
                 Type: model.ContentTypeImageURL,
                 ImageURL: model.NewOptImageURL(model.ImageURL{
-                    URL: "https://asset.ark-doc-resources.cn/images/video-generation/seepro_last_frame.jpeg",
+                    URL: "https://asset.ark-doc-resources.cn/images/video-generation/image-to-video-last-frame.jpeg",
                 }),
                 Role: model.NewOptString("last_frame"),
             },
@@ -2773,7 +2773,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-0-260128",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -2813,7 +2813,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-0-260128",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -2856,7 +2856,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-0-260128",
+        model="doubao-seedance-2-6-261215",
         content=[
             {
                 # Combination of text prompt and parameters
@@ -2911,7 +2911,7 @@ public class ContentGenerationTaskExample {
            .build();
 
     public static void main(String[] args) {
-        String model = "doubao-seedance-2-0-260128";
+        String model = "doubao-seedance-2-6-261215";
         String ratio = "16:9";
         Long duration = 5L;
         Boolean watermark = true;
@@ -2979,7 +2979,7 @@ func main() {
     )
     ctx := context.Background()
     // Replace with Model ID
-    modelEp := "doubao-seedance-2-0-260128"
+    modelEp := "doubao-seedance-2-6-261215"
 
     // Generate a task
     fmt.Println("----- create request -----")

@@ -5,9 +5,9 @@ Vulnerability tracking and security disclosure.
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab.com
 
-A [Common Vulnerabilities and Exposures ID](https://cve.mitre.org/index.html) (CVE ID) is a unique
+A [Common Vulnerabilities and Exposures ID](https://www.cve.org/) (CVE ID) is a unique
 identifier assigned to publicly disclosed software vulnerabilities. GitLab is a
-[CVE Numbering Authority](<https://cve.mitre.org/cve/cna.html>) (CNA), which means we can assign CVE
+[CVE Numbering Authority](https://www.cve.org/programorganization/cnas) (CNA), which means we can assign CVE
 identifiers to vulnerabilities in projects hosted on GitLab.com.
 
 For public projects, you can request a CVE identifier to keep users informed about security issues.

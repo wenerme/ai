@@ -84,7 +84,7 @@ Log datasets are typically unsampled, but some use adaptive sampling. As with ev
 
 ## Workers Analytics Engine datasets
 
-Query a Workers Analytics Engine dataset as `events.analyticsEngine.<DATASET_NAME>`, replacing `<DATASET_NAME>` with the name configured for the binding. Use an unquoted SQL identifier for names such as `myDataset`, or a double-quoted identifier for names containing characters such as hyphens: `events.analyticsEngine."example-dataset"`. These datasets require `accountTag` or `scope.accountTag`. Zone scope is not supported.
+Query a Workers Analytics Engine dataset as `events.analyticsEngine.<DATASET_NAME>`, replacing `<DATASET_NAME>` with the name configured for the binding. Use an unquoted SQL identifier for names such as `myDataset`, or a double-quoted identifier for names containing characters such as hyphens: `events.analyticsEngine."example-dataset"`. These datasets require account scope and do not support zone scope.
 
 ```sql
 SELECT timestamp, index1, blob1, double1
@@ -105,16 +105,21 @@ Workers Analytics Engine datasets are adaptively sampled. The SQL API applies sa
 
 Use the introspection endpoint to list the datasets in the SQL API catalog. The catalog is not a fixed list: datasets can appear or disappear depending on the deployment and, for Workers Analytics Engine and Log Explorer datasets, on the account. Query the catalog rather than hard-coding dataset names, and do not treat a dataset's absence from one response as proof that it can never appear.
 
-You can use the Cloudflare CLI to inspect the catalog:
+The account-scoped endpoint takes the account from the URL path. The legacy `/analytics/sql/introspection` endpoint is deprecated but remains available.
+
+You can use the Cloudflare CLI to inspect the catalog. It uses your configured account. Set `CLOUDFLARE_ACCOUNT_ID` to inspect a different account for one invocation:
 
 ```bash
-cf sql datasets --account-tag "<ACCOUNT_TAG>"
+cf sql datasets
 ```
 
 ```bash
-curl --get "https://api.cloudflare.com/client/v4/analytics/sql/introspection" \
-  --header "Authorization: Bearer <API_TOKEN>" \
-  --data-urlencode "account_tag=<ACCOUNT_TAG>"
+CLOUDFLARE_ACCOUNT_ID="<ACCOUNT_TAG>" cf sql datasets
+```
+
+```bash
+curl --get "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql/introspection" \
+  --header "Authorization: Bearer <API_TOKEN>"
 ```
 
 The response contains dataset names, titles, categories, descriptions, and kinds, sorted by name. Columns are omitted by default. A `kind`'s `sampling` is either `unsampled` or `adaptive`.
@@ -143,7 +148,6 @@ The endpoint accepts the following query parameters:
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `account_tag` | string | Yes | Account identifier. Requires Account Analytics Read permission. |
 | `dataset_name` | string | No | Exact, case-sensitive schema-qualified dataset name to return. |
 | `include_columns` | boolean | No | Set to `true` to include column names, descriptions, and data types. Defaults to `false`. |
 | `include_attributes` | boolean | No | Set to `true` to discover the keys of the dataset's `attributes` field, and their types, from account data. Requires a nonempty `dataset_name`. |
@@ -151,14 +155,15 @@ The endpoint accepts the following query parameters:
 | `include_wae` | boolean | No | Set to `false` to omit Workers Analytics Engine datasets, which are discovered from the account's own data. Defaults to `true`. |
 | `include_lex` | boolean | No | Set to `false` to omit Log Explorer datasets, which are listed only for accounts that have them. Defaults to `true`. |
 
+The deprecated `/analytics/sql/introspection` endpoint requires the `account_tag` query parameter instead of the account path. The account identifier requires **Account Analytics Read** permission. Omit `account_tag` on account-scoped requests.
+
 ### Columns
 
 To inspect one dataset and its columns, provide both optional parameters:
 
 ```bash
-curl --get "https://api.cloudflare.com/client/v4/analytics/sql/introspection" \
+curl --get "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql/introspection" \
   --header "Authorization: Bearer <API_TOKEN>" \
-  --data-urlencode "account_tag=<ACCOUNT_TAG>" \
   --data-urlencode "dataset_name=events.httpRequests" \
   --data-urlencode "include_columns=true"
 ```
@@ -208,7 +213,7 @@ Introspection normally returns static catalog metadata without querying the unde
 
 Deprecated fields
 
-The `include_custom_attributes` query parameter and the `custom_attributes` response field are deprecated. Use `include_attributes` and `attributes` instead. The new names make it clearer that each returned name is a key you access through the `attributes` column, for example `attributes['<NAME>']`.
+The `include_custom_attributes` query parameter and the `custom_attributes` response field are deprecated. Use `include_attributes` and `attributes` instead. The new names make it clearer that each returned name is a key you access through the `attributes` column, for example `attributes['<NAME>']`. The Cloudflare CLI's `--include-custom-attributes` flag is deprecated for the same reason. Use `--include-attributes` instead.
 
 ### Log Explorer availability
 
@@ -229,7 +234,7 @@ Log Explorer datasets include an `availability` field alongside `kind`, listing 
 
 Introspection uses the same [HTTP status codes as the rest of the SQL API](https://developers.cloudflare.com/analytics/sql-api/errors/). The following `422` causes are specific to introspection:
 
-- `account_tag` is invalid or unknown.
+- The account tag in the URL path is invalid or unknown. On the deprecated endpoint, `account_tag` is invalid or unknown.
 - `include_attributes=true` (or the deprecated `include_custom_attributes=true`) was set without a nonempty `dataset_name`.
 - `dataset_name` identifies a Workers Analytics Engine dataset while `include_wae=false`.
 - A Workers Analytics Engine dataset name used for direct lookup is malformed or contains unsupported characters.
@@ -246,5 +251,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/sql-api/datasets/#page","headline":"Datasets","description":"Understand SQL API dataset types and discover available datasets and columns.","url":"https://developers.cloudflare.com/analytics/sql-api/datasets/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/sql-api/datasets/og.png?v=4961a8dc07d46080","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/sql-api/datasets/#page","headline":"Datasets","description":"Understand SQL API dataset types and discover available datasets and columns.","url":"https://developers.cloudflare.com/analytics/sql-api/datasets/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/sql-api/datasets/og.png?v=4961a8dc07d46080","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

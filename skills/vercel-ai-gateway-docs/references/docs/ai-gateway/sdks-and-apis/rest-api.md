@@ -1,8 +1,10 @@
 ---
 title: AI Gateway REST API Reference
-description: "Reference for Vercel AI Gateway REST API endpoints: list models and availability, inspect generations, query usage and spend reports, and check..."
+description: "Reference for Vercel AI Gateway REST API endpoints: list models and availability, inspect generations, query usage and spend reports, and check credits."
 url: "https://vercel.com/docs/ai-gateway/sdks-and-apis/rest-api"
-last_updated: 2026-12-17
+docs_index: /llms.txt
+lastUpdated: 2026-12-17
+navTitle: "REST API"
 related:
   - /docs/ai-gateway/sdks-and-apis/ai-sdk
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/chat-completions
@@ -10,11 +12,11 @@ related:
   - /docs/ai-gateway/sdks-and-apis/anthropic-messages-api
   - /docs/ai-gateway/sdks-and-apis/openresponses
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# AI Gateway REST API Reference
+> For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
 For sending inference requests, the [AI SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk) lets you interact with AI Gateway from TypeScript or Python. You can also send requests through the [chat completions](openai-chat-completions/chat-completions.md), [responses](https://vercel.com/docs/ai-gateway/sdks-and-apis/responses), [Anthropic Messages](https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api), or [OpenResponses](https://vercel.com/docs/ai-gateway/sdks-and-apis/openresponses) APIs.
 
@@ -22,7 +24,7 @@ AI Gateway exposes a REST API for looking up usage and generations, querying spe
 
 ## Base URL
 
-```bash filename="Base URL"
+```bash title="Base URL"
 https://ai-gateway.vercel.sh/v1
 ```
 
@@ -34,7 +36,7 @@ Most endpoints require authentication. The exceptions are noted on each endpoint
 
 Pass an [AI Gateway API key](https://vercel.com/docs/ai-gateway/authentication-and-byok#api-keys) in the `Authorization` header. AI Gateway infers the team from the key.
 
-```http filename="HTTP header"
+```http title="HTTP header"
 Authorization: Bearer <api_key>
 ```
 
@@ -44,19 +46,19 @@ On Vercel deployments, you can pass the [Vercel OIDC token](https://vercel.com/d
 
 ## Supported endpoints
 
-| Endpoint                                                            | Description                                                        |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [`GET /v1/models`](#list-models)                                    | List all available models                                          |
-| [`GET /v1/models/{creator}/{model}/endpoints`](#get-model-endpoints) | Get every provider endpoint serving a model                        |
-| [`GET /v1/credits`](#check-credit-balance)                          | Check the team's AI Gateway Credits balance and total spend        |
-| [`GET /v1/generation`](#look-up-a-generation)                       | Look up cost, latency, and token usage for a specific generation   |
-| [`GET /v1/report`](#query-spend-report)                             | Query aggregated spend reports for the team                        |
+| Endpoint                                                             | Description                                                      |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [`GET /v1/models`](#list-models)                                     | List all available models                                        |
+| [`GET /v1/models/{creator}/{model}/endpoints`](#get-model-endpoints) | Get every provider endpoint serving a model                      |
+| [`GET /v1/credits`](#check-credit-balance)                           | Check the team's AI Gateway Credits balance and total spend      |
+| [`GET /v1/generation`](#look-up-a-generation)                        | Look up cost, latency, and token usage for a specific generation |
+| [`GET /v1/report`](#query-spend-report)                              | Query aggregated spend reports for the team                      |
 
 ## Models
 
 ### List models
 
-```http filename="Endpoint"
+```http title="Endpoint"
 GET /v1/models
 ```
 
@@ -66,7 +68,7 @@ For the AI SDK equivalent, see [Dynamic Model Discovery](https://ai-sdk.dev/prov
 
 #### Example request
 
-```typescript filename="list-models.ts"
+```typescript title="list-models.ts"
 const response = await fetch('https://ai-gateway.vercel.sh/v1/models');
 const { data: models }: { data: Array<{ id: string; name: string }> } =
   await response.json();
@@ -80,7 +82,7 @@ For TypeScript, Python, and cURL examples that filter reasoning models and inspe
 
 #### Sample response
 
-```json filename="Response"
+```json title="Response"
 {
   "object": "list",
   "data": [
@@ -113,37 +115,37 @@ For TypeScript, Python, and cURL examples that filter reasoning models and inspe
 
 #### Response fields
 
-| Field                                    | Type     | Description                                                           |
-| ---------------------------------------- | -------- | --------------------------------------------------------------------- |
-| `object`                                 | string   | Always `"list"`                                                       |
-| `data`                                   | array    | Array of available models                                             |
-| `data[].id`                              | string   | Model identifier (for example, `openai/gpt-6-astra`)                      |
-| `data[].object`                          | string   | Always `"model"`                                                      |
-| `data[].created`                         | integer  | Unix timestamp with the same value for every model in the public catalog. It doesn't show when a model was added. To sort or compare models by date, use `released`. |
-| `data[].released`                        | integer  | Unix timestamp when the model was released                            |
-| `data[].owned_by`                        | string   | Model provider or owner                                               |
-| `data[].name`                            | string   | Human-readable model name                                             |
-| `data[].description`                     | string   | Model description                                                     |
-| `data[].context_window`                  | integer  | Maximum context length in tokens                                      |
-| `data[].max_tokens`                      | integer  | Maximum output tokens                                                 |
-| `data[].type`                            | string   | Model type, such as `language`, `embedding`, `reranking`, `image`, `video`, `speech`, `transcription`, or `realtime` |
-| `data[].tags`                            | string\[] | Capability tags (for example, `reasoning`, `tool-use`, `vision`)      |
-| `data[].modalities` | object | Input and output modalities, as `input` and `output` arrays. Values are `text`, `image`, `pdf`, `audio`, and `video`. |
-| `data[].supported_parameters` | string\[] | Broad parameter support, such as `reasoning` and `include_reasoning`. Optional. |
-| `data[].reasoning_options` | array | Known reasoning controls. Optional; omission means the controls aren't specified. |
-| `data[].reasoning_options[].type` | string | `effort`, `budget_tokens`, or `toggle`. A model can support several controls. |
-| `data[].reasoning_options[].values` | string\[] | Allowed model effort values; present on an `effort` entry. Check client and format support before using a value. |
-| `data[].reasoning_options[].min` | number | Optional minimum thinking-token budget, on a `budget_tokens` entry. |
-| `data[].reasoning_options[].max` | number | Optional maximum thinking-token budget, on a `budget_tokens` entry. |
-| `data[].pricing`                         | object   | Pricing information (structure varies by model type)                  |
-| `data[].pricing.input`                   | string   | Base cost per input token                                             |
-| `data[].pricing.input_tiers`             | array    | Tiered pricing for input tokens (see [Tiered pricing](#tiered-pricing)) |
-| `data[].pricing.output`                  | string   | Base cost per output token (language models only)                     |
-| `data[].pricing.output_tiers`            | array    | Tiered pricing for output tokens                                      |
-| `data[].pricing.input_cache_read`        | string   | Cost per cached input token (read)                                    |
-| `data[].pricing.input_cache_write`       | string   | Cost per input token (cache write)                                    |
-| `data[].pricing.image`                   | string   | Cost per generated image (image models only)                          |
-| `data[].pricing.web_search`              | string   | Cost per web search request                                           |
+| Field                               | Type      | Description                                                                                                                                                          |
+| ----------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `object`                            | string    | Always `"list"`                                                                                                                                                      |
+| `data`                              | array     | Array of available models                                                                                                                                            |
+| `data[].id`                         | string    | Model identifier (for example, `openai/gpt-6-astra`)                                                                                                                 |
+| `data[].object`                     | string    | Always `"model"`                                                                                                                                                     |
+| `data[].created`                    | integer   | Unix timestamp with the same value for every model in the public catalog. It doesn't show when a model was added. To sort or compare models by date, use `released`. |
+| `data[].released`                   | integer   | Unix timestamp when the model was released                                                                                                                           |
+| `data[].owned_by`                   | string    | Model provider or owner                                                                                                                                              |
+| `data[].name`                       | string    | Human-readable model name                                                                                                                                            |
+| `data[].description`                | string    | Model description                                                                                                                                                    |
+| `data[].context_window`             | integer   | Maximum context length in tokens                                                                                                                                     |
+| `data[].max_tokens`                 | integer   | Maximum output tokens                                                                                                                                                |
+| `data[].type`                       | string    | Model type, such as `language`, `embedding`, `reranking`, `image`, `video`, `speech`, `transcription`, or `realtime`                                                 |
+| `data[].tags`                       | string\[] | Capability tags (for example, `reasoning`, `tool-use`, `vision`)                                                                                                     |
+| `data[].modalities`                 | object    | Input and output modalities, as `input` and `output` arrays. Values are `text`, `image`, `pdf`, `audio`, and `video`.                                                |
+| `data[].supported_parameters`       | string\[] | Broad parameter support, such as `reasoning` and `include_reasoning`. Optional.                                                                                      |
+| `data[].reasoning_options`          | array     | Known reasoning controls. Optional; omission means the controls aren't specified.                                                                                    |
+| `data[].reasoning_options[].type`   | string    | `effort`, `budget_tokens`, or `toggle`. A model can support several controls.                                                                                        |
+| `data[].reasoning_options[].values` | string\[] | Allowed model effort values; present on an `effort` entry. Check client and format support before using a value.                                                     |
+| `data[].reasoning_options[].min`    | number    | Optional minimum thinking-token budget, on a `budget_tokens` entry.                                                                                                  |
+| `data[].reasoning_options[].max`    | number    | Optional maximum thinking-token budget, on a `budget_tokens` entry.                                                                                                  |
+| `data[].pricing`                    | object    | Pricing information (structure varies by model type)                                                                                                                 |
+| `data[].pricing.input`              | string    | Base cost per input token                                                                                                                                            |
+| `data[].pricing.input_tiers`        | array     | Tiered pricing for input tokens (see [Tiered pricing](#tiered-pricing))                                                                                              |
+| `data[].pricing.output`             | string    | Base cost per output token (language models only)                                                                                                                    |
+| `data[].pricing.output_tiers`       | array     | Tiered pricing for output tokens                                                                                                                                     |
+| `data[].pricing.input_cache_read`   | string    | Cost per cached input token (read)                                                                                                                                   |
+| `data[].pricing.input_cache_write`  | string    | Cost per input token (cache write)                                                                                                                                   |
+| `data[].pricing.image`              | string    | Cost per generated image (image models only)                                                                                                                         |
+| `data[].pricing.web_search`         | string    | Cost per web search request                                                                                                                                          |
 
 The catalog doesn't expose a structured reasoning default. Missing controls or budget bounds mean unspecified metadata, not unsupported reasoning or an unlimited budget. The controls describe model capabilities; each [request format](https://vercel.com/docs/ai-gateway/models-and-providers/reasoning#reasoning-levels) has its own fields and accepted values.
 
@@ -151,13 +153,13 @@ The catalog doesn't expose a structured reasoning default. Missing controls or b
 
 Pass `include_availability` with an [authenticated request](https://vercel.com/docs/ai-gateway/authentication-and-byok) to annotate the catalog with each model's eligibility under your team's configuration:
 
-```http filename="Endpoint"
+```http title="Endpoint"
 GET /v1/models?include_availability
 ```
 
 Eligibility reflects your team's stored defaults: model and provider allowlists, routing rules, stored BYOK credentials, virtual model configuration, plan restrictions, and rate-limit configuration. It does not evaluate request-supplied credentials, request-selected providers, live provider health, or account state beyond the request-level result below.
 
-```typescript filename="list-model-availability.ts"
+```typescript title="list-model-availability.ts"
 const response = await fetch(
   'https://ai-gateway.vercel.sh/v1/models?include_availability',
   { headers: { Authorization: `Bearer ${process.env.AI_GATEWAY_API_KEY}` } },
@@ -171,30 +173,30 @@ const eligible = models.filter(
 
 Each model row gains a `model_eligibility` field, and the response adds request-level fields:
 
-| Field | Type | Description |
-| ----- | ---- | ----------- |
-| `data[].model_eligibility.status` | string | `eligible`, `ineligible`, or `unknown` |
-| `data[].model_eligibility.evaluated_runtime` | string | The runtime the verdict applies to: `http` or `realtime_websocket` |
-| `data[].model_eligibility.category` | string | For `ineligible` rows: `configuration`, `policy`, or `transient` |
-| `data[].model_eligibility.reason` | string | Stable machine-readable reason for `ineligible` and `unknown` rows |
-| `request_context_availability` | object | Account admission per runtime (`available`, `unavailable`, or `unknown`): team blocking, verification, funds, quota |
-| `availability_status` | string | `complete`, or `partial` when any row is `unknown` |
-| `catalog_status` | string | `complete`, or `partial` when virtual model resolution was incomplete |
-| `evaluation_context` | object | The evaluation scope: `credential_mode: "runtime_default"` and `request_constraints: "default_only"` |
+| Field                                        | Type   | Description                                                                                                         |
+| -------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
+| `data[].model_eligibility.status`            | string | `eligible`, `ineligible`, or `unknown`                                                                              |
+| `data[].model_eligibility.evaluated_runtime` | string | The runtime the verdict applies to: `http` or `realtime_websocket`                                                  |
+| `data[].model_eligibility.category`          | string | For `ineligible` rows: `configuration`, `policy`, or `transient`                                                    |
+| `data[].model_eligibility.reason`            | string | Stable machine-readable reason for `ineligible` and `unknown` rows                                                  |
+| `request_context_availability`               | object | Account admission per runtime (`available`, `unavailable`, or `unknown`): team blocking, verification, funds, quota |
+| `availability_status`                        | string | `complete`, or `partial` when any row is `unknown`                                                                  |
+| `catalog_status`                             | string | `complete`, or `partial` when virtual model resolution was incomplete                                               |
+| `evaluation_context`                         | object | The evaluation scope: `credential_mode: "runtime_default"` and `request_constraints: "default_only"`                |
 
 A model can serve a request when its status is `eligible` and the matching `request_context_availability` runtime is `available`. Treat `unknown` as neither approval nor denial; it means a dependency could not be resolved.
 
-| Request | Response |
-| ------- | -------- |
-| No query parameter | Public catalog, edge-cached. Authenticated requests also include the team's virtual models and private models. No annotations. |
-| `include_availability` with authentication | The same catalog with annotations. `Cache-Control: private, no-store`. |
-| `include_availability` without authentication | `401` |
+| Request                                       | Response                                                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| No query parameter                            | Public catalog, edge-cached. Authenticated requests also include the team's virtual models and private models. No annotations. |
+| `include_availability` with authentication    | The same catalog with annotations. `Cache-Control: private, no-store`.                                                         |
+| `include_availability` without authentication | `401`                                                                                                                          |
 
 Annotated requests share a per-team rate limit. A blocked request returns `429` with `Retry-After: 60`.
 
 ### Get model endpoints
 
-```http filename="Endpoint"
+```http title="Endpoint"
 GET /v1/models/{creator}/{model}/endpoints
 ```
 
@@ -202,7 +204,7 @@ Returns every provider endpoint serving a specific model, along with per-endpoin
 
 #### Example request
 
-```typescript filename="get-model-endpoints.ts"
+```typescript title="get-model-endpoints.ts"
 const response = await fetch(
   'https://ai-gateway.vercel.sh/v1/models/google/gemini-3.1-pro-preview/endpoints',
 );
@@ -223,7 +225,7 @@ data.endpoints.forEach((endpoint) => {
 
 #### Sample response
 
-```json filename="Response"
+```json title="Response"
 {
   "data": {
     "id": "google/gemini-3.1-pro-preview",
@@ -267,33 +269,33 @@ data.endpoints.forEach((endpoint) => {
 
 #### Response fields
 
-| Field                                              | Type     | Description                                                     |
-| -------------------------------------------------- | -------- | --------------------------------------------------------------- |
-| `data.id`                                          | string   | Model identifier                                                |
-| `data.name`                                        | string   | Human-readable model name                                       |
-| `data.created`                                     | integer  | Unix timestamp with the same value for every model. It doesn't show when the model was added. For the model's release date, use `released`. |
-| `data.released`                                    | integer  | Unix timestamp when the model was released                      |
-| `data.description`                                 | string   | Model description                                               |
-| `data.architecture`                                | object   | Model architecture details                                      |
-| `data.architecture.modality`                       | string   | Input/output modality string                                    |
-| `data.architecture.input_modalities`               | string\[] | Supported input types                                           |
-| `data.architecture.output_modalities`              | string\[] | Supported output types                                          |
-| `data.endpoints`                                   | array    | Array of provider endpoints                                     |
-| `data.endpoints[].provider_name`                   | string   | Provider name (for example, `google`, `anthropic`)              |
-| `data.endpoints[].context_length`                  | integer  | Maximum context window in tokens                                |
-| `data.endpoints[].max_completion_tokens`           | integer  | Maximum output tokens                                           |
-| `data.endpoints[].pricing.prompt`                  | string   | Cost per prompt token                                           |
-| `data.endpoints[].pricing.completion`              | string   | Cost per completion token                                       |
-| `data.endpoints[].pricing.input_cache_read`        | string   | Cost per cached input token (read)                              |
-| `data.endpoints[].pricing.input_cache_write`       | string   | Cost per input token (cache write)                              |
-| `data.endpoints[].supported_parameters`            | string\[] | API parameters supported by this endpoint                       |
-| `data.endpoints[].supports_implicit_caching`       | boolean  | Whether the provider supports automatic caching                 |
-| `data.endpoints[].status`                          | integer  | Endpoint status: `0` is active                                  |
-| `data.endpoints[].uptime_last_15m`                 | number   | Uptime percentage over the last 15 minutes                      |
-| `data.endpoints[].uptime_last_1h`                  | number   | Uptime percentage over the last hour                            |
-| `data.endpoints[].uptime_last_1d`                  | number   | Uptime percentage over the last day                             |
-| `data.endpoints[].throughput_last_1h`              | object   | p50 and p95 throughput (tokens/sec) over the last hour          |
-| `data.endpoints[].latency_last_1h`                 | object   | p50 and p95 time to first token (ms) over the last hour         |
+| Field                                        | Type      | Description                                                                                                                                 |
+| -------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data.id`                                    | string    | Model identifier                                                                                                                            |
+| `data.name`                                  | string    | Human-readable model name                                                                                                                   |
+| `data.created`                               | integer   | Unix timestamp with the same value for every model. It doesn't show when the model was added. For the model's release date, use `released`. |
+| `data.released`                              | integer   | Unix timestamp when the model was released                                                                                                  |
+| `data.description`                           | string    | Model description                                                                                                                           |
+| `data.architecture`                          | object    | Model architecture details                                                                                                                  |
+| `data.architecture.modality`                 | string    | Input/output modality string                                                                                                                |
+| `data.architecture.input_modalities`         | string\[] | Supported input types                                                                                                                       |
+| `data.architecture.output_modalities`        | string\[] | Supported output types                                                                                                                      |
+| `data.endpoints`                             | array     | Array of provider endpoints                                                                                                                 |
+| `data.endpoints[].provider_name`             | string    | Provider name (for example, `google`, `anthropic`)                                                                                          |
+| `data.endpoints[].context_length`            | integer   | Maximum context window in tokens                                                                                                            |
+| `data.endpoints[].max_completion_tokens`     | integer   | Maximum output tokens                                                                                                                       |
+| `data.endpoints[].pricing.prompt`            | string    | Cost per prompt token                                                                                                                       |
+| `data.endpoints[].pricing.completion`        | string    | Cost per completion token                                                                                                                   |
+| `data.endpoints[].pricing.input_cache_read`  | string    | Cost per cached input token (read)                                                                                                          |
+| `data.endpoints[].pricing.input_cache_write` | string    | Cost per input token (cache write)                                                                                                          |
+| `data.endpoints[].supported_parameters`      | string\[] | API parameters supported by this endpoint                                                                                                   |
+| `data.endpoints[].supports_implicit_caching` | boolean   | Whether the provider supports automatic caching                                                                                             |
+| `data.endpoints[].status`                    | integer   | Endpoint status: `0` is active                                                                                                              |
+| `data.endpoints[].uptime_last_15m`           | number    | Uptime percentage over the last 15 minutes                                                                                                  |
+| `data.endpoints[].uptime_last_1h`            | number    | Uptime percentage over the last hour                                                                                                        |
+| `data.endpoints[].uptime_last_1d`            | number    | Uptime percentage over the last day                                                                                                         |
+| `data.endpoints[].throughput_last_1h`        | object    | p50 and p95 throughput (tokens/sec) over the last hour                                                                                      |
+| `data.endpoints[].latency_last_1h`           | object    | p50 and p95 time to first token (ms) over the last hour                                                                                     |
 
 For more on the uptime and metrics fields, see [Uptime and Status](https://vercel.com/docs/ai-gateway/models-and-providers/uptime) and [Metrics](https://vercel.com/docs/ai-gateway/models-and-providers/metrics).
 
@@ -311,7 +313,7 @@ Some models have tiered pricing based on context size. When tiered pricing appli
 
 ### Check credit balance
 
-```http filename="Endpoint"
+```http title="Endpoint"
 GET /v1/credits
 ```
 
@@ -323,7 +325,7 @@ For the AI SDK equivalent, see [Credit Usage](https://ai-sdk.dev/providers/ai-sd
 
 #### TypeScript
 
-```typescript filename="credits.ts"
+```typescript title="credits.ts"
 const apiKey = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
 
 const response = await fetch('https://ai-gateway.vercel.sh/v1/credits', {
@@ -340,7 +342,7 @@ console.log(credits);
 
 #### Python
 
-```python filename="credits.py"
+```python title="credits.py"
 import os
 import requests
 
@@ -360,14 +362,14 @@ print(credits)
 
 #### cURL
 
-```bash filename="credits.sh"
+```bash title="credits.sh"
 curl -X GET "https://ai-gateway.vercel.sh/v1/credits" \
   -H "Authorization: Bearer $AI_GATEWAY_API_KEY"
 ```
 
 #### Sample response
 
-```json filename="Response"
+```json title="Response"
 {
   "balance": "95.50",
   "token_pass": {
@@ -399,7 +401,7 @@ curl -X GET "https://ai-gateway.vercel.sh/v1/credits" \
 
 ### Look up a generation
 
-```http filename="Endpoint"
+```http title="Endpoint"
 GET /v1/generation?id={generation_id}
 ```
 
@@ -419,7 +421,7 @@ For the AI SDK equivalent, see [Generation Lookup](https://ai-sdk.dev/providers/
 
 #### TypeScript
 
-```typescript filename="generation-lookup.ts"
+```typescript title="generation-lookup.ts"
 const generationId = 'gen_01ARZ3NDEKTSV4RRFFQ69G5FAV';
 
 const response = await fetch(
@@ -439,7 +441,7 @@ console.log(generation);
 
 #### Python
 
-```python filename="generation-lookup.py"
+```python title="generation-lookup.py"
 import os
 import requests
 
@@ -459,14 +461,14 @@ print(generation)
 
 #### cURL
 
-```bash filename="generation.sh"
+```bash title="generation.sh"
 curl -X GET "https://ai-gateway.vercel.sh/v1/generation?id=gen_01ARZ3NDEKTSV4RRFFQ69G5FAV" \
   -H "Authorization: Bearer $AI_GATEWAY_API_KEY"
 ```
 
 #### Sample response
 
-```json filename="Response"
+```json title="Response"
 {
   "data": {
     "id": "gen_01ARZ3NDEKTSV4RRFFQ69G5FAV",
@@ -522,7 +524,9 @@ curl -X GET "https://ai-gateway.vercel.sh/v1/generation?id=gen_01ARZ3NDEKTSV4RRF
 - `native_tokens_cache_creation`: Cache creation tokens written
 - `billable_web_search_calls`: Number of billable web search calls performed during this generation
 
-> **💡 Note:** **Generation IDs:** Generation IDs are returned on every chat completion
+> **Note:**
+>
+> **Generation IDs:** Generation IDs are returned on every chat completion
 > response as the [`id`](https://platform.openai.com/docs/api-reference/chat/object#chat/object-id)
 > field, and on streaming responses are injected into the first content chunk so
 > you can capture them before the stream completes. They are also surfaced via
@@ -534,7 +538,7 @@ Use the Custom Reporting API to break down spend and usage by model, user, tag, 
 
 ### Query spend report
 
-```http filename="Endpoint"
+```http title="Endpoint"
 GET /v1/report
 ```
 
@@ -553,24 +557,24 @@ Dates are inclusive (both `start_date` and `end_date` are included) and in UTC.
 
 #### Optional query parameters
 
-| Parameter             | Type    | Description                                                                                                                                                                                                              |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `group_by`            | string  | How to aggregate results. One of `day` (default), `user`, `model`, `tag`, `provider`, `credential_type`, `zero_data_retention`, `api_key_name`.                                                                          |
-| `date_part`           | string  | Time granularity when `group_by=day`. One of `day` (default) or `hour`.                                                                                                                                                  |
+| Parameter             | Type    | Description                                                                                                                                                                                                                                                                                                        |
+| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `group_by`            | string  | How to aggregate results. One of `day` (default), `user`, `model`, `tag`, `provider`, `credential_type`, `zero_data_retention`, `api_key_name`.                                                                                                                                                                    |
+| `date_part`           | string  | Time granularity when `group_by=day`. One of `day` (default) or `hour`.                                                                                                                                                                                                                                            |
 | `api_key_id`          | string  | Filter by a stable API key ID. Use `self` for the AI Gateway API key that authenticated the report request. `self` requires AI Gateway API key authentication. The API returns a `400` response for `self` with OIDC tokens, personal access tokens, or app tokens. Omit this parameter to report across the team. |
-| `user_id`             | string  | Filter by a specific user ID.                                                                                                                                                                                            |
-| `model`               | string  | Filter by a specific model in `creator/model-name` format.                                                                                                                                                               |
-| `provider`            | string  | Filter by provider.                                                                                                                                                                                                      |
-| `credential_type`     | string  | Filter by credential type: `byok` or `system`.                                                                                                                                                                           |
-| `zero_data_retention` | boolean | Filter to ZDR-requested vs non-ZDR requests.                                                                                                                                                                             |
-| `tags`                | string  | Filter by one or more comma-separated tags. By default, requests match when they contain any listed tag.                                                                                                                 |
-| `tags_match`          | string  | Match mode for `tags`. Use `any` to match requests with any listed tag, or `all` to require every listed tag. Defaults to `any`.                                                                                         |
+| `user_id`             | string  | Filter by a specific user ID.                                                                                                                                                                                                                                                                                      |
+| `model`               | string  | Filter by a specific model in `creator/model-name` format.                                                                                                                                                                                                                                                         |
+| `provider`            | string  | Filter by provider.                                                                                                                                                                                                                                                                                                |
+| `credential_type`     | string  | Filter by credential type: `byok` or `system`.                                                                                                                                                                                                                                                                     |
+| `zero_data_retention` | boolean | Filter to ZDR-requested vs non-ZDR requests.                                                                                                                                                                                                                                                                       |
+| `tags`                | string  | Filter by one or more comma-separated tags. By default, requests match when they contain any listed tag.                                                                                                                                                                                                           |
+| `tags_match`          | string  | Match mode for `tags`. Use `any` to match requests with any listed tag, or `all` to require every listed tag. Defaults to `any`.                                                                                                                                                                                   |
 
 API key names are not unique, so use `api_key_id` when filtering by API key.
 
 #### Example request
 
-```bash filename="terminal"
+```bash title="terminal"
 curl "https://ai-gateway.vercel.sh/v1/report?start_date=2026-01-01&end_date=2026-01-31&group_by=model" \
   -H "Authorization: Bearer $AI_GATEWAY_API_KEY"
 ```
@@ -581,7 +585,7 @@ For the full response shape, sample JSON, and the per-field reference (which gro
 
 Errors return a JSON body with an `error` field. Some endpoints additionally include a `type` discriminator on the error object.
 
-```json filename="Error response"
+```json title="Error response"
 {
   "error": {
     "message": "Invalid request body",
@@ -590,48 +594,20 @@ Errors return a JSON body with an `error` field. Some endpoints additionally inc
 }
 ```
 
-| Status | Meaning                                                                                                  |
-| ------ | -------------------------------------------------------------------------------------------------------- |
-| `400`  | Invalid request body, missing required fields, or validation error.                                      |
-| `401`  | Authentication failed (invalid API key or OIDC token).                                                   |
-| `402`  | No positive credit balance (for example, a paid `/v1/report` query).                                     |
-| `403`  | Endpoint requires a paid plan (for example, Hobby and Pro-trial cannot query `/v1/report`).              |
-| `404`  | Resource not found (for example, a generation that doesn't exist).                                       |
-| `500`  | Internal server error.                                                                                   |
-| `503`  | A backing service is misconfigured or unavailable.                                                       |
-
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
+| Status | Meaning                                                                                     |
+| ------ | ------------------------------------------------------------------------------------------- |
+| `400`  | Invalid request body, missing required fields, or validation error.                         |
+| `401`  | Authentication failed (invalid API key or OIDC token).                                      |
+| `402`  | No positive credit balance (for example, a paid `/v1/report` query).                        |
+| `403`  | Endpoint requires a paid plan (for example, Hobby and Pro-trial cannot query `/v1/report`). |
+| `404`  | Resource not found (for example, a generation that doesn't exist).                          |
+| `500`  | Internal server error.                                                                      |
+| `503`  | A backing service is misconfigured or unavailable.                                          |
 
 ---
 
-[View full sitemap](https://vercel.com/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](https://vercel.com/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](https://vercel.com/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](https://vercel.com/agents.md)

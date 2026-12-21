@@ -235,6 +235,7 @@ The following API resources are available outside of project and group contexts 
 | [Dependency list exports](dependency_list_export.md)                                         | `/pipelines/:id/dependency_list_exports`, `/projects/:id/dependency_list_exports`, `/groups/:id/dependency_list_exports`, `/security/dependency_list_exports/:id`, `/security/dependency_list_exports/:id/download` |
 | [Deploy keys](deploy_keys.md)                                                                | `/deploy_keys` (also available for projects) |
 | [Deploy tokens](deploy_tokens.md)                                                            | `/deploy_tokens` (also available for projects and groups) |
+| [Encryption key rotations](admin/encryption_key_rotations.md)                                | `/admin/encryption_key_rotations` |
 | [Events](events.md)                                                                          | `/events`, `/users/:id/events` (also available for projects) |
 | [Experiments](experiments.md) (internal)                                                     | `/experiments` |
 | [Feature flags](features.md)                                                                 | `/features` |

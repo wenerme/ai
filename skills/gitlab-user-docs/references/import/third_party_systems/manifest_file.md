@@ -49,16 +49,18 @@ In this example, GitLab creates the following projects:
 
 To import repositories by using a manifest file:
 
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
-1. Select **Import project**.
-1. Select **Manifest file**.
+1. In the upper-right corner, select  () and .
+1. Select .
+1. Select .
 1. Select a group you want to import to.
 1. Choose an XML-formatted manifest file to use.
-1. Select **List available repositories**. You are redirected to the import status page with a projects list based on
+1. Select . You are redirected to the import status page with a projects list based on
    the manifest file.
 1. To import:
-   - All projects for the first time, select **Import all repositories**.
-   - Individual projects again, select **Re-import**. Specify a new name and select **Re-import** again. Re-importing
+   - All projects for the first time, above the list, select **Import `<N>` repositories**,
+     where `<N>` is the number of projects in the list.
+   - Individual projects again, select  () > .
+     Specify a new name and select  again. Re-importing
      creates a new copy of the source project.
 
 ## Related topics

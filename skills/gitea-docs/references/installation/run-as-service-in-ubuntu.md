@@ -6,61 +6,35 @@ aliases:
 
 # Run as a Linux service
 
-You can run Gitea as a Linux service, using either systemd or supervisor. The steps below tested on Ubuntu 16.04, but those should work on any Linux distributions (with little modification).
-
 ## Using systemd
 
-Copy the sample [gitea.service](https://github.com/go-gitea/gitea/blob/main/contrib/service/systemd/gitea.service) to `/etc/systemd/system/gitea.service`, then edit the file with your favorite editor.
+1. Copy [gitea.service](https://github.com/go-gitea/gitea/blob/main/contrib/service/systemd/gitea.service) to `/etc/systemd/system/gitea.service`.
+2. Set the user, home directory and paths. Uncomment required dependencies.
+3. If you change the port, set `HTTP_PORT` under `[server]` in `app.ini` and adjust `ROOT_URL`.
+   For HTTP, `--port 8080` in `ExecStart` requires write access to `app.ini`.
+4. Run `sudo systemctl enable gitea --now` or use both commands below.
 
-Uncomment any service that needs to be enabled on this host, such as MySQL.
+   ```sh
+   sudo systemctl enable gitea
+   sudo systemctl start gitea
+   ```
 
-Change the user, home directory, and other required startup values. Change the
-PORT or remove the -p flag if default port is used.
+## Using Supervisor
 
-Enable and start Gitea at boot:
+1. On Ubuntu, install Supervisor and create the log directory.
 
-```
-sudo systemctl enable gitea
-sudo systemctl start gitea
-```
+   ```sh
+   sudo apt install supervisor
+   sudo mkdir -p /var/log/gitea
+   ```
 
-If you have systemd version 220 or later, you can enable and immediately start Gitea at once by:
+2. Append the [sample configuration](https://github.com/go-gitea/gitea/blob/main/contrib/service/supervisor/gitea) to `/etc/supervisor/supervisord.conf`.
+3. Adjust the user (`git`), home (`/home/git`), `directory` and `command`.
+4. Run `sudo systemctl enable supervisor --now` or use both commands below.
 
-```
-sudo systemctl enable gitea --now
-```
+   ```sh
+   sudo systemctl enable supervisor
+   sudo systemctl start supervisor
+   ```
 
-## Using supervisor
-
-Install supervisor by running below command in terminal:
-
-```
-sudo apt install supervisor
-```
-
-Create a log dir for the supervisor logs:
-
-```
-# assuming Gitea is installed in /home/git/gitea/
-mkdir /home/git/gitea/log/supervisor
-```
-
-Append the configuration from the sample
-[supervisord config](https://github.com/go-gitea/gitea/blob/main/contrib/service/supervisor/gitea) to `/etc/supervisor/supervisord.conf`.
-
-Using your favorite editor, change the user (`git`) and home
-(`/home/git`) settings to match the deployment environment. Change the PORT
-or remove the -p flag if default port is used.
-
-Lastly enable and start supervisor at boot:
-
-```
-sudo systemctl enable supervisor
-sudo systemctl start supervisor
-```
-
-If you have systemd version 220 or later, you can enable and immediately start supervisor by:
-
-```
-sudo systemctl enable supervisor --now
-```
+5. Load the configuration with `sudo supervisorctl update`.

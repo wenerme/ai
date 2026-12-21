@@ -158,8 +158,8 @@
   "google-ai-docs/pricing.md": {
     "url": "https://aistudio.google.com/docs/pricing",
     "skill": "google-ai-docs",
-    "size": 123579,
-    "updatedAt": "2026-12-19T05:04:50.188Z"
+    "size": 123669,
+    "updatedAt": "2026-12-21T19:58:13.307Z"
   },
   "google-ai-docs/rate-limits.md": {
     "url": "https://aistudio.google.com/docs/rate-limits",
@@ -260,8 +260,8 @@
   "google-ai-docs/models/gemini-live-duplex-1.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
     "skill": "google-ai-docs",
-    "size": 10149,
-    "updatedAt": "2026-12-17T11:36:12.588Z"
+    "size": 10239,
+    "updatedAt": "2026-12-21T19:58:21.341Z"
   },
   "google-ai-docs/live-api/duplex.md": {
     "url": "https://aistudio.google.com/docs/live-api/duplex",

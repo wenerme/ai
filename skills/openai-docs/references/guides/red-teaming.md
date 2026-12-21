@@ -17,6 +17,8 @@ For the broader open-source methodology, see Promptfoo’s [LLM red teaming guid
 
 ## Enterprise availability
 
+With [OpenAI-hosted Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-enterprise.md), you can [run a red team scan](https://developers.openai.com/api/docs/guides/promptfoo-red-teaming.md) from your own network and [review findings](https://developers.openai.com/api/docs/guides/promptfoo-reports.md) with other members of your API project.
+
 OpenAI Red Teaming is available for enterprise customers that need a managed offering for red teaming AI applications and agents. Enterprise workflows can support broader coordination, review, and reporting needs than a standalone local workflow.
 
 ## Red teaming and evals

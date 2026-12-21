@@ -6,62 +6,45 @@ aliases:
 
 # Support Options
 
-- [Paid Commercial Support](https://about.gitea.com/)
+- [Commercial support](https://about.gitea.com/)
 - [Discord](https://discord.gg/Gitea)
 - [Forum](https://forum.gitea.com/)
 - [Matrix](https://matrix.to/#/#gitea-space:matrix.org)
-  - NOTE: Most of the Matrix channels are bridged with their counterpart in Discord and may experience some degree of flakiness with the bridge process.
-- Chinese Support
-  - [Discourse Chinese Category](https://forum.gitea.com/c/5-category/5)
-  - QQ Group 328432459
+- Chinese [forum](https://forum.gitea.com/c/chinese-only/5) or QQ group 328432459
 
-# Bug Report
+## Report a bug
 
-If you found a bug, please [create an issue on GitHub](https://github.com/go-gitea/gitea/issues).
+[Open a GitHub issue](https://github.com/go-gitea/gitea/issues).
 
-> **note**: When asking for support, it may be a good idea to have the following available so that the person helping has all the info they need:
+> **note**: Remove sensitive data from `app.ini` before sharing it.
 
-1. Your `app.ini` (with any sensitive data scrubbed as necessary).
-2. Any error messages you are seeing.
-3. The Gitea logs, and all other related logs for the situation.
-   - It's more useful to collect `trace` / `debug` level logs (see the next section).
-   - When using systemd, use `journalctl --lines 1000 --unit gitea` to collect logs.
-   - When using docker, use `docker logs --tail 1000 <gitea-container>` to collect logs.
-4. Reproducible steps so that others could reproduce and understand the problem more quickly and easily.
-   - [demo.gitea.com](https://demo.gitea.com) could be used to reproduce the problem.
-5. If you encounter slow/hanging/deadlock problems, please report the stacktrace when the problem occurs.
-   Go to the "Site Admin" -> "Monitoring" -> "Stacktrace" -> "Download diagnosis report".
+- List steps to reproduce the bug, preferably on [demo.gitea.com](https://demo.gitea.com).
+- Include `app.ini`, errors and relevant `debug` or `trace` logs.
+  - For systemd, run `journalctl --lines 1000 --unit gitea`.
+  - For Docker, run `docker logs --tail 1000 <gitea-container>`.
+- For slow or stuck requests, get a stack trace from **Site Administration → Monitoring → Trace → Download diagnosis report**.
 
-# Advanced Bug Report Tips
+## Collect debug logs
 
-## More Config Options for Logs
-
-By default, the logs are outputted to console with `info` level.
-If you need to set log level and/or collect logs from files,
-you could just copy the following config into your `app.ini` (remove all other `[log]` sections),
-then you will find the `*.log` files in Gitea's log directory (default: `%(GITEA_WORK_DIR)/log`).
+Replace all `[log]` sections in `app.ini` with these settings.
 
 ```ini
-; To show all SQL logs, you can also set LOG_SQL=true in the [database] section
 [log]
 LEVEL=debug
 MODE=console,file
 ```
 
-## Collecting Stacktrace by Command Line
+Find log files in `%(GITEA_WORK_DIR)/log` by default.
+For SQL logs, set `LOG_SQL=true` under `[database]`.
 
-Gitea could use Golang's pprof handler and toolchain to collect stacktrace and other runtime information.
+## Collect a stack trace without the web UI
 
-If the web UI stops working, you could try to collect the stacktrace by command line:
+1. Enable profiling in `app.ini`.
 
-1. Set `app.ini`:
+   ```ini
+   [server]
+   ENABLE_PPROF = true
+   ```
 
-    ```
-    [server]
-    ENABLE_PPROF = true
-    ```
-
-2. Restart Gitea
-
-3. Try to trigger the bug, when the requests get stuck for a while,
-   use `curl` or browser to visit: `http://127.0.0.1:6060/debug/pprof/goroutine?debug=1` to get the stacktrace.
+2. Restart Gitea and reproduce the problem.
+3. While requests hang, open `http://127.0.0.1:6060/debug/pprof/goroutine?debug=1` on the server with `curl` or a browser.

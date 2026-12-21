@@ -6,169 +6,145 @@ aliases:
 
 # Backup and Restore
 
-Gitea currently has a `dump` command that will save the installation to a ZIP file. This
-file can be unpacked and used to restore an instance.
+**Keep Gitea stopped during backups and restores.**
 
-## Backup Consistency
+## Back up Gitea
 
-To ensure the consistency of the Gitea instance, it must be shutdown during backup.
+If you disabled attachments, add `--skip-attachment-data` to `gitea dump`.
 
-Gitea consists of a database, files and git repositories, all of which change when it is used. For instance, when a migration is in progress, a transaction is created in the database while the git repository is being copied over. If the backup happens in the middle of the migration, the git repository may be incomplete although the database claims otherwise because it was dumped afterwards. The only way to avoid such race conditions is by stopping the Gitea instance during the backups.
-
-## Backup Command (`dump`)
-
-Switch to the user running Gitea: `su git`. Run `./gitea dump -c /path/to/app.ini` in the Gitea installation
-directory. There should be some output similar to the following:
-
-```log
-2016/12/27 22:32:09 Creating tmp work dir: /tmp/gitea-dump-417443001
-2016/12/27 22:32:09 Dumping local repositories.../home/git/repositories
-2016/12/27 22:32:22 Dumping database...
-2016/12/27 22:32:22 Packing dump files...
-2016/12/27 22:32:34 Removing tmp work dir: /tmp/gitea-dump-417443001
-2016/12/27 22:32:34 Finish dumping in file gitea-dump-1482906742.zip
-```
-
-Inside the `gitea-dump-1482906742.zip` file, will be the following:
-
-- `app.ini` - Optional copy of configuration file if originally stored outside the default `custom/` directory
-- `custom/` - All config or customization files in `custom/`.
-- `data/` - Data directory (APP_DATA_PATH), except sessions if you are using file session. This directory includes `attachments`, `avatars`, `lfs`, `indexers`, SQLite file if you are using SQLite.
-- `repos/` - Complete copy of the repository directory.
-- `gitea-db.sql` - SQL dump of database
-- `log/` - Various logs. They are not needed for a recovery or migration.
-
-Intermediate backup files are created in a temporary directory specified either with the
-`--tempdir` command-line parameter or the `TMPDIR` environment variable.
-
-## Backup the database
-
-The SQL dump created by `gitea dump` uses XORM and Gitea admins may prefer to use the native the MySQL and PostgreSQL dump tools instead. There are still open issues when using XORM for dumping the database that may cause problems when attempting to restore it.
+For [binary installations](../installation/from-binary.md), switch to the service account (`su git`). Run the dump in a writable directory.
 
 ```sh
-# mysql
-mysqldump -u$USER -p$PASS --database $DATABASE > gitea-db.sql
-# postgres
-pg_dump -U $USER $DATABASE > gitea-db.sql
+GITEA_WORK_DIR=/var/lib/gitea /usr/local/bin/gitea dump -c /etc/gitea/app.ini
 ```
 
-### Using Docker (`dump`)
+### Back up with Docker
 
-There are a few caveats for using the `dump` command with Docker.
+1. In the Compose directory, create `backup/` writable by `RUN_USER` (default `git`, UID and GID 1000).
+2. Stop the Gitea service (`server` here) and run the dump. For the rootless image, omit `su-exec git`.
 
-The command has to be executed with the `RUN_USER = <OS_USERNAME>` specified in `gitea/conf/app.ini`; and, for the zipping of the backup folder to occur without permission error the command `docker exec` must be executed inside of the `--tempdir`.
+   ```sh
+   docker compose stop server
+   docker compose run --rm -v "$PWD/backup:/backup" -w /backup server su-exec git gitea dump
+   ```
 
-Example:
+### Archive contents
 
-```bash
-docker exec -u <OS_USERNAME> -it -w <--tempdir> $(docker ps -qf 'name=^<NAME_OF_DOCKER_CONTAINER>$') bash -c '/usr/local/bin/gitea dump -c </path/to/app.ini>'
-```
+`gitea dump` writes `gitea-dump-<timestamp>.zip` to the current directory. Use `--file` to change the destination.
 
-\*Note: `--tempdir` refers to the temporary directory of the docker environment used by Gitea; if you have not specified a custom `--tempdir`, then Gitea uses `/tmp` or the `TMPDIR` environment variable of the docker container. For `--tempdir` adjust your `docker exec` command options accordingly.
+| Path | Contents |
+| --- | --- |
+| `app.ini` | Gitea configuration |
+| `custom/` | Custom files outside `data/` |
+| `data/` | `APP_DATA_PATH` contents except file sessions |
+| `data/attachments/`, `data/lfs/`, `data/packages/` | Local or S3/MinIO objects for enabled features |
+| `repos/` | Git repositories |
+| `gitea-db.sql` | SQL dump |
+| `log/` | Logs |
 
-The result should be a file, stored in the `--tempdir` specified, along the lines of: `gitea-dump-1482906742.zip`
+Use `--skip-lfs-data` or `--skip-package-data` to omit objects. `--skip-repository` also skips LFS.
+Back up data for disabled features, skipped files and other bucket contents separately.
+For the standard Docker image, also back up and restore `/data/ssh`.
 
-## Restore Command (`restore`)
+### Back up the database
 
-There is currently no support for a recovery command. It is a manual process that mostly
-involves moving files to their correct locations and restoring a database dump.
+For MySQL or PostgreSQL, also create a native dump. The archived SQL can fail to import.
 
-Example:
+- MySQL `mysqldump -u "$USER" -p "$DATABASE" > gitea-native.sql`
+- PostgreSQL `pg_dump -U "$USER" "$DATABASE" > gitea-native.sql`
 
-```sh
-unzip gitea-dump-1610949662.zip
-cd gitea-dump-1610949662
-mv app.ini /etc/gitea/conf/app.ini
-mv data/* /var/lib/gitea/data/
-mv log/* /var/lib/gitea/log/
-mv repos/* /var/lib/gitea/data/gitea-repositories/
-chown -R gitea:gitea /etc/gitea/conf/app.ini /var/lib/gitea
+Restart Gitea after all backups finish (`docker compose up -d server` for Docker).
 
-# mysql
-mysql --default-character-set=utf8mb4 -u$USER -p$PASS $DATABASE <gitea-db.sql
-# sqlite3
-sqlite3 $DATABASE_PATH <gitea-db.sql
-# postgres
-psql -U $USER -d $DATABASE < gitea-db.sql
+## Restore Gitea
 
-service gitea restart
-```
+1. Stop Gitea (`docker compose stop server` for Docker).
+2. Set aside the old data. Use an empty database and clean directories or volumes.
+3. In the backup directory, run `unzip gitea-dump-1610949662.zip -d restore`.
+4. Restore the [database](#database), then follow the [binary](#binary-installation) or [Docker](#docker) steps.
 
-Repository Git Hooks should be regenerated if installation method is changed (eg. binary -> Docker), or if Gitea is installed to a different directory than the previous installation.
+When migrating, move `app.ini`, custom files and SQLite to their new locations. Update paths before regenerating hooks.
+Restore attachments, LFS objects and packages to their configured paths or original bucket prefixes.
 
-With Gitea running, and from the directory Gitea's binary is located, execute: `./gitea admin regenerate hooks`
+### Database
 
-This ensures that application and configuration file paths in repository Git Hooks are consistent and applicable to the current installation. If these paths are not updated, repository `push` actions will fail.
+In the backup directory, import `gitea-native.sql` or use `restore/gitea-db.sql` if you only have the ZIP.
 
-If you still have issues, consider running `./gitea doctor check` to inspect possible errors (or run with `--fix`).
+- MySQL `mysql --default-character-set=utf8mb4 -u "$USER" -p "$DATABASE" < gitea-native.sql`
+- PostgreSQL `psql -U "$USER" -d "$DATABASE" < gitea-native.sql`
 
-### Using Docker (`restore`)
+For SQLite, skip the import if the archive includes the file at `[database] PATH`. Otherwise, run `sqlite3 /path/to/gitea.db < restore/gitea-db.sql` on an empty database.
 
-There is also no support for a recovery command in a Docker-based gitea instance. The restore process contains the same steps as described in the previous section but with different paths.
+### Binary installation
 
-Example:
+1. Restore the files as root.
 
-```sh
-# open bash session in container
-docker exec --user git -it 2a83b293548e bash
-# unzip your backup file within the container
-unzip gitea-dump-1610949662.zip
-cd gitea-dump-1610949662
-# restore the gitea data
-mv data/* /data/gitea
-# restore the repositories itself
-mv repos/* /data/git/repositories/
-# adjust file permissions
-chown -R git:git /data
-# Regenerate Git Hooks
-/usr/local/bin/gitea -c '/data/gitea/conf/app.ini' admin regenerate hooks
-```
+   ```sh
+   cd restore
+   cp app.ini /etc/gitea/app.ini
+   cp -a data/. /var/lib/gitea/data/
+   cp -a repos/. /var/lib/gitea/data/gitea-repositories/
+   if [ -d custom ]; then cp -a custom/. /var/lib/gitea/custom/; fi
+   chown root:git /etc/gitea/app.ini
+   chmod 640 /etc/gitea/app.ini
+   chown -R git:git /var/lib/gitea
+   ```
 
-The default user in the gitea container is `git` (1000:1000). Please replace `2a83b293548e` with your gitea container id or name.
+2. As `git`, run `export GITEA_WORK_DIR=/var/lib/gitea`.
+   - If paths or the installation method changed, run `gitea admin regenerate hooks -c /etc/gitea/app.ini`.
+   - If Gitea manages OpenSSH's `authorized_keys`, run `gitea admin regenerate keys -c /etc/gitea/app.ini`.
+3. Run `service gitea start` as root.
 
-### Using Docker-rootless (`restore`)
+For diagnostics, run `gitea doctor check -c /etc/gitea/app.ini` as `git`. Add `--fix` to apply repairs.
 
-The restore workflow in Docker-rootless containers differs only in the directories to be used:
+### Docker
 
-```sh
-# open bash session in container
-docker exec --user git -it 2a83b293548e bash
-# unzip your backup file within the container
-unzip gitea-dump-1610949662.zip
-cd gitea-dump-1610949662
-# restore the app.ini
-mv data/conf/app.ini /etc/gitea/app.ini
-# restore the gitea data
-mv data/* /var/lib/gitea
-# restore the repositories itself
-mv repos/* /var/lib/gitea/git/repositories
-# adjust file permissions
-chown -R git:git /etc/gitea/app.ini /var/lib/gitea
-# Regenerate Git Hooks
-/usr/local/bin/gitea -c '/etc/gitea/app.ini' admin regenerate hooks
-```
+1. From the Compose directory, open a shell with the backup mounted.
 
-### Using `gitea dump` to convert database types
+   ```sh
+   docker compose run --rm -v "$PWD/backup/restore:/tmp/restore:ro" -w /tmp/restore server bash
+   ```
 
-The `gitea dump` command can produce a SQL file that can be read by another database type, which is useful to convert the database to another in case you did not choose the correct one during the first installation.
+2. Restore the files for your image.
 
-Note that this conversion process is not well-tested, which is why it is recommended to choose the final database type during the first installation without attempting to change it afterwards.
+   **Standard image**
 
-Stop the Gitea server, then make sure you have a full backup of your original database.
+   ```sh
+   cp -a data/. /data/gitea/
+   if [ -d data/lfs ]; then mv /data/gitea/lfs /data/git/; fi
+   mkdir -p /data/git/repositories
+   cp -a repos/. /data/git/repositories/
+   chown -R git:git /data/gitea /data/git
+   su-exec git gitea admin regenerate hooks
+   su-exec git gitea admin regenerate keys
+   ```
 
-Before attempting the conversion, ensure that the original database is clean. Run `gitea doctor check --all --fix` and `gitea doctor recreate-table` to address common issues.
+   **Rootless image**
 
-Use the `--database` flag to get a Gitea dump with the SQL file in the target format, in this example PostgreSQL: `gitea dump --database postgres`, then extract the file `gitea-db.sql` from the generated ZIP file.
+   ```sh
+   cp app.ini /etc/gitea/app.ini
+   cp -a data/. /var/lib/gitea/
+   mkdir -p /var/lib/gitea/git/repositories /var/lib/gitea/data
+   if [ -d data/lfs ]; then mv /var/lib/gitea/lfs /var/lib/gitea/git/; fi
+   if [ -d data/attachments ]; then mv /var/lib/gitea/attachments /var/lib/gitea/data/; fi
+   cp -a repos/. /var/lib/gitea/git/repositories/
+   gitea admin regenerate hooks
+   ```
 
-Create the PostgreSQL Gitea user and Gitea database. Then, import the SQL file as the Gitea user into the Gitea database, using commands such as:
+3. Run `exit`, then `docker compose up -d server` on the host.
 
-```sh
-sudo -u postgres psql -d gitea
-gitea=# SET synchronous_commit TO off
-gitea=# SET on_error_stop TO on
-gitea=# \i gitea-db.sql
-```
+## Convert database types
 
-Disabling `synchronous_commit` makes PostgreSQL less resilient to crashes, but makes the import a lot faster. Since we already have a backup of the original database and we can check that the import completes successfully, it should be a good trade-off.
+**Stop Gitea and back up the original database first.**
 
-After the import is completed, set up Gitea to use PostgreSQL and start the Gitea server again. Good luck!
+1. Run `gitea doctor check --all --fix`, then `gitea doctor recreate-table`.
+2. For PostgreSQL, run `gitea dump --database postgres` and extract `gitea-db.sql` from the ZIP.
+3. Create the PostgreSQL user and database, then run `psql -h localhost -U gitea -d gitea`.
+4. Import the SQL file. With `synchronous_commit` off, a crash can cause data loss.
+
+   ```sql
+   SET synchronous_commit TO off;
+   \set ON_ERROR_STOP on
+   \i gitea-db.sql
+   ```
+
+5. After a successful import, configure Gitea to use PostgreSQL and start it.

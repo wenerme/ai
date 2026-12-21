@@ -167,7 +167,7 @@ To make this configuration publicly accessible:
    - The issuer claim `iss:` in the ID Tokens and the `issuer:` value in the OpenID configuration would be:
      `https://example-oidc-configuration-s3-bucket.s3.eu-north-1.amazonaws.com`
 
-1. Optional. Use an OpenID configuration validator like the [OpenID Configuration Endpoint Validator](https://www.oauth2.dev/tools/openid-configuration-validator)
+1. Optional. Use an OpenID configuration validator like the [OpenID Configuration Endpoint Validator](https://oauth2.dev/tools/openid-configuration-validator)
    to validate your publicly available OpenID configuration.
 1. Configure a custom issuer claim for your ID tokens. By default, GitLab ID tokens
    have the issuer claim `iss:` set as the address of your GitLab instance, for example: `http://gitlab.example.com`.

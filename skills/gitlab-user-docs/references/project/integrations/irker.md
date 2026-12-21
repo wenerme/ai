@@ -38,24 +38,24 @@ need to follow the first steps of the next section.
 
 ## Complete these steps in GitLab
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **Integrations**.
-1. Select **irker (IRC gateway)**.
-1. Under **Enable integration**, select the **Active** checkbox.
-1. Optional. Under **Server host**, enter the server host address where `irkerd` runs. If empty,
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Select .
+1. Under , select the  checkbox.
+1. Optional. Under , enter the server host address where `irkerd` runs. If empty,
    it defaults to `localhost`.
-1. Optional. Under **Server port**, enter the server port of `irkerd`. If empty, it defaults to `6659`.
-1. Optional. Under **Default IRC URI**, enter the default IRC URI, in the format `irc[s]://domain.name`.
-   It's prepended to every channel or user provided under **Recipients**, which is not a full URI.
-1. Under **Recipients**, enter the users or channels to receive updates, separated by spaces
+1. Optional. Under , enter the server port of `irkerd`. If empty, it defaults to `6659`.
+1. Optional. Under , enter the default IRC URI, in the format `irc[s]://domain.name`.
+   It's prepended to every channel or user provided under , which is not a full URI.
+1. Under , enter the users or channels to receive updates, separated by spaces
    (for example, `#channel1 user1`). For more details, see [Enter irker recipients](#enter-irker-recipients).
-1. Optional. To highlight messages, select the **Colorize messages** checkbox.
-1. Optional. Select **Test settings**.
-1. Select **Save changes**.
+1. Optional. To highlight messages, select the  checkbox.
+1. Optional. Select .
+1. Select .
 
 ## Enter irker recipients
 
-If you left the **Default IRC URI** text box empty, enter recipients as a full URI:
+If you left the  text box empty, enter recipients as a full URI:
 `irc[s]://irc.network.net[:port]/#channel`. If you entered a default IRC URI there, you can use just
 channel or user names.
 

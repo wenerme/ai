@@ -54,23 +54,23 @@ Importing large projects can take several minutes depending on the size of the i
 
 To import Jira issues to a GitLab project:
 
-1. On the  **Work items** page, select **Actions** () > **Import from Jira**.
-1. Select the **Import from** dropdown list and select the Jira project that you wish to import issues from.
+1. On the   page, select  () > .
+1. Select the  dropdown list and select the Jira project that you wish to import issues from.
 
-   In the **Jira-GitLab user mapping template** section, the table shows to which GitLab users your Jira
+   In the  section, the table shows to which GitLab users your Jira
    users are mapped.
    When the form appears, the dropdown list defaults to the user conducting the import.
 
-1. To change any of the mappings, select the dropdown list in the **GitLab username** column and
+1. To change any of the mappings, select the dropdown list in the  column and
    select the user you want to map to each Jira user.
 
    The dropdown list may not show all the users, so use the search bar to find a specific
    user in this GitLab project.
 
-1. Select **Continue**. You're presented with a confirmation that the import has started.
+1. Select . You're presented with a confirmation that the import has started.
 
    While the import is running in the background, you can go
-   to the **Work items** page to see the new issues (work items of type Issue) appearing in the list.
+   to the  page to see the new issues (work items of type Issue) appearing in the list.
 
 1. To check the status of your import, go to the Jira import page again.
 
@@ -88,8 +88,8 @@ To import your Jira issue data from a CSV file into your GitLab project:
    1. Sign in to your GitLab account and [create a group](../../group/_index.md#create-a-group) to host your migrated projects.
    1. In the new group, [create a new project](../../project/_index.md#create-a-blank-project) to hold the migrated Jira issues.
 1. Import the Jira data into GitLab:
-   1. In your new GitLab project, in the left sidebar, select **Plan** > **Work items**.
-   1. Select **Actions** () > **Import from Jira**.
+   1. In your new GitLab project, in the left sidebar, select  > .
+   1. Select  () > .
    1. Follow the on-screen instructions to complete the import process.
 1. Verify the migration:
    1. Review the imported issues to ensure the project migrated to GitLab successfully.

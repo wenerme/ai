@@ -513,7 +513,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-16",
+  	compatibilityDate: "2026-12-21",
   	env: {
   		PRIVATE_API: bindings.vpcService({
   			id: "e6a0817c-79c5-40ca-9776-a1c019defe70",
@@ -533,7 +533,7 @@ Wrangler
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-16",
+	"compatibility_date": "2026-12-21",
 	"vpc_services": [
 		{
 			"binding": "PRIVATE_API",
@@ -550,7 +550,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-21"
 
 [[vpc_services]]
 binding = "PRIVATE_API"
@@ -575,7 +575,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-16",
+  	compatibilityDate: "2026-12-21",
   	env: {
   		PRIVATE_API: bindings.vpcService({
   			id: "daf43e8c-a81a-4242-9912-4a2ebe4fdd79",
@@ -641,7 +641,7 @@ Workers VPC uses the following account roles:
 
 - `Connectivity Directory Read` to view Workers VPC Services and Tunnels.
 - `Connectivity Directory Bind` to list, read, and bind VPC Services in Workers.
-- `Connectivity Directory Admin` to create, update, and delete VPC Services, and bind directly to tunnels through a VPC Network binding.
+- `Connectivity Directory Admin` to create, update, and delete VPC Services, and to use [VPC Network bindings](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#required-roles).
 
 For role definitions, refer to [Roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles).
 
@@ -665,7 +665,7 @@ npx wrangler logout
 npx wrangler login
 ```
 
-If you authenticate with an API token (`CLOUDFLARE_API_TOKEN`), ensure the token belongs to a user with the required roles.
+If you authenticate with an API token (`CLOUDFLARE_API_TOKEN`), include the required permission for the account in the token.
 
 ## Next steps
 

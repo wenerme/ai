@@ -59,6 +59,8 @@ from pathlib import Path
 
 from console_encoding import configure_utf8_stdio
 from config import load_prefixed_env_file, resolve_env_path
+from project_management.image_policy import AI_IMAGE_PATHS, design_image_sources
+from project_management.spec_blocks import project_information
 
 configure_utf8_stdio()
 
@@ -451,18 +453,6 @@ def _resolve_backend() -> tuple[object, str]:
     sys.exit(1)
 
 
-_AI_IMAGE_PATH_ROW_RE = re.compile(
-    r"^\s*\|\s*AI Image Acquisition Path\s*\|\s*([^|]+?)\s*\|\s*$",
-    re.MULTILINE,
-)
-VALID_AI_IMAGE_ACQUISITION_PATHS = {
-    "api",
-    "auto",
-    "host-native",
-    "manual",
-}
-
-
 def _project_design_spec_for_manifest(manifest_path: str) -> Path | None:
     """Return a project Design Spec for an images/ manifest, when present."""
     path = Path(manifest_path).resolve()
@@ -480,20 +470,14 @@ def _confirmed_image_acquisition_path_for_manifest(
     if design_spec is None:
         return None
     try:
-        text = design_spec.read_text(encoding="utf-8")
-    except OSError:
+        info = project_information(design_spec.read_text(encoding="utf-8-sig"))
+        sources = design_image_sources(info)
+        if "ai" not in sources and "unrestricted" not in sources:
+            return None
+    except (OSError, ValueError):
         return None
-    match = _AI_IMAGE_PATH_ROW_RE.search(text)
-    if not match:
-        return None
-    value = match.group(1).strip().lstrip("`*_ ").strip()
-    token_match = re.match(
-        r"^(host[\s_-]*native|api|auto|manual)(?![A-Za-z0-9_-])",
-        value,
-        re.IGNORECASE,
-    )
-    selected = token_match.group(1) if token_match else value
-    return re.sub(r"[\s_]+", "-", selected.strip().lower())
+    # A token prefix (for example "api / manual") is not explicit consent.
+    return info.get("AI Image Acquisition Path") or None
 
 
 def _guard_confirmed_non_api_path(manifest_path: str) -> None:
@@ -502,9 +486,9 @@ def _guard_confirmed_non_api_path(manifest_path: str) -> None:
     if design_spec is None:
         return
     acquisition_path = _confirmed_image_acquisition_path_for_manifest(manifest_path)
-    if acquisition_path not in VALID_AI_IMAGE_ACQUISITION_PATHS:
-        shown = acquisition_path or "(missing)"
-        valid = ", ".join(sorted(VALID_AI_IMAGE_ACQUISITION_PATHS))
+    if acquisition_path not in AI_IMAGE_PATHS:
+        shown = acquisition_path or "(missing or disallowed by Image Usage)"
+        valid = ", ".join(sorted(AI_IMAGE_PATHS))
         print(
             "Error: project manifest mode requires a valid "
             "AI Image Acquisition Path in design_spec.md §I.\n"

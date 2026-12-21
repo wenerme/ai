@@ -1,4 +1,4 @@
-# Duo tool calls
+# GitLab Duo Chat tool calls
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
@@ -8,7 +8,8 @@
 - `workforceUnit` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/592) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `workforce_unit_filter`. Disabled by default.
 
 This data source provides aggregated metrics about the tools that GitLab Duo Chat calls
-across your project or group, such as how often each tool is called and how often it succeeds.
+in your project or group.
+These metrics include how often each tool is called and how often it succeeds.
 
 ## Allowed modes
 

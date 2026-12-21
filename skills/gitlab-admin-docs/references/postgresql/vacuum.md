@@ -129,7 +129,8 @@ To monitor autovacuum, use the database diagnostics page or the diagnostics Rake
 
 ### Database diagnostics page
 
-The Database diagnostics page shows vacuum activity and autovacuum settings for the `main` database.
+The Database diagnostics page shows vacuum activity, the autovacuum backlog, and autovacuum
+settings for the `main` database.
 For the panels, badges, and prerequisites, see
 [Database diagnostics](diagnostics.md#use-the-database-diagnostics-page).
 
@@ -177,6 +178,9 @@ The autovacuum backlog check lists the tables that have more dead tuples than th
 which PostgreSQL vacuums them, and warns when a table is far past that threshold. It reports only
 tables with more than 10,000 dead tuples. Use it to find the tables that autovacuum does not keep
 up with. The worker count in the report helps you find the cause.
+
+The Database diagnostics page shows the same backlog and the same finding in the
+[Autovacuum backlog](diagnostics.md#autovacuum-backlog) panel.
 
 #### How the check measures urgency
 
@@ -290,8 +294,8 @@ as the `ash` schema of pg_ash, are not reported.
 
 ### Check dead tuples and freeze age
 
-The Rake task reports tables whose dead tuples exceed their autovacuum threshold. See
-[Autovacuum backlog](#autovacuum-backlog).
+The Database diagnostics page and the Rake task report tables whose dead tuples exceed their
+autovacuum threshold. See [Autovacuum backlog](#autovacuum-backlog).
 
 Neither the Database diagnostics page nor the Rake task reports freeze age. Query the database
 for that information instead. On Linux package installations, connect with:

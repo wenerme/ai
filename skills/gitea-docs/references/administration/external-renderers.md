@@ -6,47 +6,36 @@ aliases:
 
 # External renderers
 
-Gitea supports custom file renderings (i.e., Jupyter notebooks, asciidoc, etc.) through external binaries,
-it is just a matter of:
+External renderers process whole files. For Markdown code blocks, see the [PlantUML example](./customizing-gitea.md#example-plantuml).
 
-- installing external binaries
-- add some configuration to your `app.ini` file
-- restart your Gitea instance
+## Install renderers
 
-This supports rendering of whole files. If you want to render code blocks in markdown you would need to do something with javascript. See some examples on the [Customizing Gitea](../administration/customizing-gitea.md) page.
-
-## Installing external binaries
-
-In order to get file rendering through external binaries, their associated packages must be installed.
-If you're using a Docker image, your `Dockerfile` should contain something along this lines:
+Install the required tools on the server or add them to your `Dockerfile`.
 
 ```docker
 FROM docker.gitea.com/gitea:@dockerVersion@
-[...]
 
 COPY custom/app.ini /data/gitea/conf/app.ini
-[...]
 
 RUN apk --no-cache add asciidoctor freetype freetype-dev gcc g++ libpng libffi-dev pandoc python3-dev py3-pyzmq pipx
-# install any other package you need for your external renderers
 
 RUN pipx install jupyter docutils --include-deps --global
-# add above any other python package you may need to install
 ```
 
-## `app.ini` file configuration
+## Configure `app.ini`
 
-add one `[markup.XXXXX]` section per external renderer on your custom `app.ini`:
+1. Add one `[markup.<name>]` section per renderer. Use `jupyter-render` to replace the built-in notebook renderer.
+2. Set `IS_INPUT_FILE` to `true` for a file path or `false` for standard input.
+3. Restart Gitea.
 
 ```ini
 [markup.asciidoc]
 ENABLED = true
 FILE_EXTENSIONS = .adoc,.asciidoc
 RENDER_COMMAND = "asciidoctor -s -a showtitle --safe-mode=secure --out-file=- -"
-; Input is not a standard input but a file
 IS_INPUT_FILE = false
 
-[markup.jupyter]
+[markup.jupyter-render]
 ENABLED = true
 FILE_EXTENSIONS = .ipynb
 RENDER_COMMAND = "jupyter nbconvert --stdin --stdout --to html --template basic"
@@ -59,18 +48,17 @@ RENDER_COMMAND = "timeout 30s pandoc +RTS -M512M -RTS -f rst"
 IS_INPUT_FILE = false
 ```
 
-> **warning**: Gitea does not sanitize the input before passing it to the render command, so the command may receive untrusted or malicious content — depending on the format, this can include arbitrary imports of other files. Be familiar with the format and ensure the render command safely handles such input (the asciidoc example above uses asciidoctor's `--safe-mode=secure`, see [safe modes](https://docs.asciidoctor.org/asciidoctor/latest/safe-modes/)).
+> **warning**: The renderer receives unsanitized input. Restrict file imports with options such as Asciidoctor's [`--safe-mode=secure`](https://docs.asciidoctor.org/asciidoctor/latest/safe-modes/).
 
-If your external markup relies on additional classes and attributes on the generated HTML elements, you might need to enable custom sanitizer policies. Gitea uses the [`bluemonday`](https://godoc.org/github.com/microcosm-cc/bluemonday) package as our HTML sanitizer. The example below could be used to support server-side [KaTeX](https://katex.org/) rendering output from [`pandoc`](https://pandoc.org/).
+### Sanitizer rules
+
+Allow extra HTML attributes, such as [Pandoc](https://pandoc.org/) classes for [KaTeX](https://katex.org/).
 
 ```ini
 [markup.sanitizer.TeX]
-; Pandoc renders TeX segments as <span>s with the "math" class, optionally
-; with "inline" or "display" classes depending on context.
-; - note this is different from the built-in math support in our markdown parser which uses <code>
 ELEMENT = span
 ALLOW_ATTR = class
-REGEXP = ^\s*((math(\s+|$)|inline(\s+|$)|display(\s+|$)))+
+REGEXP = ^\s*((math(\s+|$)|inline(\s+|$)|display(\s+|$)))+$
 
 [markup.markdown]
 ENABLED         = true
@@ -78,29 +66,17 @@ FILE_EXTENSIONS = .md,.markdown
 RENDER_COMMAND  = pandoc -f markdown -t html --katex
 ```
 
-You must define `ELEMENT` and `ALLOW_ATTR` in each section.
-
-To define multiple entries, add a unique alphanumeric suffix (e.g., `[markup.sanitizer.1]` and `[markup.sanitizer.something]`).
-
-To apply a sanitisation rules only for a specify external renderer they must use the renderer name, e.g. `[markup.sanitizer.asciidoc.rule-1]`, `[markup.sanitizer.<renderer>.rule-1]`.
-
-**Note**: If the rule is defined above the renderer ini section or the name does not match a renderer it is applied to every renderer.
-
-Once your configuration changes have been made, restart Gitea to have changes take effect.
-
-**Note**: Prior to Gitea 1.12 there was a single `markup.sanitiser` section with keys that were redefined for multiple rules, however,
-there were significant problems with this method of configuration necessitating configuration through multiple sections.
+- Use unique suffixes, such as `[markup.sanitizer.1]` and `[markup.sanitizer.something]`.
+- To target one renderer, add `[markup.sanitizer.<renderer>.rule-1]` after its section.
+- Set both `ELEMENT` and `ALLOW_ATTR` for attribute rules.
 
 ### Example: HTML
-
-Render HTML files directly:
 
 ```ini
 [markup.html]
 ENABLED         = true
 FILE_EXTENSIONS = .html,.htm
 RENDER_COMMAND  = cat
-; Input is not a standard input but a file
 IS_INPUT_FILE   = true
 
 [markup.sanitizer.html.1]
@@ -114,19 +90,17 @@ ALLOW_ATTR = class
 
 ### Example: Office DOCX
 
-Display Office DOCX files with [`pandoc`](https://pandoc.org/):
-
 ```ini
 [markup.docx]
 ENABLED = true
 FILE_EXTENSIONS = .docx
-RENDER_COMMAND = "pandoc --from docx --to html --self-contained --template /path/to/basic.html"
+RENDER_COMMAND = "pandoc --from docx --to html --embed-resources --standalone --template /path/to/basic.html"
 
 [markup.sanitizer.docx.img]
 ALLOW_DATA_URI_IMAGES = true
 ```
 
-The template file has the following content:
+Save this template as `/path/to/basic.html`.
 
 ```
 $body$
@@ -134,50 +108,41 @@ $body$
 
 ### Example: Jupyter Notebook
 
-Display Jupyter Notebook files with [`nbconvert`](https://github.com/jupyter/nbconvert):
-
 ```ini
-[markup.jupyter]
+[markup.jupyter-render]
 ENABLED = true
 FILE_EXTENSIONS = .ipynb
 RENDER_COMMAND = "jupyter-nbconvert --stdin --stdout --to html --template basic"
 
-[markup.sanitizer.jupyter.img]
+[markup.sanitizer.jupyter-render.img]
 ALLOW_DATA_URI_IMAGES = true
 ```
 
-## Customizing CSS
+## Custom CSS
 
-The external renderer is specified in the .ini in the format `[markup.XXXXX]` and the HTML supplied by your external renderer will be wrapped in a `<div>` with classes `markup` and `XXXXX`. The `markup` class provides out of the box styling (as does `markdown` if `XXXXX` is `markdown`). Otherwise you can use these classes to specifically target the contents of your rendered HTML.
+Use `.markup.XXXXX` to style output from `[markup.XXXXX]`.
 
-And so you could write some CSS:
+1. Save your styles in `custom/public/assets/css/my-style-XXXXX.css`.
 
-```css
-.markup.XXXXX html {
-  font-size: 100%;
-  overflow-y: scroll;
-  -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
-}
+   ```css
+   .markup.XXXXX {
+     color: #444;
+     font-family: Georgia, Palatino, 'Palatino Linotype', Times, 'Times New Roman', serif;
+     font-size: 12px;
+     line-height: 1.7;
+     padding: 1em;
+     margin: auto;
+     max-width: 42em;
+     background: #fefefe;
+   }
 
-.markup.XXXXX body {
-  color: #444;
-  font-family: Georgia, Palatino, 'Palatino Linotype', Times, 'Times New Roman', serif;
-  font-size: 12px;
-  line-height: 1.7;
-  padding: 1em;
-  margin: auto;
-  max-width: 42em;
-  background: #fefefe;
-}
+   .markup.XXXXX p {
+     color: orangered;
+   }
+   ```
 
-.markup.XXXXX p {
-  color: orangered;
-}
-```
+2. Load the stylesheet in `custom/templates/custom/header.tmpl`.
 
-Add your stylesheet to your custom directory e.g `custom/public/assets/css/my-style-XXXXX.css` and import it using a custom header file `custom/templates/custom/header.tmpl`:
-
-```html
-<link rel="stylesheet" href="{{AppSubUrl}}/assets/css/my-style-XXXXX.css" />
-```
+   ```html
+   <link rel="stylesheet" href="{{AppSubUrl}}/assets/css/my-style-XXXXX.css" />
+   ```

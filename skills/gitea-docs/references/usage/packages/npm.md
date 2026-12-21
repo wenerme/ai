@@ -2,21 +2,11 @@
 date: "2021-07-20T00:00:00+00:00"
 ---
 
-# NPM Package Registry
+# npm Package Registry
 
-Publish [npm](https://www.npmjs.com/) packages for your user or organization.
+Install [Node.js](https://nodejs.org/en/download/) with [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm/) or [Yarn](https://classic.yarnpkg.com/en/docs/install).
 
-## Requirements
-
-To work with the npm package registry, you need [Node.js](https://nodejs.org/en/download/) coupled with a package manager such as [Yarn](https://classic.yarnpkg.com/en/docs/install) or [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm/) itself.
-
-The registry supports [scoped](https://docs.npmjs.com/misc/scope/) and unscoped packages.
-
-The following examples use the `npm` tool with the scope `@test`.
-
-## Configuring the package registry
-
-To register the package registry you need to configure a new package source.
+## Configure the registry
 
 ```shell
 npm config set {scope}:registry=https://gitea.example.com/api/packages/{owner}/npm/
@@ -25,18 +15,18 @@ npm config set -- '//gitea.example.com/api/packages/{owner}/npm/:_authToken' "{t
 
 | Parameter    | Description |
 | ------------ | ----------- |
-| `scope`      | The scope of the packages. |
-| `owner`      | The owner of the package. |
-| `token`      | Your [personal access token](development/api-usage.md#authentication). With `package` permissions. |
+| `scope`      | [Scope](https://docs.npmjs.com/misc/scope/), such as `@test` |
+| `owner`      | User or organization |
+| `token`      | [Personal access token](development/api-usage.md#authentication) with `package` permissions |
 
-For example:
+**With a scope**
 
 ```shell
 npm config set @test:registry=https://gitea.example.com/api/packages/testuser/npm/
 npm config set -- '//gitea.example.com/api/packages/testuser/npm/:_authToken' "personal_access_token"
 ```
 
-or without scope:
+**Without a scope**
 
 ```shell
 npm config set registry https://gitea.example.com/api/packages/testuser/npm/
@@ -45,37 +35,46 @@ npm config set -- '//gitea.example.com/api/packages/testuser/npm/:_authToken' "p
 
 ## Publish a package
 
-Publish a package by running the following command in your project:
+Publish from your project directory.
 
 ```shell
 npm publish
 ```
 
-You cannot publish a package if a package of the same name and version already exists. You must delete the existing package first.
+Delete a version before republishing it.
 
 ## Unpublish a package
 
-Delete a package by running the following command:
-
-```shell
-npm unpublish {package_name}[@{package_version}]
-```
-
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
+| `package_name`    | Package name |
+| `package_version` | Version to delete |
 
-For example:
+### Delete one version
+
+Add `--force` if only one version remains.
 
 ```shell
-npm unpublish @test/test_package
+npm unpublish {package_name}@{package_version}
+```
+
+```shell
 npm unpublish @test/test_package@1.0.0
 ```
 
-## Install a package
+### Delete all versions
 
-To install a package from the package registry, execute the following command:
+This permanently deletes the package.
+
+```shell
+npm unpublish {package_name} --force
+```
+
+```shell
+npm unpublish @test/test_package --force
+```
+
+## Install a package
 
 ```shell
 npm install {package_name}
@@ -83,9 +82,7 @@ npm install {package_name}
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `package_name` | The package name. |
-
-For example:
+| `package_name` | Package name |
 
 ```shell
 npm install @test/test_package
@@ -93,7 +90,7 @@ npm install @test/test_package
 
 ## Tag a package
 
-The registry supports [version tags](https://docs.npmjs.com/adding-dist-tags-to-packages/) which can be managed by `npm dist-tag`:
+Choose a [tag](https://docs.npmjs.com/adding-dist-tags-to-packages/) that npm cannot parse as a version.
 
 ```shell
 npm dist-tag add {package_name}@{version} {tag}
@@ -101,21 +98,13 @@ npm dist-tag add {package_name}@{version} {tag}
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `package_name` | The package name. |
-| `version`      | The version of the package. |
-| `tag`          | The tag name. |
-
-For example:
+| `package_name` | Package name |
+| `version`      | Version to tag |
+| `tag`          | Tag name |
 
 ```shell
 npm dist-tag add test_package@1.0.2 release
 ```
-
-The tag name must not be a valid version. All tag names which are parsable as a version are rejected.
-
-## Search packages
-
-The registry supports [searching](https://docs.npmjs.com/cli/v7/commands/npm-search/) but does not support special search qualifiers like `author:gitea`.
 
 ## Supported commands
 
@@ -124,6 +113,7 @@ npm install
 npm ci
 npm publish
 npm unpublish
+npm deprecate
 npm dist-tag
 npm view
 npm search

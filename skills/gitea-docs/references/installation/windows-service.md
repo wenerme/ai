@@ -8,44 +8,36 @@ aliases:
 
 ## Prerequisites
 
-The following changes are made in C:\gitea\custom\conf\app.ini:
+Open Command Prompt as Administrator. Replace `C:\gitea` with your installation directory.
 
-```ini title="app.ini"
-RUN_USER = COMPUTERNAME$
-```
+1. Run `echo %COMPUTERNAME%`.
+2. For Local System, set `RUN_USER` in `C:\gitea\custom\conf\app.ini` to the computer name followed by `$`.
 
-Sets Gitea to run as the local system user.
+   ```ini title="app.ini"
+   RUN_USER = COMPUTERNAME$
+   ```
 
-COMPUTERNAME is whatever the response is from `echo %COMPUTERNAME%` on the command line. If the response is `USER-PC` then `RUN_USER = USER-PC$`
-
-### Use absolute paths
-
-If you use SQLite3, change the `PATH` to include the full path:
+For SQLite, use an absolute database path.
 
 ```ini title="app.ini"
 [database]
-PATH     = c:/gitea/data/gitea.db
+PATH = c:/gitea/data/gitea.db
 ```
 
 ## Register Gitea
 
-To register Gitea as a Windows service, open a command prompt (cmd) as an Administrator,
-then run the following command:
+1. Create the service.
 
-```sh
-sc.exe create gitea start= auto binPath= "\"C:\gitea\gitea.exe\" web --config \"C:\gitea\custom\conf\app.ini\""
-```
+   ```sh
+   sc.exe create gitea start= auto binPath= "\"C:\gitea\gitea.exe\" web --config \"C:\gitea\custom\conf\app.ini\""
+   ```
 
-Do not forget to replace `C:\gitea` with the correct Gitea directory.
-
-Open "Windows Services", search for the service named "gitea", right-click it and click on
-"Run". If everything is OK, Gitea will be reachable on `http://localhost:3000` (or the port
-that was configured).
+2. In Windows Services, right-click **gitea** and select **Start**.
+3. Open `http://localhost:3000` or use your configured port.
 
 ### Service startup type
 
-It was observed that on loaded systems during boot Gitea service may fail to start with timeout records in Windows Event Log.
-In that case change startup type to `Automatic-Delayed`. This can be done during service creation, or by running config command
+If Gitea times out during boot, delay startup.
 
 ```sh
 sc.exe config gitea start= delayed-auto
@@ -53,17 +45,13 @@ sc.exe config gitea start= delayed-auto
 
 ### Adding startup dependencies
 
-To add a startup dependency to the Gitea Windows service (eg Mysql, Mariadb), as an Administrator, then run the following command:
+To start Gitea after MariaDB, add a dependency.
 
 ```sh
 sc.exe config gitea depend= mariadb
 ```
 
-This will ensure that when the Windows machine restarts, the automatic starting of Gitea is postponed until the database is ready and thus mitigate failed startups.
-
 ## Unregister Gitea
-
-To unregister Gitea as a Windows service, open a command prompt (cmd) as an Administrator and run:
 
 ```sh
 sc.exe delete gitea

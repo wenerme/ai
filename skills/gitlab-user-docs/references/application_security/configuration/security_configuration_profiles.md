@@ -547,11 +547,12 @@ The bulk action does not turn off projects that use a custom profile.
 
 The business logic profile uses an AI agent to find business logic vulnerabilities, like missing
 authorization, broken object-level access, and mass assignment. When you apply the profile to a project,
-the scan turns on for that project.
+the scan turns on for that project. Applying the profile does not start a scan or use credits.
 
 When a merge request's head pipeline succeeds, the scan runs on the files the merge request adds or
 modifies. It does not run on default branch pipelines. To cover the default branch,
-[start a scan from GitLab Duo Chat](../business_logic_scanning/_index.md#start-a-scan-from-gitlab-duo-chat).
+[scan the whole repository from the scan profile](../business_logic_scanning/_index.md#scan-the-whole-repository-from-the-scan-profile),
+or [start a scan from GitLab Duo Chat](../business_logic_scanning/_index.md#start-a-scan-from-gitlab-duo-chat).
 If the project has no CI/CD pipelines, no merge request scans run. For more information, see
 [business logic scanning](../business_logic_scanning/_index.md).
 

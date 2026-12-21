@@ -712,8 +712,8 @@ The flow's usage is billed to a user or to the namespace, depending on the autom
 - For an event-based automation with a , , or  event,
   usage is billed to the user who mentioned or assigned the service account.
 - For an event-based automation with any other event, usage is billed to the namespace.
-  For Recommend Reviewers Flow, usage is billed to the merge request author
-  when the author creates the merge request or marks it ready.
+  - For Recommend Reviewers Flow, billing depends on the event and who causes it.
+    For more information, see [billing for Recommend Reviewers Flow](../../project/merge_requests/reviews/automatic_reviewer_assignment.md#billing).
 - For a scheduled automation, usage is billed to the namespace.
 
 For example, an automation runs a flow when a merge request receives all required approvals,

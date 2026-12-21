@@ -20,6 +20,7 @@ image: https://developers.cloudflare.com/tunnel/reference/og.png?v=f2cf20c311c88
 - [Run parameters](https://developers.cloudflare.com/tunnel/reference/run-parameters/)
 - [Origin parameters](https://developers.cloudflare.com/tunnel/reference/origin-parameters/)
 - [Tunnel tokens](https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/)
+- [Useful commands](https://developers.cloudflare.com/tunnel/reference/useful-commands/)
 
 Was this helpful?
 

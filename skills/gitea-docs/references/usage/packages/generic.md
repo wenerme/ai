@@ -4,16 +4,11 @@ date: "2021-07-20T00:00:00+00:00"
 
 # Generic Package Registry
 
-Publish generic files, like release binaries or other output, for your user or organization.
-
-## Authenticate to the package registry
-
-To authenticate to the Package Registry, you need to provide [custom HTTP headers or use HTTP Basic authentication](development/api-usage.md#authentication).
+Use [HTTP Basic authentication or custom headers](development/api-usage.md#authentication). For 2FA or OAuth, use a personal access token.
 
 ## Publish a package
 
-To publish a generic package perform a HTTP PUT operation with the package content in the request body.
-You cannot publish a file with the same name twice to a package. You must delete the existing package version first.
+Send the file in the request body.
 
 ```
 PUT https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{package_version}/{file_name}
@@ -21,12 +16,12 @@ PUT https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{packa
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. It can contain only lowercase letters (`a-z`), uppercase letter (`A-Z`), numbers (`0-9`), dots (`.`), hyphens (`-`), pluses (`+`), or underscores (`_`). |
-| `package_version` | The package version, a non-empty string without trailing or leading whitespaces. |
-| `file_name`       | The filename. It can contain only lowercase letters (`a-z`), uppercase letter (`A-Z`), numbers (`0-9`), dots (`.`), hyphens (`-`), pluses (`+`), or underscores (`_`). |
+| `owner`           | User or organization |
+| `package_name`    | ASCII letters, digits and `.-+_` |
+| `package_version` | Nonempty, no leading or trailing whitespace |
+| `file_name`       | ASCII letters, digits, internal spaces and `-_+=:;.()[]{}~!@#$%^&` |
 
-Example request using HTTP Basic authentication:
+URL-encode special characters, such as `build%20%231.zip` for `build #1.zip`.
 
 ```shell
 curl --user your_username:your_password_or_token \
@@ -34,19 +29,13 @@ curl --user your_username:your_password_or_token \
      https://gitea.example.com/api/packages/testuser/generic/test_package/1.0.0/file.bin
 ```
 
-If you are using 2FA or OAuth use a [personal access token](development/api-usage.md#authentication) instead of the password.
-
-The server responds with the following HTTP Status codes.
-
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `201 Created`     | The package has been published. |
-| `400 Bad Request` | The package name and/or version and/or file name are invalid. |
-| `409 Conflict`    | A file with the same name exist already in the package. |
+| `201 Created`     | Package published |
+| `400 Bad Request` | Invalid package name, version or filename |
+| `409 Conflict`    | Delete the file from this version before replacing it |
 
 ## Download a package
-
-To download a generic package perform a HTTP GET operation.
 
 ```
 GET https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{package_version}/{file_name}
@@ -54,30 +43,24 @@ GET https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{packa
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
-| `file_name`       | The filename. |
-
-The file content is served in the response body. The response content type is `application/octet-stream`.
-
-Example request using HTTP Basic authentication:
+| `owner`           | Package owner |
+| `package_name`    | Package name |
+| `package_version` | Package version |
+| `file_name`       | Filename |
 
 ```shell
 curl --user your_username:your_token_or_password \
      https://gitea.example.com/api/packages/testuser/generic/test_package/1.0.0/file.bin
 ```
 
-The server responds with the following HTTP Status codes.
-
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `200 OK`          | Success |
-| `404 Not Found`   | The package or file was not found. |
+| `200 OK`          | File content |
+| `404 Not Found`   | Package or file not found |
 
 ## Delete a package
 
-To delete a generic package perform a HTTP DELETE operation. This will delete all files of this version.
+This deletes all files in the version.
 
 ```
 DELETE https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{package_version}
@@ -85,27 +68,23 @@ DELETE https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{pa
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
-
-Example request using HTTP Basic authentication:
+| `owner`           | Package owner |
+| `package_name`    | Package name |
+| `package_version` | Version to delete |
 
 ```shell
 curl --user your_username:your_token_or_password -X DELETE \
      https://gitea.example.com/api/packages/testuser/generic/test_package/1.0.0
 ```
 
-The server responds with the following HTTP Status codes.
-
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `204 No Content`  | Success |
-| `404 Not Found`   | The package was not found. |
+| `204 No Content`  | Version deleted |
+| `404 Not Found`   | Package not found |
 
 ## Delete a package file
 
-To delete a file of a generic package perform a HTTP DELETE operation. This will delete the package version too if there is no file left.
+Deleting the last file deletes the version.
 
 ```
 DELETE https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{package_version}/{filename}
@@ -113,21 +92,17 @@ DELETE https://gitea.example.com/api/packages/{owner}/generic/{package_name}/{pa
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
-| `filename`        | The filename. |
-
-Example request using HTTP Basic authentication:
+| `owner`           | Package owner |
+| `package_name`    | Package name |
+| `package_version` | Package version |
+| `filename`        | Filename |
 
 ```shell
 curl --user your_username:your_token_or_password -X DELETE \
      https://gitea.example.com/api/packages/testuser/generic/test_package/1.0.0/file.bin
 ```
 
-The server responds with the following HTTP Status codes.
-
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `204 No Content`  | Success |
-| `404 Not Found`   | The package or file was not found. |
+| `204 No Content`  | File deleted |
+| `404 Not Found`   | Package or file not found |

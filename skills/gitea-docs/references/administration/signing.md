@@ -6,56 +6,37 @@ aliases:
 
 # GPG/SSH Commit Signatures
 
-Gitea will verify gpg/ssh commit signatures in the provided tree by
-checking if the commits are signed by a key within the Gitea database,
-or if the commit matches the default key for Git.
+Gitea verifies GPG signatures with registered keys, the [instance key](#signing_key) and Git's enabled global OpenPGP key.
+For SSH, it checks the committer's verified keys, [`TRUSTED_SSH_KEYS`](#general-configuration) and the configured instance SSH key.
 
-Additionally Gitea will verify commits signed by ssh keys, which public keys are part of [`TRUSTED_SSH_KEYS`](#general-configuration).
+Gitea skips expiration and revocation checks.
 
-Keys are not checked to determine if they have expired or revoked.
-Keys are also not checked with keyservers.
+| Commit | Badge |
+| --- | --- |
+| Unsigned | None |
+| Signed with no matching key | Unlocked icon on the commit page only |
+| Signature fails verification with a known GPG key | Red unlocked icon |
 
-A commit will be marked with a grey unlocked icon if no key can be
-found to verify it. If a commit is marked with a red unlocked icon,
-it is reported to be signed with a key with an id.
-
-> **note**: The signer of a commit does not have to be an author or
-committer of a commit.
+> **note**: The signer can differ from the author and committer.
 
 ## Automatic Signing
 
-There are a number of places where Gitea will generate commits itself:
+Install a server key to sign commits Gitea creates.
 
-- Repository Initialisation
-- Wiki Changes
-- CRUD actions using the editor or the API
-- Merges from Pull Requests
+### GPG key
 
-Depending on configuration and server trust you may want Gitea to
-sign these commits.
+Use `gpg` to install only the signing subkey. Keep the primary secret key off the server.
 
-## Installing and generating a GPG key for Gitea
+### Installing and generating a SSH key for Gitea
 
-It is up to a server administrator to determine how best to install
-a signing key. Gitea generates all its commits using the server `git`
-command at present - and therefore the server `gpg` will be used for
-signing (if configured.) Administrators should review best-practices
-for GPG - in particular it is probably advisable to only install a
-signing secret subkey without the master signing and certifying secret
-key.
-
-## Installing and generating a SSH key for Gitea
-
-You can run `ssh-keygen -t ed25519 -f gitea-signing-key` to generate the private/public keypair for commit signing without any password. Usually you would store the key next to the gitea configuration, then point `SIGNING_KEY` to the generated public key `/path/to/gitea-signing-key.pub`. Gitea generates all its commits using the server `git` command at present - and therefore the server `ssh-keygen` will be used for
-signing (if configured.)
+1. Run `ssh-keygen -t ed25519 -f gitea-signing-key` and leave the passphrase empty.
+2. Keep `gitea-signing-key` beside `gitea-signing-key.pub`.
 
 ## General Configuration
 
-Gitea's configuration for signing can be found with the
-`[repository.signing]` section of `app.ini`:
+These `app.ini` defaults use Git's global settings.
 
 ```ini
-...
 [repository.signing]
 SIGNING_KEY = default
 SIGNING_NAME =
@@ -64,141 +45,65 @@ INITIAL_COMMIT = always
 CRUD_ACTIONS = pubkey, twofa, parentsigned
 WIKI = never
 MERGES = pubkey, twofa, basesigned, commitssigned
-
-...
 ```
 
----
-
-For SSH commit signing, you need to specify the `SIGNING_FORMAT` to `ssh` instead of the default `openpgp`. `SIGNING_NAME` and `SIGNING_EMAIL` are required for verifing the signatures.
-
-This looks like this:
+For [SSH signing](#installing-and-generating-a-ssh-key-for-gitea), set `SIGNING_FORMAT = ssh` and point `SIGNING_KEY` to the `.pub` file.
 
 ```ini
-...
 [repository.signing]
 SIGNING_KEY = /path/to/gitea-signing-key.pub
-SIGNING_NAME =
-SIGNING_EMAIL =
+SIGNING_NAME = Gitea
+SIGNING_EMAIL = gitea@example.com
 SIGNING_FORMAT = ssh
 INITIAL_COMMIT = always
 CRUD_ACTIONS = pubkey, twofa, parentsigned
 WIKI = never
 MERGES = pubkey, twofa, basesigned, commitssigned
-...
 ```
 
-- `/path/to/gitea-signing-key` is expected to be the private key for `/path/to/gitea-signing-key.pub` [see here how to generate a new ssh keypair](#installing-and-generating-a-ssh-key-for-gitea).
-- `TRUSTED_SSH_KEYS = ssh-<algorithm> <key>` or `TRUSTED_SSH_KEYS = ssh-<algorithm> <key1>, ssh-<algorithm> <key2>` can be used for rotating the global ssh signing key to continue verifying commits signed by the previous keys.
+Keep old public keys in `TRUSTED_SSH_KEYS` to verify earlier signatures.
+Use `TRUSTED_SSH_KEYS = ssh-<algorithm> <key>` or `TRUSTED_SSH_KEYS = ssh-<algorithm> <key1>, ssh-<algorithm> <key2>`.
 
 ### `SIGNING_KEY`
 
-The first option to discuss is the `SIGNING_KEY`. There are three main
-options:
+| Value | Signing behavior |
+| --- | --- |
+| `none` | Disable signing |
+| `default` | Use Git's global `user.signingkey` if set and `commit.gpgsign = true` |
+| `KEYID` | Use this GPG key (`SIGNING_FORMAT = openpgp` by default) |
+| `/path/to/gitea-signing-key.pub` | Use `/path/to/gitea-signing-key` with `SIGNING_FORMAT = ssh` |
 
-- `none` - this prevents Gitea from signing any commits
-- `default` - Gitea will default to the gpg key configured within `git config`
-- `KEYID` - Gitea will sign commits with the gpg key with the ID
-  `KEYID`. In this case you should provide a `SIGNING_NAME` and
-  `SIGNING_EMAIL` to be displayed for this key.
-- `/path/to/gitea-signing-key.pub` - Gitea will sign commits with the ssh key without the `.pub` suffix `/path/to/gitea-signing-key`. In this case you should provide a `SIGNING_NAME` and
-  `SIGNING_EMAIL` to be displayed for this key and set `SIGNING_FORMAT` to `ssh`.
+For explicit keys, set `SIGNING_NAME` and `SIGNING_EMAIL`.
 
-The `default` option will interrogate `git config` for
-`commit.gpgsign` option - if this is set, then it will use the results
-of the `user.signingkey`, `user.name` and `user.email` as appropriate.
+> **warning**: Gitea reads `.gitconfig` from `[git].HOME_PATH` (default `%(APP_DATA_PATH)/home`) and ignores `/etc/gitconfig`.
+Keep `.gnupg` there or set `GNUPGHOME`.
 
-By adjusting Git's `config` file within Gitea's
-repositories, `SIGNING_KEY=default` could be used to provide different
-signing keys on a per-repository basis. However, this is clearly not an
-ideal UI and therefore subject to change.
+> **warning**: With `SIGNING_KEY = default`, add Git's SSH public key to `TRUSTED_SSH_KEYS` for instance verification.
 
-> **warning**: **Since 1.17**, Gitea runs git in its own home directory `[git].HOME_PATH` (default to `%(APP_DATA_PATH)/home`)
-and uses its own config `{[git].HOME_PATH}/.gitconfig`.
+### Signing rules
 
-If you have your own customized git config for Gitea, you should set these configs in system git config (aka `/etc/gitconfig`)
-or the Gitea internal git config `{[git].HOME_PATH}/.gitconfig`.
+Each setting accepts `never`, `always`, `pubkey` and `twofa`.
+Use `never` or `always` alone. Separate other conditions with commas to require them all.
 
-Related home files for git command (like `.gnupg`) should also be put in Gitea's git home directory `[git].HOME_PATH`.
+| Setting | Commits | Additional conditions |
+| --- | --- | --- |
+| `INITIAL_COMMIT` | First commit | None |
+| `WIKI` | Wiki changes | `parentsigned` |
+| `CRUD_ACTIONS` | File changes via the web editor or API | `parentsigned` |
+| `MERGES` | Pull request merges | `basesigned`, `headsigned`, `commitssigned`, `approved` |
 
-If you like to keep the `.gnupg` directory outside of `{[git].HOME_PATH}/`, consider setting the `$GNUPGHOME` environment variable to your preferred location, otherwise Gitea will use the gpg keys only under `{[git].HOME_PATH}/.gnupg`.
+| Value | Meaning |
+| --- | --- |
+| `never` | Never sign |
+| `always` | Always sign |
+| `pubkey` | User has a GPG or SSH public key in Gitea |
+| `twofa` | User has set up TOTP |
+| `parentsigned` | Parent commit has a verified signature |
+| `basesigned` | Base branch tip has a verified signature |
+| `headsigned` | Head branch tip has a verified signature |
+| `commitssigned` | All commits the merge adds have verified signatures |
+| `approved` | Approved pull request targets a protected branch |
 
-> **warning**: The default option and repository specific signing keys are not supported for ssh keys
+## Download the public key
 
-### `INITIAL_COMMIT`
-
-This option determines whether Gitea should sign the initial commit
-when creating a repository. The possible values are:
-
-- `never`: Never sign
-- `pubkey`: Only sign if the user has a public key
-- `twofa`: Only sign if the user logs in with two factor authentication
-- `always`: Always sign
-
-Options other than `never` and `always` can be combined as a comma
-separated list. The commit will be signed if all selected options are true.
-
-### `WIKI`
-
-This options determines if Gitea should sign commits to the Wiki.
-The possible values are:
-
-- `never`: Never sign
-- `pubkey`: Only sign if the user has a public key
-- `twofa`: Only sign if the user logs in with two-factor authentication
-- `parentsigned`: Only sign if the parent commit is signed.
-- `always`: Always sign
-
-Options other than `never` and `always` can be combined as a comma
-separated list. The commit will be signed if all selected options are true.
-
-### `CRUD_ACTIONS`
-
-This option determines if Gitea should sign commits from the web
-editor or API CRUD actions. The possible values are:
-
-- `never`: Never sign
-- `pubkey`: Only sign if the user has a public key
-- `twofa`: Only sign if the user logs in with two-factor authentication
-- `parentsigned`: Only sign if the parent commit is signed.
-- `always`: Always sign
-
-Options other than `never` and `always` can be combined as a comma
-separated list. The change will be signed if all selected options are true.
-
-### `MERGES`
-
-This option determines if Gitea should sign merge commits from PRs.
-The possible options are:
-
-- `never`: Never sign
-- `pubkey`: Only sign if the user has a public key
-- `twofa`: Only sign if the user logs in with two-factor authentication
-- `basesigned`: Only sign if the parent commit in the base repo is signed.
-- `headsigned`: Only sign if the head commit in the head branch is signed.
-- `commitssigned`: Only sign if all the commits in the head branch to the merge point are signed.
-- `approved`: Only sign approved merges to a protected branch.
-- `always`: Always sign
-
-Options other than `never` and `always` can be combined as a comma
-separated list. The merge will be signed if all selected options are true.
-
-## Obtaining the Public Key of the Signing Key
-
-The public key used to sign Gitea's commits can be obtained from the API at:
-
-```sh
-/api/v1/signing-key.gpg
-```
-
-In cases where there is a repository specific key this can be obtained from:
-
-```sh
-/api/v1/repos/:username/:reponame/signing-key.gpg
-```
-
-For ssh commit signing the default ssh public key can be obtained via the API at:
-
-```sh
-/api/v1/signing-key.pub
-```
+Use `/api/v1/signing-key.gpg` for GPG or `/api/v1/signing-key.pub` for SSH.

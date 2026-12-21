@@ -14,7 +14,7 @@
 
 > **caution**: Experimental feature
 
-S3 notification ingestion is experimental and supported starting with Doris 4.1.6.
+S3 notification ingestion is experimental and supported starting with 4.1.6 in the 4.1 series and 4.2.0 in the 4.2 series.
 
 Notification ingestion uses `NOTIFICATION` to consume S3 object-created events from SQS and continuously ingest new files into Doris. It suits UUID filenames and files arriving in any order, without relying on filename ordering.
 

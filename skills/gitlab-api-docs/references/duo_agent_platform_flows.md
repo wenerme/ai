@@ -352,7 +352,7 @@ The following rules apply to flow variables:
   sets for the job, the GitLab value is used.
   Variables from project integrations, such as Harbor, are the exception:
   a flow variable with the same name replaces the integration variable.
-- External agents and flows that run only on GitLab-hosted runners do not support flow variables.
+- Flows that run only on GitLab-hosted runners do not support flow variables.
 
 Masking hides a value in the job log only. The agent can read every flow variable, so a value
 can reach the session output or the model's context, for example through prompt injection.

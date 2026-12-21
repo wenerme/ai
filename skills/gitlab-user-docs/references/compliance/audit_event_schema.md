@@ -119,6 +119,59 @@ When a human user performs the action and a service account only participates in
 when the human user assigns a service account as a merge request reviewer, the audit event is
 attributed to the human user and the `human_author_*` fields are not added.
 
+### Events created with an access token
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/458125) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `audit_event_auth_token_details`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+> This feature is available for testing, but not ready for production use.
+
+If a request is authenticated with a personal access token or an OAuth access token, audit events
+from that request identify the token in their `details` object. For example:
+
+- REST API and GraphQL API requests.
+- Web requests that accept an access token: repository archive downloads, release asset downloads,
+  Atom and iCalendar feeds, and design images.
+
+| Field             | Description |
+|-------------------|-------------|
+| `auth_token_id`   | ID of the access token that authenticated the request. |
+| `auth_token_type` | Type of the access token. `PersonalAccessToken` for personal access tokens, project access tokens, group access tokens, and impersonation tokens. `OauthAccessToken` for OAuth access tokens. |
+
+The value of the token is never recorded.
+
+Use these fields to find every audit event created with a specific token, for example, to
+investigate a token that might be compromised. For a `PersonalAccessToken`, `auth_token_id` is the
+ID that the [personal access tokens API](../../api/personal_access_tokens.md) returns, and the ID
+in the `custom_message` of audit events such as `personal_access_token_created`.
+
+These fields are included in streamed audit events, in the `details` object returned by the
+[audit events API](../../api/audit_events.md), and in [`audit_json.log`](../../administration/logs/_index.md#audit_jsonlog).
+
+When an administrator makes a request with [sudo](../../api/rest/authentication.md#sudo), the fields
+identify the token of the administrator, not a token of the user the request is made as.
+
+The fields are not added when:
+
+- The request is authenticated in another way, for example with a session in the GitLab UI,
+  a feed token, a static object token, an IAM OAuth token, a GitLab stateless access token, a CI/CD job token, or a deploy token.
+- The audit event is for a Git operation over SSH or HTTP(S).
+- A background job creates the audit event after the request is complete.
+
+Package registry events are an exception. The `package_registry_package_published` and
+`package_registry_package_deleted` events include `auth_token_type` whether or not the feature flag
+is enabled, including for requests authenticated with a deploy token or a CI/CD job token. On these
+events, `auth_token_type` can have values that are not in the table, such as `DeployToken`,
+`CiJobToken`, and `PersonalAccessToken or CiJobToken`. GitLab sets these values from the user or
+the package creator when the request does not record a token type. These events include
+`auth_token_id` only in the cases described in this section. To find the audit events created with
+a specific token, filter on `auth_token_id`, not on `auth_token_type`.
+
 ### Headers
 
 Headers are formatted as follows:

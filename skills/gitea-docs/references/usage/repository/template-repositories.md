@@ -7,35 +7,21 @@ aliases:
 
 # Template Repository
 
-Since Gitea `1.11`, you can create template repositories.
-When creating a repo based on a template, you can copy most of its content, and even auto-inject variables into it.
-
-By default, variables will not be expanded in any file.
-Only files contained in a pattern inside the `.gitea/template` file will be checked for if they contain variables.
-When creating the template, all files are included except for this `.gitea/template` file.
-
-Gitea uses [gobwas/glob](https://github.com/gobwas/glob) for its glob syntax.
-It closely resembles a traditional `.gitignore`, however there may be slight differences.
+Mark a repository as a template in its settings.
+Gitea copies all files except `.gitea/template` and files matching `[exclude]`.
 
 ## Example `.gitea/template` file
 
-All paths are relative to the base of the repository
+List [glob patterns](https://github.com/gobwas/glob) relative to the repository root to select files for variable expansion.
 
 ```gitignore
-# Expand all .go files, anywhere in the repository
 **.go
-
-# All text files in the text directory
 text/*.txt
-
-# A specific file
 a/b/c/d.json
-
-# Batch files in both upper or lower case can be matched
 **.[bB][aA][tT]
 ```
 
-Gitea also supports to use sections to exclude some files:
+Use `[expand]` to select files and `[exclude]` to omit them.
 
 ```
 [expand]
@@ -45,51 +31,39 @@ Gitea also supports to use sections to exclude some files:
 *.log
 ```
 
-## Variable Expansion
+## Variable expansion
 
-In any file matched by the above globs, the variables below will be expanded.
+Use `$VAR` or `${VAR}` in matching files and paths. Write `$$VAR` or `$${VAR}` to prevent expansion.
 
-Matching filenames and paths can also be expanded, and are conservatively sanitized to support cross-platform filesystems.
+| Variable | Expands to | Transformable |
+| --- | --- | --- |
+| YEAR | Creation year (`2024`) | ✘ |
+| MONTH | Month (`03`) | ✘ |
+| MONTH_ENGLISH | English month name (`March`) | ✓ |
+| DAY | Day (`02`) | ✘ |
+| REPO_NAME | New repository name | ✓ |
+| TEMPLATE_NAME | Template name | ✓ |
+| REPO_DESCRIPTION | New repository description | ✘ |
+| TEMPLATE_DESCRIPTION | Template description | ✘ |
+| REPO_OWNER | New repository owner | ✓ |
+| TEMPLATE_OWNER | Template owner | ✓ |
+| REPO_LINK | New repository path (`/owner/repo`) | ✘ |
+| TEMPLATE_LINK | Template path (`/owner/repo`) | ✘ |
+| REPO_HTTPS_URL | New repository HTTP(S) clone URL | ✘ |
+| TEMPLATE_HTTPS_URL | Template HTTP(S) clone URL | ✘ |
+| REPO_SSH_URL | New repository SSH clone URL | ✘ |
+| TEMPLATE_SSH_URL | Template SSH clone URL | ✘ |
 
-You can use variables by prefixing them with `$` or surrounding them with `${}`, so both `$VAR` and `${VAR}` insert the value of `VAR` at this location.
-To escape an expansion, use `$$`, such as `$$VAR` or `$${VAR}`.
+## Transformers
 
-These are the variables Gitea currently recognizes:
+Append a transformer to a variable marked ✓, as in `${REPO_NAME_PASCAL}`.
 
-| Variable             | Expands To                                          | Transformable |
-| -------------------- | --------------------------------------------------- | ------------- |
-| YEAR                 | The year of generating the repository (i.e. `2024`) | ✘             |
-| MONTH                | The month of generating the repository (i.e. `03`)  | ✘             |
-| MONTH_ENGLISH        | The month but in English (i.e. `March`)             | ✓             |
-| DAY                  | The day of generating the repository (i.e. `02`)    | ✘             |
-| REPO_NAME            | The name of the generated repository                | ✓             |
-| TEMPLATE_NAME        | The name of the template repository                 | ✓             |
-| REPO_DESCRIPTION     | The description of the generated repository         | ✘             |
-| TEMPLATE_DESCRIPTION | The description of the template repository          | ✘             |
-| REPO_OWNER           | The owner of the generated repository               | ✓             |
-| TEMPLATE_OWNER       | The owner of the template repository                | ✓             |
-| REPO_LINK            | The URL to the generated repository                 | ✘             |
-| TEMPLATE_LINK        | The URL to the template repository                  | ✘             |
-| REPO_HTTPS_URL       | The HTTP(S) clone link for the generated repository | ✘             |
-| TEMPLATE_HTTPS_URL   | The HTTP(S) clone link for the template repository  | ✘             |
-| REPO_SSH_URL         | The SSH clone link for the generated repository     | ✘             |
-| TEMPLATE_SSH_URL     | The SSH clone link for the template repository      | ✘             |
-
-## Transformers :robot:
-
-Since Gitea `1.12.0`, variables marked as transformable in the table above also have alternative versions where the given transformer has been applied.
-
-Transformed variables can be called by appending the transformer name to the variable name.
-For example, to get `REPO_NAME` in `PASCAL`-case, you should use the variable `${REPO_NAME_PASCAL}`.
-
-The following transformers are available (assuming `go-sdk` is the input):
-
-| Transformer | Effect |
-| ----------- | ------ |
-| SNAKE       | go_sdk |
-| KEBAB       | go-sdk |
-| CAMEL       | goSdk  |
-| PASCAL      | GoSdk  |
-| LOWER       | go-sdk |
-| UPPER       | GO-SDK |
-| TITLE       | Go-Sdk |
+| Transformer | Result for `go-sdk` |
+| --- | --- |
+| SNAKE | go_sdk |
+| KEBAB | go-sdk |
+| CAMEL | goSdk |
+| PASCAL | GoSdk |
+| LOWER | go-sdk |
+| UPPER | GO-SDK |
+| TITLE | Go-Sdk |

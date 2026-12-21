@@ -774,7 +774,7 @@ see [Helm IMAP secrets](https://docs.gitlab.com/charts/installation/secrets/#ima
 1. Get inside the container, and edit the encrypted secret:
 
    ```shell
-   sudo docker exec -t <container_name> bash
+   sudo docker exec -it <container_name> /bin/bash
    gitlab-rake gitlab:service_desk_email:secret:edit EDITOR=editor
    ```
 

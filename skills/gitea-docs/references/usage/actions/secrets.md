@@ -4,30 +4,19 @@ date: "2024-07-10T09:23:00+02:00"
 
 # Secrets
 
-Secrets allow you to store sensitive information in your user, organization or repository.
-Secrets are available on Gitea 1.19+ and are only visible in 1.20+ when ACTIONS are enabled.
+Enable Actions to manage secrets in user, organization or repository settings.
 
-# Naming your secrets
+## Naming your secrets
 
-The following rules apply to secret names:
+- Use only `a-z`, `A-Z`, `0-9` and `_`.
+- Names cannot start with a digit, `GITHUB_` or `GITEA_`. Gitea reserves `CI`.
+- Use unique names at each level. Gitea ignores case.
 
-- Secret names can only contain alphanumeric characters (`[a-z]`, `[A-Z]`, `[0-9]`) or underscores (`_`). Spaces are not allowed.
+## Using secrets
 
-- Secret names must not start with the `GITHUB_` and `GITEA_` prefix.
+Use `${{ secrets.SECRET_NAME }}` in a workflow.
+Fork pull requests get only the [job token](token-permissions.md) (`GITEA_TOKEN` and `GITHUB_TOKEN`) unless the event is `pull_request_target`.
 
-- Secret names must not start with a number.
+## Precedence
 
-- Secret names are not case-sensitive.
-
-- Secret names must be unique at the level they are created at.
-
-For example, a secret created at the repository level must have a unique name in that repository, and a secret created at the organization level must have a unique name at that level.
-
-### Using secrets
-
-After creating configuration variables, they will be automatically filled in the `secrets` context.
-They can be accessed through expressions like `${{ secrets.SECRET_NAME }}` in the workflow.
-
-### Precedence
-
-If a secret with the same name exists at multiple levels, the secret at the lowest level takes precedence. For example, if an organization-level secret has the same name as a repository-level secret, then the repository-level secret takes precedence.
+Repository secrets override matching user or organization secrets.

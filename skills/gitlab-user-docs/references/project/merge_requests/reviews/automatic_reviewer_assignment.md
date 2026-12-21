@@ -20,7 +20,7 @@ by hand:
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/257235) in GitLab 19.5 to recommend reviewers in the merge request sidebar instead of assigning them.
 - Requesting recommendations for existing merge requests [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260988) in GitLab 19.5.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261192) in GitLab 19.5.
-- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271061) in GitLab 19.7 to bill the user instead of the namespace when the author creates a merge request or marks it ready, or when a user selects  or .
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271061) in GitLab 19.7 to bill the merge request author instead of the namespace when the author's action triggers the automation, and to bill the user who runs the flow manually.
 
 The Recommend Reviewers Flow recommends the reviewers best suited to review your merge
 request.
@@ -48,6 +48,10 @@ Usage for the Recommend Reviewers Flow is billed based on how the flow starts:
 - When the merge request author creates the merge request or marks it ready, usage is billed to the author.
 - When someone else marks the merge request ready, usage is billed to the namespace.
 - When a user selects  or , usage is billed to that user.
+
+If the flow's automation is set up to run on a different merge request action, usage is billed the same way.
+The author is billed when the author causes the event, and the namespace is billed when someone else does.
+For the  action, usage is billed to the namespace, regardless of who causes the event.
 
 For more information, see [billing subjects for credit usage](../../../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).
 

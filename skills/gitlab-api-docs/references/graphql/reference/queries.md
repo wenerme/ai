@@ -637,7 +637,7 @@ Direct Artifact Central role assignments on the given resources. Returns only ro
 | Name | Type | Description | Default |
 | ---- | ---- | ----------- | ------- |
 | `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Central namespace may use it. | `[]` |
-| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
+| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for, at most 20. Empty reads the whole organization, which only the organization owner may do. | `[]` |
 | `roles` | [`[ArtifactCentralRole!]`](enums.md#artifactcentralrole) | Only return assignments for these roles. | `[]` |
 
 ## `artifactRegistryRoleAssignments`
@@ -655,7 +655,7 @@ Alias of `artifactCentralRoleAssignments` kept for one milestone during the Arti
 | Name | Type | Description | Default |
 | ---- | ---- | ----------- | ------- |
 | `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Central namespace may use it. | `[]` |
-| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
+| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for, at most 20. Empty reads the whole organization, which only the organization owner may do. | `[]` |
 | `roles` | [`[ArtifactCentralRole!]`](enums.md#artifactcentralrole) | Only return assignments for these roles. | `[]` |
 
 ## `auditEventDefinitions`
@@ -1791,6 +1791,7 @@ Security-filtered projects for a namespace. This field is a [connection](objects
 | `namespaceId` | [`NamespaceID!`](scalars.md#namespaceid) | Global ID of the namespace. |  |
 | `search` | [`String`](scalars.md#string) | Search projects by name. |  |
 | `securityAnalyzerFilters` | [`[AnalyzerFilterInput!]`](input_objects.md#analyzerfilterinput) | Filter projects by analyzer type and status. |  |
+| `securityScanProfileId` | [`SecurityScanProfileID`](scalars.md#securityscanprofileid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Filter projects by attached security scan profile. |  |
 | `sortBy` | [`SortableAnalyzerType`](enums.md#sortableanalyzertype) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Sort projects by analyzer status. |  |
 | `triggerType` | [`ScanProfileTriggerType`](enums.md#scanprofiletriggertype) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Filter projects by attached triage and remediation trigger type. |  |
 | `vulnerabilityCountFilters` | [`[VulnerabilityCountFilterInput!]`](input_objects.md#vulnerabilitycountfilterinput) | Filter projects by vulnerability counts using comparison operators. |  |

@@ -32,12 +32,12 @@ Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力�
 |**[单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** |◉ |◉ |◉ |
 |**[多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)** |◉ |◉ |◉ |
 |**图层拆分** |◉ |◉ |◉ |
-|**[原生 RGBA 图片](#native-rgba)** |◉ |◯ |◯ | \
+|**[原生 RGBA 图片](https://ark.volcengine.com/docs/seedream-5-5#native-rgba)** |◉ |◯ |◯ | \
 |**↳ 文生图** | | | |
-|**[原生 RGBA 图片](#native-rgba)** |◉ |◉ |◉ | \
+|**[原生 RGBA 图片](https://ark.volcengine.com/docs/seedream-5-5#native-rgba)** |◉ |◉ |◉ | \
 |**↳ 图生图** | | | |
 |**设置最大输出图片数**<blockquote>图层拆分</blockquote> |◉ |◯ |◯ |
-|**[富文本 OCR](#rich-text-ocr)** |◉ |◯ |◯ |
+|**[富文本 OCR](https://ark.volcengine.com/docs/seedream-5-5#rich-text-ocr)** |◉ |◯ |◯ |
 |**模型参数** |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
 |**↳ 分辨率**<blockquote>图片生成</blockquote> |方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] |方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
 |**模型参数** |1K、1.5K、2K、auto（默认值） |1K、1.5K、2K、auto（默认值） |1K、1.5K、2K、auto（默认值） | \

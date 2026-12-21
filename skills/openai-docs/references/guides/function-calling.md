@@ -1450,16 +1450,16 @@ stream.each { |event| puts(event.type) }
 Output events
 
 ```json
-{"type":"response.output_item.added","response_id":"resp_1234xyz","output_index":0,"item":{"type":"function_call","id":"fc_1234xyz","call_id":"call_1234xyz","name":"get_weather","arguments":""}}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":"{\""}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":"location"}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":"\":\""}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":"Paris"}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":","}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":" France"}
-{"type":"response.function_call_arguments.delta","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"delta":"\"}"}
-{"type":"response.function_call_arguments.done","response_id":"resp_1234xyz","item_id":"fc_1234xyz","output_index":0,"arguments":"{\"location\":\"Paris, France\"}"}
-{"type":"response.output_item.done","response_id":"resp_1234xyz","output_index":0,"item":{"type":"function_call","id":"fc_1234xyz","call_id":"call_1234xyz","name":"get_weather","arguments":"{\"location\":\"Paris, France\"}"}}
+{"type":"response.output_item.added","sequence_number":2,"output_index":0,"item":{"type":"function_call","id":"fc_1234xyz","call_id":"call_1234xyz","name":"get_weather","arguments":""}}
+{"type":"response.function_call_arguments.delta","sequence_number":3,"item_id":"fc_1234xyz","output_index":0,"delta":"{\""}
+{"type":"response.function_call_arguments.delta","sequence_number":4,"item_id":"fc_1234xyz","output_index":0,"delta":"location"}
+{"type":"response.function_call_arguments.delta","sequence_number":5,"item_id":"fc_1234xyz","output_index":0,"delta":"\":\""}
+{"type":"response.function_call_arguments.delta","sequence_number":6,"item_id":"fc_1234xyz","output_index":0,"delta":"Paris"}
+{"type":"response.function_call_arguments.delta","sequence_number":7,"item_id":"fc_1234xyz","output_index":0,"delta":","}
+{"type":"response.function_call_arguments.delta","sequence_number":8,"item_id":"fc_1234xyz","output_index":0,"delta":" France"}
+{"type":"response.function_call_arguments.delta","sequence_number":9,"item_id":"fc_1234xyz","output_index":0,"delta":"\"}"}
+{"type":"response.function_call_arguments.done","sequence_number":10,"item_id":"fc_1234xyz","output_index":0,"arguments":"{\"location\":\"Paris, France\"}"}
+{"type":"response.output_item.done","sequence_number":11,"output_index":0,"item":{"type":"function_call","id":"fc_1234xyz","call_id":"call_1234xyz","name":"get_weather","arguments":"{\"location\":\"Paris, France\"}"}}
 ```
 
 
@@ -1467,20 +1467,22 @@ Instead of aggregating chunks into a single `content` string, however, you're ag
 
 When the model calls one or more functions an event of type `response.output_item.added` will be emitted for each function call that contains the following fields:
 
-| Field          | Description                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `response_id`  | The id of the response that the function call belongs to                                                     |
-| `output_index` | The index of the output item in the response. This represents the individual function calls in the response. |
-| `item`         | The in-progress function call item that includes a `name`, `arguments` and `id` field                        |
+| Field             | Description                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `type`            | The event type.                                                                                              |
+| `sequence_number` | The sequence number of the event.                                                                            |
+| `output_index`    | The index of the output item in the response. This represents the individual function calls in the response. |
+| `item`            | The in-progress function call item that includes a `name`, `arguments` and `id` field                        |
 
 Afterwards you will receive a series of events of type `response.function_call_arguments.delta` which will contain the `delta` of the `arguments` field. These events contain the following fields:
 
-| Field          | Description                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `response_id`  | The id of the response that the function call belongs to                                                     |
-| `item_id`      | The id of the function call item that the delta belongs to                                                   |
-| `output_index` | The index of the output item in the response. This represents the individual function calls in the response. |
-| `delta`        | The delta of the `arguments` field.                                                                          |
+| Field             | Description                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `type`            | The event type.                                                                                              |
+| `sequence_number` | The sequence number of the event.                                                                            |
+| `item_id`         | The id of the function call item that the delta belongs to                                                   |
+| `output_index`    | The index of the output item in the response. This represents the individual function calls in the response. |
+| `delta`           | The delta of the `arguments` field.                                                                          |
 
 Below is a code snippet demonstrating how to aggregate the `delta`s into a final `tool_call` object.
 
@@ -1726,13 +1728,17 @@ Accumulated final_tool_calls[0]
 ```
 
 
-When the model has finished calling the functions an event of type `response.function_call_arguments.done` will be emitted. This event contains the entire function call including the following fields:
+When the arguments for a function call are finalized, an event of type `response.function_call_arguments.done` will be emitted. This event contains the following fields:
 
-| Field          | Description                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `response_id`  | The id of the response that the function call belongs to                                                     |
-| `output_index` | The index of the output item in the response. This represents the individual function calls in the response. |
-| `item`         | The function call item that includes a `name`, `arguments` and `id` field.                                   |
+| Field             | Description                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `type`            | The event type.                                                                                              |
+| `sequence_number` | The sequence number of the event.                                                                            |
+| `output_index`    | The index of the output item in the response. This represents the individual function calls in the response. |
+| `item_id`         | The ID of the function call item.                                                                            |
+| `arguments`       | The complete function-call arguments as a JSON-encoded string.                                               |
+
+The subsequent `response.output_item.done` event contains the full function call in `item`, including its `name`, `arguments`, `id`, and `call_id`. It also includes `type`, `output_index`, and `sequence_number`.
 
 
 

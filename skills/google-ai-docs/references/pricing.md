@@ -2376,7 +2376,7 @@ Not available
 </td>
 <td>
 
-$0.02 per minute (coming soon; see [Standby billing](/docs/models/gemini-live-duplex-1#standby-billing))
+$0.02 per minute (see [Standby billing](/docs/models/gemini-live-duplex-1#standby-billing))
 
 </td>
 </tr>
@@ -2507,15 +2507,17 @@ thinking tokens it uses.
 `interaction.status_update` (about every 15 seconds) and on the terminal
 `interaction.completed` or `interaction.cancelled` event.
 
-### Standby billing (coming soon) {#standby-billing}
+### Standby billing {#standby-billing}
 
-A lower standby rate ($0.02 per minute) is coming soon. You'll be able to opt in with an idle
-timeout: after the conversation has been quiet for that long, the session enters
-standby, and it wakes automatically when the user speaks or your app sends
-input. Standby will launch for WebRTC first, followed by WebSocket.
+Standby bills an idle session at a lower rate ($0.02 per minute). To opt in, set
+`generation_config.audio_config.standby_config.idle_timeout_seconds` (5 to 60
+seconds). After the conversation has been quiet for that long, the session
+enters standby and emits `media.standby`. It wakes automatically and emits
+`media.active` when the user speaks or your app sends input. Standby is available for WebRTC sessions, with WebSocket support
+to follow.
 
-Until standby is available, an open session bills at the full session rate even
-when nobody is speaking. To control cost, call `interaction.complete`
+Without standby, an open session bills at the full session rate even when
+nobody is speaking. To control cost, call `interaction.complete`
 (`session.complete()`) when the conversation ends or the user leaves (idle or
 detached `gemini-live-duplex-1` sessions also terminate automatically after the
 60-second `session_idle_timeout`).

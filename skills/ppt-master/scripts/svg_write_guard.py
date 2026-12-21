@@ -18,6 +18,7 @@ Dependencies:
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import stat
 import tempfile
@@ -52,6 +53,18 @@ def reject_svg_symlinks(path: Path) -> None:
             raise SvgWriteConflict(f"Refusing symlink or junction {part}. Use the real SVG path.")
 
 
+def read_slide_manifest(path: Path) -> dict:
+    """Read the composer's edit baselines without accepting unknown formats."""
+    reject_svg_symlinks(path)
+    if not path.exists():
+        return {"schema_version": 1, "hashes": {}}
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(state, dict) or state.get("schema_version") != 1
+            or not isinstance(state.get("hashes"), dict)):
+        raise ValueError(f"Invalid slide hash manifest: {path}")
+    return state
+
+
 def select_svg_pages(project: Path, pages: Sequence[str | Path]) -> list[Path]:
     """Select project slides in roster order before guarded expansion."""
     reject_svg_symlinks(project)
@@ -75,12 +88,12 @@ def select_svg_pages(project: Path, pages: Sequence[str | Path]) -> list[Path]:
 
 
 @contextmanager
-def _publication_lock(directory: Path) -> Iterator[None]:
-    # Lock a stable object. Locking the SVG inode would lose exclusion on replace.
+def directory_write_lock(directory: Path, *, lock_name: str = ".svg-write.lock") -> Iterator[None]:
+    """Serialize writers on a stable object that survives atomic file replacement."""
     if os.name == "nt":
         import msvcrt
 
-        lock_path = directory / ".svg-write.lock"
+        lock_path = directory / lock_name
         reject_svg_symlinks(lock_path)
         with lock_path.open("a+b") as handle:
             handle.seek(0)
@@ -134,7 +147,7 @@ def _publish_staged(path: Path, expected_digest: str, temporary: Path) -> None:
 
 def guarded_svg_replace(path: Path, expected_digest: str, payload: bytes) -> None:
     """Publish a sibling temporary file only if the source SHA-256 still matches."""
-    with _stage_svg(path, payload) as temporary, _publication_lock(path.parent):
+    with _stage_svg(path, payload) as temporary, directory_write_lock(path.parent):
         _publish_staged(path, expected_digest, temporary)
 
 
@@ -157,7 +170,7 @@ def guarded_svg_batch(plans: list[tuple[Path, bytes, bytes]]) -> None:
             pending.append(((path, hashlib.sha256(original).hexdigest(), staged),
                             (path, hashlib.sha256(replacement).hexdigest(), backup)))
 
-        with _publication_lock(directory):
+        with directory_write_lock(directory):
             for (path, digest, _), _backup in pending:
                 _require_current(path, digest)
             published = []

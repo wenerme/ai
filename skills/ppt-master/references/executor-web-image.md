@@ -2,9 +2,9 @@
 
 # Executor Web-image Attribution Branch
 
-Executor authority (loaded in the Executor bundle; apply when triggered) for inline attribution on web-sourced images and their prepared derivatives.
+On-demand Executor guidance for inline attribution on web-sourced images and their prepared derivatives.
 
-**Trigger**: any placed `Status: Sourced` image, or a placed image or derivative whose filename has an `image_sources.json` record (copied web provenance, or a user-supplied asset registered with its licence terms); Quick uses the same manifest without interaction.
+**Trigger**: any placed `Status: Sourced` image, or a placed image or derivative whose filename has an `image_sources.json` record (copied web provenance, or a user-supplied asset registered with its licence terms); Quick Mode uses the same manifest without interaction.
 
 ## 1. Inline Attribution for Sourced Images
 
@@ -14,6 +14,6 @@ Executor authority (loaded in the Executor bundle; apply when triggered) for inl
 |---|---|
 | `no-attribution` | `<image>` only |
 | `attribution-required` | `<image>` plus a visible inline credit preserving that asset's author, source/provider, and CC BY / CC BY-SA license ([image-searcher.md §7](./image-searcher.md)) |
-| `manual` | `<image>` only — a user-supplied `--from-url` replacement whose rights and credit are the user's responsibility |
+| `manual` | `<image>` only for unverified direct URLs or adopted-page images. The user is responsible for rights and any credit |
 
 Start from the manifest's `attribution_text`; the filename and full URL may go when the source stays clear, but each `attribution-required` image keeps its own readable author + license credit in SVG (never one generic CC token for several files). Size, position, color, per-image vs combined treatment, labels, and contrast scrim/gradient are Executor's. Never duplicate credits into speaker notes or any other artifact.

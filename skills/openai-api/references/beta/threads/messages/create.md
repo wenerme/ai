@@ -269,6 +269,73 @@ puts(conversation.id)
 
 
 
+#### Java
+
+The "before" example uses OpenAI Java SDK 4.52.0 and the retired Assistants API.
+Java SDK 5.0 removed these bindings. In both examples, initialize `client`
+with `OpenAIClient client = OpenAIOkHttpClient.fromEnv();`.
+
+
+
+#### Before: Thread (Java SDK 4.52.0, retired)
+
+```java
+// Historical example for OpenAI Java SDK 4.52.0. The Assistants API is retired.
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.JsonValue;
+import com.openai.models.beta.threads.ThreadCreateParams;
+
+var thread =
+    client
+        .beta()
+        .threads()
+        .create(
+            ThreadCreateParams.builder()
+                .addMessage(
+                    ThreadCreateParams.Message.builder()
+                        .role(ThreadCreateParams.Message.Role.USER)
+                        .content("What are the five Ds of dodgeball?")
+                        .build())
+                .metadata(
+                    ThreadCreateParams.Metadata.builder()
+                        .putAdditionalProperty("user_id", JsonValue.from("peter_le_fleur"))
+                        .build())
+                .build());
+
+System.out.println(thread.id());
+```
+
+#### Now: Conversation (Java SDK 5.10.0)
+
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.JsonValue;
+import com.openai.models.conversations.ConversationCreateParams;
+import com.openai.models.responses.EasyInputMessage;
+
+var conversation =
+    client
+        .conversations()
+        .create(
+            ConversationCreateParams.builder()
+                .addItem(
+                    EasyInputMessage.builder()
+                        .role(EasyInputMessage.Role.USER)
+                        .content("What are the five Ds of dodgeball?")
+                        .build())
+                .metadata(
+                    ConversationCreateParams.Metadata.builder()
+                        .putAdditionalProperty("user_id", JsonValue.from("peter_le_fleur"))
+                        .build())
+                .build());
+
+System.out.println(conversation.idOrThrow());
+```
+
+
+
 ### Response example
 
 
@@ -483,6 +550,67 @@ response = client.responses.create(
   conversation: "conv_abc123"
 )
 puts(response.output_text)
+```
+
+
+
+#### Java
+
+The "before" example uses OpenAI Java SDK 4.52.0 and the retired Assistants API.
+Java SDK 5.0 removed these bindings. In both examples, initialize `client`
+with `OpenAIClient client = OpenAIOkHttpClient.fromEnv();`.
+
+The old polling loop requires handling or declaring `InterruptedException`.
+For the standalone Responses request, use the ID of an empty conversation
+so you send the question only once.
+
+
+
+#### Before: Run (Java SDK 4.52.0, retired)
+
+```java
+// Historical example for OpenAI Java SDK 4.52.0. The Assistants API is retired.
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.models.beta.threads.runs.RunCreateParams;
+import com.openai.models.beta.threads.runs.RunRetrieveParams;
+import com.openai.models.beta.threads.runs.RunStatus;
+
+String threadId = "thread_abc123";
+String assistantId = "asst_abc123";
+
+var runs = client.beta().threads().runs();
+var run = runs.create(threadId, RunCreateParams.builder().assistantId(assistantId).build());
+var retrieveParams = RunRetrieveParams.builder().threadId(threadId).build();
+while (RunStatus.QUEUED.equals(run.status()) || RunStatus.IN_PROGRESS.equals(run.status())) {
+  Thread.sleep(1000);
+  run = runs.retrieve(run.id(), retrieveParams);
+}
+
+System.out.println(run.id());
+```
+
+#### Now: Response (Java SDK 5.10.0)
+
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.models.responses.ResponseCreateParams;
+
+String conversationId = "conv_abc123";
+
+ResponseCreateParams params =
+    ResponseCreateParams.builder()
+        .model("gpt-6.3-astra")
+        .input("What are the five Ds of dodgeball?")
+        .conversation(conversationId)
+        .build();
+
+client.responses().create(params).outputOrThrow().stream()
+    .flatMap(item -> item.message().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
+    .flatMap(content -> content.outputText().stream())
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 
@@ -955,7 +1083,10 @@ public final class AssistantsMigrationResponsesChatAppExample {
         synchronized (session) {
           if (session.conversationId == null) {
             session.conversationId =
-                client.conversations().create(ConversationCreateParams.builder().build()).id();
+                client
+                    .conversations()
+                    .create(ConversationCreateParams.builder().build())
+                    .idOrThrow();
           }
           var result =
               client
@@ -972,11 +1103,11 @@ public final class AssistantsMigrationResponsesChatAppExample {
             throw new IllegalStateException("The response did not complete.");
           }
           answer =
-              result.output().stream()
+              result.outputOrThrow().stream()
                   .flatMap(item -> item.message().stream())
-                  .flatMap(message -> message.content().stream())
+                  .flatMap(message -> message.contentOrThrow().stream())
                   .flatMap(part -> part.outputText().stream())
-                  .map(text -> text.text())
+                  .map(text -> text.textOrThrow())
                   .collect(Collectors.joining());
           if (answer.isBlank()) {
             throw new IllegalStateException("The response contained no answer text.");

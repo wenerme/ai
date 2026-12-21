@@ -262,11 +262,12 @@ in addition to the authenticated API request rate limit.
 ## Git egress limit through Gitway
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7.
-- Limit for clones and fetches over HTTPS and SSH [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/645369) in GitLab 19.8 [with a feature flag](feature_flags/_index.md) named `git_egress_hard_limit`. Disabled by default.
+- Limit for clones and fetches over HTTPS and SSH [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/645369) in GitLab 19.8. Enforcing the `hard` and `throttle` modes is behind a Gitway [feature flag](feature_flags/_index.md) named `gitaly_gitway_enforce_egress`. Disabled by default.
 - `throttle` mode [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/648167) in GitLab 19.8.
 
 > [!flag]
-> The availability of the limit for clones and fetches over HTTPS and SSH is controlled by a feature flag.
+> Whether Gitway refuses or slows clones and fetches over HTTPS and SSH in the `hard` and `throttle` modes
+> is controlled by a feature flag. Without it, Gitway counts and logs the bytes but does not enforce the limit.
 > For more information, see the history.
 
 Gitway, a gateway in front of Gitaly, can limit how much Git data each top-level group or

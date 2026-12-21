@@ -264,7 +264,7 @@ build-image:
 `version` has a value only when you include a CI/CD Catalog component with a released version.
 For unpublished components, or when you include a component by branch name or commit SHA,
 `version` is empty.
-Use the [`default` function](../inputs/_index.md#default) to fall back to `reference`,
+Use the [`default` function](../inputs/interpolation-functions.md#default) to fall back to `reference`,
 for example to log which component version ran:
 
 ```yaml

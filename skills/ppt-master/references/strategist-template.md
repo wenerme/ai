@@ -19,8 +19,8 @@ Conditional extension for applying an installed Brand/Style/Layout/Deck workspac
 | Output | Form |
 |---|---|
 | `recommendations.stage2.json` top-level `template_application.value` | One concise natural-language paragraph; omitted without a template |
-| `design_spec.md §I` | `- **Template Application**: <prose>` persisted from the confirmed `result.json` value (or exact chat answer); blank returns the decision to Strategist |
-| `spec_lock.md pptx_structure` | Only the derived internal values below (§3); never in `design_spec.md`, stage files, the Confirm UI, or `result.json` |
+| `design_spec.md §I` | `- **Template Application**: <prose>` persisted from confirmed `result.json` (or chat answer), plus conditional `Template Reuse Scope` (`style` / `layout` / `mirror`) and `Template Adherence` (`strict` / `adaptive`) when structured reuse is active so `compile-lock` projects `spec_lock.md` deterministically (never in Confirm UI or `result.json`) |
+| `spec_lock.md pptx_structure` | Deterministically compiled by `project_manager.py compile-lock` from `design_spec.md` (§3); never hand-authored or exposed in Confirm UI |
 
 | Internal value | When the plan requires it |
 |---|---|
@@ -56,7 +56,7 @@ When the communication contract conflicts with the workspace, state the best-fit
 
 **Precedence**: explicit current user instructions and final confirmation win; segment ownership (Brand > Deck identity; Layout > Deck structure; Style Direction/method yielding to Brand/Deck identity) follows [`apply-template-workspace`](../workflows/stages/apply-template-workspace.md) §5.1. Style takes Direction/method ahead of ordinary Stage-2 defaults, with active prototypes and Deck Signature facts remaining compatibility constraints.
 
-**Default — template-led recommendation (may override for explicit user or confirmed-contract requirements)**: all three directions obey the same resolved template context. Repeat fixed Brand/Deck palette roles and complete fonts with `typography.fixed: true`; keep resolved icon/image constraints and vary only open roles or dimensions. Mark as `design_directions.selected` the viable direction that most fully expresses the template-owned structure, visual language, and application rules. Never weaken template use or split its segments across cards to manufacture alternatives. Style Review Focus never activates [`visual-review`](../workflows/stages/visual-review.md); only an explicit user request does.
+**Default — template-led constraints (may override for explicit user or confirmed-contract requirements)**: carry **only** the restrictions explicitly declared in the installed template(s) (fixed Brand/Deck palette roles, declared fonts with `typography.fixed: true`, Style direction/method guidance, and explicit icon/image rules) into the Stage-2 constraint board while keeping every dimension omitted by the template (including `image_usage`, unstated icons/typography/voice, or unstated visual style) **Unrestricted**. Never invent alternative directions, backfill omitted template sections, or weaken template rules to manufacture choices. Style Review Focus never activates [`visual-review`](../workflows/stages/visual-review.md); only an explicit user request does.
 
 ---
 

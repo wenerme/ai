@@ -1,63 +1,134 @@
 ---
-title: Claude Sonnet 5.5 migration guide
-url: https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide
-description: Switch to Claude Sonnet 5.5 from earlier Sonnet models or Claude Haiku 4.5 with this migration guide. The guidance to enable Claude Sonnet 5.5 includes settings that return errors, thinking changes, and a checklist for each starting model.
+title: Claude Sonnet 5.6 migration guide
+url: https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide
+description: Switch to Claude Sonnet 5.6 from earlier Sonnet models or a Haiku model with this migration guide. The guidance to enable Claude Sonnet 5.6 includes the new model ID, settings that return errors, thinking changes, and a checklist for each starting model.
 ---
-
-This guide lists the code changes for moving to Claude Sonnet 5.5 from Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude Sonnet 3.7, or Claude Haiku 4.5. Read the first two sections, then read down to the section for your current model. The [migration checklist](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migration-checklist) lists every change by starting model.
 
 Let Claude help you migrate your code
 
 Migrate an existing project:
 
 ```text
-/claude-api migrate this project to claude-sonnet-5-5
+/claude-api migrate this project to claude-sonnet-5-6
 ```
 
 Check what would break:
 
 ```text
-/claude-api list what breaks moving to claude-sonnet-5-5. Don’t edit code.
+/claude-api list what breaks moving to claude-sonnet-5-6. Don’t edit code.
 ```
 
 Explain it:
 
 ```text
-Read https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide and explain what changes moving to Claude Sonnet 5.5
+Read https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide and explain what changes moving to Claude Sonnet 5.6
 ```
 
 <Note>
   This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), follow the [steps for moving an agent to a new model](https://platform.claude.com/docs/en/managed-agents/migration#prepare-for-the-new-model).
 </Note>
 
-Claude Sonnet 5.5 has the same prices as Claude Sonnet 5, except for prompt cache reads, which cost $0.10 USD per million tokens, half the Claude Sonnet 5 rate. See [Pricing](https://platform.claude.com/docs/en/about-claude/pricing). For its context window and output limits, see the [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) model page. For features and prompting, see [What’s new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5#feature-support) and [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5).
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
 
-## Send a request to Claude Sonnet 5.5
+The biggest changes from Claude Sonnet 5.5 are that [thinking can’t be disabled](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) and that [edits to earlier turns](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged) return errors by default. The default effort also drops from `high` to `medium`. The [price per token](https://platform.claude.com/docs/en/about-claude/pricing) is the same.
 
-This request works on Claude Sonnet 5.5 as written. It sets an effort level and leaves out five settings that return a 400 error: [thinking budgets](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#sonnet-46-breaking-changes), [sampling parameters](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#sonnet-46-breaking-changes), [assistant prefill](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45), [forced tool choice](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#forced-tool-use), and [`thinking: {"type": "disabled"}`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking).
+Other starting models need more steps, so select yours under **Migrating from**. For a Sonnet model before Claude Sonnet 4, select Claude Sonnet 4.
+
+</Where>
+
+<Where from-model="sonnet-5" label="Claude Sonnet 5">
+
+The biggest changes from Claude Sonnet 5 are that [thinking can’t be disabled](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) and that [forced tool use](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#forced-tool-use) and [edits to earlier turns](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged) return errors. The default effort also drops from `high` to `medium`. [Input and output prices](https://platform.claude.com/docs/en/about-claude/pricing) are the same.
+
+</Where>
+
+<Where from-model="sonnet-4-6" label="Claude Sonnet 4.6">
+
+The biggest change from Claude Sonnet 4.6 is that [thinking is always on](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking), even in requests that don’t ask for it. Thinking budgets, sampling parameters, and forced tool use return errors. The [price per token](https://platform.claude.com/docs/en/about-claude/pricing) is lower, but the same text produces about 30 percent more tokens.
+
+</Where>
+
+<Where from-model="sonnet-4-5" label="Claude Sonnet 4.5">
+
+The biggest change from Claude Sonnet 4.5 is that [thinking is always on](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking), even in requests that don’t ask for it. Thinking budgets, sampling parameters, prefill, and forced tool use return errors. The [price per token](https://platform.claude.com/docs/en/about-claude/pricing) is lower, but the same text produces about 30 percent more tokens.
+
+</Where>
+
+<Where from-model="sonnet-4" label="Claude Sonnet 4">
+
+The biggest change from Claude Sonnet 4 is that [thinking is always on](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking), even in requests that don’t ask for it. Thinking budgets, sampling parameters, prefill, and forced tool use return errors. The [price per token](https://platform.claude.com/docs/en/about-claude/pricing) is lower, but the same text produces about 30 percent more tokens. These steps also cover earlier Sonnet models, such as Claude Sonnet 3.7.
+
+</Where>
+
+<Where from-model="haiku-5-5" label="Claude Haiku 5.5">
+
+The biggest changes from Claude Haiku 5.5 are that [thinking can’t be disabled](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) and that [forced tool use](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#forced-tool-use) and [edits to earlier turns](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged) return errors. The [price per token](https://platform.claude.com/docs/en/about-claude/pricing) is higher.
+
+</Where>
+
+<Where from-model="haiku-4-5" label="Claude Haiku 4.5">
+
+The biggest change from Claude Haiku 4.5 is that [thinking is always on](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking), even in requests that don’t ask for it. Thinking budgets, sampling parameters, prefill, and forced tool use return errors. The [price per token](https://platform.claude.com/docs/en/about-claude/pricing) is higher, and the same text produces about 30 percent more tokens.
+
+</Where>
+
+Use the [migration checklist](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migration-checklist) to track your changes. To plan the move, read [What’s new in Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6) and check [how long your model stays available](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+
+## Update the model ID
+
+Replace your current model ID, such as <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">`claude-sonnet-5-5`</Where> <Where from-model="sonnet-5" label="Claude Sonnet 5">`claude-sonnet-5`</Where> <Where from-model="sonnet-4-6" label="Claude Sonnet 4.6">`claude-sonnet-4-6`</Where> <Where from-model="sonnet-4-5" label="Claude Sonnet 4.5">`claude-sonnet-4-5`</Where> <Where from-model="sonnet-4" label="Claude Sonnet 4">`claude-sonnet-4-20250514`</Where> <Where from-model="haiku-5-5" label="Claude Haiku 5.5">`claude-haiku-5-5`</Where> <Where from-model="haiku-4-5" label="Claude Haiku 4.5">`claude-haiku-4-5`</Where>, with the ID for your platform:
+
+| Platform | Claude Sonnet 5.6 |
+| ----- | ----- |
+| Claude API | `claude-sonnet-5-6` |
+| Claude Platform on AWS | `claude-sonnet-5-6` |
+| Claude Models on Google Cloud (Anthropic managed) | `claude-sonnet-5-6` |
+| Microsoft Foundry | `claude-sonnet-5-6` |
+
+The new ID is fixed, with no date suffix or separate alias. Check that the rest of your setup supports it:
+
+* **SDK constants:** To get the model’s constant, update to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions).
+* **Frameworks and gateways:** If yours adapts requests by model ID, use a release that recognizes the new one. Otherwise, it might send settings that the model rejects.
+* **Microsoft Foundry:** Deploy the model with **Custom settings**, and choose its [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options), which determines where your prompts are processed. The default, Hosted on Azure, [doesn’t support some features](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#additional-features-not-supported-when-hosted-on-azure) and isn’t available to every Azure subscription.
+
+## Request requirements
+
+A request that breaks one of these rules can return a 400 error:
+
+* **Thinking:** Omit `thinking` (csharp, go: `Thinking`), or set its type to [`"adaptive"`](https://platform.claude.com/docs/en/build-with-claude/thinking). You can’t [turn thinking off](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) or set a thinking budget.
+* **Earlier turns:** When you send thinking blocks back, [keep everything before them unchanged](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged).
+* **Tool choice:** Use `auto` or `none`. In place of `any` or `tool`, use an [alternative to forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#alternatives-to-forced-tool-use).
+* **Sampling parameters:** Omit [`temperature`, `top_p`, and `top_k`](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#sampling-parameters).
+* **Prefill:** Don’t end `messages` (csharp, go: `Messages`) with a prefilled assistant turn.
+
+This request follows the rules and sets [effort](https://platform.claude.com/docs/en/build-with-claude/effort), the only request parameter that controls how much the model thinks:
 
 <CodeGroup>
-  ```bash cURL
-  curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "model": "claude-sonnet-5-5",
-      "max_tokens": 4096,
-      "messages": [{
-        "role": "user",
-        "content": "Analyze the trade-offs between microservices and monolithic architectures"
-      }],
-      "output_config": {
-        "effort": "medium"
-      }
-    }'
-  ```
+  <CodeGroupItem>
+    This request sends the access token from your [CLI sign-in](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli). A workload, such as a CI job, uses a token from [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) instead. If you have a Developer API key, [send the key in place of the token](https://platform.claude.com/docs/en/manage-claude/api-keys#run-the-docs-samples-with-a-key).
+
+    ```bash cURL
+    curl https://api.anthropic.com/v1/messages \
+      -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+      -H "anthropic-version: 2026-10-21" \
+      -H "content-type: application/json" \
+      -d '{
+        "model": "claude-sonnet-5-6",
+        "max_tokens": 4096,
+        "messages": [{
+          "role": "user",
+          "content": "Analyze the trade-offs between microservices and monolithic architectures"
+        }],
+        "output_config": {
+          "effort": "medium"
+        }
+      }'
+    ```
+  </CodeGroupItem>
 
   ```bash CLI
   ant messages create \
-    --model claude-sonnet-5-5 \
+    --model claude-sonnet-5-6 \
     --max-tokens 4096 \
     --output-config '{effort: medium}' \
     --message '{role: user, content: "Analyze the trade-offs between microservices and monolithic architectures"}'
@@ -67,7 +138,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-sonnet-5-5",
+      model="claude-sonnet-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -88,7 +159,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -111,7 +182,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeSonnet5_5,
+      Model = Model.ClaudeSonnet5_6,
       MaxTokens = 4096,
       Messages = [
           new UserMessageParam
@@ -140,7 +211,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeSonnet5_5,
+  	Model:     anthropic.ModelClaudeSonnet5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Analyze the trade-offs between microservices and monolithic architectures")),
@@ -164,7 +235,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_SONNET_5_5)
+      .model(Model.CLAUDE_SONNET_5_6)
       .maxTokens(4096L)
       .addUserMessage("Analyze the trade-offs between microservices and monolithic architectures")
       .outputConfig(OutputConfig.builder()
@@ -187,7 +258,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
       messages: [
           ['role' => 'user', 'content' => 'Analyze the trade-offs between microservices and monolithic architectures']
       ],
-      model: Model::CLAUDE_SONNET_5_5,
+      model: Model::CLAUDE_SONNET_5_6,
       outputConfig: ['effort' => 'medium'],
   );
 
@@ -203,7 +274,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_SONNET_5_5,
+    model: Anthropic::Model::CLAUDE_SONNET_5_6,
     max_tokens: 4096,
     messages: [
       { role: "user", content: "Analyze the trade-offs between microservices and monolithic architectures" }
@@ -226,7 +297,7 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeSonnet5_5)
+      .model(Model::ClaudeSonnet5_6)
       .max_tokens(4096)
       .messages([question])
       .output_config(OutputConfig::new().effort(EffortLevel::Medium))
@@ -240,169 +311,56 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   ```
 </CodeGroup>
 
-## Thinking runs by default
+## Breaking changes
 
-On Claude Sonnet 5.5, a request with no `thinking` field runs with [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), as does `thinking: {"type": "adaptive"}`. On Claude Sonnet 4.6 and earlier models and on Claude Haiku 4.5, that request ran without thinking. To keep running without up-front thinking, see [Turn off up-front thinking](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking).
+These changes can make a request fail or break the code that handles its response.
 
-| Model | Thinking without a `thinking` field | `thinking.type` values accepted | Default `display` |
-| ----- | ----- | ----- | ----- |
-| Claude Sonnet 5.5 | On | `"adaptive"`, `"between_tools"` | `"omitted"` |
-| Claude Sonnet 5 | On | `"adaptive"`, `"disabled"` | `"omitted"` |
-| Claude Sonnet 4.6 | Off | `"adaptive"`, `"disabled"`, `"enabled"` (deprecated) | `"summarized"` |
-| Claude Sonnet 4.5 and Claude Haiku 4.5 | Off | `"disabled"`, `"enabled"` | `"summarized"` |
+### Thinking can’t be disabled
 
-### Handle thinking in responses
+Claude Sonnet 5.6 [accepts only adaptive thinking](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#thinking-cant-be-disabled), in which the model determines when and how much to think. A request that turns thinking off returns a 400 `invalid_request_error`:
 
-Code that ran without thinking needs all three items. Code from Claude Sonnet 5 likely has the first two.
-
-* **Read content blocks by `type`.** A response can start with `thinking` blocks, so code that reads `content[0].text` breaks.
-* **Pass `thinking` blocks back unchanged** in tool-use loops, including empty ones. See [Send thinking blocks back](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back).
-* **Revisit `max_tokens`.** It covers thinking plus text, so a response can stop with [`stop_reason: "max_tokens"`](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) before any text. Thinking tokens are billed as output tokens. See [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing#controlling-spend).
-
-The API omits thinking text by default. `thinking` blocks arrive with an empty `thinking` field and a `signature`. To get readable summaries, send `thinking: {"type": "adaptive", "display": "summarized"}`. See [Display values](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-values).
-
-### Turn off up-front thinking
-
-To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "between_tools"}`. It’s the lowest thinking setting. Progress updates between tool calls still come back as `thinking` blocks, with their summaries. Claude Sonnet 5 turns thinking off with `thinking: {"type": "disabled"}` instead, and earlier models run without thinking by default. On Claude Sonnet 5.5, `disabled` returns a 400 `invalid_request_error`:
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
 
 ```text wrap
-To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
+"thinking.type.between_tools" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-`between_tools` works on every platform that offers Claude Sonnet 5.5. It’s accepted at `low`, `medium`, and `high` effort. At `xhigh` or `max`, it returns a 400 error. To run at those levels, use adaptive thinking: omit the `thinking` field or send `thinking: {"type": "adaptive"}`. `between_tools` takes no other field: `display`, `budget_tokens`, or `block_binding` sent with it returns a 400 error. With [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback), a `between_tools` request that falls back to Claude Sonnet 5 runs there with `thinking: {"type": "disabled"}`.
+</Where>
 
-With `between_tools`, effort can’t change mid-conversation: a per-message `output_config.effort` that differs from the level in effect returns a 400 error. To vary effort for each turn, use adaptive thinking. For prompting guidance, see [Running without up-front thinking](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-5-5 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 5.5 or Claude Haiku 4.5">
 
-Before (Claude Sonnet 5):
+```text wrap
+"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
+```
 
-<CodeGroup>
-  ```bash cURL
-  curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "model": "claude-sonnet-5",
-      "max_tokens": 16000,
-      "thinking": {"type": "disabled"},
-      "output_config": {"effort": "xhigh"},
-      "messages": [{"role": "user", "content": "..."}]
-    }'
-  ```
+</Where>
 
-  ```bash CLI
-  ant messages create \
-    --model claude-sonnet-5 \
-    --max-tokens 16000 \
-    --thinking '{type: disabled}' \
-    --output-config '{effort: xhigh}' \
-    --message '{role: user, content: "..."}'
-  ```
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
 
-  ```python Python
-  client.messages.create(
-      model="claude-sonnet-5",
-      max_tokens=16000,
-      thinking={"type": "disabled"},
-      output_config={"effort": "xhigh"},
-      messages=[{"role": "user", "content": "..."}],
-  )
-  ```
+A request that omits `thinking` (csharp, go: `Thinking`) runs without thinking on your current model. On Claude Sonnet 5.6, it runs with thinking and returns no error.
 
-  ```typescript TypeScript
-  await client.messages.create({
-    model: "claude-sonnet-5",
-    max_tokens: 16000,
-    thinking: { type: "disabled" },
-    output_config: { effort: "xhigh" },
-    messages: [{ role: "user", content: "..." }]
-  });
-  ```
+</Where>
 
-  ```csharp C#
-  await client.Messages.Create(new MessageCreateParams
-  {
-      Model = Model.ClaudeSonnet5,
-      MaxTokens = 16000,
-      Thinking = new ThinkingConfigDisabled(),
-      OutputConfig = new() { Effort = Effort.Xhigh },
-      Messages = [new UserMessageParam { Content = "..." }],
-  });
-  ```
+If your code runs without thinking, follow these steps:
 
-  ```go Go
-  client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeSonnet5,
-  	MaxTokens: 16000,
-  	Thinking: anthropic.ThinkingConfigParamUnion{
-  		OfDisabled: &anthropic.ThinkingConfigDisabledParam{},
-  	},
-  	OutputConfig: anthropic.OutputConfigParam{
-  		Effort: anthropic.OutputConfigEffortXhigh,
-  	},
-  	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
-  	},
-  })
-  ```
+1. Send `thinking: {"type": "adaptive"}`, or omit the field.
+2. Start at `low` effort. At that level, the model thinks less, can skip thinking on simpler requests, and checks its work less.
+3. Raise `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) by [the amount for your use case](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#thinking-off-use-cases).
+4. [Handle thinking blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#thinking-in-responses) in responses.
 
-  ```java Java
-  MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_SONNET_5)
-      .maxTokens(16000L)
-      .thinking(ThinkingConfigDisabled.builder().build())
-      .outputConfig(OutputConfig.builder()
-          .effort(OutputConfig.Effort.XHIGH)
-          .build())
-      .addUserMessage("...")
-      .build();
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
 
-  client.messages().create(params);
-  ```
-
-  ```php PHP
-  $client->messages->create(
-      model: Model::CLAUDE_SONNET_5,
-      maxTokens: 16000,
-      thinking: ThinkingConfigDisabled::with(),
-      outputConfig: OutputConfig::with(effort: Effort::XHIGH),
-      messages: [['role' => 'user', 'content' => '...']],
-  );
-  ```
-
-  ```ruby Ruby
-  client.messages.create(
-    model: Anthropic::Model::CLAUDE_SONNET_5,
-    max_tokens: 16000,
-    thinking: Anthropic::ThinkingConfigDisabled.new,
-    output_config: { effort: Anthropic::OutputConfig::Effort::XHIGH },
-    messages: [{ role: "user", content: "..." }]
-  )
-  ```
-
-  ```rust Rust
-  let params = MessageCreateParams::builder()
-      .model(Model::ClaudeSonnet5)
-      .max_tokens(16_000)
-      .thinking(ThinkingConfigParam::disabled())
-      .output_config(OutputConfig::new().effort(EffortLevel::XHigh))
-      .messages([MessageParam::user("...")])
-      .build();
-  client.messages().create(params).await?;
-  ```
-</CodeGroup>
-
-After (Claude Sonnet 5.5):
+Before, on Claude Sonnet 5.5:
 
 <CodeGroup>
   ```bash cURL
   curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
       "model": "claude-sonnet-5-5",
-      "max_tokens": 16000,
+      "max_tokens": 4096,
       "thinking": {"type": "between_tools"},
       "output_config": {"effort": "high"},
       "messages": [{"role": "user", "content": "..."}]
@@ -412,7 +370,7 @@ After (Claude Sonnet 5.5):
   ```bash CLI
   ant messages create \
     --model claude-sonnet-5-5 \
-    --max-tokens 16000 \
+    --max-tokens 4096 \
     --thinking '{type: between_tools}' \
     --output-config '{effort: high}' \
     --message '{role: user, content: "..."}'
@@ -421,7 +379,7 @@ After (Claude Sonnet 5.5):
   ```python Python
   client.messages.create(
       model="claude-sonnet-5-5",
-      max_tokens=16000,
+      max_tokens=4096,
       thinking={"type": "between_tools"},
       output_config={"effort": "high"},
       messages=[{"role": "user", "content": "..."}],
@@ -431,7 +389,7 @@ After (Claude Sonnet 5.5):
   ```typescript TypeScript
   await client.messages.create({
     model: "claude-sonnet-5-5",
-    max_tokens: 16000,
+    max_tokens: 4096,
     thinking: { type: "between_tools" },
     output_config: { effort: "high" },
     messages: [{ role: "user", content: "..." }]
@@ -442,7 +400,7 @@ After (Claude Sonnet 5.5):
   await client.Messages.Create(new MessageCreateParams
   {
       Model = Model.ClaudeSonnet5_5,
-      MaxTokens = 16000,
+      MaxTokens = 4096,
       Thinking = new ThinkingConfigBetweenTools(),
       OutputConfig = new() { Effort = Effort.High },
       Messages = [new UserMessageParam { Content = "..." }],
@@ -452,7 +410,7 @@ After (Claude Sonnet 5.5):
   ```go Go
   client.Messages.New(context.TODO(), anthropic.MessageNewParams{
   	Model:     anthropic.ModelClaudeSonnet5_5,
-  	MaxTokens: 16000,
+  	MaxTokens: 4096,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfBetweenTools: &anthropic.ThinkingConfigBetweenToolsParam{},
   	},
@@ -468,7 +426,7 @@ After (Claude Sonnet 5.5):
   ```java Java
   MessageCreateParams params = MessageCreateParams.builder()
       .model(Model.CLAUDE_SONNET_5_5)
-      .maxTokens(16000L)
+      .maxTokens(4096L)
       .thinking(ThinkingConfigBetweenTools.builder().build())
       .outputConfig(OutputConfig.builder()
           .effort(OutputConfig.Effort.HIGH)
@@ -482,7 +440,7 @@ After (Claude Sonnet 5.5):
   ```php PHP
   $client->messages->create(
       model: Model::CLAUDE_SONNET_5_5,
-      maxTokens: 16000,
+      maxTokens: 4096,
       thinking: ThinkingConfigBetweenTools::with(),
       outputConfig: OutputConfig::with(effort: Effort::HIGH),
       messages: [['role' => 'user', 'content' => '...']],
@@ -492,7 +450,7 @@ After (Claude Sonnet 5.5):
   ```ruby Ruby
   client.messages.create(
     model: Anthropic::Model::CLAUDE_SONNET_5_5,
-    max_tokens: 16000,
+    max_tokens: 4096,
     thinking: Anthropic::ThinkingConfigBetweenTools.new,
     output_config: { effort: Anthropic::OutputConfig::Effort::HIGH },
     messages: [{ role: "user", content: "..." }]
@@ -502,7 +460,7 @@ After (Claude Sonnet 5.5):
   ```rust Rust
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet5_5)
-      .max_tokens(16_000)
+      .max_tokens(4096)
       .thinking(ThinkingConfigParam::between_tools())
       .output_config(OutputConfig::new().effort(EffortLevel::High))
       .messages([MessageParam::user("...")])
@@ -511,76 +469,639 @@ After (Claude Sonnet 5.5):
   ```
 </CodeGroup>
 
-## Migration checklist by starting model
+</Where>
 
-Work down the groups and stop after the one that names your model. If you are on Claude Sonnet 5, the first group is the whole list. On Claude Haiku 4.5, apply every group except “Claude Sonnet 4 or earlier,” ending with “Claude Haiku 4.5 only.”
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-5-5 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 5.5 or Claude Haiku 4.5">
 
-### Every starting model
+Before, on a model such as Claude Sonnet 5:
 
-* Change the model ID to `claude-sonnet-5-5`.
-* [Read content blocks by `type`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-in-responses), and pass `thinking` blocks back unchanged.
-* To keep running without up-front thinking, send the [lowest thinking setting](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking) at `high` effort or below.
-* If your code ran without thinking, [revisit `max_tokens`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-in-responses).
-* Replace [forced tool use](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#forced-tool-use) with `auto` and strict tools.
-* Keep conversations [append-only](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-blocks).
-* Move to the [computer use toolset](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#computer-use-toolset) and replace any `fine-grained-tool-streaming-2025-05-14` beta header with `eager_input_streaming: true` on each user-defined tool that needs it. On Amazon Bedrock, `computer_20251124` also works.
-* [Pair the advisor tool](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#advisor-tool) with a supported advisor, and expect encrypted advice.
-* If you show [text between tool calls](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#text-between-tool-calls), set `display` unless you send `between_tools`, and read the longer notes’ summaries from `thinking` blocks.
-* [Handle refusals](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#safety-classifiers-and-fallback), and configure fallback.
-* [Re-run your effort sweep](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#recommended-changes), and re-baseline cost.
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-sonnet-5",
+      "max_tokens": 4096,
+      "thinking": {"type": "disabled"},
+      "output_config": {"effort": "high"},
+      "messages": [{"role": "user", "content": "..."}]
+    }'
+  ```
 
-### Claude Sonnet 4.6 or earlier
+  ```bash CLI
+  ant messages create \
+    --model claude-sonnet-5 \
+    --max-tokens 4096 \
+    --thinking '{type: disabled}' \
+    --output-config '{effort: high}' \
+    --message '{role: user, content: "..."}'
+  ```
 
-* [Revisit `max_tokens`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-in-responses), because [thinking runs by default](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-on-by-default) and counts toward it.
-* Replace [thinking budgets](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#sonnet-46-breaking-changes) with an effort level.
-* Remove `temperature`, `top_p`, and `top_k`.
-* If you [show thinking text](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-in-responses), set `display: "summarized"`.
-* [Recount tokens](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#other-changes-from-claude-sonnet-4-6), and re-budget image tokens.
-* If your code rescales point or bounding-box coordinates, [use Claude Sonnet 5.5’s long-edge and visual-token limits](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize). Other limits can make the coordinates wrong with no error.
+  ```python Python
+  client.messages.create(
+      model="claude-sonnet-5",
+      max_tokens=4096,
+      thinking={"type": "disabled"},
+      output_config={"effort": "high"},
+      messages=[{"role": "user", "content": "..."}],
+  )
+  ```
 
-### Claude Sonnet 4.5 or earlier
+  ```typescript TypeScript
+  await client.messages.create({
+    model: "claude-sonnet-5",
+    max_tokens: 4096,
+    thinking: { type: "disabled" },
+    output_config: { effort: "high" },
+    messages: [{ role: "user", content: "..." }]
+  });
+  ```
 
-* Replace [assistant prefills](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45).
-* Parse tool call input with a standard JSON parser.
-* Set `output_config.effort` explicitly.
-* Remove any context-window beta header.
-* Remove `interleaved-thinking-2025-05-14`, and replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming: true` on each user-defined tool that needs it.
-* Move `output_format` to `output_config.format`.
+  ```csharp C#
+  await client.Messages.Create(new MessageCreateParams
+  {
+      Model = Model.ClaudeSonnet5,
+      MaxTokens = 4096,
+      Thinking = new ThinkingConfigDisabled(),
+      OutputConfig = new() { Effort = Effort.High },
+      Messages = [new UserMessageParam { Content = "..." }],
+  });
+  ```
 
-### Claude Sonnet 4 or earlier
+  ```go Go
+  client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeSonnet5,
+  	MaxTokens: 4096,
+  	Thinking: anthropic.ThinkingConfigParamUnion{
+  		OfDisabled: &anthropic.ThinkingConfigDisabledParam{},
+  	},
+  	OutputConfig: anthropic.OutputConfigParam{
+  		Effort: anthropic.OutputConfigEffortHigh,
+  	},
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
+  	},
+  })
+  ```
 
-* Update [tool versions](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-4-or-earlier) to `text_editor_20250728` and `code_execution_20260521`.
-* Handle the `refusal` and `model_context_window_exceeded` stop reasons.
-* Check tool string parameters for trailing newlines.
-* Remove `token-efficient-tools-2025-02-19` and `output-128k-2025-02-19`.
-* Review your prompts.
+  ```java Java
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_SONNET_5)
+      .maxTokens(4096L)
+      .thinking(ThinkingConfigDisabled.builder().build())
+      .outputConfig(OutputConfig.builder()
+          .effort(OutputConfig.Effort.HIGH)
+          .build())
+      .addUserMessage("...")
+      .build();
 
-### Claude Haiku 4.5 only
+  client.messages().create(params);
+  ```
 
-* Replace [`claude-haiku-4-5-20251001`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-claude-haiku-4-5) or its alias.
-* Re-baseline cost at the higher price per token.
-* Review prompts that were too short to cache on Claude Haiku 4.5.
+  ```php PHP
+  $client->messages->create(
+      model: Model::CLAUDE_SONNET_5,
+      maxTokens: 4096,
+      thinking: ThinkingConfigDisabled::with(),
+      outputConfig: OutputConfig::with(effort: Effort::HIGH),
+      messages: [['role' => 'user', 'content' => '...']],
+  );
+  ```
 
-## Migrating to Claude Sonnet 5.5 from Claude Sonnet 5
+  ```ruby Ruby
+  client.messages.create(
+    model: Anthropic::Model::CLAUDE_SONNET_5,
+    max_tokens: 4096,
+    thinking: Anthropic::ThinkingConfigDisabled.new,
+    output_config: { effort: Anthropic::OutputConfig::Effort::HIGH },
+    messages: [{ role: "user", content: "..." }]
+  )
+  ```
 
-Every starting model needs the changes in this section. Replace your model ID with `claude-sonnet-5-5`, which has no date suffix. On other platforms, use the ID listed under [Availability](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5#availability).
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(4096)
+      .thinking(ThinkingConfigParam::disabled())
+      .output_config(OutputConfig::new().effort(EffortLevel::High))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
+</CodeGroup>
+
+</Where>
+
+After, on Claude Sonnet 5.6:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-sonnet-5-6",
+      "max_tokens": 20000,
+      "thinking": {"type": "adaptive"},
+      "output_config": {"effort": "low"},
+      "messages": [{"role": "user", "content": "..."}]
+    }'
+  ```
+
+  ```bash CLI
+  ant messages create \
+    --model claude-sonnet-5-6 \
+    --max-tokens 20000 \
+    --thinking '{type: adaptive}' \
+    --output-config '{effort: low}' \
+    --message '{role: user, content: "..."}'
+  ```
+
+  ```python Python
+  client.messages.create(
+      model="claude-sonnet-5-6",
+      max_tokens=20000,
+      thinking={"type": "adaptive"},
+      output_config={"effort": "low"},
+      messages=[{"role": "user", "content": "..."}],
+  )
+  ```
+
+  ```typescript TypeScript
+  await client.messages.create({
+    model: "claude-sonnet-5-6",
+    max_tokens: 20000,
+    thinking: { type: "adaptive" },
+    output_config: { effort: "low" },
+    messages: [{ role: "user", content: "..." }]
+  });
+  ```
+
+  ```csharp C#
+  await client.Messages.Create(new MessageCreateParams
+  {
+      Model = Model.ClaudeSonnet5_6,
+      MaxTokens = 20000,
+      Thinking = new ThinkingConfigAdaptive(),
+      OutputConfig = new() { Effort = Effort.Low },
+      Messages = [new UserMessageParam { Content = "..." }],
+  });
+  ```
+
+  ```go Go
+  client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeSonnet5_6,
+  	MaxTokens: 20000,
+  	Thinking: anthropic.ThinkingConfigParamUnion{
+  		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
+  	},
+  	OutputConfig: anthropic.OutputConfigParam{
+  		Effort: anthropic.OutputConfigEffortLow,
+  	},
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
+  	},
+  })
+  ```
+
+  ```java Java
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_SONNET_5_6)
+      .maxTokens(20000L)
+      .thinking(ThinkingConfigAdaptive.builder().build())
+      .outputConfig(OutputConfig.builder()
+          .effort(OutputConfig.Effort.LOW)
+          .build())
+      .addUserMessage("...")
+      .build();
+
+  client.messages().create(params);
+  ```
+
+  ```php PHP
+  $client->messages->create(
+      model: Model::CLAUDE_SONNET_5_6,
+      maxTokens: 20000,
+      thinking: ThinkingConfigAdaptive::with(),
+      outputConfig: OutputConfig::with(effort: Effort::LOW),
+      messages: [['role' => 'user', 'content' => '...']],
+  );
+  ```
+
+  ```ruby Ruby
+  client.messages.create(
+    model: Anthropic::Model::CLAUDE_SONNET_5_6,
+    max_tokens: 20000,
+    thinking: Anthropic::ThinkingConfigAdaptive.new,
+    output_config: { effort: Anthropic::OutputConfig::Effort::LOW },
+    messages: [{ role: "user", content: "..." }]
+  )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_6)
+      .max_tokens(20_000)
+      .thinking(ThinkingConfigParam::adaptive())
+      .output_config(OutputConfig::new().effort(EffortLevel::Low))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
+</CodeGroup>
+
+Thinking takes time and uses output tokens. This table shows how much room to add at `low` effort for code that ran without thinking:
+
+| Use case | Recommendation | Raise `max_tokens` by |
+| ----- | ----- | ----- |
+| Coding, agents, and documents | Move to Claude Sonnet 5.6. | About 16,000 |
+| Classifiers | Move to Claude Sonnet 5.6. | About 1,024 |
+| Chat and support | Test first, because replies can start later. | About 1,024 |
+
+If the new limit is greater than 21,333, the SDK requires you to [stream the response](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#long-requests).
+
+If you need fast responses, try these options in order:
+
+1. Use `low` effort.
+2. If responses are still too slow, [prompt the model to think less](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#migrate-from-thinking-off). This can lower quality, especially on tasks that need reasoning.
+3. Only if neither is fast enough, <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">stay on Claude Sonnet 5.5 with thinking off.</Where> <Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-5-5 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 5.5 or Claude Haiku 4.5">use Claude Sonnet 5.5, which [turns thinking off](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off) with `"between_tools"` instead of `"disabled"`.</Where>
+
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+### Thinking budgets return an error
+
+Claude Sonnet 5.6 rejects `thinking: {"type": "enabled", "budget_tokens": N}` with a 400 error:
+
+```text wrap
+"thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
+```
+
+Replace the budget with adaptive thinking and an effort level. There’s no fixed mapping from a budget to a level, so test two or three levels, starting at `medium`. To keep getting thinking text, also [ask for summaries](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#show-thinking-text).
+
+Before, on a model such as Claude Sonnet 4.6:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-sonnet-4-6",
+      "max_tokens": 16000,
+      "thinking": {
+        "type": "enabled",
+        "budget_tokens": 10000
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "..."
+        }
+      ]
+    }'
+  ```
+
+  ```bash CLI
+  ant messages create \
+    --model claude-sonnet-4-6 \
+    --max-tokens 16000 \
+    --thinking '{type: enabled, budget_tokens: 10000}' \
+    --message '{role: user, content: "..."}'
+  ```
+
+  ```python Python
+  client.messages.create(
+      model="claude-sonnet-4-6",
+      max_tokens=16000,
+      thinking={"type": "enabled", "budget_tokens": 10000},
+      messages=[{"role": "user", "content": "..."}],
+  )
+  ```
+
+  ```typescript TypeScript
+  await client.messages.create({
+    model: "claude-sonnet-4-6",
+    max_tokens: 16000,
+    thinking: { type: "enabled", budget_tokens: 10000 },
+    messages: [{ role: "user", content: "..." }]
+  });
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var parameters = new MessageCreateParams
+  {
+      Model = Model.ClaudeSonnet4_6,
+      MaxTokens = 16000,
+      Thinking = new ThinkingConfigEnabled(budgetTokens: 10000),
+      Messages = [new UserMessageParam { Content = "..." }]
+  };
+
+  var response = await client.Messages.Create(parameters);
+  Console.WriteLine(response);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeSonnet4_6,
+  	MaxTokens: 16000,
+  	Thinking:  anthropic.ThinkingConfigParamOfEnabled(10000),
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
+  	},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+  fmt.Println(response)
+  ```
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_SONNET_4_6)
+      .maxTokens(16000L)
+      .enabledThinking(10000L)
+      .addUserMessage("...")
+      .build();
+
+  Message response = client.messages().create(params);
+  IO.println(response);
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $message = $client->messages->create(
+      maxTokens: 16000,
+      messages: [['role' => 'user', 'content' => '...']],
+      model: Model::CLAUDE_SONNET_4_6,
+      thinking: ['type' => 'enabled', 'budgetTokens' => 10000],
+  );
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  message = client.messages.create(
+    model: Anthropic::Model::CLAUDE_SONNET_4_6,
+    max_tokens: 16000,
+    thinking: {
+      type: "enabled",
+      budget_tokens: 10000
+    },
+    messages: [
+      { role: "user", content: "..." }
+    ]
+  )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet4_6)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::enabled(10_000))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
+</CodeGroup>
+
+After, on Claude Sonnet 5.6:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-sonnet-5-6",
+      "max_tokens": 16000,
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "medium"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "..."
+        }
+      ]
+    }'
+  ```
+
+  ```bash CLI
+  ant messages create \
+    --model claude-sonnet-5-6 \
+    --max-tokens 16000 \
+    --thinking '{type: adaptive}' \
+    --output-config '{effort: medium}' \
+    --message '{role: user, content: "..."}'
+  ```
+
+  ```python Python
+  client.messages.create(
+      model="claude-sonnet-5-6",
+      max_tokens=16000,
+      thinking={"type": "adaptive"},
+      output_config={"effort": "medium"},  # or "max", "xhigh", "high", "low"
+      messages=[{"role": "user", "content": "..."}],
+  )
+  ```
+
+  ```typescript TypeScript
+  await client.messages.create({
+    model: "claude-sonnet-5-6",
+    max_tokens: 16000,
+    thinking: { type: "adaptive" },
+    output_config: { effort: "medium" }, // or "max", "xhigh", "high", "low"
+    messages: [{ role: "user", content: "..." }]
+  });
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var parameters = new MessageCreateParams
+  {
+      Model = Model.ClaudeSonnet5_6,
+      MaxTokens = 16000,
+      Thinking = new ThinkingConfigAdaptive(),
+      OutputConfig = new OutputConfig { Effort = Effort.Medium }, // or Max, Xhigh, High, Low
+      Messages = [new UserMessageParam { Content = "..." }]
+  };
+
+  var response = await client.Messages.Create(parameters);
+  Console.WriteLine(response);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeSonnet5_6,
+  	MaxTokens: 16000,
+  	Thinking: anthropic.ThinkingConfigParamUnion{
+  		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
+  	},
+  	OutputConfig: anthropic.OutputConfigParam{
+  		Effort: anthropic.OutputConfigEffortMedium, // or Max, Xhigh, High, Low
+  	},
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
+  	},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+  fmt.Println(response)
+  ```
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_SONNET_5_6)
+      .maxTokens(16000L)
+      .thinking(ThinkingConfigAdaptive.builder().build())
+      .outputConfig(OutputConfig.builder()
+          .effort(OutputConfig.Effort.MEDIUM) // or MAX, XHIGH, HIGH, LOW
+          .build())
+      .addUserMessage("...")
+      .build();
+
+  Message response = client.messages().create(params);
+  IO.println(response);
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $message = $client->messages->create(
+      maxTokens: 16000,
+      messages: [['role' => 'user', 'content' => '...']],
+      model: Model::CLAUDE_SONNET_5_6,
+      thinking: ['type' => 'adaptive'],
+      outputConfig: ['effort' => 'medium'], // or 'max', 'xhigh', 'high', 'low'
+  );
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  message = client.messages.create(
+    model: Anthropic::Model::CLAUDE_SONNET_5_6,
+    max_tokens: 16000,
+    thinking: {
+      type: "adaptive"
+    },
+    output_config: {
+      effort: "medium" # or "max", "xhigh", "high", "low"
+    },
+    messages: [
+      { role: "user", content: "..." }
+    ]
+  )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_6)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::adaptive())
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium)) // or Max, XHigh, High, Low
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
+</CodeGroup>
+
+</Where>
+
+### Responses can start with thinking blocks
+
+Any response from Claude Sonnet 5.6 [can start with `thinking` blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#responses-can-start-with-thinking-blocks). Check that your code handles them:
+
+* **Read content blocks by `type`:** Code that reads `content[0].text` breaks when a `thinking` block comes first.
+* **Send the blocks back:** In tool-use loops, [pass each `thinking` block back unchanged](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back), including empty ones.
+* **Check the stop reason:** Thinking is [billed as output](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing) and counts toward `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`). A response can stop with [`stop_reason: "max_tokens"`](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) before any text.
+
+#### Show thinking text or progress updates
+
+By default, a `thinking` block has a signature and no text. That hides the model’s reasoning and the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates) that it writes between tool calls. <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">An interface that showed those updates with `between_tools` stops showing them.</Where> <Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-5-5 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 5.5 or Claude Haiku 4.5">Your current model returns those updates in `text` blocks. On Claude Sonnet 5.6, an update longer than a sentence or two arrives in a `thinking` block, so your interface stops showing it.</Where>
+
+To get the text, set `display` (ruby: `display_`; csharp, go: `Display`) in your [thinking configuration](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-values) to one of these values:
+
+* **`"updates"`:** Returns only a summary of each progress update. It requires the `thinking-display-updates-2026-08-18` beta header.
+* **`"summarized"`:** Returns summaries of the reasoning along with the progress updates. <Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">This is your current model’s default.</Where>
+
+Then, render `text` blocks and non-empty `thinking` blocks in the order that they arrive. You can also [ask for progress updates](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#user-facing-progress-updates) in your prompt.
+
+### Editing earlier turns returns an error by default
+
+When you send a thinking block back, the API [checks that nothing before it has changed](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#editing-earlier-turns): the system prompt, the tools, and every earlier message. By default, a request that fails this [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) returns a [“bound to a different conversation” 400 error](https://platform.claude.com/docs/en/api/errors#thinking-block-conversation-mismatch).
+
+Your current model <Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">[might accept the same request](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#possible-400-error)</Where> <Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">doesn’t run the check</Where>, so code that works there can still fail. Before you switch, make your conversations append-only:
+
+1. [Check your code for edits](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#what-to-check). If a product such as the Claude Agent SDK manages your history, you [might have nothing to change](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#who-is-affected).
+2. Replace each edit. For example, you can [change instructions or tools without an edit](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions).
+3. If an MCP server’s tool list can change, [pin the list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list).
+4. Test on Claude Sonnet 5.6, outside a batch. A [failing batch item](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#batches) returns no error by default, and the API can drop its failing blocks.
+
+Some steps in this guide change your system prompt or tools. <Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">Make those changes in new conversations, because the check also covers your current model’s thinking blocks. If a running conversation needs an edit or already has one, finish it on your current model or [drop the failing blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#drop-failing-blocks).</Where> <Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">You can make those changes as you switch. If a conversation already holds blocks from a [model with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), also [drop the failing blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#drop-failing-blocks).</Where>
+
+#### If you can’t avoid an edit
+
+Send the `thinking-binding-controls-2026-08-01` beta header, and set `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) to `"drop_block"` until the conversation ends:
+
+```json
+{
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 16000,
+  "thinking": {
+    "type": "adaptive",
+    "block_binding": { "prefix_mismatch_behavior": "drop_block" }
+  },
+  "messages": [{ "role": "user", "content": "..." }]
+}
+```
+
+The API drops the failing thinking blocks and lists them in the response’s top-level `input_transformations` (java, php: `inputTransformations`; csharp, go: `InputTransformations`) array. Treat `"drop_block"` as a stopgap, because [dropping blocks can raise output tokens](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
+
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-5-5 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 5.5 or Claude Haiku 4.5">
 
 ### Forced tool use is not supported
 
-Every earlier model on this page accepts a `tool_choice` of type `any` or `tool`. Claude Sonnet 5.5 rejects both with a 400 error, including on the [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) endpoint:
+Claude Sonnet 5.6 rejects a `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) of type `any` or `tool` with a 400 error, including on the [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) endpoint:
 
 ```text wrap
 tool_choice: type "tool" and "any" are not supported for this model.
 ```
 
-Send `tool_choice: {"type": "auto"}`, and mark the tool `strict: true` so its input matches the schema. The model can then answer without calling the tool, so say in the prompt when to use it. [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) supports a subset of JSON Schema and needs `additionalProperties: false` on every object. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations).
+To replace forced tool use, follow these steps:
 
-Before (Claude Sonnet 5):
+1. Send `tool_choice: {"type": "auto"}`. The model can then answer without calling the tool, so handle that case in your code.
+2. Say in the prompt when to use the tool.
+3. Mark the tool `strict: true`, and set `additionalProperties: false` on every object in its schema. [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) supports a [subset of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations).
+4. For the strict tool, update your [schema keywords](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-keywords) and [response handling](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-checks).
+
+Before, on a model such as Claude Sonnet 5:
 
 <CodeGroup>
   ```bash cURL
   curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
@@ -717,17 +1238,17 @@ Before (Claude Sonnet 5):
   ```
 </CodeGroup>
 
-After (Claude Sonnet 5.5):
+After, on Claude Sonnet 5.6:
 
 <CodeGroup>
   ```bash cURL
-  # strict tool use: every call matches the tool's input_schema
+  # turn on strict tool use
   curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "max_tokens": 1024,
       "tools": [{
         "name": "get_weather",
@@ -755,7 +1276,7 @@ After (Claude Sonnet 5.5):
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-sonnet-5-5
+  model: claude-sonnet-5-6
   max_tokens: 1024
   tools:
     - name: get_weather
@@ -768,7 +1289,7 @@ After (Claude Sonnet 5.5):
             description: The city and state, e.g. San Francisco, CA
         required: [location]
         additionalProperties: false
-      # strict tool use: every call matches the tool's input_schema
+      # turn on strict tool use
       strict: true
   tool_choice:
     type: auto
@@ -780,9 +1301,9 @@ After (Claude Sonnet 5.5):
 
   ```python Python
   client.messages.create(
-      model="claude-sonnet-5-5",
+      model="claude-sonnet-5-6",
       max_tokens=1024,
-      # strict tool use: every call matches the tool's input_schema
+      # turn on strict tool use
       tools=[{**tool, "strict": True} for tool in tools],
       tool_choice={"type": "auto"},
       messages=[
@@ -796,9 +1317,9 @@ After (Claude Sonnet 5.5):
 
   ```typescript TypeScript
   await client.messages.create({
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     max_tokens: 1024,
-    // strict tool use: every call matches the tool's input_schema
+    // turn on strict tool use
     tools: tools.map((tool) => ({ ...tool, strict: true })),
     tool_choice: { type: "auto" },
     messages: [
@@ -813,9 +1334,9 @@ After (Claude Sonnet 5.5):
   ```csharp C#
   await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeSonnet5_5,
+      Model = Model.ClaudeSonnet5_6,
       MaxTokens = 1024,
-      // strict tool use: every call matches the tool's input_schema
+      // turn on strict tool use
       Tools = [.. tools.Select(tool => tool with { Strict = true })],
       ToolChoice = new ToolChoiceAuto(),
       Messages =
@@ -829,7 +1350,7 @@ After (Claude Sonnet 5.5):
   ```
 
   ```go Go
-  // strict tool use: every call matches the tool's input_schema
+  // turn on strict tool use
   var strictTools []anthropic.ToolUnionParam
   for _, tool := range tools {
   	strictTool := *tool.OfTool
@@ -837,7 +1358,7 @@ After (Claude Sonnet 5.5):
   	strictTools = append(strictTools, anthropic.ToolUnionParam{OfTool: &strictTool})
   }
   client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:      anthropic.ModelClaudeSonnet5_5,
+  	Model:      anthropic.ModelClaudeSonnet5_6,
   	MaxTokens:  1024,
   	Tools:      strictTools,
   	ToolChoice: anthropic.ToolChoiceUnionParam{OfAuto: &anthropic.ToolChoiceAutoParam{}},
@@ -851,9 +1372,9 @@ After (Claude Sonnet 5.5):
 
   ```java Java
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_SONNET_5_5)
+      .model(Model.CLAUDE_SONNET_5_6)
       .maxTokens(1024L)
-      // strict tool use: every call matches the tool's input_schema
+      // turn on strict tool use
       .tools(tools.stream()
           .map(tool -> tool.tool()
               .map(customTool -> customTool.toBuilder()
@@ -871,9 +1392,9 @@ After (Claude Sonnet 5.5):
 
   ```php PHP
   $client->messages->create(
-      model: Model::CLAUDE_SONNET_5_5,
+      model: Model::CLAUDE_SONNET_5_6,
       maxTokens: 1024,
-      // strict tool use: every call matches the tool's input_schema
+      // turn on strict tool use
       tools: array_map(fn (Tool $tool) => $tool->withStrict(true), $tools),
       toolChoice: ToolChoiceAuto::with(),
       messages: [
@@ -887,9 +1408,9 @@ After (Claude Sonnet 5.5):
 
   ```ruby Ruby
   client.messages.create(
-    model: Anthropic::Model::CLAUDE_SONNET_5_5,
+    model: Anthropic::Model::CLAUDE_SONNET_5_6,
     max_tokens: 1024,
-    # strict tool use: every call matches the tool's input_schema
+    # turn on strict tool use
     tools: tools.map { |tool| tool.merge(strict: true) },
     tool_choice: Anthropic::ToolChoiceAuto.new,
     messages: [
@@ -901,9 +1422,9 @@ After (Claude Sonnet 5.5):
   ```rust Rust
   let question = MessageParam::user("What's the weather in Paris? Use the get_weather tool.");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeSonnet5_5)
+      .model(Model::ClaudeSonnet5_6)
       .max_tokens(1024)
-      // strict tool use: every call matches the tool's input_schema
+      // turn on strict tool use
       .tools(tools.map(|tool| tool.strict(true)))
       .tool_choice(ToolChoice::auto())
       .messages([question])
@@ -912,386 +1433,23 @@ After (Claude Sonnet 5.5):
   ```
 </CodeGroup>
 
-The example marks every tool in the list strict. A request can have at most 20 strict tools, and the MCP, computer use, and browser use toolset entries don’t accept `strict`. In a longer tools list, mark only the tools that need it.
+In your own request, set an effort level and [leave room for thinking](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#thinking-off-use-cases), or the response can stop before the tool call. Set `strict: true` only on tools that need it. The MCP, computer use, and browser use toolsets don’t accept it.
 
-### Thinking blocks are tied to the model and the conversation
+</Where>
 
-Claude Sonnet 5.5 reads thinking blocks from Claude Sonnet 5 or earlier, Claude Opus 4.8 or earlier, and Claude Haiku 5.5 or earlier.
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
 
-In every other case, the API drops blocks that come from another model. The request succeeds, and dropped blocks aren’t billed, so keep sending the whole conversation when you [switch models and back](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models).
+### Sampling parameters return an error
 
-Keep conversations append-only, so that thinking blocks pass the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check). To change instructions or tools, see [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages).
+Claude Sonnet 5.6 returns a 400 error if the request body has `temperature`, `top_p`, or `top_k`, even at their default values. Remove them, and guide the model with your prompt instead. API versions before `2026-10-21` return the error only for a non-default value, or for `temperature` and `top_p` together.
 
-Failing the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) might or might not result in a [400 error](https://platform.claude.com/docs/en/api/errors#thinking-block-conversation-mismatch). To identify and handle both cases, see [Prefix checks on thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks).
+</Where>
 
-The prefix check runs on the Claude API and on [some cloud platforms](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#feature-availability).
+<Where from-model="sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
 
-Claude Sonnet 5.5 thinking blocks work only in the account that produced them or in an account linked to it. See [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#account-bound-thinking).
+### Prefill returns an error
 
-### Some computer use tool versions are not supported
-
-Claude Sonnet 5.5 supports computer use through the `computer_toolset_20260801` toolset. On Amazon Bedrock, Claude Sonnet 5.5 also accepts the `computer_20251124` tool with the `computer-use-2025-11-24` beta header. Claude Sonnet 5.5 returns a 400 error for any computer use tool version it doesn’t accept, such as `computer_20251124` on the Claude API. It doesn’t accept `computer_20250124` on any platform.
-
-Integrations that use the toolset need no change. To move to the toolset, replace `computer_20251124` or `computer_20250124` with `computer_toolset_20260801`, and drop that version’s beta header. For the request and agent-loop changes, see [Migrate from `computer_20251124`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124).
-
-If you send the `fine-grained-tool-streaming-2025-05-14` beta header, remove it when you move to the toolset. A request that sends it with a toolset entry returns a 400 error. Set `eager_input_streaming: true` on each user-defined tool that needs it instead.
-
-### The advisor tool accepts fewer advisors and encrypts advice
-
-With the [advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), a Claude Sonnet 5.5 executor accepts only the advisors that [Model compatibility](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#model-compatibility) lists for it. Any other advisor returns a 400 error, so change your advisor’s model if it isn’t listed.
-
-Every advisor that Claude Sonnet 5.5 accepts returns its advice in an encrypted `advisor_redacted_result` block, so the text isn’t readable in the response. To handle the block, see the advisor tool’s [result variants](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#result-variants).
-
-### Text between tool calls is returned in thinking blocks
-
-On Claude Sonnet 5.5, notes longer than a sentence or two that the model writes between tool calls come back as [progress-update `thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates), empty at the default `display`. Shorter remarks stay `text`. On Claude Sonnet 5 and earlier models, all text between tool calls comes back as `text` blocks. No request fails, but an interface that shows those notes stops showing them.
-
-With adaptive thinking, set `display` to `"updates"` to get the updates’ summaries alone or to `"summarized"` to get them mixed with reasoning. The `"updates"` value is in beta and needs the `thinking-display-updates-2026-08-18` beta header. Render each non-empty `thinking` block before the `tool_use` block that follows it. With [`between_tools`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking), you get the summaries without `display`. See [User-facing progress updates](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates).
-
-### Safety classifiers and fallback
-
-Claude Sonnet 5.5 declines in more categories than Claude Sonnet 5. A decline returns `stop_reason: "refusal"`, and its `stop_details` can name one of these [categories](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories):
-
-* **`"cyber"`:** The request could enable cyber harm, such as malware or exploit development.
-* **`"bio"`:** The request could enable biological harm, such as dangerous lab methods.
-* **`"frontier_llm"`:** The request might involve work that could speed up frontier AI development.
-* **`"reasoning_extraction"`:** The request asks the model to reproduce its internal reasoning in the response text.
-* **`"general_harms"`:** The request falls under another usage-policy area. Benign work can also trigger this category.
-
-[Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) (`fallbacks: "default"`), in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), retries `"cyber"` and `"frontier_llm"` declines on Claude Sonnet 5. It doesn’t retry `"bio"`, `"reasoning_extraction"`, or `"general_harms"` declines. See [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) and [Refusals and fallback pricing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing).
-
-Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet).
-
-### Other changes
-
-* **Prompt caching:** The minimum cacheable prompt is 512 tokens, down from 1,024 on Claude Sonnet 5, Claude Sonnet 4.6, and Claude Sonnet 4.5. See [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations).
-* **New features:** For mid-conversation system messages, mid-conversation tool changes, and per-message effort, see [What’s new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5#feature-support). With [`between_tools`](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking), effort can’t change mid-conversation.
-
-### Recommended changes
-
-Re-run your effort sweep. Claude Sonnet 5.5 has five effort levels: `low`, `medium`, `high`, `xhigh`, and `max`. The default on the Claude API is `high`. The levels are recalibrated, so a level doesn’t produce the same amount of thinking as on Claude Sonnet 5. Start at `high` unless your workload is agentic or latency-sensitive. For agentic coding and multistep tool use, start at `medium` for well-specified tasks and move to `high` for harder or longer ones. For chat and other latency-sensitive work, start at `medium` or `low`. Set the level in `output_config.effort`. See [Recommended effort levels for Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels-for-claude-sonnet-5-5). Then re-evaluate model-specific prompt instructions against [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5).
-
-## Migrating to Claude Sonnet 5.5 from Claude Sonnet 4.6 and earlier Sonnet models
-
-First apply every preceding section, replacing `claude-sonnet-4-6`. Then make these changes. On Claude Sonnet 4.5 or earlier, continue with the subsections that follow.
-
-### Breaking changes
-
-**Thinking runs on requests that omitted it.** See [Thinking runs by default](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-on-by-default) and [Turn off up-front thinking](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking).
-
-**Thinking budgets return an error.** Claude Sonnet 4.6 accepts `thinking: {"type": "enabled", "budget_tokens": N}` as a deprecated setting. Claude Sonnet 4.5 and Claude Haiku 4.5 use it for all thinking. Claude Sonnet 5.5 returns a 400 error:
-
-```text wrap
-"thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
-```
-
-Remove the budget and set an [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level. There’s no fixed mapping from a budget to an effort level, so run your evaluations at two or three levels.
-
-Before (Claude Sonnet 4.6):
-
-<CodeGroup>
-  ```bash cURL
-  curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "model": "claude-sonnet-4-6",
-      "max_tokens": 16000,
-      "thinking": {
-        "type": "enabled",
-        "budget_tokens": 10000
-      },
-      "messages": [
-        {
-          "role": "user",
-          "content": "..."
-        }
-      ]
-    }'
-  ```
-
-  ```bash CLI
-  ant messages create \
-    --model claude-sonnet-4-6 \
-    --max-tokens 16000 \
-    --thinking '{type: enabled, budget_tokens: 10000}' \
-    --message '{role: user, content: "..."}'
-  ```
-
-  ```python Python
-  client.messages.create(
-      model="claude-sonnet-4-6",
-      max_tokens=16000,
-      thinking={"type": "enabled", "budget_tokens": 10000},
-      messages=[{"role": "user", "content": "..."}],
-  )
-  ```
-
-  ```typescript TypeScript
-  await client.messages.create({
-    model: "claude-sonnet-4-6",
-    max_tokens: 16000,
-    thinking: { type: "enabled", budget_tokens: 10000 },
-    messages: [{ role: "user", content: "..." }]
-  });
-  ```
-
-  ```csharp C#
-  AnthropicClient client = new();
-
-  var parameters = new MessageCreateParams
-  {
-      Model = Model.ClaudeSonnet4_6,
-      MaxTokens = 16000,
-      Thinking = new ThinkingConfigEnabled(budgetTokens: 10000),
-      Messages = [new UserMessageParam { Content = "..." }]
-  };
-
-  var response = await client.Messages.Create(parameters);
-  Console.WriteLine(response);
-  ```
-
-  ```go Go
-  client := anthropic.NewClient()
-
-  response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeSonnet4_6,
-  	MaxTokens: 16000,
-  	Thinking:  anthropic.ThinkingConfigParamOfEnabled(10000),
-  	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
-  	},
-  })
-  if err != nil {
-  	log.Fatal(err)
-  }
-  fmt.Println(response)
-  ```
-
-  ```java Java
-  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-
-  MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_SONNET_4_6)
-      .maxTokens(16000L)
-      .enabledThinking(10000L)
-      .addUserMessage("...")
-      .build();
-
-  Message response = client.messages().create(params);
-  IO.println(response);
-  ```
-
-  ```php PHP
-  $client = new Client();
-
-  $message = $client->messages->create(
-      maxTokens: 16000,
-      messages: [['role' => 'user', 'content' => '...']],
-      model: Model::CLAUDE_SONNET_4_6,
-      thinking: ['type' => 'enabled', 'budgetTokens' => 10000],
-  );
-  ```
-
-  ```ruby Ruby
-  client = Anthropic::Client.new
-
-  message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_SONNET_4_6,
-    max_tokens: 16000,
-    thinking: {
-      type: "enabled",
-      budget_tokens: 10000
-    },
-    messages: [
-      { role: "user", content: "..." }
-    ]
-  )
-  ```
-
-  ```rust Rust
-  let client = Client::from_env()?;
-
-  let params = MessageCreateParams::builder()
-      .model(Model::ClaudeSonnet4_6)
-      .max_tokens(16_000)
-      .thinking(ThinkingConfigParam::enabled(10_000))
-      .messages([MessageParam::user("...")])
-      .build();
-  client.messages().create(params).await?;
-  ```
-</CodeGroup>
-
-After (Claude Sonnet 5.5):
-
-<CodeGroup>
-  ```bash cURL
-  curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "model": "claude-sonnet-5-5",
-      "max_tokens": 16000,
-      "thinking": {
-        "type": "adaptive"
-      },
-      "output_config": {
-        "effort": "high"
-      },
-      "messages": [
-        {
-          "role": "user",
-          "content": "..."
-        }
-      ]
-    }'
-  ```
-
-  ```bash CLI
-  ant messages create \
-    --model claude-sonnet-5-5 \
-    --max-tokens 16000 \
-    --thinking '{type: adaptive}' \
-    --output-config '{effort: high}' \
-    --message '{role: user, content: "..."}'
-  ```
-
-  ```python Python
-  client.messages.create(
-      model="claude-sonnet-5-5",
-      max_tokens=16000,
-      thinking={"type": "adaptive"},
-      output_config={"effort": "high"},  # or "max", "xhigh", "medium", "low"
-      messages=[{"role": "user", "content": "..."}],
-  )
-  ```
-
-  ```typescript TypeScript
-  await client.messages.create({
-    model: "claude-sonnet-5-5",
-    max_tokens: 16000,
-    thinking: { type: "adaptive" },
-    output_config: { effort: "high" }, // or "max", "xhigh", "medium", "low"
-    messages: [{ role: "user", content: "..." }]
-  });
-  ```
-
-  ```csharp C#
-  AnthropicClient client = new();
-
-  var parameters = new MessageCreateParams
-  {
-      Model = Model.ClaudeSonnet5_5,
-      MaxTokens = 16000,
-      Thinking = new ThinkingConfigAdaptive(),
-      OutputConfig = new OutputConfig { Effort = Effort.High }, // or Max, Xhigh, Medium, Low
-      Messages = [new UserMessageParam { Content = "..." }]
-  };
-
-  var response = await client.Messages.Create(parameters);
-  Console.WriteLine(response);
-  ```
-
-  ```go Go
-  client := anthropic.NewClient()
-
-  response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeSonnet5_5,
-  	MaxTokens: 16000,
-  	Thinking: anthropic.ThinkingConfigParamUnion{
-  		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-  	},
-  	OutputConfig: anthropic.OutputConfigParam{
-  		Effort: anthropic.OutputConfigEffortHigh, // or Max, Xhigh, Medium, Low
-  	},
-  	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("...")),
-  	},
-  })
-  if err != nil {
-  	log.Fatal(err)
-  }
-  fmt.Println(response)
-  ```
-
-  ```java Java
-  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-
-  MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_SONNET_5_5)
-      .maxTokens(16000L)
-      .thinking(ThinkingConfigAdaptive.builder().build())
-      .outputConfig(OutputConfig.builder()
-          .effort(OutputConfig.Effort.HIGH) // or MAX, XHIGH, MEDIUM, LOW
-          .build())
-      .addUserMessage("...")
-      .build();
-
-  Message response = client.messages().create(params);
-  IO.println(response);
-  ```
-
-  ```php PHP
-  $client = new Client();
-
-  $message = $client->messages->create(
-      maxTokens: 16000,
-      messages: [['role' => 'user', 'content' => '...']],
-      model: Model::CLAUDE_SONNET_5_5,
-      thinking: ['type' => 'adaptive'],
-      outputConfig: ['effort' => 'high'], // or 'max', 'xhigh', 'medium', 'low'
-  );
-  ```
-
-  ```ruby Ruby
-  client = Anthropic::Client.new
-
-  message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_SONNET_5_5,
-    max_tokens: 16000,
-    thinking: {
-      type: "adaptive"
-    },
-    output_config: {
-      effort: "high" # or "max", "xhigh", "medium", "low"
-    },
-    messages: [
-      { role: "user", content: "..." }
-    ]
-  )
-  ```
-
-  ```rust Rust
-  let client = Client::from_env()?;
-
-  let params = MessageCreateParams::builder()
-      .model(Model::ClaudeSonnet5_5)
-      .max_tokens(16_000)
-      .thinking(ThinkingConfigParam::adaptive())
-      .output_config(OutputConfig::new().effort(EffortLevel::High)) // or Max, XHigh, Medium, Low
-      .messages([MessageParam::user("...")])
-      .build();
-  client.messages().create(params).await?;
-  ```
-</CodeGroup>
-
-**Sampling parameters return an error.** Remove `temperature`, `top_p`, and `top_k`.
-
-**Thinking text is omitted by default.** See [Handle thinking in responses](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-in-responses).
-
-### Other changes
-
-* **About 30 percent more tokens:** Claude Sonnet 5.5 uses Claude Sonnet 5’s tokenizer. Against Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5, the same text produces about 30 percent more tokens, depending on the content. Recount with [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting), and revisit `max_tokens` and cost.
-* **Effort:** Claude Sonnet 5.5 supports `xhigh`, and the levels are recalibrated. See [Recommended changes](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#recommended-changes).
-* **Images:** Claude Sonnet 5.5 uses the high-resolution image tier, up to 2,576 pixels on the long edge and up to 4,784 visual tokens for an image. Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5 stop at 1,568 pixels and 1,568 tokens. A 2000×1500 image costs about 2.5 times as many tokens on Claude Sonnet 5.5. See [Resolution and token cost](https://platform.claude.com/docs/en/build-with-claude/vision#evaluate-image-size).
-
-### Migrating from Claude Sonnet 4.5 or earlier
-
-On Claude Sonnet 4.5, Claude Sonnet 4, or Claude Sonnet 3.7, first apply every preceding section, then these changes.
-
-**Prefill returns an error.** Claude Sonnet 5.5 rejects a prefilled last assistant turn with a 400 error, as Claude Sonnet 4.6 and Claude Sonnet 5 do. Claude Sonnet 4.5, Claude Haiku 4.5, and older models accept one. The error reads:
+Claude Sonnet 5.6 rejects a prefilled last assistant turn with a 400 error:
 
 ```text wrap
 This model does not support assistant message prefill. The conversation must end with a user message.
@@ -1299,42 +1457,415 @@ This model does not support assistant message prefill. The conversation must end
 
 Replace each prefill according to what it was for:
 
-* **Output format:** use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), or tools with enum fields for classification.
-* **Preambles:** ask in the system prompt for a direct answer.
-* **Unwanted refusals:** clear instructions in the user message are usually enough.
-* **Continuations:** move them to the user message, for example “Your previous response was interrupted and ended with `[previous_response]`. Continue from where you left off.”
-* **Context reminders:** put them in the user turn.
+* **Output format:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), and update your [schema keywords](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-keywords) and [response handling](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-checks). For classification, you can use tools with enum fields instead.
+* **Preambles:** Ask in the system prompt for a direct answer.
+* **Unwanted refusals:** Clear instructions in the user message are usually enough.
+* **Continuations:** Move them to the user message, for example “Your previous response was interrupted and ended with `[previous_response]`. Continue from where you left off.”
+* **Context reminders:** Put them in the user turn.
 
-**Thinking runs by default on Claude Sonnet 5.5.** It counts toward `max_tokens`, so revisit your limit. See [Handle thinking in responses](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#thinking-in-responses) and [Turn off up-front thinking](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking).
+</Where>
 
-**Tool input escaping.** Escaping in tool call arguments can differ. Parse `input` with a standard JSON parser.
+### Structured outputs can stop without matching your schema
 
-**Computer use.** Claude Sonnet 5.5 doesn’t accept `computer_20250124`. See [Some computer use tool versions are not supported](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#computer-use-toolset).
+With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can [fail to match your schema](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). You then get a 200 response with the `schema_enforcement_failed` stop reason, and the output is missing or unfinished.
 
-**Effort.** Claude Sonnet 4.5 has no effort parameter. Set an effort level explicitly (see [Recommended changes](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#recommended-changes)).
+Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. A retry rarely helps when your source text lacks a value that the schema requires.
 
-**Context and output.** Claude Sonnet 5.5 has a larger context window and a higher output limit. See the [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) model page. Remove any context-window beta header.
+To make failures less likely, update your requests:
 
-**Beta headers.** Remove `interleaved-thinking-2025-05-14`, because adaptive thinking interleaves automatically. Replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming: true` on each user-defined tool that needs it. A request that sends that header with a computer use or browser use toolset entry returns a 400 error. See [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming).
+* **Allow for missing values:** If the schema requires a value that your source text lacks, the model can make one up or fail to match the schema. Allow `null` for that value, such as with a `{"type": "null"}` branch in `anyOf`. Asking for `null` in your prompt isn’t enough.
+* **Leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`):** A response can use more output tokens than it returns. Allow about twice the output that you expect, including thinking.
 
-**Structured outputs.** Move `output_format` to [`output_config.format`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#migrating-from-the-beta). The `output_format` parameter is deprecated. A request that sends it without the `structured-outputs-2025-11-13` beta header returns a 400 error.
+Then, move to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions), and update the code that reads responses:
 
-### Migrating from Claude Sonnet 4 or earlier
+* **Check the stop reason first:** Use a JSON output only at `end_turn`, and run tool calls only at `tool_use`.
+* **Read JSON from the last `text` block:** An earlier block can hold unfinished JSON.
+* **Read values by key:** Fields might not follow your schema’s order.
+* **Catch parse errors:** In Python and TypeScript, `client.messages.parse()` can raise a JSON error.
+* **Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
 
-First, apply every preceding section. Then, make these changes:
+If you stream, make two more changes:
 
-* **Tool versions:** Use `text_editor_20250728`, with the tool name `str_replace_based_edit_tool` and no `undo_edit` command. Use `code_execution_20260521`. See the [text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool) and the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version).
-* **Stop reasons:** Handle `refusal`. Claude 4.5 and later models also stop with `model_context_window_exceeded` at the context window limit. See [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
-* **Trailing newlines:** Claude 4.5 and later models keep them in tool call string parameters.
-* **Beta headers:** Remove `token-efficient-tools-2025-02-19` and `output-128k-2025-02-19`.
-* **Prompts:** Review them against [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+* **Raise short idle timeouts:** Output arrives in larger pieces, with up to 30 seconds between events.
+* **Discard unfinished tool calls:** If a call has no `content_block_stop` event, don’t run it or send it back. That stream can end with an `error` event.
 
-## Migrating to Claude Sonnet 5.5 from Claude Haiku 4.5
+### Most nonstandard schema keywords return an error
 
-First apply every section up to and including [Migrating from Claude Sonnet 4.5 or earlier](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45), skipping the Claude Sonnet 4 subsection. Then make these changes:
+With structured outputs or strict tools, most [keywords that aren’t part of JSON Schema](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-keywords) return a 400 error. Remove them, and replace `nullable` with an `anyOf` that lists the original schema and `{"type": "null"}`. Changing a tool’s schema in a running conversation [counts as an edit](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged).
 
-* **Model ID:** Replace `claude-haiku-4-5-20251001`, or the alias `claude-haiku-4-5`, with `claude-sonnet-5-5`.
-* **Cost:** The price per token is higher, and the same text produces more tokens. Recount tokens and re-baseline cost. See [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).
-* **Prompt caching:** The minimum cacheable prompt drops from 4,096 tokens to the [Claude Sonnet 5.5 minimum](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#other-changes-from-claude-sonnet-5).
-* **Interleaved thinking:** Adaptive thinking runs between tool calls automatically.
-* **Routing:** Claude Sonnet 5.5 reads Claude Haiku 4.5 thinking blocks. A conversation that moves up keeps its reasoning. One that moves back down to Claude Haiku 4.5 drops Claude Sonnet 5.5’s blocks.
+The other [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) still apply, but the [complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#explicit-limits) are higher than on Claude 5.5 and earlier models. A request can have 256 strict tools instead of 20, and the limits on optional and union-type parameters don’t apply.
+
+<Where from-model="sonnet-4-5 haiku-4-5" label="Claude Sonnet 4.5 or Claude Haiku 4.5">
+
+### The `output_format` parameter can return an error
+
+The deprecated `output_format` parameter returns a 400 error without the `structured-outputs-2025-11-13` beta header. [Move its value](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#migrating-from-the-beta) to `output_config.format` (ruby: `output_config.format_`; java, php: `outputConfig.format`; csharp, go: `OutputConfig.Format`).
+
+</Where>
+
+### Computer use requires the toolset
+
+Claude Sonnet 5.6 supports [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) through the `computer_toolset_20260801` toolset, and returns a 400 error for every earlier tool version.
+
+To move from an earlier version, follow these steps:
+
+1. Replace the tool with the toolset, and remove the tool’s beta header.
+2. [Update your request and agent loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). With the toolset, Claude can send several actions in one turn.
+3. Remove any `fine-grained-tool-streaming-2025-05-14` beta header, which returns a 400 error with the toolset. Instead, set `eager_input_streaming: true` on each user-defined tool that needs it.
+
+<Where from-model="sonnet-4" label="Claude Sonnet 4">
+
+### Earlier tool versions need an update
+
+Claude Sonnet 5.6 accepts only the `text_editor_20250728` version of the [text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool). Name the tool `str_replace_based_edit_tool`, and remove any code for the `undo_edit` command. If you use code execution, also [upgrade to `code_execution_20260521`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version).
+
+</Where>
+
+<Where from-model="sonnet-5-5 sonnet-5 sonnet-4-6 haiku-5-5 haiku-4-5" label="Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Haiku 5.5 or Claude Haiku 4.5">
+
+### The advisor tool accepts fewer advisors
+
+With the [advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), which is in beta, Claude Sonnet 5.6 [accepts only these advisors](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#advisor-tool):
+
+* Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5
+* Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5
+* Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5
+* Claude Sonnet 5.6 itself
+
+Replace any other advisor, such as Claude Sonnet 5.5 or Claude Opus 4.8, or the request returns a 400 error. The advice comes back encrypted in an `advisor_redacted_result` block, so your code can’t read it.
+
+</Where>
+
+### Some MCP server names return an error
+
+With the [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), Claude Sonnet 5.6 [rejects a server name](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#mcp-server-names) that’s empty, is too long, or contains an unsupported character, such as the colon in `localhost:8080`. The 400 error gives the limits. Short names made of ASCII letters, digits, hyphens, and underscores, such as `example-mcp`, need no change. To test other names, send Claude Sonnet 5.6 a request that lists those servers.
+
+To fix a rejected name, rename the server in `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) and `tools` (csharp, go: `Tools`). In a running conversation, also update the `server_name` (java, php: `serverName`; csharp, go: `ServerName`) of each `mcp_tool_use` block that you send back. Because that edits earlier turns, [use `"drop_block"`](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#drop-failing-blocks) until the conversation ends.
+
+<Where from-model="sonnet-5-5 sonnet-5 sonnet-4-6 haiku-5-5" label="Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Haiku 5.5">
+
+### Extended batch output isn’t available
+
+The `output-300k-2026-03-24` beta header [doesn’t raise Claude Sonnet 5.6’s output limit](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#extended-batch-output). In [batch requests](https://platform.claude.com/docs/en/build-with-claude/batch-processing#extended-output-beta), keep `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) at 128,000 or less, and split longer output across requests. Otherwise, the API creates the batch, but each request over the limit gets an `errored` result.
+
+</Where>
+
+<Where from-model="sonnet-4" label="Claude Sonnet 4">
+
+### Responses can stop at the context window limit
+
+When a response fills the context window, Claude Sonnet 5.6 stops with `model_context_window_exceeded`. Add that value to the code that [handles stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
+
+</Where>
+
+## Other changes
+
+These changes can affect your application even when every request succeeds:
+
+<Where from-model="sonnet-5-5 sonnet-5 sonnet-4-6" label="Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 4.6">
+
+* **Default effort:** A request that sets no effort level runs at `medium`, down from `high`. Set `high` to stay at that level, or [test several levels](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#recommended-changes).
+
+</Where>
+
+* **Thinking summaries:** Each summary [arrives only after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream). If you stream summaries, [show progress another way](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#showing-progress) or replace them with [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles), which are in beta. If you use LiteLLM or a client that waits for text, [avoid timeouts while Claude thinks](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#avoiding-timeouts).
+
+* **Model switches:** When a router, rollback, or fallback [moves a conversation to another model](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models), keep sending the full history. The API drops the thinking blocks that the target model can’t read, and doesn’t bill for them.
+
+  * **To Claude Sonnet 5.6:** Reasoning carries over only from Claude Sonnet 5.5 or earlier, Claude Opus 5.5 or earlier, and Claude Haiku 5.5 or earlier.
+  * **From Claude Sonnet 5.6:** Reasoning carries over only to Claude Opus 5.6. If the conversation returns, Claude Sonnet 5.6 reads its own blocks again.
+
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* **Accounts:** Claude Sonnet 5.6’s thinking blocks [work only in the account that produced them](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#account-bound-thinking) or in a linked account. In any other account, the API drops them, so replay each stored conversation through its original account.
+
+</Where>
+
+* **Context editing:** Unlike Claude 5.5 and earlier models, Claude Sonnet 5.6 gets no warning before [`clear_tool_uses_20250919`](https://platform.claude.com/docs/en/build-with-claude/context-editing) clears old tool results. The model might then fetch them again. Both Claude Sonnet 5.5 and Claude Sonnet 5.6 can make up cleared values. [Check that your agent keeps the results it needs](https://platform.claude.com/docs/en/build-with-claude/context-editing#using-with-the-memory-tool).
+* **Removed tools:** Dropping a tool from the request mid-conversation [counts as an edit](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged). Even when that returns no error, Claude Sonnet 5.6 might keep calling the tool. Instead, [remove the tool with a `tool_removal` block](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#tool-changes), which is in beta.
+* **Token counts:** The API can add a different number of tokens for your system prompt and tools, so compare token usage on a few whole requests. <Where from-model="sonnet-5-5 sonnet-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Haiku 5.5">The tokenizer is the same as your current model’s.</Where>
+
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
+
+* **Rate limits:** On the Claude API, Claude Sonnet 5.6 shares its [rate limits](https://platform.claude.com/docs/en/api/rate-limits) with Claude Sonnet 5.5, including any custom limits. It has its own [ramp limit](https://platform.claude.com/docs/en/api/rate-limits#ramp-limits), so move heavy traffic gradually.
+
+</Where>
+
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+### Changes from earlier releases
+
+Claude Sonnet 5.6 also includes these changes from models released after yours:
+
+</Where>
+
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* **Tokenizer:** The same text produces about 30 percent more tokens, depending on the content. Revisit `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) and your cost estimates.
+
+* **Images:** The [limits for each image](https://platform.claude.com/docs/en/build-with-claude/vision#evaluate-image-size) rise from 1,568 to 2,576 pixels on the long edge, and from 1,568 to 4,784 visual tokens.
+
+  * **Cost:** A 2,000×1,500 image uses about 2.5 times as many tokens.
+  * **Coordinates:** If you [rescale point or bounding-box coordinates](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize), use the higher limits. The lower ones can give wrong coordinates with no error.
+
+* **Priority Tier:** Claude Sonnet 5.6 doesn’t support [Priority Tier](https://platform.claude.com/docs/en/api/service-tiers#supported-models). If you have a commitment, plan capacity without it.
+
+</Where>
+
+<Where from-model="sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* **Tool input:** Tool call arguments can be escaped differently, so read them with a standard JSON parser. <Where from-model="sonnet-4" label="Claude Sonnet 4">String values also keep their trailing newlines, so check code that needs an exact match.</Where>
+* **Context and output:** The [context window and output limit](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) are larger. Thinking from earlier turns [stays in context](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model) and is billed as input, so long conversations can cost more.
+
+</Where>
+
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* **Prompt caching:** The [minimum cacheable prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations) drops from <Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4">1,024</Where> <Where from-model="haiku-4-5" label="Claude Haiku 4.5">4,096</Where> to 512 tokens, so you can cache shorter prompts.
+* **Mid-conversation changes:** Partway through a conversation, you can [add system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) and, in beta, [change tools](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes).
+
+</Where>
+
+### Refusals and fallback
+
+Claude Sonnet 5.6’s safety classifiers can refuse requests that your current model answers. Check for `stop_reason: "refusal"` before you read the content. The response’s `stop_details` (java, php: `stopDetails`; csharp, go: `StopDetails`) can name one of these [refusal categories](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories). If you opt in to default fallback, the category determines which model retries the request:
+
+| Category | Meaning | Default fallback |
+| ----- | ----- | ----- |
+| `"cyber"` | The request could enable cyber harm, such as malware or exploit development. | Claude Sonnet 5 |
+| `"cryptanalysis"` | The request could help with research aimed at breaking widely used cryptography. [Benign research in math and related fields](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals) can also trigger this category. | Claude Sonnet 5.5 |
+| `"bio"` | The request could enable biological harm, such as dangerous lab methods. | Claude Sonnet 5.5 |
+| `"frontier_llm"` | The request might involve work that could speed up frontier AI development. | Claude Sonnet 5 |
+| `"reasoning_extraction"` | The request asks the model to reproduce its internal reasoning in the response text. | None |
+| `"general_harms"` | The request falls under another usage-policy area. Benign work can also trigger this category. | None |
+
+For background on `"frontier_llm"` refusals, see Anthropic’s [post on AI research safeguards](https://www.anthropic.com/news/expanding-safeguards-ai-research).
+
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
+
+Your current model has no `"cryptanalysis"` category and no default fallback for `"bio"`. If your code branches on the category, add `"cryptanalysis"`.
+
+</Where>
+
+You can retry a refused request on another model in two ways:
+
+* **On the server:** To use the default fallback, send `fallbacks: "default"` and the `server-side-fallback-2026-07-01` beta header. [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) is in beta on [the platforms that support it](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback#feature-availability). The fallback model must also accept the request. For example, Claude Sonnet 5 doesn’t accept mid-conversation tool changes.
+* **In your client:** Use the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) or [your own retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model).
+
+If you name your own fallback models or redeem a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) on your own retry, the permitted models are `claude-sonnet-5-5` and `claude-sonnet-5`. A `general_harms` or `reasoning_extraction` refusal stands even if you name fallback models. For `reasoning_extraction`, [change the prompt](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) instead. For costs, see [Refusals and fallback pricing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing).
+
+Some kinds of work need extra care:
+
+* **Life sciences:** The model has a [broader biology safeguard](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#biology-safeguards) than Claude Sonnet 5.5. If your organization’s work gets `"bio"` refusals, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Security:** If legitimate security work gets `"cyber"` refusals, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The program doesn’t lift cryptography refusals.
+* **Cryptography and math research:** Claude Sonnet 5.6 can refuse [research in cryptography, math, and theoretical computer science](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals) that might indirectly help break deployed cryptography. This includes some benign research that seems unrelated to cryptography. These refusals have the `"cryptanalysis"` category, so default fallback retries them on Claude Sonnet 5.5.
+
+## Recommended changes
+
+These changes help you get the best results for your cost:
+
+* **Test several effort levels:** Compare quality and cost on your own tasks, because a level might not produce the same amount of thinking as on other models.
+
+  * Start with `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) at `medium` (the default), or at `low` if your code ran without thinking.
+  * Of the [five effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels), try `max` last. It can use many more tokens without a better result, or reach `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) and return no text.
+  * To change the level mid-conversation, use per-message effort, which is in beta on [supported platforms](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).
+
+* **Review your prompts:** Instructions that you wrote for another model can work differently on this one.
+
+  * Check them against [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6). <Where from-model="sonnet-4" label="Claude Sonnet 4">Also apply [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).</Where>
+  * Remove [instructions to write out reasoning](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction), such as in `<thinking>` tags. They can cause a `"reasoning_extraction"` refusal.
+  * Ask for a timeline if you need one, and say who will do the work. When you give the model a task, its [time estimates](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#time-estimates) usually assume that it does the work itself.
+
+<Where from-model="sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* **Remove beta headers:** Claude Sonnet 5.6 doesn’t need some headers that your code might send.
+
+  * Remove `context-1m-2025-08-07`. <Where from-model="sonnet-4" label="Claude Sonnet 4">Also remove `output-128k-2025-02-19` and `token-efficient-tools-2025-02-19`.</Where>
+  * Remove `interleaved-thinking-2025-05-14`. Adaptive thinking runs between tool calls automatically.
+  * Replace `fine-grained-tool-streaming-2025-05-14` with [`eager_input_streaming: true`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) on each user-defined tool that needs it. With a computer use or browser use toolset, the header returns a 400 error.
+
+</Where>
+
+## Migration checklist
+
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
+
+Other starting models need more steps than Claude Sonnet 5.5, so select yours under **Migrating from**.
+
+</Where>
+
+<Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">
+
+If a step changes your system prompt or tools, apply it [in new conversations](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged).
+
+</Where>
+
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+<Where from-model="sonnet-5" label="Claude Sonnet 5">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+<Where from-model="sonnet-4-6" label="Claude Sonnet 4.6">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+<Where from-model="sonnet-4-5" label="Claude Sonnet 4.5">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+<Where from-model="sonnet-4" label="Claude Sonnet 4">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+<Where from-model="haiku-5-5" label="Claude Haiku 5.5">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+<Where from-model="haiku-4-5" label="Claude Haiku 4.5">
+
+To migrate to Claude Sonnet 5.6, make these changes:
+
+</Where>
+
+* [Update the model ID](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#use-the-claude-sonnet-5-6-model-id), and check that your platform, deployment, region, SDK, and any gateway support it.
+* [Move code that runs without thinking](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) to adaptive thinking at `low` effort, and [raise its output limit](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#thinking-off-use-cases).
+
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Replace thinking budgets](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#sonnet-46-breaking-changes) with an effort level.
+
+</Where>
+
+* [Handle thinking blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#thinking-in-responses) in responses.
+* [Set the thinking display](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#show-thinking-text) if you show thinking text or the text between tool calls.
+* [Keep earlier turns, the system prompt, and tools unchanged](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged) if you send thinking blocks back.
+
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-5-5 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 5.5 or Claude Haiku 4.5">
+
+* [Replace forced tool use](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#forced-tool-use) with `auto` and strict tools.
+
+</Where>
+
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Remove sampling parameters](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#sampling-parameters), such as `temperature`.
+
+</Where>
+
+<Where from-model="sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Replace assistant prefills](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#assistant-prefill).
+
+</Where>
+
+* [Handle output that fails your schema](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-checks) if you use structured outputs or strict tools.
+* [Remove nonstandard keywords](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-keywords) from those schemas.
+
+<Where from-model="sonnet-4-5 haiku-4-5" label="Claude Sonnet 4.5 or Claude Haiku 4.5">
+
+* [Replace the `output_format` parameter](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#output-format).
+
+</Where>
+
+* [Move to the computer use toolset](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#computer-use-toolset) if you use an earlier version of the tool.
+
+<Where from-model="sonnet-4" label="Claude Sonnet 4">
+
+* [Update the text editor and code execution tools](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#tool-versions).
+
+</Where>
+
+<Where from-model="sonnet-5-5 sonnet-5 sonnet-4-6 haiku-5-5 haiku-4-5" label="Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Haiku 5.5 or Claude Haiku 4.5">
+
+* [Replace any advisor](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#advisor-tool) that the model rejects, and expect encrypted advice.
+
+</Where>
+
+* [Rename any MCP server](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#mcp-server-names) that the API rejects.
+
+<Where from-model="sonnet-5-5 sonnet-5 sonnet-4-6 haiku-5-5" label="Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Haiku 5.5">
+
+* [Limit batch requests](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#extended-batch-output) to 128,000 output tokens.
+
+</Where>
+
+<Where from-model="sonnet-4" label="Claude Sonnet 4">
+
+* [Handle the context window stop reason](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#stop-reasons).
+
+</Where>
+
+* [Show progress and avoid timeouts](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#thinking-summaries) if you stream thinking summaries, use LiteLLM, or have a client that waits for text.
+* [Send the full history](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#switching-models) when a conversation changes models.
+
+<Where from-model="sonnet-5 sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 5 or Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Replay stored conversations](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#replay-thinking-blocks-through-the-producing-account) through the account that produced them.
+
+</Where>
+
+* [Test agents that clear tool results](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#context-editing-warning).
+* [Use `tool_removal` blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#other-changes) if you remove tools mid-conversation.
+* [Compare token usage](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#other-changes) on a few whole requests.
+
+<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
+
+* [Move heavy traffic gradually](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#other-changes) on the Claude API.
+
+</Where>
+
+<Where from-model="sonnet-4-6 sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.6 or Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Budget for more text and image tokens](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#other-differences), and update any code that rescales image coordinates.
+* [Plan capacity without Priority Tier](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#other-differences) if you have a commitment.
+
+</Where>
+
+<Where from-model="sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Check how you parse tool input](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#tool-input-escaping).
+
+</Where>
+
+* [Handle refusals](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#safety-classifiers-and-fallback) in every category, and configure fallback.
+* [Test several effort levels](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#recommended-changes), set one, and measure your cost.
+* [Review your prompts](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#recommended-changes).
+
+<Where from-model="sonnet-4-5 sonnet-4 haiku-4-5" label="Claude Sonnet 4.5 or Claude Sonnet 4 or Claude Haiku 4.5">
+
+* [Remove beta headers](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#remove-beta-headers) that the model doesn’t need.
+
+</Where>
+
+* Test in a development environment before you switch production traffic.
+
+## More on Claude Sonnet 5.6
+
+<CardGroup cols={3}>
+  <Card title="Claude Sonnet 5.6" icon="book" href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview">
+    Model IDs, limits, and prices.
+  </Card>
+
+  <Card title="What’s new in Claude Sonnet 5.6" icon="sparkle" href="https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6">
+    Changes from Claude Sonnet 5.5.
+  </Card>
+
+  <Card title="Prompting Claude Sonnet 5.6" icon="lightbulb" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6">
+    What to change in your prompts.
+  </Card>
+</CardGroup>

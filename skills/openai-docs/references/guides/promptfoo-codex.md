@@ -60,7 +60,7 @@ The example creates `promptfooconfig.yaml` with a translation prompt, model prov
 export OPENAI_API_KEY="<your-api-key>"
 ```
 
-Run the eval, then open the results viewer. The eval makes model calls that incur API charges.
+Run the eval, then open the results viewer. The eval makes model calls that incur API charges. If you've signed in to OpenAI-hosted Promptfoo, [check your upload settings](https://developers.openai.com/api/docs/guides/promptfoo-enterprise.md#control-result-uploads) before running it.
 
 
 
@@ -109,6 +109,8 @@ A separate Codex app-server eval compares `gpt-6.1-sol` (medium reasoning) and `
 
 Use the [Promptfoo plugin](codex://plugins/install/promptfoo?marketplace=promptfoo) to give Codex skills for setting up and running evals.
 
+If you've signed in to OpenAI-hosted Promptfoo, run `promptfoo auth whoami` to check the selected project and [review your upload settings](https://developers.openai.com/api/docs/guides/promptfoo-enterprise.md#control-result-uploads). The CLI can automatically upload inputs and outputs from the baseline eval.
+
 Select **Open in Codex** to start a task, or **Copy prompt** to paste the prompt into an existing task.
 
 
@@ -128,6 +130,8 @@ Open the results with charts. Show a few concrete before-and-after examples and 
 Codex may need your help with credentials or setup permissions. Evals that call a model can incur API charges.
 
 ## Next steps
+
+To share evals with your team and track security findings across runs, [set up OpenAI-hosted Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-enterprise.md) for your API project.
 
 Continue with Promptfoo's documentation:
 

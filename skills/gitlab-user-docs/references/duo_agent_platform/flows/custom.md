@@ -330,6 +330,7 @@ Prerequisites:
 - Status: Beta
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/602887) as a [beta](../../../policy/development_stages_support.md#beta) in GitLab 19.7 [with a flag](../../../administration/feature_flags/_index.md) named `ai_catalog_flow_variables`. Disabled by default.
+- Support for external agents [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/645288) in GitLab 19.8. External agents can set variables only [through the API](../../../api/duo_agent_platform_flows.md#set-flow-variables).
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -355,7 +356,7 @@ The following rules apply to flow variables:
   a flow variable with the same key replaces the integration variable.
 - Keys that GitLab, the runner, or the job shell relies on are reserved.
   For examples, see [set flow variables](../../../api/duo_agent_platform_flows.md#set-flow-variables).
-- External agents and flows that run only on GitLab-hosted runners do not support flow variables.
+- Flows that run only on GitLab-hosted runners do not support flow variables.
 
 Masking hides a value in the job log only. The agent can read every flow variable, so a value
 can reach the session output or the model context, for example through prompt injection.

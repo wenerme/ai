@@ -4,17 +4,9 @@ date: "2023-03-08T00:00:00+00:00"
 
 # RPM Package Registry
 
-Publish [RPM](https://rpm.org/) packages for your user or organization.
+Install [RPM](https://rpm.org/) packages with `yum`, `dnf` or `zypper`.
 
-## Requirements
-
-To work with the RPM registry, you need to use a package manager like `yum`, `dnf` or `zypper` to consume packages.
-
-The following examples use `dnf`.
-
-## Configuring the package registry
-
-To register the RPM registry add the url to the list of known sources:
+## Configure the registry
 
 ```shell
 dnf config-manager --add-repo https://gitea.example.com/api/packages/{owner}/rpm/{group}.repo
@@ -22,30 +14,36 @@ dnf config-manager --add-repo https://gitea.example.com/api/packages/{owner}/rpm
 
 | Placeholder | Description |
 | ----------- | ----------- |
-| `owner`     | The owner of the package. |
-| `group`     | Optional: Everything, e.g. empty, `el7`, `rocky/el9`, `test/fc38`. |
+| `owner`     | User or organization |
+| `group`     | Optional group |
 
-Example:
+**Without a group**
 
 ```shell
-# without a group
 dnf config-manager --add-repo https://gitea.example.com/api/packages/testuser/rpm.repo
+```
 
-# with the group 'centos/el7'
+**With a group**
+
+```shell
 dnf config-manager --add-repo https://gitea.example.com/api/packages/testuser/rpm/centos/el7.repo
 ```
 
-If the registry is private, provide credentials in the url. You can use a password or a [personal access token](development/api-usage.md#authentication):
+On DNF5, use `addrepo --from-repofile=`.
+
+```shell
+dnf config-manager addrepo --from-repofile=https://gitea.example.com/api/packages/testuser/rpm.repo
+```
+
+For private registries, include your password or a [personal access token](development/api-usage.md#authentication).
 
 ```shell
 dnf config-manager --add-repo https://{username}:{your_password_or_token}@gitea.example.com/api/packages/{owner}/rpm/{group}.repo
 ```
 
-You have to add the credentials to the urls in the created `.repo` file in `/etc/yum.repos.d` too.
+Add the same credentials to URLs in the `.repo` file under `/etc/yum.repos.d`.
 
 ## Publish a package
-
-To publish a RPM package (`*.rpm`), perform a HTTP PUT operation with the package content in the request body.
 
 ```
 PUT https://gitea.example.com/api/packages/{owner}/rpm/{group}/upload
@@ -53,37 +51,44 @@ PUT https://gitea.example.com/api/packages/{owner}/rpm/{group}/upload
 
 | Parameter | Description |
 | --------- | ----------- |
-| `owner`   | The owner of the package. |
-| `group`   | Optional: Everything, e.g. empty, `el7`, `rocky/el9`, `test/fc38`. |
+| `owner`   | Package owner |
+| `group`   | Optional group |
 
-Example request using HTTP Basic authentication:
+For 2FA or OAuth, use a [personal access token](development/api-usage.md#authentication).
+
+**Without a group**
 
 ```shell
-# without a group
 curl --user your_username:your_password_or_token \
      --upload-file path/to/file.rpm \
      https://gitea.example.com/api/packages/testuser/rpm/upload
+```
 
-# with the group 'centos/el7'
+**With a group**
+
+```shell
 curl --user your_username:your_password_or_token \
      --upload-file path/to/file.rpm \
      https://gitea.example.com/api/packages/testuser/rpm/centos/el7/upload
 ```
 
-If you are using 2FA or OAuth use a [personal access token](development/api-usage.md#authentication) instead of the password.
-You cannot publish a file with the same name twice to a package. You must delete the existing package version first.
+The generated `.repo` file enables `gpgcheck`, so clients reject unsigned packages. Use `sign=true` to sign with the registry key.
 
-The server responds with the following HTTP Status codes.
+```shell
+curl --user your_username:your_password_or_token \
+     --upload-file path/to/file.rpm \
+     'https://gitea.example.com/api/packages/testuser/rpm/upload?sign=true'
+```
 
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `201 Created`     | The package has been published. |
-| `400 Bad Request` | The package is invalid. |
-| `409 Conflict`    | A package file with the same combination of parameters exist already in the package. |
+| `201 Created`     | Package published |
+| `400 Bad Request` | Invalid package |
+| `409 Conflict`    | [Delete the conflicting file](#delete-a-package) before replacing it |
 
 ## Delete a package
 
-To delete an RPM package perform a HTTP DELETE operation. This will delete the package version too if there is no file left.
+Deleting the last file deletes the version.
 
 ```
 DELETE https://gitea.example.com/api/packages/{owner}/rpm/{group}/package/{package_name}/{package_version}/{architecture}
@@ -91,38 +96,39 @@ DELETE https://gitea.example.com/api/packages/{owner}/rpm/{group}/package/{packa
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `group`           | Optional: The package group. |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
-| `architecture`    | The package architecture. |
+| `owner`           | Package owner |
+| `group`           | Optional group |
+| `package_name`    | Package name |
+| `package_version` | Version with release and any nonzero epoch, such as `2-1.0.0-1` |
+| `architecture`    | Package architecture |
 
-Example request using HTTP Basic authentication:
+**Without a group**
 
 ```shell
-# without a group
 curl --user your_username:your_token_or_password -X DELETE \
-     https://gitea.example.com/api/packages/testuser/rpm/package/test-package/1.0.0/x86_64
-
-# with the group 'centos/el7'
-curl --user your_username:your_token_or_password -X DELETE \
-     https://gitea.example.com/api/packages/testuser/rpm/centos/el7/package/test-package/1.0.0/x86_64
+     https://gitea.example.com/api/packages/testuser/rpm/package/test-package/1.0.0-1/x86_64
 ```
 
-The server responds with the following HTTP Status codes.
+**With a group**
+
+```shell
+curl --user your_username:your_token_or_password -X DELETE \
+     https://gitea.example.com/api/packages/testuser/rpm/centos/el7/package/test-package/1.0.0-1/x86_64
+```
 
 | HTTP Status Code  | Meaning |
 | ----------------- | ------- |
-| `204 No Content`  | Success |
-| `404 Not Found`   | The package or file was not found. |
+| `204 No Content`  | File deleted |
+| `404 Not Found`   | Package or file not found |
 
 ## Install a package
 
-To install a package from the RPM registry, execute the following commands:
+```shell
+dnf install {package_name}
+```
+
+**Specific version**
 
 ```shell
-# use latest version
-dnf install {package_name}
-# use specific version
 dnf install {package_name}-{package_version}.{architecture}
 ```

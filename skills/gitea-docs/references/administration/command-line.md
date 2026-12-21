@@ -10,556 +10,517 @@ aliases:
 
 `gitea [global options] command [command or global options] [arguments...]`
 
+Gitea defaults to `web`.
+
 ## Global options
 
-All global options can be placed at the command level.
-
-- `--help`, `-h`: Show help text and exit. Optional.
-- `--version`, `-v`: Show version and exit. Optional. (example: `Gitea version 1.1.0+218-g7b907ed built with: bindata, sqlite`).
-- `--work-path path`, `-w path`: Gitea's work path. Optional. (default: the binary's path or `$GITEA_WORK_DIR`)
-- `--custom-path path`, `-C path`: Gitea's custom folder path. Optional. (default: `WorkPath`/custom or `$GITEA_CUSTOM`).
-- `--config path`, `-c path`: Gitea configuration file path. Optional. (default: `CustomPath`/conf/app.ini).
-
-NB: The defaults custom-path, config and work-path can also be
-changed at build time (if preferred).
+| Option | Effect |
+| --- | --- |
+| `--help`, `-h` | Show help |
+| `--version`, `-v` | Print the version with `gitea --version` (no subcommand) |
+| `--work-path path`, `-w path` | Work directory (default `$GITEA_WORK_DIR` or the executable's directory) |
+| `--custom-path path`, `-C path` | Custom directory (default `$GITEA_CUSTOM` or `{WorkPath}/custom`) |
+| `--config path`, `-c path` | Configuration file (default `{CustomPath}/conf/app.ini`) |
 
 ## Commands
 
 ### web
 
-Starts the server:
+Start the server.
 
-- Options:
-  - `--port number`, `-p number`: Port number. Optional. (default: 3000). Overrides configuration file.
-  - `--install-port number`: Port number to run the install page on. Optional. (default: 3000). Overrides configuration file.
-  - `--pid path`, `-P path`: Pidfile path. Optional.
-  - `--quiet`, `-q`: Only emit Fatal logs on the console for logs emitted before logging set up.
-  - `--verbose`: Emit tracing logs on the console for logs emitted before logging is set-up.
-- Examples:
-  - `gitea web`
-  - `gitea web --port 80`
-  - `gitea web --config /etc/gitea.ini --pid /some/custom/gitea.pid`
-- Notes:
-  - Gitea should not be run as root. To bind to a port below 1024, you can use setcap on
-    Linux: `sudo setcap 'cap_net_bind_service=+ep' /path/to/gitea`. This will need to be
-    redone every time you update Gitea.
-    A systemd unit can grant the capability to the process instead, which survives an
-    upgrade and works with SELinux in enforcing mode, see
-    [running Gitea with SELinux](../installation/selinux.md).
+| Option | Effect |
+| --- | --- |
+| `--port number`, `-p number` | Override `HTTP_PORT` (default `3000`) and update `LOCAL_ROOT_URL` in `app.ini` |
+| `--install-port number` | Installation page port (default `3000`) |
+| `--pid path`, `-P path` | Write a PID file |
+| `--quiet`, `-q` | Show only fatal errors until logging starts |
+| `--verbose` | Show trace logs until logging starts |
+
+- `gitea web`
+- `gitea web --port 80`
+- `gitea web --config /etc/gitea.ini --pid /some/custom/gitea.pid`
+
+For ports below 1024 on Linux, run `sudo setcap 'cap_net_bind_service=+ep' /path/to/gitea` after installation and each upgrade. Avoid running Gitea as root.
 
 ### admin
 
-Admin operations:
+#### admin user list
 
-- Commands:
-  - `user`:
-    - `list`:
-      - Options:
-        - `--admin`: List only admin users. Optional.
-      - Description: lists all users that exist
-      - Examples:
-        - `gitea admin user list`
-    - `delete`:
-      - Options:
-        - `--email`: Email of the user to be deleted.
-        - `--username`: Username of user to be deleted.
-        - `--id`: ID of user to be deleted.
-        - One of `--id`, `--username` or `--email` is required. If more than one is provided then all have to match.
-      - Examples:
-        - `gitea admin user delete --id 1`
-    - `create`:
-      - Options:
-        - `--name value`: Username. Required. As of Gitea 1.9.0, use the `--username` flag instead.
-        - `--username value`: Username. Required. New in Gitea 1.9.0.
-        - `--password value`: Password. Required.
-        - `--email value`: Email. Required.
-        - `--admin`: If provided, this makes the user an admin. Optional.
-        - `--access-token`: If provided, an access token will be created for the user. Optional. (default: false).
-        - `--must-change-password`: The created user will be required to set a new password after the initial login, default: true. It could be disabled by `--must-change-password=false`.
-        - `--random-password`: If provided, a randomly generated password will be used as the password of the created
-          user. The value of `--password` will be discarded. Optional.
-        - `--random-password-length`: If provided, it will be used to configure the length of the randomly generated
-          password. Optional. (default: 12)
-      - Examples:
-        - `gitea admin user create --username myname --password asecurepassword --email me@example.com`
-    - `change-password`:
-      - Options:
-        - `--username value`, `-u value`: Username. Required.
-        - `--password value`, `-p value`: New password. Required.
-        - `--must-change-password`: The user is required to set a new password after the login, default: true. It could be disabled by `--must-change-password=false`.
-      - Examples:
-        - `gitea admin user change-password --username myname --password asecurepassword`
-    - `must-change-password`:
-      - Args:
-        - `[username...]`: Users that must change their passwords
-      - Options:
-        - `--all`, `-A`: Force a password change for all users
-        - `--exclude username`, `-e username`: Exclude the given user. Can be set multiple times.
-        - `--unset`: Revoke forced password change for the given users
-    - `generate-access-token`:
-      - Options:
-        - `--username value`, `-u value`: Username. Required.
-        - `--token-name value`, `-t value`: Token name. Required.
-        - `--scopes value`: Comma-separated list of scopes. Scopes follow the format `[read|write]:<block>` or `all` where `<block>` is one of the available visual groups you can see when opening the API page showing the available routes (for example `repo`).
-      - Examples:
-        - `gitea admin user generate-access-token --username myname --token-name mytoken`
-        - `gitea admin user generate-access-token --help`
-  - `regenerate`
-    - Options:
-      - `hooks`: Regenerate Git Hooks for all repositories
-      - `keys`: Regenerate authorized_keys file
-    - Examples:
-      - `gitea admin regenerate hooks`
-      - `gitea admin regenerate keys`
-  - `auth`:
-    - `list`:
-      - Description: lists all external authentication sources that exist
-      - Examples:
-        - `gitea admin auth list`
-    - `delete`:
-      - Options:
-        - `--id`: ID of source to be deleted. Required.
-      - Examples:
-        - `gitea admin auth delete --id 1`
-    - `add-oauth`:
-      - Options:
-        - `--name`: Application Name.
-        - `--provider`: OAuth2 Provider.
-        - `--key`: Client ID (Key).
-        - `--secret`: Client Secret.
-        - `--secret-file`: Read the Client Secret from a file, or from stdin with `-`.
-        - `--auto-discover-url`: OpenID Connect Auto Discovery URL (only required when using OpenID Connect as provider).
-        - `--use-custom-urls`: Use custom URLs for GitLab/GitHub OAuth endpoints.
-        - `--custom-tenant-id`: Use custom Tenant ID for OAuth endpoints.
-        - `--custom-auth-url`: Use a custom Authorization URL (option for GitLab/GitHub).
-        - `--custom-token-url`: Use a custom Token URL (option for GitLab/GitHub).
-        - `--custom-profile-url`: Use a custom Profile URL (option for GitLab/GitHub).
-        - `--custom-email-url`: Use a custom Email URL (option for GitHub).
-        - `--icon-url`: Custom icon URL for OAuth2 login source.
-        - `--skip-local-2fa`: Allow source to override local 2FA. (Optional)
-        - `--scopes`: Additional scopes to request for this OAuth2 source. (Optional)
-        - `--required-claim-name`: Claim name that has to be set to allow users to login with this source. (Optional)
-        - `--required-claim-value`: Claim value that has to be set to allow users to login with this source. (Optional)
-        - `--group-claim-name`: Claim name providing group names for this source. (Optional)
-        - `--admin-group`: Group Claim value for administrator users. (Optional)
-        - `--restricted-group`: Group Claim value for restricted users. (Optional)
-        - `--group-team-map`: JSON mapping between groups and org teams. (Optional)
-        - `--group-team-map-removal`: Activate automatic team membership removal depending on groups. (Optional)
-      - Examples:
-        - `gitea admin auth add-oauth --name external-github --provider github --key OBTAIN_FROM_SOURCE --secret OBTAIN_FROM_SOURCE`
-    - `update-oauth`:
-      - Options:
-        - `--id`: ID of source to be updated. Required.
-        - `--name`: Application Name.
-        - `--provider`: OAuth2 Provider.
-        - `--key`: Client ID (Key).
-        - `--secret`: Client Secret.
-        - `--secret-file`: Read the Client Secret from a file, or from stdin with `-`.
-        - `--auto-discover-url`: OpenID Connect Auto Discovery URL (only required when using OpenID Connect as provider).
-        - `--use-custom-urls`: Use custom URLs for GitLab/GitHub OAuth endpoints.
-        - `--custom-tenant-id`: Use custom Tenant ID for OAuth endpoints.
-        - `--custom-auth-url`: Use a custom Authorization URL (option for GitLab/GitHub).
-        - `--custom-token-url`: Use a custom Token URL (option for GitLab/GitHub).
-        - `--custom-profile-url`: Use a custom Profile URL (option for GitLab/GitHub).
-        - `--custom-email-url`: Use a custom Email URL (option for GitHub).
-        - `--icon-url`: Custom icon URL for OAuth2 login source.
-        - `--skip-local-2fa`: Allow source to override local 2FA. (Optional)
-        - `--scopes`: Additional scopes to request for this OAuth2 source.
-        - `--required-claim-name`: Claim name that has to be set to allow users to login with this source. (Optional)
-        - `--required-claim-value`: Claim value that has to be set to allow users to login with this source. (Optional)
-        - `--group-claim-name`: Claim name providing group names for this source. (Optional)
-        - `--admin-group`: Group Claim value for administrator users. (Optional)
-        - `--restricted-group`: Group Claim value for restricted users. (Optional)
-      - Examples:
-        - `gitea admin auth update-oauth --id 1 --name external-github-updated`
-    - `add-smtp`:
-      - Options:
-        - `--name`: Application Name. Required.
-        - `--auth-type`: SMTP Authentication Type (PLAIN/LOGIN/CRAM-MD5). Default to PLAIN.
-        - `--host`: SMTP host. Required.
-        - `--port`: SMTP port. Required.
-        - `--force-smtps`: SMTPS is always used on port 465. Set this to force SMTPS on other ports.
-        - `--skip-verify`: Skip TLS verify.
-        - `--helo-hostname`: Hostname sent with HELO. Leave blank to send current hostname.
-        - `--disable-helo`: Disable SMTP helo.
-        - `--allowed-domains`: Leave empty to allow all domains. Separate multiple domains with a comma (',').
-        - `--skip-local-2fa`: Skip 2FA to log on.
-        - `--active`: This Authentication Source is Activated.
-        Remarks:
-        `--force-smtps`, `--skip-verify`, `--disable-helo`, `--skip-loca-2fs` and `--active` options can be used in form:
-        - `--option`, `--option=true` to enable
-        - `--option=false` to disable
-        If those options are not specified value would not be changed in `update-smtp` or would use default `false` value in `add-smtp`
-      - Examples:
-        - `gitea admin auth add-smtp --name ldap --host smtp.mydomain.org --port 587 --skip-verify --active`
-    - `update-smtp`:
-      - Options:
-        - `--id`: ID of source to be updated. Required.
-        - other options are shared with `add-smtp`
-      - Examples:
-        - `gitea admin auth update-smtp --id 1 --host smtp.mydomain.org --port 587 --skip-verify=false`
-        - `gitea admin auth update-smtp --id 1 --active=false`
-    - `add-ldap`: Add new LDAP (via Bind DN) authentication source
-      - Options:
-        - `--name value`: Authentication name. Required.
-        - `--not-active`: Deactivate the authentication source.
-        - `--security-protocol value`: Security protocol name. Required.
-        - `--skip-tls-verify`: Disable TLS verification.
-        - `--host value`: Comma-separated LDAP hosts or `ldap://`, `ldaps://` or `ldap+starttls://` URLs, tried in order. Required.
-        - `--port value`: The port to use when connecting to hosts given without a URL. Required.
-        - `--user-search-base value`: The LDAP base at which user accounts will be searched for. Required.
-        - `--user-filter value`: An LDAP filter declaring how to find the user record that is attempting to authenticate. Required.
-        - `--admin-filter value`: An LDAP filter specifying if a user should be given administrator privileges.
-        - `--restricted-filter value`: An LDAP filter specifying if a user should be given restricted status.
-        - `--username-attribute value`: The attribute of the user’s LDAP record containing the user name.
-        - `--firstname-attribute value`: The attribute of the user’s LDAP record containing the user’s first name.
-        - `--surname-attribute value`: The attribute of the user’s LDAP record containing the user’s surname.
-        - `--email-attribute value`: The attribute of the user’s LDAP record containing the user’s email address. Required.
-        - `--public-ssh-key-attribute value`: The attribute of the user’s LDAP record containing the user’s public ssh key.
-        - `--avatar-attribute value`: The attribute of the user’s LDAP record containing the user’s avatar.
-        - `--bind-dn value`: The DN to bind to the LDAP server with when searching for the user.
-        - `--bind-password value`: The password for the Bind DN, if any.
-        - `--attributes-in-bind`: Fetch attributes in bind DN context.
-        - `--synchronize-users`: Enable user synchronization.
-        - `--page-size value`: Search page size.
-      - Examples:
-        - `gitea admin auth add-ldap --name ldap --security-protocol unencrypted --host mydomain.org --port 389 --user-search-base "ou=Users,dc=mydomain,dc=org" --user-filter "(&(objectClass=posixAccount)(|(uid=%[1]s)(mail=%[1]s)))" --email-attribute mail`
-    - `update-ldap`: Update existing LDAP (via Bind DN) authentication source
-      - Options:
-        - `--id value`: ID of authentication source. Required.
-        - `--name value`: Authentication name.
-        - `--not-active`: Deactivate the authentication source.
-        - `--security-protocol value`: Security protocol name.
-        - `--skip-tls-verify`: Disable TLS verification.
-        - `--host value`: Comma-separated LDAP hosts or `ldap://`, `ldaps://` or `ldap+starttls://` URLs, tried in order.
-        - `--port value`: The port to use when connecting to hosts given without a URL.
-        - `--user-search-base value`: The LDAP base at which user accounts will be searched for.
-        - `--user-filter value`: An LDAP filter declaring how to find the user record that is attempting to authenticate.
-        - `--admin-filter value`: An LDAP filter specifying if a user should be given administrator privileges.
-        - `--restricted-filter value`: An LDAP filter specifying if a user should be given restricted status.
-        - `--username-attribute value`: The attribute of the user’s LDAP record containing the user name.
-        - `--firstname-attribute value`: The attribute of the user’s LDAP record containing the user’s first name.
-        - `--surname-attribute value`: The attribute of the user’s LDAP record containing the user’s surname.
-        - `--email-attribute value`: The attribute of the user’s LDAP record containing the user’s email address.
-        - `--public-ssh-key-attribute value`: The attribute of the user’s LDAP record containing the user’s public ssh key.
-        - `--avatar-attribute value`: The attribute of the user’s LDAP record containing the user’s avatar.
-        - `--bind-dn value`: The DN to bind to the LDAP server with when searching for the user.
-        - `--bind-password value`: The password for the Bind DN, if any.
-        - `--attributes-in-bind`: Fetch attributes in bind DN context.
-        - `--synchronize-users`: Enable user synchronization.
-        - `--page-size value`: Search page size.
-      - Examples:
-        - `gitea admin auth update-ldap --id 1 --name "my ldap auth source"`
-        - `gitea admin auth update-ldap --id 1 --username-attribute uid --firstname-attribute givenName --surname-attribute sn`
-    - `add-ldap-simple`: Add new LDAP (simple auth) authentication source
-      - Options:
-        - `--name value`: Authentication name. Required.
-        - `--not-active`: Deactivate the authentication source.
-        - `--security-protocol value`: Security protocol name. Required.
-        - `--skip-tls-verify`: Disable TLS verification.
-        - `--host value`: Comma-separated LDAP hosts or `ldap://`, `ldaps://` or `ldap+starttls://` URLs, tried in order. Required.
-        - `--port value`: The port to use when connecting to hosts given without a URL. Required.
-        - `--user-search-base value`: The LDAP base at which user accounts will be searched for.
-        - `--user-filter value`: An LDAP filter declaring how to find the user record that is attempting to authenticate. Required.
-        - `--admin-filter value`: An LDAP filter specifying if a user should be given administrator privileges.
-        - `--restricted-filter value`: An LDAP filter specifying if a user should be given restricted status.
-        - `--username-attribute value`: The attribute of the user’s LDAP record containing the user name.
-        - `--firstname-attribute value`: The attribute of the user’s LDAP record containing the user’s first name.
-        - `--surname-attribute value`: The attribute of the user’s LDAP record containing the user’s surname.
-        - `--email-attribute value`: The attribute of the user’s LDAP record containing the user’s email address. Required.
-        - `--public-ssh-key-attribute value`: The attribute of the user’s LDAP record containing the user’s public ssh key.
-        - `--avatar-attribute value`: The attribute of the user’s LDAP record containing the user’s avatar.
-        - `--user-dn value`: The user’s DN. Required.
-      - Examples:
-        - `gitea admin auth add-ldap-simple --name ldap --security-protocol unencrypted --host mydomain.org --port 389 --user-dn "cn=%s,ou=Users,dc=mydomain,dc=org" --user-filter "(&(objectClass=posixAccount)(cn=%s))" --email-attribute mail`
-    - `update-ldap-simple`: Update existing LDAP (simple auth) authentication source
-      - Options:
-        - `--id value`: ID of authentication source. Required.
-        - `--name value`: Authentication name.
-        - `--not-active`: Deactivate the authentication source.
-        - `--security-protocol value`: Security protocol name.
-        - `--skip-tls-verify`: Disable TLS verification.
-        - `--host value`: Comma-separated LDAP hosts or `ldap://`, `ldaps://` or `ldap+starttls://` URLs, tried in order.
-        - `--port value`: The port to use when connecting to hosts given without a URL.
-        - `--user-search-base value`: The LDAP base at which user accounts will be searched for.
-        - `--user-filter value`: An LDAP filter declaring how to find the user record that is attempting to authenticate.
-        - `--admin-filter value`: An LDAP filter specifying if a user should be given administrator privileges.
-        - `--restricted-filter value`: An LDAP filter specifying if a user should be given restricted status.
-        - `--username-attribute value`: The attribute of the user’s LDAP record containing the user name.
-        - `--firstname-attribute value`: The attribute of the user’s LDAP record containing the user’s first name.
-        - `--surname-attribute value`: The attribute of the user’s LDAP record containing the user’s surname.
-        - `--email-attribute value`: The attribute of the user’s LDAP record containing the user’s email address.
-        - `--public-ssh-key-attribute value`: The attribute of the user’s LDAP record containing the user’s public ssh key.
-        - `--avatar-attribute value`: The attribute of the user’s LDAP record containing the user’s avatar.
-        - `--user-dn value`: The user’s DN.
-      - Examples:
-        - `gitea admin auth update-ldap-simple --id 1 --name "my ldap auth source"`
-        - `gitea admin auth update-ldap-simple --id 1 --username-attribute uid --firstname-attribute givenName --surname-attribute sn`
+Add `--admin` to `gitea admin user list` to list only administrators.
+
+#### admin user delete
+
+Select the user by `--id`, `--username` (`-u`) or `--email` (`-e`).
+
+**`--purge` also deletes the user's repositories, regular comments, packages, organization memberships and any organization where the user is the last owner.**
+
+```sh
+gitea admin user delete --id 1
+```
+
+#### admin user create
+
+For `User`, supply one of `--password`, `--password-file` or `--random-password`.
+For `Bot`, omit password options, `--must-change-password` and `--admin`.
+
+| Option | Value or effect |
+| --- | --- |
+| `--username value` | Username (required, `--name` is deprecated) |
+| `--email value` | Email address (required) |
+| `--password value` | Initial password |
+| `--password-file path` | Password file or `-` for stdin |
+| `--random-password` | Generate and print a password |
+| `--random-password-length value` | Generated password length (default `12`) |
+| `--user-type value` | `User` (default) or `Bot` |
+| `--fullname value` | Full name |
+| `--admin` | Grant admin rights |
+| `--restricted` | Restrict the account |
+| `--must-change-password` | Require a password change at first sign-in (default except for the first user). Use `--must-change-password=false` to skip it |
+| `--access-token` | Create an access token |
+| `--access-token-name value` | Token name (default `gitea-admin`, requires `--access-token`) |
+| `--access-token-scopes value` | Comma-separated scopes (default `all`, requires `--access-token`) |
+
+```sh
+gitea admin user create --username myname --password asecurepassword --email me@example.com
+```
+
+#### admin user change-password
+
+Supply `--username value` (`-u value`) and `--password value` (`-p value`).
+Use `--must-change-password=false` to skip the required password change at next sign-in.
+
+```sh
+gitea admin user change-password --username myname --password asecurepassword
+```
+
+#### admin user must-change-password
+
+Require a password change for `[username...]` or `--all` (`-A`).
+
+- Repeat `--exclude username` (`-e username`) to exclude users.
+- Use `--unset` to lift the requirement.
+
+#### admin user generate-access-token
+
+| Option | Value or effect |
+| --- | --- |
+| `--username value`, `-u value` | Username (required) |
+| `--token-name value`, `-t value` | Token name (default `gitea-admin`) |
+| `--scopes value` | Comma-separated [scopes](../development/oauth2-provider.md#scopes), e.g. `all` (default), `public-only,read:issue` or `write:repository,write:user` |
+| `--raw` | Print only the token |
+
+- `gitea admin user generate-access-token --username myname --token-name mytoken`
+- `gitea admin user generate-access-token --help`
+
+#### admin user disable-2fa
+
+Disable two-factor authentication by `--username value` (`-u value`) or `--id value`.
+
+```sh
+gitea admin user disable-2fa --username myname
+```
+
+#### admin user change-type
+
+Convert a local non-admin account with `--username value` (`-u value`) and `--user-type value` (`User` or `Bot`).
+
+```sh
+gitea admin user change-type --username myname --user-type Bot
+```
+
+#### admin repo-sync-releases
+
+Sync releases with tags in all repositories.
+
+#### admin sendmail
+
+Queue mail for active users with email addresses. Gitea must be running with mail enabled.
+
+| Option | Value or effect |
+| --- | --- |
+| `--title value` | Subject (required) |
+| `--content value` | Message body |
+| `--force`, `-f` | Skip confirmation |
+
+#### admin regenerate
+
+- `gitea admin regenerate hooks` regenerates Git hooks for all repositories.
+- `gitea admin regenerate keys` regenerates `authorized_keys`.
+
+#### admin auth list
+
+`gitea admin auth list` lists external authentication sources.
+
+| Option | Table format |
+| --- | --- |
+| `--min-width value` | Minimum cell width including padding (default `0`) |
+| `--tab-width value` | Tab width (default `8`) |
+| `--padding value` | Cell padding (default `1`) |
+| `--pad-char value` | ASCII padding character (default tab) |
+| `--vertical-bars` | Separate columns with vertical bars |
+
+#### admin auth delete
+
+Delete a source by `--id`.
+
+```sh
+gitea admin auth delete --id 1
+```
+
+#### admin auth add-oauth and update-oauth
+
+`update-oauth` requires the [OAuth2 source](authentication.md#oauth2-and-openid-connect) ID (`--id`).
+
+| Option | Value or effect |
+| --- | --- |
+| `--name` | Source name |
+| `--provider` | OAuth2 provider |
+| `--key` | Client ID |
+| `--secret` | Client secret |
+| `--secret-file` | Client secret file or `-` for stdin |
+| `--auto-discover-url` | Discovery URL (required when adding OpenID Connect or AWS Cognito) |
+| `--use-custom-urls=true` | Enable custom URLs and tenant ID |
+| `--custom-tenant-id` | Azure AD v2 tenant ID |
+| `--custom-auth-url` | Authorization URL for GitLab, GitHub, Gitea or Nextcloud, or Mastodon's base URL |
+| `--custom-token-url` | Token URL for GitLab, GitHub, Gitea or Nextcloud |
+| `--custom-profile-url` | Profile URL for GitLab, GitHub, Gitea or Nextcloud |
+| `--custom-email-url` | Email URL for GitHub |
+| `--icon-url` | Sign-in button icon URL |
+| `--skip-local-2fa` | Skip Gitea two-factor authentication |
+| `--scopes` | Requested scopes |
+| `--ssh-public-key-claim-name` | SSH public key claim |
+| `--full-name-claim-name` | Full name claim |
+| `--required-claim-name` | Claim required for sign-in |
+| `--required-claim-value` | Required claim value |
+| `--group-claim-name` | Group name claim |
+| `--admin-group` | Admin group |
+| `--restricted-group` | Restricted group |
+| `--group-team-map` | JSON mapping of groups to organization teams |
+| `--group-team-map-removal` | Remove users from teams when they leave mapped groups |
+
+- `gitea admin auth add-oauth --name external-github --provider github --key OBTAIN_FROM_SOURCE --secret OBTAIN_FROM_SOURCE`
+- `gitea admin auth update-oauth --id 1 --name external-github-updated`
+
+#### admin auth add-smtp and update-smtp
+
+`add-smtp` requires `--name`, `--host` and `--port`. `update-smtp` requires `--id`.
+
+| Option | Value or effect |
+| --- | --- |
+| `--name` | Source name |
+| `--auth-type` | `PLAIN` (default), `LOGIN` or `CRAM-MD5` |
+| `--host` | SMTP host |
+| `--port` | SMTP port |
+| `--force-smtps` | Force SMTPS (automatic on `465`) |
+| `--skip-verify` | Skip TLS certificate verification |
+| `--helo-hostname` | EHLO or HELO hostname (default system hostname) |
+| `--disable-helo` | Use `localhost` for EHLO or HELO |
+| `--allowed-domains` | Comma-separated domains (empty allows all) |
+| `--skip-local-2fa` | Skip Gitea two-factor authentication |
+| `--active` | Enable the source (default on creation) |
+
+Use `--option` or `--option=true` to enable a flag and `--option=false` to disable it.
+
+- `gitea admin auth add-smtp --name smtp --host smtp.mydomain.org --port 587 --skip-verify --active`
+- `gitea admin auth update-smtp --id 1 --host smtp.mydomain.org --port 587 --skip-verify=false`
+- `gitea admin auth update-smtp --id 1 --active=false`
+
+#### admin auth add-ldap and update-ldap
+
+Use `add-ldap` and `update-ldap` for [BindDN](authentication.md#ldap-via-binddn).
+Use `add-ldap-simple` and `update-ldap-simple` for [simple auth](authentication.md#ldap-using-simple-auth).
+
+| Option | Both LDAP modes |
+| --- | --- |
+| `--id value` | Source ID (required for updates) |
+| `--name value` | Source name (required on creation) |
+| `--not-active` | Deactivate the source |
+| `--active` | Activate the source |
+| `--security-protocol value` | `unencrypted`, `LDAPS` or `StartTLS` (required on creation) |
+| `--skip-tls-verify` | Skip TLS certificate verification |
+| `--allow-deactivate-all` | Allow an empty search to deactivate all synced users from this source (BindDN with `UPDATE_EXISTING=true` only) |
+| `--skip-local-2fa` | Skip Gitea two-factor authentication |
+| `--host value` | Comma-separated hosts or `ldap://`, `ldaps://` or `ldap+starttls://` URLs (required on creation) |
+| `--port value` | Port for plain hostnames (required on creation) |
+| `--user-search-base value` | User base DN (required for `add-ldap`) |
+| `--user-filter value` | User lookup filter (required on creation) |
+| `--admin-filter value` | Grant admin rights to matching users |
+| `--restricted-filter value` | Restrict matching users |
+| `--username-attribute value` | Username attribute |
+| `--firstname-attribute value` | First name attribute |
+| `--surname-attribute value` | Surname attribute |
+| `--email-attribute value` | Email attribute (required on creation) |
+| `--public-ssh-key-attribute value` | SSH public key attribute |
+| `--ssh-keys-are-verified` | Mark newly imported SSH keys as verified |
+| `--avatar-attribute value` | Avatar attribute |
+
+| Option | BindDN only |
+| --- | --- |
+| `--bind-dn value` | DN for user searches |
+| `--bind-password value` | Bind DN password |
+| `--attributes-in-bind` | Read user attributes as the bind account |
+| `--synchronize-users` | Enable user synchronization |
+| `--disable-synchronize-users` | Disable user synchronization |
+| `--page-size value` | Search page size |
+| `--enable-groups` | Enable LDAP groups |
+| `--group-search-base-dn value` | Base DN for groups |
+| `--group-member-attribute value` | Group attribute listing members |
+| `--group-user-attribute value` | User attribute listed in groups |
+| `--group-filter value` | Require membership in a matching group |
+| `--group-team-map value` | Map LDAP groups to organization teams |
+| `--group-team-map-removal` | Remove users from teams when they leave mapped groups |
+
+- `gitea admin auth add-ldap --name ldap --security-protocol unencrypted --host mydomain.org --port 389 --user-search-base "ou=Users,dc=mydomain,dc=org" --user-filter "(&(objectClass=posixAccount)(|(uid=%[1]s)(mail=%[1]s)))" --email-attribute mail`
+- `gitea admin auth update-ldap --id 1 --name "my ldap auth source"`
+- `gitea admin auth update-ldap --id 1 --username-attribute uid --firstname-attribute givenName --surname-attribute sn`
+
+#### admin auth add-ldap-simple and update-ldap-simple
+
+Use the [shared LDAP options](#admin-auth-add-ldap-and-update-ldap) and `--user-dn value` for the user's DN (required on creation).
+
+- `gitea admin auth add-ldap-simple --name ldap --security-protocol unencrypted --host mydomain.org --port 389 --user-dn "cn=%s,ou=Users,dc=mydomain,dc=org" --user-filter "(&(objectClass=posixAccount)(cn=%s))" --email-attribute mail`
+- `gitea admin auth update-ldap-simple --id 1 --name "my ldap auth source"`
+- `gitea admin auth update-ldap-simple --id 1 --username-attribute uid --firstname-attribute givenName --surname-attribute sn`
 
 ### cert
 
-Generates a self-signed SSL certificate. Outputs to `cert.pem` and `key.pem` in the current
-directory and will overwrite any existing files.
+Generate a self-signed TLS certificate. **Gitea overwrites the certificate and key files.**
 
-- Options:
-  - `--host value`: Comma separated hostnames and ips which this certificate is valid for.
-    Wildcards are supported. Required.
-  - `--ecdsa-curve value`: ECDSA curve to use to generate a key. Optional. Valid options
-    are P224, P256, P384, P521.
-  - `--rsa-bits value`: Size of RSA key to generate. Optional. Ignored if --ecdsa-curve is
-    set. (default: 3072).
-  - `--start-date value`: Creation date. Optional. (format: `Jan 1 15:04:05 2011`).
-  - `--duration value`: Duration which the certificate is valid for. Optional. (default: 8760h0m0s)
-  - `--ca`: If provided, this cert generates it's own certificate authority. Optional.
-- Examples:
-  - `gitea cert --host git.example.com,example.com,www.example.com --ca`
+| Option | Value or effect |
+| --- | --- |
+| `--host value` | Comma-separated hostnames, wildcards or IP addresses (required) |
+| `--ecdsa-curve value` | `P224`, `P256`, `P384` or `P521` |
+| `--rsa-bits value` | RSA key size (default `3072`, ignored with `--ecdsa-curve`) |
+| `--start-date value` | Start of validity, e.g. `Jan 1 15:04:05 2011` |
+| `--duration value` | Validity period (default `8760h0m0s`) |
+| `--ca` | Make the certificate its own CA |
+| `--out path` | Certificate file (default `./cert.pem`) |
+| `--keyout path` | Private key file (default `./key.pem`) |
+
+```sh
+gitea cert --host git.example.com,example.com,www.example.com --ca
+```
 
 ### dump
 
-Dumps all files and databases into a zip file. Outputs into a file like `gitea-dump-1482906742.zip`
-in the current directory.
+Archive Gitea files and the database. The default output is `gitea-dump-[timestamp].zip` in the current directory.
 
-- Options:
-  - `--file name`, `-f name`: Name of the dump file with will be created. Optional. (default: gitea-dump-[timestamp].zip).
-  - `--tempdir path`, `-t path`: Path to the temporary directory used. Optional. (default: /tmp).
-  - `--skip-repository`, `-R`: Skip the repository dumping. Optional.
-  - `--skip-custom-dir`: Skip dumping of the custom dir. Optional.
-  - `--skip-lfs-data`: Skip dumping of LFS data. Optional.
-  - `--skip-attachment-data`: Skip dumping of attachment data. Optional.
-  - `--skip-package-data`: Skip dumping of package data. Optional.
-  - `--skip-log`: Skip dumping of log data. Optional.
-  - `--skip-index`: Skip dumping of Bleve indexer data. Optional. Applies only for bleve.
-  - `--database`, `-d`: Specify the database SQL syntax. Optional (supported arguments: sqlite3, mysql, mssql, postgres).
-  - `--verbose`, `-V`: If provided, shows additional details. Optional.
-  - `--type`: Set the dump output format. Optional. (formats: zip, tar, tar.sz, tar.gz, tar.xz, tar.bz2, tar.br, tar.lz4, tar.zst default: zip).
-- Examples:
-  - `gitea dump`
-  - `gitea dump --verbose`
+| Option | Value or effect |
+| --- | --- |
+| `--file name`, `-f name` | Output filename or `-` for stdout |
+| `--tempdir path`, `-t path` | Temporary directory (system default) |
+| `--skip-repository`, `-R` | Omit repositories |
+| `--skip-custom-dir` | Omit the custom directory |
+| `--skip-lfs-data` | Omit LFS data |
+| `--skip-attachment-data` | Omit attachments |
+| `--skip-package-data` | Omit packages |
+| `--skip-log`, `-L` | Omit logs |
+| `--skip-index` | Omit Bleve indexes |
+| `--skip-db` | Omit the database |
+| `--database`, `-d` | SQL dialect (`sqlite3`, `mysql`, `mssql` or `postgres`) |
+| `--verbose`, `-V` | Show details |
+| `--quiet`, `-q` | Show only warnings and errors |
+| `--type` | Archive format (`zip`, `tar`, `tar.sz`, `tar.gz`, `tar.xz`, `tar.bz2`, `tar.br`, `tar.lz4` or `tar.zst`) |
+
+`--type` defaults to the `--file` extension if supported, otherwise `zip`.
+
+- `gitea dump`
+- `gitea dump --verbose`
 
 ### generate
 
-Generates random values and tokens for usage in configuration file. Useful for generating values
-for automatic deployments.
+| Command | Output |
+| --- | --- |
+| `gitea generate secret INTERNAL_TOKEN` | Internal API token |
+| `gitea generate secret JWT_SECRET` | JWT secret for LFS or OAuth2 (alias `LFS_JWT_SECRET`) |
+| `gitea generate secret SECRET_KEY` | Global secret key |
 
-- Commands:
-  - `secret`:
-    - Options:
-      - `INTERNAL_TOKEN`: Token used for an internal API call authentication.
-      - `JWT_SECRET`: LFS & OAUTH2 JWT authentication secret (LFS_JWT_SECRET is aliased to this option for backwards compatibility).
-      - `SECRET_KEY`: Global secret key.
-    - Examples:
-      - `gitea generate secret INTERNAL_TOKEN`
-      - `gitea generate secret JWT_SECRET`
-      - `gitea generate secret SECRET_KEY`
+`gitea generate ssh key` creates an SSH key pair.
+
+| Option | Value |
+| --- | --- |
+| `--file path`, `-f path` | Private key path (required) |
+| `--type value`, `-t value` | Key type, e.g. `ed25519` (default), `ecdsa` or `rsa` |
+| `--bits value`, `-b value` | RSA or ECDSA key size in bits |
+
+```sh
+gitea generate ssh key --file /path/to/key
+```
+
+`gitea generate ssh host-keys` creates missing keys for the built-in SSH server. Specify `--dir path` (`-d path`).
 
 ### keys
 
-Provides an SSHD AuthorizedKeysCommand. Needs to be configured in the sshd config file:
+Use `gitea keys` as OpenSSH's `AuthorizedKeysCommand`.
 
-```ini
-# The value of -e and the AuthorizedKeysCommandUser should match the
-# username running Gitea
-AuthorizedKeysCommandUser git
-AuthorizedKeysCommand /path/to/gitea keys -e git -u %u -t %t -k %k
-```
+1. In `sshd_config`, set `AuthorizedKeysCommandUser` and `-e` to the account running Gitea.
 
-The command will return the appropriate authorized_keys line for the
-provided key. You should also set the value
-`SSH_CREATE_AUTHORIZED_KEYS_FILE=false` in the `[server]` section of
-`app.ini`.
+   ```ini
+   AuthorizedKeysCommandUser git
+   AuthorizedKeysCommand /path/to/gitea keys -e git -u %u -t %t -k %k
+   ```
 
-> **note**: opensshd requires the Gitea program to be owned by root and not
-writable by group or others. The program must be specified by an absolute
-path.
-Gitea must be running for this command to succeed.
+1. Set `SSH_CREATE_AUTHORIZED_KEYS_FILE=false` under `[server]` in `app.ini`.
+
+> **note**: Gitea must be running. Use an absolute path to the root-owned executable. Only root may write to it.
 
 ### migrate
 
-Migrates the database. This command can be used to run other commands before starting the server for the first time.
-This command is idempotent.
+Initialize the database before running `gitea admin user create` on a new installation.
+
+1. Configure the database and set `INSTALL_LOCK = true` under `[security]`.
+1. Run `gitea migrate`.
 
 ### doctor check
 
-Diagnose and potentially fix problems with the current Gitea instance.
-Several checks are run by default, but additional ones can be run:
+`gitea doctor check` runs the default checks.
 
-- `gitea doctor check --list` - will list all the available checks
-- `gitea doctor check --all` - will run all available checks
-- `gitea doctor check --default` - will run the default checks
-- `gitea doctor check --run [check(s),]...` - will run the named checks
+| Command | Effect |
+| --- | --- |
+| `gitea doctor check --list` | List available checks |
+| `gitea doctor check --all` | Run all checks |
+| `gitea doctor check --default` | Run the default checks |
+| `gitea doctor check --run [check(s),]...` | Run named checks. Add `--default` to include defaults |
 
-Some problems can be automatically fixed by passing the `--fix` option.
-Extra logging can be set with `--log-file=...`.
+- Use `--fix` for automatic repairs.
+- Write logs with `--log-file=...` or `--log-file=-` for stdout.
+- Use `--color` or `-H` for colored output.
 
-#### doctor recreate-table
+### doctor recreate-table
 
-Sometimes when there are migrations the old columns and default values may be left
-unchanged in the database schema. This may lead to warning such as:
+**Back up the database first.** Rebuild tables to fix stale columns or defaults after migration.
 
-```log
-2020/08/02 11:32:29 ...rm/session_schema.go:360:Sync() [W] Table user Column keep_activity_private db default is , struct default is 0
-```
+| Command | Tables to rebuild |
+| --- | --- |
+| `gitea doctor recreate-table user` | `user` |
+| `gitea doctor recreate-table table1 table2 ...` | Named tables |
+| `gitea doctor recreate-table` | All tables |
 
-You can cause Gitea to recreate these tables and copy the old data into the new table
-with the defaults set appropriately by using:
-
-```bash
-gitea doctor recreate-table user
-```
-
-You can ask Gitea to recreate multiple tables using:
-
-```bash
-gitea doctor recreate-table table1 table2 ...
-```
-
-And if you would like Gitea to recreate all tables simply call:
-
-```bash
-gitea doctor recreate-table
-```
-
-It is highly recommended to back-up your database before running these commands.
+Use `--debug` to print SQL statements.
 
 ### doctor convert
 
-Converts a MySQL database from utf8 to utf8mb4 or a MSSQL database from varchar to nvarchar.
+Convert MySQL from `utf8` to `utf8mb4` or MSSQL from `varchar` to `nvarchar`.
 
 ### manager
 
-Manage running server operations:
+Manage a running server. Add `--debug` for debug logs.
 
-- Commands:
-  - `shutdown`: Gracefully shutdown the running process
-  - `restart`: Gracefully restart the running process - (not implemented for windows servers)
-  - `flush-queues`: Flush queues in the running process
-    - Options:
-      - `--timeout value`: Timeout for the flushing process (default: 1m0s)
-      - `--non-blocking`: Set to true to not wait for flush to complete before returning
-  - `logging`: Adjust logging commands
-    - Commands:
-      - `pause`: Pause logging
-        - Notes:
-          - The logging level will be raised to INFO temporarily if it is below this level.
-          - Gitea will buffer logs up to a certain point and will drop them after that point.
-      - `resume`: Resume logging
-      - `release-and-reopen`: Cause Gitea to release and re-open files and connections used for logging (Equivalent to sending SIGUSR1 to Gitea.)
-      - `remove name`: Remove the named logger
-        - Options:
-          - `--group group`, `-g group`: Set the group to remove the sublogger from. (defaults to `default`)
-      - `add`: Add a logger
-        - Commands:
-          - `console`: Add a console logger
-            - Options:
-              - `--group value`, `-g value`: Group to add logger to - will default to "default"
-              - `--name value`, `-n value`: Name of the new logger - will default to mode
-              - `--level value`, `-l value`: Logging level for the new logger
-              - `--stacktrace-level value`, `-L value`: Stacktrace logging level
-              - `--flags value`, `-F value`: Flags for the logger
-              - `--expression value`, `-e value`: Matching expression for the logger
-              - `--prefix value`, `-p value`: Prefix for the logger
-              - `--color`: Use color in the logs
-              - `--stderr`: Output console logs to stderr - only relevant for console
-          - `file`: Add a file logger
-            - Options:
-              - `--group value`, `-g value`: Group to add logger to - will default to "default"
-              - `--name value`, `-n value`: Name of the new logger - will default to mode
-              - `--level value`, `-l value`: Logging level for the new logger
-              - `--stacktrace-level value`, `-L value`: Stacktrace logging level
-              - `--flags value`, `-F value`: Flags for the logger
-              - `--expression value`, `-e value`: Matching expression for the logger
-              - `--prefix value`, `-p value`: Prefix for the logger
-              - `--color`: Use color in the logs
-              - `--filename value`, `-f value`: Filename for the logger -
-              - `--rotate`, `-r`: Rotate logs
-              - `--max-size value`, `-s value`: Maximum size in bytes before rotation
-              - `--daily`, `-d`: Rotate logs daily
-              - `--max-days value`, `-D value`: Maximum number of daily logs to keep
-              - `--compress`, `-z`: Compress rotated logs
-              - `--compression-level value`, `-Z value`: Compression level to use
-          - `conn`: Add a network connection logger
-            - Options:
-              - `--group value`, `-g value`: Group to add logger to - will default to "default"
-              - `--name value`, `-n value`: Name of the new logger - will default to mode
-              - `--level value`, `-l value`: Logging level for the new logger
-              - `--stacktrace-level value`, `-L value`: Stacktrace logging level
-              - `--flags value`, `-F value`: Flags for the logger
-              - `--expression value`, `-e value`: Matching expression for the logger
-              - `--prefix value`, `-p value`: Prefix for the logger
-              - `--color`: Use color in the logs
-              - `--reconnect-on-message`, `-R`: Reconnect to host for every message
-              - `--reconnect`, `-r`: Reconnect to host when connection is dropped
-              - `--protocol value`, `-P value`: Set protocol to use: tcp, unix, or udp (defaults to tcp)
-              - `--address value`, `-a value`: Host address and port to connect to (defaults to :7020)
-          - `smtp`: Add an SMTP logger
-            - Options:
-              - `--group value`, `-g value`: Group to add logger to - will default to "default"
-              - `--name value`, `-n value`: Name of the new logger - will default to mode
-              - `--level value`, `-l value`: Logging level for the new logger
-              - `--stacktrace-level value`, `-L value`: Stacktrace logging level
-              - `--flags value`, `-F value`: Flags for the logger
-              - `--expression value`, `-e value`: Matching expression for the logger
-              - `--prefix value`, `-p value`: Prefix for the logger
-              - `--color`: Use color in the logs
-              - `--username value`, `-u value`: Mail server username
-              - `--password value`, `-P value`: Mail server password
-              - `--host value`, `-H value`: Mail server host (defaults to: 127.0.0.1:25)
-              - `--send-to value`, `-s value`: Email address(es) to send to
-              - `--subject value`, `-S value`: Subject header of sent emails
-  - `processes`: Display Gitea processes and goroutine information
-    - Options:
-      - `--flat`: Show processes as flat table rather than as tree
-      - `--no-system`: Do not show system processes
-      - `--stacktraces`: Show stacktraces for goroutines associated with processes
-      - `--json`: Output as json
-      - `--cancel PID`: Send cancel to process with PID. (Only for non-system processes.)
+| Subcommand | Effect |
+| --- | --- |
+| `shutdown` | Shut down gracefully |
+| `restart` | Restart gracefully (unavailable on Windows) |
+| `reload-templates` | Reload templates |
+| `flush-queues` | Flush queues |
+| `logging pause` | Buffer logs and send overflow to stderr |
+| `logging resume` | Resume logging |
+| `logging release-and-reopen` | Reopen log files |
+| `logging log-sql` | Log SQL statements. Use `--off` to stop |
+| `processes` | Show processes and goroutines |
+
+`flush-queues` accepts `--timeout value` (default `1m0s`). Use `--non-blocking` to return immediately.
+
+| `processes` option | Effect |
+| --- | --- |
+| `--flat` | Show a flat table |
+| `--no-system` | Hide system processes |
+| `--stacktraces` | Show goroutine stack traces |
+| `--json` | Print JSON |
+| `--cancel PID` | Cancel a non-system process |
+
+### embedded
+
+[List, view or extract embedded resources](cmd-embedded.md).
+
+### migrate-storage
+
+Copy files from the configured storage. The originals and `app.ini` stay unchanged.
+
+| Option | Value |
+| --- | --- |
+| `--type value`, `-t value` | `attachments`, `lfs`, `avatars`, `repo-avatars`, `packages`, `actions-log` or `actions-artifacts` (required) |
+| `--storage value`, `-s value` | `local` (default), `s3` or `azureblob` |
+| `--path path`, `-p path` | Destination directory (required for `local`) |
+
+- `s3` accepts `--s3-endpoint`, `--s3-access-key-id`, `--s3-secret-access-key`, `--s3-bucket`, `--s3-location`, `--s3-base-path`, `--s3-use-ssl`, `--s3-insecure-skip-verify`, `--s3-checksum-algorithm` and `--s3-bucket-lookup-type`.
+- `azureblob` accepts `--azureblob-endpoint`, `--azureblob-account-name`, `--azureblob-account-key`, `--azureblob-container` and `--azureblob-base-path`.
+
+`--storage minio` and `--minio-*` aliases for `--s3-*` are deprecated.
+
+```sh
+gitea migrate-storage --type avatars --storage local --path /mnt/gitea/avatars
+```
+
+### config edit-ini
+
+Edit `app.ini` with `--config` and either `--in-place` or `--out`.
+
+| Option | Effect |
+| --- | --- |
+| `--apply-env` | Apply `GITEA__section_name__KEY_NAME` environment variables |
+| `--config-keep-keys path` | Keep only keys listed in this INI file |
+| `--in-place` | Update the input file |
+| `--out path` | Write to this file |
+
+```sh
+gitea config edit-ini --config app.ini --apply-env --in-place
+```
+
+### docs
+
+Print Markdown docs for visible commands to stdout.
+
+- Use `--man` for man pages.
+- Use `--output path` (`-o path`) to write a file, overwriting any existing file.
+
+### completion
+
+Print a shell completion script for `bash`, `zsh`, `fish` or `pwsh`.
+
+```bash
+gitea completion bash
+```
 
 ### dump-repo
 
-Dump-repo dumps repository data from Git/GitHub/Gitea/GitLab:
+Export a repository to a new or empty directory.
+Specify `--git_service` unless `--clone_addr` starts with `https://github.com/`, `https://gitlab.com/`, `https://gitea.com/` or `https://codeberg.org/`.
 
-- Options:
-  - `--git_service service` : Git service, it could be `git`, `github`, `gitea`, `gitlab`, If clone_addr could be recognized, this could be ignored.
-  - `--repo_dir dir`, `-r dir`: Repository dir path to store the data
-  - `--clone_addr addr`: The URL will be clone, currently could be a git/github/gitea/gitlab http/https URL. i.e. https://github.com/lunny/tango.git
-  - `--auth_username lunny`: The username to visit the clone_addr
-  - `--auth_password <password>`: The password to visit the clone_addr
-  - `--auth_token <token>`: The personal token to visit the clone_addr
-  - `--owner_name lunny`: The data will be stored on a directory with owner name if not empty
-  - `--repo_name tango`: The data will be stored on a directory with repository name if not empty
-  - `--units <units>`: Which items will be migrated, one or more units should be separated as comma. wiki, issues, labels, releases, release_assets, milestones, pull_requests, comments are allowed. Empty means all units.
+| Option | Value |
+| --- | --- |
+| `--git_service service` | `git`, `github`, `gitea`, `forgejo`, `gitlab`, `gogs`, `onedev`, `gitbucket`, `codebase`, `codecommit`, `bitbucket` or `bitbucketserver` |
+| `--repo_dir dir`, `-r dir` | Output directory (default `./data`) |
+| `--clone_addr addr` | HTTP or HTTPS clone URL, e.g. `https://github.com/lunny/tango.git` |
+| `--auth_username lunny` | Source username |
+| `--auth_password <password>` | Source password |
+| `--auth_token <token>` | Personal access token |
+| `--owner_name lunny` | Optional owner subdirectory |
+| `--repo_name tango` | Optional repository subdirectory |
+| `--units <units>` | Comma-separated units to export (default all) |
+
+`dump-repo` and `restore-repo` accept `wiki`, `issues`, `labels`, `releases`, `release_assets`, `milestones`, `pull_requests` and `comments`.
 
 ### restore-repo
 
-Restore-repo restore repository data from disk dir:
+Restore a repository on a running Gitea server.
 
-- Options:
-  - `--repo_dir dir`, `-r dir`: Repository dir path to restore from
-  - `--owner_name lunny`: Restore destination owner name
-  - `--repo_name tango`: Restore destination repository name
-  - `--units <units>`: Which items will be restored, one or more units should be separated as comma. wiki, issues, labels, releases, release_assets, milestones, pull_requests, comments are allowed. Empty means all units.
+| Option | Value or effect |
+| --- | --- |
+| `--repo_dir dir`, `-r dir` | Server directory containing `repo.yml` (default `./data`) |
+| `--owner_name lunny` | Existing destination owner (required) |
+| `--repo_name tango` | Destination repository name (required) |
+| `--units <units>` | Comma-separated [units](#dump-repo) to restore (default all) |
+| `--validation` | Validate `milestone.yml` and `issue.yml` against their schemas |
 
 ### actions generate-runner-token
 
-Generate a new token for a runner to use to register with the server
+Print the active runner registration token, creating one if needed.
+Gitea must be running. `grt` is an alias for `generate-runner-token`.
 
-- Options:
-  - `--scope {owner}[/{repo}]`, `-s {owner}[/{repo}]`: To limit the scope of the runner, no scope means the runner can be used for all repos, but you can also limit it to a specific repo or owner
+Limit registration with `--scope {owner}[/{repo}]` (`-s {owner}[/{repo}]`).
 
-To register a global runner:
-
-```bash
-gitea actions generate-runner-token
-```
-
-To register a runner for a specific organization, in this case `org`:
-
-```bash
-gitea actions generate-runner-token -s org
-```
-
-To register a runner for a specific repo, in this case `username/test-repo`:
-
-```bash
-gitea actions generate-runner-token -s username/test-repo
-```
+| Scope | Command |
+| --- | --- |
+| All repositories | `gitea actions generate-runner-token` |
+| Organization | `gitea actions generate-runner-token -s org` |
+| Repository | `gitea actions generate-runner-token -s username/test-repo` |

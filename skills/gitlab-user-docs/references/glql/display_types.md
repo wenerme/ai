@@ -602,6 +602,7 @@ metrics: shownCount, acceptedCount
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/628031) in GitLab 19.4.
 - The `maxColumns` and `maxRows` display options [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/628031) in GitLab 19.5.
+- Legend [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649705) in GitLab 19.8.
 
 A heat map visualizes aggregated data from [analytics mode](_index.md#analytics-mode) as a grid of
 shaded cells, one cell per pair of dimension values. Use a heat map to compare a single metric across
@@ -618,6 +619,9 @@ Each cell shows its value, shaded from light to dark as the value rises. Shading
 derived from the values in the result, so a darker cell always means a larger value. Cells with no
 value at all are shaded a neutral gray rather than the lightest color, so that a small value is not
 mistaken for an absent one. Hover a cell for its row, column, and exact value.
+
+A legend under the grid shows the shades from  to . Screen readers announce
+the range of values each shade covers.
 
 To describe the panel above the grid, set `description` under `displayConfig`.
 

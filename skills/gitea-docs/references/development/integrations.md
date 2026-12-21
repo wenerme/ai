@@ -6,31 +6,18 @@ aliases:
 
 # Integrations
 
-Gitea has a wonderful community of third-party integrations, as well as first-class support in various other
-projects.
+See [Awesome Gitea](https://gitea.com/gitea/awesome-gitea) for [CI/CD tools](https://gitea.com/gitea/awesome-gitea#user-content-devops), [SDKs](https://gitea.com/gitea/awesome-gitea#user-content-sdk) and [themes](https://gitea.com/gitea/awesome-gitea#user-content-themes).
 
-We are curating a list over at [awesome-gitea](https://gitea.com/gitea/awesome-gitea) to track these!
+## Pre-fill a new file
 
-If you are looking for [CI/CD](https://gitea.com/gitea/awesome-gitea#user-content-devops),
-an [SDK](https://gitea.com/gitea/awesome-gitea#user-content-sdk),
-or even some extra [themes](https://gitea.com/gitea/awesome-gitea#user-content-themes),
-you can find them listed in the [awesome-gitea](https://gitea.com/gitea/awesome-gitea) repository!
+1. Pass the URL-encoded file contents in `value`.
 
-## Pre-Fill New File name and contents
+   ```txt
+   GET /{{org}}/{{repo}}/_new/{{branch}}/{{directory}}/?value={{content}}
+   ```
 
-If you'd like to open a new file with a given name and contents,
-you can do so with query parameters:
+   ```txt
+   GET https://git.example.com/johndoe/bliss/_new/main/articles/?value=Hello%2C%20World!
+   ```
 
-```txt
-GET /{{org}}/{{repo}}/_new/{{filepath}}
-    ?filename={{filename}}
-    &value={{content}}
-```
-
-For example:
-
-```txt
-GET https://git.example.com/johndoe/bliss/_new/articles/
-    ?filename=hello-world.md
-    &value=Hello%2C%20World!
-```
+2. Enter `{{filename}}` in the editor.

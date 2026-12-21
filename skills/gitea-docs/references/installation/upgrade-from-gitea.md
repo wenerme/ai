@@ -4,86 +4,46 @@ aliases:
   - /en-us/upgrade-from-gitea
 ---
 
-# Upgrade from an old Gitea
+# Upgrade Gitea
 
-Follow below steps to ensure a smooth upgrade to a new Gitea version.
+## Before upgrading
 
-## Check the Changelog for breaking changes
-
-To make Gitea better, some breaking changes are unavoidable, especially for big milestone releases.
-Before upgrading, please read the [Changelog on Gitea blog](https://blog.gitea.com/)
-and check whether the breaking changes affect your Gitea instance.
-
-## Verify there are no deprecated configuration options
-
-New versions of Gitea often come with changed configuration syntax or options which are usually displayed for
-at least one release cycle inside at the top of the Site Administration panel. If these warnings are not
-resolved, Gitea may refuse to start in the following version.
+1. Check the [changelog](https://blog.gitea.com/) for breaking changes.
+2. Resolve **Site Administration** configuration warnings to prevent startup failures.
+3. Check custom templates against the new release.
 
 ## Backup for downgrade
 
-Gitea keeps compatibility for patch versions whose first two fields are the same (`a.b.x` -> `a.b.y`),
-these patch versions can be upgraded and downgraded with the same database structure.
-Otherwise (`a.b.?` -> `a.c.?`), a newer Gitea version will upgrade the old database
-to a new structure that may differ from the old version.
+Before every upgrade, stop Gitea and [back up](../administration/backup-and-restore.md) the database, configuration, `APP_DATA_PATH` and external storage.
 
-For example:
+Gitea migrates the database on first startup before serving requests.
+To downgrade after migration, restore the pre-upgrade backup.
 
 | From | To | Result |
 | --- | --- | --- |
-| 1.4.0 | 1.4.1 | ✅ |
-| 1.4.1 | 1.4.0 | ⚠️ Not recommended, take your own risk! Although it may work if the database structure doesn't change, it's highly recommended to use a backup to downgrade. |
-| 1.4.x | 1.5.y | ✅ Database gets upgraded. You can upgrade from 1.4.x to the latest 1.5.y directly. |
-| 1.5.y | 1.4.x | ❌ Database already got upgraded and can not be used for an old Gitea, use a backup to downgrade. |
-
-**Since you can not run an old Gitea with an upgraded database,
-a backup should always be made before a database upgrade.**
-
-If you use Gitea in production, it's always highly recommended to make a backup before upgrade,
-even if the upgrade is between patch versions.
-
-Backup steps:
-
-* Stop Gitea instance
-* Backup database
-* Backup Gitea config
-* Backup Gitea data files in `APP_DATA_PATH`
-* Backup Gitea external storage (eg: S3/MinIO or other storages if used)
-
-If you are using cloud services or filesystems with snapshot feature,
-a snapshot for the Gitea data volume and related object storage is more convenient.
-
-After all of steps have been prepared, download the new version, stop the application, perform a backup and
-then start the new application. On each startup, Gitea verifies that the database is up to date and will automatically
-perform any necessary migrations. Depending on the size of the database, this can take some additional time on the
-first launch during which the application will be unavailable.
+| 1.27.0 | 1.27.1 | ✅ Patch upgrade |
+| 1.27.1 | 1.27.0 | ⚠️ Avoid downgrading |
+| 28.0.x | 28.1.y | ✅ Upgrade with database migration |
+| 28.1.y | 28.0.x | ❌ Restore the pre-upgrade backup |
 
 ## Upgrade with Docker
 
-* `docker pull` the latest Gitea release.
-* Stop the running instance, backup data.
-* Use `docker` or `docker-compose` to start the newer Gitea Docker container.
+1. Pull the image with `docker pull`.
+2. Stop Gitea and [back it up](#backup-for-downgrade).
+3. Start the new container with `docker` or [`docker compose`](with-docker.md#upgrading).
 
 ## Upgrade from package
 
-* Stop the running instance, backup data.
-* Use your package manager to upgrade Gitea to the latest version.
-* Start the Gitea instance.
+[Stop Gitea and back it up](#backup-for-downgrade). Upgrade with your package manager and start Gitea.
 
 ## Upgrade from binary
 
-* Download the latest Gitea binary to a temporary directory.
-* Stop the running instance, backup data.
-* Replace the installed Gitea binary with the downloaded one.
-* Start the Gitea instance.
+1. Download the [new binary](from-binary.md) to a temporary directory.
+2. Stop Gitea and [back it up](#backup-for-downgrade).
+3. Replace the installed binary and start Gitea.
 
-A script automating these steps for a deployment on Linux can be found at [`contrib/upgrade.sh` in Gitea's source tree](https://github.com/go-gitea/gitea/blob/main/contrib/upgrade.sh).
+On Linux, automate the upgrade with [`contrib/upgrade.sh`](https://github.com/go-gitea/gitea/blob/main/contrib/upgrade.sh).
 
-## Take care about customized templates
+## Troubleshoot custom templates
 
-Gitea's template structure and variables may change between releases, if you are using customized templates,
-do pay attention if your templates are compatible with the Gitea you are using.
-
-If the customized templates don't match Gitea version, you may experience:
-`50x` server error, page components missing or malfunctioning, strange page layout, ...
-Remove or update the incompatible templates and Gitea web will work again.
+For `50x` errors, missing controls or broken layouts, update or remove incompatible templates.

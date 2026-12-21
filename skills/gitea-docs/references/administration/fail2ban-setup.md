@@ -6,111 +6,79 @@ aliases:
 
 # Fail2ban Setup
 
-**Remember that fail2ban is powerful and can cause lots of issues if you do it incorrectly, so make
-sure to test this before relying on it so you don't lock yourself out.**
+**Test your configuration to avoid locking yourself out.**
 
-Gitea returns an HTTP 200 for bad logins in the web logs, but if you have logging options on in
-`app.ini`, then you should be able to go off of `log/gitea.log`, which gives you something like this
-on a bad authentication from the web or CLI using SSH or HTTP respectively:
+## Log failed sign-ins
 
-```log
-2018/04/26 18:15:54 [I] Failed authentication attempt for user from xxx.xxx.xxx.xxx
-```
-
-```log
-2020/10/15 16:05:09 modules/ssh/ssh.go:143:publicKeyHandler() [W] Failed authentication attempt from xxx.xxx.xxx.xxx
-```
-
-(DEPRECATED: This may be a false positive as the user may still go on to correctly authenticate.)
-
-```log
-2020/10/15 16:05:09 modules/ssh/ssh.go:155:publicKeyHandler() [W] Failed authentication attempt from xxx.xxx.xxx.xxx
-```
-
-(DEPRECATED: This may be a false positive as the user may still go on to correctly authenticate.)
-
-```log
-2020/10/15 16:05:09 modules/ssh/ssh.go:198:publicKeyHandler() [W] Failed authentication attempt from xxx.xxx.xxx.xxx
-```
-
-(DEPRECATED: This may be a false positive as the user may still go on to correctly authenticate.)
-
-```log
-2020/10/15 16:05:09 modules/ssh/ssh.go:213:publicKeyHandler() [W] Failed authentication attempt from xxx.xxx.xxx.xxx
-```
-
-(DEPRECATED: This may be a false positive as the user may still go on to correctly authenticate.)
-
-```log
-2020/10/15 16:05:09 modules/ssh/ssh.go:227:publicKeyHandler() [W] Failed authentication attempt from xxx.xxx.xxx.xxx
-```
-
-(DEPRECATED: This may be a false positive as the user may still go on to correctly authenticate.)
-
-```log
-2020/10/15 16:05:09 modules/ssh/ssh.go:249:sshConnectionFailed() [W] Failed authentication attempt from xxx.xxx.xxx.xxx
-```
-
-(From 1.15 this new message will available and doesn't have any of the false positive results that above messages from publicKeyHandler do. This will only be logged if the user has completely failed authentication.)
-
-```log
-2020/10/15 16:08:44 ...s/context/context.go:204:HandleText() [E] invalid credentials from xxx.xxx.xxx.xxx
-```
-
-Add our filter in `/etc/fail2ban/filter.d/gitea.local`:
+Enable file logging in `app.ini`.
 
 ```ini
-# gitea.local
-[Definition]
-failregex =  .*(Failed authentication attempt|invalid credentials|Attempted access of unknown user).* from <HOST>
-ignoreregex =
+[log]
+MODE = file
 ```
 
-Add our jail in `/etc/fail2ban/jail.d/gitea.local`:
+Check `gitea.log` for web and built-in SSH failures.
 
-```ini
-[gitea]
-enabled = true
-filter = gitea
-logpath = /var/lib/gitea/log/gitea.log
-maxretry = 10
-findtime = 3600
-bantime = 900
-action = iptables-allports
+```log
+[W] Failed authentication attempt for user from xxx.xxx.xxx.xxx:0: user's password is invalid [uid: 1, name: user]
+[W] Failed authentication attempt from xxx.xxx.xxx.xxx:53122
 ```
 
-If you're using Docker, you'll also need to add an additional jail to handle the **FORWARD**
-chain in **iptables**. Configure it in `/etc/fail2ban/jail.d/gitea-docker.local`:
+> **note**: For OpenSSH, use Fail2ban's `sshd` jail. With the default Docker image, save OpenSSH logs to a separate file and set the jail's `logpath` to it.
 
-```ini
-[gitea-docker]
-enabled = true
-filter = gitea
-logpath = /var/lib/gitea/log/gitea.log
-maxretry = 10
-findtime = 3600
-bantime = 900
-action = iptables-allports[chain="FORWARD"]
-```
+## Behind a reverse proxy
 
-Then simply run `service fail2ban restart` to apply your changes. You can check to see if
-fail2ban has accepted your configuration using `service fail2ban status`.
+1. In Nginx, forward the client's IP address.
 
-Make sure and read up on fail2ban and configure it to your needs, this bans someone
-for **15 minutes** (from all ports) when they fail authentication 10 times in an hour.
+   ```
+   proxy_set_header X-Real-IP $remote_addr;
+   ```
 
-If you run Gitea behind a reverse proxy with Nginx (for example with Docker), you need to add
-this to your Nginx configuration so that IPs don't show up as 127.0.0.1:
+2. In [`app.ini`](./config-cheat-sheet.md#security-security), replace `172.17.0.0/16` with your proxy's IP address or network.
 
-```
-proxy_set_header X-Real-IP $remote_addr;
-```
+   ```ini
+   [security]
+   REVERSE_PROXY_LIMIT = 1
+   REVERSE_PROXY_TRUSTED_PROXIES = 127.0.0.0/8,::1/128,172.17.0.0/16
+   ```
 
-The security options in `app.ini` need to be adjusted to allow the interpretation of the headers
-as well as the list of IP addresses and networks that describe trusted proxy servers
-(See the [configuration cheat sheet](../administration/config-cheat-sheet.md#security-security) for more information).
+## Configure Fail2ban
 
-```
-REVERSE_PROXY_LIMIT = 1
-REVERSE_PROXY_TRUSTED_PROXIES = 127.0.0.1/8 ; 172.17.0.0/16 for the docker default network
-```
+1. Save this filter as `/etc/fail2ban/filter.d/gitea.local`. Keep the strict username match to avoid banning the wrong IP.
+
+   ```ini
+   [Definition]
+   failregex = ^[^\[]*\[[A-Z]\] Failed authentication attempt(?: for\s+\S+)?\s+from <HOST>(?!.*\sfrom\s)
+   ignoreregex =
+   ```
+
+2. Create `/etc/fail2ban/jail.d/gitea.local`. After 10 failures in an hour, this jail blocks all ports for 15 minutes.
+
+   ```ini
+   [gitea]
+   enabled = true
+   filter = gitea
+   logpath = /var/lib/gitea/log/gitea.log
+   maxretry = 10
+   findtime = 3600
+   bantime = 900
+   action = iptables-allports
+   ```
+
+   Set `logpath` to `gitea.log` under [`[log] ROOT_PATH`](./config-cheat-sheet.md#log-log). For the standard Docker image, use `gitea/log/gitea.log` under the host directory mounted at `/data`.
+   Set `maxretry` high enough for clients with multiple SSH keys. Each rejected key counts.
+
+3. For Docker, add a `FORWARD` jail in `/etc/fail2ban/jail.d/gitea-docker.local` with the same `logpath`.
+
+   ```ini
+   [gitea-docker]
+   enabled = true
+   filter = gitea
+   logpath = /var/lib/gitea/log/gitea.log
+   maxretry = 10
+   findtime = 3600
+   bantime = 900
+   action = iptables-allports[chain="FORWARD"]
+   ```
+
+4. Run `service fail2ban restart`, then check `fail2ban-client status gitea`.

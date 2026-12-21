@@ -6,43 +6,38 @@ aliases:
 
 # Environment variables
 
-This is an inventory of Gitea environment variables. They change Gitea behaviour.
-
-Initialize them before Gitea command to be effective, for example:
-
 ```sh
 GITEA_CUSTOM=/home/gitea/custom ./gitea web
 ```
 
-## From Go language
+## Gitea configuration
 
-As Gitea is written in Go, it uses some variables that influence the behaviour of Go's runtime, such as:
+| Variable | Purpose |
+| --- | --- |
+| `GITEA_WORK_DIR` | Absolute working directory. |
+| `GITEA_CUSTOM` | Absolute custom directory (default `{AppWorkPath}/custom`). |
+| `GITEA_RUN_MODE` | Override `RUN_MODE` in `app.ini`. |
+| `GITEA_RUNNER_REGISTRATION_TOKEN` | Instance runner registration token (at least 32 bytes). |
+| `GITEA_RUNNER_REGISTRATION_TOKEN_FILE` | File containing the registration token. |
 
-- `GOMEMLIMIT`
-- `GOGC`
-- `GOMAXPROCS`
-- `GODEBUG`
+Set only one token variable. With Actions enabled, changing the token at startup permanently revokes the old one.
 
-For documentation about each of the variables available, refer to the
-[official Go documentation on runtime environment variables](https://pkg.go.dev/runtime#hdr-Environment_Variables).
+Apply [`GITEA__<section>__<KEY>` settings](./config-cheat-sheet.md#configure-gitea-with-environment-variables) before startup.
 
-## Gitea files
+```sh
+gitea config edit-ini --config /path/to/app.ini --in-place --apply-env
+```
 
-- `GITEA_WORK_DIR`: Absolute path of working directory.
-- `GITEA_CUSTOM`: Gitea uses `WorkPath`/custom folder by default. Use this variable to change _custom_ directory.
+## Operating system variables
 
-## Operating system specifics
+| Variable | Purpose |
+| --- | --- |
+| `USER` | Default `RUN_USER` if the OS username is unavailable. |
+| `USERNAME` | Fallback if `USER` is empty. |
+| `HOME` | Home directory outside Windows. |
+| `USERPROFILE` | Windows home directory (default `HOMEDRIVE` + `HOMEPATH`). |
+| `HOMEDRIVE` | Windows home drive, e.g. `C:`. |
+| `HOMEPATH` | Home directory relative to `HOMEDRIVE`. |
+| `SKIP_MINWINSVC` | Set to `1` to skip Windows service mode. |
 
-- `USER`: System user that Gitea will run as. Used for some repository access strings.
-- `USERNAME`: if no `USER` found, Gitea will use `USERNAME`
-- `HOME`: User home directory path. The `USERPROFILE` environment variable is used in Windows.
-
-### Only on Windows
-
-- `USERPROFILE`: User home directory path. If empty, uses `HOMEDRIVE` + `HOMEPATH`
-- `HOMEDRIVE`: Main drive path used to access the home directory (C:)
-- `HOMEPATH`: Home relative path in the given home drive path
-
-## Miscellaneous
-
-- `SKIP_MINWINSVC`: If set to 1, do not run as a service on Windows.
+See [Go runtime variables](https://pkg.go.dev/runtime#hdr-Environment_Variables) for `GOMEMLIMIT`, `GOGC`, `GOMAXPROCS` and `GODEBUG`.

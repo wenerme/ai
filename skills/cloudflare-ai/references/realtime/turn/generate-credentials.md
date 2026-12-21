@@ -83,7 +83,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 
 </details>
 
-*Create a TURN keybash*
+*Create a TURN key (deprecated endpoint)bash*
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/calls/turn_keys" \

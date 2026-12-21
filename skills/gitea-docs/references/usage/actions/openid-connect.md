@@ -54,5 +54,5 @@ The other claims match GitHub's, like `repository`, `ref`, `sha`, `workflow_ref`
 Differences from GitHub Actions:
 
 - There is no `environment` claim.
-- Pull request runs use `refs/pull/<index>/head` and its commit, not the merge ref and merge commit.
+- Runs for conflicting or closed pull requests use `refs/pull/<index>/head` and its commit.
 - `run_number` counts runs per repository, not per workflow.

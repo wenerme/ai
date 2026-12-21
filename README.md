@@ -68,7 +68,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [duckdb-quack](./skills/duckdb-quack/SKILL.md) | Use when deploying, connecting to, securing, configuring, or troubleshooting DuckDB Quack remote protocol servers and... | [duckdb/duckdb-web/docs/current/quack](https://github.com/duckdb/duckdb-web/tree/main/docs/current/quack) |
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | Use when writing, debugging, optimizing, or checking DuckDB SQL syntax, statements, functions, data types, dialect, or... | [duckdb/duckdb-web/docs/current/sql](https://github.com/duckdb/duckdb-web/tree/main/docs/current/sql) |
 | [elevenlabs-docs](./skills/elevenlabs-docs/SKILL.md) | Use when integrating ElevenLabs audio APIs for text to speech, speech to text, streaming, voice selection,... | [elevenlabs.io](https://elevenlabs.io/docs/llms.txt) |
-| [evalscope-cli](./skills/evalscope-cli/SKILL.md) | LLM evaluation & inference performance testing via the evalscope CLI. Translates natural language requests into... | [modelscope/evalscope](https://github.com/modelscope/evalscope) |
+| [evalscope-cli](./skills/evalscope-cli/SKILL.md) | Use EvalScope to find benchmarks, evaluate models or agents, score saved traces, compare reports, diagnose failures,... | [modelscope/evalscope](https://github.com/modelscope/evalscope) |
 | [evalscope-docs](./skills/evalscope-docs/SKILL.md) | USE THIS SKILL WHEN working with EvalScope (ModelScope LLM evaluation framework): running evaluations, TaskConfig,... | [modelscope/evalscope](https://github.com/modelscope/evalscope) |
 | [exa-docs](./skills/exa-docs/SKILL.md) | Use when integrating the Exa web search API, Contents, Answer, Find Similar, or the separate Team Management API,... | [exa.ai](https://exa.ai/docs/llms.txt) |
 | [fal-docs](./skills/fal-docs/SKILL.md) | Use when working with fal hosted Model APIs, endpoint IDs, key authentication, synchronous inference, queue submission... | [fal.ai](https://fal.ai/docs/llms.txt) |
@@ -721,7 +721,7 @@ Use when integrating ElevenLabs audio APIs for text to speech, speech to text, s
 npx skills add wenerme/ai --skill evalscope-cli
 ```
 
-LLM evaluation & inference performance testing via the evalscope CLI. Translates natural language requests into evalscope commands for: (1) Model accuracy evaluation — runs registered benchmarks against local checkpoints or API endpoints (OpenAI-compatible, Anthropic, LiteLLM); (2) Performance stress testing — TTFT, TPOT, throughput, latency under configurable concurrency; (3) RAG evaluation — RAGAS quality metrics, MTEB embedding benchmarks, CLIP retrieval; (4) Benchmark discovery — list/filter/inspect benchmarks by tag. Trigger on: evaluate / benchmark / score a model, throughput / latency / QPS / stress test, find benchmarks, view results, 评测模型, 压测, 跑 benchmark, 性能测试, 查看评测结果, 有哪些评测集, RAG 评测, embedding 评测. Do NOT trigger for: model training / finetuning / deployment / serving requests.
+Use EvalScope to find benchmarks, evaluate models or agents, score saved traces, compare reports, diagnose failures, test inference performance, or measure RAG and retrieval quality. 适用于评测集查询、模型与 Agent 评测、 离线重评分、报告对比、结果诊断、推理压测和 RAG 评测。
 
 </details>
 <details>
@@ -1770,7 +1770,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 159 skills, 62921 files, 681 MiB total
+> 159 skills, 63058 files, 681 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1782,7 +1782,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
 | [anthropic-agent-sdk](./skills/anthropic-agent-sdk/SKILL.md) | 30 | 614 KiB |
 | [anthropic-api](./skills/anthropic-api/SKILL.md) | 927 | 57 MiB |
-| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 596 | 17 MiB |
+| [anthropic-docs](./skills/anthropic-docs/SKILL.md) | 612 | 17 MiB |
 | [anthropic-sdk-csharp](./skills/anthropic-sdk-csharp/SKILL.md) | 159 | 8.8 MiB |
 | [anthropic-sdk-go](./skills/anthropic-sdk-go/SKILL.md) | 159 | 11 MiB |
 | [anthropic-sdk-java](./skills/anthropic-sdk-java/SKILL.md) | 159 | 9.0 MiB |
@@ -1791,7 +1791,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [anthropic-sdk-typescript](./skills/anthropic-sdk-typescript/SKILL.md) | 159 | 8.6 MiB |
 | [argocd-cli-guide](./skills/argocd-cli-guide/SKILL.md) | 2 | 7.5 KiB |
 | [argocd-docs](./skills/argocd-docs/SKILL.md) | 432 | 3.0 MiB |
-| [aws-bedrock-docs](./skills/aws-bedrock-docs/SKILL.md) | 10 | 708 KiB |
+| [aws-bedrock-docs](./skills/aws-bedrock-docs/SKILL.md) | 10 | 710 KiB |
 | [azure-foundry-docs](./skills/azure-foundry-docs/SKILL.md) | 7 | 373 KiB |
 | [bfl-docs](./skills/bfl-docs/SKILL.md) | 17 | 220 KiB |
 | [bifrost-docs](./skills/bifrost-docs/SKILL.md) | 13 | 288 KiB |
@@ -1808,17 +1808,17 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-ai](./skills/cloudflare-ai/SKILL.md) | 1739 | 16 MiB |
 | [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 336 | 3.3 MiB |
 | [cloudflare-docs](./skills/cloudflare-docs/SKILL.md) | 3 | 39 KiB |
-| [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 850 | 6.1 MiB |
+| [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 850 | 6.2 MiB |
 | [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1482 | 11 MiB |
 | [cloudflare-security](./skills/cloudflare-security/SKILL.md) | 1079 | 6.5 MiB |
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 924 | 11 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 985 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15240 | 101 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15401 | 102 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 450 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 73 | 663 KiB |
-| [doris-docs](./skills/doris-docs/SKILL.md) | 1706 | 11 MiB |
+| [doris-docs](./skills/doris-docs/SKILL.md) | 1710 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
 | [duckdb-dev](./skills/duckdb-dev/SKILL.md) | 29 | 136 KiB |
@@ -1828,8 +1828,8 @@ Use when implementing React state management with Zustand, including context-sco
 | [duckdb-quack](./skills/duckdb-quack/SKILL.md) | 9 | 44 KiB |
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | 128 | 943 KiB |
 | [elevenlabs-docs](./skills/elevenlabs-docs/SKILL.md) | 8 | 100 KiB |
-| [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 31 KiB |
-| [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 414 | 2.5 MiB |
+| [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 25 KiB |
+| [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 418 | 2.5 MiB |
 | [exa-docs](./skills/exa-docs/SKILL.md) | 11 | 698 KiB |
 | [fal-docs](./skills/fal-docs/SKILL.md) | 16 | 203 KiB |
 | [find-skills](./skills/find-skills/SKILL.md) | 1 | 4.5 KiB |
@@ -1839,11 +1839,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 428 | 5.9 MiB |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | 104 | 637 KiB |
 | [gitea-cli](./skills/gitea-cli/SKILL.md) | 9 | 42 KiB |
-| [gitea-docs](./skills/gitea-docs/SKILL.md) | 105 | 736 KiB |
+| [gitea-docs](./skills/gitea-docs/SKILL.md) | 105 | 431 KiB |
 | [gitlab-admin-docs](./skills/gitlab-admin-docs/SKILL.md) | 377 | 5.1 MiB |
-| [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | 262 | 16 MiB |
-| [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 177 | 2.1 MiB |
-| [gitlab-user-docs](./skills/gitlab-user-docs/SKILL.md) | 942 | 9.6 MiB |
+| [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | 263 | 16 MiB |
+| [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 178 | 2.1 MiB |
+| [gitlab-user-docs](./skills/gitlab-user-docs/SKILL.md) | 942 | 9.7 MiB |
 | [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
 | [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 764 KiB |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | 37 | 1.8 MiB |
@@ -1863,7 +1863,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 609 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 610 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
@@ -1877,11 +1877,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
 | [novita-docs](./skills/novita-docs/SKILL.md) | 13 | 71 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 740 | 54 MiB |
-| [openai-docs](./skills/openai-docs/SKILL.md) | 277 | 6.8 MiB |
+| [openai-docs](./skills/openai-docs/SKILL.md) | 282 | 6.8 MiB |
 | [openai-sdk-python](./skills/openai-sdk-python/SKILL.md) | 529 | 25 MiB |
 | [openai-sdk-typescript](./skills/openai-sdk-typescript/SKILL.md) | 529 | 24 MiB |
 | [opencode-docs](./skills/opencode-docs/SKILL.md) | 38 | 392 KiB |
-| [openobserve-docs](./skills/openobserve-docs/SKILL.md) | 541 | 3.6 MiB |
+| [openobserve-docs](./skills/openobserve-docs/SKILL.md) | 546 | 3.6 MiB |
 | [openrouter-docs](./skills/openrouter-docs/SKILL.md) | 2459 | 17 MiB |
 | [orpc-docs](./skills/orpc-docs/SKILL.md) | 1 | 4.7 KiB |
 | [orpc-implementation-sops](./skills/orpc-implementation-sops/SKILL.md) | 2 | 7.4 KiB |
@@ -1892,7 +1892,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13225 | 40 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13163 | 39 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 327 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1914,16 +1914,16 @@ Use when implementing React state management with Zustand, including context-sco
 | [tmux-session-manager](./skills/tmux-session-manager/SKILL.md) | 1 | 1.7 KiB |
 | [together-ai-docs](./skills/together-ai-docs/SKILL.md) | 9 | 1.2 MiB |
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
-| [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 90 | 3.7 MiB |
+| [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 92 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 549 | 5.8 MiB |
-| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 379 KiB |
+| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 388 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 259 | 1.6 MiB |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.4 MiB |
 | [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.7 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
-| [waku-docs](./skills/waku-docs/SKILL.md) | 43 | 346 KiB |
+| [waku-docs](./skills/waku-docs/SKILL.md) | 43 | 351 KiB |
 | [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |

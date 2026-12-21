@@ -4,143 +4,141 @@ date: "2021-07-20T00:00:00+00:00"
 
 # Maven Package Registry
 
-Publish [Maven](https://maven.apache.org) packages for your user or organization.
+## Configure [Maven](https://maven.apache.org/install.html)
 
-## Requirements
+1. Add your token to [`settings.xml`](https://maven.apache.org/settings.html).
 
-To work with the Maven package registry, you can use [Maven](https://maven.apache.org/install.html) or [Gradle](https://gradle.org/install/).
-The following examples use `Maven` and `Gradle Groovy`.
+   ```xml
+   <settings>
+     <servers>
+       <server>
+         <id>gitea</id>
+         <configuration>
+           <httpHeaders>
+             <property>
+               <name>Authorization</name>
+               <value>token {access_token}</value>
+             </property>
+           </httpHeaders>
+         </configuration>
+       </server>
+     </servers>
+   </settings>
+   ```
 
-## Configuring the package registry
+2. Add the registry to `pom.xml`.
 
-To register the package registry you first need to add your access token to the [`settings.xml`](https://maven.apache.org/settings.html) file:
-
-```xml
-<settings>
-  <servers>
-    <server>
-      <id>gitea</id>
-      <configuration>
-        <httpHeaders>
-          <property>
-            <name>Authorization</name>
-            <value>token {access_token}</value>
-          </property>
-        </httpHeaders>
-      </configuration>
-    </server>
-  </servers>
-</settings>
-```
-
-Afterwards add the following sections to your project `pom.xml` file:
-
-```xml
-<repositories>
-  <repository>
-    <id>gitea</id>
-    <url>https://gitea.example.com/api/packages/{owner}/maven</url>
-  </repository>
-</repositories>
-<distributionManagement>
-  <repository>
-    <id>gitea</id>
-    <url>https://gitea.example.com/api/packages/{owner}/maven</url>
-  </repository>
-  <snapshotRepository>
-    <id>gitea</id>
-    <url>https://gitea.example.com/api/packages/{owner}/maven</url>
-  </snapshotRepository>
-</distributionManagement>
-```
+   ```xml
+   <repositories>
+     <repository>
+       <id>gitea</id>
+       <url>https://gitea.example.com/api/packages/{owner}/maven</url>
+     </repository>
+   </repositories>
+   <distributionManagement>
+     <repository>
+       <id>gitea</id>
+       <url>https://gitea.example.com/api/packages/{owner}/maven</url>
+     </repository>
+     <snapshotRepository>
+       <id>gitea</id>
+       <url>https://gitea.example.com/api/packages/{owner}/maven</url>
+     </snapshotRepository>
+   </distributionManagement>
+   ```
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `access_token` | Your [personal access token](development/api-usage.md#authentication). |
-| `owner`        | The owner of the package. |
+| `access_token` | [Personal access token](development/api-usage.md#authentication) |
+| `owner`        | User or organization |
 
-### Gradle variant
+## Configure [Gradle](https://gradle.org/install/) (Groovy)
 
-When you plan to add some packages from Gitea instance in your project, you should add it in repositories section:
+1. Add Gitea to `repositories` for dependencies.
 
-```groovy
-repositories {
-    // other repositories
-    maven { url "https://gitea.example.com/api/packages/{owner}/maven" }
-}
-```
+   ```groovy
+   repositories {
+       maven { url "https://gitea.example.com/api/packages/{owner}/maven" }
+   }
+   ```
 
-In Groovy gradle you may include next script in your publishing part:
+2. For uploads, set `publishing.repositories`.
 
-```groovy
-publishing {
-    // other settings of publication
-    repositories {
-        maven {
-            name = "Gitea"
-            url = uri("https://gitea.example.com/api/packages/{owner}/maven")
+   ```groovy
+   publishing {
+       repositories {
+           maven {
+               name = "Gitea"
+               url = uri("https://gitea.example.com/api/packages/{owner}/maven")
 
-            credentials(HttpHeaderCredentials) {
-                name = "Authorization"
-                value = "token {access_token}"
-            }
+               credentials(HttpHeaderCredentials) {
+                   name = "Authorization"
+                   value = "token {access_token}"
+               }
 
-            authentication {
-                header(HttpHeaderAuthentication)
-            }
-        }
-    }
-}
-```
+               authentication {
+                   header(HttpHeaderAuthentication)
+               }
+           }
+       }
+   }
+   ```
 
 ## Publish a package
 
-To publish a package simply run:
+**Maven**
 
 ```shell
 mvn deploy
 ```
 
-Or call `gradle` with task `publishAllPublicationsToGiteaRepository` in case you are using gradle:
+**Gradle**
 
-```groovy
+```shell
 ./gradlew publishAllPublicationsToGiteaRepository
 ```
 
-If you want to publish a prebuild package to the registry, you can use [`mvn deploy:deploy-file`](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-file-mojo.html):
+For a prebuilt JAR, pass the POM to [`mvn deploy:deploy-file`](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-file-mojo.html).
 
 ```shell
-mvn deploy:deploy-file -Durl=https://gitea.example.com/api/packages/{owner}/maven -DrepositoryId=gitea -Dfile=/path/to/package.jar
+mvn deploy:deploy-file -Durl=https://gitea.example.com/api/packages/{owner}/maven -DrepositoryId=gitea \
+    -Dfile=/path/to/package.jar -DpomFile=/path/to/pom.xml
 ```
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `owner`        | The owner of the package. |
+| `owner`        | Package owner |
 
-You cannot publish a package if a package of the same name and version already exists. You must delete the existing package first.
+Delete the release version before republishing the same artifact.
+
+Gitea keeps all `-SNAPSHOT` builds unless an administrator limits them with [`RETAIN_MAVEN_SNAPSHOT_BUILDS`](../../administration/config-cheat-sheet.md#packages-packages).
 
 ## Install a package
 
-To install a Maven package from the package registry, add a new dependency to your project `pom.xml` file:
+### Maven
 
-```xml
-<dependency>
-  <groupId>com.test.package</groupId>
-  <artifactId>test_project</artifactId>
-  <version>1.0.0</version>
-</dependency>
-```
+1. Add the dependency to `pom.xml`.
 
-And analog in gradle groovy:
+   ```xml
+   <dependency>
+     <groupId>com.test.package</groupId>
+     <artifactId>test_project</artifactId>
+     <version>1.0.0</version>
+   </dependency>
+   ```
+
+2. Install the project.
+
+   ```shell
+   mvn install
+   ```
+
+### Gradle (Groovy)
+
+Add the package to `dependencies`.
 
 ```groovy
 implementation "com.test.package:test_project:1.0.0"
-```
-
-Afterwards run:
-
-```shell
-mvn install
 ```
 
 ## Supported commands
@@ -148,5 +146,5 @@ mvn install
 ```
 mvn install
 mvn deploy
-mvn dependency:get:
+mvn dependency:get
 ```

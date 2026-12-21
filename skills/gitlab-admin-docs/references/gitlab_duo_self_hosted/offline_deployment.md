@@ -225,16 +225,16 @@ skopeo copy \
 On a connected machine, to download the model weights, use either
 the Hugging Face CLI or `git lfs`.
 
-With the Hugging Face CLI:
+With the Hugging Face CLI installed in a Python virtual environment
+(on Debian and Ubuntu, install the `python3-venv` package first):
 
 ```shell
+python3 -m venv .venv
+source .venv/bin/activate
 pip install huggingface_hub
-huggingface-cli download mistralai/Mistral-Small-3.2-24B-Instruct-2506 \
+hf download mistralai/Mistral-Small-3.2-24B-Instruct-2506 \
   --local-dir ./mistral-small-3.2-24b
 ```
-
-If `huggingface-cli` is not available in your version of `huggingface_hub`,
-use `hf download` with the same arguments.
 
 With `git lfs` (no Python required):
 

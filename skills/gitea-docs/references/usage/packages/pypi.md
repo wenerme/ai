@@ -4,15 +4,9 @@ date: "2021-07-20T00:00:00+00:00"
 
 # PyPI Package Registry
 
-Publish [PyPI](https://pypi.org/) packages for your user or organization.
+## Configure the registry
 
-## Requirements
-
-To work with the PyPI package registry, you need to use the tools [pip](https://pypi.org/project/pip/) to consume and [twine](https://pypi.org/project/twine/) to publish packages.
-
-## Configuring the package registry
-
-To register the package registry you need to edit your local `~/.pypirc` file. Add
+Configure [Twine](https://pypi.org/project/twine/) in `~/.pypirc`.
 
 ```ini
 [distutils]
@@ -26,25 +20,21 @@ password = {password}
 
 | Placeholder  | Description |
 | ------------ | ----------- |
-| `owner`      | The owner of the package. |
-| `username`   | Your Gitea username. |
-| `password`   | Your Gitea password. If you are using 2FA or OAuth use a [personal access token](development/api-usage.md#authentication) instead of the password. |
+| `owner`      | User or organization |
+| `username`   | Gitea username |
+| `password`   | Password or [personal access token](development/api-usage.md#authentication) (required with 2FA or OAuth) |
 
 ## Publish a package
 
-Publish a package by running the following command:
+Upload your `.tar.gz` and `.whl` files.
 
 ```shell
 python3 -m twine upload --repository gitea /path/to/files/*
 ```
 
-The package files have the extensions `.tar.gz` and `.whl`.
-
-You cannot publish a package if a package of the same name and version already exists. You must delete the existing package first.
+To reuse a filename in the same version, delete the version first.
 
 ## Install a package
-
-To install a PyPI package from the package registry, execute the following command:
 
 ```shell
 pip install --index-url https://{username}:{password}@gitea.example.com/api/packages/{owner}/pypi/simple --no-deps {package_name}
@@ -52,18 +42,14 @@ pip install --index-url https://{username}:{password}@gitea.example.com/api/pack
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `username`        | Your Gitea username. |
-| `password`        | Your Gitea password or a personal access token. |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. |
-
-For example:
+| `username`        | Gitea username |
+| `password`        | Password or personal access token |
+| `owner`           | Package owner |
+| `package_name`    | Package name |
 
 ```shell
 pip install --index-url https://testuser:password123@gitea.example.com/api/packages/testuser/pypi/simple --no-deps test_package
 ```
-
-You can use `--extra-index-url` instead of `--index-url` but that makes you vulnerable to dependency confusion attacks because `pip` checks the official PyPi repository for the package before it checks the specified custom repository. Read the `pip` docs for more information.
 
 ## Supported commands
 

@@ -21,13 +21,13 @@ requests.
 
 To import a repository through the UI:
 
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
-1. Select **Import project**.
-1. Select **Repository by URL**.
-1. Enter a **Git repository URL**.
+1. In the upper-right corner, select  () and .
+1. Select .
+1. Select .
+1. Enter a .
 1. Complete the remaining fields. A username and password (or access token) is required for imports from private
    repositories.
-1. Select **Create project**.
+1. Select .
 
 Your newly created project is displayed.
 

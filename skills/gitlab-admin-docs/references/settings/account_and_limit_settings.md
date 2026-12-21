@@ -396,6 +396,7 @@ Custom token prefixes apply only to the following tokens:
 - [Deploy tokens](../../user/project/deploy_tokens/_index.md)
 - [Feature flags client tokens](../../operations/feature_flags.md#get-access-credentials)
 - [Feed tokens](../../security/tokens/_index.md#feed-token)
+- [Health check access tokens](../../security/tokens/_index.md#token-prefixes)
 - [Incoming email tokens](../../security/tokens/_index.md#incoming-email-token)
 - [Job-scoped runner tokens](../../security/tokens/_index.md#token-prefixes)
 - [OAuth application secrets](../../integration/oauth_provider.md)

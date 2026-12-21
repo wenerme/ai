@@ -4,34 +4,21 @@ date: "2023-01-20T00:00:00+00:00"
 
 # Chef Package Registry
 
-Publish [Chef](https://chef.io/) cookbooks for your user or organization.
+## Configure the registry
 
-## Requirements
+1. Generate a key pair in Gitea package settings. Download the private key.
+2. [Configure `knife`](https://docs.chef.io/workstation/latest/tools/knife/set_up/) with the key. Set `client_name` to your Gitea username.
+3. Add the registry to `~/.chef/config.rb`.
 
-To work with the Chef package registry, you have to use [`knife`](https://docs.chef.io/workstation/knife/).
-
-## Authentication
-
-The Chef package registry does not use an username:password authentication but signed requests with a private:public key pair.
-Visit the package owner settings page to create the necessary key pair.
-Only the public key is stored inside Gitea. if you loose access to the private key you must re-generate the key pair.
-[Configure `knife`](https://docs.chef.io/workstation/knife_setup/) to use the downloaded private key with your Gitea username as `client_name`.
-
-## Configure the package registry
-
-To [configure `knife`](https://docs.chef.io/workstation/knife_setup/) to use the Gitea package registry add the url to the `~/.chef/config.rb` file.
-
-```
-knife[:supermarket_site] = 'https://gitea.example.com/api/packages/{owner}/chef'
-```
+   ```ruby
+   knife[:supermarket_site] = 'https://gitea.example.com/api/packages/{owner}/chef'
+   ```
 
 | Parameter | Description |
 | --------- | ----------- |
-| `owner`   | The owner of the package. |
+| `owner`   | User or organization |
 
-## Publish a package
-
-To publish a Chef package execute the following command:
+## Publish a cookbook
 
 ```shell
 knife supermarket share {package_name}
@@ -39,19 +26,17 @@ knife supermarket share {package_name}
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `package_name` | The package name. |
+| `package_name` | Cookbook name |
 
-You cannot publish a package if a package of the same name and version already exists. You must delete the existing package first.
+Delete a version before republishing it.
 
-## Install a package
-
-To install a package from the package registry, execute the following command:
+## Install a cookbook
 
 ```shell
 knife supermarket install {package_name}
 ```
 
-Optional you can specify the package version:
+**Specific version**
 
 ```shell
 knife supermarket install {package_name} {package_version}
@@ -59,18 +44,18 @@ knife supermarket install {package_name} {package_version}
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
+| `package_name`    | Cookbook name |
+| `package_version` | Cookbook version |
 
-## Delete a package
+## Delete a cookbook
 
-If you want to remove a package from the registry, execute the following command:
+**All versions**
 
 ```shell
 knife supermarket unshare {package_name}
 ```
 
-Optional you can specify the package version:
+**One version**
 
 ```shell
 knife supermarket unshare {package_name}/versions/{package_version}
@@ -78,5 +63,5 @@ knife supermarket unshare {package_name}/versions/{package_version}
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `package_name`    | The package name. |
-| `package_version` | The package version. |
+| `package_name`    | Cookbook name |
+| `package_version` | Cookbook version |

@@ -309,7 +309,7 @@ If you encounter an `APIConnectionError`, please try the following steps:
 
 - Check your network settings and make sure you have a stable and fast internet connection. You may need to switch to a different network, use a wired connection, or reduce the number of devices or applications using your bandwidth.
 - Check your proxy configuration and make sure it is compatible with our services. You may need to update your proxy settings, use a different proxy, or bypass the proxy altogether.
-- Check your SSL certificates and make sure they are valid and up-to-date. You may need to install or renew your certificates, use a different certificate authority, or disable SSL verification.
+- Check your SSL certificates and certificate trust configuration. Make sure your runtime trusts the certificate authorities used for the connection, including those used by any proxy configured by your organization. Keep SSL verification enabled.
 - Check your firewall rules and make sure they are not blocking or filtering our services. You may need to modify your firewall settings.
 - If appropriate, check that your container has the correct permissions to send and receive traffic.
 - If the issue persists, check out our persistent errors next steps section.

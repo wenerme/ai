@@ -2,18 +2,20 @@
 title: AI Gateway Rate Limits
 description: Learn how AI Gateway rate limits work on the free and paid tiers, what the 429 response looks like, and how to retry a rate-limited request.
 url: "https://vercel.com/docs/ai-gateway/rate-limits"
-last_updated: 2026-12-13
+docs_index: /llms.txt
+lastUpdated: 2026-12-13
+navTitle: "Rate Limits"
 related:
   - /docs/ai-gateway/pricing
   - /docs/ai-gateway/observability-and-spend/budgets
   - /docs/ai-gateway/authentication-and-byok/byok
   - /docs/ai-gateway/faq
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# AI Gateway Rate Limits
+> For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
 The free tier applies lower per-model limits, and the paid tier removes them. A `429` on either tier may come from the upstream provider rather than from AI Gateway. If your workload needs a higher limit, [contact sales](https://vercel.com/contact/sales).
 
@@ -27,12 +29,12 @@ Limits can change, so this page describes behavior rather than fixed numbers.
 
 ## Free tier and paid tier
 
-|               | Free tier                                                     | Paid tier                                                          |
-| ------------- | ------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Model access  | [Free-tier-eligible models](https://vercel.com/ai-gateway/models?freeTier=true) | All available models                                               |
-| Rate limits   | Lower limit per model                                         | Free tier limits removed; provider limits still apply              |
-| Higher limits | Not available                                                 | Available on request                                               |
-| Credit basis  | Monthly included credit                                       | Purchased AI Gateway Credits                                       |
+|               | Free tier                                                     | Paid tier                                             |
+| ------------- | ------------------------------------------------------------- | ----------------------------------------------------- |
+| Model access  | [Free-tier-eligible models](https://vercel.com/ai-gateway/models?freeTier=true) | All available models                                  |
+| Rate limits   | Lower limit per model                                         | Free tier limits removed; provider limits still apply |
+| Higher limits | Not available                                                 | Available on request                                  |
+| Credit basis  | Monthly included credit                                       | Purchased AI Gateway Credits                          |
 
 Purchasing AI Gateway Credits moves your team to the paid tier, which raises your rate limits. See [AI Gateway Pricing](pricing.md) for tiers, credits, and model rates.
 
@@ -40,7 +42,7 @@ Purchasing AI Gateway Credits moves your team to the paid tier, which raises you
 
 A rate-limited request gets an HTTP `429` response. From AI Gateway, the body is a JSON error:
 
-```json filename="Error response"
+```json title="Error response"
 {
   "error": {
     "message": "Rate limit exceeded",
@@ -57,7 +59,7 @@ A `429` response is not a failure of your request. The same request can succeed 
 
 The AI SDK retries failed requests automatically with exponential backoff, and its `maxRetries` option defaults to `2`. For a direct HTTP client, honor `retry-after` when it is present and parseable, and back off exponentially otherwise:
 
-```typescript filename="retry.ts"
+```typescript title="retry.ts"
 // `retry-after` is either a number of seconds or an HTTP date. Anything that
 // doesn't parse falls through to exponential backoff, so a malformed header
 // can't collapse the wait to zero and turn the loop into a burst of requests.
@@ -132,38 +134,10 @@ Purchase [AI Gateway Credits](pricing.md#top-up-your-ai-gateway-credits) to move
 - [Budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) to cap spend by team, project, API key, or team member
 - [Troubleshoot request errors](https://vercel.com/docs/ai-gateway/faq#why-did-my-ai-gateway-request-fail) by status code, type, and message
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](https://vercel.com/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](https://vercel.com/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](https://vercel.com/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](https://vercel.com/agents.md)

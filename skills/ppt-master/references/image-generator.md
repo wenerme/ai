@@ -4,7 +4,7 @@
 
 Role manual for the **AI image path**: turn each active `Acquire Via: ai` row into one coherent prose prompt, generate into `project/images/`, and slice `slice` elements from illustration, illustrated-icon, and lettering sheets.
 
-**Trigger**: Default §VIII has `ai` or `slice` rows, or Quick resolved an AI/sliced image.
+**Trigger**: Guided Mode §VIII has `ai` or `slice` rows, or Quick Mode resolved an AI/sliced image.
 
 ## 1. Core Principle
 
@@ -20,20 +20,20 @@ Pick the `page_role` and `text_policy` that best serve the page:
 
 ## 2. Style and Composition Inputs
 
-- **Rendering**: fixed once per deck (`spec_lock.md colors` in Default; context in Quick).
+- **Rendering**: fixed once per deck (`spec_lock.md colors` when restricted in Guided Mode, otherwise active context).
 - **Deck colors**: core background / primary / accent / secondary-accent / text anchors guide field, forms, and sparse accents.
 - **Type**: optional internal skeleton for local structural infographics (`image-type-templates/_index.md`); omit for single-subject/portrait, sheets, and `hero_page`.
 
-**On-demand loading**: read [`image-renderings/_index.md`](./image-renderings/_index.md) and [`image-type-templates/_index.md`](./image-type-templates/_index.md) once at entry, then load **only** the selected preset/referenced rendering file(s) and actually used type file(s). Never glob a subdirectory.
+**On-demand loading**: read [`image-renderings/_index.md`](./image-renderings/_index.md) or [`image-type-templates/_index.md`](./image-type-templates/_index.md) **only when needed** (e.g., when a catalog rendering ID is locked or a structured infographic type template helps), then load **only** the selected rendering file(s) and actually used type file(s). Never glob a subdirectory or force catalog lookup when rendering is unrestricted.
 
 ## 3. Workflow
 
-1. Load the two indexes above, resolve deck rendering + core colors (below), and read only the selected rendering file(s).
+1. Resolve deck rendering + core colors (below); read any locked catalog rendering file(s) and any needed type template on demand.
 2. Resolve the active execution path (§7) **before** authoring sheet prompts so §4.3's transparency/chroma-key rule matches backend capability.
 3. Resolve each item's `page_role` (default `local`), `text_policy`, and type (sheet → §4.3; matching local infographic → type template; else §4.1 A–E), then assemble one prose prompt (§4 + §5). Never copy `Image pattern` into the prompt; carry any explicit subject/quiet-zone or seam contract from `Reference` / §IX.
 4. Write `images/image_prompts.json` (§6), run `--render-md`, and execute the resolved §7 path.
 
-**Rendering resolution**: Default reads `spec_lock.md colors` (`image_rendering` + `image_rendering_references` / `image_rendering_behavior` for `custom`); Quick uses active context. If an existing Default lock omits `image_rendering` ([`failure-recovery.md`](../workflows/governance/failure-recovery.md) §2), infer the strongest catalog preset from `design_spec.md d. Style` + image jobs, log the inference, and stop for lock repair if inference lands on `custom` or empty. Absent lock outside Quick stops at Step 5.
+**Rendering resolution**: Guided Mode reads `spec_lock.md colors` (`image_rendering` + `image_rendering_references` / `image_rendering_behavior` for `custom`) when restricted; when `image_strategy` was intentionally left unrestricted in a current `design-spec/v1` project (or in Quick Mode), author one cohesive medium & material anchor directly in active context matching the deck's palette and visual temperament without requiring catalog lookup or spec edits. A missing Guided Mode lock stops Step 5.
 
 ## 4. Prompt Assembly Template
 
@@ -92,7 +92,7 @@ python3 "${SKILL_DIR}/scripts/slice_images.py" <project>/images/<group>_plate_ke
 ## 5. Global Hard Rules (Append to Every Prompt)
 
 - **5.1 HEX is not text**: *"Color values (HEX codes like #1E3A5F) and color names are rendering guidance only — do NOT display HEX codes, color names, or palette labels as visible text anywhere in the image."*
-- **5.2 Human depiction**: match facial detail/realism to the rendering; never request an identifiable real person/celebrity likeness without explicit user authorization in `Reference`.
+- **5.2 Human depiction**: match facial detail/realism to the rendering; never fabricate documentary photographs or likenesses of real named people or exact commercial products with AI — source verifiable user or official/editorial web images instead.
 - **5.3 Text policy (two-layer ownership)**: Layer 1 (baked `embedded`) owns figure-internal labels (axes, units, schematic nodes, panel markers) and stable decorative lettering; Layer 2 (native `<text>`) owns editable titles, body, bullets, captions, chrome, and data. Decide by **editability**, never pre-judge by script or string length:
   - `none`: *"NO text of any kind anywhere in the image — no letters, numbers, signs, watermarks, labels, or written symbols."*
   - `embedded`: quote exact characters and describe glyph treatment (echo deck typography family when matching; freely style decorative lettering). For non-Latin `embedded` lettering, inspect once purely for exact character match — retry up to 3 times on typo, then fall back to native `<text>`.
@@ -130,16 +130,16 @@ Required item fields: `filename`, `page_role` (`local|hero_page`), `text_policy`
 
 ## 7. Generation Execution
 
-Resolve active path from `design_spec.md §I` (Default) or request/`auto` (Quick) — never reopen `result.json` or probe during planning:
+Resolve active path from `design_spec.md §I` (Guided Mode) or request/`auto` (Quick Mode) — never reopen `result.json` or probe during planning:
 - **Path A (`api`, or `auto` with `IMAGE_BACKEND`)**:
   ```bash
   python3 "${SKILL_DIR}/scripts/image_gen.py" --manifest <project_path>/images/image_prompts.json --output <project_path>/images
   ```
   Retries retryable rows atomically; backfill actual pixel dimensions (`analyze_images.py`), never upscale (export handles `--image-sizing`). Ad-hoc single re-rolls use positional `image_gen.py "prompt" --filename ...`.
 - **Path B (`host-native`, or `auto` fallback after 2 Path A failures / no `IMAGE_BACKEND`)**: invoke the host's native image tool using `items[].prompt` (batch ~3–4 if parallel), run `image_gen.py --render-md project/images/image_prompts.json` (never `--manifest`), save to `project/images/<filename>`, and mark each item `Generated`. Before switching a sheet from Path A to Path B/Manual, re-apply §4.3 ground rules (`background` removed outside Path A, prompt updated if transparency changed, `--render-md` refreshed).
-- **Offline Manual Mode** (only on confirmed/explicit `manual`): set items `Needs-Manual`, hand off filenames + `image_prompts.md` prompts + target paths. Default draws dashed placeholders and blocks Step 7 export; Quick blocks export until supplied and validated.
-- **Default exhausted automation**: keep items `Failed`, pause once with filenames/prompts/errors, and ask the user to choose one of: (1) repair & retry same path, (2) generate manually (`manual` → `Needs-Manual`), or (3) cancel affected AI/slice rows and revise §IX/lock to native SVG or confirmed non-AI sources.
-- **Quick exhausted automation (no-AI replan)**: never ask or enter Offline Manual — remove affected AI/slice items from manifest/context, carry the job with native SVG/text or non-AI assets, and disclose filename, error, and replacement in the final report.
+- **Offline Manual Mode** (only on confirmed/explicit `manual`): set items `Needs-Manual`, hand off filenames + `image_prompts.md` prompts + target paths. Guided Mode draws dashed placeholders and blocks Step 7 export; Quick Mode blocks export until supplied and validated.
+- **Guided Mode exhausted automation**: keep items `Failed`, pause once with filenames/prompts/errors, and ask the user to choose one of: (1) repair & retry same path, (2) generate manually (`manual` → `Needs-Manual`), or (3) cancel affected AI/slice rows and revise the Design Spec for native SVG or confirmed non-AI sources and recompile the lock.
+- **Quick Mode exhausted automation (no-AI replan)**: never ask or enter Offline Manual — remove affected AI/slice items from manifest/context, carry the job with native SVG/text or non-AI assets, and disclose filename, error, and replacement in the final report.
 - **Guardrails**: never mark `Generated` without a real file on disk; never switch a confirmed `api`/`host-native` path automatically (retry once only). Watermarked third-party outputs: `scripts/gemini_watermark_remover.py`.
 
 ## 8. Common Issues & Variants

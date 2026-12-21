@@ -4,15 +4,9 @@ date: "2021-07-20T00:00:00+00:00"
 
 # Conan Package Registry
 
-Publish [Conan](https://conan.io/) packages for your user or organization.
+## Configure the registry
 
-## Requirements
-
-To work with the Conan package registry, you need to use the [conan](https://conan.io/downloads.html) command line tool to consume and publish packages.
-
-## Configuring the package registry
-
-To register the package registry you need to configure a new Conan remote:
+Add a remote and sign in with [Conan 2](https://conan.io/downloads).
 
 ```shell
 conan remote add {remote} https://gitea.example.com/api/packages/{owner}/conan
@@ -21,12 +15,10 @@ conan remote login {remote} {username} --password {password}
 
 | Parameter  | Description |
 | -----------| ----------- |
-| `remote`   | The remote name. |
-| `username` | Your Gitea username. |
-| `password` | Your Gitea password. If you are using 2FA or OAuth use a [personal access token](development/api-usage.md#authentication) instead of the password. |
-| `owner`    | The owner of the package. |
-
-For example:
+| `remote`   | Remote name |
+| `username` | Gitea username |
+| `password` | Password or [personal access token](development/api-usage.md#authentication) (required with 2FA or OAuth) |
+| `owner`    | User or organization |
 
 ```shell
 conan remote add gitea https://gitea.example.com/api/packages/testuser/conan
@@ -35,7 +27,7 @@ conan remote login gitea testuser --password password123
 
 ## Publish a package
 
-Publish a Conan package by running the following command:
+Uploads overwrite files with the same name in the same [revision](https://docs.conan.io/2/tutorial/versioning/revisions.html).
 
 ```shell
 conan upload --remote={remote} {recipe}
@@ -43,47 +35,36 @@ conan upload --remote={remote} {recipe}
 
 | Parameter | Description |
 | ----------| ----------- |
-| `remote`  | The remote name. |
-| `recipe`  | The recipe to upload. |
-
-For example:
+| `remote`  | Remote name |
+| `recipe`  | Recipe to upload |
 
 ```shell
-conan upload --remote=gitea ConanPackage/1.2@gitea/final
+conan upload --remote=gitea conanpackage/1.2@gitea/final
 ```
-
-You cannot publish a file with the same name twice to a package. You must delete the existing package or file first.
-
-The Gitea Conan package registry has full [revision](https://docs.conan.io/en/latest/versioning/revisions.html) support.
 
 ## Install a package
 
-To install a Conan package from the package registry, execute the following command:
-
 ```shell
-conan install --remote={remote} {recipe}
+conan install --remote={remote} --requires={recipe}
 ```
 
 | Parameter | Description |
 | ----------| ----------- |
-| `remote`  | The remote name. |
-| `recipe`  | The recipe to download. |
-
-For example:
+| `remote`  | Remote name |
+| `recipe`  | Recipe to install |
 
 ```shell
-conan install --remote=gitea ConanPackage/1.2@gitea/final
+conan install --remote=gitea --requires=conanpackage/1.2@gitea/final
 ```
 
 ## Supported commands
 
 ```
 conan install
-conan get
-conan info
+conan list
 conan search
 conan upload
-conan user
 conan download
 conan remove
+conan remote login
 ```

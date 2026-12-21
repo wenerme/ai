@@ -6,7 +6,6 @@
 
 ## 适用范围 <span id="hwg_scope" />
 
-- 仅 `happywan-prime` 支持 4K 输出。
 - 各地域资源相互独立。HappyWan 的地域支持情况请参见[百炼控制台](https://bailian.console.aliyun.com/cn-beijing/model/market)。
 - 调用前，按[模型开通、使用与退款说明](https://help.aliyun.com/zh/model-studio/model-activation-usage-and-refund)开通 HappyWan，并保证账户可用余额满足调用要求。
 - 获取所选地域的 [API Key](https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key) 和[业务空间 ID](https://bailian.console.aliyun.com/cn-beijing/settings/workspace)，将 API Key 配置为环境变量 `DASHSCOPE_API_KEY`。调用时，将代码中的 `{WorkspaceId}` 替换为真实业务空间 ID。

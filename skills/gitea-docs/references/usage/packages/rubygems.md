@@ -4,36 +4,26 @@ date: "2021-07-20T00:00:00+00:00"
 
 # RubyGems Package Registry
 
-Publish [RubyGems](https://guides.rubygems.org/) packages for your user or organization.
+## Configure the registry
 
-## Requirements
+Add your [`gem`](https://guides.rubygems.org/command-reference/) token to `~/.gem/credentials`.
 
-To work with the RubyGems package registry, you need to use the [gem](https://guides.rubygems.org/command-reference/) command line tool to consume and publish packages.
-
-## Configuring the package registry
-
-To register the package registry edit the `~/.gem/credentials` file and add:
-
-```ini
+```yaml
 ---
 https://gitea.example.com/api/packages/{owner}/rubygems: Bearer {token}
 ```
 
 | Parameter     | Description |
 | ------------- | ----------- |
-| `owner`       | The owner of the package. |
-| `token`       | Your [personal access token](development/api-usage.md#authentication). |
+| `owner`       | User or organization |
+| `token`       | [Personal access token](development/api-usage.md#authentication) |
 
-For example:
-
-```
+```yaml
 ---
-https://gitea.example.com/api/packages/testuser/rubygems: Bearer 3bd626f84b01cd26b873931eace1e430a5773cc4
+https://gitea.example.com/api/packages/testuser/rubygems: Bearer personal_access_token
 ```
 
 ## Publish a package
-
-Publish a package by running the following command:
 
 ```shell
 gem push --host {host} {package_file}
@@ -41,67 +31,57 @@ gem push --host {host} {package_file}
 
 | Parameter      | Description |
 | -------------- | ----------- |
-| `host`         | URL to the package registry. |
-| `package_file` | Path to the package `.gem` file. |
-
-For example:
+| `host`         | Registry URL |
+| `package_file` | `.gem` file path |
 
 ```shell
 gem push --host https://gitea.example.com/api/packages/testuser/rubygems test_package-1.0.0.gem
 ```
 
-You cannot publish a package if a package of the same name and version already exists. You must delete the existing package first.
+Delete a version before republishing it.
 
 ## Install a package
 
-To install a package from the package registry you can use [Bundler](https://bundler.io) or `gem`.
+### [Bundler](https://bundler.io)
 
-### Bundler
+1. Add the source to `Gemfile`.
 
-Add a new `source` block to your `Gemfile`:
+   ```ruby
+   source "https://gitea.example.com/api/packages/{owner}/rubygems" do
+     gem "{package_name}"
+   end
+   ```
 
-```
-source "https://gitea.example.com/api/packages/{owner}/rubygems" do
-  gem "{package_name}"
-end
-```
+   | Parameter         | Description |
+   | ----------------- | ----------- |
+   | `owner`           | Package owner |
+   | `package_name`    | Gem name |
 
-| Parameter         | Description |
-| ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. |
+   ```ruby
+   source "https://gitea.example.com/api/packages/testuser/rubygems" do
+     gem "test_package"
+   end
+   ```
 
-For example:
+2. Install dependencies.
 
-```
-source "https://gitea.example.com/api/packages/testuser/rubygems" do
-  gem "test_package"
-end
-```
-
-Afterwards run the following command:
-
-```shell
-bundle install
-```
+   ```shell
+   bundle install
+   ```
 
 ### gem
 
-Execute the following command:
-
 ```shell
-gem install --host https://gitea.example.com/api/packages/{owner}/rubygems {package_name}
+gem install --clear-sources --source https://gitea.example.com/api/packages/{owner}/rubygems {package_name}
 ```
 
 | Parameter         | Description |
 | ----------------- | ----------- |
-| `owner`           | The owner of the package. |
-| `package_name`    | The package name. |
-
-For example:
+| `owner`           | Package owner |
+| `package_name`    | Gem name |
 
 ```shell
-gem install --host https://gitea.example.com/api/packages/testuser/rubygems test_package
+gem install --clear-sources --source https://gitea.example.com/api/packages/testuser/rubygems test_package
 ```
 
 ## Supported commands

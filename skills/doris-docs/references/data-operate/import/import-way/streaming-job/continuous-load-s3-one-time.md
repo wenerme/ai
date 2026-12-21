@@ -14,7 +14,7 @@
 
 > **caution**: Experimental feature
 
-S3 one-time ingestion is experimental and supported starting with Doris 4.1.6.
+S3 one-time ingestion is experimental and supported starting with 4.1.6 in the 4.1 series and 4.2.0 in the 4.2 series.
 
 One-time ingestion uses `ONE_TIME` to ingest matching S3 files into an existing Doris table in batches. The job enters `FINISHED` after the final batch commits. It suits historical initialization, a one-off offline load, or a backfill under a separate prefix.
 

@@ -423,7 +423,7 @@ The following languages and dependency managers are supported by dependency scan
     <tr>
       <td>Swift</td>
       <td>All versions</td>
-      <td><a href="https://swift.org/package-manager/">Swift Package Manager</a></td>
+      <td><a href="https://www.swift.org/package-manager/">Swift Package Manager</a></td>
       <td><code>Package.resolved</code></td>
       <td>N</td>
     </tr>

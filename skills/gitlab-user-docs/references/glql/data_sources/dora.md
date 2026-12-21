@@ -7,7 +7,8 @@
 - [Introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/625) in GitLab 19.8 as an [experiment](../../../policy/development_stages_support.md#experiment).
 
 This data source provides aggregated [DevOps Research and Assessment (DORA) metrics](../../analytics/dora_metrics.md)
-for the environments in your project or group: deployment frequency, lead time for changes,
+for the environments in your project or group.
+These metrics include deployment frequency, lead time for changes,
 time to restore service, and change failure rate.
 The data comes from daily records, one for each environment for each day.
 

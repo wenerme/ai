@@ -5288,7 +5288,7 @@ This connection has additional fields beyond the [standard connection fields](#s
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `limit` | [`Int!`](scalars.md#int) | Maximum number of CI/CD variables the group can have, or 0 for no limit. Includes the variable count limit when the `ci_group_variable_limits` feature flag is enabled and the `ci_variable_count_limit_override` feature flag is disabled. |
+| `limit` | [`Int!`](scalars.md#int) | Maximum number of CI/CD variables the group can have, or 0 for no limit. Includes the variable count limit when the `ci_variable_count_limit_override` feature flag is disabled. |
 
 ## `CiInputsCondition`
 
@@ -10046,6 +10046,17 @@ Permission of a first-party tool in a session's tool access policy.
 | `name` | [`String!`](scalars.md#string) | Name of the tool. |
 | `permission` | [`AiToolPermission!`](enums.md#aitoolpermission) | Permission of the tool. |
 
+## `DuoWorkflowGroupEnablement`
+
+GitLab Duo Agent Platform foundational flow settings of a group.
+
+### `DuoWorkflowGroupEnablement` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `enabledFoundationalFlows` | [`[String!]`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.References of the foundational flows enabled for the group, for example "code_review/v1". |
+| `foundationalFlowsEnabled` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Indicates if GitLab Duo Agent Platform foundational flows are enabled for the group. |
+
 ## `DuoWorkflowMergeRequestLink`
 
 Link between a GitLab Duo Agent Platform session and a merge request.
@@ -11375,14 +11386,14 @@ Describes the usage of consumables under the subscription.
 
 ## `GitlabSubscriptionUsageBlockedStatus`
 
-Describes the blocked status of a user under the subscription budget cap.
+Describes whether a user is blocked from using GitLab Credits.
 
 ### `GitlabSubscriptionUsageBlockedStatus` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `blocked` | [`Boolean!`](scalars.md#boolean) | Whether the user is blocked from using credits due to reaching their cap. |
-| `capType` | [`GitlabSubscriptionUsageBlockedCapType`](enums.md#gitlabsubscriptionusageblockedcaptype) | Type of cap that caused the block. Null when not blocked. |
+| `blocked` | [`Boolean!`](scalars.md#boolean) | Indicates whether the user is blocked from using GitLab Credits. |
+| `capType` | [`GitlabSubscriptionUsageBlockedCapType`](enums.md#gitlabsubscriptionusageblockedcaptype) | Reason the user is blocked from using GitLab Credits. Null when not blocked. |
 
 ## `GitlabSubscriptionUsageFlowTypeInfo`
 
@@ -11441,7 +11452,7 @@ Describes the user with their usage data.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `avatarUrl` | [`String`](scalars.md#string) | URL of the user's avatar. |
-| `blockedStatus` | [`GitlabSubscriptionUsageBlockedStatus`](#gitlabsubscriptionusageblockedstatus) | Blocked status of the user under the subscription budget cap. |
+| `blockedStatus` | [`GitlabSubscriptionUsageBlockedStatus`](#gitlabsubscriptionusageblockedstatus) | Whether the user is blocked from using GitLab Credits, and why. |
 | `entityType` | [`String`](scalars.md#string) | Type of consumer for the user usage. |
 | `events` | [`GitlabSubscriptionUsageUserEventConnection`](#gitlabsubscriptionusageusereventconnection) | Usage events from the user. Billable events only, unless `includeNonBillable` is true. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `events`:</strong> <dl><dt>`flowTypes` ([`[String]`](scalars.md#string))</dt><dd>Filter events by one or more flow type IDs.</dd><dt>`includeNonBillable` ([`Boolean`](scalars.md#boolean))</dt><dd>Also list events that were not billed. Each event then says whether it was billed (`billable`) and why not (`skipReason`); `eventType` is null.</dd></dl> |
 | `id` | [`UserID!`](scalars.md#userid) | Global ID of the user. |
@@ -11518,7 +11529,7 @@ GitLab Credits usage for the current user.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `applicableCaps` | [`GitlabSubscriptionUserCreditsUsageApplicableCaps`](#gitlabsubscriptionusercreditsusageapplicablecaps) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.GitLab Credits caps that apply to the current user, and the credits used toward each cap. Ignores the `startDate`, `endDate`, and `flowTypes` arguments. |
-| `blockedStatus` | [`GitlabSubscriptionUsageBlockedStatus`](#gitlabsubscriptionusageblockedstatus) | Blocked status of the current user under the subscription budget cap. |
+| `blockedStatus` | [`GitlabSubscriptionUsageBlockedStatus`](#gitlabsubscriptionusageblockedstatus) | Whether the current user is blocked from using GitLab Credits, and why. |
 | `creditsUsed` | [`Float`](scalars.md#float) | Total GitLab Credits consumed by the current user. |
 | `dailyUsage` | [`[GitlabSubscriptionUserCreditsUsageDailyUsage!]`](#gitlabsubscriptionusercreditsusagedailyusage) | Daily GitLab Credits usage for the current user. |
 | `enabled` | [`Boolean!`](scalars.md#boolean) | Indicates if the Customer Portal GitLab Credits API is enabled. |
@@ -12003,6 +12014,7 @@ GPG signature for a signed commit.
 | `duoSettingsPath` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.9.Path of the group Duo settings page. |
 | `duoWorkflowRunnerAvailable` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Indicates whether the group has a runner that can pick up GitLab Duo Agent Platform workloads. Resolved on request only, because it scans the runners the group can use and their managers. This field can be resolved for at most 10 groups in any single request. |
 | `duoWorkflowSessionArtifacts` | [`DuoWorkflowSessionArtifactConnection`](#duoworkflowsessionartifactconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.1.Duo Agent Platform session artifacts for the group. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `duoWorkflowSessionArtifacts`:</strong> <dl><dt>`agentClass` ([`AiGovernanceAgentClass`](enums.md#aigovernanceagentclass))</dt><dd>Filter sessions by agent class. Defaults to all agent classes.</dd><dt>`not` ([`DuoWorkflowSessionArtifactNegatedFilterInput`](input_objects.md#duoworkflowsessionartifactnegatedfilterinput))</dt><dd>Negated filter conditions.</dd><dt>`projectPath` ([`String`](scalars.md#string))</dt><dd>Filter by project full path.</dd><dt>`triggeredByUserId` ([`UserID`](scalars.md#userid))</dt><dd>Filter to sessions triggered by the user with the given global ID.</dd><dt>`workflowCreatedAfter` ([`Time`](scalars.md#time))</dt><dd>Return sessions created after the timestamp. Defaults to 180 days before `workflowCreatedBefore`, or before now, and is moved up to that bound when it is earlier.</dd><dt>`workflowCreatedBefore` ([`Time`](scalars.md#time))</dt><dd>Return sessions created before the timestamp. Defaults to now.</dd><dt>`workflowDefinition` ([`String`](scalars.md#string))</dt><dd>Filter by workflow definition.</dd><dt>`workflowId` ([`AiDuoWorkflowsWorkflowID`](scalars.md#aiduoworkflowsworkflowid))</dt><dd>Filter to a single session by its workflow (session) global ID. No default time window applies when given.</dd></dl> |
+| `duoWorkflowStatusCheck` | [`DuoWorkflowGroupEnablement`](#duoworkflowgroupenablement) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.GitLab Duo Agent Platform foundational flow settings of the group. This field can be resolved for at most 10 groups in any single request. |
 | `duoWorkflowUsableRunnerType` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Runner type (instance_type, group_type, or project_type) of the runner that can pick up GitLab Duo Agent Platform workloads, or null when none can. Shares its runner scan with duoWorkflowRunnerAvailable when both are requested. This field can be resolved for at most 10 groups in any single request. |
 | `editPath` | [`String!`](scalars.md#string) | Path for editing group. |
 | `emailsDisabled` | [`Boolean`](scalars.md#boolean) | Indicates if a group has email notifications disabled. |
@@ -14070,6 +14082,7 @@ Paginated collection of [`MergeAccessLevel`](#mergeaccesslevel). See [Standard c
 | `resolvedDiscussionsCount` | [`Int`](scalars.md#int) | Number of user discussions that are resolved in the merge request. |
 | `resourceLabelEvents` | [`MergeRequestResourceLabelEventConnection`](#mergerequestresourcelabeleventconnection) | Label events of the merge request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `resourceLabelEvents`:</strong> <dl><dt>`labelId` ([`LabelID`](scalars.md#labelid))</dt><dd>Global ID of the label to filter the label events.</dd></dl> |
 | `retargeted` | [`Boolean`](scalars.md#boolean) | Indicates if merge request was retargeted. |
+| `reviewDiscussions` | [`DiscussionConnection!`](#discussionconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Discussions that hold a note published in the given review, each with all of its notes. Use it to read one review without paging through every discussion on the merge request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `reviewDiscussions`:</strong> <dl><dt>`reviewId` ([`ReviewID!`](scalars.md#reviewid))</dt><dd>Global ID of the review. A review of another merge request returns no discussions.</dd></dl> |
 | `reviewers` | [`MergeRequestReviewerConnection`](#mergerequestreviewerconnection) | Users from whom a review has been requested. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `riskAssessment` | [`MergeRequestRiskAssessment`](#mergerequestriskassessment) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Latest risk assessment for the merge request. Ultimate only. Returns null when risk assessment is not available for the project. |
 | `securityAutoFix` | [`Boolean`](scalars.md#boolean) | Deprecated in GitLab 16.11. Security Auto Fix experiment feature was removed. It was always hidden behind `security_auto_fix` feature flag. |
@@ -24294,6 +24307,7 @@ Check permissions for the current user on a work item.
 | `blockedWorkItems` | [`Boolean`](scalars.md#boolean) | If `true`, the user can perform `blocked_work_items` on the work item. |
 | `cloneWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `clone_work_item` on this resource. |
 | `createNote` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `create_note` on this resource. |
+| `createWorkItemDecision` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.If `true`, the user can create a decision in the decision log of the work item. Does not check licensing or feature availability. Check that the decision log widget is present. |
 | `deleteWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `delete_work_item` on this resource. |
 | `generateWorkItemAgentPlan` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.If `true`, the user can generate a workplan for the work item. Use on single work item queries, as it is evaluated per project. |
 | `markNoteAsInternal` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `mark_note_as_internal` on this resource. |

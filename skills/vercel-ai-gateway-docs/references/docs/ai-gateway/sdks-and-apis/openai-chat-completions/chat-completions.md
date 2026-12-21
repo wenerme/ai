@@ -2,7 +2,9 @@
 title: OpenAI Chat Completions Requests with AI Gateway
 description: Create chat completions using the Chat Completions API with support for streaming, image attachments, and PDF documents through AI Gateway.
 url: "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/chat-completions"
-last_updated: 2026-11-08
+docs_index: /llms.txt
+lastUpdated: 2026-11-08
+navTitle: "Chat Completions"
 related:
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/streaming
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/images
@@ -10,17 +12,17 @@ related:
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/advanced
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/structured-outputs
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# OpenAI Chat Completions Requests with AI Gateway
+> For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
 Create chat completions using various AI models available through the AI Gateway.
 
 Endpoint
 
-```
+```text
 POST /chat/completions
 ```
 
@@ -32,7 +34,7 @@ Example request
 
 #### TypeScript
 
-```typescript filename="chat-completion.ts"
+```typescript title="chat-completion.ts"
 import OpenAI from 'openai';
 
 const apiKey = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
@@ -59,7 +61,7 @@ console.log('Tokens used:', completion.usage);
 
 #### Python
 
-```python filename="chat-completion.py"
+```python title="chat-completion.py"
 import os
 from openai import OpenAI
 
@@ -87,7 +89,7 @@ print('Tokens used:', completion.usage)
 
 #### cURL
 
-```bash filename="chat-completion.sh"
+```bash title="chat-completion.sh"
 curl -X POST "https://ai-gateway.vercel.sh/v1/chat/completions" \
   -H "Authorization: Bearer $AI_GATEWAY_API_KEY" \
   -H "Content-Type: application/json" \
@@ -217,38 +219,10 @@ Messages support different content types:
 }
 ```
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](https://vercel.com/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](https://vercel.com/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](https://vercel.com/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](https://vercel.com/agents.md)
