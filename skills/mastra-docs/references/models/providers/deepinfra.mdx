@@ -5,7 +5,7 @@ description: "Browse Deep Infra model IDs, capabilities, context windows, and pr
 
 # [Deep Infra logo]Deep Infra
 
-Access 81 Deep Infra models through Mastra's model router. Authentication is handled automatically using the `DEEPINFRA_API_KEY` environment variable.
+Access 79 Deep Infra models through Mastra's model router. Authentication is handled automatically using the `DEEPINFRA_API_KEY` environment variable.
 
 Learn more in the [Deep Infra documentation](https://deepinfra.com/models).
 
@@ -81,7 +81,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 163840,
-    "maxOutput": 64000,
+    "maxOutput": 32768,
     "inputCost": 0.5,
     "outputCost": 2.15
   },
@@ -129,7 +129,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 16384,
+    "maxOutput": 384000,
     "inputCost": 0.09,
     "outputCost": 0.18
   },
@@ -153,7 +153,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 262144,
     "inputCost": 0.2156,
     "outputCost": 0.6468
   },
@@ -165,7 +165,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 16384,
+    "maxOutput": 384000,
     "inputCost": 1.3,
     "outputCost": 2.6
   },
@@ -417,7 +417,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 524288,
-    "maxOutput": 524288,
+    "maxOutput": 131072,
     "inputCost": 0.28,
     "outputCost": 1.1
   },
@@ -513,7 +513,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 128000,
+    "maxOutput": 16384,
     "inputCost": 0.5,
     "outputCost": 2.2
   },
@@ -525,7 +525,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 262144,
+    "maxOutput": 32768,
     "inputCost": 0.06,
     "outputCost": 0.16
   },
@@ -573,7 +573,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 131072,
-    "maxOutput": 16384,
+    "maxOutput": 131072,
     "inputCost": 0.03,
     "outputCost": 0.14
   },
@@ -645,7 +645,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": false,
     "contextWindow": 262144,
-    "maxOutput": 66536,
+    "maxOutput": 65536,
     "inputCost": 0.3,
     "outputCost": 1
   },
@@ -753,7 +753,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 81920,
+    "maxOutput": 65536,
     "inputCost": 0.1,
     "outputCost": 0.95
   },
@@ -945,7 +945,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 202752,
-    "maxOutput": 16384,
+    "maxOutput": 131072,
     "inputCost": 0.4,
     "outputCost": 1.75
   },
@@ -957,7 +957,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 32768,
+    "maxOutput": 131072,
     "inputCost": 0.5625,
     "outputCost": 1.8
   },

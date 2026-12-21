@@ -2,7 +2,7 @@
 
 > List of all 516 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
 > The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 549 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -191,7 +191,7 @@
 | google/gemini-4-carbon | chat | 1M | $4.00/1M | $20.00/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-4-hydrogen | chat | 1M | $1.50/1M | $7.50/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-4-neon | chat | 1M | $3.00/1M | $15.00/1M | vertex, google | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, fast, web-search |
-| google/gemini-4-neon-fast | chat | 1M | $5.40/1M | $27.00/1M | vertex, google | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
+| google/gemini-4-neon-fast | chat | 1M | $6.00/1M | $30.00/1M | vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-decision-1 | decision | 262.1K | $0.10/1M | $0.00/1M | google | decision, vision, file-input |
 | google/gemini-decision-2 | decision | 262.1K | $0.10/1M | $0.00/1M | google, vertex | decision, vision, file-input |
 | google/gemini-embedding-001 | embedding | 0 | $0.15/1M | $0.00/1M | google, vertex |  |
@@ -467,8 +467,8 @@
 | stepfun/step-3.7-flash | chat | 256K | $0.20/1M | $1.15/1M | stepfun | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | stepfun/step-5 | chat | 1M | $1.00/1M | $2.70/1M | stepfun | implicit-caching, reasoning, structured-output, tool-use, video-input, vision |
 | stepfun/step-5-preview | chat | 1M | $1.00/1M | $2.70/1M | stepfun, tencent | implicit-caching, vision, structured-output, open-weights |
-| subquadratic/subq-savant-1.4 | chat | 4.2M | Free | Free | subquadratic | file-input, implicit-caching, reasoning, structured-output, tool-use, vision, free |
-| subquadratic/subq-snap-1.3 | decision | 393.2K | Free | Free | subquadratic | decision, vision, free |
+| subquadratic/subq-savant-1.4 | chat | 4.2M | $0.05/1M | $0.25/1M | subquadratic | file-input, implicit-caching, reasoning, structured-output, tool-use, vision |
+| subquadratic/subq-snap-1.3 | decision | 393.2K | $0.02/1M | $0.00/1M | subquadratic | decision, vision |
 | tako/search | tool | 0 | $0.00/1M | $0.00/1M | tako | tool, web-search |
 | tencent/hy-mt2-lite | chat | 8K | $0.04/1M | $0.18/1M | tencent | open-weights |
 | tencent/hy-mt2-plus | chat | 8K | $0.07/1M | $0.29/1M | tencent | structured-output, open-weights |
@@ -4372,6 +4372,7 @@ Step 5 Preview is StepFun’s flagship AI model for agentic coding, professional
 SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and supports tool calling, JSON schema structured outputs, and image and PDF input.
 
 - **Max output tokens:** 4.2M
+- **Cached input cost:** $0.005/1M
 - **Details:** <https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4>
 
 ### subquadratic/subq-snap-1.3

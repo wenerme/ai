@@ -80474,13 +80474,21 @@ Content type: `application/json`
 
 - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-  Constrains effort on reasoning for reasoning models. Currently supported
-  values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-  Reducing reasoning effort can result in faster responses and fewer tokens
-  used on reasoning in a response. Not all reasoning models support every
-  value. See the
-  [reasoning guide](/api/docs/guides/reasoning)
-  for model-specific support.
+  Controls how much the model reasons. Lower effort can reduce latency and
+  reasoning token use. Supported values and defaults depend on the model
+  and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+  `xhigh`, and `max`.
+
+  The schema lists `medium` as the default. If you omit this field, the
+  model's default can be `none`. If you need `medium`, set it explicitly
+  when supported. A client that inserts `medium` can enable reasoning and
+  cause the API to reject a custom `temperature` or `top_p`.
+
+  When creating a response, use `reasoning.effort`. In Chat Completions,
+  use `reasoning_effort`. The same model can accept `max` on Responses
+  and reject it on Chat Completions. Chat Completions can reject an
+  explicit `null`. See the
+  [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
   - `"none"`
 
@@ -81701,13 +81709,21 @@ Content type: `application/json`
 
 - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-  Constrains effort on reasoning for reasoning models. Currently supported
-  values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-  Reducing reasoning effort can result in faster responses and fewer tokens
-  used on reasoning in a response. Not all reasoning models support every
-  value. See the
-  [reasoning guide](/api/docs/guides/reasoning)
-  for model-specific support.
+  Controls how much the model reasons. Lower effort can reduce latency and
+  reasoning token use. Supported values and defaults depend on the model
+  and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+  `xhigh`, and `max`.
+
+  The schema lists `medium` as the default. If you omit this field, the
+  model's default can be `none`. If you need `medium`, set it explicitly
+  when supported. A client that inserts `medium` can enable reasoning and
+  cause the API to reject a custom `temperature` or `top_p`.
+
+  When creating a response, use `reasoning.effort`. In Chat Completions,
+  use `reasoning_effort`. The same model can accept `max` on Responses
+  and reject it on Chat Completions. Chat Completions can reject an
+  explicit `null`. See the
+  [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
   - `"none"`
 
@@ -98154,6 +98170,8 @@ the `background` parameter set to `true` can be cancelled.
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -99469,6 +99487,12 @@ the `background` parameter set to `true` can be cancelled.
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -99668,11 +99692,12 @@ the `background` parameter set to `true` can be cancelled.
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -111153,13 +111178,21 @@ Content type: `application/json`
 
   - `effort: optional "none" or "minimal" or "low" or 4 more or null (default: "medium")`
 
-    Constrains effort on reasoning for reasoning models. Currently supported
-    values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-    Reducing reasoning effort can result in faster responses and fewer tokens
-    used on reasoning in a response. Not all reasoning models support every
-    value. See the
-    [reasoning guide](/api/docs/guides/reasoning)
-    for model-specific support.
+    Controls how much the model reasons. Lower effort can reduce latency and
+    reasoning token use. Supported values and defaults depend on the model
+    and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+    `xhigh`, and `max`.
+
+    The schema lists `medium` as the default. If you omit this field, the
+    model's default can be `none`. If you need `medium`, set it explicitly
+    when supported. A client that inserts `medium` can enable reasoning and
+    cause the API to reject a custom `temperature` or `top_p`.
+
+    When creating a response, use `reasoning.effort`. In Chat Completions,
+    use `reasoning_effort`. The same model can accept `max` on Responses
+    and reject it on Chat Completions. Chat Completions can reject an
+    explicit `null`. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     - `"none"`
 
@@ -111205,7 +111238,10 @@ Content type: `application/json`
 
   - `mode: optional string or "standard" or "pro"`
 
-    Controls the reasoning execution mode for the request.
+    Controls the reasoning execution mode for the request. Some models
+    support only `standard`. With those models, omit `reasoning.mode`
+    to use the default. See
+    [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
     When returned on a response, this is the effective execution mode.
 
@@ -111213,7 +111249,10 @@ Content type: `application/json`
 
     - `"standard" or "pro"`
 
-      Controls the reasoning execution mode for the request.
+      Controls the reasoning execution mode for the request. Some models
+      support only `standard`. With those models, omit `reasoning.mode`
+      to use the default. See
+      [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
       When returned on a response, this is the effective execution mode.
 
@@ -129139,11 +129178,12 @@ Content type: `application/json`
 
 - `prompt: optional BetaResponsePrompt or null`
 
-  Reference to a prompt template and its variables.
-
-  This field is deprecated in favor of
-  [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-  OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+  You can no longer use a saved prompt to create a response. If the API
+  returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+  `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+  Remove `prompt`, fill in the template variables, and send `model` and
+  `input` explicitly. Preserve the message roles, instructions, tools, and
+  other settings.
 
   - `id: string`
 
@@ -129247,13 +129287,21 @@ Content type: `application/json`
 
   - `effort: optional "none" or "minimal" or "low" or 4 more or null (default: "medium")`
 
-    Constrains effort on reasoning for reasoning models. Currently supported
-    values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-    Reducing reasoning effort can result in faster responses and fewer tokens
-    used on reasoning in a response. Not all reasoning models support every
-    value. See the
-    [reasoning guide](/api/docs/guides/reasoning)
-    for model-specific support.
+    Controls how much the model reasons. Lower effort can reduce latency and
+    reasoning token use. Supported values and defaults depend on the model
+    and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+    `xhigh`, and `max`.
+
+    The schema lists `medium` as the default. If you omit this field, the
+    model's default can be `none`. If you need `medium`, set it explicitly
+    when supported. A client that inserts `medium` can enable reasoning and
+    cause the API to reject a custom `temperature` or `top_p`.
+
+    When creating a response, use `reasoning.effort`. In Chat Completions,
+    use `reasoning_effort`. The same model can accept `max` on Responses
+    and reject it on Chat Completions. Chat Completions can reject an
+    explicit `null`. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     - `"none"`
 
@@ -129299,7 +129347,10 @@ Content type: `application/json`
 
   - `mode: optional string or "standard" or "pro"`
 
-    Controls the reasoning execution mode for the request.
+    Controls the reasoning execution mode for the request. Some models
+    support only `standard`. With those models, omit `reasoning.mode`
+    to use the default. See
+    [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
     When returned on a response, this is the effective execution mode.
 
@@ -129307,7 +129358,10 @@ Content type: `application/json`
 
     - `"standard" or "pro"`
 
-      Controls the reasoning execution mode for the request.
+      Controls the reasoning execution mode for the request. Some models
+      support only `standard`. With those models, omit `reasoning.mode`
+      to use the default. See
+      [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
       When returned on a response, this is the effective execution mode.
 
@@ -129405,6 +129459,8 @@ Content type: `application/json`
 
   What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
   We generally recommend altering this or `top_p` but not both.
+  When creating a response or chat completion, omit `temperature`
+  if your model and reasoning effort require the default of `1`.
 
   `minimum: 0`, `maximum: 2`
 
@@ -130792,6 +130848,12 @@ Content type: `application/json`
   are considered.
 
   We generally recommend altering this or `temperature` but not both.
+  The schema lists `1` as the default. When creating a response or
+  chat completion, omit `top_p` to use the default for your model
+  and API. Responses can reject an explicit `1` with reasoning
+  enabled. Chat Completions can reject `0` even with reasoning
+  disabled. See the
+  [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
   `minimum: 0`, `maximum: 1`
 
@@ -140478,6 +140540,8 @@ Content type: `application/json`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -141793,6 +141857,12 @@ Content type: `application/json`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -141992,11 +142062,12 @@ Content type: `application/json`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -153166,6 +153237,8 @@ Retrieves a model response with the given ID.
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -154481,6 +154554,12 @@ Retrieves a model response with the given ID.
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -154680,11 +154759,12 @@ Retrieves a model response with the given ID.
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -175571,6 +175651,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -176886,6 +176968,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -177085,11 +177173,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -187563,6 +187652,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -188878,6 +188969,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -189077,11 +189174,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -201644,6 +201742,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -202959,6 +203059,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -203158,11 +203264,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -213534,6 +213641,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -214849,6 +214958,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -215048,11 +215163,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -225713,6 +225829,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -227028,6 +227146,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -227227,11 +227351,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -237416,6 +237541,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -238731,6 +238858,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -238930,11 +239063,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -297226,6 +297360,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -298541,6 +298677,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -298740,11 +298882,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -311537,6 +311680,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
         What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
         We generally recommend altering this or `top_p` but not both.
+        When creating a response or chat completion, omit `temperature`
+        if your model and reasoning effort require the default of `1`.
 
         `minimum: 0`, `maximum: 2`
 
@@ -312852,6 +312997,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
         are considered.
 
         We generally recommend altering this or `temperature` but not both.
+        The schema lists `1` as the default. When creating a response or
+        chat completion, omit `top_p` to use the default for your model
+        and API. Responses can reject an explicit `1` with reasoning
+        enabled. Chat Completions can reject `0` even with reasoning
+        disabled. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         `minimum: 0`, `maximum: 1`
 
@@ -313051,11 +313202,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       - `prompt: optional BetaResponsePrompt or null`
 
-        Reference to a prompt template and its variables.
-
-        This field is deprecated in favor of
-        [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-        OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+        You can no longer use a saved prompt to create a response. If the API
+        returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+        `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+        Remove `prompt`, fill in the template variables, and send `model` and
+        `input` explicitly. Preserve the message roles, instructions, tools, and
+        other settings.
 
         - `id: string`
 
@@ -335801,11 +335953,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
     - `prompt: optional BetaResponsePrompt or null`
 
-      Reference to a prompt template and its variables.
-
-      This field is deprecated in favor of
-      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
-      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+      You can no longer use a saved prompt to create a response. If the API
+      returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+      `error.param` set to `prompt`, [move the prompt into your application](/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
 
       - `id: string`
 
@@ -335909,13 +336062,21 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       - `effort: optional "none" or "minimal" or "low" or 4 more or null (default: "medium")`
 
-        Constrains effort on reasoning for reasoning models. Currently supported
-        values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-        Reducing reasoning effort can result in faster responses and fewer tokens
-        used on reasoning in a response. Not all reasoning models support every
-        value. See the
-        [reasoning guide](/api/docs/guides/reasoning)
-        for model-specific support.
+        Controls how much the model reasons. Lower effort can reduce latency and
+        reasoning token use. Supported values and defaults depend on the model
+        and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+        `xhigh`, and `max`.
+
+        The schema lists `medium` as the default. If you omit this field, the
+        model's default can be `none`. If you need `medium`, set it explicitly
+        when supported. A client that inserts `medium` can enable reasoning and
+        cause the API to reject a custom `temperature` or `top_p`.
+
+        When creating a response, use `reasoning.effort`. In Chat Completions,
+        use `reasoning_effort`. The same model can accept `max` on Responses
+        and reject it on Chat Completions. Chat Completions can reject an
+        explicit `null`. See the
+        [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
         - `"none"`
 
@@ -335961,7 +336122,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       - `mode: optional string or "standard" or "pro"`
 
-        Controls the reasoning execution mode for the request.
+        Controls the reasoning execution mode for the request. Some models
+        support only `standard`. With those models, omit `reasoning.mode`
+        to use the default. See
+        [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
         When returned on a response, this is the effective execution mode.
 
@@ -335969,7 +336133,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
         - `"standard" or "pro"`
 
-          Controls the reasoning execution mode for the request.
+          Controls the reasoning execution mode for the request. Some models
+          support only `standard`. With those models, omit `reasoning.mode`
+          to use the default. See
+          [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
           When returned on a response, this is the effective execution mode.
 
@@ -336079,6 +336246,8 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
       We generally recommend altering this or `top_p` but not both.
+      When creating a response or chat completion, omit `temperature`
+      if your model and reasoning effort require the default of `1`.
 
       `minimum: 0`, `maximum: 2`
 
@@ -337466,6 +337635,12 @@ curl https://api.openai.com/v1/responses/resp_123 \
       are considered.
 
       We generally recommend altering this or `temperature` but not both.
+      The schema lists `1` as the default. When creating a response or
+      chat completion, omit `top_p` to use the default for your model
+      and API. Responses can reject an explicit `1` with reasoning
+      enabled. Chat Completions can reject `0` even with reasoning
+      disabled. See the
+      [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
       `minimum: 0`, `maximum: 1`
 
@@ -374629,13 +374804,21 @@ Content type: `application/json`
 
   - `effort: optional "none" or "minimal" or "low" or 4 more or null (default: "medium")`
 
-    Constrains effort on reasoning for reasoning models. Currently supported
-    values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-    Reducing reasoning effort can result in faster responses and fewer tokens
-    used on reasoning in a response. Not all reasoning models support every
-    value. See the
-    [reasoning guide](/api/docs/guides/reasoning)
-    for model-specific support.
+    Controls how much the model reasons. Lower effort can reduce latency and
+    reasoning token use. Supported values and defaults depend on the model
+    and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+    `xhigh`, and `max`.
+
+    The schema lists `medium` as the default. If you omit this field, the
+    model's default can be `none`. If you need `medium`, set it explicitly
+    when supported. A client that inserts `medium` can enable reasoning and
+    cause the API to reject a custom `temperature` or `top_p`.
+
+    When creating a response, use `reasoning.effort`. In Chat Completions,
+    use `reasoning_effort`. The same model can accept `max` on Responses
+    and reject it on Chat Completions. Chat Completions can reject an
+    explicit `null`. See the
+    [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
     - `"none"`
 
@@ -374681,7 +374864,10 @@ Content type: `application/json`
 
   - `mode: optional string or "standard" or "pro"`
 
-    Controls the reasoning execution mode for the request.
+    Controls the reasoning execution mode for the request. Some models
+    support only `standard`. With those models, omit `reasoning.mode`
+    to use the default. See
+    [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
     When returned on a response, this is the effective execution mode.
 
@@ -374689,7 +374875,10 @@ Content type: `application/json`
 
     - `"standard" or "pro"`
 
-      Controls the reasoning execution mode for the request.
+      Controls the reasoning execution mode for the request. Some models
+      support only `standard`. With those models, omit `reasoning.mode`
+      to use the default. See
+      [reasoning modes](/api/docs/guides/reasoning#reasoning-mode).
 
       When returned on a response, this is the effective execution mode.
 
@@ -381227,13 +381416,21 @@ Content type: `application/json`
 
 - `reasoning_effort: optional ReasoningEffort or null (default: "medium")`
 
-  Constrains effort on reasoning for reasoning models. Currently supported
-  values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`.
-  Reducing reasoning effort can result in faster responses and fewer tokens
-  used on reasoning in a response. Not all reasoning models support every
-  value. See the
-  [reasoning guide](/api/docs/guides/reasoning)
-  for model-specific support.
+  Controls how much the model reasons. Lower effort can reduce latency and
+  reasoning token use. Supported values and defaults depend on the model
+  and API. Values can include `none`, `minimal`, `low`, `medium`, `high`,
+  `xhigh`, and `max`.
+
+  The schema lists `medium` as the default. If you omit this field, the
+  model's default can be `none`. If you need `medium`, set it explicitly
+  when supported. A client that inserts `medium` can enable reasoning and
+  cause the API to reject a custom `temperature` or `top_p`.
+
+  When creating a response, use `reasoning.effort`. In Chat Completions,
+  use `reasoning_effort`. The same model can accept `max` on Responses
+  and reject it on Chat Completions. Chat Completions can reject an
+  explicit `null`. See the
+  [reasoning effort examples](/api/docs/guides/reasoning#reasoning-effort).
 
   - `"none"`
 

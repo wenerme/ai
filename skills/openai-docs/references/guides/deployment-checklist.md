@@ -65,7 +65,7 @@ When reasoning effort is not `none`, remove `temperature`, `top_p`, and
 `message.output_text.logprobs` from the Responses `include` array. Check
 [data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency)
 before selecting a model or processing tier. See the
-[GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-migrating-from-gpt-62-astra)
+[GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#migrating-from-gpt-62-astra)
 for settings to update when moving from GPT-6.2 Astra. Run representative evals before changing prompts or adding new
 capabilities. Compare task success, latency, input, output, reasoning, and
 cache-write tokens, and cost per successful task.
@@ -263,7 +263,7 @@ Prefer `text.verbosity` to control the default level of detail, then use the
 prompt to specify required content, structure, and length.
 
 Prompts also affect quality, token usage, cost, and latency. Review the
-[GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-prompting-best-practices)
+[GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices)
 when you tune verbosity and define how agents verify their work.
 
 Set lower verbosity for compact output
@@ -1647,10 +1647,16 @@ Responses requests can be stopped automatically.
 
 Check the HTTP status and `error.code` before choosing a recovery action. A
 `429` with `slow_down` means the request rate increased too quickly: follow
-`Retry-After` when present, reduce traffic, then ramp gradually. A `503` with
-`server_is_overloaded` means the requested model is temporarily overloaded:
-follow `Retry-After` when present, then retry. If the header is missing, increase
-retry delays exponentially with jitter and bound your retries. Billing, spend, and
+`Retry-After` when present, reduce traffic, then ramp gradually.
+
+A `503` with `server_is_overloaded` means the requested model is temporarily
+overloaded. Stop if the API returns `x-should-retry: false`. Retry only requests
+that are safe to repeat. Follow the [model overload steps](https://developers.openai.com/api/docs/guides/error-codes.md#model-overload).
+If neither `Retry-After-Ms` nor `Retry-After` gives a valid delay, use
+exponential backoff with jitter. Stop if the next attempt would exceed the
+job's deadline or attempt limit. Otherwise, wait the full delay before retrying.
+
+Billing, spend, and
 quota errors require action before retrying; do not treat every `429` as a
 temporary rate limit. See [rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-rapid-traffic-increases-and-model-overload)
 and [error codes](https://developers.openai.com/api/docs/guides/error-codes.md).

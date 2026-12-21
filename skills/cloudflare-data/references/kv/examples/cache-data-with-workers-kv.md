@@ -40,7 +40,7 @@ In the following `index.ts` file, the Worker fetches data from an external serve
 ```js
 export default {
 	async fetch(request, env, ctx) {
-		const EXPIRATION_TTL = 30; // Cache expiration in seconds
+		const EXPIRATION_TTL = 60; // Cache expiration in seconds (the minimum KV allows)
 		const url = "https://example.com";
 		const cacheKey = "cache-json-example";
 
@@ -91,13 +91,13 @@ function helperConvertToJSON(html) {
 
 // Helper function to extract title from HTML
 function helperExtractTitle(html) {
-	const titleMatch = html.match(/<title>(.\*?)<\/title>/i);
+	const titleMatch = html.match(/<title>(.*?)<\/title>/i);
 	return titleMatch ? titleMatch[1] : "No title found";
 }
 
 // Helper function to extract content from HTML
 function helperExtractContent(html) {
-	const bodyMatch = html.match(/<body>(.\*?)<\/body>/is);
+	const bodyMatch = html.match(/<body>(.*?)<\/body>/is);
 	if (!bodyMatch) return "No content found";
 
 	// Strip HTML tags for a simple text representation
@@ -120,7 +120,7 @@ interface Env {
 export default {
   async fetch(request, env, ctx): Promise<Response> {
 
-     const EXPIRATION_TTL = 30; // Cache expiration in seconds
+     const EXPIRATION_TTL = 60; // Cache expiration in seconds (the minimum KV allows)
     const url = 'https://example.com';
     const cacheKey = "cache-json-example";
 
@@ -168,13 +168,13 @@ const lastUpdated = new Date().toISOString();
 
 // Helper function to extract title from HTML
 function helperExtractTitle(html: string) {
-const titleMatch = html.match(/<title>(.\*?)<\/title>/i);
+const titleMatch = html.match(/<title>(.*?)<\/title>/i);
 return titleMatch ? titleMatch[1] : 'No title found';
 }
 
 // Helper function to extract content from HTML
 function helperExtractContent(html: string) {
-const bodyMatch = html.match(/<body>(.\*?)<\/body>/is);
+const bodyMatch = html.match(/<body>(.*?)<\/body>/is);
 if (!bodyMatch) return 'No content found';
 
     // Strip HTML tags for a simple text representation
@@ -202,7 +202,7 @@ export default defineConfig({
   	name: "<ENTER_WORKER_NAME>",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-11-25",
+  	compatibilityDate: "2026-12-21",
   	observability: {
   		enabled: true,
   	},
@@ -222,7 +222,7 @@ Wrangler
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-21",
 	"observability": {
 		"enabled": true
 	},
@@ -241,7 +241,7 @@ name = "<ENTER_WORKER_NAME>"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-21"
 
 [observability]
 enabled = true
@@ -269,5 +269,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/#page","headline":"Cache data with Workers KV","description":"Example of how to use Workers KV to build a distributed application configuration store.","url":"https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/","inLanguage":"en","image":"https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/og.png?v=d034fb8d76bfb54c","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/#page","headline":"Cache data with Workers KV","description":"Example of how to use Workers KV to build a distributed application configuration store.","url":"https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/","inLanguage":"en","image":"https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/og.png?v=d034fb8d76bfb54c","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

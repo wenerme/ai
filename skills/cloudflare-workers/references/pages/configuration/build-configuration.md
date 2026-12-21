@@ -52,7 +52,7 @@ If you are not using a preset and do not need a build step, leave the **Build co
 | React (Vite) | `npm run build` | `dist` |
 | Gatsby | `npx gatsby build` | `public` |
 | Next.js (Static HTML Export) | `npx next build` | `out` |
-| Nuxt.js | `npm run build` | `dist` |
+| Nuxt | `npm run build` | `dist` |
 | Qwik | `npm run build` | `dist` |
 | Remix | `npm run build` | `build/client` |
 | Svelte | `npm run build` | `public` |

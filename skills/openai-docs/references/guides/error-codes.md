@@ -8,6 +8,7 @@ This guide includes an overview on error codes you might see from both the [API]
 
 | Code                                                         | Overview                                                                                                                                                                                                                                                                                          |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 400 - Bad request                                            | [Identify the cause](#fix-http-400-errors) before deciding whether to send another request.                                                                                                                                                                                                       |
 | 400 - Invalid `service_tier` argument                        | **Cause:** The requested or resolved service tier is not allowed for the project. <br /> **Solution:** Set `service_tier` to a tier allowed for the project, or update the allowed service tiers in [project settings](https://platform.openai.com/settings/).                                    |
 | 401 - Invalid Authentication                                 | **Cause:** Invalid Authentication <br /> **Solution:** Ensure the correct [API key](https://platform.openai.com/settings/organization/api-keys) and requesting organization are being used.                                                                                                       |
 | 401 - Incorrect API key provided                             | **Cause:** The requesting API key is not correct. <br /> **Solution:** Ensure the API key used is correct, clear your browser cache, or [generate a new one](https://platform.openai.com/settings/organization/api-keys).                                                                         |
@@ -15,19 +16,36 @@ This guide includes an overview on error codes you might see from both the [API]
 | 401 - IP not authorized                                      | **Cause:** Your request IP does not match the configured IP allowlist for your project or organization. <br /> **Solution:** Send the request from the correct IP, or update your [IP allowlist settings](https://platform.openai.com/settings/organization/security/ip-allowlist).               |
 | 403 - Country, region, or territory not supported            | **Cause:** You are accessing the API from an unsupported country, region, or territory. <br /> **Solution:** Please see [this page](https://developers.openai.com/api/docs/supported-countries.md) for more information.                                                                                                          |
 | 404 - Not found                                              | **Cause:** The requested resource was not found for this request. <br /> **Solution:** Check the requested resource ID. If `error.code` is `model_not_found`, follow the [model availability checks](https://developers.openai.com/api/docs/guides/rate-limits.md#model-availability).                                            |
-| 429 - Credit balance exhausted                               | **Code:** `credit_balance_exhausted` <br /> **Cause:** Your organization has no prepaid credits remaining. <br /> **Solution:** [Add credits](https://platform.openai.com/settings/organization/billing) to continue using the API.                                                               |
+| 429 - Credit balance exhausted                               | **Code:** `credit_balance_exhausted` <br /> **Cause:** The balance for this request is depleted. <br /> **Solution:** Confirm who pays and which balance the request uses. If you're unsure, ask the project's billing administrator. Add credits only if that balance is prepaid and depleted.   |
 | 429 - Rate limit reached for requests                        | **Cause:** You are sending requests too quickly. <br /> **Solution:** Pace your requests and follow the `Retry-After` header when it's present. Read the [Rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits.md).                                                                                        |
 | 429 - Slow down                                              | **Type:** `rate_limit_error` <br /> **Code:** `slow_down` <br /> **Cause:** Your request rate increased too quickly. <br /> **Solution:** Follow the `Retry-After` header when it's present, reduce your request rate, and increase it gradually.                                                 |
-| 429 - Organization spend limit reached                       | **Code:** `organization_spend_limit_exceeded` <br /> **Cause:** Your organization reached its enforced spend limit. <br /> **Solution:** Increase or remove your [organization spend limit](https://platform.openai.com/settings/organization/limits).                                            |
+| 429 - Organization spend limit reached                       | **Code:** `organization_spend_limit_exceeded` <br /> **Cause:** The request's API organization reached its monthly hard spend limit. <br /> **Solution:** Ask its owner to verify the organization ID in the dashboard before reviewing the [spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md).         |
 | 429 - Project spend limit reached                            | **Code:** `project_spend_limit_exceeded` <br /> **Cause:** Your project reached its enforced spend limit. <br /> **Solution:** Increase or remove the spend limit in your [project settings](https://platform.openai.com/settings/).                                                              |
 | 429 - API key spend limit reached                            | **Code:** `api_key_spend_limit_exceeded` <br /> **Cause:** Your project API key reached its monthly hard spend limit. <br /> **Solution:** Increase or remove the key's limit in [API key settings](https://platform.openai.com/settings/organization/api-keys), or wait for the monthly reset.   |
 | 429 - Organization usage limit reached                       | **Code:** `organization_usage_limit_exceeded` <br /> **Cause:** Your organization reached its OpenAI-assigned usage limit. <br /> **Solution:** Request a higher [approved usage limit](https://platform.openai.com/settings/organization/limits) or [contact support](https://help.openai.com/). |
 | 500 - The server had an error while processing your request  | **Cause:** Issue on our servers. <br /> **Solution:** Retry your request after a brief wait and contact us if the issue persists. Check the [status page](https://status.openai.com/).                                                                                                            |
-| 503 - Model temporarily overloaded                           | **Type:** `service_unavailable_error` <br /> **Code:** `server_is_overloaded` <br /> **Cause:** The requested model is temporarily overloaded. <br /> **Solution:** Follow the `Retry-After` header when it's present, then retry your request.                                                   |
+| [503 - Model temporarily overloaded](#model-overload)        | **Type:** `service_unavailable_error` <br /> **Code:** `server_is_overloaded` <br /> **Cause:** The model is temporarily overloaded. <br /> **Solution:** Stop retrying on `x-should-retry: false` or at the deadline or attempt limit. After the full delay, retry only requests safe to repeat. |
 
 For billing-related errors, inspect `error.code` to identify the specific cause. The broader `error.type` can still be `insufficient_quota`.
 
-Retrying billing, spend, or quota errors won't restore API access. Update the relevant credits or limits before sending another request.
+Retrying billing, spend, or quota errors won't restore API access. Resolve the confirmed billing or limit issue before resuming affected requests.
+
+## Fix HTTP 400 errors
+
+Check `error.code` for the reason and `error.param` for the field that failed. Either can be missing or `null`. The type `invalid_request_error` alone doesn't identify the cause. Read `error.message` and check the [endpoint's parameters](https://developers.openai.com/api/reference/overview). Don't retry if the cause is unclear.
+
+In Responses, `invalid_prompt` can mean a policy block or an input error. Check the message before deciding what to do.
+
+If a policy or moderation check blocked the request, stop retries and cancel queued copies of the request. Record the decision with the job. Don't resubmit the same input after a restart or as a new job. Explain the decision to the user when it's safe to do so. If you think the block was a mistake, [contact support](#persistent-errors) without resending the request.
+
+For a confirmed input error, correct the request before retrying.
+
+- **Responses.** If you receive `saved_prompts_deprecated`, [move the saved prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object.md). Remove `prompt`, fill in the template variables, and send `model` and `input` explicitly. Preserve the message roles, instructions, tools, and other settings.
+- **Embeddings.** If the message identifies an invalid `input` format, check the [accepted input types](https://developers.openai.com/api/reference/resources/embeddings/methods/create). Split strings and token arrays into separate batches. For each batch, save a list of the items' original positions in batch order. Use each result's `index` to look up its original position in that list. Keep the results from successful batches and correct the input only for rejected batches. If the request's `input` array is empty, restore the missing items or skip the request if there's nothing to embed.
+
+Test the correction on one affected job. If the API identifies another invalid field, correct it too. For example, if the API rejects `dimensions`, check whether the embedding model supports that setting and whether the value you requested is valid for that model.
+
+Before resuming other jobs, confirm that you received the expected result. For [streaming Responses](https://developers.openai.com/api/docs/guides/streaming-responses.md#read-the-responses), wait for `response.completed`. For [background Responses](https://developers.openai.com/api/docs/guides/background.md), retrieve the completed response.
 
 ## WebSocket mode errors
 
@@ -124,9 +142,12 @@ To resolve this error, please follow these steps:
 ### 429 - Credit balance exhausted
 
 
-The `credit_balance_exhausted` error indicates that your organization's prepaid credit balance is depleted.
+The `credit_balance_exhausted` error doesn't identify who pays for the request. The organization selected in your dashboard may use a different balance from the one used for this request.
 
-To restore API access, [add credits in your billing settings](https://platform.openai.com/settings/organization/billing).
+1. Check the API key's project and any `OpenAI-Organization` and `OpenAI-Project` headers you sent. If you can't confirm who pays or which funding source the request uses, ask the project's billing administrator before adding credits or pausing other jobs.
+2. Pause only jobs that use the depleted balance.
+3. If the request uses prepaid credits, select the paying organization in [Billing](https://platform.openai.com/settings/organization/billing). Add credits only if that balance is depleted.
+4. Once funding is available, resume one affected job. Confirm that you received the expected result before resuming the others.
 
 
 
@@ -182,9 +203,13 @@ Enterprise customers whose pay-as-you-go traffic routinely hits ramp-rate limits
 ### 429 - Organization spend limit reached
 
 
-The `organization_spend_limit_exceeded` error indicates that your organization reached its enforced monthly [spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md). The limit applies to API traffic across all projects in the organization.
+The `organization_spend_limit_exceeded` error means the request's API organization reached its monthly hard spend limit. The limit applies across all projects in that organization.
 
-To restore API access, increase or remove the limit in your [organization limit settings](https://platform.openai.com/settings/organization/limits). Otherwise, access resumes after the monthly limit resets.
+Check the API key's project and any `OpenAI-Organization` and `OpenAI-Project` headers you sent. The request's API organization can differ from the one selected in the dashboard or the one paying for the request. If you're unsure which organization the request used, ask the project owner.
+
+Pause only requests that use the affected API organization. Jobs in other organizations can continue. Ask an owner of the affected organization to select it in the dashboard and verify the organization ID before reviewing the [spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md).
+
+If the owner raises or removes the limit, wait for the change to take effect. Otherwise, wait for the monthly reset. Resume one affected job and confirm that you received the expected result before resuming the others.
 
 
 
@@ -231,12 +256,20 @@ To restore API access, request a higher [approved usage limit](https://platform.
 
 
 
+<a id="model-overload"></a>
+
+
+
 ### 503 - Model temporarily overloaded
 
 
 A `503` response with the `service_unavailable_error` type and `server_is_overloaded` code indicates that the requested model does not have enough capacity to process your request at the moment.
 
-If a `Retry-After` header is present, wait at least as long as it specifies before retrying. If it's missing, increase the delay between retries. If the error continues, check the [status page](https://status.openai.com/) for an active incident.
+1. Retry only if the request is safe to repeat. Stop if the API returns `x-should-retry: false` or the caller cancels. If an attempt may have succeeded, check your job record. Don't retry while the outcome is unknown.
+2. Use one retry loop with a deadline and an attempt limit for the job. Count the first send and all retries. If your application schedules retries, [disable SDK retries](https://developers.openai.com/api/docs/guides/rate-limits.md#retrying-with-exponential-backoff) before the first send.
+3. Check `Retry-After-Ms` first. It gives the delay in milliseconds. If it's missing or invalid, `Retry-After` gives the wait in seconds or the earliest retry time as an HTTP date. If neither header gives a valid delay, use exponential backoff with jitter. Stop if the next attempt would exceed either limit. Otherwise, wait at least the full delay.
+
+If the error continues, check the [status page](https://status.openai.com/) for an active incident.
 
 
 
@@ -246,25 +279,31 @@ If a `Retry-After` header is present, wait at least as long as it specifies befo
 
 Python raises `RateLimitError` for `429` responses and `InternalServerError` for `503` responses. If your handler previously caught only one of these classes for throttling and overload, handle both and inspect `error.code`. Video overload, for example, now returns `503` where it previously returned `429`. See [migration guidance](https://developers.openai.com/api/docs/guides/rate-limits.md#update-existing-error-handlers) for the endpoint-specific changes.
 
-| Type                     | Overview                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| APIConnectionError       | **Cause:** Issue connecting to our services. <br /> **Solution:** Check your network settings, proxy configuration, SSL certificates, or firewall rules.                                                                                                                                                                                                                                                                                 |
-| APITimeoutError          | **Cause:** Request timed out. <br /> **Solution:** Retry your request after a brief wait and contact us if the issue persists.                                                                                                                                                                                                                                                                                                           |
-| AuthenticationError      | **Cause:** Your API key or token was invalid, expired, or revoked. <br /> **Solution:** Check your API key or token and make sure it is correct and active. You may need to generate a new one from your account dashboard.                                                                                                                                                                                                              |
-| BadRequestError          | **Cause:** Your request was malformed or missing some required parameters, such as a token or an input. <br /> **Solution:** The error message should advise you on the specific error made. Check the [documentation](https://developers.openai.com/api/reference/overview) for the specific API method you are calling and make sure you are sending valid and complete parameters. You may also need to check the encoding, format, or size of your request data. |
-| ConflictError            | **Cause:** The resource was updated by another request. <br /> **Solution:** Try to update the resource again and ensure no other requests are trying to update it.                                                                                                                                                                                                                                                                      |
-| InternalServerError      | **Cause:** Issue on our side. <br /> **Solution:** Retry your request after a brief wait and contact us if the issue persists.                                                                                                                                                                                                                                                                                                           |
-| NotFoundError            | **Cause:** The API returned HTTP `404`. <br /> **Solution:** Follow the 404 guidance in [API errors](#api-errors).                                                                                                                                                                                                                                                                                                                       |
-| PermissionDeniedError    | **Cause:** The API returned HTTP `403`. <br /> **Solution:** Check `error.code`. For `misalignment_policy_violation`, stop further actions for the affected conversation, do not automatically retry, and follow [Handle a stopped request](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md#handle-a-stopped-request). For access errors, check your API key, organization ID, and resource ID.                                   |
-| RateLimitError           | **Cause:** The API returned `429` for throttling, a billing issue, or a quota issue. <br /> **Solution:** Check `error.code` and [choose the recovery action](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-a-429-after-sdk-retries).                                                                                                                                                                                                              |
-| UnprocessableEntityError | **Cause:** Unable to process the request despite the format being correct. <br /> **Solution:** Please try the request again.                                                                                                                                                                                                                                                                                                            |
+| Type                     | Overview                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| APIConnectionError       | **Cause:** The SDK couldn't connect or lost the connection. <br /> **Solution:** Check your connection and review any result you received. The server may already have accepted the request.                                                                                                                                                                                                                                                      |
+| APITimeoutError          | **Cause:** The SDK timed out. <br /> **Solution:** Retry only if the user still wants the result, time remains, and repeating the request is safe.                                                                                                                                                                                                                                                                                                |
+| AuthenticationError      | **Cause:** Your API key or token was invalid, expired, or revoked. <br /> **Solution:** Check your API key or token and make sure it is correct and active. You may need to generate a new one from your account dashboard.                                                                                                                                                                                                                       |
+| BadRequestError          | **Cause:** The API rejected the request with HTTP 400. <br /> **Solution:** Check the exception's `code` and `param`. If either is `None`, read the message and check the [endpoint's parameters](https://developers.openai.com/api/reference/overview). [Identify the cause](#fix-http-400-errors) before sending another request. For policy or moderation blocks, stop retries. If the cause is invalid input, correct it and verify that you received the expected result. |
+| ConflictError            | **Cause:** The resource was updated by another request. <br /> **Solution:** Try to update the resource again and ensure no other requests are trying to update it.                                                                                                                                                                                                                                                                               |
+| InternalServerError      | **Cause:** Issue on our side. <br /> **Solution:** For HTTP `503` with the code `server_is_overloaded`, follow the [model overload steps](#model-overload). For other server errors, retry your request after a brief wait and contact us if the issue persists.                                                                                                                                                                                  |
+| NotFoundError            | **Cause:** The API returned HTTP `404`. <br /> **Solution:** Follow the 404 guidance in [API errors](#api-errors).                                                                                                                                                                                                                                                                                                                                |
+| PermissionDeniedError    | **Cause:** The API returned HTTP `403`. <br /> **Solution:** Check `error.code`. For `misalignment_policy_violation`, stop further actions for the affected conversation, do not automatically retry, and follow [Handle a stopped request](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md#handle-a-stopped-request). For access errors, check your API key, organization ID, and resource ID.                                            |
+| RateLimitError           | **Cause:** The API returned HTTP 429 for throttling, billing, or quota. <br /> **Solution:** Check the exception's `code`. For `credit_balance_exhausted`, [confirm who pays and which balance the request uses](#api-errors). For `organization_spend_limit_exceeded`, [identify the request's API organization](#api-errors). For other causes, [choose the recovery action](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-a-429-after-sdk-retries).      |
+| UnprocessableEntityError | **Cause:** Unable to process the request despite the format being correct. <br /> **Solution:** Please try the request again.                                                                                                                                                                                                                                                                                                                     |
+
+Catch `APITimeoutError` before its parent class, `APIConnectionError`. Either error can occur after HTTP `200` while you read a stream. The server may still be processing the request.
+
+- If the user stops a request, record the stop and close the stream. To stop a background response, [cancel it by ID](https://developers.openai.com/api/docs/guides/background.md#cancelling-a-background-response). Never automatically retry a request the user stopped.
+- For other interruptions, record timeouts and lost connections separately. If the cause is unclear, record it as unknown. Keep any completed result you received. Partial output alone doesn't confirm completion.
+- If the connection drops and you still need the result, you can [resume a streaming background response](https://developers.openai.com/api/docs/guides/background.md#streaming-a-background-response) with its ID and the sequence number of the last response event you processed.
 
 
 
 ### APIConnectionError
 
 
-An `APIConnectionError` indicates that your request could not reach our servers or establish a secure connection. This could be due to a network issue, a proxy configuration, an SSL certificate, or a firewall rule.
+An `APIConnectionError` can occur before the request reaches the server or while the SDK reads the response.
 
 If you encounter an `APIConnectionError`, please try the following steps:
 
@@ -284,11 +323,9 @@ If you encounter an `APIConnectionError`, please try the following steps:
 ### APITimeoutError
 
 
-A `APITimeoutError` error indicates that your request took too long to complete and our server closed the connection. This could be due to a network issue, a heavy load on our services, or a complex request that requires more processing time.
+An `APITimeoutError` means the SDK timed out. It doesn't tell you whether the server finished processing the request.
 
-If you encounter a `APITimeoutError` error, please try the following steps:
-
-- Wait a few seconds and retry your request. Sometimes, the network congestion or the load on our services may be reduced and your request may succeed on the second attempt.
+- Before sending another request, check for a result and account for any retries the SDK has already made. Don't repeat work or replay output the user already received.
 - Check your network settings and make sure you have a stable and fast internet connection. You may need to switch to a different network, use a wired connection, or reduce the number of devices or applications using your bandwidth.
 - If the issue persists, check out our persistent errors next steps section.
 
@@ -318,15 +355,7 @@ If you encounter an `AuthenticationError`, please try the following steps:
 
 
 
-An `BadRequestError` (formerly `InvalidRequestError`) indicates that your request was malformed or missing some required parameters, such as a token or an input. This could be due to a typo, a formatting error, or a logic error in your code.
-
-If you encounter an `BadRequestError`, please try the following steps:
-
-- Read the error message carefully and identify the specific error made. The error message should advise you on what parameter was invalid or missing, and what value or format was expected.
-- Check the [API Reference](https://developers.openai.com/api/reference/overview) for the specific API method you were calling and make sure you are sending valid and complete parameters. You may need to review the parameter names, types, values, and formats, and ensure they match the documentation.
-- Check the encoding, format, or size of your request data and make sure they are compatible with our services. You may need to encode your data in UTF-8, format your data in JSON, or compress your data if it is too large.
-- Test your request using a tool like Postman or curl and make sure it works as expected. You may need to debug your code and fix any errors or inconsistencies in your request logic.
-- If the issue persists, check out our persistent errors next steps section.
+Python raises `BadRequestError` for HTTP 400. If `code` or `param` is `None`, read the message. [Identify the cause](#fix-http-400-errors) before sending another request.
 
 
 
@@ -341,7 +370,7 @@ An `InternalServerError` indicates that something went wrong on our side when pr
 
 We apologize for any inconvenience and we are working hard to resolve any issues as soon as possible. You can [check our system status page](https://status.openai.com/) for more information.
 
-If you encounter an `InternalServerError`, please try the following steps:
+For HTTP `503` with the code `server_is_overloaded`, follow the [model overload steps](#model-overload). Use the following steps for other server errors.
 
 - Wait a few seconds and retry your request. Sometimes, the issue may be resolved quickly and your request may succeed on the second attempt.
 - Check our status page for any ongoing incidents or maintenance that may affect our services. If there is an active incident, please follow the updates and wait until it is resolved before retrying your request.
@@ -360,7 +389,9 @@ Our support team will investigate the issue and get back to you as soon as possi
 
 The Python SDK raises `RateLimitError` for HTTP `429` responses. It may have already retried the request. Check the exception's `code` before deciding what to do next.
 
-- For `credit_balance_exhausted`, pause affected work until you [add credits](https://platform.openai.com/settings/organization/billing) and the balance is available. For a spend limit error, [review the relevant limit](https://developers.openai.com/api/docs/guides/spend-limits.md) before resuming.
+- For `credit_balance_exhausted`, [confirm who pays and which balance the request uses](#api-errors). Pause only jobs that use the depleted balance.
+- For `organization_spend_limit_exceeded`, [identify the request's API organization](#api-errors) and ask its owner to review the limit.
+- For a project or API key spend limit, [review the relevant limit](https://developers.openai.com/api/docs/guides/spend-limits.md) before resuming.
 - For `rate_limit_exceeded` or `slow_down`, reduce traffic. If `Retry-After` is present, wait at least that long before trying again.
 
 See [how to configure SDK retries and handle 429 errors](https://developers.openai.com/api/docs/guides/rate-limits.md#retrying-with-exponential-backoff).
@@ -371,19 +402,24 @@ See [how to configure SDK retries and handle 429 errors](https://developers.open
 
 ### Persistent errors
 
-If the issue persists, [contact our support team via chat](https://help.openai.com/en/) and provide them with the following information:
+If the issue persists, [contact support](https://help.openai.com/en/). Include the request ID, endpoint, model, request timestamp and time zone, HTTP status, and error code if available.
 
-- The model you were using
-- The error message and code you received
-- The request data and headers you sent
-- The timestamp and timezone of your request
-- Any other relevant details that may help us diagnose the issue
+Remove API keys, authorization headers, private inputs, and encrypted content from any error message or example you share. Don't try to reproduce a suspected policy or moderation block.
 
 Our support team will investigate the issue and get back to you as soon as possible. Note that our support queue times may be long due to high demand. You can also [post in our Community Forum](https://community.openai.com) but be sure to omit any sensitive information.
 
 ### Handling errors
 
-We advise you to programmatically handle errors returned by the API. To do so, you may want to use a code snippet like below:
+These examples print error details and can exit normally after a failed request. Use synthetic input and check that you received the expected output. Don't log raw exceptions in your application. Messages and field paths can contain private input.
+
+Some examples label all HTTP 429 errors as rate limits. Check the error code.
+
+- For `credit_balance_exhausted`, [confirm who pays and which balance the request uses](#api-errors).
+- For `organization_spend_limit_exceeded`, [identify the request's API organization](#api-errors) and ask its owner to review the limit.
+- For `api_key_spend_limit_exceeded`, pause only requests that use the affected key and [check how to restore access](#api-errors).
+- For other 429 errors, [check the cause after SDK retries](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-a-429-after-sdk-retries).
+
+For `model_not_found`, [check model availability](https://developers.openai.com/api/docs/guides/rate-limits.md#model-availability) with the credentials from the failed request.
 
 ```typescript
 import OpenAI from "openai";

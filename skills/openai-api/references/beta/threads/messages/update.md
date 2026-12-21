@@ -98,7 +98,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :user,
@@ -349,7 +349,7 @@ openai = OpenAI()
 conversation_id = "conv_123"
 
 response = openai.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[{"role": "user", "content": "What are the 5 Ds of dodgeball?"}],
     conversation=conversation_id,
 )
@@ -383,7 +383,7 @@ for run.Status == openai.RunStatusQueued || run.Status == openai.RunStatusInProg
 
 ```go
 _, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-	Model: "gpt-6.2-astra",
+	Model: "gpt-6.3-astra",
 	Input: responses.ResponseNewParamsInputUnion{OfInputItemList: responses.ResponseInputParam{
 		responses.ResponseInputItemParamOfMessage("What are the 5 Ds of dodgeball?", responses.EasyInputMessageRoleUser),
 	}},
@@ -432,7 +432,7 @@ const client = new OpenAI();
 const conversationId = "conv_123";
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [{ role: "user", content: "What are the five Ds of dodgeball?" }],
   conversation: conversationId,
 });
@@ -473,7 +473,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :user,
@@ -676,12 +676,14 @@ conversation = openai.conversations.create(items=items)
 
 ## Comparing full examples
 
-These historical examples show two dependencies to remove from older chat apps. The Assistants API example uses retired endpoints. The Responses API example uses a saved prompt ID. For a new integration, [configure the request in code](#from-assistants-to-prompts).
+Select **Responses API** and **Java** to see a chat app that sends a model and instructions on every turn. It keeps a separate conversation for each session.
+
+The other chat apps below are historical examples. They use retired Assistants endpoints or saved prompt IDs. For new integrations, [configure the request in code](#from-assistants-to-prompts).
 
 ### User chat app
 
 <details>
-<summary>Historical chat app examples</summary>
+<summary>Compare chat app examples</summary>
 
 
 
@@ -870,9 +872,9 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.openai.client.OpenAIClient;
 import com.openai.core.ObjectMappers;
+import com.openai.models.ChatModel;
 import com.openai.models.conversations.ConversationCreateParams;
 import com.openai.models.responses.ResponseCreateParams;
-import com.openai.models.responses.ResponsePrompt;
 import com.openai.models.responses.ResponseStatus;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -886,8 +888,6 @@ import java.util.stream.Collectors;
 public final class AssistantsMigrationResponsesChatAppExample {
   private AssistantsMigrationResponsesChatAppExample() {}
 
-  // Replace this illustrative ID with a stored prompt configured in your project.
-  private static final String PROMPT_ID = "pmpt_123";
   private static final int MAX_REQUEST_BYTES = 65_536;
 
   private static final class Session {
@@ -962,7 +962,8 @@ public final class AssistantsMigrationResponsesChatAppExample {
                   .responses()
                   .create(
                       ResponseCreateParams.builder()
-                          .prompt(ResponsePrompt.builder().id(PROMPT_ID).build())
+                          .model(ChatModel.GPT_6_LUNA)
+                          .instructions("Answer concisely using the conversation history.")
                           // A string input is a user message in the Responses API.
                           .input(content)
                           .conversation(session.conversationId)

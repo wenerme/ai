@@ -20,6 +20,8 @@ See [feature and endpoint deprecations](#feature-and-endpoint-deprecations) for 
 
 ## Upcoming deprecations
 
+The [listed text-to-speech replacement](#2026-10-01-text-to-speech-models) can't run on `/v1/audio/speech`. If you choose this replacement, use the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). Check the voice, audio format, and data retention requirements. The generated speech may not match your text word for word. If you need an exact reading, compare the complete recording with the source text.
+
 
 
 
@@ -92,6 +94,8 @@ These notice periods give customers time to evaluate recommended replacement mod
 
 ## Migration guidance
 
+A `model_not_found` error alone doesn't confirm retirement. [Check model availability](https://developers.openai.com/api/docs/guides/rate-limits.md#model-availability). If the API confirms that the model has retired, stop retrying that ID.
+
 Check which parameters and tools the recommended replacement supports.
 
 - For `gpt-6.2-sol`, [check the API and model parameters](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md#update-api-and-model-parameters).
@@ -99,6 +103,12 @@ Check which parameters and tools the recommended replacement supports.
 - In Codex, invoke the [OpenAI Docs skill](https://github.com/openai/codex/tree/main/codex-rs/skills/src/assets/samples/openai-docs) with `$openai-docs` and ask it to migrate your project to the recommended replacement.
 
 Before switching production traffic, use the same tasks to compare quality, latency, and cost per successful task, including usage from retries and corrections. If the old model has shut down, use saved outputs, timings, and usage as your baseline.
+
+For jobs that send requests in parallel, test the replacement before resuming the queue.
+
+1. Choose a replacement model explicitly and check its [pricing](https://developers.openai.com/api/docs/pricing.md).
+2. Run one pending item with the credentials, organization, project, endpoint, and settings the updated job will use. If the job lacks access to that model, leave the remaining items queued.
+3. Wait for a complete, usable result. Keep the result and resume only the unfinished items.
 
 Look for model IDs in your eval assertions, including nested ones. If you replace a grader, [check how often the new grader agrees with human labels](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md#llm-as-a-judge-and-model-graders). Use the same grader and rubric to score saved and new outputs.
 

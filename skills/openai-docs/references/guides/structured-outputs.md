@@ -329,7 +329,7 @@ In practice:
 
 ### Structured Outputs vs JSON mode
 
-Structured Outputs is the evolution of [JSON mode](#json-mode). While both ensure valid JSON is produced, only Structured Outputs ensure schema adherence. Both Structured Outputs and JSON mode are supported in the Responses API, Chat Completions API, Assistants API, Fine-tuning API and Batch API.
+Structured Outputs is the evolution of [JSON mode](#json-mode). While both ensure valid JSON is produced, only Structured Outputs ensure schema adherence. Both Structured Outputs and JSON mode are supported in the Responses API, Chat Completions API, Fine-tuning API and Batch API.
 
 We recommend always using Structured Outputs instead of JSON mode when possible.
 
@@ -341,7 +341,7 @@ However, Structured Outputs with `response_format: {type: "json_schema", ...}` i
 | **Outputs valid JSON**                     | Yes                                                                                                                            | Yes                                        |
 | **Adheres to schema**                      | Yes (see [supported schemas](#supported-schemas))                                               | No                                         |
 | **Compatible models**                      | `gpt-4o-mini`, `gpt-4o-2024-08-06`, and later                                                                                  | `gpt-3.5-turbo`, `gpt-4-*`, `gpt-4o-*`, and compatible GPT-5 models |
-| **Enabling**                               | `text: { format: { type: "json_schema", "strict": true, "schema": ... } }`                                       | `text: { format: { type: "json_object" } }` |
+| **Enabling**                               | `text: { format: { type: "json_schema", "name": "math_response", "strict": true, "schema": ... } }`                                       | `text: { format: { type: "json_object" } }` |
 
 
 
@@ -2079,18 +2079,7 @@ To maximize the quality of model generations, we recommend the following:
 
 
 
-To use Structured Outputs, specify
-
-
-```json
-text: { format: { type: "json_schema", "strict": true, "schema": … } }
-```
-
-
-
-
-For example:
-
+Set `text.format.type` to `"json_schema"`. In `text.format`, give the format a `name`, put your JSON Schema in `schema`, and set `strict` to `true`.
 
 ```typescript
 const response = await openai.responses.create({
