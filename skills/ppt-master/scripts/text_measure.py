@@ -339,13 +339,21 @@ def wrap_text(
         letter_spacing=letter_spacing,
         include_headroom=include_headroom,
     )
-    units = _protected_units(text)
-    if not units:
-        return [''], [0.0], []
+    lines, widths, oversized = [], [], []
+    for _, line, width in _wrap_units(_protected_units(text), max_width, lambda _, s: measure_text(s, **style)):
+        lines.append(line)
+        widths.append(width)
+        if line and width > max_width:
+            oversized.append((line, width))
+    return lines, widths, oversized
 
-    lines: list[str] = []
-    widths: list[float] = []
-    oversized: list[tuple[str, float]] = []
+
+def _wrap_units(units, max_width, measure):
+    """Yield the start unit, text and measured width for each plain or styled line."""
+    if not units:
+        yield 0, '', 0.0
+        return
+
     start = 0
     while start < len(units):
         fit_widths: dict[int, float] = {}
@@ -354,7 +362,7 @@ def wrap_text(
         while end < len(units):
             candidate_end = end + 1
             candidate = _joined_units(units, start, candidate_end)
-            candidate_width = measure_text(candidate, **style)
+            candidate_width = measure(start, candidate)
             if candidate_width > max_width:
                 break
             fit_widths[candidate_end] = candidate_width
@@ -363,17 +371,11 @@ def wrap_text(
             end = candidate_end
 
         if end == len(units):
-            line = _joined_units(units, start, end)
-            lines.append(line)
-            widths.append(fit_widths[end])
+            yield start, _joined_units(units, start, end), fit_widths[end]
             break
 
         if end == start:
-            unit = units[start].lstrip(' ')
-            unit_width = measure_text(unit, **style)
-            lines.append(unit)
-            widths.append(unit_width)
-            oversized.append((unit, unit_width))
+            yield start, candidate, candidate_width
             start += 1
             continue
 
@@ -384,10 +386,8 @@ def wrap_text(
             >= fit_widths[end] * _PREFERRED_BREAK_MIN_FILL - 1e-6
         ):
             line_end = preferred_end
-        lines.append(_joined_units(units, start, line_end))
-        widths.append(fit_widths[line_end])
+        yield start, _joined_units(units, start, line_end), fit_widths[line_end]
         start = line_end
-    return lines, widths, oversized
 
 
 def _render_wrapped_svg(lines: list[str], *, x: float, dy: float, y: float | None) -> str:
@@ -476,13 +476,11 @@ def _roles_from_spec_lock(
             )
             fallback = 'title_family' if display_role else 'body_family'
             family = rows.get(fallback, '') or rows.get('font_family', '')
-            if fallbacks is not None:
+            if family and fallbacks is not None:
                 fallbacks[role] = fallback
-        if not family:
-            raise ValueError(
-                f'spec_lock.md typography role {role!r} has no resolvable font family'
-            )
-        roles[role] = (family, size)
+        # Size-only locks leave the face open until an explicit --role is supplied.
+        if family:
+            roles[role] = (family, size)
     return roles
 
 
@@ -940,8 +938,6 @@ def _run_calibrate(args: argparse.Namespace) -> int:
             row for row in _ordered_roles(roles)
             if row[0] in named_roles or row[0] not in previous_roles
         ]
-        if not ordered_roles:
-            raise ValueError('no typography size roles were found')
         source = 'spec_lock.md' if lock_path.is_file() else '--role'
         payload = _calibration_payload(
             ordered_roles,
@@ -965,7 +961,7 @@ def _run_calibrate(args: argparse.Namespace) -> int:
         )
         if args.outline and not (project_path / 'design_spec.md').is_file():
             payload['notes'].append(
-                'no design_spec.md in this project (Quick writes none), so the '
+                'no design_spec.md in this project (Quick Mode writes none), so the '
                 '--outline column has no §IX source and stays empty'
             )
         bold_roles = sorted(name for name, row in merged_roles.items() if row.get('weight') == 'bold')
@@ -976,6 +972,8 @@ def _run_calibrate(args: argparse.Namespace) -> int:
             'realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: '
             'bold widens Latin and digits about 7%, while the bundled advance '
             'table gives CJK one width for both weights'
+            if merged_roles else
+            'no typography roles with both family and size; supply --role NAME:FAMILY:SIZE to calibrate'
         )
         output_path.parent.mkdir(parents=True, exist_ok=True)
         rendered_json = json.dumps(payload, ensure_ascii=False, indent=2)

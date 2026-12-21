@@ -49,6 +49,7 @@ The job reports information from the check to the page.
 | [Pending migrations](#pending-migrations-check) | When the page loads | `pending_migrations` |
 | [Batched background migrations](#batched-background-migrations-check) | When the page loads | `batched_background_migrations` |
 |  panel | When the page loads | None |
+|  panel | When the page loads | `autovacuum_backlog` |
 |  panels | When the page loads | `autovacuum_settings` |
 | [Collation health](#collation-health-check) | When you select  | None |
 | [Loose foreign keys backlog](#loose-foreign-keys-backlog-check) | When you select  | None |
@@ -81,6 +82,29 @@ column requires PostgreSQL 18 or later.
 The Type, Running for, and Anti-wraparound fields require a database role that can read the
 activity of other backends. Grant the database role that GitLab uses membership in `pg_monitor`.
 Without this membership, the progress columns still work, but these fields show `Not available`.
+
+### Autovacuum backlog
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277746) in GitLab 19.8.
+
+The  section also contains the
+ panel. This panel shows the result of the
+[autovacuum backlog check](#autovacuum-backlog-check): its warning, how many autovacuum workers
+are running, and up to 20 of the tables. The
+ column shows the dead tuples
+of a table against its threshold, for example `250,000 of 200,000 (125%)`.
+
+A row can carry these badges:
+
+- : The table is over its vacuum threshold or its analyze
+  threshold.
+- : A vacuum of the table is running. The table
+  shows  instead when the
+  [vacuum activity](#vacuum-activity) panel cannot list the vacuum: on PostgreSQL 16 and earlier,
+  and for a vacuum that another database role runs, such as an autovacuum, when the database role
+  that GitLab uses is not a member of `pg_monitor`.
+- : The table sets
+  `autovacuum_enabled = false` in its storage parameters.
 
 ### Autovacuum configuration
 
@@ -154,7 +178,7 @@ The following tasks are available:
 | `gitlab:db:diagnostics:search_path` | [Search path](#search-path-check) |  page |
 | `gitlab:db:diagnostics:timeouts` | [Timeouts](#timeouts-check) |  page |
 | `gitlab:db:diagnostics:autovacuum_settings` | [Autovacuum settings](#autovacuum-settings-check) |  page |
-| `gitlab:db:diagnostics:autovacuum_backlog` | [Autovacuum backlog](#autovacuum-backlog-check) | None |
+| `gitlab:db:diagnostics:autovacuum_backlog` | [Autovacuum backlog](#autovacuum-backlog-check) |  page |
 | `gitlab:db:diagnostics:planner_statistics` | [Planner statistics](#planner-statistics-check) |  page |
 | `gitlab:db:diagnostics:pending_migrations` | [Pending migrations](#pending-migrations-check) |  page |
 | `gitlab:db:diagnostics:batched_background_migrations` | [Batched background migrations](#batched-background-migrations-check) |  page |
@@ -393,7 +417,9 @@ task reports each database.
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277750) in GitLab 19.7.
 
 The autovacuum backlog check lists tables whose dead tuples exceed their autovacuum threshold. It
-also reports how many autovacuum workers are running. The check runs only in the Rake task.
+also reports how many autovacuum workers are running. On the page, this is the
+[autovacuum backlog](#autovacuum-backlog) panel, for the `main` database. The Rake task reports
+each database.
 
 To report the number of running workers, the database role that GitLab uses must be a member of
 `pg_monitor`.

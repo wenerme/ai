@@ -8,102 +8,73 @@ aliases:
 
 ## Using the built-in server
 
-Before you enable HTTPS, make sure that you have valid SSL/TLS certificates.
-You could use self-generated certificates for evaluation and testing. Please run `gitea cert --host [HOST]` to generate a self signed certificate.
+1. Get a TLS certificate and private key. For a self-signed test certificate, run `gitea cert --host [HOST]`.
+2. In `cert.pem`, put the server certificate first, then the intermediates in order.
+3. In [`app.ini`](./config-cheat-sheet.md#server-server), use absolute paths or paths relative to `GITEA_CUSTOM`.
 
-If you are using Apache or nginx on the server, it's recommended to check the [reverse proxy guide](./reverse-proxies.md).
-
-To use Gitea's built-in HTTPS support, you must change your `app.ini` file:
-
-```ini
-[server]
-PROTOCOL  = https
-ROOT_URL  = https://git.example.com:3000/
-HTTP_PORT = 3000
-CERT_FILE = cert.pem
-KEY_FILE  = key.pem
-```
-
-Note that if your certificate is signed by a third party certificate authority (i.e. not self-signed), then cert.pem should contain the certificate chain. The server certificate must be the first entry in cert.pem, followed by the intermediaries in order (if any). The root certificate does not have to be included because the connecting client must already have it in order to establish the trust relationship.
-To learn more about the config values, please checkout the [Config Cheat Sheet](./config-cheat-sheet.md#server-server).
-
-For the `CERT_FILE` or `KEY_FILE` field, the file path is relative to the `GITEA_CUSTOM` environment variable when it is a relative path. It can be an absolute path as well.
+   ```ini
+   [server]
+   PROTOCOL  = https
+   ROOT_URL  = https://git.example.com:3000/
+   HTTP_PORT = 3000
+   CERT_FILE = cert.pem
+   KEY_FILE  = key.pem
+   ```
 
 ### Setting up HTTP redirection
 
-The Gitea server is only able to listen to one port; to redirect HTTP requests to the HTTPS port, you will need to enable the HTTP redirection service:
+Enable a port for HTTP redirects. In Docker, publish it in `docker-compose.yml`.
 
 ```ini
 [server]
 REDIRECT_OTHER_PORT = true
-; Port the redirection service should listen on
 PORT_TO_REDIRECT = 3080
 ```
 
-If you are using Docker, make sure that this port is configured in your `docker-compose.yml` file.
-
 ## Using ACME (Default: Let's Encrypt)
 
-[ACME](https://tools.ietf.org/html/rfc8555) is a Certificate Authority standard protocol that allows you to automatically request and renew SSL/TLS certificates. [Let's Encrypt](https://letsencrypt.org/) is a free publicly trusted Certificate Authority server using this standard. Only `HTTP-01` and `TLS-ALPN-01` challenges are implemented. In order for ACME challenges to pass and verify your domain ownership, external traffic to the gitea domain on port `80` (`HTTP-01`) or port `443` (`TLS-ALPN-01`) has to be served by the gitea instance. Setting up [HTTP redirection](#setting-up-http-redirection) and port-forwards might be needed for external traffic to route correctly. Normal traffic to port `80` will otherwise be automatically redirected to HTTPS. **You must consent** to the ACME provider's terms of service (default Let's Encrypt's [terms of service](https://letsencrypt.org/documents/LE-SA-v1.2-November-15-2017.pdf)).
+[ACME](https://tools.ietf.org/html/rfc8555) requests and renews certificates automatically.
 
-Minimum setup using the default Let's Encrypt:
+1. Set `ROOT_URL` to your public HTTPS URL, including any nonstandard port.
+2. Forward port 80 to the [HTTP redirect port](#setting-up-http-redirection) for `HTTP-01` or port 443 to `HTTP_PORT` for `TLS-ALPN-01`.
+3. Accept your provider's terms and configure ACME in `app.ini`. See [Let's Encrypt's terms](https://letsencrypt.org/repository/).
 
 ```ini
 [server]
 PROTOCOL=https
-DOMAIN=git.example.com
+ROOT_URL=https://git.example.com/
 ENABLE_ACME=true
 ACME_ACCEPTTOS=true
 ACME_DIRECTORY=https
-;; Email can be omitted here and provided manually at first run, after which it is cached
 ACME_EMAIL=email@example.com
 ```
 
-Minimum setup using a [smallstep CA](https://github.com/smallstep/certificates), refer to [their tutorial](https://smallstep.com/docs/tutorials/acme-challenge) for more information.
+For a [smallstep CA](https://smallstep.com/docs/tutorials/acme-protocol-acme-clients/), set `ACME_URL`.
 
 ```ini
 [server]
 PROTOCOL=https
-DOMAIN=git.example.com
+ROOT_URL=https://git.example.com/
 ENABLE_ACME=true
 ACME_ACCEPTTOS=true
 ACME_URL=https://ca.example.com/acme/acme/directory
-;; Can be omitted if using the system's trust is preferred
 ;ACME_CA_ROOT=/path/to/root_ca.crt
 ACME_DIRECTORY=https
 ACME_EMAIL=email@example.com
 ```
 
-To learn more about the config values, please checkout the [Config Cheat Sheet](./config-cheat-sheet.md#server-server).
-
-> **warning**: `ACME_DIRECTORY` is where the account key and the issued certificates are
-cached, and the default `https` is a relative path, resolved against the working
-directory of the Gitea process. In the official Docker image that working
-directory is `/app/gitea`, which is part of the container and not of the `/data`
-volume, so every recreated container starts without an account and without
-certificates and asks the CA for new ones. Let's Encrypt allows
-[5 certificates per week](https://letsencrypt.org/docs/rate-limits/) for the
-same set of domains, after which the instance is left without a working
-certificate until the limit expires.
-
-Point the setting at a path inside the volume when running in a container:
+> **warning**: Persist `ACME_DIRECTORY` to keep your account key and certificates when recreating containers.
+For the standard Docker image, use the `/data` volume.
 
 ```ini title="app.ini"
 [server]
 ACME_DIRECTORY=/data/gitea/https
 ```
 
-The rootless image keeps its working directory (`/var/lib/gitea`) in a volume,
-so it is only affected when that volume is not persisted.
+For the rootless image, persist `/var/lib/gitea`.
 
 ## Using a reverse proxy
 
-Setup up your reverse proxy as shown in the [reverse proxy guide](../administration/reverse-proxies.md).
+[Configure your reverse proxy](./reverse-proxies.md), then enable HTTPS in [Nginx](https://nginx.org/en/docs/http/configuring_https_servers.html), [Apache](https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html) or [Caddy](https://caddyserver.com/docs/automatic-https).
 
-After that, enable HTTPS by following one of these guides:
-
-- [nginx](https://nginx.org/en/docs/http/configuring_https_servers.html)
-- [apache2/httpd](https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html)
-- [caddy](https://caddyserver.com/docs/tls)
-
-> **note**: Enabling HTTPS only at the proxy level is referred as [TLS Termination Proxy](https://en.wikipedia.org/wiki/TLS_termination_proxy). The proxy server accepts incoming TLS connections, decrypts the contents, and passes the now unencrypted contents to Gitea. This is normally fine as long as both the proxy and Gitea instances are either on the same machine, or on different machines within private network (with the proxy is exposed to outside network). If your Gitea instance is separated from your proxy over a public network, or if you want full end-to-end encryption, you can also [enable HTTPS support directly in Gitea using built-in server](#using-the-built-in-server) and forward the connections over HTTPS instead.
+> **note**: Proxy over HTTP only on the same host or a private network. Otherwise, [enable HTTPS in Gitea](#using-the-built-in-server) and proxy over HTTPS.

@@ -8,55 +8,38 @@ aliases:
 
 # Push
 
-There are some additional features when pushing commits to Gitea server.
+## Open a pull request after pushing
 
-## Open PR through Push
-
-When you push commits to a non-default branch for the first time,
-you will receive a link you can click on to visit the compare page of your branch compared to your main branch.
-From there, it's easy to create a pull request, even if you want to target another branch.
+When you push a non-default branch, Gitea links to the open pull request against the default branch. If none exists, use the comparison link to open one.
 
 [Gitea Push Hint]
 
-## Push Options
+## Push options
 
-In Gitea `1.13`, support for some [push options](https://git-scm.com/docs/git-push#Documentation/git-push.txt--oltoptiongt)
-were added.
+Repository admins can set these [push options](https://git-scm.com/docs/git-push#Documentation/git-push.txt--oltoptiongt) to `true` or `false` on the first push to an empty repository.
 
-### Supported Options
+- `repo.private` controls visibility. Set it to `false` for a public repository.
+- `repo.template` marks the repository as a template.
 
-- `repo.private` (true|false) - Change the repository's visibility.
-
-  This is particularly useful when combined with push-to-create.
-
-- `repo.template` (true|false) - Change whether the repository is a template.
-
-Example of changing a repository's visibility to public:
+With `FORCE_PRIVATE = true` under `[repository]`, only site admins can make repositories public.
 
 ```shell
 git push -o repo.private=false -u origin main
 ```
 
-## Push To Create
+See [AGit](../issues-prs/agit.md) for pull request options.
 
-Push to create is a feature that allows you to push to a repository that does not exist yet in Gitea. This is useful for automation and for allowing users to create repositories without having to go through the web interface. This feature is disabled by default.
+## Create a repository by pushing
 
-### Enabling Push To Create
+Push to create is off by default. `DEFAULT_PUSH_CREATE_PRIVATE` sets the initial visibility.
 
-In the `app.ini` file, set `ENABLE_PUSH_CREATE_USER` to `true` and `ENABLE_PUSH_CREATE_ORG` to `true` if you want to allow users to create repositories in their own user account and in organizations they are a member of respectively. Restart Gitea for the changes to take effect. You can read more about these two options in the [Configuration Cheat Sheet](../../administration/config-cheat-sheet.md#repository-repository).
-
-### Using Push To Create
-
-Assuming you have a git repository in the current directory, you can push to a repository that does not exist yet in Gitea by running the following command:
+1. Enable one or both options under [`[repository]`](../../administration/config-cheat-sheet.md#repository-repository) in `app.ini`.
+   - `ENABLE_PUSH_CREATE_USER = true` allows personal repositories.
+   - `ENABLE_PUSH_CREATE_ORG = true` allows repositories in organizations where you can create them.
+2. Restart Gitea.
+3. Add an SSH or HTTPS remote for the new repository and push.
 
 ```shell
-# Add the remote you want to push to
 git remote add origin git@{domain}:{username}/{repo name that does not exist yet}.git
-
-# push to the remote
 git push -u origin main
 ```
-
-This assumes you are using an SSH remote, but you can also use HTTPS remotes as well.
-
-Push-to-create will default to the visibility defined by `DEFAULT_PUSH_CREATE_PRIVATE` in `app.ini`.

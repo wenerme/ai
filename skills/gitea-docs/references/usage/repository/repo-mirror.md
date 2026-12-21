@@ -7,87 +7,48 @@ aliases:
 
 # Mirror Repository
 
-Repository mirroring allows for the mirroring of repositories to and from external sources. You can use it to mirror branches, tags, and commits between repositories.
-
-## Use cases
-
-The following are some possible use cases for repository mirroring:
-
-- You migrated to Gitea but still need to keep your project in another source. In that case, you can simply set it up to mirror to Gitea (pull) and all the essential history of commits, tags, and branches are available in your Gitea instance.
-- You have old projects in another source that you don’t use actively anymore, but don’t want to remove for archiving purposes. In that case, you can create a push mirror so that your active Gitea repository can push its changes to the old location.
+Pull mirrors copy branches, tags and commits to Gitea. Push mirrors copy them to the remote.
+Mirrors sync periodically. For an immediate sync, select **Synchronize Now** in repository settings.
 
 ## Pulling from a remote repository
 
-For an existing remote repository, you can set up pull mirroring as follows:
+> **warning**: You can't convert an existing Gitea repository to a pull mirror.
 
-1. Select **New Migration** in the **Create...** menu on the top right.
-2. Select the remote repository service.
-3. Enter a repository URL.
-4. If the repository needs authentication fill in your authentication information.
-5. Check the box **This repository will be a mirror**.
-6. Select **Migrate repository** to save the configuration.
-
-The repository now gets mirrored periodically from the remote repository. You can force a sync by selecting **Synchronize Now** in the repository settings.
-
-> **warning**: :exclamation::exclamation: You can only set up pull mirroring for repos that don't exist yet on your instance. Once the repo is created, you can't convert it into a pull mirror anymore. :exclamation::exclamation:
+1. Select **Create...** > **New Migration** and choose the remote service.
+2. Enter the repository URL and any required credentials.
+3. Check **This repository will be a mirror** and select **Migrate Repository**.
 
 ## Pushing to a remote repository
 
-For an existing repository, you can set up push mirroring as follows:
+> **warning**: Push mirrors force-push and overwrite changes on the remote.
 
-1. In your repository, go to **Settings** > **Repository**, and then the **Mirror Settings** section.
-2. Enter a repository URL.
-3. If the repository needs authentication expand the **Authorization** section and fill in your authentication information. Note that the requested **password** can also be your access token.
-4. Select **Add Push Mirror** to save the configuration.
+1. Open **Settings** > **Repository** > **Mirror Settings**.
+2. Enter the **Git Remote Repository URL**.
+3. If required, enter your username under **Authorization**. Use your password or access token as **Password**.
+4. Optionally select **Sync when commits are pushed** or disable periodic sync.
+5. Select **Add Push Mirror**.
 
-The repository now gets mirrored periodically to the remote repository. You can force a sync by selecting **Synchronize Now**. In case of an error a message displayed to help you resolve it.
+### GitHub
 
-> **warning**: :exclamation::exclamation: This will force push to the remote repository. This will overwrite any changes in the remote repository! :exclamation::exclamation:
+1. Create the GitHub repository or use one with the same history.
+2. Create a [personal access token](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) with `public_repo` for a public repository or `repo` for a private one. Add `workflow` for GitHub Actions.
+3. Use `https://github.com/<your_github_group>/<your_github_project>.git` and your GitHub username.
 
-### Setting up a push mirror from Gitea to GitHub
+### GitLab
 
-To set up a mirror from Gitea to GitHub, you need to follow these steps:
+1. Create a [personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) with `write_repository`.
+2. Use `https://<destination host>/<your_gitlab_group_or_name>/<your_gitlab_project>.git` and `oauth2` as **Username**.
 
-1. Create a [GitHub personal access token](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) with the *public_repo* box checked. Also check the **workflow** checkbox in case your repo uses GitHub Actions for continuous integration.
-2. Create a repository with that name on GitHub. Unlike Gitea, GitHub does not support creating repositories by pushing to the remote. You can also use an existing remote repo if it has the same commit history as your Gitea repo.
-3. In the settings of your Gitea repo, fill in the **Git Remote Repository URL**: `https://github.com/<your_github_group>/<your_github_project>.git`.
-4. Fill in the **Authorization** fields with your GitHub username and the personal access token as **Password**.
-5. (Optional, available on Gitea 1.18+) Select `Sync when new commits are pushed` so that the mirror will be updated as well as soon as there are changes. You can also disable the periodic sync if you like.
-6. Select **Add Push Mirror** to save the configuration.
+### Bitbucket
 
-The repository pushes shortly thereafter. To force a push, select the **Synchronize Now** button.
+1. Create a [Bitbucket API token](https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/) with `read:repository:bitbucket` and `write:repository:bitbucket`.
+2. Use `https://bitbucket.org/<your_bitbucket_group_or_name>/<your_bitbucket_project>.git` and your Bitbucket username.
 
-### Setting up a push mirror from Gitea to GitLab
+## Mirroring over SSH
 
-To set up a mirror from Gitea to GitLab, you need to follow these steps:
+Only repository or organization owners can set up SSH mirroring.
+For migrations and pull mirrors, select the **Git** service.
 
-1. Create a [GitLab personal access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) with *write_repository* scope.
-2. Fill in the **Git Remote Repository URL**: `https://<destination host>/<your_gitlab_group_or_name>/<your_gitlab_project>.git`.
-3. Fill in the **Authorization** fields with `oauth2` as **Username** and your GitLab personal access token as **Password**.
-4. Select **Add Push Mirror** to save the configuration.
-
-The repository pushes shortly thereafter. To force a push, select the **Synchronize Now** button.
-
-### Setting up a push mirror from Gitea to Bitbucket
-
-To set up a mirror from Gitea to Bitbucket, you need to follow these steps:
-
-1. Create a [Bitbucket app password](https://support.atlassian.com/bitbucket-cloud/docs/app-passwords/) with the *Repository Write* box checked.
-2. Fill in the **Git Remote Repository URL**: `https://bitbucket.org/<your_bitbucket_group_or_name>/<your_bitbucket_project>.git`.
-3. Fill in the **Authorization** fields with your Bitbucket username and the app password as **Password**.
-4. Select **Add Push Mirror** to save the configuration.
-
-The repository pushes shortly thereafter. To force a push, select the **Synchronize Now** button.
-
-### Mirror an existing ssh repository
-
-Currently Gitea supports no ssh push mirrors. You can work around this by adding a `post-receive` hook to your Gitea repository that pushes manually.
-
-1. Make sure the user running Gitea has access to the git repo you are trying to mirror to from shell.
-2. On the web interface at the repository settings > git hooks add a post-receive hook for the mirror. I.e.
-
-```
-#!/usr/bin/env bash
-git push --mirror --quiet git@github.com:username/repository.git &>/dev/null &
-echo "GitHub mirror initiated .."
-```
+1. Generate a **Managed SSH Key** under **Settings** > **SSH / GPG Keys** or in the organization settings.
+2. Add the public key to the remote. Grant write access for push mirrors.
+3. Enter an SSH URL such as `git@example.com:owner/repo.git` or `ssh://git@example.com:2222/owner/repo.git`. Leave the username and password blank.

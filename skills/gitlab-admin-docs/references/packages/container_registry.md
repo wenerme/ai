@@ -25,6 +25,8 @@ Registry, see the [user documentation](../../user/packages/container_registry/_i
 
 ## Enable the container registry
 
+- Support for ECDSA signing keys [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276089) in GitLab 19.7.
+
 The process for enabling the container registry depends on the type of installation you use.
 
 ### Linux package installations
@@ -85,6 +87,8 @@ Where:
 | `key`     | The private key location that is a pair of Registry's `rootcertbundle`. |
 | `path`    | This should be the same directory like specified in Registry's `rootdirectory`. This path needs to be readable by the GitLab user, the web-server user and the Registry user. |
 | `issuer`  | This should be the same value as configured in Registry's `issuer`. |
+
+The private key in `key` must be an RSA key, or an ECDSA key that uses the P-256, P-384, or P-521 curve.
 
 A Registry init file is not shipped with GitLab if you install it from source.
 Hence, [restarting GitLab](../restart_gitlab.md#self-compiled-installations) does not restart the Registry should
@@ -1021,6 +1025,7 @@ You can use GitLab as an auth endpoint with an external container registry.
    registry to communicate securely. You need to create a certificate-key
    pair, configuring the external container registry with the public
    certificate (`rootcertbundle`) and configuring GitLab with the private key.
+   The private key must be an RSA key, or an ECDSA key that uses the P-256, P-384, or P-521 curve.
    To do that, add the following to `/etc/gitlab/gitlab.rb`:
 
    ```ruby

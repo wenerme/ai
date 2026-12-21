@@ -110,6 +110,12 @@ To check an install:
 sudo gitlab-rake gitlab:db:pg_ash:status
 ```
 
+To show the vendored and installed `pg_ash` versions:
+
+```shell
+sudo gitlab-rake gitlab:db:pg_ash:info
+```
+
 To remove `pg_ash` and every sample it holds:
 
 ```shell
@@ -128,6 +134,12 @@ To check an install:
 
 ```shell
 kubectl exec -it <toolbox-pod-name> -- gitlab-rake gitlab:db:pg_ash:status
+```
+
+To show the vendored and installed `pg_ash` versions:
+
+```shell
+kubectl exec -it <toolbox-pod-name> -- gitlab-rake gitlab:db:pg_ash:info
 ```
 
 To remove `pg_ash` and every sample it holds:
@@ -150,6 +162,12 @@ To check an install:
 sudo docker exec -t <container-name> gitlab-rake gitlab:db:pg_ash:status
 ```
 
+To show the vendored and installed `pg_ash` versions:
+
+```shell
+sudo docker exec -t <container-name> gitlab-rake gitlab:db:pg_ash:info
+```
+
 To remove `pg_ash` and every sample it holds:
 
 ```shell
@@ -168,6 +186,12 @@ To check an install:
 
 ```shell
 sudo -u git -H bundle exec rake gitlab:db:pg_ash:status RAILS_ENV=production
+```
+
+To show the vendored and installed `pg_ash` versions:
+
+```shell
+sudo -u git -H bundle exec rake gitlab:db:pg_ash:info RAILS_ENV=production
 ```
 
 To remove `pg_ash` and every sample it holds:

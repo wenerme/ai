@@ -6,7 +6,7 @@ Migrate from Gitea to GitLab.
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 - Ability to import projects with a `.` in their path [added](https://gitlab.com/gitlab-org/gitlab/-/issues/434175) in GitLab 16.11.
-- An **Imported** badge on some imported items [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461208) in GitLab 17.2.
+- An  badge on some imported items [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461208) in GitLab 17.2.
 - [Changed on GitLab.com](https://gitlab.com/groups/gitlab-org/-/work_items/14667) to [post-migration user contribution and membership mapping](mapping/post_migration_mapping.md) in GitLab 17.8.
 - Post-migration user and contribution membership mapping [enabled on GitLab.com and GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/176675) in GitLab 17.8.
 
@@ -32,7 +32,7 @@ importer also supports an [alternative method](#alternative-method-of-mapping) o
 When importing:
 
 - Repository public access is retained. If a repository is private in Gitea, it's created as private in GitLab as well.
-- Imported issues, merge requests, and comments have an **Imported** badge in GitLab.
+- Imported issues, merge requests, and comments have an  badge in GitLab.
 - Because Gitea is not an OAuth provider, the author or assignee cannot be mapped to users on
   your GitLab instance. The project creator (usually the user who started the import process)
   is then set as the author. For issues, you can still see the original Gitea author.
@@ -53,23 +53,26 @@ to grant GitLab access to your repositories.
 
 To import your Gitea repositories:
 
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
+1. In the upper-right corner, select  () and .
+1. Select .
 1. To start the import authorization process, select **Gitea**.
 1. Go to `https://your-gitea-instance/user/settings/applications`. Replace `your-gitea-instance` with the host of your
    Gitea instance.
-1. Select **Generate New Token**.
+1. Select .
 1. Enter a token description.
-1. Select **Generate Token**.
+1. Select .
 1. Copy the token hash.
 1. Go back to GitLab and provide the token to the Gitea importer.
-1. Select **List your Gitea repositories** and wait while GitLab reads your repositories' information. When complete,
+1. Select  and wait while GitLab reads your repositories' information. When complete,
    GitLab displays the importer page to select the repositories to import. From there, you can view the import statuses
    of your Gitea repositories:
 
    - Those that are being imported show a started status.
    - Those already successfully imported are green with a done status.
-   - Those that aren't yet imported have **Import** on the right side of the table.
-   - Those that are already imported have **Re-import** on the right side of the table.
+   - Those that aren't yet imported have  on the right side of the table.
+   - Those that are already imported have  on the right side of the table.
+     To import one again, select  () > .
+     Specify a new name and select  again.
 
 1. To finish importing Gitea repositories, you can:
 

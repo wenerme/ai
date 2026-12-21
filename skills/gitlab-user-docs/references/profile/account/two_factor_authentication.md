@@ -50,7 +50,7 @@ To register an OTP authenticator:
 1. Configure your device.
    1. Install a compatible OTP application on your device. For example:
       - Cloud-based (recommended because you can restore access if you lose the hardware device):
-        - [Authy](https://authy.com/).
+        - [Authy](https://www.authy.com/).
         - [Cisco Duo](https://duo.com/).
       - Other (proprietary):
         - [Google Authenticator](https://support.google.com/accounts/answer/1066447?hl=en).

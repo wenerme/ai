@@ -20,10 +20,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 from types import ModuleType
@@ -101,23 +104,94 @@ def _add_bookmarks(pptx: Path, pdf: Path, engine: ModuleType) -> int:
     return len(titles)
 
 
-def _run(command: list[str]) -> None:
-    result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=300)
+def _find_soffice() -> str | None:
+    """Prefer PATH, then check the platform's standard LibreOffice installs."""
+    executable = shutil.which("soffice") or shutil.which("libreoffice")
+    if executable:
+        return executable
+    candidates = []
+    if sys.platform == "darwin":
+        binary = "Applications/LibreOffice.app/Contents/MacOS/soffice"
+        candidates = [Path("/") / binary, Path.home() / binary]
+    elif sys.platform == "win32":
+        for name in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+            root = os.environ.get(name, "").strip()
+            if root:
+                base = Path(root) / "Programs" if name == "LOCALAPPDATA" else Path(root)
+                candidates.append(base / "LibreOffice/program/soffice.exe")
+    return next((str(path) for path in candidates if path.is_file()), None)
+
+
+def _libreoffice_env(work: Path) -> dict[str, str] | None:
+    """Isolate Linux desktop state while keeping HOME for user-installed fonts."""
+    if not sys.platform.startswith("linux"):
+        return None
+    env = os.environ.copy()
+    for key, folder in (
+        ("XDG_CONFIG_HOME", "config"), ("XDG_CACHE_HOME", "cache"), ("XDG_RUNTIME_DIR", "runtime"),
+    ):
+        path = work / folder
+        path.mkdir(mode=0o700, exist_ok=True)
+        env[key] = str(path)
+    return env
+
+
+def _run(command: list[str], *, env: dict[str, str] | None = None) -> None:
+    result = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace", timeout=300)
     if result.returncode:
         detail = (result.stderr or result.stdout).strip()
         raise RuntimeError(f"{command[0]} exited with {result.returncode}: {detail}")
 
 
+def _needs_libreofficekit(soffice: str) -> bool:
+    """Use the selected installation's embedded engine if Linux denies local IPC."""
+    if not sys.platform.startswith("linux"):
+        return False
+    if not Path(soffice).resolve().with_name("libmergedlo.so").is_file():
+        return False
+    try:
+        # Linux autobind leaves no filesystem entry and needs no listener.
+        with socket.socket(socket.AF_UNIX) as probe:
+            probe.bind("")
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return False
+
+
 def _convert(soffice: str, pptx: Path, work: Path, fmt: str) -> Path:
     """Require a fresh result even when LibreOffice reports success without a file."""
-    _run([
-        soffice, "--headless", f"-env:UserInstallation={(work / 'profile').as_uri()}",
-        "--convert-to", fmt, "--outdir", str(work), str(pptx),
-    ])
     path = work / f"{pptx.stem}.{fmt}"
+    if _needs_libreofficekit(soffice):
+        worker = _SCRIPTS_DIR / "pptx_delivery/libreofficekit.py"
+        command = [sys.executable, str(worker), soffice, str(pptx), str(path)]
+    else:
+        command = [
+            soffice, "--headless", f"-env:UserInstallation={(work / 'profile').as_uri()}",
+            "--convert-to", fmt, "--outdir", str(work), str(pptx),
+        ]
+    _run(command, env=_libreoffice_env(work))
     if not path.is_file() or not path.stat().st_size:
         raise RuntimeError(f"LibreOffice produced no {fmt.upper()}. Check that {pptx} opens in Impress.")
     return path
+
+
+def _cleanup_work(work: Path) -> None:
+    """Allow Windows a moment to release LibreOffice's remaining file handles."""
+    for attempt in range(4):
+        try:
+            shutil.rmtree(work)
+            return
+        except FileNotFoundError:
+            return
+        except OSError as exc:
+            if sys.platform != "win32":
+                raise
+            if attempt == 3:
+                print(f"Warning: could not remove preview directory {work}: {exc}", file=sys.stderr)
+                return
+            time.sleep(0.1)
 
 
 def _render_pngs(pdf: Path, dpi: int, engine: ModuleType | None) -> list[Path]:
@@ -137,21 +211,46 @@ def _render_pngs(pdf: Path, dpi: int, engine: ModuleType | None) -> list[Path]:
     return images
 
 
+def _prune_stale_pngs(png_dir: Path, keep: set[Path], *, draft: bool) -> None:
+    """Remove superseded numbered pages, leaving unrelated files in shared directories."""
+    for path in png_dir.glob("slide-*.png"):
+        if path in keep or not path.stem.removeprefix("slide-").isdecimal():
+            continue
+        if path.is_symlink() or not path.is_file():
+            continue
+        if not draft:
+            # Only the draft staging directory is reserved exclusively for previews.
+            with path.open("rb") as stream:
+                if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+                    continue
+        path.unlink()
+
+
 def _preview(args: argparse.Namespace, engine: ModuleType | None) -> dict:
-    pptx = args.pptx.resolve()
+    source = args.pptx.absolute()
+    draft = source.match("validation/preview/draft.pptx")
+    if draft and any(path.is_symlink() for path in (source, source.parent, source.parent.parent)):
+        raise ValueError(f"Use a draft path without symlinks: {source}")
+    pptx = source.resolve()
     if pptx.suffix.lower() != ".pptx" or not pptx.is_file():
         raise ValueError(f"Provide an existing .pptx file: {pptx}")
-    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    soffice = _find_soffice()
     if not soffice:
         raise RuntimeError("Install LibreOffice Impress and add soffice or libreoffice to PATH.")
 
-    out = (args.out_dir or pptx.with_name(f"{pptx.stem}_preview")).resolve()
-    pdf = (args.pdf or out / f"{pptx.stem}.pdf").resolve()
-    png_dir = (args.png_dir or out / "png").resolve()
-    sheet = (args.contact_sheet or out / "contact_sheet.png").resolve()
+    def resolve_output(path: Path) -> Path:
+        if draft and path.is_symlink():
+            raise ValueError(f"Use a preview output without symlinks: {path}")
+        return path.resolve()
+
+    default_out = pptx.parent if draft else pptx.with_name(f"{pptx.stem}_preview")
+    out = resolve_output(args.out_dir or default_out)
+    pdf = resolve_output(args.pdf or out / f"{pptx.stem}.pdf")
+    png_dir = resolve_output(args.png_dir or out / "png")
+    sheet = resolve_output(args.contact_sheet or out / "contact_sheet.png")
     odp = out / f"{pptx.stem}.odp" if args.odp is True else args.odp
     if odp is not None:
-        odp = odp.resolve()
+        odp = resolve_output(odp)
     targets = [pdf, sheet]
     if odp is not None:
         targets.append(odp)
@@ -177,8 +276,10 @@ def _preview(args: argparse.Namespace, engine: ModuleType | None) -> dict:
                 f"PNG count {len(images)} differs from PDF page count {toc_entries}. Check the rasterizer."
             )
         pngs = [png_dir / f"slide-{i:02d}.png" for i in range(1, len(images) + 1)]
-        if any(path.is_dir() or path.resolve() in (pptx, *targets) for path in pngs):
+        if any(path.is_dir() or resolve_output(path) in (pptx, *targets) for path in pngs):
             raise ValueError("Choose output paths distinct from the numbered PNG files.")
+        if png_dir == out / "png":
+            _prune_stale_pngs(png_dir, {*pngs, *targets}, draft=draft and out == pptx.parent)
         build_contact_sheet(images, sheet, title="Presentation preview")
         png_dir.mkdir(parents=True, exist_ok=True)
         for source, destination in zip(images, pngs):
@@ -188,7 +289,7 @@ def _preview(args: argparse.Namespace, engine: ModuleType | None) -> dict:
             shutil.move(impress, odp)
         rendered.replace(pdf)
     finally:
-        shutil.rmtree(work)
+        _cleanup_work(work)
 
     summary = {
         "pptx": str(pptx), "pdf": str(pdf), "pdf_toc_entries": toc_entries,
@@ -206,7 +307,10 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("pptx", type=Path, help="Finished .pptx presentation.")
-    parser.add_argument("--out-dir", type=Path, help="Default directory (beside PPTX as <stem>_preview).")
+    parser.add_argument(
+        "--out-dir", type=Path,
+        help="Default: beside PPTX as <stem>_preview, or in place for validation/preview/draft.pptx.",
+    )
     parser.add_argument(
         "--pdf", type=Path, nargs="?", metavar="PATH", help="PDF path (default: <out-dir>/<stem>.pdf).",
     )

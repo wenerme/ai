@@ -14,6 +14,7 @@ Business logic scanning uses an AI agent, the Business Logic Security Analyzer (
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282109) in GitLab 19.8 so that GitLab Self-Managed and GitLab Dedicated no longer need GitLab to enable the instance.
 - Claude Fable 5.2 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8189) as a supported model on December 1, 2026.
 - Scan effort tiers [changed](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8602) on December 8, 2026. The previous `low` and `standard` file group limits now apply to `standard` and `high`, and no tier reviews 400 file groups.
+- Whole-repository scans from the scan profile [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639925) in GitLab 19.8 [with a feature flag](../../../administration/feature_flags/_index.md) named `security_scan_profile_run`. Disabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -45,13 +46,62 @@ They differ in scope, how they start, where results appear, and whether findings
 |                            | Security Review Flow                                                         | Business logic scanning                                                                                              |
 |----------------------------|------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
 | Scope                      | The merge request diff and its surrounding context.                          | The files a merge request changes (partial scan), or the whole repository on the default branch.                     |
-| How it starts              | You manually assign the **Duo Security Review** reviewer to a merge request. | Automatically on merge requests when the scan profile is applied. For a full scan, from GitLab Duo Chat or the API. |
+| How it starts              | You manually assign the **Duo Security Review** reviewer to a merge request. | Automatically on merge requests when the scan profile is applied. For a full scan,  or a scan execution policy. GitLab Duo Chat and the API also work. |
 | Where results appear       | Threaded diff comments with suggested fixes, and an internal note. On public projects, only the internal note. | Merge request scans: the merge request security widget. Full scans: the vulnerability report. |
 | Tracked as vulnerabilities | No. | Yes, for full scans of the default branch. |
 
 The two features complement each other. Use Security Review Flow for advisory feedback
 during merge request review. Use business logic scanning to track findings in the
 vulnerability report or to scan the whole repository.
+
+## Scan the whole repository from the scan profile
+
+To scan a whole repository, apply the business logic scan profile, then run a whole-repository scan
+with , or schedule one with a
+scan execution policy. GitLab Duo Chat and the API are alternatives.
+
+Applying the profile does not start a scan and does not use credits.  starts one scan of
+the default branch. The scan runs once and is not repeated automatically. It uses
+GitLab Credits. On GitLab.com, credits are billed to the
+top-level group. On GitLab Self-Managed and GitLab Dedicated, credits are billed to the instance
+subscription. Before you
+start a scan, GitLab shows an approximate range of credits for a whole-repository scan at the default
+effort. The range is an estimate from earlier scans, not a price. The range is based on the
+new credit efficiencies. A subscription that has not moved to the new efficiencies uses more
+credits than the range shows. When no earlier scans were
+measured, GitLab says so instead of showing a range. On GitLab.com, the scan uses the model set
+for **Business Logic Security Scan** in the top-level group. On GitLab Self-Managed and GitLab Dedicated,
+it uses the model set for the instance.
+
+The [Security Review profile](../configuration/security_configuration_profiles.md#security-review-profile)
+only posts review threads on merge requests, so  is not offered for it.
+
+Prerequisites:
+
+- You must be able to [apply security scan profiles](../configuration/security_configuration_profiles.md#apply-profiles):
+  the Security Manager, Maintainer, or Owner role, or a custom role with the `apply_security_scan_profiles` permission.
+- You must also be able to start GitLab Duo Agent Platform sessions in the project, which requires the
+  Developer role or higher. The Security Manager role can apply scan profiles but cannot start a scan.
+  A custom role needs both the `apply_security_scan_profiles` permission and a base role of Developer or higher.
+- You must [turn on business logic scanning](#turn-on-business-logic-scanning).
+- The project must have the business logic scan profile applied.
+
+To start a scan for a project that has the profile:
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. On the  tab, under
+   , find the
+    scanner.
+1. Select the vertical ellipsis () > .
+1. Review the credit estimate, then select .
+
+When the scan starts, a link to the scan session appears. If the scan cannot start, the page says
+why: for example, the top-level group has no credits left, too many scans are already running, or
+the Business Logic Security Scan flow is turned off. Results appear in the
+vulnerability report. Each scan that you start with  is recorded as an
+[audit event](../../compliance/audit_events.md) for the top-level group, or for the project if it is not in a group,
+with the user who started it, the model, and the estimate at the time of the scan.
 
 ## How business logic scanning works
 
@@ -63,10 +113,11 @@ A scan starts in one of these ways:
 
 | How the scan starts | What it scans | How to turn it on |
 |---------------------|---------------|-------------------|
+| [From the scan profile](#scan-the-whole-repository-from-the-scan-profile) | The whole repository, on the default branch. | Apply the business logic scan profile to a project, then select . |
 | [Automatically on merge requests](#automatic-merge-request-scans) | The files the merge request adds or modifies. A partial scan. | Apply the business logic scan profile to the project. |
-| [From GitLab Duo Chat](#start-a-scan-from-gitlab-duo-chat) | The whole repository, on the default branch. The recommended way to scan the whole repository. | Send the flow command in GitLab Duo Chat. |
+| [From GitLab Duo Chat](#start-a-scan-from-gitlab-duo-chat) | The whole repository, on the default branch. A convenience: the scan profile is the main way. | Send the flow command in GitLab Duo Chat. |
 | [With the API](#start-a-scan-with-the-api) | The whole repository, on the default branch. | Send an API request. |
-| [On a schedule](#scheduled-default-branch-scans) | Not available yet. | Not available yet. |
+| [On a schedule](#scheduled-default-branch-scans) | The whole repository, on the branches in the policy's schedule rule. | Add a `business_logic` action ([experiment](../../../policy/development_stages_support.md#experiment)) to a scan execution policy in the policy YAML editor. |
 
 ## Turn on business logic scanning
 
@@ -140,13 +191,18 @@ Vulnerabilities in files that it did not scan are not reported as fixed.
 
 ## Scheduled default-branch scans
 
-Scheduled scans are not available yet. Automatic scans do not run on the default branch. To scan
-the default branch, [start a scan from GitLab Duo Chat](#start-a-scan-from-gitlab-duo-chat) or
-[with the API](#start-a-scan-with-the-api).
+Automatic scans do not run on the default branch. To scan it on a schedule, add a `business_logic`
+action to a scan execution policy. The `business_logic`
+action is an [experiment](../../../policy/development_stages_support.md#experiment), is available
+only in the policy YAML editor, and applies only to `schedule` rules.
+
+Scheduled scans are not available on every offering and have extra requirements. For the offerings and
+requirements, see the business logic details in
+[scanner behavior](../policies/scan_execution_policies.md#scanner-behavior) for scan execution policies.
 
 ## Start a scan from GitLab Duo Chat
 
-To scan the whole repository, start a scan from GitLab Duo Chat. The scan checks the default
+You can also scan the whole repository from GitLab Duo Chat. The scan checks the default
 branch, and runs as a GitLab Duo Agent Platform session that you can follow. Results appear in
 the [vulnerability report](../vulnerability_report/_index.md).
 
@@ -280,7 +336,8 @@ Business logic scanning has the following known issues:
   scan skipped can be marked as no longer detected, and reappear in a later scan.
 - Automatic scans run only for the users described in
   [automatic merge request scans](#automatic-merge-request-scans).
-- Scheduled scans are not available yet. For details, see
+- Scheduled scans require a scan execution policy with a
+  `schedule` rule, set in the policy YAML editor. For details, see
   [scheduled default-branch scans](#scheduled-default-branch-scans).
 - A scan from GitLab Duo Chat always runs on the default branch. If you add a merge request
   number or other text after the flow command, the scan still checks the whole repository. It

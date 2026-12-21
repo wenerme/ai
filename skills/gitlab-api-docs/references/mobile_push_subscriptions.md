@@ -200,3 +200,56 @@ curl --request DELETE \
   --data "device_token=abcdef0123456789abcdef0123456789" \
   --url "https://gitlab.example.com/api/v4/user/push_subscriptions"
 ```
+
+## Universal links
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283527) in GitLab 19.8 [with a flag](../administration/feature_flags/_index.md) named `mobile_app_universal_links`. Disabled by default.
+
+iOS can open links to a GitLab instance in the GitLab mobile app instead of the browser.
+To do this, iOS reads an Apple app site association file from the instance.
+GitLab serves this file when both of these conditions are met:
+
+- The Apple Developer team ID is set in the `mobile_push` settings in `gitlab.yml` (`mobile_push.apns.team_id`).
+- The `mobile_app_universal_links` feature flag is enabled.
+
+Otherwise, the request returns `404 Not Found`.
+
+```plaintext
+GET /.well-known/apple-app-site-association
+```
+
+The request does not require authentication. The response is the same for every user.
+
+The app ID in the file is the team ID followed by the `mobile_push.apns.topic` setting,
+for example `ABCDE12345.com.gitlab-mobile.app`.
+
+The file claims only the pages that the app can display: merge requests, issues,
+work items, epics, commits, pipelines, and jobs.
+All other links, for example links to create or edit an issue or to download job artifacts, open in the browser.
+
+Example request:
+
+```shell
+curl --request GET \
+  --url "https://gitlab.example.com/.well-known/apple-app-site-association"
+```
+
+Example response:
+
+```json
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ABCDE12345.com.gitlab-mobile.app"],
+        "components": [
+          { "/": "/*/-/merge_requests/new*", "exclude": true },
+          { "/": "/*/-/merge_requests/?*" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The example response shows only two of the entries in `components`.

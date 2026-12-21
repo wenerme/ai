@@ -6,119 +6,19 @@ aliases:
 
 # API Usage
 
-## Enabling/configuring API access
-
-By default, `ENABLE_SWAGGER` is true, and `MAX_RESPONSE_ITEMS` is set to 50. See [Config Cheat Sheet](../administration/config-cheat-sheet.md) for more information.
-
 ## Authentication
 
-Gitea supports these methods of API authentication:
+- Send a token in `Authorization: token ...` or `Authorization: Bearer ...`.
+- For HTTP Basic, use your username and a token or password.
+- For [HTTP signatures](#http-signatures), use an Ed25519 or RSA key.
 
-- HTTP basic authentication
-- `token=...` parameter in URL query string
-- `access_token=...` parameter in URL query string
-- `Authorization: token ...` header in HTTP headers
-- HTTP signatures using an SSH public key or SSH certificate
+Gitea disables the deprecated `token` and `access_token` query parameters by default (`[security] DISABLE_QUERY_AUTH_TOKEN=true`).
 
-All of these methods accept the same API key token type. You can
-better understand this by looking at the code -- as of this writing,
-Gitea parses queries and headers to find the token in
-[modules/auth/auth.go](https://github.com/go-gitea/gitea/blob/6efdcaed86565c91a3dc77631372a9cc45a58e89/modules/auth/auth.go#L47).
-
-Gitea can also authenticate API requests using an SSH key or SSH certificate via
-HTTP signatures. The SSH public key (or certificate) must be registered to the
-user account in Gitea, and the client signs requests with the corresponding
-private key. The client signs requests using the SSH private key following the
-[draft-cavage-http-signatures](https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures)
-specification (not RFC 9421). The signature is sent in the `Signature` header,
-and SSH certificates additionally include an `x-ssh-certificate` header. The
-official [go-sdk](https://gitea.com/gitea/go-sdk) implements this flow if you
-need a reference implementation.
-
-## Generating and listing API tokens
-
-API tokens can be created either in the user interface or via the API. Tokens have by default limited permissions and it is important to create tokens with the correct permissions for your task.
-### User Interface
-Tokens can be created via the `Manage Access Tokens` dialog, accessed via `User Settings` / `Applications` or via the link `gitea-domain.example/user/settings/applications`. The interface allows you to create tokens and manage their permissions via the `Select permissions` sub-menu.
-
-Once created, the token is displayed in a toast message above the `Manage Access Tokens` dialog. Please note, that you can view this toast only once and it is not possible to redisplay the token for security reasons.
-
-### Token API
-
-A new token can be generated with a `POST` request to
-`/users/:name/tokens`.
-
-Note that `/users/:name/tokens` is a special endpoint and requires you
-to authenticate using `BasicAuth` and a password, as follows:
-
-```sh
-$ curl -H "Content-Type: application/json" \
--d '{"name":"test_token","scopes":["read:issue", "write:misc", "read:notification", "read:organization", "read:package", "read:repository", "read:user"]}' \
--u 'username:password' "https://gitea.your.host/api/v1/users/{username}/tokens"
-{"id":1,"name":"test_token","sha1":"9fcb1158165773dd010fca5f0cf7174316c3e37d","token_last_eight":"16c3e37d"}
-```
-
-The ``sha1`` (the token) is only returned once and is not stored in
-plain-text.  It will not be displayed when listing tokens with a `GET`
-request; e.g.
-
-```sh
-$ curl --url https://yourusername:password@gitea.your.host/api/v1/users/<username>/tokens
-[{"name":"test","sha1":"","token_last_eight:"........":},{"name":"dev","sha1":"","token_last_eight":"........"}]
-```
-
-By default, this creates a token with very limited permissions. To complete your tasks, your token may require extra permissions. These permissions are created via the json variable `scopes`, which takes an array of permissions as strings. Eg.: `"scopes":["all"]`. Possible permissions, as reflected in the user interface are:
-
-- `activitypub`
-- `admin`
-- `commitstatus` (included in `repository`)
-- `issue`
-- `misc`
-- `notification`
-- `organization`
-- `package`
-- `repository`
-- `user`
-
-Each permission may be set to `read` or `write`. `write` implies both Read & Write. To set permissions you write the permissions string as `<read or write>:<permission name>`, eg.: `write:package` or `read:notification`. A properly formatted API call may look like:
-
-```sh
-$ curl -H "Content-Type: application/json" -d '{"name":"test", "scopes":["write:package", "read:notification"]}' -u username:password https://gitea.your.host/api/v1/users/<username>/tokens
-```
-Special permissions `all` may be specified as `"scopes":["all"]`, which sets all permissions to both Read & Write.
-
-To use the API with basic authentication with two factor authentication
-enabled, you'll need to send an additional header that contains the one
-time password (6 digitrotating token).
-An example of the header is `X-Gitea-OTP: 123456` where `123456`
-is where you'd place the code from your authenticator.
-Here is how the request would look like in curl:
-
-```sh
-$ curl -H "X-Gitea-OTP: 123456" --url https://yourusername:yourpassword@gitea.your.host/api/v1/users/yourusername/tokens
-```
-
-You can also create an API key token via your Gitea installation's web
-interface: `Settings | Applications | Generate New Token`.
-
-## OAuth2 Provider
-
-Access tokens obtained from Gitea's [OAuth2 provider](development/oauth2-provider.md) are accepted by these methods:
-
-- `Authorization bearer ...` header in HTTP headers
-- `token=...` parameter in URL query string
-- `access_token=...` parameter in URL query string
-
-### More on the `Authorization:` header
-
-For historical reasons, Gitea needs the word `token` included before
-the API key token in an authorization header, like this:
+### Authorization header example
 
 ```sh
 Authorization: token 65eaa9c8ef52460d22a93307fe0aee76289dc675
 ```
-
-In a `curl` command, for instance, this would look like:
 
 ```sh
 curl "http://localhost:4000/api/v1/repos/test1/test1/issues" \
@@ -127,12 +27,67 @@ curl "http://localhost:4000/api/v1/repos/test1/test1/issues" \
     -H "Content-Type: application/json" -d "{ \"body\": \"testing\", \"title\": \"test 20\"}" -i
 ```
 
-As mentioned above, the token used is the same one you would use in
-the `token=` string in a GET request.
+### Two-factor authentication
+
+If Gitea enforces two-factor authentication for HTTP Basic, use your registered method.
+
+- With a security key or passkey, [use an access token](#web-interface) as your password.
+- With a password and TOTP, send the six-digit code in `X-Gitea-OTP`.
+
+```sh
+$ curl -H "X-Gitea-OTP: 123456" --url https://yourusername:yourpassword@gitea.your.host/api/v1/users/yourusername/tokens
+```
+
+### HTTP signatures
+
+1. Register your SSH public key or certificate principal. For certificates, the server must list the CA in `SSH_TRUSTED_USER_CA_KEYS`.
+2. Sign with your private key using [draft-cavage-http-signatures](https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures).
+3. Send the signature in `Signature` and any SSH certificate in `x-ssh-certificate`.
+
+## Personal access tokens
+
+### Web interface
+
+1. Open **Settings → Applications** at `https://gitea.your.host/user/settings/applications`.
+2. Select **Manage Access Tokens → Generate New Token**.
+3. Name the token and select permissions. You can limit access to public repositories and organizations.
+4. Select **Generate Token** and copy the token. Gitea shows it only once.
+
+### Token API
+
+Use HTTP Basic with your password or a `write:user` token that covers the requested permissions.
+`POST` a name and a nonempty `scopes` array to `/users/:name/tokens`.
+
+```sh
+$ curl -H "Content-Type: application/json" \
+-d '{"name":"test_token","scopes":["read:issue", "write:misc", "read:notification", "read:organization", "read:package", "read:repository", "read:user"]}' \
+-u 'username:password' "https://gitea.your.host/api/v1/users/username/tokens"
+{"id":1,"name":"test_token","sha1":"9fcb1158165773dd010fca5f0cf7174316c3e37d","token_last_eight":"16c3e37d","scopes":["write:misc","read:notification",...],...}
+```
+
+Copy the token from `sha1` now. `GET` lists tokens with an empty `sha1`.
+
+```sh
+$ curl --url https://yourusername:password@gitea.your.host/api/v1/users/yourusername/tokens
+[{"id":1,"name":"test","sha1":"","token_last_eight":"........",...},{"id":2,"name":"dev","sha1":"","token_last_eight":"........",...}]
+```
+
+Use `read:<permission>` or `write:<permission>` for each [scope](./oauth2-provider.md#scopes). Write access includes read access.
+
+```sh
+$ curl -H "Content-Type: application/json" -d '{"name":"test", "scopes":["write:package", "read:notification"]}' -u username:password https://gitea.your.host/api/v1/users/username/tokens
+```
+
+Use `"scopes":["all"]` for full access. Add `public-only` to limit access to public repositories and organizations.
+
+## OAuth2 Provider
+
+Send [OAuth2 access tokens](./oauth2-provider.md) in `Authorization: Bearer ...`.
 
 ## Pagination
 
-The API supports pagination. The `page` and `limit` parameters are used to specify the page number and the number of items per page. As well, the `Link` header is returned with the next, previous, and last page links if there are more than one pages. The `x-total-count` is also returned to indicate the total number of items.
+Set `page` to the page number and `limit` to the page size.
+Look for the total in `x-total-count` and page links in `Link`.
 
 ```sh
 curl -v "http://localhost/api/v1/repos/search?limit=1"
@@ -142,21 +97,18 @@ curl -v "http://localhost/api/v1/repos/search?limit=1"
 < x-total-count: 5252
 ```
 
-## API Guide
+## API reference
 
-API Reference guide is auto-generated by swagger and available on:
-`https://gitea.your.host/api/swagger`
-or on the
-[Gitea instance](https://gitea.com/api/swagger)
+Open `https://gitea.your.host/api/swagger` or [browse the API on Gitea.com](https://gitea.com/api/swagger).
 
-The OpenAPI document is at:
-`https://gitea.your.host/swagger.v1.json`
+- Swagger 2.0 at `https://gitea.your.host/swagger.v1.json`
+- OpenAPI 3.0 at `https://gitea.your.host/openapi3.v1.json`
 
 ## Sudo
 
-The API allows admin users to sudo API requests as another user. Simply add either a `sudo=` parameter or `Sudo:` request header with the username of the user to sudo.
+Site administrators can pass a username in the `sudo` query parameter or `Sudo` header to act as that user.
 
 ## SDKs
 
-- [Official go-sdk](https://gitea.com/gitea/go-sdk)
-- [more](https://gitea.com/gitea/awesome-gitea#user-content-sdk)
+- [Official Go SDK](https://gitea.com/gitea/go-sdk) with HTTP signature support
+- [Other SDKs](https://gitea.com/gitea/awesome-gitea#user-content-sdk)

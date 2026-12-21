@@ -686,7 +686,7 @@ use mitmproxy, which stands for Man-in-the-Middle Proxy.
 
 ### mitmproxy
 
-[mitmproxy](https://mitmproxy.org/) allows you to place a proxy between your
+[mitmproxy](https://www.mitmproxy.org/) allows you to place a proxy between your
 client and server to inspect all traffic. One wrinkle is that your system
 needs to trust the mitmproxy SSL certificates for this to work.
 

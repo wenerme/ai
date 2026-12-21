@@ -38,10 +38,7 @@ has [disabled it](#enable-or-disable-a-project-wiki).
 
 - Page details in the list of all pages [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276911) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `wiki_vue_pages`. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/644097) in GitLab 19.7.
-
-> [!flag]
-> The availability of page details in the list is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279956) in GitLab 19.8. Feature flag `wiki_vue_pages` removed.
 
 View all pages in a wiki to see the pages as a tree, with pages nested under their folders.
 For each page, the list shows the user who last edited the page and the time of the last update.
@@ -490,10 +487,7 @@ Notifications follow your project notification settings. They are delivered thro
 
 - History as a list in a panel next to the page [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278599) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `wiki_vue_pages`. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/644097) in GitLab 19.7.
-
-> [!flag]
-> The availability of the history panel and the history list is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279956) in GitLab 19.8. Feature flag `wiki_vue_pages` removed.
 
 The changes of a wiki page over time are recorded in the wiki's Git repository.
 The history shows:

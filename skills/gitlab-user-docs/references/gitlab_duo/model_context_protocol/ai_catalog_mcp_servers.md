@@ -73,7 +73,7 @@ To add an MCP server to the AI Catalog:
    - **Authentication type**: Select one of the following:
      - **None**: No authentication required.
      - **OAuth**: Authenticate with OAuth 2.0. If the server supports
-       [OAuth 2.0 Dynamic Client Registration](https://tools.ietf.org/html/rfc7591),
+       [OAuth 2.0 Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591),
        GitLab automatically registers itself as an OAuth client on first connection.
 1. Select **Create MCP server**.
 
@@ -176,7 +176,7 @@ To authenticate with an OAuth-enabled MCP server:
 1. Review and approve the authorization request on the MCP server's authorization page.
 1. GitLab stores the access token securely for future requests.
 
-If the server supports [OAuth 2.0 Dynamic Client Registration](https://tools.ietf.org/html/rfc7591),
+If the server supports [OAuth 2.0 Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591),
 GitLab automatically registers itself as an OAuth client on first connection.
 You do not need to provide OAuth credentials manually.
 

@@ -6,11 +6,11 @@ aliases:
 
 # Profile READMEs
 
-To display a Markdown file in your Gitea user or organization profile page, create a repository named `.profile` and add a new file named `README.md` to it.
-Gitea will automatically display the contents of the file on your profile, in a new "Overview" above your repositories.
+Create a `.profile` repository under your account or organization. Add `README.md` at its root.
 
-Making the `.profile` repository private will hide the Profile README.
+Anyone with read access can see the README on the profile's **Overview** tab.
 
-Example of user with `.profile/README.md`:
+Organizations can also add `README.md` to a private `.profile-private` repository.
+Members with access to both can switch between READMEs.
 
-[profile readme screenshot]
+[Profile README on the Overview tab]

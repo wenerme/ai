@@ -46,7 +46,7 @@ When the job runs:
 
 - If the job completes in less than 30 minutes, ChatOps sends the job output to the chat channel.
 - If the job completes in more than 30 minutes, you must use a method like the
-  [Slack API](https://api.slack.com/) to send data to the channel.
+  [Slack API](https://docs.slack.dev/apis/) to send data to the channel.
 
 ### Exclude a job from ChatOps
 

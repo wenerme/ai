@@ -3415,13 +3415,14 @@ Reason a user could not be added to a spend profile.
 
 ## `GitlabSubscriptionUsageBlockedCapType`
 
-Type of budget cap that caused a user to be blocked.
+Reason a user is blocked from using GitLab Credits.
 
 | Value | Description |
 | ----- | ----------- |
 | `DAILY_FLAT_USER_CAP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Blocked by the flat per-user daily cap. |
 | `DAILY_USER_OVERRIDE_CAP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Blocked by a per-user daily override cap. |
 | `FLAT_USER_CAP` | Blocked by the flat per-user cap. |
+| `INCLUDED_CREDITS_EXHAUSTED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Blocked because the user used all their included credits for the month. |
 | `SPEND_PROFILE_SHARED_CAP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Blocked by the shared cap of the user's spend profile. |
 | `USER_OVERRIDE_CAP` | Blocked by a per-user override cap. |
 
@@ -6291,8 +6292,8 @@ Values for sorting repository tags.
 | `NAME_DESC` | Name by descending order. |
 | `UPDATED_ASC` | Tag creation date by ascending order. |
 | `UPDATED_DESC` | Tag creation date by descending order. |
-| `VERSION_ASC` | Semantic version by ascending order. |
-| `VERSION_DESC` | Semantic version by descending order. |
+| `VERSION_ASC` | Sort tags in ascending Git version order. |
+| `VERSION_DESC` | Sort tags in descending Git version order. |
 
 ## `TerraformStateProtectionRuleAccessLevel`
 

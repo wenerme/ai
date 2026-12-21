@@ -42,6 +42,16 @@ import svg_components  # noqa: E402
 
 
 class ProjectCommandsTests(unittest.TestCase):
+    def test_marketplace_install_command_resolves_from_plugin_root(self) -> None:
+        repo = SCRIPTS_DIR.parents[2]
+        manifest = json.loads((repo / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+        plugin = next(item for item in manifest["plugins"] if item["name"] == "ppt-master")
+        command = shlex.split(plugin["description"].split("`")[1])
+        self.assertEqual(command[:-1], ["python3", "-m", "pip", "install", "-r"])
+        requirements = repo / plugin["source"]["path"] / command[-1]
+        self.assertEqual(requirements, SCRIPTS_DIR.parent / "requirements.txt")
+        self.assertTrue(requirements.is_file())
+
     def _run(self, *args, expected=0):
         out, err = io.StringIO(), io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
@@ -62,7 +72,8 @@ class ProjectCommandsTests(unittest.TestCase):
                 "assets": {"image_search.py"},
                 "author": {"data_visual_svg.py", "diagram_fragment_svg.py", "svg_components.py",
                            "svg_quality_checker.py"},
-                "finalize": {"animation_config.py", "finalize_svg.py", "svg_to_pptx.py", "pptx_delivery_check.py"},
+                "finalize": {"animation_config.py", "project_manager.py", "finalize_svg.py",
+                             "svg_to_pptx.py", "pptx_delivery_check.py"},
             }
             parts = []
             for stage, scripts in stages.items():
@@ -79,6 +90,9 @@ class ProjectCommandsTests(unittest.TestCase):
             output = self._run("next-commands", tmp)
             self.assertIn("--stage early", output)
             self.assertIn("list-groups", output)
+            self.assertIn("Quick Mode adds --quick-generate", output)
+            self.assertIn("preferred for Quick and Guided Mode", output)
+            self.assertLess(output.index(" quick-verify "), output.index("finalize_svg.py"))
             commands = [shlex.split(line, comments=True) for line in output.splitlines()]
             self.assertEqual([Path(argv[1]).name for argv in commands[-2:]],
                              ["svg_to_pptx.py", "pptx_delivery_check.py"])
@@ -94,8 +108,12 @@ class ProjectCommandsTests(unittest.TestCase):
             } <= examples)
             args = [argv[2:] for argv in commands if Path(argv[1]).name == "project_manager.py"]
             parsed = [project_manager.build_parser().parse_args(argv) for argv in args]
-            self.assertTrue({"scaffold-spec", "scaffold-lock"} <= {item.command for item in parsed})
-            self.assertTrue(all(item.project_path == root for item in parsed))
+            self.assertEqual([item.command for item in parsed], ["compile-lock", "validate", "quick-verify"])
+            verify, = [item for item in parsed if item.command == "quick-verify"]
+            self.assertEqual(verify.mode, "auto")
+            self.assertTrue(verify.json)
+            self.assertIn("--publish-draft", output)
+            self.assertTrue(all(Path(item.project_path) == Path(root) for item in parsed))
             for _, script, *argv in commands:
                 name = Path(script).name
                 if name == "image_search.py":
@@ -138,18 +156,43 @@ class ProjectCommandsTests(unittest.TestCase):
             project = Path(tmp) / "demo_20261218"
             init = self._run("init", project.name, "--dir", tmp)
             self.assertIn(f"[OK] Project initialized: {project}\nNext:\n", init)
+            self.assertIn("In Guided Mode, save design_spec.md", init)
             self.assertIn("3. Generate SVG files into svg_output/\nNext commands:", init)
             self.assertTrue(init.rstrip().endswith("--stage strategy"))
             valid = self._run("validate", project)
             self.assertIn("[OK] Project structure is valid, with warnings.\nNext commands:", valid)
             self.assertIn("next-commands", valid.splitlines()[-1])
-            quick = self._run("init", "quick_20261218", "--dir", tmp, "--quick-generate")
-            self.assertIn("2. Run the Quick Generate final checker and exporter\nNext commands:", quick)
+            quick_project = Path(tmp) / "quick_20261218"
+            quick = self._run("init", quick_project.name, "--dir", tmp, "--quick-generate")
+            self.assertIn("2. Run quick-verify to check and stage the Quick Mode draft\nNext commands:", quick)
             self.assertTrue(quick.rstrip().endswith("--stage author"))
+            for path, profile in ((project, "default"), (quick_project, "quick")):
+                log = (path / "validation/workflow.log").read_text(encoding="utf-8")
+                self.assertIn(f"profile={profile};", log)
             invalid = self._run("validate", tmp, expected=1)
             self.assertIn("[ERROR] Project structure is invalid.\nNext commands:", invalid)
             report = json.loads(self._run("page-context-report", project))
             self.assertEqual(report["project"], project.name)
+
+    def test_quick_batch_and_error_help_use_current_conventions(self) -> None:
+        from batch_validate import BatchValidator
+        from error_helper import ErrorHelper
+
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "demo_ppt169_20261218"
+            (project / "svg_output").mkdir(parents=True)
+            (project / "svg_output/01_cover.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"/>', encoding="utf-8",
+            )
+            batch = BatchValidator()
+            result = batch.validate_project(str(project))
+            self.assertEqual(result["warnings"], [])
+            self.assertTrue(result["is_valid"])
+            self.assertEqual((batch.summary["missing_spec"], batch.summary["missing_readme"]), (0, 0))
+            helper = str(ErrorHelper.ERROR_SOLUTIONS)
+            self.assertIn("01_cover.svg", helper)
+            self.assertNotIn("slide_01_cover.svg", helper)
+            self.assertNotIn("§g", helper)
 
     def test_validate_native_ready_siblings_are_page_local(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

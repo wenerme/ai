@@ -22,7 +22,7 @@ stop and uninstall this site. For each node on your secondary Geo site:
 1. Uninstall GitLab:
 
    > [!note]
-   > If GitLab data has to be cleaned from the instance as well, see how to [uninstall the Linux package and all its data](https://docs.gitlab.com/omnibus/installation/#uninstall-the-linux-package-omnibus).
+   > If GitLab data has to be cleaned from the instance as well, see how to [uninstall the Linux package and all its data](../../../install/package/_index.md#uninstall-the-linux-package).
 
    ```shell
    # Stop gitlab and remove its supervision process

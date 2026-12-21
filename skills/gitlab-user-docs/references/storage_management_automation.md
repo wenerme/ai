@@ -74,6 +74,10 @@ The storage management and cleanup automation methods described in this page use
   a feature-rich programming interface.
 - The `get_all_projects_top_level_namespace_storage_analysis_cleanup_example.py` script in the [GitLab API with Python](https://gitlab.com/gitlab-da/use-cases/gitlab-api/gitlab-api-python/) project.
 
+The examples install `python-gitlab` in a Python virtual environment.
+Some operating systems, such as Ubuntu 24.04 and Debian 12, don't allow `pip install` outside a virtual environment.
+On Debian and Ubuntu, install the `python3-venv` package first.
+
 For more information about use cases for the `python-gitlab` library,
 see [Efficient DevSecOps workflows: Hands-on `python-gitlab` API automation](https://about.gitlab.com/blog/efficient-devsecops-workflows-hands-on-python-gitlab-api-automation/).
 
@@ -154,7 +158,9 @@ To print statistics for the project to the terminal, export the `GL_GROUP_ID` en
 export GL_TOKEN=xxx
 export GL_GROUP_ID=56595735
 
-pip3 install python-gitlab
+python3 -m venv .venv
+source .venv/bin/activate
+pip install python-gitlab
 python3 get_all_projects_top_level_namespace_storage_analysis_cleanup_example.py
 
 Project Developer Evangelism and Technical Marketing at GitLab  / playground / Artifact generator group / Gen Job Artifacts 4 statistics: {
@@ -820,8 +826,10 @@ The script does not print job templates that:
 ```shell
 export GL_GROUP_ID=56595735
 
-# Install script dependencies
-python3 -m pip install 'python-gitlab[yaml]'
+# Install script dependencies in a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+pip install 'python-gitlab[yaml]'
 
 python3 get_all_cicd_config_artifacts_expiry.py
 

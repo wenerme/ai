@@ -821,7 +821,7 @@ Example log entries for `/var/log/gitlab/gitaly/current`:
 
 This file is in `/var/log/gitlab/gitaly/current` and is produced by [runit](https://smarden.org/runit/).
 `runit` is packaged with the Linux package and a brief explanation of its purpose
-is available [in the Linux package documentation](https://docs.gitlab.com/omnibus/architecture/#runit).
+is available [in the Linux package documentation](https://docs.gitlab.com/omnibus/development/architecture/#runit).
 
 ### `grpc.log`
 

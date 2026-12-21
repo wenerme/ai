@@ -133,10 +133,10 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models 
     | ----- | ----- | ----- | ----- |
     | Claude Fable 5.2 | 4,000 | 500,000 | 100,000 |
     | Claude Fable 5.1 and Claude Fable 5<sup>1</sup> | 4,000 | 500,000 | 100,000 |
-    | Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
+    | Claude Opus 5.6 and Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
     | Claude Opus 5 | 1,000 | 2,000,000 | 400,000 |
     | Claude Opus 4.x<sup>2</sup> | 1,000 | 2,000,000 | 400,000 |
-    | Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
+    | Claude Sonnet 5.6 and Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
     | Claude Sonnet 5 | 1,000 | 2,000,000 | 400,000 |
     | Claude Sonnet 4.6 | 1,000 | 2,000,000 | 400,000 |
     | Claude Haiku 5.5 | 4,000 | 2,000,000 | 400,000 |
@@ -148,10 +148,10 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models 
     | ----- | ----- | ----- | ----- |
     | Claude Fable 5.2 | 10,000 | 1,500,000 | 300,000 |
     | Claude Fable 5.1 and Claude Fable 5<sup>1</sup> | 10,000 | 1,500,000 | 300,000 |
-    | Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+    | Claude Opus 5.6 and Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
     | Claude Opus 5 | 5,000 | 5,000,000 | 1,000,000 |
     | Claude Opus 4.x<sup>2</sup> | 5,000 | 5,000,000 | 1,000,000 |
-    | Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+    | Claude Sonnet 5.6 and Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
     | Claude Sonnet 5 | 5,000 | 5,000,000 | 1,000,000 |
     | Claude Sonnet 4.6 | 5,000 | 5,000,000 | 1,000,000 |
     | Claude Haiku 5.5 | 10,000 | 5,000,000 | 1,000,000 |
@@ -163,10 +163,10 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models 
     | ----- | ----- | ----- | ----- |
     | Claude Fable 5.2 | 13,000 | 4,000,000 | 800,000 |
     | Claude Fable 5.1 and Claude Fable 5<sup>1</sup> | 13,000 | 4,000,000 | 800,000 |
-    | Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+    | Claude Opus 5.6 and Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
     | Claude Opus 5 | 10,000 | 10,000,000 | 2,000,000 |
     | Claude Opus 4.x<sup>2</sup> | 10,000 | 10,000,000 | 2,000,000 |
-    | Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+    | Claude Sonnet 5.6 and Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
     | Claude Sonnet 5 | 10,000 | 10,000,000 | 2,000,000 |
     | Claude Sonnet 4.6 | 10,000 | 10,000,000 | 2,000,000 |
     | Claude Haiku 5.5 | 13,000 | 10,000,000 | 2,000,000 |

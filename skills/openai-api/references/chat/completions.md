@@ -177,7 +177,7 @@ Content type: `application/json`
 
             - `url: string`
 
-              Either a URL of the image or the base64 encoded image data.
+              A fully qualified image URL or a Base64 data URL with the image's media type. For a PNG, prefix the Base64 data with `data:image/png;base64,`.
 
               `format: uri`
 
@@ -5496,7 +5496,7 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
       - `url: string`
 
-        Either a URL of the image or the base64 encoded image data.
+        A fully qualified image URL or a Base64 data URL with the image's media type. For a PNG, prefix the Base64 data with `data:image/png;base64,`.
 
         `format: uri`
 
@@ -5632,7 +5632,7 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
     - `url: string`
 
-      Either a URL of the image or the base64 encoded image data.
+      A fully qualified image URL or a Base64 data URL with the image's media type. For a PNG, prefix the Base64 data with `data:image/png;base64,`.
 
       `format: uri`
 
@@ -6316,7 +6316,7 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
             - `url: string`
 
-              Either a URL of the image or the base64 encoded image data.
+              A fully qualified image URL or a Base64 data URL with the image's media type. For a PNG, prefix the Base64 data with `data:image/png;base64,`.
 
               `format: uri`
 
@@ -7295,7 +7295,7 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
           - `url: string`
 
-            Either a URL of the image or the base64 encoded image data.
+            A fully qualified image URL or a Base64 data URL with the image's media type. For a PNG, prefix the Base64 data with `data:image/png;base64,`.
 
             `format: uri`
 

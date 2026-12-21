@@ -2,27 +2,27 @@
 title: "Vercel AI Gateway: Models, Routing, and Observability"
 description: A hosted AI gateway for any cloud or language. Centralize credentials, request logs, cost tracking, budgets, prompt caching, and provider failover.
 url: "https://vercel.com/docs/ai-gateway"
-last_updated: 2026-12-16
+docs_index: /llms.txt
+lastUpdated: 2026-12-16
+navTitle: "AI Gateway"
 related:
+  - /docs/plans
   - /docs/ai-gateway/modalities
   - /docs/ai-gateway/inputs-and-tools
   - /docs/ai-gateway/sdks-and-apis/ai-sdk
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions
-  - /docs/ai-gateway/sdks-and-apis/responses
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# Vercel AI Gateway: Models, Routing, and Observability
-
-## Call AI models across providers with Vercel AI Gateway
+> For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
 Use one managed gateway from any infrastructure to centralize credentials, log requests, control spend, and fail over across providers.
 
-#### AI SDK
+**AI SDK**
 
-```typescript filename="index.mts"
+```typescript title="index.mts"
 import { generateText } from 'ai';
 
 const { text } = await generateText({
@@ -33,9 +33,9 @@ const { text } = await generateText({
 console.log(text);
 ```
 
-#### cURL
+**cURL**
 
-```bash filename="Terminal"
+```bash title="Terminal"
 curl https://ai-gateway.vercel.sh/v1/chat/completions \
   -H "Authorization: Bearer $AI_GATEWAY_API_KEY" \
   -H "Content-Type: application/json" \
@@ -50,7 +50,7 @@ curl https://ai-gateway.vercel.sh/v1/chat/completions \
   }'
 ```
 
-> AI Gateway is available on all plans. Your use of each AI provider is subject to their terms listed on each model's page and subject to Vercel's [AI Product Terms](https://vercel.com/legal/ai-product-terms).
+> AI Gateway is available on [all plans](https://vercel.com/docs/plans). Your use of each AI provider is subject to their terms listed on each model's page and subject to Vercel's [AI Product Terms](https://vercel.com/legal/ai-product-terms).
 
 ## Use AI Gateway across modalities and clients
 
@@ -64,11 +64,11 @@ AI Gateway routes requests across providers and fallback models, then records st
 
 AI Gateway is a hosted API at `https://ai-gateway.vercel.sh`. Your application does not need to run on Vercel. Call AI Gateway from any server, cloud, or local environment with an [AI Gateway API key](https://vercel.com/docs/ai-gateway/authentication-and-byok/api-keys). You need a Vercel account to create the key and manage billing, but not a Vercel project or deployment. Vercel deployments can use [OpenID Connect (OIDC)](https://vercel.com/docs/ai-gateway/authentication-and-byok/oidc) instead of a key.
 
-| Language                  | Connect with                                                                                                                                                                                                                                                                              |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript and JavaScript | The [AI SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk), or the OpenAI or Anthropic SDK with the AI Gateway base URL                                                                                                                                                                          |
-| Python                    | The [OpenAI or Anthropic Python SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/python), the [AI SDK for Python](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk-python), or a [framework integration](https://vercel.com/docs/ai-gateway/ecosystem/framework-integrations) such as LangChain, LiteLLM, or Pydantic AI             |
-| Go                        | The [OpenAI or Anthropic Go SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/go) with the AI Gateway base URL                                                                                                                                                                                          |
+| Language                  | Connect with                                                                                                                                                                                                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TypeScript and JavaScript | The [AI SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk), or the OpenAI or Anthropic SDK with the AI Gateway base URL                                                                                                                                                                                                   |
+| Python                    | The [OpenAI or Anthropic Python SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/python), the [AI SDK for Python](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk-python), or a [framework integration](https://vercel.com/docs/ai-gateway/ecosystem/framework-integrations) such as LangChain, LiteLLM, or Pydantic AI                                     |
+| Go                        | The [OpenAI or Anthropic Go SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/go) with the AI Gateway base URL                                                                                                                                                                                                                   |
 | Other languages           | Any client for the [OpenAI Chat Completions](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions), [OpenAI Responses](https://vercel.com/docs/ai-gateway/sdks-and-apis/responses), or [Anthropic Messages](https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api) API, or the [REST API](ai-gateway/sdks-and-apis/rest-api.md) |
 
 ## Centralize multi-provider AI operations
@@ -80,11 +80,11 @@ Use AI Gateway when you want these controls without operating your own proxy, da
 | Centralized credentials | Authenticate your application once, then use Vercel's provider keys or your own provider accounts through [BYOK](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok).                                                                                                                                                                                      |
 | Request logging         | Inspect each request's model, provider attempts, latency, token usage, status, and cost in [request logs](https://vercel.com/docs/ai-gateway/observability-and-spend/logs).                                                                                                                                                                                             |
 | Cost tracking           | See spend by model in the dashboard and the cost of each request in request logs. Query spend by user, tag, or provider with [Custom Reporting](https://vercel.com/docs/ai-gateway/observability-and-spend/custom-reporting), which has [its own pricing](https://vercel.com/docs/ai-gateway/observability-and-spend/custom-reporting#pricing).                                           |
-| Spending controls       | Set [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) for a team, project, API key, or team member. When spend reaches an enforced limit, AI Gateway rejects requests in that scope with an HTTP `402` response, including BYOK requests.                                                                                                    |
+| Spending controls       | Set [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) for a team, project, API key, or team member. When spend reaches an enforced limit, AI Gateway rejects requests in that scope with an HTTP `402` response, including BYOK requests.                                                                                                   |
 | Caching                 | Set `caching: 'auto'` for [prompt caching](https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching) across providers. You pay the provider's reduced cache-read rate for cached input tokens. To reuse full responses, [cache them in your application](https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching#cache-responses-in-your-application). |
 | Provider failover       | Route a model across healthy providers and configure ordered [provider](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering) and [model fallbacks](https://vercel.com/docs/ai-gateway/models-and-providers/model-fallbacks).                                                                                                                          |
 
-Budgets count spend through Vercel's provider keys and the [BYOK without fallback fee](ai-gateway/pricing.md#byok-without-fallback). Budgets exclude token charges from your own provider.
+Budgets count spend through Vercel's provider keys and the [BYOK without fallback fee](ai-gateway/pricing.md#byok-without-fallback). By default, budgets exclude token charges from your own provider. To count BYOK usage toward a specific key's quota, use [`vercel ai-gateway api-keys create --include-byok`](https://vercel.com/docs/cli/ai-gateway#api-keys).
 
 If a BYOK request fails, AI Gateway can fall back to Vercel's provider keys. Review the [BYOK behavior](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) and [soft-cap budget semantics](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets#how-budgets-work) when strict provider-account use or zero-overshoot limits are requirements.
 
@@ -101,31 +101,31 @@ If you're evaluating AI gateways, each of these guides compares Vercel AI Gatewa
 
 Browse [AI Gateway examples](https://vercel.com/docs/ai-gateway/examples) to add semantic search to a Next.js app, compare ad copy with a landing page, or draft release notes from Linear issues.
 
-**Make your first request**: Start with a coding agent, cURL, TypeScript, or Python. [Learn more →](https://vercel.com/docs/ai-gateway/getting-started)
+[Make your first request](https://vercel.com/docs/ai-gateway/getting-started): Start with a coding agent, cURL, TypeScript, or Python.
 
-**Build an AI agent with AI SDK**: Follow a step-by-step guide to add streaming, tools, and model fallbacks. [Learn more →](https://vercel.com/kb/guide/ai-gateway-and-ai-sdk)
+[Build an AI agent with AI SDK](https://vercel.com/kb/guide/ai-gateway-and-ai-sdk): Follow a step-by-step guide to add streaming, tools, and model fallbacks.
 
-**Use an SDK or API**: Connect an existing AI SDK, OpenAI, Anthropic, or HTTP client. [Learn more →](https://vercel.com/docs/ai-gateway/sdks-and-apis)
+[Use an SDK or API](https://vercel.com/docs/ai-gateway/sdks-and-apis): Connect an existing AI SDK, OpenAI, Anthropic, or HTTP client.
 
-**Connect a coding agent**: Route Claude Code, Claude Desktop, Codex, and other coding agents through AI Gateway. [Learn more →](https://vercel.com/docs/ai-gateway/coding-agents)
+[Connect a coding agent](https://vercel.com/docs/ai-gateway/coding-agents): Route Claude Code, Claude Desktop, Codex, and other coding agents through AI Gateway.
 
-**Use Token Pass with a coding agent**: Cover featured open-weight models in your coding agent with a monthly subscription. [Learn more →](https://vercel.com/docs/ai-gateway/token-pass)
+[Use Token Pass with a coding agent](https://vercel.com/docs/ai-gateway/token-pass): Cover featured open-weight models in your coding agent with a monthly subscription.
 
-**Migrate existing model calls**: Keep your current request format while moving model execution to AI Gateway. [Learn more →](https://vercel.com/docs/ai-gateway/migrate)
+[Migrate existing model calls](https://vercel.com/docs/ai-gateway/migrate): Keep your current request format while moving model execution to AI Gateway.
 
 ## Configure and operate AI Gateway
 
-**Models and providers**: Choose models and configure routing, filtering, fallbacks, caching, and service tiers. [Learn more →](https://vercel.com/docs/ai-gateway/models-and-providers)
+[Models and providers](https://vercel.com/docs/ai-gateway/models-and-providers): Choose models and configure routing, filtering, fallbacks, caching, and service tiers.
 
-**Modalities**: Work with text, images, video, speech, realtime, embeddings, reranking, and decisions. [Learn more →](https://vercel.com/docs/ai-gateway/modalities)
+[Modalities](https://vercel.com/docs/ai-gateway/modalities): Work with text, images, video, speech, realtime, embeddings, reranking, and decisions.
 
-**Observability and spend**: Inspect requests, usage, latency, routing attempts, and cost. [Learn more →](https://vercel.com/docs/ai-gateway/observability-and-spend)
+[Observability and spend](https://vercel.com/docs/ai-gateway/observability-and-spend): Inspect requests, usage, latency, routing attempts, and cost.
 
-**Authentication and BYOK**: Authenticate with team-scoped API keys or OIDC, and connect provider credentials. [Learn more →](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+[Authentication and BYOK](https://vercel.com/docs/ai-gateway/authentication-and-byok): Authenticate with team-scoped API keys or OIDC, and connect provider credentials.
 
-**Security and compliance**: Configure access, data handling, regional inference, and safety controls. [Learn more →](https://vercel.com/docs/ai-gateway/security-and-compliance)
+[Security and compliance](https://vercel.com/docs/ai-gateway/security-and-compliance): Configure access, data handling, regional inference, and safety controls.
 
-**Pricing**: Review model prices, credits, payment options, and discounts. [Learn more →](ai-gateway/pricing.md)
+[Pricing](ai-gateway/pricing.md): Review model prices, credits, payment options, and discounts.
 
 Explore [coding agents and chat platforms](https://vercel.com/docs/ai-gateway/coding-agents) (including [OpenAI Codex](https://vercel.com/docs/ai-gateway/coding-agents/openai-codex), [Cursor](https://vercel.com/docs/ai-gateway/coding-agents/cursor), and [OpenCode](https://vercel.com/docs/ai-gateway/coding-agents/opencode)) and [ecosystem integrations](https://vercel.com/docs/ai-gateway/ecosystem), learn how to handle [`429` responses](ai-gateway/rate-limits.md), or see the [AI Gateway FAQ](https://vercel.com/docs/ai-gateway/faq) for common questions about model availability, pricing, and request errors.
 
@@ -133,9 +133,7 @@ Explore [coding agents and chat platforms](https://vercel.com/docs/ai-gateway/co
 
 Use [`vercel docs`](https://vercel.com/docs/cli/docs) to look up AI Gateway provider routing and fallbacks. With [`vercel kb`](https://vercel.com/docs/cli/kb), you can learn how to build an agent with AI Gateway and AI SDK:
 
-**Terminal**
-
-```bash filename="Terminal" language=bash package-manager="pnpm"
+```bash title="Terminal" package-manager="pnpm"
 pnpm dlx vercel@latest docs search "AI Gateway routing"
 pnpm dlx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
 
@@ -143,9 +141,7 @@ pnpm dlx vercel@latest kb search "AI Gateway"
 pnpm dlx vercel@latest kb inspect ai-gateway-and-ai-sdk
 ```
 
-**Terminal**
-
-```bash filename="Terminal" language=bash package-manager="npm"
+```bash title="Terminal" package-manager="npm"
 npx vercel@latest docs search "AI Gateway routing"
 npx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
 
@@ -153,9 +149,7 @@ npx vercel@latest kb search "AI Gateway"
 npx vercel@latest kb inspect ai-gateway-and-ai-sdk
 ```
 
-**Terminal**
-
-```bash filename="Terminal" language=bash package-manager="yarn"
+```bash title="Terminal" package-manager="yarn"
 yarn dlx vercel@latest docs search "AI Gateway routing"
 yarn dlx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
 
@@ -163,9 +157,7 @@ yarn dlx vercel@latest kb search "AI Gateway"
 yarn dlx vercel@latest kb inspect ai-gateway-and-ai-sdk
 ```
 
-**Terminal**
-
-```bash filename="Terminal" language=bash package-manager="bun"
+```bash title="Terminal" package-manager="bun"
 bunx vercel@latest docs search "AI Gateway routing"
 bunx vercel@latest docs inspect ai-gateway/models-and-providers/provider-options
 
@@ -175,38 +167,10 @@ bunx vercel@latest kb inspect ai-gateway-and-ai-sdk
 
 You and your coding agent can run these Vercel CLI commands without logging in or linking a project. To read another result as Markdown, pass its URL to the corresponding `inspect` command.
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](https://vercel.com/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](https://vercel.com/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](https://vercel.com/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](https://vercel.com/agents.md)

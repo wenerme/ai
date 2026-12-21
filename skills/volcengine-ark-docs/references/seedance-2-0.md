@@ -22,7 +22,7 @@ Doubao-Seedance-2.0 系列（下文简称 Seedance-2.0 系列）模型支持图�
 1. **注册账号**：确保您拥有火山引擎账号并已 [登录](https://console.volcengine.com/)。
 2. **获取 API Key**：访问 [API Key 管理页面](https://ark.volcengine.com/region:cn-beijing/apikey)，点击 **创建 API Key**，并复制保存您的 API Key。注意请妥善保管您的 API Key，不要泄露给他人。
 3. [**开通模型**](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&advancedActiveKey=model&projectName=default&tab=ComputerVision)：请确保您的账户余额大于等于 200 元，或已 [购买资源包](https://console.volcengine.com/common-buy/fast/ark_bd%7C%7Cd682ppeeq1mp7kd5q0e0)，否则无法开通 Seedance-2.0 系列模型。
-4. **下载并解压文件**：点击 [此处](https://asset.ark-doc-resources.cn/files/video-generation/ark_seedance2.0_quickstart_package_arkruntime-20260909.zip) 下载附件，将其解压到您的本地目录（如桌面或“下载”文件夹）。
+4. **下载并解压文件**：点击 [此处](https://asset.ark-doc-resources.cn/files/video-generation/video-editing-fixed-duration-quickstart-arkruntime-20261221.zip) 下载附件，将其解压到您的本地目录（如桌面或“下载”文件夹）。
 
 **2.操作步骤**
 
@@ -189,28 +189,28 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic1.jpg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v-tea-pic-1.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic2.jpg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v-tea-pic-2.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_tea_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-tea-video-1.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "audio_url",
                 "audio_url": {
-                    "url": "https://asset.ark-doc-resources.cn/audio/video-generation/r2v_tea_audio1.mp3"
+                    "url": "https://asset.ark-doc-resources.cn/audio/video-generation/r2v-tea-audio-1.mp3"
                 },
                 "role": "reference_audio",
             },
@@ -282,10 +282,10 @@ public class ContentGenerationTaskExample {
                 "背景声音统一为女生音色。";
 
         // Example resource URLs
-        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic1.jpg";
-        final String refImage2 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic2.jpg";
-        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_tea_video1.mp4";
-        final String refAudio = "https://asset.ark-doc-resources.cn/audio/video-generation/r2v_tea_audio1.mp3";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v-tea-pic-1.jpg";
+        final String refImage2 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v-tea-pic-2.jpg";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-tea-video-1.mp4";
+        final String refAudio = "https://asset.ark-doc-resources.cn/audio/video-generation/r2v-tea-audio-1.mp3";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -433,10 +433,10 @@ func main() {
         "背景声音统一为女生音色。"
 
     // Example resource URLs
-    refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic1.jpg"
-    refImage2 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v_tea_pic2.jpg"
-    refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_tea_video1.mp4"
-    refAudio := "https://asset.ark-doc-resources.cn/audio/video-generation/r2v_tea_audio1.mp3"
+    refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v-tea-pic-1.jpg"
+    refImage2 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v-tea-pic-2.jpg"
+    refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-tea-video-1.mp4"
+    refAudio := "https://asset.ark-doc-resources.cn/audio/video-generation/r2v-tea-audio-1.mp3"
 
     // Output video parameters
     generateAudio := true
@@ -590,14 +590,14 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v_edit_pic1.jpg"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/r2v-edit-pic-1.jpg"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_edit_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-edit-video-1.mp4"
                 },
                 "role": "reference_video",
             },
@@ -664,8 +664,8 @@ public class ContentGenerationTaskExample {
         final String prompt = "将视频1礼盒中的香水替换成图片1中的面霜，运镜不变";
 
         // Example resource URLs
-        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v_edit_pic1.jpg";
-        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_edit_video1.mp4";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/r2v-edit-pic-1.jpg";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-edit-video-1.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -790,8 +790,8 @@ func main() {
     prompt := "将视频1礼盒中的香水替换成图片1中的面霜，运镜不变"
 
     // Example resource URLs
-    refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v_edit_pic1.jpg"
-    refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_edit_video1.mp4"
+    refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/r2v-edit-pic-1.jpg"
+    refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-edit-video-1.mp4"
 
     // Output video parameters
     generateAudio := true
@@ -922,21 +922,21 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-1.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
                 },
                 "role": "reference_video",
             },
@@ -1003,9 +1003,9 @@ public class ContentGenerationTaskExample {
         final String prompt = "视频1中的拱形窗户打开，进入美术馆室内，接视频2，之后镜头进入画内，接视频3";
 
         // Example resource URLs
-        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1.mp4";
-        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4";
-        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-1.mp4";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1139,9 +1139,9 @@ func main() {
     prompt := "视频1中的拱形窗户打开，进入美术馆室内，接视频2，之后镜头进入画内，接视频3"
 
     // Example resource URLs
-    refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1.mp4"
-    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
-    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+    refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-1.mp4"
+    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
+    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
 
     // Output video parameters
     generateAudio := true
@@ -1249,7 +1249,7 @@ Seedance-2.0 支持输出 4K 视频，并采用 10bit 位深编码，能够完�
 
 |效果预览1 |效果预览2 |
 |---|---|
-|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance-4k-makeup-music.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance-4k-motorcycle-music.mov) |
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/4k-makeup-music.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/4k-motorcycle-music.mov) |
 
 > 注：效果展示视频由 Seedance-2.0 生成的多个分镜拼接而成，非下述示例代码直接生成。
 
@@ -1280,7 +1280,7 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_4k.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v-4k.png"
                 },
                 "role": "reference_image",
             },
@@ -1356,7 +1356,7 @@ public class ContentGenerationTaskExample {
                 "全片同一名骑手、同一辆车、同一条赛道，镜头景别和角度区分清楚，不重复，动作连贯,画面有真实越野跟拍抖动感、速度感、扬土感和夕阳逆光竞技氛围。";
 
         // Example resource URLs
-        final String refImage = "https://asset.ark-doc-resources.cn/images/video-generation/i2v_4k.png";
+        final String refImage = "https://asset.ark-doc-resources.cn/images/video-generation/i2v-4k.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1481,7 +1481,7 @@ func main() {
         "全片同一名骑手、同一辆车、同一条赛道，镜头景别和角度区分清楚，不重复，动作连贯,画面有真实越野跟拍抖动感、速度感、扬土感和夕阳逆光竞技氛围。"
 
     // Example resource URLs
-    refImage := "https://asset.ark-doc-resources.cn/images/video-generation/i2v_4k.png"
+    refImage := "https://asset.ark-doc-resources.cn/images/video-generation/i2v-4k.png"
 
     // Output video parameters
     generateAudio := true

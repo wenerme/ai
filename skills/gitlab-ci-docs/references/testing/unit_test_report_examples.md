@@ -258,7 +258,7 @@ You can also configure this option using [XML](https://docs.phpunit.de/en/11.0/c
 
 ## Python
 
-Generate JUnit XML reports with Python using [`pytest`](https://pytest.org/):
+Generate JUnit XML reports with Python using [`pytest`](https://docs.pytest.org/en/stable/):
 
 ```yaml
 pytest:

@@ -8,36 +8,33 @@ aliases:
 
 ## General configuration
 
-1. Set `[server] ROOT_URL = https://git.example.com/` in your `app.ini` file.
-2. Make the reverse-proxy pass `https://git.example.com/foo` to `http://gitea:3000/foo`.
-3. Make sure the reverse-proxy does not decode the URI. The request `https://git.example.com/a%2Fb` should be passed as `http://gitea:3000/a%2Fb`.
-4. Make sure `Host` and `X-Forwarded-Proto` headers are correctly passed to Gitea to make Gitea see the real URL being visited.
-5. Make sure your webserver has a certificate, including all intermediate and RootCA certificates, for `git clone` and `git pull` to work.
-6. Gitea uses a WebSocket connection at `/-/ws` for real-time updates like the notification counter. Make sure the reverse-proxy talks HTTP/1.1 and forwards the `Upgrade` and `Connection` headers, see the examples below. Without it, Gitea falls back to periodic polling.
-7. Make sure the reverse-proxy sets the `X-Real-IP` header, otherwise Gitea uses a client-sent value. For example `header_up X-Real-IP {remote_host}` in Caddy's `reverse_proxy`, `RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"` in Apache or `http-request set-header X-Real-IP %[src]` in HAProxy. To log the client port, also set `X-Real-Port`, for example `proxy_set_header X-Real-Port $remote_port;` in nginx.
+1. Set `[server] ROOT_URL` in `app.ini` to your public URL, for example `ROOT_URL = https://git.example.com/`.
+2. Forward requests to `http://gitea:3000` without decoding the URI.
+3. Pass the original `Host` and scheme (`X-Forwarded-Proto`).
+4. Overwrite `X-Real-IP` with the client's IP. To log the port in Nginx, add `proxy_set_header X-Real-Port $remote_port;`.
+5. For HTTPS, serve the certificate with all intermediates.
+6. For WebSockets at `/-/ws`, use HTTP/1.1 and forward `Upgrade` and `Connection`.
 
 ### Use a sub-path
 
-Usually it's **not recommended** to put Gitea in a sub-path, it's not widely used and may have some issues in rare cases.
+1. Include the sub-path in `[server] ROOT_URL = https://common.example.com/gitea/`.
+2. Strip the prefix when forwarding `/gitea/foo` to `http://gitea:3000/foo`.
+3. For the container registry, forward `/v2` to `http://gitea:3000/v2`.
 
-To make Gitea work with a sub-path (eg: `https://common.example.com/gitea/`),
-there are some extra requirements besides the general configuration above:
+### Build static files
 
-1. Use `[server] ROOT_URL = https://common.example.com/gitea/` in your `app.ini` file.
-2. Make the reverse-proxy pass `https://common.example.com/gitea/foo` to `http://gitea:3000/foo`.
-3. The container registry requires a fixed sub-path `/v2` at the root level which must be configured:
-   - Make the reverse-proxy pass `https://common.example.com/v2` to `http://gitea:3000/v2`.
-   - Make sure the URI and headers are also correctly passed (see the general configuration above).
+To serve static files from Nginx, Apache or a CDN, build `public/` from the Gitea source.
+
+1. Install [Node.js](https://nodejs.org/en/download/), [pnpm](https://pnpm.io/installation) and `make`.
+2. Download the source to `/path/to/gitea/` and run `make frontend` there.
 
 ## Nginx
 
-If you want Nginx to serve your Gitea instance, add the following `server` section to the `http` section of `nginx.conf`.
-
-Make sure `client_max_body_size` is large enough, otherwise there would be "413 Request Entity Too Large" error when uploading large files.
+Add this `server` block inside `http` in `nginx.conf`.
+Increase `client_max_body_size` for uploads that fail with HTTP 413.
 
 ```nginx
 server {
-    ...
     location / {
         client_max_body_size 512M;
         proxy_pass http://localhost:3000;
@@ -54,23 +51,16 @@ server {
 
 ## Nginx with a sub-path
 
-In case you already have a site, and you want Gitea to share the domain name,
-you can setup Nginx to serve Gitea under a sub-path by adding the following `server` section
-into the `http` section of `nginx.conf`:
+Set `[server] ROOT_URL = http://git.example.com/gitea/`.
 
 ```nginx
 server {
-    ...
     location ~ ^/(gitea|v2)($|/) {
         client_max_body_size 512M;
-
-        # make nginx use unescaped URI, keep "%2F" as-is, remove the "/gitea" sub-path prefix, pass "/v2" as-is.
         rewrite ^ $request_uri;
         rewrite ^/(gitea($|/))?(.*) /$3 break;
         proxy_pass http://127.0.0.1:3000$uri;
         proxy_http_version 1.1;
-
-        # other common HTTP headers, see the "Nginx" config section above
         proxy_set_header Connection $http_connection;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Host $host;
@@ -81,29 +71,13 @@ server {
 }
 ```
 
-Then you **MUST** set something like `[server] ROOT_URL = http://git.example.com/gitea/` correctly in your configuration.
+## Serve static files with Nginx
 
-## Nginx and serve static resources directly
-
-We can tune the performance in splitting requests into categories static and dynamic.
-
-CSS files, JavaScript files, images and web fonts are static content.
-The front page, a repository view or issue list is dynamic content.
-
-Nginx can serve static resources directly and proxy only the dynamic requests to Gitea.
-Nginx is optimized for serving static content, while the proxying of large responses might be the opposite of that
-(see [https://serverfault.com/q/587386](https://serverfault.com/q/587386)).
-
-Download a snapshot of the Gitea source repository to `/path/to/gitea/`.
-After this, run `make frontend` in the repository directory to generate the static resources. We are only interested in the `public/` directory for this task, so you can delete the rest.
-(You will need to have [Node with npm](https://nodejs.org/en/download/) and `make` installed to generate the static resources)
-
-Depending on the scale of your user base, you might want to split the traffic to two distinct servers,
-or use a cdn for the static files.
+[Build the static files](#build-static-files). Keep the [Nginx proxy directives](#nginx) in `location /`.
 
 ### Single node and single domain
 
-Set `[server] STATIC_URL_PREFIX = /_/static` in your configuration.
+Set `[server] STATIC_URL_PREFIX = /_/static`.
 
 ```nginx
 server {
@@ -111,11 +85,10 @@ server {
     server_name git.example.com;
 
     location /_/static/assets/ {
-        alias /path/to/gitea/public/;
+        alias /path/to/gitea/public/assets/;
     }
 
     location / {
-        # other directives, see the "Nginx" config section above
         proxy_pass http://localhost:3000;
     }
 }
@@ -123,23 +96,22 @@ server {
 
 ### Two nodes and two domains
 
-Set `[server] STATIC_URL_PREFIX = http://cdn.example.com/gitea` in your configuration.
+Set `[server] STATIC_URL_PREFIX = http://cdn.example.com/gitea` on the application server.
 
 ```nginx
-# application server running Gitea
 server {
     listen 80;
     server_name git.example.com;
 
     location / {
-        # other directives, see the "Nginx" config section above
         proxy_pass http://localhost:3000;
     }
 }
 ```
 
+Serve the files on the CDN host.
+
 ```nginx
-# static content delivery server
 server {
     listen 80;
     server_name cdn.example.com;
@@ -156,150 +128,114 @@ server {
 
 ## Nginx Proxy Manager
 
-If you are using Nginx Proxy Manager to serve your Gitea instance it differs slighly from the raw Nginx.
-
-It is [adding some directives](https://github.com/NginxProxyManager/nginx-proxy-manager/blob/master/docker/rootfs/etc/nginx/conf.d/include/proxy.conf) for a custom location by default, so you have to skip these from the above mentioned Nginx config. Otherwise Nginx will produce `400 bad request` error due to duplicated directives (`proxy_set_header Host $host` is the particularly problematic one).
-
-So while creating the `/` Custom location, just add the following line to it's configuration:
+1. Enable **Websockets Support** on the proxy host. A duplicate `proxy_http_version` prevents startup.
+2. Add only this directive to the `/` custom location. Avoid duplicating [default headers](https://github.com/NginxProxyManager/nginx-proxy-manager/blob/master/docker/rootfs/etc/nginx/conf.d/include/proxy.conf) like `proxy_set_header Host $host`.
 
 ```nginx
 client_max_body_size 512M;
 ```
 
-Enable `Websockets Support` on the proxy host, Nginx Proxy Manager then adds the WebSocket directives itself. Adding `proxy_http_version` on top of that makes Nginx refuse to start.
-
 ## Apache HTTPD
-
-If you want Apache HTTPD to serve your Gitea instance, you can add the following to your Apache HTTPD configuration (usually located at `/etc/apache2/httpd.conf` in Ubuntu):
 
 ```apacheconf
 <VirtualHost *:80>
-    ...
     ProxyPreserveHost On
     ProxyRequests off
     AllowEncodedSlashes NoDecode
     ProxyPass / http://localhost:3000/ nocanon upgrade=websocket
+    RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
 ```
 
-> **note**: The following Apache HTTPD mods must be enabled: `proxy`, `proxy_http`.
+> **note**: Enable `proxy`, `proxy_http` and `headers`.
+On versions older than [2.4.47](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html#wsupgrade), remove `upgrade=websocket` or Apache fails to start.
 
-`upgrade=websocket` requires Apache HTTPD 2.4.48 or later. On older versions you **MUST** remove it, otherwise Apache HTTPD will not start.
-
-If you wish to use Let's Encrypt with webroot validation, add the line `ProxyPass /.well-known !` before `ProxyPass` to disable proxying these requests to Gitea.
+For Let's Encrypt webroot validation, put `ProxyPass /.well-known !` before other `ProxyPass` directives.
 
 ## Apache HTTPD with a sub-path
 
-In case you already have a site, and you want Gitea to share the domain name, you can setup Apache HTTPD to serve Gitea under a sub-path by adding the following to you Apache HTTPD configuration (usually located at `/etc/apache2/httpd.conf` in Ubuntu):
+Set `[server] ROOT_URL = http://git.example.com/git/`. Omit trailing slashes in `ProxyPass`.
 
 ```apacheconf
 <VirtualHost *:80>
-    ...
     <Proxy *>
-         Order allow,deny
-         Allow from all
+        Require all granted
     </Proxy>
     AllowEncodedSlashes NoDecode
-    # Note: no trailing slash after either /git or port
     ProxyPass /git http://localhost:3000 nocanon upgrade=websocket
     ProxyPreserveHost On
+    RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
 ```
 
-Then you **MUST** set something like `[server] ROOT_URL = http://git.example.com/git/` correctly in your configuration.
+> **note**: Follow the [Apache HTTPD requirements](#apache-httpd) and enable `authz_core`.
 
-> **note**: The following Apache HTTPD mods must be enabled: `proxy`, `proxy_http`. `upgrade=websocket` requires Apache HTTPD 2.4.48 or later, remove it on older versions.
+## Serve static files with Apache HTTPD
 
-## Apache HTTPD and serve static resources directly
-
-We can tune the performance in splitting requests into categories static and dynamic.
-
-CSS files, JavaScript files, images and web fonts are static content.
-The front page, a repository view or issue list is dynamic content.
-
-Apache HTTPD can serve static resources directly and proxy only the dynamic requests to Gitea.
-
-Download a snapshot of the Gitea source repository to `/path/to/gitea/`.
-After this, run `make frontend` in the repository directory to generate the static resources. We are only interested in the `public/` directory for this task, so you can delete the rest.
-(You will need to have [Node with npm](https://nodejs.org/en/download/) and `make` installed to generate the static resources)
-
-Depending on the scale of your user base, you might want to split the traffic to two distinct servers,
-or use a cdn for the static files.
-
-### Single node and single domain
-
-Set `[server] STATIC_URL_PREFIX = /_/static` in your configuration.
+[Build the static files](#build-static-files) and set `[server] STATIC_URL_PREFIX = /_/static`.
 
 ```apacheconf
 <VirtualHost *:80>
-    ...
     <Proxy *>
-         Order allow,deny
-         Allow from all
+        Require all granted
     </Proxy>
 
     ProxyPass /_/static/ !
     Alias /_/static/ /path/to/gitea/public/
     <Directory /path/to/gitea/public/>
         Options FollowSymlinks
-		AllowOverride None
-		Require all granted
+        AllowOverride None
+        Require all granted
     </Directory>
 
     AllowEncodedSlashes NoDecode
-    # Note: no trailing slash after either /git or port
     ProxyPass / http://localhost:3000/ nocanon upgrade=websocket
     ProxyPreserveHost On
+    RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
 ```
 
-> **note**: The following Apache HTTPD mods must be enabled: `proxy`, `proxy_http`. `upgrade=websocket` requires Apache HTTPD 2.4.48 or later, remove it on older versions.
+> **note**: Follow the [Apache HTTPD requirements](#apache-httpd) and enable `authz_core` and `alias`.
 
 ## Caddy
 
-If you want Caddy to serve your Gitea instance, you can add the following server block to your Caddyfile:
+Add this block to your `Caddyfile`.
 
 ```
 git.example.com {
-    reverse_proxy localhost:3000
+    reverse_proxy localhost:3000 {
+        header_up X-Real-IP {remote_host}
+    }
 }
 ```
 
 ## Caddy with a sub-path
 
-In case you already have a site, and you want Gitea to share the domain name, you can setup Caddy to serve Gitea under a sub-path by adding the following to your server block in your Caddyfile:
+Set `[server] ROOT_URL = https://git.example.com/git/`.
 
 ```
 git.example.com {
     route /git/* {
         uri strip_prefix /git
-        reverse_proxy localhost:3000
+        reverse_proxy localhost:3000 {
+            header_up X-Real-IP {remote_host}
+        }
     }
 }
 ```
 
-Then set `[server] ROOT_URL = http://git.example.com/git/` in your configuration.
-
 ## IIS
 
-If you wish to run Gitea with IIS. You will need to setup IIS with URL Rewrite as reverse proxy.
-
-1. Setup an empty website in IIS, named let's say, `Gitea Proxy`.
-2. Follow the first two steps in [Microsoft's Technical Community Guide to Setup IIS with URL Rewrite](https://techcommunity.microsoft.com/t5/iis-support-blog/setup-iis-with-url-rewrite-as-a-reverse-proxy-for-real-world/ba-p/846222#M343). That is:
-
-- Install Application Request Routing (ARR for short) either by using the Microsoft Web Platform Installer 5.1 (WebPI) or downloading the extension from [IIS.net](https://www.iis.net/downloads/microsoft/application-request-routing)
-- Once the module is installed in IIS, you will see a new Icon in the IIS Administration Console called URL Rewrite.
-- Install the `WebSocket Protocol` Windows feature, otherwise ARR cannot proxy Gitea's WebSocket endpoint.
-- Open the IIS Manager Console and click on the `Gitea Proxy` Website from the tree view on the left. Select and double click the URL Rewrite Icon from the middle pane to load the URL Rewrite interface.
-- Choose the `Add Rule` action from the right pane of the management console and select the `Reverse Proxy Rule` from the `Inbound and Outbound Rules` category.
-- In the Inbound Rules section, set the server name to be the host that Gitea is running on with its port. e.g. if you are running Gitea on the localhost with port 3000, the following should work: `127.0.0.1:3000`
-- Enable SSL Offloading
-- In the Outbound Rules, ensure `Rewrite the domain names of the links in HTTP response` is set and set the `From:` field as above and the `To:` to your external hostname, say: `git.example.com`
-- Turn `Reverse rewrite host in response headers` off, in the `Server Proxy Settings` of Application Request Routing (select the server node in the IIS Manager, open `Application Request Routing Cache`, then `Server Proxy Settings` in the right pane). While it is on, ARR rewrites the host of the `Location` header back to the internal one, so the redirects Gitea sends after a sign-in or a form submission send the browser to `127.0.0.1:3000` instead of `git.example.com`.
-- Now edit the `web.config` for your website to match the following: (changing `127.0.0.1:3000` and `git.example.com` as appropriate)
+1. Create an empty IIS site named `Gitea Proxy`.
+2. Install [URL Rewrite](https://techcommunity.microsoft.com/t5/iis-support-blog/setup-iis-with-url-rewrite-as-a-reverse-proxy-for-real-world/ba-p/846222#M343), [Application Request Routing (ARR)](https://www.iis.net/downloads/microsoft/application-request-routing) and the **WebSocket Protocol** Windows feature.
+3. In IIS Manager, open **Gitea Proxy → URL Rewrite → Add Rule → Reverse Proxy Rule**.
+4. Under **Inbound Rules**, enter Gitea's address (`127.0.0.1:3000`) and enable **SSL Offloading**.
+5. Under **Outbound Rules**, enable **Rewrite the domain names of the links in HTTP response**. Set **From** to `127.0.0.1:3000` and **To** to `git.example.com`.
+6. Select the server. Under **Application Request Routing Cache → Server Proxy Settings**, disable **Reverse rewrite host in response headers**.
+7. Update `web.config` with your internal address and public hostname.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -327,15 +263,13 @@ If you wish to run Gitea with IIS. You will need to setup IIS with URL Rewrite a
                     <match url="(.*)" />
                     <action type="Rewrite" url="http://127.0.0.1:3000{UNENCODED_URL}" />
                     <serverVariables>
-                        <set name="HTTP_X_ORIGINAL_ACCEPT_ENCODING" value="HTTP_ACCEPT_ENCODING" />
+                        <set name="HTTP_X_ORIGINAL_ACCEPT_ENCODING" value="{HTTP_ACCEPT_ENCODING}" />
                         <set name="HTTP_ACCEPT_ENCODING" value="" />
                     </serverVariables>
                 </rule>
             </rules>
             <outboundRules>
                 <rule name="ReverseProxyOutboundRule1" preCondition="ResponseIsHtml1">
-                    <!-- set the pattern correctly here - if you only want to accept http or https -->
-                    <!-- change the pattern and the action value as appropriate -->
                     <match filterByTags="A, Form, Img" pattern="^http(s)?://127.0.0.1:3000/(.*)" />
                     <action type="Rewrite" value="http{R:1}://git.example.com/{R:2}" />
                 </rule>
@@ -358,8 +292,6 @@ If you wish to run Gitea with IIS. You will need to setup IIS with URL Rewrite a
           <clear />
           <add name="StaticFile" path="*" verb="*" modules="StaticFileModule,DefaultDocumentModule,DirectoryListingModule" resourceType="Either" requireAccess="Read" />
         </handlers>
-        <!-- Map all extensions to the same MIME type, so all files can be
-               downloaded. -->
         <staticContent>
           <clear />
           <mimeMap fileExtension="*" mimeType="application/octet-stream" />
@@ -370,77 +302,53 @@ If you wish to run Gitea with IIS. You will need to setup IIS with URL Rewrite a
 
 ## HAProxy
 
-If you want HAProxy to serve your Gitea instance, you can add the following to your HAProxy configuration
-
-add an acl in the frontend section to redirect calls to gitea.example.com to the correct backend
-
 ```
 frontend http-in
-    ...
     acl acl_gitea hdr(host) -i gitea.example.com
     use_backend gitea if acl_gitea
-    ...
-```
 
-add the previously defined backend section
-
-```
 backend gitea
-    server localhost:3000 check
+    http-request set-header X-Forwarded-Proto %[ssl_fc,iif(https,http)]
+    http-request set-header X-Real-IP %[src]
+    server gitea localhost:3000 check
 ```
-
-If you redirect the http content to https, the configuration work the same way, just remember that the connection between HAProxy and Gitea will be done via http so you do not have to enable https in Gitea's configuration.
 
 ## HAProxy with a sub-path
 
-In case you already have a site, and you want Gitea to share the domain name, you can setup HAProxy to serve Gitea under a sub-path by adding the following to you HAProxy configuration:
+Set `[server] ROOT_URL = http://example.com/gitea/`.
 
 ```
 frontend http-in
-    ...
     acl acl_gitea path_beg /gitea
     use_backend gitea if acl_gitea
-    ...
-```
 
-With that configuration http://example.com/gitea/ will redirect to your Gitea instance.
-
-then for the backend section
-
-```
 backend gitea
+    http-request set-header X-Forwarded-Proto %[ssl_fc,iif(https,http)]
+    http-request set-header X-Real-IP %[src]
     http-request replace-path /gitea\/?(.*) \/\1
-    server localhost:3000 check
+    server gitea localhost:3000 check
 ```
-
-The added http-request will automatically add a trailing slash if needed and internally remove /gitea from the path to allow it to work correctly with Gitea by setting properly http://example.com/gitea as the root.
-
-Then you **MUST** set something like `[server] ROOT_URL = http://example.com/gitea/` correctly in your configuration.
 
 ## Traefik
 
-If you want traefik to serve your Gitea instance, you can add the following label section to your `docker-compose.yaml` (Assuming the provider is docker).
+With the Docker provider, add these labels to `docker-compose.yaml`. Terminate HTTPS at Traefik.
 
 ```yaml
 gitea:
   image: docker.io/gitea/gitea
-  ...
   labels:
     - "traefik.enable=true"
     - "traefik.http.routers.gitea.rule=Host(`example.com`)"
     - "traefik.http.services.gitea-websecure.loadbalancer.server.port=3000"
 ```
 
-This config assumes that you are handling HTTPS on the traefik side and using HTTP between Gitea and traefik.
-
 ## Traefik with a sub-path
 
-In case you already have a site, and you want Gitea to share the domain name, you can setup Traefik to serve Gitea under a sub-path by adding the following to your `docker-compose.yaml` (Assuming the provider is docker) :
+Set `[server] ROOT_URL = https://example.com/gitea/`.
 
 ```yaml
 gitea:
   image: docker.io/gitea/gitea
-  ...
   labels:
     - "traefik.enable=true"
     - "traefik.http.routers.gitea.rule=Host(`example.com`) && PathPrefix(`/gitea`)"
@@ -448,7 +356,3 @@ gitea:
     - "traefik.http.middlewares.gitea-stripprefix.stripprefix.prefixes=/gitea"
     - "traefik.http.routers.gitea.middlewares=gitea-stripprefix"
 ```
-
-This config assumes that you are handling HTTPS on the traefik side and using HTTP between Gitea and traefik.
-
-Then you **MUST** set something like `[server] ROOT_URL = http://example.com/gitea/` correctly in your configuration.

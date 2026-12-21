@@ -4,11 +4,7 @@ date: "2021-07-20T00:00:00+00:00"
 
 # Overview
 
-Starting with Gitea **1.17**, the Package Registry can be used as a public or private registry for common package managers.
-
 ## Supported package managers
-
-The following package managers are currently supported:
 
 | Name | Language | Package client |
 | ---- | -------- | -------------- |
@@ -19,12 +15,12 @@ The following package managers are currently supported:
 | [Composer](usage/packages/composer.md) | PHP | `composer` |
 | [Conan](usage/packages/conan.md) | C++ | `conan` |
 | [Conda](usage/packages/conda.md) | - | `conda` |
-| [Container](usage/packages/container.md) | - | any OCI compliant client |
+| [Container](usage/packages/container.md) | - | OCI client |
 | [CRAN](usage/packages/cran.md) | R | - |
 | [Debian](usage/packages/debian.md) | - | `apt` |
-| [Generic](usage/packages/generic.md) | - | any HTTP client |
+| [Generic](usage/packages/generic.md) | - | HTTP client |
 | [Go](usage/packages/go.md) | Go | `go` |
-| [Helm](usage/packages/helm.md) | - | any HTTP client, `cm-push` |
+| [Helm](usage/packages/helm.md) | - | HTTP client, `cm-push` |
 | [Maven](usage/packages/maven.md) | Java | `mvn`, `gradle` |
 | [npm](usage/packages/npm.md) | JavaScript | `npm`, `yarn`, `pnpm` |
 | [NuGet](usage/packages/nuget.md) | .NET | `nuget` |
@@ -33,70 +29,41 @@ The following package managers are currently supported:
 | [RPM](usage/packages/rpm.md) | - | `yum`, `dnf`, `zypper` |
 | [RubyGems](usage/packages/rubygems.md) | Ruby | `gem`, `Bundler` |
 | [Swift](usage/packages/swift.md) | Swift | `swift` |
-| [Terraform](usage/packages/terraform.md) | - | `terraform` |
+| [Terraform State](usage/packages/terraform.md) | - | `terraform`, `tofu` |
 | [Terraform Module](usage/packages/terraform-module.md) | - | `terraform`, `terragrunt` |
 | [Vagrant](usage/packages/vagrant.md) | - | `vagrant` |
 
-**The following paragraphs only apply if Packages are not globally disabled!**
-
-## Repository-Packages
-
-A package always belongs to an owner (a user or organisation), not a repository.
-To link an (already uploaded) package to a repository, open the settings page
-on that package and choose a repository to link this package to.
-The entire package will be linked, not just a single version.
-
-Linking a package results in showing that package in the repository's package list,
-and shows a link to the repository on the package site (as well as a link to the repository issues).
-
 ## Access Restrictions
 
-| Package owner type | User | Organization |
-|--------------------|------|--------------|
-| **read** access    | public, if user is public too; otherwise for this user only | public, if org is public, otherwise for org members only |
-| **write** access   | owner only | members of a team with write access to packages |
+The owner's visibility controls read access except for [Terraform states](usage/packages/terraform.md#state-permissions).
 
-Please note, that your respective package manager needs to have a [personal access token](development/api-usage.md#authentication) with the permissions `package` set to either Read or Read & Write to download and publish packages respectively.
+| Access | User-owned packages | Organization-owned packages |
+| --- | --- | --- |
+| Read (public) | Anyone | Anyone |
+| Read (limited) | Owner and unrestricted signed-in users | Members and unrestricted signed-in users |
+| Read (private) | Owner | Members |
+| Write | Owner | Teams with package write access |
 
-The packages permission of an organization team applies to all packages of the organization, regardless of the repositories assigned to the team.
+Team permissions apply to all organization packages.
 
-## Create or upload a package
+Give [personal access tokens](development/api-usage.md#authentication) `read:package` to download or `write:package` to publish.
+Public-only tokens cannot access packages of limited or private owners.
 
-Depending on the type of package, use the respective package-manager for that. Check out the sub-page of a specific package manager for instructions.
+## Link a package to a repository
 
-## View packages
+In the package's **Settings**, select a repository and click **Update Repository Link**.
+The link covers all versions.
 
-You can view the packages of a repository on the repository page.
+## View, download or delete a package
 
-1. Go to the repository.
-1. Go to **Packages** in the navigation bar.
+Open **Packages** in the repository and select a package.
 
-To view more details about a package, select the name of the package.
+- To download a file, select it under **Assets**.
+- To delete this version, click **Delete version**.
+- To delete all versions, click **Settings → Delete package**.
 
-## Download a package
+Deletion is permanent.
 
-To download a package from your repository:
+## Disable the registry for a repository
 
-1. Go to **Packages** in the navigation bar.
-1. Select the name of the package to view the details.
-1. In the **Assets** section, select the name of the package file you want to download.
-
-## Delete a package
-
-You cannot edit a package after you have published it in the Package Registry. Instead, you
-must delete and recreate it.
-
-To delete a package from your repository:
-
-1. Go to **Packages** in the navigation bar.
-1. Select the name of the package to view the details.
-1. Click **Delete package** to permanently delete the package.
-
-## Disable the Package Registry
-
-The Package Registry is automatically enabled. To disable it for a single repository:
-
-1. Go to **Settings** in the navigation bar.
-1. Disable **Enable Repository Packages Registry**.
-
-Previously published packages are not deleted by disabling the Package Registry.
+In repository **Settings**, clear **Enable Repository Packages Registry**. This keeps existing packages.

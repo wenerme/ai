@@ -24,6 +24,28 @@ For an overview, see [Geo proxying for secondary sites](https://www.youtube.com/
 
 For known issues, see [proxying-related items in the Geo documentation](../_index.md#known-issues).
 
+## Allow WebSocket requests from all sites
+
+- `action_cable_allowed_origins` setting [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/579074) in GitLab 18.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279055) in GitLab 19.7 to allow the external URL of the primary site as an ActionCable origin by default.
+
+Secondary sites proxy WebSocket requests to the primary site.
+For these requests to work, the primary site must allow the external URLs of all Geo sites as ActionCable origins.
+Add them to the `action_cable_allowed_origins` setting on the primary site.
+
+If your sites use separate URLs, WebSocket requests to `/-/cable` on secondary sites fail with a `404` error without this setting.
+Features that rely on WebSockets, such as live issue updates and GitLab Duo Chat, then don't update until you reload the page.
+
+If all sites share a unified URL, the setting is required in GitLab 19.6 and earlier.
+In GitLab 19.7 and later, the primary site allows its own external URL by default, which is the unified URL.
+A configured list replaces this default, so if you set `action_cable_allowed_origins`, include the URL of every site.
+
+For instructions, see:
+
+- [Geo setup for the Linux package](../replication/configuration.md#add-primary-and-secondary-urls-as-allowed-actioncable-origins)
+- [Helm chart example configuration for a Geo primary site](https://gitlab.com/gitlab-org/charts/gitlab/-/blob/master/examples/geo/primary.yaml), which sets `global.appConfig.actionCableAllowedOrigins`
+- [Troubleshooting WebSocket requests that fail on Geo secondary sites](../replication/troubleshooting/client_http.md#websocket-requests-fail-on-geo-secondary-sites)
+
 ## Set up a unified URL for Geo sites
 
 Secondary sites can transparently serve read-write traffic. Therefore, you can

@@ -36,7 +36,7 @@ The GitLab MCP server provides a standardized way for AI tools to:
 - Interact with GitLab APIs securely.
 - Perform GitLab-specific operations through AI assistants.
 
-The GitLab MCP server supports [OAuth 2.0 Dynamic Client Registration](https://tools.ietf.org/html/rfc7591),
+The GitLab MCP server supports [OAuth 2.0 Dynamic Client Registration](https://datatracker.ietf.org/doc/html/rfc7591),
 which enables AI tools to register themselves with your GitLab instance. When an AI tool connects to
 your GitLab MCP server for the first time, it:
 

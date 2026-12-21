@@ -184,6 +184,28 @@ configure them in `agent-config.yml`.
   It has no effect when the admin has it disabled.
 - `allowed_domains` from `agent-config.yml` are ignored.
 
+In strict mode, the job trace shows a configuration notice when the sandbox starts and
+`agent-config.yml` does one of the following:
+
+- Lists `allowed_domains` that the policy does not allow after project restrictions apply.
+  For example, the project sets `include_recommended_allowed: false` and requests a domain
+  that only the recommended list would allow.
+- Sets `include_recommended_allowed: true` when the inherited policy does not include recommended domains.
+
+For example:
+
+```plaintext
+Warning: this project's .gitlab/duo/agent-config.yml requests network access that the inherited network policy does not permit, so that request is not applied. This is a configuration notice, not a report that a download failed.
+```
+
+The notice does not list the requested domains and does not mean that the network policy caused a failure.
+To apply the request:
+
+- On GitLab.com, a user with the Owner role for the top-level group must turn on  or add the domains to the inherited policy.
+  For more information, see [configure top-level group network access controls](#configure-top-level-group-network-access-controls-gitlabcom).
+- On GitLab Self-Managed, an administrator must turn on  or add the domains to the inherited policy.
+  For more information, see [configure instance-level network access controls](#configure-instance-level-network-access-controls).
+
 #### Configure project-level settings
 
 To allow or deny additional domains, add a `network_policy` to your `agent-config.yml` file:

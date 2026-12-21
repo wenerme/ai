@@ -4,17 +4,15 @@ aliases:
   - /en-us/install-from-package
 ---
 
-# Installation from Package
+# Installation from packages
 
 ## Official packages
 
 ### macOS
 
-Currently, the only supported method of installation on MacOS is [Homebrew](http://brew.sh/).
-Following the [deployment from binary](installation/from-binary.md) guide may work,
-but is not supported. To install Gitea via `brew`:
+Use [Homebrew](https://brew.sh/).
 
-```
+```sh
 brew install gitea
 ```
 
@@ -22,7 +20,7 @@ brew install gitea
 
 ### Alpine Linux
 
-Alpine Linux has [Gitea](https://pkgs.alpinelinux.org/packages?name=gitea&branch=edge) in its community repository which follows the latest stable version.
+Install the [community package](https://pkgs.alpinelinux.org/packages?name=gitea&branch=edge).
 
 ```sh
 apk add gitea
@@ -30,15 +28,7 @@ apk add gitea
 
 ### Arch Linux
 
-The rolling release distribution has [Gitea](https://www.archlinux.org/packages/extra/x86_64/gitea/) in their official extra repository and package updates are provided with new Gitea releases.
-
-```sh
-pacman -S gitea
-```
-
-### Arch Linux ARM
-
-Arch Linux ARM provides packages for [aarch64](https://archlinuxarm.org/packages/aarch64/gitea), [armv7h](https://archlinuxarm.org/packages/armv7h/gitea) and [armv6h](https://archlinuxarm.org/packages/armv6h/gitea).
+Use [extra](https://www.archlinux.org/packages/extra/x86_64/gitea/) or the Arch Linux ARM packages for [aarch64](https://archlinuxarm.org/packages/aarch64/gitea) and [armv7h](https://archlinuxarm.org/packages/armv7h/gitea).
 
 ```sh
 pacman -S gitea
@@ -46,7 +36,7 @@ pacman -S gitea
 
 ### Gentoo Linux
 
-The rolling release distribution has [Gitea](https://packages.gentoo.org/packages/www-apps/gitea) in their official community repository and package updates are provided with new Gitea releases.
+Install [www-apps/gitea](https://packages.gentoo.org/packages/www-apps/gitea).
 
 ```sh
 emerge gitea -va
@@ -54,8 +44,7 @@ emerge gitea -va
 
 ### Canonical Snap
 
-There is a [Gitea Snap](https://snapcraft.io/gitea) package which follows the latest stable version.
-*Note: The Gitea snap package is [strictly confined](https://snapcraft.io/docs/snap-confinement). Strictly confined snaps run in complete isolation, so some of the Gitea functionals may not work with the confinement*
+Install the [Gitea snap](https://snapcraft.io/gitea) on amd64 or arm64.
 
 ```sh
 snap install gitea
@@ -63,45 +52,47 @@ snap install gitea
 
 ### SUSE and openSUSE
 
-OpenSUSE build service provides packages for [openSUSE and SLE](https://software.opensuse.org/download/package?package=gitea&project=devel%3Atools%3Ascm)
-in the Development Software Configuration Management Repository
+On openSUSE Tumbleweed, add the [`devel:tools:scm` repository](https://download.opensuse.org/repositories/devel:/tools:/scm/openSUSE_Tumbleweed/).
+
+```sh
+zypper addrepo https://download.opensuse.org/repositories/devel:/tools:/scm/openSUSE_Tumbleweed/devel:tools:scm.repo
+zypper refresh
+zypper install gitea
+```
 
 ### Windows
 
-There is a [Gitea](https://chocolatey.org/packages/gitea) package for Windows by [Chocolatey](https://chocolatey.org/).
+Use [Chocolatey](https://community.chocolatey.org/packages/gitea).
 
 ```sh
 choco install gitea
 ```
 
-Or follow the [deployment from binary](installation/from-binary.md) guide.
-
 ### FreeBSD
 
-A FreeBSD port `www/gitea` is available. To install the pre-built binary package:
+1. Install the binary package.
 
-```
-pkg install gitea
-```
+   ```sh
+   pkg install gitea
+   ```
 
-For the most up to date version, or to build the port with custom options,
-[install it from the port](https://www.freebsd.org/doc/handbook/ports-using.html):
+   For custom options, [build the port](https://docs.freebsd.org/en/books/handbook/ports/#ports-using).
 
-```
-su -
-cd /usr/ports/www/gitea
-make install clean
-```
+   ```sh
+   su -
+   cd /usr/ports/www/gitea
+   make install clean
+   ```
 
-The port uses the standard FreeBSD file system layout: config files are in `/usr/local/etc/gitea`,
-bundled templates, options, plugins and themes are in `/usr/local/share/gitea`, and a start script
-is in `/usr/local/etc/rc.d/gitea`.
+2. Enable and start the service.
 
-To enable Gitea to run as a service, run `sysrc gitea_enable=YES` and start it with `service gitea start`.
+   ```sh
+   sysrc gitea_enable=YES
+   service gitea start
+   ```
+
+Find the configuration in `/usr/local/etc/gitea`.
 
 ### Others
 
-Various other third-party packages of Gitea exist.
-To see a curated list, head over to [awesome-gitea](https://gitea.com/gitea/awesome-gitea/src/branch/master/README.md#user-content-packages).
-
-Do you know of an existing package that isn't on the list? Send in a PR to get it added!
+[Browse other packages](https://gitea.com/gitea/awesome-gitea/src/branch/main/README.md#user-content-packages).

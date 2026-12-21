@@ -130,7 +130,7 @@ Seedance-2.6 和 Seedance-2.5 系列 存在以下两种参数校验与报错机�
 3. [**开通模型**](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&advancedActiveKey=model&projectName=default&tab=ComputerVision)：选择需要调用的模型并开通。
 4. **下载并解压文件**：点击下方链接下载，将其解压到您的本地目录（如桌面或“下载”文件夹）。
 
-    [ark_seedance2.5_quickstart_package.zip](https://asset.ark-doc-resources.cn/files/video-generation/ark_seedance2.5_quickstart_package_arkruntime-20260909.zip)
+    [视频编辑 SDK 示例包](https://asset.ark-doc-resources.cn/files/video-generation/video-editing-adaptive-duration-quickstart-arkruntime-20261221.zip)
 
 **2.操作步骤**
 
@@ -252,7 +252,7 @@ Seedance-2.6 和 Seedance-2.5 系列视频生成时长上限由 Seedance-2.0 系
 
 |输入：文本 + 8 张图片 ||||输出 |
 |---|---|---|---|---|
-|<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;">![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference1.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png)![](https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png)<blockquote style="grid-column: 1 / -1;">提示词：一镜到底，镜头平稳跟随一个穿黑色大衣的人从左向右穿过六个相连的不同色调、不同氛围的房间...（详见下方代码示例中的完整提示词）</blockquote></div> ||||[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_30s_output1.mp4) |
+|<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;">![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-1.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-2.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-3.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-4.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-5.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-6.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-7.png)![](https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-8.png)<blockquote style="grid-column: 1 / -1;">提示词：一镜到底，镜头平稳跟随一个穿黑色大衣的人从左向右穿过六个相连的不同色调、不同氛围的房间...（详见下方代码示例中的完整提示词）</blockquote></div> ||||[视频](https://asset.ark-doc-resources.cn/videos/video-generation/long-duration-output-1.mp4) |
 
 **选项：Curl**
 
@@ -261,7 +261,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -278,49 +278,49 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-2.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-3.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-4.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-5.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-6.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-7.png"
             }
         },
         {
             "type": "image_url",
             "role": "reference_image",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-8.png"
             }
         }
     ],
@@ -350,13 +350,13 @@ if __name__ == "__main__":
     prompt = "一镜到底，镜头平稳跟随一个穿黑色大衣的人（参考【图片 1】）从左向右穿过六个相连的不同色调、不同氛围的房间。每个房间结构相同：白墙、人字拼浅色木地板、法式双开落地窗、白纱帘，参考【图片 2】但窗外风景和室内氛围完全不同。主角全程匀速走动，穿过墙壁上敞开的每一扇门。0-5秒，第一个房间，主题为美漫打斗，主角进入屋内与人物（【图片 3】）打斗，人物落败；5-10秒，第二个房间，主题为温暖，毛毡风格，窗外场景为向日葵田（【图片 4】），室内光线暖橙柔光，有一个画家正在画向日葵（【图片 5】）。主角进入后也变成毛毡风格；10-15秒，第三个房间，主题为悲伤，整个画面为黑白漫画定格动画风格，窗外阴雨，室内光线冷灰低沉，一个人独自坐在空房间中央地板上，低头抱膝，身旁一只手机亮着无人接听的通话界面。主角进入房间后关上房间的灯，马上开灯，房间内变为彩色，瞬间生长出满屋鲜花；15-20秒，第四个房间，主题为欢乐，整个场景为浸泡在海里的房间，参考【图片 6】，主角游进房间，身旁有美丽的珊瑚礁和鱼群；20-25秒，第五个房间，主题为惊喜，窗外场景漫天烟花夜空，参考【图片 7】，室内光线彩色闪烁映射，主角被卷入欢呼气氛。25-30秒，最后主角来到一个空白房间，站在中央打了个响指，同时音效为响指声，画面整体黑屏，中间出现“seedance”字样，参考【图片 8】。整体电影质感，高级时装广告风格，光线完全由窗外场景决定形成强烈情绪反差，画面无文字。"
     reference_images = [
         "asset://asset-20260831133727-94rtr",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png",
-        "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-2.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-3.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-4.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-5.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-6.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-7.png",
+        "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-8.png",
     ]
     content = [{"type": "text", "text": prompt}]
     content.extend(
@@ -370,7 +370,7 @@ if __name__ == "__main__":
 
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628",  # Replace with Model ID
+        model="doubao-seedance-2-6-261215",  # Replace with Model ID
         content=content,
         generate_audio=True,
         ratio="16:9",
@@ -429,20 +429,20 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "一镜到底，镜头平稳跟随一个穿黑色大衣的人（参考【图片 1】）从左向右穿过六个相连的不同色调、不同氛围的房间。每个房间结构相同：白墙、人字拼浅色木地板、法式双开落地窗、白纱帘，参考【图片 2】但窗外风景和室内氛围完全不同。主角全程匀速走动，穿过墙壁上敞开的每一扇门。0-5秒，第一个房间，主题为美漫打斗，主角进入屋内与人物（【图片 3】）打斗，人物落败；5-10秒，第二个房间，主题为温暖，毛毡风格，窗外场景为向日葵田（【图片 4】），室内光线暖橙柔光，有一个画家正在画向日葵（【图片 5】）。主角进入后也变成毛毡风格；10-15秒，第三个房间，主题为悲伤，整个画面为黑白漫画定格动画风格，窗外阴雨，室内光线冷灰低沉，一个人独自坐在空房间中央地板上，低头抱膝，身旁一只手机亮着无人接听的通话界面。主角进入房间后关上房间的灯，马上开灯，房间内变为彩色，瞬间生长出满屋鲜花；15-20秒，第四个房间，主题为欢乐，整个场景为浸泡在海里的房间，参考【图片 6】，主角游进房间，身旁有美丽的珊瑚礁和鱼群；20-25秒，第五个房间，主题为惊喜，窗外场景漫天烟花夜空，参考【图片 7】，室内光线彩色闪烁映射，主角被卷入欢呼气氛。25-30秒，最后主角来到一个空白房间，站在中央打了个响指，同时音效为响指声，画面整体黑屏，中间出现“seedance”字样，参考【图片 8】。整体电影质感，高级时装广告风格，光线完全由窗外场景决定形成强烈情绪反差，画面无文字。";
 
         // Example resource URLs
         final String[] referenceImages = {
                 "asset://asset-20260831133727-94rtr",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png",
-                "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png"
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-2.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-3.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-4.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-5.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-6.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-7.png",
+                "https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-8.png"
         };
 
         // Output video parameters
@@ -556,20 +556,20 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "一镜到底，镜头平稳跟随一个穿黑色大衣的人（参考【图片 1】）从左向右穿过六个相连的不同色调、不同氛围的房间。每个房间结构相同：白墙、人字拼浅色木地板、法式双开落地窗、白纱帘，参考【图片 2】但窗外风景和室内氛围完全不同。主角全程匀速走动，穿过墙壁上敞开的每一扇门。0-5秒，第一个房间，主题为美漫打斗，主角进入屋内与人物（【图片 3】）打斗，人物落败；5-10秒，第二个房间，主题为温暖，毛毡风格，窗外场景为向日葵田（【图片 4】），室内光线暖橙柔光，有一个画家正在画向日葵（【图片 5】）。主角进入后也变成毛毡风格；10-15秒，第三个房间，主题为悲伤，整个画面为黑白漫画定格动画风格，窗外阴雨，室内光线冷灰低沉，一个人独自坐在空房间中央地板上，低头抱膝，身旁一只手机亮着无人接听的通话界面。主角进入房间后关上房间的灯，马上开灯，房间内变为彩色，瞬间生长出满屋鲜花；15-20秒，第四个房间，主题为欢乐，整个场景为浸泡在海里的房间，参考【图片 6】，主角游进房间，身旁有美丽的珊瑚礁和鱼群；20-25秒，第五个房间，主题为惊喜，窗外场景漫天烟花夜空，参考【图片 7】，室内光线彩色闪烁映射，主角被卷入欢呼气氛。25-30秒，最后主角来到一个空白房间，站在中央打了个响指，同时音效为响指声，画面整体黑屏，中间出现“seedance”字样，参考【图片 8】。整体电影质感，高级时装广告风格，光线完全由窗外场景决定形成强烈情绪反差，画面无文字。"
 
 	// Example resource URLs
 	referenceImages := []string{
 		"asset://asset-20260831133727-94rtr",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference2.png",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference3.png",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference4.png",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference5.png",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference6.png",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference7.png",
-		"https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_30s_reference8.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-2.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-3.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-4.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-5.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-6.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-7.png",
+		"https://asset.ark-doc-resources.cn/images/video-generation/long-duration-reference-8.png",
 	}
 
 	// Output video parameters
@@ -662,9 +662,9 @@ Seedance-2.6 和 Seedance-2.5 系列均支持组合使用图片、视频和音�
 
 |输入：文本 + 1 张图片 + 6 段视频 |||输出 |
 |---|---|---|---|
-|![](https://asset.ark-doc-resources.cn/images/resources/seedacne2.5_reference1.png) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference2.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference3.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/eedacne2.5_reference_output.mp4) | \
-| |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference4.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference5.mp4) | | \
-| |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference6.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_reference7.mp4) | | \
+|![](https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-output.mp4) | \
+| |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4) | | \
+| |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4) | | \
 | | | | | \
 |<blockquote>提示词：明亮多彩的广告片风格，果味饼干为主角...（详见下方代码示例中的完整提示词）</blockquote> | | | |
 
@@ -675,7 +675,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -684,49 +684,49 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
             },
             "role": "reference_image"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4"
             },
             "role": "reference_video"
         }
@@ -758,7 +758,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -767,49 +767,49 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
                 },
                 "role": "reference_image",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4"
                 },
                 "role": "reference_video",
             },
@@ -896,18 +896,18 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) throws IOException {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "明亮多彩的广告片风格，果味饼干为主角，包含草莓、苹果、葡萄、橙子四种口味，草莓味参考@图像1，饼干与对应水果以强秩序感的几何阵列排布，整体画面干净、高级、节奏强。开场水果快速建立视觉聚焦，参考@视频1的构图，音乐重拍切入。随后不同口味饼干整齐排列，切特写，参考@视频2的动态和运镜。高潮段一块饼干被折断，瞬间进入慢动作，果味夹心爆开，碎屑飞溅，果汁感与颗粒冲击被放大展示，参考@视频3的冲击感。横向阵列，形成节奏抛物感，参考@视频4的运动，突出秩序美感与产品丰富度。随后迅速回到快节奏剪辑。结尾英文文字 One bite of crispness, a heart full of delight 快速分词切换入画，配合强节奏文字运动与产品定格，参考@视频5，最终品牌感收束，饼干和水果向四周发散，参考@视频6画面充满年轻、活力、好吃、想分享的广告氛围。";
 
         // Example resource URLs
-        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
-        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4";
-        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4";
-        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4";
-        final String refVideo4 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4";
-        final String refVideo5 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4";
-        final String refVideo6 = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4";
+        final String refVideo4 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4";
+        final String refVideo5 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4";
+        final String refVideo6 = "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1077,18 +1077,18 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "明亮多彩的广告片风格，果味饼干为主角，包含草莓、苹果、葡萄、橙子四种口味，草莓味参考@图像1，饼干与对应水果以强秩序感的几何阵列排布，整体画面干净、高级、节奏强。开场水果快速建立视觉聚焦，参考@视频1的构图，音乐重拍切入。随后不同口味饼干整齐排列，切特写，参考@视频2的动态和运镜。高潮段一块饼干被折断，瞬间进入慢动作，果味夹心爆开，碎屑飞溅，果汁感与颗粒冲击被放大展示，参考@视频3的冲击感。横向阵列，形成节奏抛物感，参考@视频4的运动，突出秩序美感与产品丰富度。随后迅速回到快节奏剪辑。结尾英文文字 One bite of crispness, a heart full of delight 快速分词切换入画，配合强节奏文字运动与产品定格，参考@视频5，最终品牌感收束，饼干和水果向四周发散，参考@视频6画面充满年轻、活力、好吃、想分享的广告氛围。"
 
 	// Example resource URLs
-	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
-	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference2.mp4"
-	refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference3.mp4"
-	refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference4.mp4"
-	refVideo4 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference5.mp4"
-	refVideo5 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference6.mp4"
-	refVideo6 := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_reference7.mp4"
+	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
+	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-2.mp4"
+	refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-3.mp4"
+	refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-4.mp4"
+	refVideo4 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-5.mp4"
+	refVideo5 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-6.mp4"
+	refVideo6 := "https://asset.ark-doc-resources.cn/videos/video-generation/omni-reference-7.mp4"
 
 	// Output video parameters
 	generateAudio := true
@@ -1229,7 +1229,7 @@ Seedance-2.6 和 Seedance-2.5 系列均支持将 `ratio` 设为 `adaptive`、`du
 
 |输入：文本 + 视频（宽高比 5:4，时长 16 秒） |输出（宽高比 5:4，时长 16 秒） |
 |---|---|
-|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_output.mov) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-output.mov) | \
 |<blockquote>提示词：视频编辑：删除 @视频1中的所有人，除了主角。</blockquote> |<blockquote><strong>输出视频宽高比自动和待编辑视频的 5:4 保持一致；输出视频时长和待编辑视频的 16 秒基本一致</strong></blockquote> |
 
 **选项：Curl**
@@ -1239,7 +1239,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -1248,7 +1248,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov"
             },
             "role": "reference_video"
         }
@@ -1280,7 +1280,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -1289,7 +1289,7 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov"
                 },
                 "role": "reference_video",
             },
@@ -1376,12 +1376,12 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) throws IOException {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "视频编辑：删除 @视频1中的所有人，除了主角。";
 
         // Example resource URLs
-        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov";
+        final String refVideo = "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1497,12 +1497,12 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "视频编辑：删除 @视频1中的所有人，除了主角。"
 
 	// Example resource URLs
-	refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/seedance2.5_edit_input.mov"
+	refVideo := "https://asset.ark-doc-resources.cn/videos/video-generation/video-editing-input.mov"
 
 	// Output video parameters
 	generateAudio := true
@@ -1592,9 +1592,9 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 |输入：文本 + 视频（视频1宽高比 7:5，视频2、视频3宽高比 16:9） ||输出（宽高比 7:5）|
 |---|---|---|
-|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_output_75.mov) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_output_75.mov) | \
 | | | | \
-|<blockquote>提示词：延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内</blockquote> |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4) |<blockquote><strong>输出视频宽高比自动和待延长视频的 7:5 保持一致</strong></blockquote> |
+|<blockquote>提示词：延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内</blockquote> |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4) |<blockquote><strong>输出视频宽高比自动和待延长视频的 7:5 保持一致</strong></blockquote> |
 
 **选项：Curl**
 
@@ -1603,7 +1603,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -1612,21 +1612,21 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
             },
             "role": "reference_video"
         },
         {
             "type": "video_url",
             "video_url": {
-                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+                "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
             },
             "role": "reference_video"
         }
@@ -1658,7 +1658,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -1667,21 +1667,21 @@ if __name__ == "__main__":
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
                 },
                 "role": "reference_video",
             },
             {
                 "type": "video_url",
                 "video_url": {
-                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+                    "url": "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
                 },
                 "role": "reference_video",
             },
@@ -1768,14 +1768,14 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) throws IOException {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内";
 
         // Example resource URLs
-        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov";
-        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4";
-        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4";
+        final String refVideo1 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov";
+        final String refVideo2 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4";
+        final String refVideo3 = "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -1909,14 +1909,14 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "延长@视频1，窗户打开后进入@视频2的美术馆室内，最后镜头进入@视频3的画内"
 
 	// Example resource URLs
-	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video1_75.mov"
-    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video2.mp4"
-    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v_extend_video3.mp4"
+	refVideo1 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video1-75.mov"
+    refVideo2 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-2.mp4"
+    refVideo3 := "https://asset.ark-doc-resources.cn/videos/video-generation/r2v-extend-video-3.mp4"
 
 	// Output video parameters
 	generateAudio := true
@@ -2031,7 +2031,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -2040,14 +2040,14 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
             },
             "role": "first_frame"
         },
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
             },
             "role": "last_frame"
         }
@@ -2077,7 +2077,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628",  # Replace with Model ID
+        model="doubao-seedance-2-6-261215",  # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -2086,14 +2086,14 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
                 },
                 "role": "first_frame",
             },
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
                 },
                 "role": "last_frame",
             },
@@ -2154,13 +2154,13 @@ public class ContentGenerationTaskExample {
 
     public static void main(String[] args) {
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "草莓夹心饼干缓慢旋转一周，镜头平滑环绕，保持产品居中";
 
         // Example resource URLs
-        final String firstFrameUrl = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
-        final String lastFrameUrl = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png";
+        final String firstFrameUrl = "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png";
+        final String lastFrameUrl = "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -2279,13 +2279,13 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "草莓夹心饼干缓慢旋转一周，镜头平滑环绕，保持产品居中"
 
 	// Example resource URLs
-	firstFrameURL := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
-	lastFrameURL := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_reference1.png"
+	firstFrameURL := "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
+	lastFrameURL := "https://asset.ark-doc-resources.cn/images/video-generation/omni-reference-1.png"
 
 	// Output video parameters
 	generateAudio := true
@@ -2373,7 +2373,7 @@ Seedance-2.6 和 Seedance-2.5 系列均支持多语言提示词输入和有声�
 
 |输入：文本 + 图片 |输出 |
 |---|---|
-|![](https://asset.ark-doc-resources.cn/images/resources/seedacne2.5_muti_language_input.png) |[视频](https://asset.ark-doc-resources.cn/videos/resources/seedacne2.5_muti_language_output.mp4) | \
+|![](https://asset.ark-doc-resources.cn/images/video-generation/multi-language-audio-input.png) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/multi-language-audio-output.mp4) | \
 | | | \
 |<blockquote>提示词：电影级 hip-hop / 说唱音乐视频，歌词覆盖 8 种语言...（详见下方代码示例中的完整提示词）</blockquote> | |
 
@@ -2384,7 +2384,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
-    "model": "doubao-seedance-2-5-260628",
+    "model": "doubao-seedance-2-6-261215",
     "content": [
         {
             "type": "text",
@@ -2393,7 +2393,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
         {
             "type": "image_url",
             "image_url": {
-                "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png"
+                "url": "https://asset.ark-doc-resources.cn/images/video-generation/multi-language-audio-input.png"
             },
             "role": "reference_image"
         }
@@ -2423,7 +2423,7 @@ client = Ark(
 if __name__ == "__main__":
     print("----- create request -----")
     create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-5-260628", # Replace with Model ID
+        model="doubao-seedance-2-6-261215", # Replace with Model ID
         content=[
             {
                 "type": "text",
@@ -2432,7 +2432,7 @@ if __name__ == "__main__":
             {
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/multi-language-audio-input.png"
                 },
                 "role": "reference_image",
             },
@@ -2495,12 +2495,12 @@ public class ContentGenerationTaskExample {
     public static void main(String[] args) {
 
         // Model ID
-        final String modelId = "doubao-seedance-2-5-260628";
+        final String modelId = "doubao-seedance-2-6-261215";
         // Text prompt
         final String prompt = "电影级 hip-hop / 说唱音乐视频，真实照片级质感，高端调性，海边场景。以@图像1构建画面：一支乐队在金色沙滩、海浪拍岸的岸边表演 —— 一名主唱手握麦克风、麦架立于湿沙上激情演唱，一名吉他手立于画面左侧，一名吉他手立于画面右侧，一名鼓手坐在后方的架子鼓后敲击；辽阔的海岸线在身后展开，滚滚海浪层层涌来，巨大而温暖的黄金时刻夕阳斜掠过沙滩、在水面上粼粼闪耀，空气中漂浮着海雾与咸湿水汽。 红色运动服的主唱对着镜头充满节奏感地 RAP 演唱 —— 口型与下颌随每一个字精准对位，头随节拍用力点动，带动整段 flow。乐手们随节奏摇摆律动，身后海浪层层拍岸。这是一首明快带劲的说唱曲 —— 语速快、自信、节拍强劲。踩着节拍硬切（HARD CUT），每次切换双重反差（景别与镜头类型同时改变）。 歌词（主唱依次演唱以下每种语言的「你好」，精准对口型）： 英语：\"Hello\" 中文：\"你好\" 日语：\"こんにちは\" 韩语：\"안녕하세요\" 葡萄牙语：\"Olá\" 泰语：\"สวัสดี\" 西班牙语：\"Hola\" 阿拉伯语：\"مرحبا\" 镜头 1 [0:00–0:03] —— 低角度大远景定场，斯坦尼康在黄金夕照与海雾中缓缓推进，海浪在乐队身后翻涌。歌词第 1 句（英语「Hello」）。硬切。镜头 2 [0:03–0:05] —— 红运动服主唱对镜头 RAP 的特写，手持甩镜切入，身后海面虚焦粼粼波光。歌词第 2 句（中文「你好」）。硬切。镜头 3 [0:05–0:08] —— 微距插入镜头，固定机位，吉他手的手指在弦上快速拨动，沙粒与咸湿水雾从画面前掠过。歌词第 3 句（日语「こんにちは」）。硬切。镜头 4 [0:08–0:10] —— 对某位乐手的 3/4 侧中景，缓慢潜行环绕，乐器金属件与湿润高光映着海面低斜的夕阳。歌词第 4 句（韩语「안녕하세요」）。硬切。镜头 5 [0:10–0:13] —— 岸边一名乐手，快速横移轨道掠过他，他转向镜头，身后一道浪花破碎。歌词第 5 句（葡萄牙语「Olá」）。硬切。镜头 6 [0:13–0:15] —— 水边的鼓手，手持快速上摇，海风与水花吹动他的头发，他随节拍律动敲击。歌词第 6 句（泰语「สวัสดี」）。硬切。镜头 7 [0:15–0:18] —— 对红运动服主唱 flow 正酣时的紧凑猛推，富攻击性的手持，身后暮色海面衬着乐队剪影。歌词第 7 句（西班牙语「Hola」）。硬切。镜头 8 [0:18–0:20] —— 全乐队英雄式大远景，富攻击性的手持推进，主唱与乐手踩着节拍向镜头迈步，海浪拍碎、金色夕光在整支乐队身后炸开光晕。歌词第 8 句（阿拉伯语「مرحبا」）。 白平衡 4000K，青橙（teal-and-amber）调色，35mm，浅景深，胶片颗粒，弥漫的海雾，黄金时刻光晕。质感扎实、高级、高端。节奏感说唱表演，精准对口型，头随节拍点动。无字幕、无文字叠加、无叠化转场、无重复人物，仅用硬切。总时长 20 秒。";
 
         // Example resource URLs
-        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png";
+        final String refImage1 = "https://asset.ark-doc-resources.cn/images/video-generation/multi-language-audio-input.png";
 
         // Output video parameters
         final boolean generateAudio = true;
@@ -2611,12 +2611,12 @@ func main() {
 	defer cancel()
 
 	// Model ID
-	modelID := "doubao-seedance-2-5-260628"
+	modelID := "doubao-seedance-2-6-261215"
 	// Text prompt
 	prompt := "电影级 hip-hop / 说唱音乐视频，真实照片级质感，高端调性，海边场景。以@图像1构建画面：一支乐队在金色沙滩、海浪拍岸的岸边表演 —— 一名主唱手握麦克风、麦架立于湿沙上激情演唱，一名吉他手立于画面左侧，一名吉他手立于画面右侧，一名鼓手坐在后方的架子鼓后敲击；辽阔的海岸线在身后展开，滚滚海浪层层涌来，巨大而温暖的黄金时刻夕阳斜掠过沙滩、在水面上粼粼闪耀，空气中漂浮着海雾与咸湿水汽。 红色运动服的主唱对着镜头充满节奏感地 RAP 演唱 —— 口型与下颌随每一个字精准对位，头随节拍用力点动，带动整段 flow。乐手们随节奏摇摆律动，身后海浪层层拍岸。这是一首明快带劲的说唱曲 —— 语速快、自信、节拍强劲。踩着节拍硬切（HARD CUT），每次切换双重反差（景别与镜头类型同时改变）。 歌词（主唱依次演唱以下每种语言的「你好」，精准对口型）： 英语：\"Hello\" 中文：\"你好\" 日语：\"こんにちは\" 韩语：\"안녕하세요\" 葡萄牙语：\"Olá\" 泰语：\"สวัสดี\" 西班牙语：\"Hola\" 阿拉伯语：\"مرحبا\" 镜头 1 [0:00–0:03] —— 低角度大远景定场，斯坦尼康在黄金夕照与海雾中缓缓推进，海浪在乐队身后翻涌。歌词第 1 句（英语「Hello」）。硬切。镜头 2 [0:03–0:05] —— 红运动服主唱对镜头 RAP 的特写，手持甩镜切入，身后海面虚焦粼粼波光。歌词第 2 句（中文「你好」）。硬切。镜头 3 [0:05–0:08] —— 微距插入镜头，固定机位，吉他手的手指在弦上快速拨动，沙粒与咸湿水雾从画面前掠过。歌词第 3 句（日语「こんにちは」）。硬切。镜头 4 [0:08–0:10] —— 对某位乐手的 3/4 侧中景，缓慢潜行环绕，乐器金属件与湿润高光映着海面低斜的夕阳。歌词第 4 句（韩语「안녕하세요」）。硬切。镜头 5 [0:10–0:13] —— 岸边一名乐手，快速横移轨道掠过他，他转向镜头，身后一道浪花破碎。歌词第 5 句（葡萄牙语「Olá」）。硬切。镜头 6 [0:13–0:15] —— 水边的鼓手，手持快速上摇，海风与水花吹动他的头发，他随节拍律动敲击。歌词第 6 句（泰语「สวัสดี」）。硬切。镜头 7 [0:15–0:18] —— 对红运动服主唱 flow 正酣时的紧凑猛推，富攻击性的手持，身后暮色海面衬着乐队剪影。歌词第 7 句（西班牙语「Hola」）。硬切。镜头 8 [0:18–0:20] —— 全乐队英雄式大远景，富攻击性的手持推进，主唱与乐手踩着节拍向镜头迈步，海浪拍碎、金色夕光在整支乐队身后炸开光晕。歌词第 8 句（阿拉伯语「مرحبا」）。 白平衡 4000K，青橙（teal-and-amber）调色，35mm，浅景深，胶片颗粒，弥漫的海雾，黄金时刻光晕。质感扎实、高级、高端。节奏感说唱表演，精准对口型，头随节拍点动。无字幕、无文字叠加、无叠化转场、无重复人物，仅用硬切。总时长 20 秒。"
 
 	// Example resource URLs
-	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/seedance2.5_multi_language_input.png"
+	refImage1 := "https://asset.ark-doc-resources.cn/images/video-generation/multi-language-audio-input.png"
 
 	// Output video parameters
 	generateAudio := true
@@ -2745,7 +2745,7 @@ Seedance-2.6 和 Seedance-2.5 系列各模型支持的其他能力及代码示�
           {
             "type": "image_url",
             "image_url": {
-              "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
+              "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png"
             }
           }
         ],
@@ -2798,7 +2798,7 @@ if __name__ == "__main__":
                 # The URL of the first frame image
                 "type": "image_url",
                 "image_url": {
-                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
+                    "url": "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png"
                 }
             }
         ],
@@ -2907,7 +2907,7 @@ public class ContentGenerationTaskExample {
         contents.add(ContentItem.builder()
                 .type(ContentType.IMAGE_URL)
                 .imageUrl(ImageURL.builder()
-                        .url("https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png")
+                        .url("https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png")
 
                         .build())
                 .build());
@@ -2994,7 +2994,7 @@ func main() {
 
 	modelID := "doubao-seedance-2-5-260628"
 	prompt := "女孩抱着狐狸，女孩睁开眼，温柔地看向镜头，镜头缓缓拉远"
-	firstFrameImageURL := "https://asset.ark-doc-resources.cn/images/video-generation/i2v_foxrgirl.png"
+	firstFrameImageURL := "https://asset.ark-doc-resources.cn/images/video-generation/i2v-foxrgirl.png"
 
 	fmt.Println("----- create request -----")
 	createReq := &model.CreateContentGenerationTaskRequest{

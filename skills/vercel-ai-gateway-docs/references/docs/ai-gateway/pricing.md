@@ -2,7 +2,9 @@
 title: AI Gateway Pricing
 description: Understand AI Gateway token pricing, free and paid credits, BYOK costs, add-on charges, and payment fees. Manage credit top-ups and spending budgets.
 url: "https://vercel.com/docs/ai-gateway/pricing"
-last_updated: 2026-12-16
+docs_index: /llms.txt
+lastUpdated: 2026-12-16
+navTitle: "Pricing"
 related:
   - /docs/ai-gateway/rate-limits
   - /docs/ai-gateway/observability-and-spend/budgets
@@ -10,17 +12,26 @@ related:
   - /docs/ai-gateway/pricing/discounts
   - /docs/ai-gateway/authentication-and-byok/byok
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
-search_with_vercel_cli: npx vercel@latest docs search "<query>"
-search_kb_with_vercel_cli: npx vercel@latest kb search "<query>"
+search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
+search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 ---
 
-# AI Gateway Pricing
+> For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
 **AI Gateway charges no markup and no platform fee on tokens.** You pay the provider's list price on a pay-as-you-go basis. Purchase [AI Gateway Credits](#top-up-your-ai-gateway-credits) and Vercel automatically deducts charges from your balance.
 
 ## Free and paid tiers
 
 Every Vercel team account gets access to both a free tier and a paid tier for AI Gateway Credits. **For the paid tier, AI Gateway provides tokens with zero markup, including when you bring your own key.**
+
+|  | Free tier | Paid tier |
+| --- | --- | --- |
+| Monthly credit | $5/month included | Pay as you go with purchased credits |
+| Model access | [Free Tier eligible models](https://vercel.com/ai-gateway/models?freeTier=true) | All available models |
+| Token pricing | Provider list rates, zero markup | Provider list rates, zero markup |
+| Rate limits | Lower limits per model | Custom limits available |
+| Bring Your Own Key (BYOK) | Not available | Available |
+| Commitment | None | None, pay as you go via credits |
 
 The free tier includes a subset of models, not the full catalog. To see which models you can use with free credits, [browse the Free Tier models](https://vercel.com/ai-gateway/models?freeTier=true). To use any other model, purchase AI Gateway Credits.
 
@@ -78,16 +89,18 @@ Per-request surcharges apply to each request AI Gateway bills. That includes a r
 | Write       | $0.075 / 1,000 tag/user ID/quota entity ID writes |
 | Query       | $5 / 1,000 queries to the reporting endpoint      |
 
-> **💡 Note:** Each unique tag, user ID, or quota entity ID within a single request scope
+> **Note:**
+>
+> Each unique tag, user ID, or quota entity ID within a single request scope
 > counts as one write.
 
 ### Provider Allowlist
 
 The [Providers restriction](https://vercel.com/docs/ai-gateway/security-and-compliance/provider-allowlist) lets you allow or exclude providers team-wide for every request, and the `only` parameter in `providerOptions` applies the same kind of restriction per request at no additional cost. Both controls remove failover to disallowed providers, so reserve them for when you need to name the exact providers that can serve traffic. When the requirement is about data handling, [zero data retention](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr), [disallow prompt training](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training), and [regional inference](https://vercel.com/docs/ai-gateway/security-and-compliance/regional-inference) filter by that requirement while keeping every qualifying provider eligible. Regional inference passes through the provider's [regional price](https://vercel.com/docs/ai-gateway/security-and-compliance/regional-inference#regional-pricing), which can be higher.
 
-| Option | Cost | Availability |
-| --- | --- | --- |
-| Per-request `only` filter | No additional cost | All plans |
+| Option                                                     | Cost                            | Availability                                               |
+| ---------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------- |
+| Per-request `only` filter                                  | No additional cost              | All plans                                                  |
 | Team-wide provider or model restriction (allow or exclude) | $0.10 per 1,000 billed requests | Pro (not during a trial), Enterprise, or purchased credits |
 
 If both [Models](https://vercel.com/docs/ai-gateway/security-and-compliance/model-allowlist) and [Providers](https://vercel.com/docs/ai-gateway/security-and-compliance/provider-allowlist) restrictions apply to a request, you pay the $0.10 per 1,000 billed requests fee at most once per request. [Provider Headquarters](https://vercel.com/docs/ai-gateway/security-and-compliance/provider-headquarters) is billed separately at $0.10 per 1,000 billed requests with the same availability.
@@ -96,10 +109,10 @@ If both [Models](https://vercel.com/docs/ai-gateway/security-and-compliance/mode
 
 [Zero Data Retention (ZDR)](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) routes requests to providers that have agreed not to retain or train on prompt data.
 
-| Option | Cost | Availability |
-| --- | --- | --- |
-| Per-request zero data retention | No additional cost | Pro (not during a trial), Enterprise, purchased credits, or active Token Pass |
-| Team-wide ZDR or Audited ZDR | $0.10 per 1,000 billed requests | Pro (not during a trial), Enterprise, purchased credits, or active Token Pass |
+| Option                          | Cost                            | Availability                                                                  |
+| ------------------------------- | ------------------------------- | ----------------------------------------------------------------------------- |
+| Per-request zero data retention | No additional cost              | Pro (not during a trial), Enterprise, purchased credits, or active Token Pass |
+| Team-wide ZDR or Audited ZDR    | $0.10 per 1,000 billed requests | Pro (not during a trial), Enterprise, purchased credits, or active Token Pass |
 
 Hobby teams and teams on a Pro trial need [purchased credits](#top-up-your-ai-gateway-credits) (free credits don't count) or an active [Token Pass](https://vercel.com/docs/ai-gateway/token-pass) to use ZDR or [Audited ZDR](https://vercel.com/docs/ai-gateway/security-and-compliance/audited-zdr). Audited ZDR (standard or strict) uses the same $0.10 per 1,000 billed requests ZDR rate, and the ZDR fee never applies twice: if both regular ZDR and Audited ZDR apply to a request, you pay only one ZDR fee.
 
@@ -119,16 +132,16 @@ To stop the charge, send requests to `https://ai-gateway.vercel.sh`.
 
 AI Gateway charges $0.20 per 1,000 [BYOK](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) requests while [No Fallback to Vercel Keys](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok#turn-off-fallback-to-vercel-keys) is on. The restriction is off by default, so BYOK requests have no fee until you turn it on. With **No Fallback to Vercel Keys** on, requests that your credentials serve can't fall back to Vercel-provided inference, meaning a catalog model that AI Gateway serves with Vercel's provider keys. [Private model](https://vercel.com/docs/ai-gateway/security-and-compliance/private-inference) requests incur the same fee by default, because a private model request has no Vercel-provided fallback unless you add one. To avoid the fee, add a Vercel-provided fallback to the request's model chain and keep **No Fallback to Vercel Keys** off. See [Fees for private models without a fallback](https://vercel.com/docs/ai-gateway/security-and-compliance/private-inference#fees-for-private-models-without-a-fallback).
 
-| BYOK request | Cost |
-| --- | --- |
-| No Fallback to Vercel Keys off (default) | No additional cost |
-| No Fallback to Vercel Keys on | $0.20 per 1,000 requests |
+| BYOK request                             | Cost                     |
+| ---------------------------------------- | ------------------------ |
+| No Fallback to Vercel Keys off (default) | No additional cost       |
+| No Fallback to Vercel Keys on            | $0.20 per 1,000 requests |
 
-| Private model request | Cost |
-| --- | --- |
-| Vercel-provided fallback in the model chain, No Fallback to Vercel Keys off | No additional cost |
-| No Vercel-provided fallback in the model chain | $0.20 per 1,000 requests |
-| Any request while No Fallback to Vercel Keys is on | $0.20 per 1,000 requests |
+| Private model request                                                       | Cost                     |
+| --------------------------------------------------------------------------- | ------------------------ |
+| Vercel-provided fallback in the model chain, No Fallback to Vercel Keys off | No additional cost       |
+| No Vercel-provided fallback in the model chain                              | $0.20 per 1,000 requests |
+| Any request while No Fallback to Vercel Keys is on                          | $0.20 per 1,000 requests |
 
 AI Gateway charges the fee as follows:
 
@@ -144,17 +157,10 @@ To stop the charges, toggle off **No Fallback to Vercel Keys** in the **Restrict
 
 [Trace Drains](https://vercel.com/docs/ai-gateway/observability-and-spend/trace-drains) forward an OpenTelemetry trace of every AI Gateway request to your own observability tool. They're available on Pro and Enterprise plans and bill on two meters, the number of trace events delivered to your drains and the volume of trace data transferred.
 
-Resource
-
-Price
-
-AI Gateway Traces
-
-$0.05 per 1,000 traces
-
-Trace egress
-
-$0.50 per 1 GB
+| Resource | Price |
+| --- | --- |
+| [AI Gateway Traces](https://vercel.com/docs/ai-gateway/observability-and-spend/trace-drains#usage-and-pricing) | $0.05 per 1,000 traces |
+| [Trace egress](https://vercel.com/docs/drains#usage-and-pricing) | $0.50 per 1 GB |
 
 Vercel bills these two meters through Drains usage on your plan, not against your AI Gateway Credits balance. Track them on the [Usage dashboard](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fusage\&title=Usage) under **Drains → AI Gateway Traces**.
 
@@ -194,38 +200,10 @@ When your balance drops below the threshold, AI Gateway automatically charges yo
 
 The **Maximum Monthly Auto Top-up Limit** sets how much auto top-up can charge your payment method each month. Once auto top-ups reach that amount, they pause until you raise the limit or the next month starts. Manual top-ups don't count toward the limit, and you can still add credits manually after auto top-ups pause. The limit doesn't stop requests, which keep drawing on your remaining AI Gateway Credits. To limit how much your team, a project, an API key, or a team member spends on requests, set a [budget](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets).
 
-## Search the docs from your terminal
-
-Search the Vercel docs and read pages as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find docs pages by keyword
-npx vercel@latest docs search "environment variables"
-npx vercel@latest docs search "function timeout"
-
-# Print a docs page as Markdown, by path or URL
-npx vercel@latest docs inspect <page>
-```
-
-## Search guides from your terminal
-
-Search the Knowledge Base and read guides as Markdown with the Vercel CLI. No login required.
-
-```bash
-# Find guides by keyword
-npx vercel@latest kb search "rewrites and redirects"
-npx vercel@latest kb search "AI SDK streaming"
-
-# Show the latest guides
-npx vercel@latest kb
-
-# Print a guide as Markdown, by slug or URL
-npx vercel@latest kb inspect <guide>
-```
-
 ---
 
-[View full sitemap](https://vercel.com/docs/sitemap)
+For a semantic overview of all documentation, see [/sitemap.md](https://vercel.com/sitemap.md)
 
+For an index of all available documentation, see [/llms.txt](https://vercel.com/llms.txt)
 
-If you encounter incorrect information, can’t find what you need, need a capability Vercel doesn’t currently offer, or have any other feedback to report, please do it by following the instructions at https://vercel.com/feedback.md.
+For agent-facing discovery, including API and MCP surfaces, see [/agents.md](https://vercel.com/agents.md)

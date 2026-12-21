@@ -7,9 +7,6 @@ This API is for managing Flipper-based feature flags used in development of GitL
 
 All methods require administrator authorization.
 
-Notice that the API only supports boolean and percentage-of-time gate
-values.
-
 ## List all feature flags
 
 List all persisted feature flags, with their gate values.
@@ -104,9 +101,8 @@ Example response:
 
 ## Create or update a feature flag
 
-Create or update a feature flag's gate value. If a feature flag with the given name doesn't exist yet,
-it's created. The value can be a boolean, or an integer to indicate
-percentage of time.
+Create or update a feature flag's gate value.
+If a feature flag with the given name does not exist, the request creates one.
 
 > [!warning]
 > Before you enable a feature still in development, you should understand the [security and stability risks](../administration/feature_flags/_index.md#risks-when-enabling-features-still-in-development).
@@ -118,7 +114,7 @@ POST /features/:name
 | Attribute       | Type           | Required | Description                                                                                                                                                                                      |
 |-----------------|----------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `name`          | string         | yes      | Name of the feature to create or update                                                                                                                                                          |
-| `value`         | integer or string | yes      | `true` or `false` to enable/disable, or an integer for percentage of time                                                                                                                        |
+| `value`         | integer or string | yes      | `true` or `false` to enable or disable the flag, an integer for a percentage rollout, or `opt_out` or `remove_opt_out` to [manage actor opt-outs](#opt-out-actors). |
 | `key`           | string         | no       | `percentage_of_actors` or `percentage_of_time` (default)                                                                                                                                         |
 | `feature_group` | string         | no       | A Feature group name                                                                                                                                                                             |
 | `user`          | string         | no       | A GitLab username or comma-separated multiple usernames                                                                                                                                          |
@@ -205,6 +201,37 @@ Example response:
 ```
 
 Rolls out the `my_user_feature` to `42%` of actors.
+
+### Opt out actors
+
+Use an opt-out to keep a feature flag disabled for specific actors.
+The opt-out applies even when the flag is enabled for everyone or for a percentage of actors.
+
+Enable or disable the flag for everyone before you add opt-outs.
+If you set `value` to `true`, `false`, `0`, or `100` without an actor, GitLab removes all opt-outs.
+If the flag is enabled by default and has no saved settings, set `value` to `true` without an actor first.
+If you skip this step, the first opt-out disables the flag for everyone.
+
+To opt out actors, set `value` to `opt_out` and specify the actors.
+Use the same actor attributes that you use to enable a feature for an actor, such as `user`, `group`, or `project`.
+`opt_out` ignores `feature_group`.
+Do not use `feature_group` with `remove_opt_out`. The request returns `400 Bad Request` and removes no opt-outs.
+
+- For an actor with an opt-out, the feature flag is disabled, even if other gates enable it.
+- You cannot enable the feature flag for an actor that has an opt-out. Remove the opt-out first.
+- To remove an opt-out, set `value` to `remove_opt_out` for the same actor.
+  If the actor has no opt-out, the request returns `400 Bad Request`.
+
+If you enable the flag or remove opt-outs for multiple actors, the request can fail partway through.
+If that happens, the request returns `400 Bad Request` and changes already applied remain in effect.
+
+```shell
+curl --request POST \
+  --data "value=opt_out" \
+  --data "project=gitlab-org/gitlab-foss" \
+  --header "PRIVATE-TOKEN: <your_access_token>" \
+  --url "https://gitlab.example.com/api/v4/features/new_library"
+```
 
 ## Delete a feature
 

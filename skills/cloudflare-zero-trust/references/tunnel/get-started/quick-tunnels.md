@@ -25,7 +25,7 @@ Quick Tunnels are for testing and development. For production, [create a Cloudfl
 
 ## Prerequisites
 
-- [Install the Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/) or [install `cloudflared`](https://developers.cloudflare.com/tunnel/downloads/). You do not need to sign in to `cf` to create a Quick Tunnel. If `cloudflared` is not installed, `cf` offers to download it.
+- [Install the Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/) or [install `cloudflared`](https://developers.cloudflare.com/tunnel/downloads/). You do not need to sign in to `cf` to create a Quick Tunnel.
 - Start a local HTTP server. This example uses `http://localhost:8080`.
 
 ## Create a Quick Tunnel
@@ -108,7 +108,7 @@ cf tunnels quick-start http://localhost:8080 --allowed-mail '*@example.com'
 cloudflared tunnel --url http://localhost:8080 --allowed-mail '*@example.com'
 ```
 
-To change who can access the service, stop the process and start a new Quick Tunnel. Access ends for everyone when the process stops.
+To change who can access the service, stop the process and start a new Quick Tunnel.
 
 ## Limitations
 
@@ -129,5 +129,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/#page","headline":"Quick Tunnels","description":"Create a temporary URL for a local service without a Cloudflare account. Restrict access with email one-time PINs.","url":"https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/og.png?v=7213d8a3f76b97aa","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/#page","headline":"Quick Tunnels","description":"Create a temporary URL for a local service without a Cloudflare account. Restrict access with email one-time PINs.","url":"https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/og.png?v=7213d8a3f76b97aa","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

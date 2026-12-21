@@ -6,79 +6,48 @@ aliases:
 
 # Installation with Docker
 
-Gitea provides automatically updated Docker images within its Docker Hub organization. It is
-possible to always use the latest stable tag or to use another service that handles updating
-Docker images.
-
-This reference setup guides users through the setup based on `docker compose`.
-Docker compose has been included in the Docker Engine since the shift to Compose v2.
-If, for some reason, compose is not available on your system, follow the official [install instructions](https://docs.docker.com/compose/install/).
-
-This document targets for the default rootful image. For the rootless image,
-see "[Installation with Docker (rootless)](./with-docker-rootless.md)"
-
-ATTENTION: the rootful/rootless images are not compatible with the other.
-If you have chosen one, you should always use the same one,
-don't switch to the other one by changing the compose file's `image` value.
+Use [Docker Compose](https://docs.docker.com/compose/install/) with the rootful image.
+The [rootless image](with-docker-rootless.md) uses different volumes. Do not switch by changing `image` alone.
 
 ## Basics
 
-The most simple setup just creates a volume and a network and starts the `docker.gitea.com/gitea:latest`
-image as a service. Since there is no database available, one can be initialized using SQLite3.
-Create a directory like `gitea` and paste the following content into a file named `docker-compose.yml`.
-Note that the volume should be owned by the user/group with the UID/GID specified in the config file.
-If you don't give the volume correct permissions, the container may not start.
-For a stable release you can use `:latest`, `:1` or specify a certain release like `:@dockerVersion@`, but if you'd like to use the latest development version of Gitea then you could use the `:main-nightly` tag. If you'd like to run the latest commit from a release branch you can use the `:1.x-nightly` tag, where x is the minor version of Gitea. (e.g. `:1.27-nightly`)
+1. In a new `gitea` directory, save this as `docker-compose.yml`.
+   Use SQLite or [add a database service](#databases).
 
-```yaml
-networks:
-  gitea:
-    external: false
+   ```yaml
+   networks:
+     gitea:
+       external: false
 
-services:
-  server:
-    image: docker.gitea.com/gitea:@dockerVersion@
-    container_name: gitea
-    environment:
-      - USER_UID=1000
-      - USER_GID=1000
-    restart: always
-    networks:
-      - gitea
-    volumes:
-      - ./gitea:/data
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-    ports:
-      - "3000:3000"
-      - "222:22"
-```
+   services:
+     server:
+       image: docker.gitea.com/gitea:@dockerVersion@
+       container_name: gitea
+       restart: always
+       networks:
+         - gitea
+       volumes:
+         - ./gitea:/data
+         - /etc/timezone:/etc/timezone:ro
+         - /etc/localtime:/etc/localtime:ro
+       ports:
+         - "3000:3000"
+         - "222:22"
+       environment:
+         - USER_UID=1000
+         - USER_GID=1000
+   ```
+
+2. Choose `:latest` (stable), `:28` (latest 28.x) or `:28.5.0` (pinned).
+   Nightly tags are `:main-nightly` (development) and `:28-nightly` (release branch).
+3. Match `USER_UID` and `USER_GID` to the owner of the host directory mounted at `/data` to avoid startup errors.
+4. [Set a unique secret key](#installation-secrets) before startup.
 
 ## Ports
 
-To bind the integrated OpenSSH daemon and the webserver on a different port, adjust
-the port section. It's common to just change the host port and keep the ports within
-the container like they are.
+Change the host port on the left of each mapping.
 
 ```diff
-networks:
-  gitea:
-    external: false
-
-services:
-  server:
-    image: docker.gitea.com/gitea:@dockerVersion@
-    container_name: gitea
-    environment:
-      - USER_UID=1000
-      - USER_GID=1000
-    restart: always
-    networks:
-      - gitea
-    volumes:
-      - ./gitea:/data
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
     ports:
 -     - "3000:3000"
 -     - "222:22"
@@ -88,20 +57,13 @@ services:
 
 ## Databases
 
+Edit `docker-compose.yml` for your database.
+
 ### MySQL database
 
-To start Gitea in combination with a MySQL database, apply these changes to the
-`docker-compose.yml` file created above.
-
 ```diff
-networks:
-  gitea:
-    external: false
-
 services:
   server:
-    image: docker.gitea.com/gitea:@dockerVersion@
-    container_name: gitea
     environment:
       - USER_UID=1000
       - USER_GID=1000
@@ -110,16 +72,6 @@ services:
 +      - GITEA__database__NAME=gitea
 +      - GITEA__database__USER=gitea
 +      - GITEA__database__PASSWD=gitea
-    restart: always
-    networks:
-      - gitea
-    volumes:
-      - ./gitea:/data
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-    ports:
-      - "3000:3000"
-      - "222:22"
 +    depends_on:
 +      - db
 +
@@ -139,22 +91,11 @@ services:
 
 ### PostgreSQL database
 
-To start Gitea in combination with a PostgreSQL database, apply these changes to
-the `docker-compose.yml` file created above.
-
-> **note**: The example pins a major version on purpose: PostgreSQL does not upgrade its data
-directory on its own, moving to a newer major version later requires `pg_upgrade`
-or a dump and restore. Start a new instance on the newest version Gitea supports,
-see [database preparation](database-preparation.md) for the supported versions.
+> **note**: Pin the latest [supported PostgreSQL major version](database-preparation.md).
+For major upgrades, use `pg_upgrade` or dump and restore the database.
 ```diff
-networks:
-  gitea:
-    external: false
-
 services:
   server:
-    image: docker.gitea.com/gitea:@dockerVersion@
-    container_name: gitea
     environment:
       - USER_UID=1000
       - USER_GID=1000
@@ -163,16 +104,6 @@ services:
 +      - GITEA__database__NAME=gitea
 +      - GITEA__database__USER=gitea
 +      - GITEA__database__PASSWD=gitea
-    restart: always
-    networks:
-      - gitea
-    volumes:
-      - ./gitea:/data
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-    ports:
-      - "3000:3000"
-      - "222:22"
 +    depends_on:
 +      - db
 +
@@ -191,106 +122,89 @@ services:
 
 ## Named volumes
 
-To use named volumes instead of host volumes, define and use the named volume
-within the `docker-compose.yml` configuration. This change will automatically
-create the required volume. You don't need to worry about permissions with
-named volumes; Docker will deal with that automatically.
+Docker manages permissions for named volumes.
 
 ```diff
-networks:
-  gitea:
-    external: false
-
 +volumes:
 +  gitea:
 +    driver: local
 +
 services:
   server:
-    image: docker.gitea.com/gitea:@dockerVersion@
-    container_name: gitea
-    restart: always
-    networks:
-      - gitea
     volumes:
 -      - ./gitea:/data
 +      - gitea:/data
-      - /etc/timezone:/etc/timezone:ro
-      - /etc/localtime:/etc/localtime:ro
-    ports:
-      - "3000:3000"
-      - "222:22"
 ```
 
-MySQL or PostgreSQL containers will need to be created separately.
+## Installation secrets
+
+1. [Generate a unique `SECRET_KEY`](../administration/command-line.md#generate).
+   The installer generates `INTERNAL_TOKEN` unless you supply one.
+
+   ```bash
+   docker run -it --rm docker.gitea.com/gitea:@dockerVersion@ gitea generate secret SECRET_KEY
+   docker run -it --rm docker.gitea.com/gitea:@dockerVersion@ gitea generate secret INTERNAL_TOKEN
+   ```
+
+2. Set the values under `services.server.environment` in `docker-compose.yml`.
+
+   ```yaml
+   services:
+     server:
+       environment:
+         - GITEA__security__SECRET_KEY=[value returned by generate secret SECRET_KEY]
+         - GITEA__security__INTERNAL_TOKEN=[value returned by generate secret INTERNAL_TOKEN]
+   ```
+
+Keep `SECRET_KEY` across upgrades to retain access to encrypted data.
 
 ## Startup
 
-To start this setup based on `docker compose`, execute `docker compose up -d`,
-to launch Gitea in the background. Using `docker compose ps` will show if Gitea
-started properly. Logs can be viewed with `docker compose logs`.
+1. Start Gitea with `docker compose up -d`.
+2. Check containers with `docker compose ps` and logs with `docker compose logs`.
 
-To shut down the setup, execute `docker compose down`. This will stop
-and kill the containers. The volumes will still exist.
-
-> **note**: If using a non-3000 port on http, change app.ini to match
-`LOCAL_ROOT_URL = http://localhost:3000/`.
+Run `docker compose down` to remove containers and keep volumes.
 
 ## Installation
 
-After starting the Docker setup via `docker compose`, Gitea should be available using a
-favorite browser to finalize the installation. Visit http://server-ip:3000 and follow the
-installation wizard. If the database was started with the `docker compose` setup as
-documented above, please note that `db` must be used as the database hostname.
+Complete the wizard at `http://server-ip:3000`. For the MySQL and PostgreSQL examples, use `db` as the database hostname.
 
-## Configure the user inside Gitea using environment variables
+> **note**: Set `ROOT_URL` to the URL users visit, including any custom port (`ROOT_URL = http://git.example.com:8080/`).
 
-- `USER`: **git**: The username of the user that runs Gitea within the container.
-- `USER_UID`: **1000**: The UID (Unix user ID) of the user that runs Gitea within the container. Match this to the UID of the owner of the `/data` volume if using host volumes (this is not necessary with named volumes).
-- `USER_GID`: **1000**: The GID (Unix group ID) of the user that runs Gitea within the container. Match this to the GID of the owner of the `/data` volume if using host volumes (this is not necessary with named volumes).
+## Container user
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `USER` | `git` | Container username |
+| `USER_UID` | `1000` | User ID |
+| `USER_GID` | `1000` | Group ID |
 
 ## Customization
 
-Customization files described [here](../administration/customizing-gitea.md) should
-be placed in `/data/gitea` directory. If using host volumes, it's quite easy to access these
-files; for named volumes, this is done through another container or by direct access at
-`/var/lib/docker/volumes/gitea_gitea/_data`. The configuration file will be saved at
-`/data/gitea/conf/app.ini` after the installation.
-
-Example: Analogous to the non-docker-installation customization linked above, you can create a `/public` folder within `/data/gitea` and place your custom `robots.txt` there which will then be served normally.
+Put [custom files](../administration/customizing-gitea.md) in `/data/gitea`, for example `/data/gitea/public/robots.txt`.
+The installer saves settings in `/data/gitea/conf/app.ini`.
 
 ## Upgrading
 
-> **warning**: Make sure you have volumed data to somewhere outside Docker container
+> **warning**: Store data in a volume outside the container to prevent data loss during upgrades.
 
-To upgrade your installation to the latest release:
+1. If you pinned a version, update the tag in `docker-compose.yml`.
+2. Pull the images with `docker compose pull`.
+3. [Stop Gitea and back it up](upgrade-from-gitea.md#backup-for-downgrade).
+4. Recreate the container with `docker compose up -d`.
 
-```bash
-# Edit `docker-compose.yml` to update the version, if you have one specified
-# Pull new images
-docker compose pull
-# Start a new container, automatically removes old one
-docker compose up -d
-```
+## Environment variables
 
-## Managing Deployments With Environment Variables
+Gitea applies `app.ini` overrides from `services.server.environment` in `docker-compose.yml` at startup.
 
-In addition to the environment variables above, any settings in `app.ini` can be set
-or overridden with an environment variable of the form: `GITEA__section_name__KEY_NAME=value`.
-These settings are applied each time the docker container starts by `environment-to-ini` command
-(a warpper of `gitea config edit-ini`), and won't be passed into Gitea's sub-processes.
-See `./gitea config edit-ini --help` for more details.
+- `GITEA__section_name__KEY_NAME=value` sets a value.
+- `GITEA__section_name__KEY_NAME__FILE` reads it from a file.
 
-These environment variables can be passed to the docker container in `docker-compose.yml`.
-The following example will enable an smtp mail server if the required env variables
-`GITEA__mailer__FROM`, `GITEA__mailer__HOST`, `GITEA__mailer__PASSWD` are set on the host
-or in a `.env` file in the same directory as `docker-compose.yml`.
+Run `./gitea config edit-ini --help` for details.
 
-The settings can be also set or overridden with the content of a file by defining an environment variable of the form:
-`GITEA__section_name__KEY_NAME__FILE` that points to a file.
+For SMTP, set the variables marked `:?` on the host or in a `.env` file beside `docker-compose.yml`.
 
 ```yaml
-...
 services:
   server:
     environment:
@@ -300,28 +214,10 @@ services:
       - GITEA__mailer__SMTP_ADDR=${GITEA__mailer__SMTP_ADDR:?GITEA__mailer__SMTP_ADDR not set}
       - GITEA__mailer__SMTP_PORT=${GITEA__mailer__SMTP_PORT:?GITEA__mailer__SMTP_PORT not set}
       - GITEA__mailer__USER=${GITEA__mailer__USER:-apikey}
-      - GITEA__mailer__PASSWD="""${GITEA__mailer__PASSWD:?GITEA__mailer__PASSWD not set}"""
-```
-
-Gitea will generate new secrets/tokens for every new installation automatically and write them into the app.ini. If you want to set the secrets/tokens manually, you can use the following docker commands to use of Gitea's built-in [generate utility functions](../administration/command-line.md#generate). Do not lose/change your SECRET_KEY after the installation, otherwise the encrypted data can not be decrypted anymore.
-
-The following commands will output a new `SECRET_KEY` and `INTERNAL_TOKEN` to `stdout`, which you can then place in your environment variables.
-
-```bash
-docker run -it --rm docker.gitea.com/gitea:1 gitea generate secret SECRET_KEY
-docker run -it --rm docker.gitea.com/gitea:1 gitea generate secret INTERNAL_TOKEN
-```
-
-```yaml
-...
-services:
-  server:
-    environment:
-      - GITEA__security__SECRET_KEY=[value returned by generate secret SECRET_KEY]
-      - GITEA__security__INTERNAL_TOKEN=[value returned by generate secret INTERNAL_TOKEN]
+      - GITEA__mailer__PASSWD=${GITEA__mailer__PASSWD:?GITEA__mailer__PASSWD not set}
 ```
 
 ### SSH with multiple IP addresses
 
-This assumes that the host machine has more than one reachable IP address: `192.168.1.1` (host) `192.168.1.2` (gitea)
-On the host machine, configure SSHD in `/etc/ssh/sshd_config` to listen on one IP address `ListenAddress 192.168.1.1`. In the compose file the SSH port forwarding then needs to be changed to `"192.168.1.2:22:22"`. The port forwarding needs to be adjusted similarily for all other forwarded ports to avoid problems with DNS.
+1. Set `ListenAddress 192.168.1.1` in the host's `/etc/ssh/sshd_config`.
+2. In Compose, map SSH to `"192.168.1.2:22:22"` and bind other published ports to the same Gitea IP.

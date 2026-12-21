@@ -21,7 +21,7 @@ case is to run a database container, for example:
 > [!warning]
 > To enable inter-service networking, set `FF_NETWORK_PER_BUILD` to `true`.
 > Without this flag, services may not work properly. For more information, see
-> [feature flags](https://docs.gitlab.com/runner/configuration/feature-flags)
+> [feature flags](https://docs.gitlab.com/runner/configuration/feature-flags/)
 
 Consider that you're developing a content management system that uses a database for storage.
 You need a database to test all features in the application. Running a database

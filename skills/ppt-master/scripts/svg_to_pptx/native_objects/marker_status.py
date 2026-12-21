@@ -9,7 +9,10 @@ from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree as ET
 
+from project_management.spec_blocks import outline_mode
+
 from ..drawingml.utils import svg_hidden_reason
+from .marker_common import _load_payload
 from .marker_attributes import (
     FALLBACK_KIND_ATTR,
     IMPORT_SOURCE_ATTR,
@@ -465,7 +468,7 @@ def _elem_has_empty_clip(elem: ET.Element, empty_clips: set[str]) -> bool:
     return bool(match and match.group(1) in empty_clips)
 
 
-def _iter_visible_active_native_markers(root: ET.Element) -> list[dict[str, str]]:
+def visible_active_native_markers(root: ET.Element) -> list[dict[str, str]]:
     """Collect visible, converter-reachable active chart/table replacement markers."""
     parent_by_id = {id(child): parent for parent in root.iter() for child in parent}
     empty_clips = _empty_clip_path_ids(root)
@@ -540,13 +543,40 @@ def collect_active_native_markers(
             root = ET.parse(svg_path).getroot()
         except (OSError, ET.ParseError):
             continue
-        for marker in _iter_visible_active_native_markers(root):
+        for marker in visible_active_native_markers(root):
             active_count += 1
             if marker["id"]:
                 identifiers.add(marker["id"])
             if marker["name"]:
                 identifiers.add(marker["name"])
     return active_count, identifiers
+
+
+def _unplanned_marker_errors(root: ET.Element, filename: str) -> Iterator[str]:
+    """Validate every runtime chart/table when there is no planned key map."""
+    # The converter imports marker_status before defining its projection check.
+    from . import native_object_projection_warnings
+
+    seen: set[str] = set()
+    for elem in root.iter():
+        if elem.tag.rsplit("}", 1)[-1] == "metadata":
+            continue
+        elem_id = (elem.get("id") or "").strip()
+        where = f"{filename} marker {elem_id or '<unnamed>'}"
+        try:
+            kind = native_replacement_kind(elem)
+            if kind not in {"chart", "table"}:
+                continue
+            name = _load_payload(elem, kind).get("name")
+            if not elem_id or elem_id != name:
+                yield f"{where} identity disagrees (id={elem_id!r}, metadata.name={name!r})"
+            if elem_id in seen:
+                yield f"{where} repeats a marker identity on this slide"
+            seen.add(elem_id)
+            for finding in native_object_projection_warnings(elem, document_root=root):
+                yield f"{where} projection: {finding}"
+        except (RuntimeError, ValueError) as exc:
+            yield f"{where}: {exc}"
 
 
 def reconcile_design_spec_native_ready(
@@ -556,7 +586,8 @@ def reconcile_design_spec_native_ready(
     require_declared_slides: bool = True,
 ) -> list[str]:
     """Reconcile all active SVG markers against the per-slide §IX declarations."""
-    if not _OUTLINE_SECTION_RE.search(spec_text):
+    unrestricted = outline_mode(spec_text) == "unrestricted"
+    if not unrestricted and not _OUTLINE_SECTION_RE.search(spec_text):
         return []
     by_slide = parse_design_spec_native_ready_by_slide(spec_text)
     errors: list[str] = []
@@ -569,15 +600,22 @@ def reconcile_design_spec_native_ready(
         except (OSError, ET.ParseError) as exc:
             errors.append(f"Cannot reconcile Native-ready markers in {svg_path.name}: {exc}")
             continue
-        markers = _iter_visible_active_native_markers(root)
+        if unrestricted:
+            errors.extend(_unplanned_marker_errors(root, svg_path.name))
+            continue
+        markers = visible_active_native_markers(root)
         if slide_num is None or slide_num not in by_slide:
-            if markers:
-                where = f"Slide {slide_num:02d} ({svg_path.name})" if slide_num is not None else svg_path.name
-                names = [m["id"] or m["name"] or "<unnamed>" for m in markers]
-                errors.append(
-                    f"design_spec.md {where} has undeclared active data-pptx-replace-with "
-                    f"marker(s) with no §IX Native-ready=yes entry: {', '.join(names)}"
-                )
+            for marker in markers:
+                elem_id, name = marker["id"], marker["name"]
+                if not elem_id or elem_id != name:
+                    where = (
+                        f"Slide {slide_num:02d} ({svg_path.name})"
+                        if slide_num is not None else svg_path.name
+                    )
+                    errors.append(
+                        f"design_spec.md {where} marker identity disagrees "
+                        f"(id={elem_id!r}, metadata.name={name!r}). Both must be present and equal"
+                    )
             continue
         # Multiple input files can share a slide number. Each declaration
         # must have exactly one counterpart across the entire slide.
@@ -612,10 +650,10 @@ def reconcile_design_spec_native_ready(
                 f"exactly 1 active marker (found {len(markers)})"
             )
 
-        # Only an exact id/name pair can satisfy a key. The legacy bare form
-        # omits the key from the spec, never the identity check on the marker.
+        # Only an exact id/name pair can satisfy a key. Executor may also add
+        # well-formed native chart/table markers that do not violate an explicit
+        # <key>=no opt-out (or legacy bare Native-ready: yes cardinality).
         counts = dict.fromkeys(yes_keys, 0)
-        extra_markers: list[str] = []
         for marker in markers:
             elem_id, name = marker["id"], marker["name"]
             forbidden = [key for key in no_keys if key in (elem_id, name)]
@@ -631,8 +669,6 @@ def reconcile_design_spec_native_ready(
                 )
             elif elem_id in counts:
                 counts[elem_id] += 1
-            elif not bare_yes and not forbidden:
-                extra_markers.append(elem_id)
 
         missing = [key for key, count in counts.items() if not count]
         if missing:
@@ -646,11 +682,6 @@ def reconcile_design_spec_native_ready(
                     f"{where} declares Native-ready {key}=yes, but {count} "
                     f"active markers match {key!r} (expected exactly 1)"
                 )
-        if extra_markers:
-            errors.append(
-                f"{where} has undeclared active data-pptx-replace-with marker(s) not "
-                f"listed as Native-ready=yes: {', '.join(extra_markers)}"
-            )
     return errors
 
 

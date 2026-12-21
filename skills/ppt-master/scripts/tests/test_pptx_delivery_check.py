@@ -16,6 +16,7 @@ Dependencies:
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -23,7 +24,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -191,6 +192,7 @@ class DeliveryTests(unittest.TestCase):
         self.deck = Path(folder.name) / "fixture.pptx"
         self.pdf = self.deck.with_suffix(".pdf")
         self.odp = self.deck.with_suffix(".odp")
+        self.receipt = self.deck.parent / "preview" / "delivery_receipt.json"
         self.parts = _deck()
         self.deck.write_bytes(_archive(self.parts))
 
@@ -208,13 +210,16 @@ class DeliveryTests(unittest.TestCase):
 
     def _cli(self, *args: str, status: int = 0) -> dict:
         output = io.StringIO()
-        with redirect_stdout(output):
+        telemetry = io.StringIO()
+        with redirect_stdout(output), redirect_stderr(telemetry):
             result = main([str(self.deck), *args])
         self.assertEqual(result, status, output.getvalue())
         if "--json" in args:
             self.assertEqual(len(output.getvalue().splitlines()), 1)
+            self.assertNotIn("Typography (pt):", telemetry.getvalue())
         else:
             self.assertIn('\n  "schema": ', output.getvalue())
+            self.assertEqual(telemetry.getvalue().count("Typography (pt):"), 1)
         return json.loads(output.getvalue())
 
     def test_valid_package_and_report_formats(self) -> None:
@@ -227,11 +232,180 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(report["motion"]["object_animations"]["timing_slides"], [1])
         self.assertNotIn("checks", report)
         compact = self._cli("--json")
+        self.assertEqual(compact["typography"], report["typography"])
+        self.assertEqual(report["typography"], {
+            "total_visible_chars": 7, "unresolved_chars": 7,
+            "p10_pt": None, "p50_pt": None, "p90_pt": None,
+            "pct_below_11pt": 0.0, "pct_below_12pt": 0.0, "smallest_slides": [],
+            "densest_slides": [{"slide": 1, "visible_chars": 7, "p50_pt": None}],
+        })
         self.assertEqual(compact["issues"], [])
         self.assertEqual((compact["blocking_count"], compact["warning_count"]), (0, 0))
         self.assertEqual(compact["checks"]["pdf"]["status"], "skipped")
         self.assertEqual(compact["checks"]["charts"]["status"], "passed")
         self.assertEqual(self.deck.read_bytes(), original)
+
+    def test_receipt_matches_both_cli_formats_and_replaces_a_previous_pass(self) -> None:
+        flag = ("--receipt-out", str(self.receipt))
+        summary = self._cli("--json")
+        self.assertEqual(self._cli("--json", *flag), summary)
+        raw = self.receipt.read_text(encoding="utf-8")
+        self.assertEqual(len(raw.splitlines()), 1)
+        data = json.loads(raw)
+        self.assertRegex(data.pop("checked_at"), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$")
+        self.assertEqual(data, {
+            "schema_version": 1,
+            "pptx_path": str(self.deck.resolve()),
+            "pptx_sha256": hashlib.sha256(self.deck.read_bytes()).hexdigest(),
+            "pdf_sha256": None,
+            "odp_sha256": None,
+            "status": "passed",
+            "blocking_count": 0,
+            "warning_count": 0,
+            "pdf_checked": False,
+            "odp_checked": False,
+            "typography": summary["typography"],
+        })
+
+        self.deck.write_bytes(b"broken PPTX")
+        report = self._cli(status=1)
+        self.assertEqual(self._cli(*flag, status=1), report)
+        failed = json.loads(self.receipt.read_text(encoding="utf-8"))
+        self.assertEqual(failed["status"], "failed")
+        self.assertEqual(failed["blocking_count"], len(report["errors"]))
+        self.assertGreater(failed["blocking_count"], 0)
+        self.assertEqual(failed["pptx_sha256"], hashlib.sha256(b"broken PPTX").hexdigest())
+
+    def test_receipt_includes_checked_pdf_and_odp(self) -> None:
+        self._render("Revenue")
+        self.odp.write_bytes(_odp(f"<draw:page>{_PRESET}</draw:page>"))
+        self._cli("--pdf", str(self.pdf), "--odp", str(self.odp), "--receipt-out", str(self.receipt))
+        data = json.loads(self.receipt.read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "passed")
+        self.assertTrue(data["pdf_checked"])
+        self.assertTrue(data["odp_checked"])
+        self.assertEqual(data["pdf_sha256"], hashlib.sha256(self.pdf.read_bytes()).hexdigest())
+        self.assertEqual(data["odp_sha256"], hashlib.sha256(self.odp.read_bytes()).hexdigest())
+
+    def test_receipt_preserves_advisories_and_skipped_checks(self) -> None:
+        with patch.dict(sys.modules, {"pymupdf": None, "fitz": None}):
+            summary = self._cli("--json", "--pdf", str(self.pdf), "--receipt-out", str(self.receipt))
+        data = json.loads(self.receipt.read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "passed-with-advisories")
+        self.assertEqual(data["warning_count"], summary["warning_count"])
+        self.assertFalse(data["pdf_checked"])
+        self.assertIsNone(data["pdf_sha256"])
+
+    def test_receipt_cannot_overwrite_the_input_or_follow_a_symlink(self) -> None:
+        original = self.deck.read_bytes()
+        self._cli("--json", "--receipt-out", str(self.deck), status=1)
+        self.assertEqual(self.deck.read_bytes(), original)
+        target = self.deck.with_suffix(".json")
+        target.write_bytes(b"previous receipt")
+        self.receipt.parent.mkdir()
+        try:
+            self.receipt.symlink_to(target)
+        except OSError as exc:
+            self.skipTest(f"Symlinks unavailable: {exc}")
+        self._cli("--json", "--receipt-out", str(self.receipt), status=1)
+        self.assertTrue(self.receipt.is_symlink())
+        self.assertEqual(target.read_bytes(), b"previous receipt")
+
+    def test_receipt_rejects_a_file_replaced_during_the_check(self) -> None:
+        def replace_after_check(*args, **kwargs):
+            report = audit_pptx_delivery(*args, **kwargs)
+            self.deck.write_bytes(b"unchecked replacement")
+            return report
+
+        with patch("pptx_delivery_check.audit_pptx_delivery", side_effect=replace_after_check):
+            self._cli("--json", "--receipt-out", str(self.receipt), status=1)
+        self.assertFalse(self.receipt.exists())
+
+    def test_typography_counts_visible_runs_and_table_cells_without_findings(self) -> None:
+        runs = '''<a:pPr><a:defRPr sz="1100"/></a:pPr>
+          <a:r><a:rPr sz="1099"/><a:t>A&#x301; B</a:t></a:r>
+          <a:r><a:rPr b="1"/><a:t>CD</a:t></a:r>
+          <a:r><a:rPr><a:noFill/></a:rPr><a:t>Hidden</a:t></a:r>
+          <a:r><a:rPr><a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="0"/></a:srgbClr>
+          </a:solidFill></a:rPr><a:t>Transparent</a:t></a:r>
+          <a:fld id="number"><a:t>123</a:t></a:fld>'''
+        shapes = '''<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="4" name="Table"/></p:nvGraphicFramePr>
+          <a:graphic><a:graphicData><a:tbl><a:tr>
+          <a:tc><a:txBody><a:lstStyle><a:defPPr><a:defRPr sz="1200"/></a:defPPr></a:lstStyle>
+          <a:p><a:r><a:t>XYZ</a:t></a:r></a:p></a:txBody></a:tc>
+          <a:tc><a:txBody><a:p><a:r><a:rPr sz="bad"/><a:t>?</a:t></a:r>
+          <a:endParaRPr sz="2000"/></a:p></a:txBody></a:tc>
+          </a:tr></a:tbl></a:graphicData></a:graphic></p:graphicFrame>
+          <p:grpSp><p:nvGrpSpPr><p:cNvPr id="5" name="Hidden" hidden="true"/></p:nvGrpSpPr>
+          <p:sp><p:nvSpPr><p:cNvPr id="6" name="Child"/></p:nvSpPr><p:txBody>
+          <a:p><a:r><a:t>Group</a:t></a:r></a:p></p:txBody></p:sp></p:grpSp>'''
+        self.parts[_SLIDE] = self.parts[_SLIDE].replace("<a:r><a:t>Revenue</a:t></a:r>", runs)
+        report = self._change(_SLIDE, "</p:spTree>", shapes + "</p:spTree>")
+        self.assertEqual(report["status"], "passed", report["errors"])
+        self.assertEqual(report["typography"], {
+            "total_visible_chars": 8, "unresolved_chars": 1,
+            "p10_pt": 11.0, "p50_pt": 11.0, "p90_pt": 12.0,
+            "pct_below_11pt": 28.6, "pct_below_12pt": 57.1,
+            "smallest_slides": [{"slide": 1, "p50_pt": 11.0, "pct_below_11pt": 28.6, "visible_chars": 8}],
+            "densest_slides": [{"slide": 1, "visible_chars": 8, "p50_pt": 11.0}],
+        })
+
+    def test_typography_follows_placeholder_chain_and_paragraph_level(self) -> None:
+        self.parts[_SLIDE_RELS] = _rels(
+            ("graph", "chart", "../charts/chart1.xml"), ("layout", "slideLayout", "../slideLayouts/layout.xml"),
+        )
+        self.parts["ppt/slideLayouts/_rels/layout.xml.rels"] = _rels(
+            ("master", "slideMaster", "../slideMasters/master.xml"),
+        )
+        self.parts["ppt/slideLayouts/layout.xml"] = f'''<p:sldLayout {_XMLNS}><p:cSld><p:spTree>
+          <p:sp><p:nvSpPr><p:nvPr><p:ph type="body" idx="7"/></p:nvPr></p:nvSpPr>
+          <p:txBody><a:lstStyle><a:lvl1pPr><a:defRPr sz="1000"/></a:lvl1pPr></a:lstStyle>
+          <a:p><a:r><a:t>Prompt</a:t></a:r></a:p></p:txBody></p:sp>
+          </p:spTree></p:cSld></p:sldLayout>'''
+        self.parts["ppt/slideMasters/master.xml"] = f'''<p:sldMaster {_XMLNS}><p:cSld><p:spTree>
+          <p:sp><p:nvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>
+          <p:txBody><a:p><a:pPr lvl="1"><a:defRPr sz="1100"/></a:pPr></a:p></p:txBody></p:sp>
+          </p:spTree></p:cSld><p:txStyles>
+          <p:titleStyle><a:lvl1pPr><a:defRPr sz="3200"/></a:lvl1pPr></p:titleStyle>
+          <p:bodyStyle><a:lvl1pPr><a:defRPr sz="1800"/></a:lvl1pPr>
+          <a:lvl3pPr><a:defRPr sz="1200"/></a:lvl3pPr></p:bodyStyle>
+          <p:otherStyle><a:defPPr><a:defRPr sz="1400"/></a:defPPr></p:otherStyle>
+          </p:txStyles></p:sldMaster>'''
+        self.parts[_PRES] = self.parts[_PRES].replace(
+            "</p:presentation>", '<p:defaultTextStyle><a:defPPr><a:defRPr sz="1600"/></a:defPPr>'
+            '</p:defaultTextStyle></p:presentation>',
+        )
+        for placeholder, expected in (("", 14), ('<p:ph type="ctrTitle"/>', 32)):
+            with self.subTest(placeholder=placeholder):
+                report = self._change(_SLIDE, '<p:cNvSpPr/><p:nvPr/>', f'<p:cNvSpPr/><p:nvPr>{placeholder}</p:nvPr>')
+                self.assertEqual(report["typography"]["p50_pt"], expected)
+        self.parts[_SLIDE] = self.parts[_SLIDE].replace(
+            '<p:cNvSpPr/><p:nvPr/>', '<p:cNvSpPr/><p:nvPr><p:ph idx="7"/></p:nvPr>',
+        )
+        for level, expected in enumerate((10, 11, 12, 16, 20)):
+            with self.subTest(level=level):
+                body = (
+                    '<a:lstStyle><a:lvl5pPr><a:defRPr sz="2000"/></a:lvl5pPr></a:lstStyle>'
+                    f'<a:p><a:pPr lvl="{level}"/><a:r><a:t>Revenue</a:t></a:r></a:p>'
+                )
+                report = self._change(_SLIDE, '<a:p><a:r><a:t>Revenue</a:t></a:r></a:p>', body)
+                self.assertEqual(report["status"], "passed", report["errors"])
+                self.assertEqual(report["typography"]["total_visible_chars"], 7)
+                self.assertEqual(report["typography"]["p50_pt"], expected)
+
+    def test_hidden_slide_only_affects_existing_visibility_advisory(self) -> None:
+        report = self._change(_SLIDE, "<p:sld ", '<p:sld show="0" ')
+        self.assertEqual([item["code"] for item in report["advisories"]], ["hidden_slides"])
+        self.assertEqual(report["typography"]["total_visible_chars"], 0)
+        self.assertIsNone(report["typography"]["p50_pt"])
+
+    def test_unavailable_typography_does_not_interrupt_slide_inventory(self) -> None:
+        self._motion_deck(pages=2)
+        with patch("pptx_delivery_check.slide_typography", side_effect=ValueError("unreadable style")):
+            report = self._cli("--json")
+        self.assertEqual(report["issues"], [])
+        self.assertEqual(report["typography"]["total_visible_chars"], 0)
+        self.assertEqual(report["status"], "passed")
 
     def test_read_only_deck_directory_uses_system_temp(self) -> None:
         # Deny extraction beside the deck even when tests run as root.

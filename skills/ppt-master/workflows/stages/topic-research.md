@@ -4,7 +4,7 @@ description: Generate source-intake stage that fills factual gaps and records ad
 
 # Topic Research Stage
 
-> Factual preparation inside the active Generate profile's source intake: Default hands its output to Strategist, Quick's main agent consumes it. Run immediately for topic-only input, or after supplied material is converted and read when it leaves planning-critical factual gaps. Output is exactly a research supplement plus stable fact provenance for project import. The facts JSON is provenance, not a page-download queue: `import-sources` imports the pair without fetching `source_url` values; a page may be fetched later only through the bounded image fallback below. This stage makes no deck image selection and performs no image search or generation.
+> Factual preparation inside the active Generate profile's source intake: Guided Mode hands its output to Strategist. In Quick Mode the main agent consumes it directly. Run immediately for topic-only input, or after supplied material is converted and read when it leaves planning-critical factual gaps. Output is exactly a research supplement plus stable fact provenance for project import. The facts JSON is provenance, not a page-download queue: `import-sources` imports the pair without fetching `source_url` values; a page may be fetched later only through the bounded image fallback below. This stage makes no deck image selection and performs no image search or generation.
 
 ## When to Run
 
@@ -30,16 +30,18 @@ description: Generate source-intake stage that fills factual gaps and records ad
 | Research gaps | Only facts that materially affect audience decisions or support planned slides. Skip macroeconomic and industry statistics unless the outcome requires them. |
 | External-source boundary | External enrichment allowed; supplied facts remain authoritative |
 | Output language | Match user input |
-| Audience / communication intent | Use what is explicit; Default leaves confirmation to Strategist, Quick resolves routine gaps in context |
+| Audience / communication intent | Use what is explicit; Guided Mode leaves confirmation to Strategist, Quick Mode resolves routine gaps in context |
 | Research stem `<research_slug>` | `<topic_slug>_research`, or another unused snake_case stem rather than overwriting |
 
-Default bundles only genuinely missing scope or research-boundary decisions into one clarifier; Quick applies the defaults and continues, stopping only when a required permission or safety boundary cannot be inferred responsibly. Do not repeat the full-pipeline confirmation here.
+Guided Mode bundles only genuinely missing scope or research-boundary decisions into one clarifier; Quick Mode applies the defaults and continues, stopping only when a required permission or safety boundary cannot be inferred responsibly. Do not repeat the full-pipeline confirmation here.
 
 ---
 
 ## Execution Context
 
 **Default — isolated research when available**: the main agent owns the sufficiency decision and brief. When the host supports an isolated subagent with web/fetch access and write access to the declared outputs, dispatch exactly one research worker with the topic/outcome, baseline or source paths, declared gaps, output language, two exact unused output paths, and this stage's absolute path as execution authority (paths, not pasted source bodies). The worker reads this file completely, follows Steps 2–3, limits project writes to the two artifacts, and makes no image, deck-planning, or design decisions. Otherwise the main agent runs Steps 2–3 locally.
+
+**Worker** — Follow **Source authority** in [`SKILL.md`](../../SKILL.md#global-execution-discipline).
 
 **Hard rule — isolate retrieval, not research**: raw page content stays in the worker context. The 250-word limit applies only to its chat receipt (`status`, artifact paths, covered/unresolved gap counts, external-fact count, material conflicts), never to the artifacts. After validation and import, the content owner reads the complete imported pair into the main context; never use the receipt as content.
 
@@ -94,7 +96,7 @@ After initialization, import both files with user sources. Importing facts JSON 
 python3 ${SKILL_DIR}/scripts/project_manager.py import-sources projects/<project_name> [<source_paths...>] projects/<research_slug>.md projects/<research_slug>.facts.json
 ```
 
-Use the pair as the evidence authority. Plans remain flexible. Read both in full before Default confirmation or Quick content, design and resource decisions. If planning reveals a required gap, repair the pair here before using new claims.
+Use the pair as the evidence authority. Plans remain flexible. Read both in full before Guided Mode confirmation or Quick Mode content, design and resource decisions. If planning reveals a required gap, repair the pair here before using new claims.
 
 **Single-page image fallback**: After normal providers, ranked thumbnail pages and materially different queries all fail, an image owner with vision may choose one relevant facts JSON `source_url`. Without vision, retain `Needs-Manual`.
 Fetch with `python3 ${SKILL_DIR}/scripts/source_to_md/web_to_md.py "<source_url>" -o <project_path>/sources/<source_slug>.md`. For selective downloads, preview with `--inspect-images`, then use `--select-images 1,3` with chosen indices.
@@ -107,5 +109,5 @@ Review `<source_slug>_files/` visually and copy only accepted images into `<proj
 - [x] Fact provenance: `projects/<research_slug>.facts.json` (N external facts)
 - [x] Artifact contract validated: `## Research Brief`, no Markdown source list, `ppt-master.fact-provenance.v1`, unique sequential IDs, Markdown/JSON agreement
 - [x] Adopted webpage URLs: N unique `source_url` values; no webpage auto-imported, no image copied into the runtime pool
-- [ ] **Next**: Default returns to [`generate-pptx`](../generate-pptx.md) Step 2; Quick returns to [`quick-generate`](../profiles/quick-generate.md) §2. Import the sources plus research pair, then fully read the imported pair before planning or direct SVG authoring
+- [ ] **Next**: Guided Mode returns to [`generate-pptx`](../generate-pptx.md) Step 2; Quick Mode returns to [`quick-generate`](../profiles/quick-generate.md) §2. Import the sources plus research pair, then fully read the imported pair before planning or direct SVG authoring
 ```

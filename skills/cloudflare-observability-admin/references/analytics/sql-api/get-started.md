@@ -32,13 +32,12 @@ Send a `POST` request to the SQL API endpoint. Pass the SQL statement and its pa
 The following query returns the five most common HTTP response statuses for one account after a specified start time. Replace `<START_TIME>` with a recent ISO 8601 timestamp within the dataset's retention period.
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/analytics/sql" \
+curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql" \
   --header "Authorization: Bearer <API_TOKEN>" \
   --header "Content-Type: application/json" \
   --data '{
-    "query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = $account AND timestamp >= $start GROUP BY edgeResponseStatus ORDER BY requests DESC LIMIT 5",
+    "query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start GROUP BY edgeResponseStatus ORDER BY requests DESC LIMIT 5",
     "params": {
-      "account": "<ACCOUNT_TAG>",
       "start": "<START_TIME>"
     }
   }'
@@ -85,16 +84,27 @@ This response shape applies to the default output from ClickHouse-backed dataset
 
 ## Use the Cloudflare CLI
 
-The Cloudflare CLI provides `cf sql query`. Pass the SQL statement as a positional argument, then provide exactly one scope flag and a lower time bound:
+The Cloudflare CLI provides `cf sql query`. Pass the SQL statement as a positional argument and a lower time bound:
 
 ```bash
 cf sql query \
   'SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests GROUP BY edgeResponseStatus ORDER BY requests DESC LIMIT 5' \
-  --scope-account "<ACCOUNT_TAG>" \
   --time-since "<START_TIME>"
 ```
 
-Use `--scope-zone` instead of `--scope-account` for zone scope. You can optionally add `--time-until`. Both time bounds are inclusive. Do not include tenancy or timestamp predicates in SQL when you supply the corresponding CLI flags.
+The command uses your configured account, resolved the same way as other account-scoped CLI commands. To query a different account for one invocation, set `CLOUDFLARE_ACCOUNT_ID`:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID="<ACCOUNT_TAG>" cf sql query \
+  'SELECT COUNT(*) FROM events.httpRequests' \
+  --time-since "<START_TIME>"
+```
+
+The `--scope-account` flag is deprecated. It does not select the account and must match the resolved account when supplied. Use the configured account instead.
+
+Use `--scope-zone` for zone scope. The resolved account must own that zone. You can optionally add `--time-until`. Both time bounds are inclusive. Do not include tenancy or timestamp predicates in SQL when you supply the corresponding CLI flags.
+
+List the datasets available to the account with `cf sql datasets`.
 
 For request options and parameter binding, refer to [Query the API](https://developers.cloudflare.com/analytics/sql-api/query-api/).
 
@@ -107,5 +117,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/sql-api/get-started/#page","headline":"Get started","description":"Authenticate and run your first SQL API query.","url":"https://developers.cloudflare.com/analytics/sql-api/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/sql-api/get-started/og.png?v=bc12057ae3200e6d","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/sql-api/get-started/#page","headline":"Get started","description":"Authenticate and run your first SQL API query.","url":"https://developers.cloudflare.com/analytics/sql-api/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/sql-api/get-started/og.png?v=bc12057ae3200e6d","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

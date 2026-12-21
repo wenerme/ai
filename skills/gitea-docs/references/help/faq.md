@@ -6,329 +6,177 @@ aliases:
 
 # FAQ
 
-This page contains some common questions and answers.
+See [support options](./support.md).
 
-For more help resources, check all [Support Options](help/support.md).
+## Which build should I download?
 
-## Difference between 1.x and 1.x.x downloads, how can I get latest stable release with bug fixes?
+Download a numbered [release](https://dl.gitea.com/gitea/). For unreleased fixes on [`release/v28`](https://github.com/go-gitea/gitea/tree/release/v28), use `28-nightly`.
 
-Version 1.20.x will be used for this example.
+## Where is app.ini?
 
-On our [downloads page](https://dl.gitea.com/gitea/) you will see a 1.20 directory, as well as directories for 1.20.0, 1.20.1.
-
-The 1.20 directory is the nightly build, which is built on each merged commit to the [`release/v1.20`](https://github.com/go-gitea/gitea/tree/release/v1.20) branch.
-
-The 1.20.0 directory is a release build that was created when the [`v1.20.0`](https://github.com/go-gitea/gitea/releases/tag/v1.20.0) tag was created.
-
-The nightly builds (1.x) downloads will change as commits are merged to their respective branch, they contain the latest changes/fixes before a tag release is built.
-
-If a bug fix is targeted on 1.20.1 but 1.20.1 is not released yet, you can get the "1.20-nightly" build to get the bug fix.
-
-## How to find the config file "app.ini"
-
-It depends on how you installed Gitea. If you didn't set a path for custom path or config file manually,
-then the config file (app.ini) should exists in the "custom/conf" directory of your Gitea's working path.
-Some package vendors might use "/etc/gitea" to store the config file, while some others don't.
-
-You could manually find the config file (app.ini) by checking Gitea's startup logs
-or reading the Gitea Web's Site Administrator -> Configuration Summary.
-
-If you are using some isolated enviroments like container (docker),
-the path you see usually is not what it is in the host's filesystem.
-In this case you need to check the container's filesystem volume mapping
-and figure out the real path of the config file on the host.
+Check the startup logs or **Site Administration → Configuration → Summary → Configuration File Path**.
+The default is `custom/conf/app.ini` under Gitea's work directory. For containers, check the volume mappings.
 
 ## Where does Gitea store what file
 
-- _`AppWorkPath`_
-  - The `WORK_PATH` option in `app.ini`
-  - Else the `--work-path` flag
-  - Else Environment variable `GITEA_WORK_DIR`
-  - Else a built-in value set at build time
-  - Else the directory that contains the Gitea binary
-- `AppDataPath` (default for database, indexers, etc.)
-  - `APP_DATA_PATH` from `app.ini`
-  - Else _`AppWorkPath`_`/data`
-- _`CustomPath`_ (custom templates)
-  - The `--custom-path` flag
-  - Else Environment variable `GITEA_CUSTOM`
-  - Else a built-in value set at build time
-  - Else _`AppWorkPath`_`/custom`
-- HomeDir
-  - Unix: Environment variable `HOME`
-  - Windows: Environment variable `USERPROFILE`, else environment variables `HOMEDRIVE`+`HOMEPATH`
-- RepoRootPath
-  - `ROOT` in the \[repository] section of `app.ini` if absolute
-  - Else _`AppWorkPath`_`/ROOT` if `ROOT` in the \[repository] section of `app.ini` if relative
-  - Default `%(APP_DATA_PATH)/gitea-repositories`
-- INI (config file)
-  - `--config` flag
-  - A possible built-in value set a build time
-  - Else _`CustomPath`_`/conf/app.ini`
-- SQLite Database
-  - `PATH` in `database` section of `app.ini`
-  - Else `%(APP_DATA_PATH)/gitea.db`
+| Location | Settings and defaults in order |
+| --- | --- |
+| Work directory | `WORK_PATH` in `app.ini`, `--work-path`, `GITEA_WORK_DIR`, build default, binary directory |
+| Data directory | `APP_DATA_PATH` under `[server]`, `data` under the work directory |
+| Custom files | `--custom-path`, `GITEA_CUSTOM`, build default, `custom` under the work directory |
+| Home directory | `HOME` on Unix, `USERPROFILE` or `HOMEDRIVE` + `HOMEPATH` on Windows |
+| Repository root | `ROOT` under `[repository]`, `%(APP_DATA_PATH)/gitea-repositories` |
+| Configuration file | `--config`, build default, `conf/app.ini` under the custom directory |
+| SQLite database | `PATH` under `[database]`, `%(APP_DATA_PATH)/gitea.db` |
 
-## Not seeing a clone URL or the clone URL being incorrect
+## Why is the clone URL wrong or missing?
 
-There are a few places that could make this show incorrectly.
+Check your [reverse proxy](../administration/reverse-proxies.md) and `ROOT_URL` under `[server]` in `app.ini`.
 
-1. If using a reverse proxy, make sure you have followed the correction directions in the [reverse proxy guide](../administration/reverse-proxies.md)
-2. Make sure you have correctly set `ROOT_URL` in the `server` section of your `app.ini`
+- `DISABLE_HTTP_GIT=true` hides HTTP and HTTPS URLs.
+- `DISABLE_SSH=true` hides SSH URLs.
+- `SSH_EXPOSE_ANONYMOUS=false` hides SSH URLs from anonymous users.
 
-If certain clone options aren't showing up (HTTP/S or SSH), the following options can be checked in your `app.ini`
+## Why do uploads fail with 413 Request Entity Too Large?
 
-- `DISABLE_HTTP_GIT`: if set to true, there will be no HTTP/HTTPS link
-- `DISABLE_SSH`: if set to true, there will be no SSH link
-- `SSH_EXPOSE_ANONYMOUS`: if set to false, SSH links will be hidden for anonymous users
+Raise your reverse proxy's [upload limit](../administration/reverse-proxies.md#nginx).
 
-## File upload fails with: 413 Request Entity Too Large
+## Why aren't my custom templates loading?
 
-This error occurs when the reverse proxy limits the file upload size.
+1. Check **Site Administration → Configuration → Summary → Custom File Root Path** or the [path defaults](#where-does-gitea-store-what-file).
+2. Put [custom templates](../administration/customizing-gitea.md) under that directory.
 
-See the [reverse proxy guide](../administration/reverse-proxies.md) for a solution with nginx.
+## Can Gitea serve static sites like GitHub Pages?
 
-## Custom Templates not loading or working incorrectly
+Gitea has no built-in Pages server. Serve pages on a separate domain to prevent CSRF.
+Use a [Pages server](https://codeberg.org/Codeberg/pages-server), a [Caddy plugin](https://github.com/42wim/caddy-gitea) or a reverse proxy for raw file URLs.
 
-Gitea's custom templates must be added to the correct location or Gitea will not find and use them.
+## Can I block sign-in for an active account?
 
-The correct path for the template(s) will be relative to the `CustomPath`
-
-1. To find `CustomPath`, look for Custom File Root Path in Site Administration -> Configuration
-2. If you are still unable to find a path, the default can be [calculated above](#where-does-gitea-store-what-file)
-3. Once you have figured out the correct custom path, you can refer to the [customizing Gitea](../administration/customizing-gitea.md) page to add your template to the correct location.
-
-## Does Gitea have a "GitHub/GitLab pages" feature?
-
-Gitea doesn't provide a built-in Pages server. You need a dedicated domain to serve static pages to avoid CSRF security risks.
-
-For simple usage, you can use a reverse proxy to rewrite & serve static contents from Gitea's raw file URLs.
-
-And there are already available third-party services, like a standalone [pages server](https://codeberg.org/Codeberg/pages-server) or a [caddy plugin](https://github.com/42wim/caddy-gitea), that can provide the required functionality.
-
-## Active user vs login prohibited user
-
-In Gitea, an "active" user refers to a user that has activated their account via email.
-
-A "login prohibited" user is a user that is not allowed to log in to Gitea anymore
+Yes. Select **Disable Sign-In**.
 
 ## What is Swagger?
 
-[Swagger](https://swagger.io/) is what Gitea uses for its API documentation.
+[Swagger](https://swagger.io/) provides Gitea's [API documentation](../development/api-usage.md#api-reference).
+`ENABLE_SWAGGER=false` under `[api]` hides only the documentation.
 
-All Gitea instances have the built-in API and there is no way to disable it completely.
-You can, however, disable showing its documentation by setting `ENABLE_SWAGGER` to `false` in the `api` section of your `app.ini`.
-For more information, refer to Gitea's [API docs](development/api-usage.md).
+## How can I prevent spam?
 
-You can see the latest API (for example) on https://gitea.com/api/swagger
+Configure spam controls under `[service]` in `app.ini`.
 
-You can also see an example of the `swagger.json` file at https://gitea.com/swagger.v1.json
+- Filter email domains with `EMAIL_DOMAIN_ALLOWLIST` or `EMAIL_DOMAIN_BLOCKLIST`.
+- Set `ENABLE_CAPTCHA=true` for an image CAPTCHA.
+- Set `DISABLE_REGISTRATION=true` and create users through **Site Administration**, the [CLI](../administration/command-line.md) or the [API](../development/api-usage.md).
 
-## Adjusting your server for public/private use
+Use [Fail2ban](../administration/fail2ban-setup.md) to block automated login attempts.
 
-### Preventing spammers
+## How can I limit repository access?
 
-There are multiple things you can combine to prevent spammers.
+- Set **Maximum Number of Repositories** to `0` to prevent non-admins from creating personal repositories.
+- Select **Is Restricted** to grant access only through organizations, teams and collaborations, even for public repositories.
 
-1. By whitelisting or blocklisting certain email domains
-2. Setting `ENABLE_CAPTCHA` to `true` in your `app.ini` and properly configuring `RECAPTCHA_SECRET` and `RECAPTCHA_SITEKEY`
-3. Settings `DISABLE_REGISTRATION` to `true` and creating new users via the [CLI](../administration/command-line.md), [API](development/api-usage.md), or Gitea's Admin UI
+## Which SSH server should I use?
 
-### Only allow/block certain email domains
+Use `sshd` on Unix. If unavailable, use Gitea's built-in SSH server.
 
-You can configure `EMAIL_DOMAIN_WHITELIST` or `EMAIL_DOMAIN_BLOCKLIST` in your app.ini under `[service]`
+## How can I add or fix a translation?
 
-### Issue only users
+Submit changes on [Crowdin](https://crowdin.com/project/gitea). Translation updates overwrite direct edits.
 
-The current way to achieve this is to create/modify a user with a max repo creation limit of 0.
+## Why don't pushes trigger webhooks or Actions?
 
-### Restricted users
+1. Run these tasks in **Site Administration**.
+   - **Sync missed branches from git data to databases**
+   - **Sync tags from git data to database**
+   - **Resynchronize git hooks of all repositories**
+2. Check that the repository filesystem supports `chmod a+x any-script` and doesn't use `noexec`.
 
-Restricted users are limited to a subset of the content based on their organization/team memberships and collaborations, ignoring the public flag on organizations/repos etc.\_\_
+## What if HTTPS works but SSH fails?
 
-Example use case: A company runs a Gitea instance that requires login. Most repos are public (accessible/browsable by all co-workers).
+Run `ssh git@myremote.example` and check for the Gitea greeting.
 
-At some point, a customer or third party needs access to a specific repo and only that repo. Making such a customer account restricted and granting any needed access using team membership(s) and/or collaboration(s) is a simple way to achieve that without the need to make everything private.
-
-### Enable Fail2ban
-
-Use [Fail2Ban](../administration/fail2ban-setup.md) to monitor and stop automated login attempts or other malicious behavior based on log patterns
-
-## SSHD vs built-in SSH
-
-SSHD is the built-in SSH server on most Unix systems.
-
-Gitea also provides its own SSH server, for usage when SSHD is not available.
-
-## Translation is incorrect/how to add more translations
-
-Our translations are currently crowd-sourced on our [Crowdin project](https://crowdin.com/project/gitea)
-
-Whether you want to change a translation or add a new one, it will need to be there as all translations are overwritten in our CI via the Crowdin integration.
-
-## Push Hook / Webhook / Actions aren't running
-
-If you can push but can't see push activities on the home dashboard, or the push doesn't trigger webhook and Actions workflows, it's likely that the git hooks are not working.
-
-There are a few possibilities:
-
-1. The git hooks are out of sync. Run the following actions on the site admin panel:
-- "Sync missed branches from git data to databases"
-- "Sync tags from git data to database"
-- "Resynchronize pre-receive, update and post-receive hooks of all repositories"
-2. The git repositories (and hooks) are stored on some filesystems (ex: mounted by NAS) which don't support script execution, make sure the filesystem supports `chmod a+x any-script`. Also make sure that the filesystem of the repositories is not mounted with the `noexec` option.
-3. If you are using docker, make sure Docker Server (not the client) >= 20.10.6
-
-## SSH issues
-
-If you cannot reach repositories over `ssh`, but `https` works fine, consider looking into the following.
-
-First, make sure you can access Gitea via SSH.
-
-`ssh git@myremote.example`
-
-If the connection is successful, you should receive an error message like the following:
-
-```
-Hi there, You've successfully authenticated, but Gitea does not provide shell access.
-If this is unexpected, please log in with password and setup Gitea under another user.
+```text
+Hi there, <username>! You've successfully authenticated with the SSH key named <key name>.
+Gitea does not provide shell access. If this is unexpected, please setup Gitea under another SSH user or use container to deploy.
 ```
 
-If you do not get the above message but still connect, it means your SSH key is **not** being managed by Gitea. This means hooks won't run, among other potential problems.
+If the connection fails, check your local SSH configuration.
+If you connect without the greeting, check that Gitea manages the key.
 
-If you cannot connect at all, your SSH key may not be configured correctly locally.
-This is specific to SSH and not Gitea, so will not be covered here.
+### Permission denied (publickey)
 
-### SSH Common Errors
-
-```
+```text
 Permission denied (publickey).
 fatal: Could not read from remote repository.
 ```
 
-This error signifies that the server rejected a log in attempt, check the
-following things:
+1. **Keep the private key on the client. Add only the public key to your Gitea account.**
+2. Check the remote URL and SSH username before `@`.
+3. Check the repository name and permissions on the server.
+4. Check the system user's `.ssh` permissions and `.ssh/authorized_keys`. In **Site Administration**, run **Update the '.ssh/authorized_keys' file with Gitea SSH keys**.
+5. Check the Gitea and SSH logs.
 
-- On the client:
-  - Ensure the public and private ssh keys are added to the correct Gitea user.
-  - Make sure there are no issues in the remote url. In particular, ensure the name of the
-    Git user (before the `@`) is spelled correctly.
-  - Ensure public and private ssh keys are correct on client machine.
-- On the server:
-  - Make sure the repository exists and is correctly named.
-  - Check the permissions of the `.ssh` directory in the system user's home directory.
-  - Verify that the correct public keys are added to `.ssh/authorized_keys`.
+### SSH succeeds but Git can't read the repository
 
-    Try to run `Rewrite '.ssh/authorized_keys' file (for Gitea SSH keys)` on the
-    Gitea admin panel.
-  - Read Gitea logs.
-  - Read /var/log/auth (or similar).
-  - Check permissions of repositories.
-
-The following is an example of a missing public SSH key where authentication
-succeeded, but some other setting is preventing SSH from reaching the correct
-repository.
-
-```
+```text
 fatal: Could not read from remote repository.
 
 Please make sure you have the correct access rights
 and the repository exists.
 ```
 
-In this case, look into the following settings:
+1. Check the `git` user's shell with `getent passwd git | cut -d: -f7`. Change it with `usermod` or `chsh` if needed.
+2. Verify that `gitea serv` in `.ssh/authorized_keys` uses the correct configuration file.
 
-- On the server:
-  - Make sure that the `git` system user has a usable shell set
-    - Verify this with `getent passwd git | cut -d: -f7`
-    - `usermod` or `chsh` can be used to modify this.
-  - Ensure that the `gitea serv` command in `.ssh/authorized_keys` uses the
-    correct configuration file.
+## Why are releases or tags missing after migration?
 
-## Missing releases after migrating repository with tags
+Select **Releases** during [migration](../usage/repository/migration.md). Gitea imports tags automatically.
 
-To migrate an repository _with_ all tags, you need to do two things:
+- To push local tags, run `git push --tags`.
+- To sync missing tags across all repositories, run `gitea admin repo-sync-releases`.
 
-- Push tags to the repository:
+## How can I create users before starting Gitea?
 
-```
- git push --tags
-```
+Run `gitea migrate` to initialize the database, then create users with the [admin CLI](../administration/command-line.md#admin).
 
-- (Re-)sync tags of all repositories within Gitea:
+## How can I change or reset a password?
 
-```
-gitea admin repo-sync-releases
-```
+- Enter your current password under **Settings → Account** to change it.
+- Select **Forgot password?** on the sign-in page to reset it. If recovery is disabled, ask an administrator to [configure email](../administration/email-setup.md).
+- Administrators can reset passwords under **Site Administration → User Accounts** or with the [admin CLI](../administration/command-line.md#admin). Use [`--config`](../administration/command-line.md#global-options) to select `app.ini`.
 
-## How can I create users before starting Gitea
+## Can I ignore database default warnings at startup?
 
-Gitea provides a sub-command `gitea migrate` to initialize the database, after which you can use the [admin CLI commands](../administration/command-line.md#admin) to add users like normal.
+Yes.
 
-## How can I enable password reset
-
-There is no setting for password resets. It is enabled when a [mail service](../administration/email-setup.md) is configured, and disabled otherwise.
-
-## How can a user's password be changed
-
-- As an **admin**, you can change any user's password (and optionally force them to change it on next login)...
-  - By navigating to your `Site Administration -> User Accounts` page and editing a user.
-  - By using the [admin CLI commands](../administration/command-line.md#admin).
-
-    Keep in mind most commands will also need a [global flag](../administration/command-line.md#global-options) to point the CLI at the correct configuration.
-- As a **user** you can change it...
-  - In your account `Settings -> Account` page (this method **requires** you to know your current password).
-  - By using the `Forgot Password` link.
-
-    If the `Forgot Password/Account Recovery` page is disabled, please contact your administrator to configure a [mail service](../administration/email-setup.md).
-
-## Warnings about struct defaults during database startup
-
-Sometimes when there are migrations the old columns and default values may be left
-unchanged in the database schema. This may lead to warning such as:
-
-```
+```text
 2020/08/02 11:32:29 ...rm/session_schema.go:360:Sync() [W] Table user Column keep_activity_private db default is , struct default is 0
 ```
 
-These can safely be ignored, but you are able to stop these warnings by getting Gitea to recreate these tables using:
+To update defaults, **back up the database** before recreating tables.
 
-```
-gitea doctor recreate-table user
-```
+- For one table, run `gitea doctor recreate-table user`.
+- For several tables, run `gitea doctor recreate-table table1 table2 ...`.
+- For all tables, run `gitea doctor recreate-table`.
 
-This will cause Gitea to recreate the user table and copy the old data into the new table
-with the defaults set appropriately.
+## How do I import repositories from disk?
 
-You can ask Gitea to recreate multiple tables using:
+1. Move the repositories outside Gitea's repository root.
+2. Run [Gitea Importer](https://gitea.com/gitea/importer) with `--source-type local`.
 
-```
-gitea doctor recreate-table table1 table2 ...
-```
+## Why won't Gitea start on NFS?
 
-And if you would like Gitea to recreate all tables simply call:
+1. Stop Gitea and test the NFS lock.
 
-```
-gitea doctor recreate-table
-```
+   ```bash
+   flock -n /data-nfs/gitea/queues/common/LOCK echo 'lock acquired'
+   ```
 
-It is highly recommended to back-up your database before running these commands.
+2. If the lock fails, check the NFS server logs.
+3. To reset locks, run these commands on the NFS server.
 
-## How to adopt repositories from disk
-
-To import repositories from disk, use the [Gitea importer](https://gitea.com/gitea/importer) with `--source-type local`.
-If the repositories are already under Gitea's repository root, move them outside it before importing to avoid conflicts with destination paths.
-
-## Gitea can't start on NFS
-
-In most cases, it's caused by broken NFS lock system. You can try to stop Gitea process and
-run `flock -n /data-nfs/gitea/queues/LOCK echo 'lock acquired'` to see whether the lock can be acquired immediately.
-If the lock can't be acquired, NFS might report some errors like `lockd: cannot monitor node-3, statd: server rpc.statd not responding, timed out` in its server logs.
-
-Then the NFS lock could be reset by:
-
-```bash
-# /etc/init.d/nfs stop
-# rm -rf /var/lib/nfs/sm/*
-# /etc/init.d/nfs start
-```
+   ```bash
+   # /etc/init.d/nfs stop
+   # rm -rf /var/lib/nfs/sm/*
+   # /etc/init.d/nfs start
+   ```

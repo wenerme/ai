@@ -348,6 +348,30 @@ curl --header "PRIVATE-TOKEN: <your_access_token>" \
   --url "https://gitlab.com/api/v4/projects/<project_id>/repository/archive?sha=<commit_sha>&path=<path>&exclude_paths=<path1,path2>"
 ```
 
+The top-level directory in the archive and the archive filename (without the file extension) use the same name.
+The name joins these parts with hyphens (`-`):
+
+- The project path, without the group or namespace
+- The value of `sha`, without a `refs/heads/` or `refs/tags/` prefix
+- The full SHA of the commit
+- The value of `path`, if you specify it
+
+If you omit `sha`, GitLab uses the name of the default branch.
+
+GitLab replaces each slash (`/`) in the branch, tag, or commit name and in `path` with a hyphen.
+If you pass an empty string (`path=`), GitLab archives the whole repository and
+the name ends with a hyphen.
+
+For example, in a project with the path `my-project`:
+
+| Request attributes      | Top-level directory |
+|:------------------------|:--------------------|
+| `sha=main`              | `my-project-main-<full_commit_sha>` |
+| `sha=feature/login`     | `my-project-feature-login-<full_commit_sha>` |
+| `sha=<commit_sha>`      | `my-project-<commit_sha>-<full_commit_sha>` |
+| `sha=main&path=doc/api` | `my-project-main-<full_commit_sha>-doc-api` |
+| `sha=main&path=`        | `my-project-main-<full_commit_sha>-` |
+
 ## Compare branches, tags, or commits
 
 - `collapsed` and `too_large` response attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/199633) in GitLab 18.4.

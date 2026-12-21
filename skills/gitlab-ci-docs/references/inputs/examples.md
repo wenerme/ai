@@ -275,7 +275,7 @@ when you run the pipeline.
 
 ### With a CI/CD variable
 
-To set the timeout from a project or group CI/CD variable, use the [`expand_vars`](_index.md#expand_vars) function.
+To set the timeout from a project or group CI/CD variable, use the [`expand_vars`](interpolation-functions.md#expand_vars) function.
 The variable must not be masked or environment-scoped, and its value must be a valid duration, like `15m`.
 If the variable is not defined, pipeline creation fails with a `timeout` validation error.
 

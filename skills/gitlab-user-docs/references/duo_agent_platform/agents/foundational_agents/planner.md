@@ -68,7 +68,7 @@ To get the best results from your requests:
 Prerequisites:
 
 - [Turn on](_index.md#turn-foundational-agents-on-or-off) foundational agents.
-- Optional. To use graph-based context, [turn on Orbit](https://docs.gitlab.com/orbit/remote/getting-started/) for your
+- Optional. To use graph-based context, [turn on Orbit](https://docs.gitlab.com/orbit/quickstart/) for your
   top-level group and in your user preferences.
 
 To use the Planner Agent in the GitLab UI:
@@ -88,7 +88,7 @@ Prerequisites:
 - Install and configure [GitLab for VS Code](../../../../editor_extensions/visual_studio_code/setup.md)
   version 6.57.3 or later.
 - Set a [default GitLab Duo namespace](../../../profile/preferences.md#set-a-default-gitlab-duo-namespace).
-- Optional. To use graph-based context, [turn on Orbit](https://docs.gitlab.com/orbit/remote/getting-started/) for your
+- Optional. To use graph-based context, [turn on Orbit](https://docs.gitlab.com/orbit/quickstart/) for your
   top-level group and in your user preferences.
 
 To use the Planner Agent in VS Code:
@@ -107,7 +107,7 @@ Prerequisites:
 - Install and configure the [GitLab Duo plugin for JetBrains IDEs](../../../../editor_extensions/jetbrains_ide/setup.md)
   version 3.11.1 or later.
 - Set a [default GitLab Duo namespace](../../../profile/preferences.md#set-a-default-gitlab-duo-namespace).
-- Optional. To use graph-based context, [turn on Orbit](https://docs.gitlab.com/orbit/remote/getting-started/) for your
+- Optional. To use graph-based context, [turn on Orbit](https://docs.gitlab.com/orbit/quickstart/) for your
   top-level group and in your user preferences.
 
 First, enable the GitLab Duo Agent Platform:

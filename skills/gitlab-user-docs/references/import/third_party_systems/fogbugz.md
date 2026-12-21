@@ -21,20 +21,21 @@ You can map FogBugz users to GitLab users.
 
 To import your project from FogBugz:
 
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
-1. Select **Import project**.
+1. In the upper-right corner, select  () and .
+1. Select .
 1. Select **FogBugz**.
 1. Enter your FogBugz URL, email address, and password.
 1. Create a mapping from FogBugz users to GitLab users. For each FogBugz user:
-   - To map a FogBugz account to a full name, without mapping it to a GitLab account, leave the **GitLab User**
+   - To map a FogBugz account to a full name, without mapping it to a GitLab account, leave the
      text box empty. This mapping adds the user's full name to the description of all issues and comments, but
      assigns the issues and comments to the project creator.
-   - To map a FogBugz account to a GitLab account, in **GitLab User**, select the GitLab user
+   - To map a FogBugz account to a GitLab account, in , select the GitLab user
      you want to associate issues and comments with.
-1. When all users are mapped, select **Continue to the next step**.
+1. When all users are mapped, select .
 1. To import a project:
-   - For the first time: Select **Import**.
-   - Again: Select **Re-import**. Specify a new name and select **Re-import** again. Re-importing creates a new copy of
+   - For the first time: Select .
+   - Again: Select  () > .
+     Specify a new name and select  again. Re-importing creates a new copy of
      the source project.
 1. After the import finishes, select the link to go to the project
    dashboard. Follow the directions to push your existing repository.

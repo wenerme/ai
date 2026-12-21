@@ -45,6 +45,72 @@ Latest release
 
 </summary>
 
+**Version:** Windows 2026.10.2792.1**Date:** 2026-12-21**Size:** 69.8 MB
+
+<a href="https://downloads.cloudflareclient.com/v1/download/windows/version/2026.10.2792.1">Download</a>
+
+#### Release notes
+
+This beta release includes the following highlights:
+
+- Upgraded post-quantum encryption. The client now uses the standardized hybrid X25519MLKEM768 post-quantum key exchange for MASQUE connections and P-384 key exchange for API and DNS-over-HTTPS connections. The client also supports post-quantum ML-DSA server certificates, which Cloudflare is enabling for accounts gradually. Temporary network errors no longer cause the client to fall back from post-quantum encryption unnecessarily.
+- Added client support for Cloudflare One regionalization, which Cloudflare is rolling out to accounts gradually. Once regionalization is enabled for a Zero Trust account, the client connects to the account's configured region over MASQUE HTTP/3, recovers automatically if an edge server does not serve that region, and reports a clear error if the regional configuration is invalid or an unsupported tunnel protocol is configured. The Settings page shows the active region for regionalized accounts.
+- Split the Diagnostics page into Overview and Troubleshooting tabs and expanded in-app log collection. Users can now start and extend a 10-minute Detailed logs recording, restart the connection, turn on timed DNS and connection logging, and trace specific areas of the client for 1 hour, 24 hours, or 7 days directly from the app instead of running commands in a terminal.
+
+**Additional changes and improvements**
+
+- The client now verifies the TLS handshake signature, in addition to the certificate fingerprint, when connecting to managed network endpoints, external emergency disconnect endpoints, and DEX HTTP test targets with untrusted certificates. This prevents these endpoints from being spoofed with only their public certificate. Administrators who need the previous managed network behavior can set the <code>managed_network_disable_signature_verification</code> MDM parameter to true. Emergency disconnect and DEX tests have no opt-out.
+- Added a 30-second timeout to disk encryption device posture checks so stalled checks do not block posture reporting.
+- The Profile tab and <code>warp-cli settings</code> now display the name of the applied device profile alongside its copyable ID when provided by the API, as well as the currently detected managed network (or "None detected") on Zero Trust registrations.
+- Consumer accounts can now choose their tunnel protocol (Default, MASQUE, MASQUE over HTTPS/TCP, or WireGuard) in Settings.
+- Consumer accounts can now rename linked devices, and parent devices can remove linked devices directly from the app. Removed the legacy deactivate and reactivate device actions.
+- Added <code>warp-cli debug trace-areas set|off|status</code> to enable timed trace logging for specific parts of the client. Running a detailed-logs session no longer turns off user-enabled DNS or connection logging when the session ends, and each connection log recording is saved to its own file instead of overwriting an earlier one.
+- Blocked Windows Delivery Optimization peer connections (outbound TCP port 7680) from entering the WARP tunnel so Delivery Optimization falls back to HTTP for remote peers without affecting local network peering.
+- Reduced the client service's memory usage and fixed an issue where memory usage continued to grow over long uptimes.
+- Reduced the client service's CPU usage during active network transfers, and stopped rendering the connecting animation while the client window is hidden to the system tray.
+- Improved connection times and reduced periodic CPU spikes on devices with large split tunnel configurations, fixed the client UI and <code>warp-cli</code> disconnecting repeatedly when a split tunnel list was very large, and improved responsiveness when viewing large split tunnel lists in Settings.
+- Cached Windows TPM handles across signing operations to reduce overhead when hardware-backed registration is enabled.
+- Improved connection reliability over HTTP/2 by adding keepalive probes so the client detects and reconnects from stalled HTTP/2 tunnels where the TCP connection stays open but traffic stops flowing.
+- Improved reconnection resilience across modern standby and brief network interruptions by removing the default limit on fast inner reconnects.
+- Improved the security of the client installer and service.
+- Fixed Path MTU Discovery probes and WireGuard traffic staying capped at a lowered path MTU for up to 10 minutes after a network path recovered.
+- Fixed the client service restarting unexpectedly during reconnects.
+- Fixed DNS resolution failing for <code>SRV</code> records behind a <code>CNAME</code> chain.
+- Fixed the DNS restore settle timer triggering a full reconnect (which ended temporary LAN access) and potentially reconnecting after a user manually disconnected.
+- Fixed <code>warp-cli</code> enrollment under No Auth No Internet failing to complete in the client UI unless an earlier login had already used the same organization.
+- Fixed the client retrying a stale registration indefinitely instead of automatically refreshing its registration when the edge closes the connection as stale.
+- Fixed the client discarding saved registration credentials and requiring re-registration when the active organization was removed from a multi-configuration MDM file.
+- Fixed 12–40 second delays before applying a new device profile after switching networks by clearing stale API connections when the primary network changes.
+- Fixed the client not fetching updated root CA certificates when receiving a configuration update notification.
+- Fixed connectivity rechecks temporarily opening captive portal firewall rules when captive portal detection was disabled.
+- Fixed the installer launching the client UI as an orphaned process that Task Manager could misattribute to another application.
+- Fixed a potential crash when quitting the Windows consumer client.
+- Fixed <code>warp-diag</code> reporting false timeout messages when flushing connection logs in non-tunnel modes and printing noisy network errors during HTTP/3 connectivity checks.
+
+**Known issues**
+
+- A Windows DNS client regression may cause connectivity check failures on systems containing large hosts files. While our client includes a mitigation for this issue, users may still experience reduced DNS performance and connectivity check failures.
+
+For Zero Trust documentation, see: <a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/">https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/</a><br> For Consumer documentation, see: <a href="https://developers.cloudflare.com/warp-client/">https://developers.cloudflare.com/warp-client/</a>
+
+</details>
+
+<details>
+
+<summary>
+
+Previous version history (10)
+
+</summary>
+
+<details>
+
+<summary>
+
+Windows 2026.9.2663.1
+
+</summary>
+
 **Version:** Windows 2026.9.2663.1**Date:** 2026-11-10**Size:** 68.6 MB
 
 <a href="https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.2663.1">Download</a>
@@ -110,14 +176,6 @@ This release includes the following highlights:
 - After an administrator removes a virtual network from a device profile or changes its default network, the virtual network list in the client may continue to show the previous networks until the client is restarted. This is a display issue only: the device connects to the networks its profile allows, and selecting a removed network is rejected without changing the connection. The warp-cli vnet command shows the current list. This will be addressed prior to the next GA release.
 
 </details>
-
-<details>
-
-<summary>
-
-Previous version history (9)
-
-</summary>
 
 <details>
 
@@ -523,6 +581,72 @@ Latest release
 
 </summary>
 
+**Version:** macOS 2026.10.2792.1**Date:** 2026-12-21**Size:** 186 MB
+
+<a href="https://downloads.cloudflareclient.com/v1/download/macos/version/2026.10.2792.1">Download</a>
+
+#### Release notes
+
+This beta release includes the following highlights:
+
+- Upgraded post-quantum encryption. The client now uses the standardized hybrid X25519MLKEM768 post-quantum key exchange for MASQUE connections and P-384 key exchange for API and DNS-over-HTTPS connections. The client also supports post-quantum ML-DSA server certificates, which Cloudflare is enabling for accounts gradually. Temporary network errors no longer cause the client to fall back from post-quantum encryption unnecessarily.
+- Added support for Cloudflare One Client regionalization. Regionalized Zero Trust accounts connect to their configured region over MASQUE HTTP/3, recover automatically if an edge server does not serve the account's region, and report a clear error if the regional configuration is invalid or an unsupported tunnel protocol is configured. The Settings page now shows the active region for regionalized accounts.
+- Added support for No Auth No Internet on macOS when using the Network Extension tunnel provider. Devices configured with <code>no_auth_no_internet</code> (and optionally <code>no_auth_no_internet_block_rfc_1918</code>) in MDM now activate the system extension's content filter before registration, block non-exempt traffic until the user enrolls, allow sign-in through the client's embedded browser, and show periodic authentication reminders.
+- Split the Diagnostics page into Overview and Troubleshooting tabs and expanded in-app log collection. Users can now start and extend a 10-minute Detailed logs recording, restart the connection, turn on timed DNS and connection logging, and trace specific areas of the client for 1 hour, 24 hours, or 7 days directly from the app instead of running commands in a terminal.
+- Added support for USB security keys (WebAuthn) in the macOS login window, including native PIN, touch, and account selection prompts so users whose identity provider requires a hardware security key can sign in from the app or <code>warp-cli</code>.
+
+**Additional changes and improvements**
+
+- The client now verifies the TLS handshake signature, in addition to the certificate fingerprint, when connecting to managed network endpoints, external emergency disconnect endpoints, and DEX HTTP test targets with untrusted certificates. This prevents these endpoints from being spoofed with only their public certificate. Administrators who need the previous managed network behavior can set the <code>managed_network_disable_signature_verification</code> MDM parameter to true. Emergency disconnect and DEX tests have no opt-out.
+- Added support for the Antivirus device posture check on macOS using administrator-specified antivirus or EDR system extensions (team ID and bundle ID).
+- Added a 30-second timeout to disk encryption device posture checks so stalled checks do not block posture reporting, and fixed macOS disk encryption checks reporting an empty disk list instead of an error when system disk commands fail.
+- The Profile tab and <code>warp-cli settings</code> now display the name of the applied device profile alongside its copyable ID when provided by the API, as well as the currently detected managed network (or "None detected") on Zero Trust registrations.
+- Consumer accounts can now choose their tunnel protocol (Default, MASQUE, MASQUE over HTTPS/TCP, or WireGuard) in Settings, and choose between the Network Extension and daemon tunnel providers using <code>warp-cli tunnel provider set network-extension|daemon</code> or <code>warp-cli tunnel provider reset</code>.
+- Consumer accounts can now rename linked devices, and parent devices can remove linked devices directly from the app. Removed the legacy deactivate and reactivate device actions.
+- Added <code>warp-cli debug trace-areas set|off|status</code> to enable timed trace logging for specific parts of the client. Running a detailed-logs session no longer turns off user-enabled DNS or connection logging when the session ends, and each connection log recording is saved to its own file instead of overwriting an earlier one.
+- Improved the security of the client installer and service.
+- Reduced the client service's memory usage and fixed an issue where memory usage continued to grow over long uptimes.
+- Reduced CPU usage when using the macOS Network Extension tunnel provider, and stopped rendering the connecting animation while the client window is hidden.
+- Improved connection reliability over HTTP/2 by adding keepalive probes so the client detects and reconnects from stalled HTTP/2 tunnels where the TCP connection stays open but traffic stops flowing.
+- Improved reconnection resilience across sleep and brief network interruptions by removing the default limit on fast inner reconnects.
+- Fixed the client service using excessive memory on devices with large split tunnel exclude lists, fixed the client UI and <code>warp-cli</code> disconnecting repeatedly when a split tunnel list was very large, and improved responsiveness when viewing large split tunnel lists in Settings.
+- Fixed the in-app speed test reporting lower-than-actual download speeds on macOS.
+- Fixed macOS Application device posture checks intermittently reporting the wrong signing certificate thumbprint when multiple processes matched the checked binary path.
+- Fixed brief "name not known" DNS lookup failures while the macOS Network Extension updated its network settings or disconnected.
+- Fixed the client service restarting unexpectedly during reconnects, particularly after waking from sleep.
+- Fixed DNS resolution failing for <code>SRV</code> records behind a <code>CNAME</code> chain.
+- Fixed the DNS restore settle timer triggering a full reconnect (which ended temporary LAN access) and potentially reconnecting after a user manually disconnected.
+- Fixed the client retrying a stale registration indefinitely instead of automatically refreshing its registration when the edge closes the connection as stale.
+- Fixed the client discarding saved registration credentials and requiring re-registration when the active organization was removed from a multi-configuration MDM file.
+- Fixed 12–40 second delays before applying a new device profile after switching networks by clearing stale API connections when the primary network changes.
+- Fixed the client not fetching updated root CA certificates when receiving a configuration update notification.
+- Fixed connectivity rechecks temporarily opening captive portal firewall rules when captive portal detection was disabled.
+- Fixed <code>warp-diag</code> reporting false timeout messages when flushing connection logs in non-tunnel modes and printing noisy network errors during HTTP/3 connectivity checks.
+
+**Known issues**
+
+- None
+
+For Zero Trust documentation, see: <a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/">https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/</a><br> For Consumer documentation, see: <a href="https://developers.cloudflare.com/warp-client/">https://developers.cloudflare.com/warp-client/</a>
+
+</details>
+
+<details>
+
+<summary>
+
+Previous version history (10)
+
+</summary>
+
+<details>
+
+<summary>
+
+macOS 2026.9.2663.1
+
+</summary>
+
 **Version:** macOS 2026.9.2663.1**Date:** 2026-11-10**Size:** 179 MB
 
 <a href="https://downloads.cloudflareclient.com/v1/download/macos/version/2026.9.2663.1">Download</a>
@@ -577,14 +701,6 @@ This release includes the following highlights:
 - After an administrator removes a virtual network from a device profile or changes its default network, the virtual network list in the client may continue to show the previous networks until the client is restarted. This is a display issue only: the device connects to the networks its profile allows, and selecting a removed network is rejected without changing the connection. The warp-cli vnet command shows the current list. This will be addressed prior to the next GA release.
 
 </details>
-
-<details>
-
-<summary>
-
-Previous version history (9)
-
-</summary>
 
 <details>
 
@@ -963,6 +1079,76 @@ Latest release
 
 </summary>
 
+**Version:** Linux 2026.10.2792.1**Date:** 2026-12-17**Size:** 85.9 MB
+
+cloudflare-warp cloudflare-mesh
+
+AlmaLinux / RHEL 10 (arm64) AlmaLinux / RHEL 10 (x86-64) AlmaLinux / RHEL 9 (arm64) AlmaLinux / RHEL 9 (x86-64) Debian 12 (arm64) Debian 12 (x86-64) Debian 13 (arm64) Debian 13 (x86-64) Fedora 44 (arm64) Fedora 44 (x86-64) Fedora 45 (arm64) Fedora 45 (x86-64) Ubuntu 22.04 (arm64) Ubuntu 22.04 (x86-64) Ubuntu 24.04 (arm64) Ubuntu 24.04 (x86-64) Ubuntu 26.04 (arm64) Ubuntu 26.04 (x86-64)
+
+<a href="https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.10.2792.1">Download</a>
+
+#### Release notes
+
+This beta release includes the following highlights:
+
+- Upgraded post-quantum encryption. The client now uses the standardized hybrid X25519MLKEM768 post-quantum key exchange for MASQUE connections and P-384 key exchange for API and DNS-over-HTTPS connections. The client also supports post-quantum ML-DSA server certificates, which Cloudflare is enabling for accounts gradually. Temporary network errors no longer cause the client to fall back from post-quantum encryption unnecessarily.
+- Added support for Cloudflare One Client regionalization. Regionalized Zero Trust accounts connect to their configured region over MASQUE HTTP/3, recover automatically if an edge server does not serve the account's region, and report a clear error if the regional configuration is invalid or an unsupported tunnel protocol is configured. The Settings page now shows the active region for regionalized accounts.
+- Split the Diagnostics page into Overview and Troubleshooting tabs and expanded in-app log collection. Users can now start and extend a 10-minute Detailed logs recording, restart the connection, turn on timed DNS and connection logging, and trace specific areas of the client for 1 hour, 24 hours, or 7 days directly from the app instead of running commands in a terminal.
+- Added package support for Fedora 45 and dropped end-of-life Fedora 43, following the latest-two-Fedora-releases support policy.
+
+**Additional changes and improvements**
+
+- The client now verifies the TLS handshake signature, in addition to the certificate fingerprint, when connecting to managed network endpoints, external emergency disconnect endpoints, and DEX HTTP test targets with untrusted certificates. This prevents these endpoints from being spoofed with only their public certificate. Administrators who need the previous managed network behavior can set the <code>managed_network_disable_signature_verification</code> MDM parameter to true. Emergency disconnect and DEX tests have no opt-out.
+- Added a 30-second timeout to disk encryption device posture checks so stalled checks do not block posture reporting.
+- The Profile tab and <code>warp-cli settings</code> now display the name of the applied device profile alongside its copyable ID when provided by the API, as well as the currently detected managed network (or "None detected") on Zero Trust registrations.
+- Consumer accounts can now choose their tunnel protocol (Default, MASQUE, MASQUE over HTTPS/TCP, or WireGuard) in Settings.
+- Consumer accounts can now rename linked devices, and parent devices can remove linked devices directly from the app. Removed the legacy deactivate and reactivate device actions.
+- Added <code>warp-cli debug trace-areas set|off|status</code> to enable timed trace logging for specific parts of the client. Running a detailed-logs session no longer turns off user-enabled DNS or connection logging when the session ends, and each connection log recording is saved to its own file instead of overwriting an earlier one.
+- Improved the security of the client installer and service.
+- Updated Wi-Fi network detection on Linux to use the modern <code>nl80211</code> interface.
+- Reduced the client service's memory usage and fixed an issue where memory usage continued to grow over long uptimes.
+- Stopped rendering the connecting animation while the client window is hidden to the system tray to reduce CPU usage.
+- Improved connection reliability over HTTP/2 by adding keepalive probes so the client detects and reconnects from stalled HTTP/2 tunnels where the TCP connection stays open but traffic stops flowing.
+- Improved reconnection resilience across sleep and brief network interruptions by removing the default limit on fast inner reconnects.
+- Fixed the client UI and <code>warp-cli</code> disconnecting repeatedly when a split tunnel list was very large, and improved responsiveness when viewing large split tunnel lists in Settings.
+- Fixed Path MTU Discovery probes and WireGuard traffic staying capped at a lowered path MTU for up to 10 minutes after a network path recovered.
+- Fixed <code>systemd-resolved</code> version detection on distributions that report bare version numbers without a distribution suffix (such as Gentoo), which previously caused the client to fall back to file-based DNS and break private name resolution.
+- Fixed the <code>/etc/resolv.conf</code> watcher reacting to the client service's own reads, which caused unnecessary every-second network checks while idle.
+- Fixed a MASQUE UDP socket leak during connection handshakes that could block port reuse on subsequent reconnects.
+- Fixed the client service restarting unexpectedly during reconnects.
+- Fixed DNS resolution failing for <code>SRV</code> records behind a <code>CNAME</code> chain.
+- Fixed the DNS restore settle timer triggering a full reconnect (which ended temporary LAN access) and potentially reconnecting after a user manually disconnected.
+- Fixed the client retrying a stale registration indefinitely instead of automatically refreshing its registration when the edge closes the connection as stale.
+- Fixed the client discarding saved registration credentials and requiring re-registration when the active organization was removed from a multi-configuration MDM file.
+- Fixed 12–40 second delays before applying a new device profile after switching networks by clearing stale API connections when the primary network changes.
+- Fixed the client not fetching updated root CA certificates when receiving a configuration update notification.
+- Fixed connectivity rechecks temporarily opening captive portal firewall rules when captive portal detection was disabled.
+- Fixed <code>warp-diag</code> reporting false timeout messages when flushing connection logs in non-tunnel modes and printing noisy network errors during HTTP/3 connectivity checks.
+
+**Known issues**
+
+- When in DNS Only mode, the client may send DNS queries for names that are configured for Local Domain Fallback to the encrypted DNS server instead of falling back to the system configuration. Local Domain Fallback works as expected in other client modes. See <a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/local-domains/">Local Domain Fallback</a>.
+
+For Zero Trust documentation, see: <a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/">https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/</a><br> For Consumer documentation, see: <a href="https://developers.cloudflare.com/warp-client/">https://developers.cloudflare.com/warp-client/</a>
+
+</details>
+
+<details>
+
+<summary>
+
+Previous version history (1)
+
+</summary>
+
+<details>
+
+<summary>
+
+Linux 2026.9.2663.1
+
+</summary>
+
 **Version:** Linux 2026.9.2663.1**Date:** 2026-11-10**Size:** 84.2 MB
 
 cloudflare-warp cloudflare-mesh
@@ -1010,6 +1196,8 @@ This beta release includes the following highlights:
 - When in DNS Only mode, the client may send DNS queries for names that are configured for Local Domain Fallback to the encrypted DNS server instead of falling back to the system configuration. Local Domain Fallback works as expected in other client modes.
 
 For Zero Trust documentation, see: <a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/">https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/</a><br> For Consumer documentation, see: <a href="https://developers.cloudflare.com/warp-client/">https://developers.cloudflare.com/warp-client/</a>
+
+</details>
 
 </details>
 

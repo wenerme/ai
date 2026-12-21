@@ -663,7 +663,7 @@ const pages = createPages(async ({ createApi }) => [
 export default adapter(pages);
 ```
 
-Dynamic APIs use a `handlers` object keyed by HTTP method (`GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTIONS`, `TRACE`, `PATCH`, `QUERY`) or `all`. Named methods take precedence over `all`. A request whose method has no handler receives a `405` response with an `Allow` header naming the handled methods, unless `all` is present.
+Dynamic APIs use a `handlers` object keyed by HTTP method (`GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `OPTIONS`, `PATCH`, `QUERY`) or `all`. Named methods take precedence over `all`. A request whose method has no handler receives a `405` response with an `Allow` header naming the handled methods, unless `all` is present. A `Request` cannot carry `CONNECT`, `TRACE` or `TRACK`, so such a request reaches no handler, `all` included, and receives a `501` response.
 
 ```tsx
 const pages = createPages(async ({ createApi }) => [
@@ -697,7 +697,9 @@ createApi({
 });
 ```
 
-Wildcard API params are passed as `string[]`, and named segment params are passed as `string`.
+The file name alone decides the content type in production. When the param ends the path, as in `/files/[name]`, a `staticPaths` value that ends in `.html` is served as HTML whatever `Content-Type` the handler sets. When the values come from content you don't control, put the extension in the path, as above, not in the values.
+
+Wildcard API params are passed as `string[]`, and named segment params are passed as `string`. They are percent-decoded; see [Security](https://waku.gg/guides/security#route-params) for what a param can hold.
 
 ### Slices
 

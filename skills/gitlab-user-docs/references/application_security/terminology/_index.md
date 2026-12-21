@@ -36,13 +36,13 @@ to subsequent runs.
 ## CNA
 
 [CVE](#cve) Numbering Authorities (CNAs) are organizations from around the world that are authorized by
-the [Mitre Corporation](https://cve.mitre.org/) to assign [CVE](#cve)s to vulnerabilities in products or
+the [Mitre Corporation](https://www.cve.org/) to assign [CVE](#cve)s to vulnerabilities in products or
 services within their respective scope. [GitLab is a CNA](https://about.gitlab.com/security/cve/).
 
 ## CVE
 
 Common Vulnerabilities and Exposures (CVE®) is a list of common identifiers for publicly known
-cybersecurity vulnerabilities. The list is managed by the [Mitre Corporation](https://cve.mitre.org/).
+cybersecurity vulnerabilities. The list is managed by the [Mitre Corporation](https://www.cve.org/).
 
 ## CVSS
 

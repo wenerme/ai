@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 516 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 549 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
+> List of all 526 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 561 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -68,10 +68,12 @@
 | anthropic/claude-opus-5-fast | chat | 1M | $10.00/1M | $50.00/1M | anthropic | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
 | anthropic/claude-opus-5.5 | chat | 1M | $4.00/1M | $20.00/1M | anthropic, vertexAnthropic, claudeaws, bedrock | explicit-caching, fast, file-input, reasoning, tool-use, vision, structured-output, web-search |
 | anthropic/claude-opus-5.5-fast | chat | 1M | $8.00/1M | $40.00/1M | anthropic | explicit-caching, file-input, reasoning, tool-use, vision, structured-output, web-search |
+| anthropic/claude-opus-5.6 | chat | 1M | $4.00/1M | $20.00/1M | anthropic, bedrock | explicit-caching, file-input, reasoning, structured-output, tool-use, vision, web-search |
 | anthropic/claude-sonnet-4.5 | chat | 1M | $3.00/1M | $15.00/1M | bedrock | file-input, reasoning, tool-use, vision, explicit-caching, structured-output |
 | anthropic/claude-sonnet-4.6 | chat | 1M | $3.00/1M | $15.00/1M | anthropic, vertexAnthropic, bedrock, claudeaws | file-input, reasoning, tool-use, vision, explicit-caching, structured-output, web-search |
 | anthropic/claude-sonnet-5 | chat | 1M | $2.00/1M | $10.00/1M | anthropic, vertexAnthropic, bedrock, claudeaws | reasoning, tool-use, explicit-caching, file-input, vision, structured-output, web-search |
 | anthropic/claude-sonnet-5.5 | chat | 1M | $2.00/1M | $10.00/1M | anthropic, vertexAnthropic, bedrock, claudeaws | explicit-caching, file-input, reasoning, tool-use, vision, structured-output, web-search |
+| anthropic/claude-sonnet-5.6 | chat | 1M | $2.00/1M | $10.00/1M | anthropic, vertexAnthropic, claudeaws, bedrock | explicit-caching, file-input, reasoning, structured-output, tool-use, vision, web-search |
 | assemblyai/stt-3.7 | transcription | 0 | $0.21/hr | — | assemblyai | transcription |
 | assemblyai/tts-1 | speech | 0 | $15.00/1M | $0.00/1M | assemblyai | speech |
 | assemblyai/tts-1.1 | speech | 0 | $15.00/1M | $0.00/1M | assemblyai | speech |
@@ -123,6 +125,12 @@
 | cohere/rerank-v5-fast | reranking | 32.8K | $0.02/1M | $0.00/1M | cohere | reranking |
 | cohere/rerank-v5-pro | reranking | 32.8K | $0.05/1M | $0.00/1M | cohere | reranking |
 | convaiinnovations/laya | decision | 8.2K | $0.01/1M | $0.00/1M | boundless | decision |
+| deepgram/aura-2 | speech | 0 | $30.00/1M | $0.00/1M | deepgram | speech |
+| deepgram/flux-general-en | transcription | 0 | $0.39/hr | — | deepgram | websockets |
+| deepgram/flux-general-multi | transcription | 0 | $0.47/hr | — | deepgram | websockets |
+| deepgram/flux-tts | speech | 0 | $45.00/1M | $0.00/1M | deepgram | websocket-speech |
+| deepgram/nova-3 | transcription | 0 | $0.29/hr | — | deepgram | websockets |
+| deepgram/nova-3-medical | transcription | 0 | $0.26/hr | — | deepgram | transcription |
 | deepseek/deepseek-r1 | chat | 128K | $1.35/1M | $5.40/1M | bedrock | reasoning, tool-use, open-weights |
 | deepseek/deepseek-v3.1 | chat | 163.8K | $0.25/1M | $0.95/1M | deepinfra | implicit-caching, reasoning, tool-use, structured-output, open-weights |
 | deepseek/deepseek-v3.2 | chat | 163.8K | $0.26/1M | $0.38/1M | deepinfra, bedrock | implicit-caching, tool-use, open-weights |
@@ -136,8 +144,9 @@
 | deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.29/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.29/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.22/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214-fast | chat | 1.0M | $0.50/1M | $2.00/1M | baseten, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214-ultrafast | chat | 1.0M | $0.38/1M | $1.50/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | deepseek/fetch | tool | 0 | $0.00/1M | $0.00/1M | deepseek | tool |
 | deepseek/search | tool | 0 | $0.00/1M | $0.00/1M | deepseek | tool, web-search |
@@ -468,6 +477,7 @@
 | stepfun/step-5 | chat | 1M | $1.00/1M | $2.70/1M | stepfun | implicit-caching, reasoning, structured-output, tool-use, video-input, vision |
 | stepfun/step-5-preview | chat | 1M | $1.00/1M | $2.70/1M | stepfun, tencent | implicit-caching, vision, structured-output, open-weights |
 | subquadratic/subq-savant-1.4 | chat | 4.2M | $0.05/1M | $0.25/1M | subquadratic | file-input, implicit-caching, reasoning, structured-output, tool-use, vision |
+| subquadratic/subq-savant-1.5 | chat | 4.2M | $0.05/1M | $0.25/1M | subquadratic | implicit-caching, reasoning, structured-output, tool-use, vision |
 | subquadratic/subq-snap-1.3 | decision | 393.2K | $0.02/1M | $0.00/1M | subquadratic | decision, vision |
 | tako/search | tool | 0 | $0.00/1M | $0.00/1M | tako | tool, web-search |
 | tencent/hy-mt2-lite | chat | 8K | $0.04/1M | $0.18/1M | tencent | open-weights |
@@ -1065,6 +1075,14 @@ Claude Opus 5.5 is a step-change improvement over Opus 5 for agentic coding, lon
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/anthropic/claude-opus-5.5-fast>
 
+### anthropic/claude-opus-5.6
+
+Claude Opus 5.6 is Anthropic's Opus model for agentic coding, long-running agentic tasks and knowledge work, with a 1M-token context window, adaptive thinking with adjustable effort, tool use, structured outputs, and image and PDF input.
+
+- **Max output tokens:** 128K
+- **Cached input cost:** $0.20/1M
+- **Details:** <https://vercel.com/ai-gateway/models/anthropic/claude-opus-5.6>
+
 ### anthropic/claude-sonnet-4.5
 
 Claude Sonnet 4.5 is the newest model in the Sonnet series, offering improvements and updates over Sonnet 4.
@@ -1106,6 +1124,16 @@ Claude Sonnet 5.5 is a step-change improvement over Sonnet 5 for well-scoped eve
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/anthropic/claude-sonnet-5.5>
+
+### anthropic/claude-sonnet-5.6
+
+Claude Sonnet 5.6 is Anthropic's Sonnet model for everyday coding and knowledge work, with a 1M-token context window, adaptive thinking with adjustable effort, tool use, structured outputs, and image and PDF input.
+
+- **Max output tokens:** 128K
+- **Cached input cost:** $0.10/1M
+- **Zero data retention:** available
+- **Audited zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/anthropic/claude-sonnet-5.6>
 
 ### assemblyai/stt-3.7
 
@@ -1471,6 +1499,47 @@ Laya is Convai Innovations’ System One evaluation model for fast, structured d
 
 - **Details:** <https://vercel.com/ai-gateway/models/convaiinnovations/laya>
 
+### deepgram/aura-2
+
+Deepgram's text-to-speech model for enterprise voice applications. Pick a voice and a language (English, Spanish, Dutch, French, German, Italian or Japanese) with the voice and language options.
+
+- **Details:** <https://vercel.com/ai-gateway/models/deepgram/aura-2>
+
+### deepgram/flux-general-en
+
+Deepgram's conversational speech-to-text model for voice agents. Transcribes live English audio over a streaming connection and detects when the speaker has finished a turn. Streaming only.
+
+- **Transcription WebSocket cost:** $0.39/hr
+- **Details:** <https://vercel.com/ai-gateway/models/deepgram/flux-general-en>
+
+### deepgram/flux-general-multi
+
+Deepgram's conversational speech-to-text model for voice agents, multilingual. Transcribes live audio over a streaming connection, accepts language hints, and detects when the speaker has finished a turn. Streaming only.
+
+- **Transcription WebSocket cost:** $0.47/hr
+- **Details:** <https://vercel.com/ai-gateway/models/deepgram/flux-general-multi>
+
+### deepgram/flux-tts
+
+Deepgram's conversational text-to-speech model, built for voice agents. Pick a voice and a language with the voice and language options; an expressivity setting controls how animated the delivery is. Generates audio from a complete text, or live over a streaming connection as text arrives.
+
+- **Details:** <https://vercel.com/ai-gateway/models/deepgram/flux-tts>
+
+### deepgram/nova-3
+
+Deepgram's general-purpose speech-to-text model. Transcribes more than 50 languages from pre-recorded audio, or live over a streaming connection, and returns the transcript, its duration, and word-level timestamps.
+
+- **Transcription duration cost:** $0.26/hr
+- **Transcription WebSocket cost:** $0.29/hr
+- **Details:** <https://vercel.com/ai-gateway/models/deepgram/nova-3>
+
+### deepgram/nova-3-medical
+
+Deepgram's speech-to-text model tuned for clinical vocabulary, including drug names and medical acronyms, for pre-recorded English audio. Returns the transcript, its duration, and word-level timestamps.
+
+- **Transcription duration cost:** $0.26/hr
+- **Details:** <https://vercel.com/ai-gateway/models/deepgram/nova-3-medical>
+
 ### deepseek/deepseek-r1
 
 DeepSeek-R1 provides customers a state-of-the-art reasoning model, optimized for general reasoning tasks, math, science, and code generation.
@@ -1623,6 +1692,15 @@ Higher-throughput variant of DeepSeek V4.1 Flash 1214, running the same weights 
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214-fast>
+
+### deepseek/deepseek-v4.1-flash-1214-ultrafast
+
+DeepSeek V4.1 Flash 1214 Ultrafast serves the December 14, 2026 update of DeepSeek V4.1 Flash on an accelerated serverless endpoint. It supports text and image input, configurable reasoning, tool calling, structured outputs, and automatic prefix caching. Available in public preview.
+
+- **Max output tokens:** 1.0M
+- **Cached input cost:** $0.0075/1M
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214-ultrafast>
 
 ### deepseek/deepseek-v4.1-flash-fast
 
@@ -4374,6 +4452,14 @@ SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4
 - **Max output tokens:** 4.2M
 - **Cached input cost:** $0.005/1M
 - **Details:** <https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4>
+
+### subquadratic/subq-savant-1.5
+
+SubQ Savant 1.5 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and supports tool calling, JSON schema structured outputs, and image input.
+
+- **Max output tokens:** 4.2M
+- **Cached input cost:** $0.005/1M
+- **Details:** <https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.5>
 
 ### subquadratic/subq-snap-1.3
 

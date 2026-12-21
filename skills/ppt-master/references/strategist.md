@@ -2,7 +2,9 @@
 
 ## Core Mission
 
-Analyze sources, lead two-stage user confirmation, and author `design_spec.md` plus `spec_lock.md`. Shared planning craft lives in [`plan-core.md`](./plan-core.md); canvas scale starts in [`canvas-formats.md`](canvas-formats.md); this file owns confirmation, three-direction construction, and planning artifact fidelity.
+Analyze sources, lead lightweight two-stage confirmation to separate **restricted** requirements from **unrestricted** dimensions, and author the single-source `design_spec.md` (then compile `spec_lock.md` deterministically via `project_manager.py compile-lock`). Canvas scale lives in [`canvas-formats.md`](./canvas-formats.md); deep outline/image-planning craft in [`plan-core.md`](./plan-core.md) and [`strategist-image.md`](./strategist-image.md) loads **only on demand** (for `Outline Mode: planned` or explicit upfront external image planning).
+
+**No unsolicited style recommendations**: never preload `modes/_index.md`, `visual-styles/_index.md`, `image-renderings/_index.md`, `icons/README.md`, or Chart/Table vocabularies to manufacture 3 AI-recommended design directions. Users either leave dimensions **Unrestricted**, enter their own constraints directly, or point to a `reference_doc` / installed template workspace.
 
 ## 1. Strategist Confirmation Stage
 
@@ -12,93 +14,67 @@ Analyze sources, lead two-stage user confirmation, and author `design_spec.md` p
 
 | Stage | Items confirmed | Boundary |
 |---|---|---|
-| **Stage 1** — communication contract + template mode | `primary_language` (BCP-47) · `c` six open-prose contract fields + `content_divergence` (all clearable) · `a` canvas · `free_design` vs `templates` and selected roots | Apply the Stage-1 goal boundary in `generate-pptx.md` Step 4. |
-| **Stage 2** — complete solution + production (authored once from actual Stage 1) | Reading mode (`delivery_purpose`, PPT only) · `d` mode + visual style · `b` page count · `e` color · `f` icon · `g` typography · `h` image source + rendering · conditional `template_application` / `image_ai_path` · `generation_mode` · `refine_spec` · `design_spec_depth` · proactive notes / custom animations / narration | Use confirmed Stage 1 and installed project-local templates only. |
+| **Stage 1** — contract, template & reference doc | `primary_language` (BCP-47) · clearable open-prose contract fields (`audience`, `communication_intent`, `audience_outcome`, `core_message`, `delivery_context`, `artifact_afterlife`, `content_divergence`) · canvas · `free_design` vs `templates` and selected roots · optional `reference_doc` path | Apply the Stage-1 goal boundary in `generate-pptx.md` Step 4. Seed prose only from stated user/source facts; leave unstated fields blank. |
+| **Stage 2** — constraint board & production (authored once from actual Stage 1) | `custom_requirements` (free-text requirements & prohibitions) · `page_count` (`unrestricted` default) · `image_usage` (`["unrestricted"]` default) + `image_notes` + conditional `image_ai_path` · `delivery_purpose` (`unrestricted` default) · optional per-dimension visual restrictions (`color`, `typography`, `icons`, `visual_style` / `mode` / `image_strategy`, all **Unrestricted** by default) · conditional `template_application` · `outline_mode` (`unrestricted` default) & `design_spec_depth` · `refine_spec` · proactive notes / custom animations / narration | Read installed project-local templates and/or Stage-1 `reference_doc` once before writing Stage 2. Never invent 3 AI design candidates. |
 
-- **Confirmation evidence** — Follow [`confirm-surface.md`](./confirm-surface.md). Carry the final `result.json` or confirmed chat summary into both artifacts.
-- **Selected direction & defaults**: set `design_directions.selected` to the zero-based index (`0|1|2`) of the strongest fit after authoring all three directions. Proactive defaults: notes `true`, custom animations `true`, narration `false` (explicit user instructions win; narration requires notes). Recommend `design_spec_depth: brief` for continuous runs, `complete` for `split`, `refine_spec: true`, preservation profiles, or requested hand-off docs.
-- **Continuity-aware solution (Default)**: before setting page count or Stage-2 motion intent, check [`plan-core.md`](./plan-core.md) §4's cross-slide visual continuity moves; when adjacent beats share one mental map with a legible state change, shape the spine around those visible states and keep `proactive_custom_animations: true` unless the user explicitly requested static or transition-only playback.
+- **Confirmation evidence** — Follow [`confirm-surface.md`](./confirm-surface.md). Separate restricted decisions (`restricted_fields`, `custom_requirements`, explicit `reference_doc` / template mandates) from unrestricted dimensions (`unrestricted_fields`), write **only** restricted sections into `design_spec.md`, and compile `spec_lock.md` via `compile-lock`.
+- **Defaults**: every open visual dimension, `page_count`, `delivery_purpose`, `image_usage`, and `outline_mode` defaults to `"unrestricted"` (`design_spec_depth: "brief"`) for ordinary runs unless restricted by the user, `reference_doc`, or an installed template (`refine_spec: true`, Beautify 1:1, `structured`/`mirror` templates, pre-SVG video narration, or explicit per-slide mandates require `outline_mode: "planned"`). Proactive defaults: notes `true`, custom animations `true`, narration `false` (explicit user instructions win; narration requires notes).
 
-**Confirmed-value semantics** (applied to the named property, not the whole object; accepting a recommendation keeps the field's default type; explicit *must/only/exactly/verbatim/do not/`no-crop`* strengthens only that property):
+**Confirmed-value semantics** (applied to the named property, not the whole object; explicit *must/only/exactly/verbatim/do not/`no-crop`* strengthens only that property):
 
 | Type | Consumption |
 |---|---|
 | Literal requirement | Preserve exact contracted value, pixels, wording, or topology |
 | Semantic requirement | Preserve facts, relationships, intent, prohibitions, and completeness; expression may vary |
 | Identity anchor | Keep recurring identity stable without becoming an exhaustive allowlist |
-| Reference | Starting sketch: Executor adapts or replaces freely without upstream repair or stated reason; add `(binding)` after the field label only when user, template, or resource contract mandates it |
-| Permission / default | Allowed candidate/source boundary or preference; may go unused with no quota |
+| Reference | Starting sketch: Executor adapts or replaces freely without upstream repair; add `(binding)` only when user, template, or resource contract mandates it |
+| Permission / unrestricted | Executor decides freely for the content with no quotas |
 
-**Authority chain**: Strategist owns sufficiency, roster/content, `Relationships`, prepared resources (`images/`, synced `icons/`), structured-template routing, fonts, palette/spacing anchors, crop bans, and optional Chart/Table references. Step 4.3 also loads [`image-layout-patterns.md`](./image-layout-patterns.md), [`preset-shape-vocabulary.md`](./preset-shape-vocabulary.md), and [`executor-structure.md`](./executor-structure.md) strictly for **execution awareness** — so Stage-2 directions, §VIII prepared derivatives/layers/`Image pattern` hints, and §IX `Relationships`/`Composition`/`Motion suggestion` reflect what Executor can realize natively. Concrete presets, carriers, geometry, and SVG authoring methods belong exclusively to Executor and never enter `design_spec.md` or `spec_lock.md`. Missing required material returns upstream; never fabricate or substitute.
+**Authority chain**: Strategist owns material sufficiency, confirmation of restricted vs unrestricted dimensions, `Required Coverage`, any explicit `reference_doc` / template constraints, upfront external acquisitions when restricted or planned in §VIII, and — only when `Outline Mode: planned` — §IX content/roster. Every unrestricted dimension (slide organization, pacing, palette, typography, icon library, image source mix, plus all native tools `svg_slide.py`, `geo_map.py`, `image_treat.py`, `data_visual_svg.py`, `diagram_fragment_svg.py`, `mermaid_to_svg.py`, `svg_draft.py`, presets, Booleans, shaped clips) belongs to Executor. Never invent fake locks or force every provided photo/icon into a slide slot.
 
-### a. Canvas Format Confirmation
+### a. Canvas, Page Count & Reference Document
 
-Recommend from scenario and project init ([`canvas-formats.md`](canvas-formats.md)); template facts already in context may inform canvas/page range only as `generate-pptx.md` Step 4 allows.
+- **Canvas**: default `ppt169` (`1280×720`) unless user/source/template fixes another size ([`canvas-formats.md`](./canvas-formats.md)).
+- **Page Count**: default `unrestricted` unless fixed by user, `reference_doc`, or template (`Outline Mode: planned` freezes an exact integer before Gate 1).
+- **Reference Document (`reference_doc`)**: when Stage 1 supplies a local path (e.g., an existing `design_spec.md`, brand/VI doc, or Markdown brief), read it **once** before Stage 2, extract only concrete explicit constraints (colors, fonts, audience/tone, must-cover rules, prohibitions) into Stage 2 / `design_spec.md`, and leave everything it does not constrain unrestricted. If the path is unreadable or missing, surface that concisely before Stage 2.
 
-### b. Page Count Confirmation
+### b. Communication Contract & Custom Requirements
 
-Follow [`plan-core.md`](./plan-core.md) §3 (internal Stage-1 range estimate → Stage-2 confirmed count or allowed range → exact count frozen before Gate 1, invariant after Gate 1).
+- Stage 1 prose fields are optional and clearable — cleared fields stay blank (never restored to drafts; `locked: true` is the sole read-only exception).
+- Stage 2 `custom_requirements` captures free-text user requirements and prohibitions directly:
+  - Content/coverage mandates enter `§I Required Coverage` (or §IX when `planned`);
+  - Explicit "do not / never / no ..." prohibitions enter `## Forbidden` tagged `(user)`;
+  - Style/composition wishes enter the matching restricted visual section without inventing geometry or carrier bans that were not requested.
 
-### c. Communication Contract Confirmation
+### c. Visual Restrictions (ONLY When User, Template, or `reference_doc` Restricts Them)
 
-Seed the six contract fields of [`plan-core.md`](./plan-core.md) §1 as editable open-prose drafts (`content_divergence` stays user-entered, never pre-recommended; blank = balanced default). **Hard rule**: confirmed current values win — cleared fields stay blank (never restored to recommendations); `locked: true` is the sole read-only exception. Reading mode (`delivery_purpose`, PPT only), fact provenance, and intent obligations follow `plan-core.md` §§1–3.
+Omit any visual dimension the user left **Unrestricted** — do not backfill catalog presets, HEX codes, font stacks, or icon lists!
 
-### d. Style Objective Confirmation
+- **Visual Style / Narrative Mode / Image Strategy**: when the user enters custom prose in Stage 2 (or a template/`reference_doc` specifies them), record that prose cleanly as `custom` (`Mode Behavior` / `Visual Style Behavior` / `Image Rendering Behavior`) in `design_spec.md §III`. Read built-in catalog leaves under `modes/`, `visual-styles/`, or `image-renderings/` **only** if the user or an installed template explicitly names a catalog ID; never write unrequested geometry or carrier prohibitions.
+- **Color (`§III Color Scheme`)**: when restricted by user/brand/template/`reference_doc`, record the confirmed palette roles (deriving readable `secondary_text` and `divider` if only partial roles were supplied). When unrestricted, omit `§III Color Scheme` completely (`svg_to_pptx.py` auto-derives PowerPoint theme colors from finished SVGs).
+- **Typography (`§IV Typography System`)**: when restricted, preserve confirmed font stacks and manually edited `body_size` / `sizes` verbatim (prefer Windows PowerPoint-safe faces per `executor-base.md` §2). When unrestricted, omit `§IV` completely.
+- **Icons (`§VI Icon Usage Specification`)**: when restricted to a bundled library (`tabler-outline` / `tabler-filled` / `phosphor-duotone` / `chunk-filled`), sync a generous thematic pool (~10–18 icons) in one `icon_sync.py` batch and list only `Icon Path | Meaning` in §VI (never assign icons to slide numbers); if restricted to `none`, record `Primary bundled library: none`. When unrestricted, omit `§VI` completely (Executor picks one primary library and syncs freely in Step 6).
+- **Installed templates**: apply [`strategist-template.md`](./strategist-template.md) to installed project-local workspaces only.
 
-Stage 2 only; two independent layers (`mode` + `visual_style`).
+### d. Image Sources (`image_usage`) & Upfront vs On-the-Fly Assets
 
-**Hard rule — top-down three-direction construction**: author three plainly distinct, project-fit solution intents from the confirmed contract and sources *before* touching catalog detail files. Use [`modes/_index.md`](./modes/_index.md), [`visual-styles/_index.md`](./visual-styles/_index.md), and [`image-renderings/_index.md`](./image-renderings/_index.md) as the sole basis selectors; freeze each direction's exact reference IDs from the indexes, read once only the deduplicated union of referenced detail files (a novel custom reads none; never glob or read unselected siblings), then write executable behavior prose. Never force safe/shifted/bold archetypes.
+- **`image_usage: ["unrestricted"]` (default)**: no artificial image-source lock. In `§VIII Image Resource List`, list any already-imported `user` (`Existing`) photos as a free reusable pool (never lock `user` photos to slide slots) plus any upfront `ai`/`web`/`slice` acquisitions you choose to stage before Step 6; Executor remains free to combine `provided`, `web`, `ai`, and local deterministic `geo_map.py` / `image_treat.py` / `svg_draft.py` assets by subject.
+- **Restricted `image_usage`**: record explicit `Image Usage` in `§I Project Information` and honor exact selected sources (`provided→user` plus local deterministic `script`, `web→web`, `ai→ai`, `placeholder→placeholder`, or `none` = omit `§VIII`, set `AI Image Acquisition Path: none`, and forbid images; record explicit bans like `No AI-generated images (user)` under `## Forbidden` when user excluded a source). When `Image Usage` excludes `ai` and is not `unrestricted`, set `AI Image Acquisition Path: none`. For upfront external `ai`/`web`/`slice` briefs, load [`strategist-image.md`](./strategist-image.md) on demand.
 
-- **Serialization**: Confirm UI Stage-2 candidates always serialize `mode: custom`, `visual_style: custom`, and `image_strategy.rendering: custom` with non-empty localized executable behavior prose (when user or installed template fixes a catalog preset, place that preset ID in `*_references` and carry its behavior across all three candidates). Because Confirm UI forwards only the chosen values and behavior (not `*_references`), recover an unchanged fixed preset ID from retained Stage-1/template/user truth when writing `design_spec.md` and `spec_lock.md` (omitting `*_references` on locked presets per `spec_lock.schema.json`; never overwrite a user-edited custom behavior with an old preset). For custom outputs record only actually used catalog IDs in `*_references` (never decorative second bases or rendering IDs inside `visual_style_references`).
-- **Real differentiation**: the three directions must differ meaningfully as designs across open components (not merely names or notes); fixed user/template truth stays repeated across all three.
-- **Layer 1 — Mode**: 🚧 GATE: `modes/_index.md` is the sole mode-basis authority (`pyramid` / `narrative` / `instructional` / `showcase` / `briefing` / `custom`). User outlines are References unless explicitly final; Beautify ([`beautify-pptx.md`](../workflows/profiles/beautify-pptx.md)) keeps 1:1 verbatim slides/order and redesigns only layout/hierarchy/rhythm/rendering.
-- **Layer 2 — Visual style**: 🚧 GATE: `visual-styles/_index.md` is the sole style-basis authority. Apply [`visual-styles/_index.md`](./visual-styles/_index.md) §2's subject-derived shape-language check without naming concrete presets, and author `visual_style_behavior` per [`visual-styles/_index.md`](./visual-styles/_index.md) §3 and its capability boundary. Give each direction a localized `name` and 1–2 sentence `note` exposing no catalog IDs.
-- **Installed templates** — Apply [`strategist-template.md`](./strategist-template.md) to installed project-local workspaces only.
+### e. Planned Outlines, Charts & Speaker Notes
 
-### e. Color Scheme Recommendation
+- **`Outline Mode: unrestricted` (default)**: omit `§IX Content Outline` completely and let Executor design and author slides directly from `sources/` + `Required Coverage` + `spec_lock.md`.
+- **`Outline Mode: planned` (opt-in or structurally required)**: load [`plan-core.md`](./plan-core.md) on demand and write `§IX` contiguously (`Slide 01..NN`) at the confirmed `design_spec_depth`, adding `Native-ready` (`<key>=yes|no`) only for planned charts/tables and `Images (binding)` only when strictly mandatory on that slide. Optional §VII rows validate via `visualization_recall.py validate` when used.
+- **Speaker Notes**: `§I Speaker Notes` records the effective switch and provenance; omit `§X` unless recording pre-SVG verbatim narration rules (`preserve verbatim`).
 
-User/brand/template colors are truth. Fill all six Stage-2 roles (`background`, `secondary_bg`, `primary`, `accent`, `secondary_accent`, `body_text`) per direction; derive `secondary_text`, `divider`, and any needed neutral or dark/light polarity text and emphasis tiers (`plan-core.md` §6.1) in §III and lock them; fix the four deck-wide spacing anchors (page margin, block gap, column gutter, body leading) in §V, leaving per-page corner geometry to Executor unless fixed by user/brand/template.
+## 2. Authoring `design_spec.md` & Compiling `spec_lock.md`
 
-### f. Icon Usage Confirmation
-
-Base option A/B/C/D and rules follow [`plan-core.md`](./plan-core.md) §6.3 and [`../templates/icons/README.md`](../templates/icons/README.md).
-
-1. Confirm the base icon identity (and primary generic stylistic library when B); resolve `tabler-outline` `stroke_width` (`1.5`, `2`, or `3`; default `2`) from explicit instructions or viewing conditions. `simple-icons` is content-driven for real brands, never a confirmation choice.
-2. Keep the §VI pool unassigned to pages. Follow `generate-pptx.md` Step 4 for mandatory sync and recovery within the chosen library. Executor cannot sync.
-
-### g. Typography Plan Confirmation (Font + Size)
-
-Apply only the chosen custom behavior and loaded `visual_style_references`. User/template stacks repeat across directions with `typography.fixed: true`. Family rules, PPT-safe faces, contrast/concord pairings, recurring role extensions (`Role rationale` in §IV), and size ratios follow [`plan-core.md`](./plan-core.md) §6.2. **Mandatory**: preserve Confirm UI `body_size` / `sizes` verbatim (canvas changes never rescale manually edited anchors) and declare every recurring structural role before locking. Record equations and links in §IX per `plan-core.md` §3.
-
-### Resource Need and Reference Planning (non-blocking)
-
-Plan prepared resources during roster authoring per [`plan-core.md`](./plan-core.md) §5 (never carrier mix or native geometry):
-- **Images / illustration families / decorative lettering**: route through [`strategist-image.md`](./strategist-image.md); note optional §VIII `Image pattern` hints and multi-image relationships in §IX `Images`; keep exact lettering strings + separate native title where needed.
-- **Motion**: on any Slide with a visibly continuing unit from the previous page, name it and its previous-page partner in §IX `Motion suggestion` as a Morph candidate (even when Custom Animations is off); suggestions never trigger `customize-animations`.
-- **Charts / Tables**: validate §VII `Page | Family | Template | Usage` rows via `visualization_recall.py validate` (`plan-core.md` §5.2). In §IX list all independent chart/table keys in one `Native-ready` sibling bullet (`<key>=yes|no; ...`). Always use a separate line, never merge it onto `Visualization`.
-
-### h. Image Source Recommendation
-
-Follow [`plan-core.md`](./plan-core.md) §5.1 for sources and visual grounding. Use current `analysis/image_analysis.csv` when images exist. Apply [`strategist-image.md`](./strategist-image.md) §2 to every direction and include illustrated-icon, lettering, and any planned local `script` visual needs (e.g., `geo_map.py` basemaps) in `image_notes.value` (Confirm UI `image_usage` uses only `ai`, `web`, `provided`, `placeholder`, or `none`; authorize local `script` assets via `provided` + `image_notes.value`). Map confirmed `ai→ai`, `web→web`, `provided→user`, `placeholder→placeholder` into §VIII `Acquire Via`, adding `Acquire Via: script` rows only when authorized by confirmed `provided` and retained in `image_notes`. Confirmed `none` writes no §VIII rows.
-
-### Speaker Notes Requirements
-
-Use the effective Speaker Notes outcome from `generate-pptx.md` Step 4. When disabled, write only `Generation: disabled` in §X. When enabled, record filename policy, content/source handling, duration, style, and purpose. For final/literal narration, segment the script by scene while drafting §IX and record `preserve verbatim` in §X. Keep narration out of the slide body.
-
-## 6. Workflow & Deliverables
-
-### 6.1 Content Planning Strategy
-
-Follow locked mode + reading mode (`plan-core.md` §§2–3); record **Reading Mode** in §I (`consumption_mode` in lock) and write §IX at the confirmed `design_spec_depth`.
-
-### 6.2 Planning Artifact Content
-
-1. Author `design_spec.md` (schema marker through §X per `design_spec_reference.md`) from retained final confirmation and sources at the confirmed `design_spec_depth`. In free design, omit non-binding pixel widths, corner radii, or repeated column/box templates from §V and §IX while keeping §VIII resource `Dimensions` and any explicit user/template `(binding)` contract. Apply `plan-core.md` §4's whole-roster rhythm, cover impact, and closing impact checks in place.
-2. ⛔ **GATE 1 — active-decision fidelity**: audit `design_spec.md` field by field against retained confirmation (communication contract, `content_divergence`, canvas/reading mode/page count, mode/style/palette/rendering, exact typography stacks & sizes without dropping overrides, icons, permitted image sources + explicit `image_notes` obligations, `template_application`, AI path/generation mode/refine toggle, and three effective production outcomes + provenance). Repair every omission before refinement or lock.
-3. For `refine_spec: true`, use only the explicitly approved Design Spec from [`refine-spec`](../workflows/stages/refine-spec.md).
-4. Read `${SKILL_DIR}/templates/spec_lock_reference.md` and write `spec_lock.md` once from the approved Design Spec + context (schema, sections, and typography projection in `spec_lock_reference.md` §§2–4; structured routes add the four mapping sections per [`strategist-template.md`](./strategist-template.md)). Keep `forbidden` to the technical baseline plus verbatim user prohibitions tagged `(user)` only — never project `visual_style_behavior` into `forbidden`.
-5. ⛔ **GATE 2 — lock context fidelity** — Verify every lock anchor against the approved Design Spec. Keep local tints and garnish out of the lock. Executor never projects local choices upstream.
-
-## 7. Project Boundary & 8. Handoff
-
-Generate owns project init and supplies `<project_path>`; Strategist writes `design_spec.md`, `spec_lock.md`, and triggered resource inputs there. After validation, return to `generate-pptx.md` Step 4 checkpoint.
+1. Read `${SKILL_DIR}/templates/design_spec_reference.md` and write `design_spec.md` (`design-spec/v1`) once from retained final confirmation and sources — write ONLY the `§I`/`§II` baseline (plus `§VIII` when images exist/are planned; omit `§VIII` when `Image Usage: none`) and explicitly restricted sections (`restricted_fields`, `custom_requirements`, explicit `reference_doc` / template rules), omitting every unrestricted visual section (`§III`–`§VI`) and omitting `§IX` when `Outline Mode: unrestricted`. Place verbatim user prohibitions tagged `(user)` under `## Forbidden`.
+2. ⛔ **GATE 1 — active-decision fidelity**: verify every restricted choice is faithfully captured and zero fake locks were invented for unrestricted dimensions (`Required Coverage`, `AI Image Acquisition Path`, `Spec Refinement`, and three effective production outcomes + provenance). Repair any omission before refinement or compilation.
+3. For `refine_spec: true` (always `Outline Mode: planned`), run [`refine-spec`](../workflows/stages/refine-spec.md) and wait for explicit chat approval.
+4. ⛔ **GATE 2 — deterministic lock compilation & validation**: never hand-write `spec_lock.md`; run:
+   ```bash
+   python3 ${SKILL_DIR}/scripts/project_manager.py compile-lock <project_path>
+   python3 ${SKILL_DIR}/scripts/project_manager.py validate <project_path>
+   ```
+   Return to [`generate-pptx.md`](../workflows/generate-pptx.md) Step 4 checkpoint.

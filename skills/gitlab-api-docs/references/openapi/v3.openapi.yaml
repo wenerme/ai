@@ -101,7 +101,13 @@ tags:
   description: |-
     Use this API to register an external agent identity for a project, so that agent
     sessions can be attributed to a user and a machine. Registration returns the existing record if one
-    already exists, or is rejected if the identity has been revoked.
+    already exists, or is rejected if the identity has been revoked. You can also list the identities
+    you registered for a project, and revoke one so it can no longer register or start new sessions.
+    Revoking an identity also stops its open sessions.
+
+    An identity attributes sessions to a machine. It is not a security control: revoking it does not
+    revoke the access token, and an agent with the token can register again under a new machine
+    fingerprint. To cut off a compromised credential, revoke the token.
 
     External agents are published through the
     [AI Catalog](https://docs.gitlab.com/user/duo_agent_platform/ai_catalog/), and act with a
@@ -685,6 +691,15 @@ tags:
   x-displayName: Draft notes
   externalDocs:
     url: https://docs.gitlab.com/api/draft_notes/
+- name: Encryption key rotations
+  description: |-
+    Use this API to see how far GitLab is in re-encrypting data with a new encryption key.
+
+    This API is read-only. It reads the status GitLab keeps for each rotation, so it stays
+    available after the background operations that re-encrypt the data are removed.
+  x-displayName: Encryption key rotations
+  externalDocs:
+    url: https://docs.gitlab.com/api/admin/encryption_key_rotations/
 - name: Enterprise users
   description: |-
     Use this API to manage the [enterprise users](https://docs.gitlab.com/user/enterprise_user/) of a
@@ -3905,6 +3920,114 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdAiAgentIdentitiesRequest"
+      x-gitlab-lifecycle: experiment
+      x-gitlab-tier: premium
+    get:
+      operationId: getApiV4ProjectsIdAiAgentIdentities
+      summary: List external agent identities for a project.
+      description: Returns a paginated list of the agent identities the current user
+        registered for the project, most recently synced first.
+      tags:
+      - Projects
+      - Ai agent identities
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesAiExternalAgentsIdentity"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+      parameters:
+      - name: status
+        required: false
+        description: Filter by status. An active identity is unrevoked and synced
+          in the last 30 days.
+        schema:
+          type: string
+          enum:
+          - active
+          - inactive
+          - revoked
+          nullable: true
+        in: query
+      - name: page
+        required: false
+        description: Page number of results to retrieve.
+        schema:
+          type: integer
+          nullable: true
+          default: 1
+        in: query
+        example: 1
+      - name: per_page
+        required: false
+        description: Number of items to list per page.
+        schema:
+          type: integer
+          nullable: true
+          default: 20
+        in: query
+        example: 20
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the project.
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+        example: 1
+      x-gitlab-lifecycle: experiment
+      x-gitlab-tier: premium
+  "/api/v4/projects/{id}/ai_agent/identities/{identity_id}":
+    delete:
+      operationId: deleteApiV4ProjectsIdAiAgentIdentitiesIdentityId
+      summary: Revoke an external agent identity.
+      description: Revokes an agent identity the current user registered for the project,
+        and stops its open sessions. The identity can no longer register or start
+        new sessions. Revoking it does not revoke the access token, so an agent with
+        the token can register a new identity. Revoking an identity that is already
+        revoked only stops any sessions still open.
+      tags:
+      - Projects
+      - Ai agent identities
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '400':
+          description: Bad Request
+      parameters:
+      - name: identity_id
+        required: true
+        description: The agent identity ID.
+        schema:
+          type: integer
+        in: path
+      - name: id
+        required: true
+        description: ID or URL-encoded path of the project.
+        schema:
+          oneOf:
+          - type: string
+          - type: integer
+        in: path
+        example: 1
       x-gitlab-lifecycle: experiment
       x-gitlab-tier: premium
   "/api/v4/projects/{id}/ai_agent/audit_events":
@@ -42766,8 +42889,9 @@ paths:
         in: query
       - name: order_by
         required: false
-        description: Sort results by the specified field. Sorting by version uses
-          the semantic version number.
+        description: Sort results by the specified field. With `order_by=version`,
+          GitLab sorts tag names of any format using the `version:refname` order in
+          Git.
         schema:
           type: string
           enum:
@@ -46122,10 +46246,24 @@ paths:
     get:
       operationId: getApiV4ProjectsIdRepositoryArchive
       summary: Retrieve file archive from a repository
-      description: Retrieves the file archive of a specified repository. This endpoint
-        can be accessed without authentication if the repository is publicly accessible.
-        For GitLab.com users, this endpoint has a rate limit threshold of 5 requests
-        per minute.
+      description: |
+        Retrieves the file archive of a specified repository. This endpoint can be accessed without
+        authentication if the repository is publicly accessible. For GitLab.com users, this endpoint has a rate
+        limit threshold of 5 requests per minute.
+
+        The top-level directory in the archive and the archive filename (without the file extension) use the same name.
+        The name joins these parts with hyphens (`-`):
+
+        - The project path, without the group or namespace
+        - The value of `sha`, without a `refs/heads/` or `refs/tags/` prefix
+        - The full SHA of the commit
+        - The value of `path`, if you specify it
+
+        If you omit `sha`, GitLab uses the name of the default branch.
+
+        GitLab replaces each slash (`/`) in the branch, tag, or commit name and in `path` with a hyphen.
+        If you pass an empty string (`path=`), GitLab archives the whole repository and
+        the name ends with a hyphen.
       tags:
       - Repositories
       responses:
@@ -78813,8 +78951,7 @@ paths:
       operationId: postApiV4FeaturesName
       summary: Create or update a feature flag
       description: Creates or updates a feature flag value. If a feature with the
-        given name doesn't exist yet, the operation creates one. The value can be
-        a boolean or an integer to indicate percentage of time. A single call can
+        given name doesn't exist yet, the operation creates one. A single call can
         enable or disable a feature for a `feature_group`, a `user`, a `group`, a
         `namespace`, a `project`, an `organization`, a `repository`, and a `runner`.
         Enabling a feature that is still in development has security and stability
@@ -99562,6 +99699,28 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4AdminClustersAddRequest"
+  "/api/v4/admin/encryption_key_rotations":
+    get:
+      operationId: getApiV4AdminEncryptionKeyRotations
+      summary: Get the status of the encryption key rotations
+      description: This feature was introduced in GitLab 19.8.
+      tags:
+      - Encryption key rotations
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesCellsEncryptionKeyRotation"
+        '401':
+          description: 401 Unauthorized
+        '403':
+          description: 403 Forbidden
+        '404':
+          description: 404 Not found
   "/api/v4/admin/databases/{database_name}/dictionary/tables/{table_name}":
     get:
       operationId: getApiV4AdminDatabasesDatabaseNameDictionaryTablesTableName
@@ -128673,6 +128832,59 @@ components:
         max_pipelines_per_merge_train:
           type: integer
           example: 20
+    APIEntitiesCellsEncryptionKeyRotationTable:
+      type: object
+      properties:
+        table_name:
+          type: string
+          example: web_hooks
+        status:
+          type: string
+          enum:
+          - first_pass
+          - verification
+          - done
+          - exhausted
+          example: verification
+        pass:
+          type: integer
+          example: 1
+          nullable: true
+    APIEntitiesCellsEncryptionKeyRotation:
+      type: object
+      properties:
+        key_family:
+          type: string
+          example: db_key_base
+        status:
+          type: string
+          enum:
+          - no_rotation
+          - not_started
+          - in_progress
+          - completed
+          example: in_progress
+        rotation_id:
+          type: string
+          example: 3f9a1c0d2b7e4a65
+          nullable: true
+        first_seen_at:
+          type: string
+          format: date-time
+          example: '2026-12-01T10:00:00Z'
+          nullable: true
+        completed:
+          type: boolean
+          example: false
+        completed_at:
+          type: string
+          format: date-time
+          example: '2026-12-03T08:00:00Z'
+          nullable: true
+        tables:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesCellsEncryptionKeyRotationTable"
     APIEntitiesSystemBroadcastMessage:
       type: object
       properties:
@@ -140671,7 +140883,8 @@ components:
         duo_project_memory_enabled:
           type: boolean
           description: 'If `true`, allows project memory for this instance. Default:
-            `false`. GitLab Self-Managed, Premium and Ultimate only.'
+            `false`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate
+            only.'
           nullable: true
         duo_availability:
           type: string
@@ -145113,8 +145326,17 @@ components:
                   type: integer
                   description: ID of the status to assign to the work item. The namespace
                     determines whether this resolves to a custom status or a system-defined
-                    status, as the two are mutually exclusive per namespace.
+                    status, as the two are mutually exclusive per namespace. Cannot
+                    be used with `name`. A status in a closed category creates the
+                    work item as closed.
                   nullable: true
+                name:
+                  type: string
+                  description: Name of the status to assign to the work item. Resolved
+                    case-insensitively against the work item's status lifecycle. Cannot
+                    be used with `status_id`. A status in a closed category creates
+                    the work item as closed. Introduced in GitLab 19.8.
+                  minLength: 1
               nullable: true
             agent_plan:
               type: object
@@ -145375,8 +145597,17 @@ components:
                   type: integer
                   description: ID of the status to assign to the work item. The namespace
                     determines whether this resolves to a custom status or a system-defined
-                    status, as the two are mutually exclusive per namespace.
+                    status, as the two are mutually exclusive per namespace. Cannot
+                    be used with `name`. A status in a closed category creates the
+                    work item as closed.
                   nullable: true
+                name:
+                  type: string
+                  description: Name of the status to assign to the work item. Resolved
+                    case-insensitively against the work item's status lifecycle. Cannot
+                    be used with `status_id`. A status in a closed category creates
+                    the work item as closed. Introduced in GitLab 19.8.
+                  minLength: 1
               nullable: true
             agent_plan:
               type: object
@@ -145637,8 +145868,17 @@ components:
                   type: integer
                   description: ID of the status to assign to the work item. The namespace
                     determines whether this resolves to a custom status or a system-defined
-                    status, as the two are mutually exclusive per namespace.
+                    status, as the two are mutually exclusive per namespace. Cannot
+                    be used with `name`. A status in a closed category creates the
+                    work item as closed.
                   nullable: true
+                name:
+                  type: string
+                  description: Name of the status to assign to the work item. Resolved
+                    case-insensitively against the work item's status lifecycle. Cannot
+                    be used with `status_id`. A status in a closed category creates
+                    the work item as closed. Introduced in GitLab 19.8.
+                  minLength: 1
               nullable: true
             agent_plan:
               type: object
@@ -163755,9 +163995,9 @@ components:
             nullable: true
           - type: integer
             nullable: true
-          description: Value to set for the feature flag. Use `true` or `false` to
-            enable or disable it, or an integer for the percentage of time it should
-            be enabled.
+          description: Use `true` or `false` to enable or disable the flag, or an
+            integer for a percentage rollout. Use `opt_out` or `remove_opt_out` with
+            a specific actor to add or remove an opt-out.
         key:
           type: string
           enum:

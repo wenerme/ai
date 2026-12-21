@@ -1103,6 +1103,7 @@ To update the `default` plan of one of these limits, in the
 #### Count limits per plan
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7 [with feature flags](../feature_flags/_index.md) named `ci_project_variable_limits` and `ci_group_variable_limits`. Enabled by default.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/639853) for group variables in GitLab 19.8. Feature flag `ci_group_variable_limits` removed.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.

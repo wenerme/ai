@@ -100,6 +100,7 @@ Audit event types belong to the following product categories.
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
+| [`ai_agent_identity_revoked`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279314) | A user revokes an external AI agent identity | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/646034) | Project |
 | [`ai_governance_dap_dashboard_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276011) | The AI Governance setting for the GitLab Duo Agent Platform dashboard is changed on a group or project | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466) | Group, Project |
 | [`ai_governance_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262303) | The umbrella setting for AI Governance features is changed on a group or project | Yes | GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/632724) | Group, Project |
 | [`ai_governance_external_agents_dashboard_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276011) | The AI Governance setting for the external agents dashboard is changed on a group or project | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466) | Group, Project |
@@ -687,6 +688,9 @@ Audit event types belong to the following product categories.
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
 | [`auto_model_routing_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272874) | In a group, the Auto model routing setting for GitLab Duo Developer is changed | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641323) | Group |
+| [`model_selection_allowlist_disabled`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249434) | The model allowlist for an AI feature is disabled for an instance or top-level group | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/645859) | Instance, Group |
+| [`model_selection_allowlist_enabled`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249434) | The model allowlist for an AI feature is enabled for an instance or top-level group | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/645859) | Instance, Group |
+| [`model_selection_allowlist_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249434) | Models are added to or removed from the model allowlist for an AI feature for an instance or top-level group | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/645859) | Instance, Group |
 
 ### Not categorized
 
@@ -915,7 +919,7 @@ Audit event types belong to the following product categories.
 | [`security_scan_profile_delete`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249627) | A security scan profile is deleted | Yes | GitLab [19.3](https://gitlab.com/gitlab-org/gitlab/-/work_items/612120) | Group |
 | [`security_scan_profile_detached_from_project`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/219378) | A security scan profile is detached from a project | Yes | GitLab [18.9](https://gitlab.com/gitlab-org/gitlab/-/issues/582824) | Project |
 | [`security_scan_profile_replaced_on_project`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/259205) | A security scan profile is replaced by another profile of the same scan type on a project | Yes | GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/631608) | Project |
-| [`security_scan_profile_run`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271110) | A Business Logic security scan is started manually from the scan profile; scheduled and merge request scans do not emit this event | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/639925) | Project, Group |
+| [`security_scan_profile_run`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271110) | A Business Logic security scan is started manually from the scan profile. Scheduled and merge request scans do not emit this event | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/639925) | Project, Group |
 | [`security_scan_profile_update`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/248106) | A security scan profile is updated | Yes | GitLab [19.3](https://gitlab.com/gitlab-org/gitlab/-/work_items/606347) | Group |
 | [`vulnerability_severity_override`](https://gitlab.com/gitlab-org/gitlab/-/issues/515327) | When user overrides vulnerability severity | Yes | GitLab [17.10](https://gitlab.com/gitlab-org/gitlab/-/issues/515327) | Project |
 

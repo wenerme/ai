@@ -1245,8 +1245,8 @@ read about [Helm LDAP secrets](https://docs.gitlab.com/charts/installation/secre
 1. Get inside the container, and edit the encrypted secret:
 
    ```shell
-   sudo docker exec -t <container_name> bash
-   gitlab-rake gitlab:ldap:secret:edit EDITOR=vim
+   sudo docker exec -it <container_name> /bin/bash
+   gitlab-rake gitlab:ldap:secret:edit EDITOR=editor
    ```
 
 1. Enter the unencrypted contents of the LDAP secret:

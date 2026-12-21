@@ -63,10 +63,10 @@ GitLab uses [import repository by URL](third_party_systems/repo_by_url.md) to cr
 
 To view project import history:
 
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
-1. Select **Import project**.
-1. In the upper-right corner, select the **History** link.
-1. If there are any errors for a particular import, select **Details** to see them.
+1. In the upper-right corner, select  () and .
+1. Select .
+1. In the upper-right corner, select the  link.
+1. If there are any errors for a particular import, select  to see them.
 
 ## Importing projects with LFS objects
 

@@ -20,10 +20,12 @@ image: https://developers.cloudflare.com/analytics/sql-api/query-api/og.png?v=db
 Send a `GET` or `POST` request to:
 
 ```txt
-https://api.cloudflare.com/client/v4/analytics/sql
+https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql
 ```
 
 Include an `Authorization: Bearer <API_TOKEN>` header with every request.
+
+The account in the URL path scopes the query. The legacy `/analytics/sql` endpoint is deprecated; when you use it, supply the account or zone scope in the SQL statement or request body instead.
 
 Cloudflare recommends `POST` with a JSON body. `POST` also accepts raw SQL, and `GET` accepts SQL in the `query` query parameter.
 
@@ -33,8 +35,8 @@ The recommended request format is a JSON object:
 
 ```json
 {
-	"query": "SELECT timestamp, clientRequestHttpHost FROM events.httpRequests WHERE accountTag = $1 AND timestamp >= $2 LIMIT 100",
-	"params": ["<ACCOUNT_TAG>", "2026-09-15T00:00:00Z"]
+	"query": "SELECT timestamp, clientRequestHttpHost FROM events.httpRequests WHERE timestamp >= $1 LIMIT 100",
+	"params": ["2026-09-15T00:00:00Z"]
 }
 ```
 
@@ -44,7 +46,7 @@ The request object supports the following fields:
 | --- | --- | --- | --- |
 | `query` | string | Yes | One SQL `SELECT` statement. |
 | `params` | array or object | No | Values for positional or named placeholders in `query`. |
-| `scope` | object | No | An account or zone scope supplied separately from SQL. |
+| `scope` | object | No | An optional zone scope, or deprecated account scope that must match the path account. Zones must belong to the path account. |
 | `time_range` | object | No | A time range supplied separately from the SQL statement. |
 
 ## Parameters
@@ -55,8 +57,8 @@ Use `$1`, `$2`, and subsequent placeholders with an array:
 
 ```json
 {
-	"query": "SELECT timestamp FROM events.httpRequests WHERE accountTag = $1 AND timestamp >= $2 LIMIT 10",
-	"params": ["<ACCOUNT_TAG>", "2026-09-15T00:00:00Z"]
+	"query": "SELECT timestamp FROM events.httpRequests WHERE timestamp >= $1 LIMIT 10",
+	"params": ["2026-09-15T00:00:00Z"]
 }
 ```
 
@@ -64,9 +66,8 @@ Use `$name` placeholders with an object:
 
 ```json
 {
-	"query": "SELECT timestamp FROM events.httpRequests WHERE accountTag = $account AND timestamp >= $start LIMIT 10",
+	"query": "SELECT timestamp FROM events.httpRequests WHERE timestamp >= $start LIMIT 10",
 	"params": {
-		"account": "<ACCOUNT_TAG>",
 		"start": "2026-09-15T00:00:00Z"
 	}
 }
@@ -78,21 +79,7 @@ For `GET` and raw SQL `POST` requests, bind placeholders with URL query paramete
 
 ## Request-level scope
 
-You can supply the account or zone scope outside the SQL statement. This allows applications to reuse SQL without embedding a tenancy predicate.
-
-Use `accountTag` for account scope:
-
-```json
-{
-	"query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start GROUP BY edgeResponseStatus",
-	"params": {
-		"start": "<START_TIME>"
-	},
-	"scope": {
-		"accountTag": "<ACCOUNT_TAG>"
-	}
-}
-```
+You can supply a scope outside the SQL statement. On the account-scoped endpoint this is usually unnecessary: the account comes from the URL path, so supply `scope` only to restrict the query to a zone owned by that account.
 
 Use `zoneTag` for zone scope:
 
@@ -108,9 +95,11 @@ Use `zoneTag` for zone scope:
 }
 ```
 
-A query that contains `zoneTag`, including request-level zone scope, requires either **Zone Analytics Read** permission for every named zone or **Account Analytics Read** permission for their owning account.
+A query that contains `zoneTag`, including request-level zone scope, requires either **Zone Analytics Read** permission for every named zone or **Account Analytics Read** permission for their owning account, and every zone must belong to the account in the URL path.
 
-The `scope` object must contain exactly one of `accountTag` or `zoneTag`. Do not combine request-level scope with an `accountTag`, `zoneTag`, or resource tenancy predicate in SQL. The API returns HTTP `422` if the request specifies tenancy in both places.
+The `scope.accountTag` field is deprecated. Omit it on account-scoped requests. During migration, it remains accepted but must match the account in the URL path.
+
+When you supply `scope`, it must contain exactly one of `accountTag` or `zoneTag`. Do not combine request-level scope with an `accountTag`, `zoneTag`, or resource tenancy predicate in SQL. The API returns HTTP `422` if the request specifies tenancy in both places or the scope disagrees with the path account.
 
 Account and zone tags must be 32-character lowercase hexadecimal strings.
 
@@ -122,10 +111,7 @@ You can supply a time range outside the SQL statement. This is useful when an ap
 
 ```json
 {
-	"query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = $account GROUP BY edgeResponseStatus",
-	"params": {
-		"account": "<ACCOUNT_TAG>"
-	},
+	"query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests GROUP BY edgeResponseStatus",
 	"time_range": {
 		"start": "2026-09-15T00:00:00Z",
 		"end": "2026-09-15T01:00:00Z"
@@ -142,18 +128,17 @@ Do not combine `time_range` with a time predicate in SQL. The API rejects a requ
 The API also accepts SQL text as the request body:
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/analytics/sql" \
+curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql" \
   --header "Authorization: Bearer <API_TOKEN>" \
-  --data "SELECT COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = '<ACCOUNT_TAG>' AND timestamp >= NOW() - INTERVAL '1' HOUR"
+  --data "SELECT COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= NOW() - INTERVAL '1' HOUR"
 ```
 
 Raw SQL requests can use URL parameter bindings:
 
 ```bash
-curl --get "https://api.cloudflare.com/client/v4/analytics/sql" \
+curl --get "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql" \
   --header "Authorization: Bearer <API_TOKEN>" \
-  --data-urlencode 'query=SELECT COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = $account AND timestamp >= $start' \
-  --data-urlencode "param_account=<ACCOUNT_TAG>" \
+  --data-urlencode 'query=SELECT COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start' \
   --data-urlencode "param_start=<START_TIME>"
 ```
 
@@ -201,8 +186,7 @@ For Log Explorer datasets, `FORMAT JSON` returns the same `data` and `rows` shap
 ```sql
 SELECT timestamp, edgeResponseStatus
 FROM events.httpRequests
-WHERE accountTag = '<ACCOUNT_TAG>'
-  AND timestamp >= NOW() - INTERVAL '1' HOUR
+WHERE timestamp >= NOW() - INTERVAL '1' HOUR
 LIMIT 10
 FORMAT JSONEachRow
 ```
@@ -216,5 +200,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/sql-api/query-api/#page","headline":"Query the API","description":"Send SQL statements, parameters, and time ranges to the SQL API.","url":"https://developers.cloudflare.com/analytics/sql-api/query-api/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/sql-api/query-api/og.png?v=dbb6827d9de5f3f6","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/sql-api/query-api/#page","headline":"Query the API","description":"Send SQL statements, parameters, and time ranges to the SQL API.","url":"https://developers.cloudflare.com/analytics/sql-api/query-api/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/sql-api/query-api/og.png?v=dbb6827d9de5f3f6","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

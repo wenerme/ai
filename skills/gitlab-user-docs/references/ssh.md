@@ -88,8 +88,9 @@ If you do not have an existing SSH key pair, generate a new one:
 
 1. Open a terminal.
 1. Run `ssh-keygen -t` with the key type and an optional comment to help identify the key later.
-   A common option is to use your email address as the comment.
+   Use a comment that describes the device or purpose of the key, like `work-laptop`.
    The comment is included in the `.pub` file.
+   Do not use personal information, like your email address, because other people might see it.
 
    For example, for ED25519:
 
@@ -193,6 +194,7 @@ To add an SSH key to your GitLab account:
    and might end with a comment.
 1. In the **Title** box, type a description, like `Work Laptop` or
    `Home Workstation`.
+   Other users can see the title, so do not include personal information like your email address.
 1. Optional. Select the **Usage type** of the key. It can be used either for `Authentication` or `Signing` or both. `Authentication & Signing` is the default value.
 1. Optional. Update **Expiration date** to modify the default expiration date. For more information, see
    [SSH key expiration](#ssh-key-expiration).

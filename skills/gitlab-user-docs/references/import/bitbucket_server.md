@@ -6,7 +6,7 @@ Migrate from Bitbucket Server to GitLab.
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/153041) to map users only by email address in GitLab 17.1.
-- An **Imported** badge on some imported items [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461211) in GitLab 17.2.
+- An  badge on some imported items [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461211) in GitLab 17.2.
 - [Changed on GitLab.com](https://gitlab.com/groups/gitlab-org/-/work_items/14667) to [post-migration user contribution and membership mapping](mapping/post_migration_mapping.md) in GitLab 17.8.
 - Post-migration user and contribution membership mapping [enabled on GitLab.com and GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/176675) in GitLab 17.8.
 
@@ -55,7 +55,7 @@ GitLab Self-Managed. The importer also supports an [alternative method](#alterna
 When Bitbucket Server items are imported:
 
 - Repository public access is retained. If a repository is private in Bitbucket, it's created as private in GitLab.
-- Imported merge requests and comments have an **Imported** badge in GitLab.
+- Imported merge requests and comments have an  badge in GitLab.
 
 When closed or merged pull requests are imported, commit SHAs that do not exist in the repository are fetched from
 Bitbucket Server to make sure pull requests have commits tied to them:
@@ -88,15 +88,16 @@ However, to help estimate the duration of your import, a project comprised of th
 To import your Bitbucket Server repositories:
 
 1. Sign in to GitLab.
-1. In the upper-right corner, select **Create new** () and **New project/repository**.
-1. Select **Import project**.
+1. In the upper-right corner, select  () and .
+1. Select .
 1. Select **Bitbucket Server**.
 1. Sign in to Bitbucket and grant GitLab access to your Bitbucket account.
 1. Select the projects to import, or import all projects. You can filter projects by name and select
    the namespace for which to import each project.
 1. To import a project:
-   - For the first time, select **Import**.
-   - Subsequent times, select **Re-import**. Specify a new name and select **Re-import** again. Re-importing creates a
+   - For the first time, select .
+   - Subsequent times, select  () > .
+     Specify a new name and select  again. Re-importing creates a
      new copy of the source project.
 
 ## Alternative method of mapping

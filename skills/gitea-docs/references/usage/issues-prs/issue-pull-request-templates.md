@@ -6,89 +6,46 @@ aliases:
 
 # Issue and Pull Request Templates
 
-Some projects have a standard list of questions that users need to answer
-when creating an issue or pull request. Gitea supports adding templates to the
-**default branch of the repository** so that they can autopopulate the form when users are
-creating issues and pull requests. This will cut down on the initial back and forth
-of getting some clarifying details.
-It is currently not possible to provide generic issue/pull-request templates globally.
+Add templates to the repository's **default branch** to prefill issues and pull requests.
 
-Additionally, the New Issue page URL can be suffixed with `?title=Issue+Title&body=Issue+Text` and the form will be populated with those strings. Those strings will be used instead of the template if there is one. See [Pre-filling Issues and Pull Requests](prefill-issues-pull-requests.md) for all parameters.
+Append `?title=Issue+Title&body=Issue+Text` to the new issue URL to override the title and body. See [all query parameters](prefill-issues-pull-requests.md).
 
 ## File names
 
-Possible file names for issue templates:
+| Issue template | Pull request template |
+| --- | --- |
+| `ISSUE_TEMPLATE.md` | `PULL_REQUEST_TEMPLATE.md` |
+| `ISSUE_TEMPLATE.yaml` | `PULL_REQUEST_TEMPLATE.yaml` |
+| `ISSUE_TEMPLATE.yml` | `PULL_REQUEST_TEMPLATE.yml` |
+| `issue_template.md` | `pull_request_template.md` |
+| `issue_template.yaml` | `pull_request_template.yaml` |
+| `issue_template.yml` | `pull_request_template.yml` |
+| `.gitea/ISSUE_TEMPLATE.md` | `.gitea/PULL_REQUEST_TEMPLATE.md` |
+| `.gitea/ISSUE_TEMPLATE.yaml` | `.gitea/PULL_REQUEST_TEMPLATE.yaml` |
+| `.gitea/ISSUE_TEMPLATE.yml` | `.gitea/PULL_REQUEST_TEMPLATE.yml` |
+| `.gitea/issue_template.md` | `.gitea/pull_request_template.md` |
+| `.gitea/issue_template.yaml` | `.gitea/pull_request_template.yaml` |
+| `.gitea/issue_template.yml` | `.gitea/pull_request_template.yml` |
+| `.github/ISSUE_TEMPLATE.md` | `.github/PULL_REQUEST_TEMPLATE.md` |
+| `.github/ISSUE_TEMPLATE.yaml` | `.github/PULL_REQUEST_TEMPLATE.yaml` |
+| `.github/ISSUE_TEMPLATE.yml` | `.github/PULL_REQUEST_TEMPLATE.yml` |
+| `.github/issue_template.md` | `.github/pull_request_template.md` |
+| `.github/issue_template.yaml` | `.github/pull_request_template.yaml` |
+| `.github/issue_template.yml` | `.github/pull_request_template.yml` |
 
-- `ISSUE_TEMPLATE.md`
-- `ISSUE_TEMPLATE.yaml`
-- `ISSUE_TEMPLATE.yml`
-- `issue_template.md`
-- `issue_template.yaml`
-- `issue_template.yml`
-- `.gitea/ISSUE_TEMPLATE.md`
-- `.gitea/ISSUE_TEMPLATE.yaml`
-- `.gitea/ISSUE_TEMPLATE.yml`
-- `.gitea/issue_template.md`
-- `.gitea/issue_template.yaml`
-- `.gitea/issue_template.yml`
-- `.github/ISSUE_TEMPLATE.md`
-- `.github/ISSUE_TEMPLATE.yaml`
-- `.github/ISSUE_TEMPLATE.yml`
-- `.github/issue_template.md`
-- `.github/issue_template.yaml`
-- `.github/issue_template.yml`
+## Multiple issue templates
 
-Possible file names for issue config:
+Put `.md`, `.yaml` or `.yml` files in one of these directories.
 
-- `.gitea/ISSUE_TEMPLATE/config.yaml`
-- `.gitea/ISSUE_TEMPLATE/config.yml`
-- `.gitea/issue_template/config.yaml`
-- `.gitea/issue_template/config.yml`
-- `.github/ISSUE_TEMPLATE/config.yaml`
-- `.github/ISSUE_TEMPLATE/config.yml`
-- `.github/issue_template/config.yaml`
-- `.github/issue_template/config.yml`
+- `ISSUE_TEMPLATE` or `issue_template`
+- `.gitea/ISSUE_TEMPLATE` or `.gitea/issue_template`
+- `.github/ISSUE_TEMPLATE` or `.github/issue_template`
+- `.gitlab/ISSUE_TEMPLATE` or `.gitlab/issue_template`
 
-Possible file names for PR templates:
+## Markdown templates
 
-- `PULL_REQUEST_TEMPLATE.md`
-- `PULL_REQUEST_TEMPLATE.yaml`
-- `PULL_REQUEST_TEMPLATE.yml`
-- `pull_request_template.md`
-- `pull_request_template.yaml`
-- `pull_request_template.yml`
-- `.gitea/PULL_REQUEST_TEMPLATE.md`
-- `.gitea/PULL_REQUEST_TEMPLATE.yaml`
-- `.gitea/PULL_REQUEST_TEMPLATE.yml`
-- `.gitea/pull_request_template.md`
-- `.gitea/pull_request_template.yaml`
-- `.gitea/pull_request_template.yml`
-- `.github/PULL_REQUEST_TEMPLATE.md`
-- `.github/PULL_REQUEST_TEMPLATE.yaml`
-- `.github/PULL_REQUEST_TEMPLATE.yml`
-- `.github/pull_request_template.md`
-- `.github/pull_request_template.yaml`
-- `.github/pull_request_template.yml`
-
-## Directory names
-
-Alternatively, users can create multiple issue templates inside a special directory and allow users to choose one that more specifically
-addresses their problem.
-
-Possible directory names for issue templates:
-
-- `ISSUE_TEMPLATE`
-- `issue_template`
-- `.gitea/ISSUE_TEMPLATE`
-- `.gitea/issue_template`
-- `.github/ISSUE_TEMPLATE`
-- `.github/issue_template`
-- `.gitlab/ISSUE_TEMPLATE`
-- `.gitlab/issue_template`
-
-Inside the directory can be multiple markdown (`.md`) or yaml (`.yaml`/`.yml`) issue templates of the form.
-
-## Syntax for markdown template
+Use `name` and `about` for the template chooser.
+Set `title`, `ref` (branch), `assignees` and `labels` in the frontmatter. Write the description below it.
 
 ```md
 ---
@@ -98,8 +55,6 @@ about: "This template is for testing!"
 title: "[TEST] "
 ref: "main"
 assignees: ["user1"]
-projects:
-  - Example Project
 labels:
 
 - bug
@@ -110,17 +65,12 @@ labels:
 This is the template!
 ```
 
-In the above example, when a user is presented with the list of issues they can submit, this would show as `Template Name` with the description
-`This template is for testing!`. When submitting an issue with the above example, the issue title would be pre-populated with
-`[TEST] ` while the issue body would be pre-populated with `This is the template!`.
-The issue would be assigned to `user1`.
-The issue would be assigned to the project `Example Project`.
-The issue would also be assigned two labels,
-`bug` and `help needed`, and the issue will have a reference to `main`.
+## YAML templates
 
-## Syntax for yaml template
+Provide `name`, `about` (or `description`) and a nonempty `body` list.
+Use `title`, `ref`, `assignees` and `labels` as in Markdown templates.
 
-This example YAML configuration file defines an issue form using several inputs to report a bug.
+Each optional `id` must be unique and contain only letters, digits, `-` and `_`.
 
 ```yaml
 name: Bug Report
@@ -196,114 +146,91 @@ body:
           visible: [content]
 ```
 
+Use `visible` to show fields in the form (`form`), the submitted text (`content`) or both.
+Markdown defaults to `[form]` and other fields to `[form, content]`.
+
 ### Markdown
 
-You can use a `markdown` element to display Markdown in your form that provides extra context to the user, but is not submitted by default.
-
-Attributes:
-
-| Key   | Description                                                  | Required | Type   | Default | Valid values |
-|-------|--------------------------------------------------------------|----------|--------|---------|--------------|
-| value | The text that is rendered. Markdown formatting is supported. | Required | String | -       | -            |
-
-visible: Default is **[form]**
+| Attribute | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `value` | Markdown text | Yes | String | - |
 
 ### Textarea
 
-You can use a `textarea` element to add a multi-line text field to your form. Contributors can also attach files in `textarea` fields.
+Use `textarea` for multiline text and attachments.
 
-Attributes:
+| Attribute | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `label` | Field heading | Yes | String | - |
+| `hide_label` | Hide the heading | No | Boolean | `false` |
+| `description` | Help text | No | String | Empty string |
+| `placeholder` | Empty field hint | No | String | Empty string |
+| `value` | Prefilled text | No | String | - |
+| `render` | Code block language. Disables attachments and Markdown editing | No | String | - |
 
-| Key         | Description                                                                                                                                                                   | Required | Type    | Default      | Valid values              |
-|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|---------|--------------|---------------------------|
-| label       | A brief description of the expected user input, which is also displayed in the form.                                                                                          | Required | String  | -            | -                         |
-| hide_label  | If true, the label normally used as a headline is not visible.                                                                                                                | Optional | Boolean | false        | -                         |
-| description | A description of the text area to provide context or guidance, which is displayed in the form.                                                                                | Optional | String  | Empty String | -                         |
-| placeholder | A semi-opaque placeholder that renders in the text area when empty.                                                                                                           | Optional | String  | Empty String | -                         |
-| value       | Text that is pre-filled in the text area.                                                                                                                                     | Optional | String  | -            | -                         |
-| render      | If a value is provided, submitted text will be formatted into a codeblock. When this key is provided, the text area will not expand for file attachments or Markdown editing. | Optional | String  | -            | Languages known to Gitea. |
-
-Validations:
-
-| Key      | Description                                          | Required | Type    | Default | Valid values |
-|----------|------------------------------------------------------|----------|---------|---------|--------------|
-| required | Prevents form submission until element is completed. | Optional | Boolean | false   | -            |
-
-visible: Default is **[form, content]**
+| Validation | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `required` | Require text | No | Boolean | `false` |
 
 ### Input
 
-You can use an `input` element to add a single-line text field to your form.
+Use `input` for single-line text.
 
-Attributes:
+| Attribute | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `label` | Field heading | Yes | String | - |
+| `hide_label` | Hide the heading | No | Boolean | `false` |
+| `description` | Help text | No | String | Empty string |
+| `placeholder` | Empty field hint | No | String | Empty string |
+| `value` | Prefilled text | No | String | - |
 
-| Key         | Description                                                                                | Required | Type    | Default      | Valid values |
-|-------------|--------------------------------------------------------------------------------------------|----------|---------|--------------|--------------|
-| label       | A brief description of the expected user input, which is also displayed in the form.       | Required | String  | -            | -            |
-| hide_label  | If true, the label normally used as a headline is not visible.                             | Optional | Boolean | false        | -            |
-| description | A description of the field to provide context or guidance, which is displayed in the form. | Optional | String  | Empty String | -            |
-| placeholder | A semi-transparent placeholder that renders in the field when empty.                       | Optional | String  | Empty String | -            |
-| value       | Text that is pre-filled in the field.                                                      | Optional | String  | -            | -            |
-
-Validations:
-
-| Key       | Description                                                                                      | Required | Type    | Default | Valid values                                                             |
-|-----------|--------------------------------------------------------------------------------------------------|----------|---------|---------|--------------------------------------------------------------------------|
-| required  | Prevents form submission until element is completed.                                             | Optional | Boolean | false   | -                                                                        |
-| is_number | Prevents form submission until element is filled with a number.                                  | Optional | Boolean | false   | -                                                                        |
-| regex     | Prevents form submission until element is filled with a value that match the regular expression. | Optional | String  | -       | a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) |
-
-visible: Default is **[form, content]**
+| Validation | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `required` | Require a value | No | Boolean | `false` |
+| `is_number` | Accept only numbers | No | Boolean | `false` |
+| `regex` | Match a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) | No | String | - |
 
 ### Dropdown
 
-You can use a `dropdown` element to add a dropdown menu in your form.
+| Attribute | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `label` | Field heading | Yes | String | - |
+| `hide_label` | Hide the heading | No | Boolean | `false` |
+| `description` | Help text | No | String | Empty string |
+| `multiple` | Allow multiple selections | No | Boolean | `false` |
+| `list` | Show selections as a list | No | Boolean | `false` |
+| `options` | Nonempty list of choices. Quote numbers such as `"1.0"` | Yes | String array | - |
+| `default` | Zero-based index of the default choice | No | Integer | - |
 
-Attributes:
-
-| Key         | Description                                                                                         | Required | Type         | Default      | Valid values |
-|-------------|-----------------------------------------------------------------------------------------------------|----------|--------------|--------------|--------------|
-| label       | A brief description of the expected user input, which is displayed in the form.                     | Required | String       | -            | -            |
-| hide_label  | If true, the label normally used as a headline is not visible.                                      | Optional | Boolean | false        | -            |
-| description | A description of the dropdown to provide extra context or guidance, which is displayed in the form. | Optional | String       | Empty String | -            |
-| multiple    | Determines if the user can select more than one option.                                             | Optional | Boolean      | false        | -            |
-| list        | If true, display as a list. If false, print items on one line with commas.                          | Optional | Boolean      | false        | -            |
-| options     | An array of options the user can choose from. Cannot be empty and all choices must be distinct.     | Required | String array | -            | -            |
-
-Validations:
-
-| Key      | Description                                          | Required | Type    | Default | Valid values |
-|----------|------------------------------------------------------|----------|---------|---------|--------------|
-| required | Prevents form submission until element is completed. | Optional | Boolean | false   | -            |
-
-visible: Default is **[form, content]**
+| Validation | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `required` | Mark as required and hide the clear button without enforcing a selection | No | Boolean | `false` |
 
 ### Checkboxes
 
-You can use the `checkboxes` element to add a set of checkboxes to your form.
+| Attribute | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `label` | Group heading | Yes | String | - |
+| `hide_label` | Hide the heading | No | Boolean | `false` |
+| `description` | Markdown help text | No | String | Empty string |
+| `options` | List of checkboxes | Yes | Array | - |
 
-Attributes:
+Set these keys on each entry in `options`.
 
-| Key         | Description                                                                                           | Required | Type    | Default      | Valid values |
-|-------------|-------------------------------------------------------------------------------------------------------|----------|---------|--------------|--------------|
-| label       | A brief description of the expected user input, which is displayed in the form.                       | Required | String  | -            | -            |
-| hide_label  | If true, the label normally used as a headline is not visible.                                        | Optional | Boolean | false        | -            |
-| description | A description of the set of checkboxes, which is displayed in the form. Supports Markdown formatting. | Optional | String  | Empty String | -            |
-| options     | An array of checkboxes that the user can select. For syntax, see below.                               | Required | Array   | -            | -            |
+| Key | Description | Required | Type | Default |
+| --- | --- | --- | --- | --- |
+| `label` | Checkbox text with Markdown bold, italics or links | Yes | String | - |
+| `required` | Require users to check the box | No | Boolean | `false` |
+| `visible` | Show in `form`, `content` or both | No | String array | `[form, content]` |
 
-For each value in the options array, you can set the following keys.
+## Issue configuration
 
-| Key          | Description                                                                                                                              | Required | Type         | Default | Options |
-|--------------|------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------|---------|---------|
-| label        | The identifier for the option, which is displayed in the form. Markdown is supported for bold or italic text formatting, and hyperlinks. | Required | String       | -       | -       |
-| required     | Prevents form submission until element is completed.                                                                                     | Optional | Boolean      | false   | -       |
-| visible      | Whether a specific checkbox appears in the form only, in the created issue only, or both. Valid options are "form" and "content".        | Optional | String array | false   | -       |
-
-visible: Default is **[form, content]**
-
-## Syntax for issue config
-
-This is a example for a issue config file
+| `config.yaml` | `config.yml` |
+| --- | --- |
+| `.gitea/ISSUE_TEMPLATE/config.yaml` | `.gitea/ISSUE_TEMPLATE/config.yml` |
+| `.gitea/issue_template/config.yaml` | `.gitea/issue_template/config.yml` |
+| `.github/ISSUE_TEMPLATE/config.yaml` | `.github/ISSUE_TEMPLATE/config.yml` |
+| `.github/issue_template/config.yaml` | `.github/issue_template/config.yml` |
 
 ```yaml
 blank_issues_enabled: true
@@ -313,17 +240,15 @@ contact_links:
     about: Visit the Gitea Website
 ```
 
-### Possible Options
+| Key | Description | Type | Default |
+| --- | --- | --- | --- |
+| `blank_issues_enabled` | Set to `false` to require a template | Boolean | `true` |
+| `contact_links` | Links in the template chooser | Contact link array | `[]` |
 
-| Key                  | Description                                           | Type               | Default     |
-|----------------------|-------------------------------------------------------|--------------------|-------------|
-| blank_issues_enabled | If set to false, the User is forced to use a Template | Boolean            | true        |
-| contact_links        | Custom Links to show in the Choose Box                | Contact Link Array | Empty Array |
+### Contact links
 
-### Contact Link
-
-| Key   | Description                      | Type   | Required |
-|-------|----------------------------------|--------|----------|
-| name  | the name of your link            | String | true     |
-| url   | The URL of your Link             | String | true     |
-| about | A short description of your Link | String | true     |
+| Key | Description | Type | Required |
+| --- | --- | --- | --- |
+| `name` | Link text | String | Yes |
+| `url` | Link URL | String | Yes |
+| `about` | Short description | String | Yes |

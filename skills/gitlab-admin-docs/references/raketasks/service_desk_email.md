@@ -88,7 +88,7 @@ read about [Helm IMAP secrets](https://docs.gitlab.com/charts/installation/secre
 ### Docker
 
 ```shell
-sudo docker exec -t <container name> /bin/bash
+sudo docker exec -it <container name> /bin/bash
 echo -e "password: 'examplepassword'" | gitlab-rake gitlab:service_desk_email:secret:write
 ```
 

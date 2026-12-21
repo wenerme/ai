@@ -1,4 +1,4 @@
-# Duo workflows
+# GitLab Duo workflows
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed
@@ -27,8 +27,8 @@
 > For more information, see the history.
 
 This data source provides aggregated metrics about GitLab Duo Agent Platform flows
-(also called Duo workflows) run across your project or group, including how many
-credits they used.
+in your project or group.
+These metrics include how many credits the flows used.
 
 ## Allowed modes
 

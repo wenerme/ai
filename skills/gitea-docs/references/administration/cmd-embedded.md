@@ -6,96 +6,58 @@ aliases:
 
 # Embedded data extraction tool
 
-Gitea's executable contains all the resources required to run: templates, images, style-sheets
-and translations. Any of them can be overridden by placing a replacement in a matching path
-inside the `custom` directory (see [Customizing Gitea](../administration/customizing-gitea.md)).
-
-To obtain a copy of the embedded resources ready for editing, the `embedded` command from the CLI
-can be used from the OS shell interface.
-
-> **note**: The embedded data extraction tool is included in Gitea versions 1.12 and above.
+To [customize Gitea](customizing-gitea.md), copy embedded files to matching paths under `custom`.
 
 ## Listing resources
-
-To list resources embedded in Gitea's executable, use the following syntax:
 
 ```sh
 gitea embedded list [--include-vendored] [patterns...]
 ```
 
-The `--include-vendored` flag makes the command include vendored files, which are
-normally excluded; that is, files from external libraries that are required for Gitea
-(e.g. [octicons](https://octicons.github.com/), etc).
+Quote [glob patterns](https://github.com/gobwas/glob). Omit them to list all files.
 
-A list of file search patterns can be provided. Gitea uses [gobwas/glob](https://github.com/gobwas/glob)
-for its glob syntax. Here are some examples:
+| Pattern | Matches |
+| --- | --- |
+| `**.tmpl` | All templates |
+| `templates/mail/**.tmpl` | Mail templates |
+| `public/assets/img/**` | Files under `public/assets/img` |
 
-- List all template files, in any virtual directory: `**.tmpl`
-- List all mail template files: `templates/mail/**.tmpl`
-- List all files inside `public/assets/img`: `public/assets/img/**`
-
-Don't forget to use quotes for the patterns, as spaces, `*` and other characters might have
-a special meaning for your command shell.
-
-If no pattern is provided, all files are listed.
-
-### Example: Listing all embedded files
-
-Listing all embedded files with `openid` in their path:
+Add `--include-vendored` for files under `public/vendor`.
 
 ```sh
 $ gitea embedded list '**openid**'
-public/assets/img/auth/openid_connect.svg
+public/assets/img/svg/gitea-openid.svg
+```
+
+## Viewing a resource
+
+Match exactly one file to print it to stdout.
+
+```sh
+gitea embedded view [--include-vendored] {pattern}
 ```
 
 ## Extracting resources
 
-To extract resources embedded in Gitea's executable, use the following syntax:
+Use at least one pattern and an existing destination directory.
 
 ```sh
-gitea [--config {file}] embedded extract [--destination {dir}|--custom] [--overwrite|--rename] [--include-vendored] {patterns...}
+gitea [--config {file}] [--custom-path {dir}] embedded extract [--destination {dir}|--custom] [--overwrite|--rename] [--include-vendored] {patterns...}
 ```
 
-The `--config` option tells Gitea the location of the `app.ini` configuration file if
-it's not in its default location. This option is only used with the `--custom` flag.
+| Option | Effect |
+| --- | --- |
+| `--destination {dir}` | Output directory (defaults to the current directory) |
+| `--custom` | Use `--custom-path`, `GITEA_CUSTOM` or `custom` under the work path, in that order |
+| `--config {file}` | Use this `app.ini` for `WORK_PATH` when resolving `--custom` |
+| `--overwrite` | Replace existing files |
+| `--rename` | Rename existing files to `filename.bak`, replacing previous backups |
 
-The `--destination` option tells Gitea the directory where the files must be extracted to.
-The default is the current directory.
+**Extract only files you customize. Upgrades leave overrides in place.**
 
-The `--custom` flag tells Gitea to extract the files directly into the `custom` directory.
-For this to work, the command needs to know the location of the `app.ini` configuration
-file (`--config`) and, depending of the configuration, be ran from the directory where
-Gitea normally starts. See [Customizing Gitea](../administration/customizing-gitea.md) for details.
-
-The `--overwrite` flag allows any existing files in the destination directory to be overwritten.
-
-The `--rename` flag tells Gitea to rename any existing files in the destination directory
-as `filename.bak`. Previous `.bak` files are overwritten.
-
-At least one file search pattern must be provided; see `list` subcomand above for pattern
-syntax and examples.
-
-### Important notice
-
-Make sure to **only extract those files that require customization**. Files that
-are present in the `custom` directory are not upgraded by Gitea's upgrade process.
-When Gitea is upgraded to a new version (by replacing the executable), many of the
-embedded files will suffer changes. Gitea will honor and use any files found
-in the `custom` directory, even if they are old and incompatible.
-
-### Example: Extracting mail templates
-
-Extracting mail templates to a temporary directory:
+### Extracting mail templates
 
 ```sh
-$ mkdir tempdir
-$ gitea embedded extract --destination tempdir 'templates/mail/**.tmpl'
-Extracting to tempdir:
-tempdir/templates/mail/auth/activate.tmpl
-tempdir/templates/mail/auth/activate_email.tmpl
-tempdir/templates/mail/auth/register_notify.tmpl
-tempdir/templates/mail/auth/reset_passwd.tmpl
-tempdir/templates/mail/issue/assigned.tmpl
-tempdir/templates/mail/issue/default.tmpl
-tempdir/templates/mail/notify/collaborator.tmpl
+mkdir tempdir
+gitea embedded extract --destination tempdir 'templates/mail/**.tmpl'
 ```
