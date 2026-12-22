@@ -21,7 +21,7 @@ image: https://developers.cloudflare.com/agents/models/pi-ai/og.png?v=0a20561ab6
 
 ## Install
 
-The provider needs `@earendil-works/pi-ai@~1.8.0`, an optional peer dependency of `agents`:
+The provider needs `@earendil-works/pi-ai@~1.11.0`, an optional peer dependency of `agents`:
 
 npmyarnpnpmbun
 
@@ -170,6 +170,23 @@ A [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/
 
 A catalog id uses the AI Gateway catalog's spelling, `anthropic/claude-opus-5.5`. Pi AI's own list spells Claude ids the way Anthropic does (`claude-opus-5-5`), so the provider lists them under the catalog spelling. A model object from a vendor registry keeps the vendor's spelling.
 
+The `<provider>/<id>` list comes from the installed Pi AI version, so a Pi AI upgrade can drop ids. `ai()` throws a `TypeError` for a dropped id, including one in a `fallback` list. Pi AI 1.11, which Agents SDK v0.38.0 uses, no longer lists these ids:
+
+- `anthropic/claude-sonnet-4.5`
+- `openai/gpt-4.1-nano`, `openai/gpt-5`, `openai/gpt-5-mini`, and `openai/gpt-5-nano`
+- `openai/o3`, `openai/o3-mini`, and `openai/o4-mini`
+
+Choose a listed id, such as `openai/gpt-5.4` or `anthropic/claude-opus-5.5`. The error message suggests `getBuiltinModel()`, but Pi AI's vendor registries dropped these models too. To keep an unlisted id, you must pass your own Pi AI model object.
+
+Claude Opus 5.6 and Claude Sonnet 5.6 are in Pi AI 1.11's Anthropic registry, but not in its AI Gateway catalog, so `ai("anthropic/claude-opus-5.6")` throws. To call them, pass the model object, with Anthropic's spelling of the id:
+
+```ts
+ai(getBuiltinModel("anthropic", "claude-opus-5-6"));
+ai(getBuiltinModel("anthropic", "claude-sonnet-5-6"));
+```
+
+A Pi session on the `cloudflare` provider cannot use a model object, whether for Claude 5.6 or for an unlisted id. Refer to [Use it with the Pi harness](#use-it-with-the-pi-harness).
+
 From Agents SDK v0.35.1, `google/` ids resolve too. Pi AI's gateway catalog lists no Google models, so the provider takes them from Pi AI's own Google registry (`@earendil-works/pi-ai/providers/google`), under the ids that the AI Gateway catalog serves them by. These are the Gemini models that Pi AI's Google registry lists, without Google's `-preview` suffix, because the catalog drops it. Other Google ids in the catalog, such as the Gemini TTS models, throw a `TypeError`. For example, `google/gemini-3.1-pro` is Google's `gemini-3.1-pro-preview`.
 
 The third and fourth forms keep Pi AI's model metadata, including `api`, `compat`, `thinkingLevelMap`, cost, context window, and maximum tokens. That metadata decides how each vendor is asked to think. For example, Claude Opus gets `thinking: { type: "adaptive" }` and GPT-5 gets `reasoning.effort`. `ai(model)` does not change the object you pass.
@@ -246,6 +263,14 @@ Fallback models can be Workers AI ids, dynamic routes, `<provider>/<id>` strings
 The message that answers has a `cloudflare-fallback` diagnostic listing the attempts that failed, and `message.model` names the model that answered.
 
 A fallback model uses the chain's gateway options. A fallback model named by a `@cf/` id has no options of its own, so it also takes the chain's `headers`, session affinity, and Workers AI options. It does not take the chain's model metadata, such as `cost` or `contextWindow`.
+
+## Continue a turn on Gemini
+
+Gemini 3 and later models refuse a turn with a `400` error when the first function call of an earlier step has no thought signature. This happens when another model made the calls, for example after a fallback to Gemini or a change of model in the middle of a turn.
+
+From Agents SDK v0.36.0, the provider sends Google's documented [placeholder signature ↗︎](https://ai.google.dev/gemini-api/docs/thought-signatures?generate-content=true) for those calls. You do not need to configure anything.
+
+From Agents SDK v0.38.0, the provider recognizes Gemini 3 and later from Pi AI's `compat.requiresToolCallId` flag, so ids without a version number, such as `gemini-helium`, work too. If you build a model object for such an id yourself, set that flag to `true`.
 
 ## Read gateway metadata
 
@@ -336,5 +361,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/pi-ai/#page","headline":"Pi AI","description":"Use createAI from agents/models/pi-ai to run Workers AI models, AI Gateway catalog models, dynamic routes, and Pi AI model objects through the AI binding or an account id and API token with Pi AI, Pi Durable, and the Pi harness.","url":"https://developers.cloudflare.com/agents/models/pi-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/pi-ai/og.png?v=0a20561ab61bea68","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/pi-ai/#page","headline":"Pi AI","description":"Use createAI from agents/models/pi-ai to run Workers AI models, AI Gateway catalog models, dynamic routes, and Pi AI model objects through the AI binding or an account id and API token with Pi AI, Pi Durable, and the Pi harness.","url":"https://developers.cloudflare.com/agents/models/pi-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/pi-ai/og.png?v=0a20561ab61bea68","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

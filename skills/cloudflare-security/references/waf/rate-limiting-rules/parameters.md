@@ -151,6 +151,7 @@ If you select the *Block* action, you can define a custom response using the fol
 - [With response type](#with-response-type-for-block-action)
 - [With response code](#with-response-code-for-block-action)
 - [Response body](#response-body-for-block-action)
+- [Response headers](#response-headers-for-block-action) (API only)
 
 #### With response type (for *Block* action)
 
@@ -178,6 +179,38 @@ You must enter a value between `400` and `499`. The default value is `429` (`Too
 Defines the body of the returned HTTP response when the request is blocked due to rate limiting. Only available when you set the [rule action](#then-take-action) to *Block*.
 
 The maximum field size is 30 KB.
+
+#### Response headers (for *Block* action)
+
+- Data type: `Array<Object>`
+- Field name in the API: `response` > `headers` (optional)
+
+Defines HTTP headers to add to the returned response, in order, when the request is blocked due to rate limiting. Only available in the API, when you set the [rule action](#then-take-action) to *Block*.
+
+Each header object has a `name` and exactly one of the following:
+
+- `value`: A literal header value, up to 4,096 characters.
+- `expression`: An expression that returns a string, such as `http.request.uri.path`. Expressions support the functions available in [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/), and the fields available in rate limiting rules for your plan.
+
+You can configure up to 30 headers. If you use the same name more than once, Cloudflare adds one header for each entry.
+
+You cannot set `Content-Type` (use `content_type` instead), `Cache-Control`, `Expires`, `Referrer-Policy`, `X-Frame-Options`, `Content-Encoding`, or `Retry-After`. Headers that [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/#important-remarks) cannot modify, including names that start with `cf-` or `x-cf-`, are also rejected.
+
+For example:
+
+```json
+"action_parameters": {
+  "response": {
+    "status_code": 429,
+    "content": "{\"error\": \"Too many requests\"}",
+    "content_type": "application/json",
+    "headers": [
+      { "name": "X-RateLimit-Policy", "value": "login-10-per-minute" },
+      { "name": "X-Request-Path", "expression": "http.request.uri.path" }
+    ]
+  }
+}
+```
 
 ### For duration
 
@@ -281,5 +314,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/#page","headline":"Rate limiting parameters","description":"Configurable parameters for rate limiting rules, including expressions and characteristics.","url":"https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/","inLanguage":"en","image":"https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/og.png?v=523c0070a2d11d0d","dateModified":"2026-11-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/#page","headline":"Rate limiting parameters","description":"Configurable parameters for rate limiting rules, including expressions and characteristics.","url":"https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/","inLanguage":"en","image":"https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/og.png?v=523c0070a2d11d0d","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

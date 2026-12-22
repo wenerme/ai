@@ -22,7 +22,7 @@ D1 is compatible with most SQLite's SQL convention since it leverages SQLite's q
 There are a number of ways you can interact with a D1 database:
 
 1. Using [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) in your code.
-2. Using [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/).
+2. Using [D1 REST API ↗︎](https://developers.cloudflare.com/api/d1/methods/create).
 3. Using [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) ( `cf` or Wrangler).
 
 ## Use SQL to query D1
@@ -117,7 +117,49 @@ Refer to [Workers Binding API](https://developers.cloudflare.com/d1/worker-api/)
 
 REST API primarily interacts with the control plane, and allows you to create/manage your D1 database.
 
-Refer to [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/) for D1 REST API documentation.
+```bash
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/d1/database/$DATABASE_ID/query \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{"sql":"SELECT * FROM myTable WHERE field = ? OR field = ?;"}'
+```
+
+200 response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": [
+    {
+      "meta": {
+        "changed_db": true,
+        "changes": 0,
+        "duration": 0,
+        "last_row_id": 0,
+        "rows_read": 0,
+        "rows_written": 0,
+        "served_by_colo": "LHR",
+        "served_by_primary": true,
+        "served_by_region": "EEUR",
+        "size_after": 0,
+        "timings": {
+          "sql_duration_ms": 0
+        }
+      },
+      "results": [
+        {}
+      ],
+      "success": true
+    }
+  ]
+}
+```
+
+Show all 28 linesShow less
+
+Refer to [D1 REST API ↗︎](https://developers.cloudflare.com/api/d1/methods/query) for D1 REST API documentation.
 
 ## Query D1 with CLI commands
 
@@ -245,5 +287,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/best-practices/query-d1/#page","headline":"Query a database","description":"Query D1 using SQL statements through the Workers Binding API, REST API, Cloudflare CLI (cf), or Wrangler.","url":"https://developers.cloudflare.com/d1/best-practices/query-d1/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/best-practices/query-d1/og.png?v=67e4ddfcb5c96c26","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/best-practices/query-d1/#page","headline":"Query a database","description":"Query D1 using SQL statements through the Workers Binding API, REST API, Cloudflare CLI (cf), or Wrangler.","url":"https://developers.cloudflare.com/d1/best-practices/query-d1/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/best-practices/query-d1/og.png?v=67e4ddfcb5c96c26","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

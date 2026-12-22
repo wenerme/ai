@@ -472,7 +472,10 @@ Some scanners behave differently in a `scan` action than they do in a regular CI
   An agent with a name provided in the `agents` object must be created and configured for the
   project.
 - Business logic scanning (experiment): Runs as a GitLab Duo foundational flow, not as a CI/CD job.
-  - Supported only in `schedule` rules.
+  - Supported only in a policy with one `schedule` rule, with a `cadence` that runs at most once a day.
+    Set a fixed minute and hour, for example `0 3 * * *`. The policy editor rejects a policy with
+    more rules or a more frequent cadence. If you commit such a policy directly to the security
+    policy project, GitLab skips its business logic scans.
   - Available on GitLab.com, GitLab Self-Managed, and GitLab Dedicated.
   - Requires a license that includes business logic scanning, [GitLab Duo experiment and beta features turned on](../../gitlab_duo/turn_on_off.md#turn-on-beta-and-experimental-features),
     and [foundational flows turned on](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off)
@@ -483,11 +486,17 @@ Some scanners behave differently in a `scan` action than they do in a regular CI
     project members cannot deactivate them. To exclude a project, change the policy's scope. If the
     `autonomous_service_account_execution` feature flag is off, the scan is skipped.
   - Groups that lock membership cannot run scheduled business logic scans.
-  - One scan runs for each branch in the schedule rule, on that branch. Results for a branch other than
+  - One scan runs for each branch in the schedule rule, on that branch, for at most five branches each
+    time the schedule runs. If the rule matches more branches, the scans run on the default branch,
+    if the rule matches it, and then on the other branches sorted by name, with uppercase letters before
+    lowercase letters. Results for a branch other than
     the default branch appear on that branch's scan pipeline, and reach the vulnerability report only
     if the branch is tracked, the same as other scanners.
-  - A group-level policy starts one scan for each project, for each listed branch, every time the
+  - A group-level policy starts these scans in each project in its scope, every time the
     schedule runs. Each scan consumes GitLab Duo usage, so a policy on a large group can be costly.
+  - The daily cadence and the five-branch limit apply to each policy, not to each project. A project
+    runs the business logic scans of every policy that applies to it, including policies from security
+    policy projects linked to its parent groups.
   - The policy editor shows a policy that contains `business_logic` in YAML mode only.
   - The `variables`, `tags`, `template`, and `scan_settings` fields do not apply.
 

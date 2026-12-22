@@ -67,7 +67,7 @@ To optimize your prompts, I’ll mostly lean on strategies from the [Prompt Engi
 | Provide reference text                    |          X           |                  |
 | Use external tools                        |          X           |                  |
 
-These can be a little difficult to visualize, so we’ll run through an example where we test these out with a practical example. Let’s use gpt-4-turbo to correct Icelandic sentences to see how this can work.
+**Historical case study.** The Icelandic correction scores below reflect the original GPT-4 and GPT-3.5 Turbo experiments, including the fine-tuned models. To compare zero-shot and few-shot prompts with a [current model](https://developers.openai.com/api/docs/models), run both on the same evaluation set.
 
 
 

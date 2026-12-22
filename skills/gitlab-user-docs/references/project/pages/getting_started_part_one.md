@@ -21,7 +21,7 @@ Use these URLs to configure your static site generator.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/163523) unique domain URLs to be shorter in GitLab 17.4.
 
 If you use your own GitLab instance to deploy your site with GitLab Pages, verify your Pages
-wildcard domain with your sysadmin. This guide is valid for any GitLab instance, provided that you
+wildcard domain with your administrator. This guide is valid for any GitLab instance, provided that you
 replace the Pages wildcard domain on GitLab.com (`*.gitlab.io`) with your own.
 
 If you set up a GitLab Pages project on GitLab,
@@ -103,7 +103,7 @@ The following examples show how Pages domains work.
 - On GitLab.com, a user or group website is available under
   `https://namespace.gitlab.io/`
 - On your GitLab instance, replace `gitlab.io` with your
-  Pages server domain. Ask your sysadmin for this information.
+  Pages server domain. Ask your administrator for this information.
 
 ## URLs and base URLs
 

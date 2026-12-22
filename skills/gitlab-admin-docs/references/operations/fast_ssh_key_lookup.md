@@ -155,7 +155,7 @@ To resolve this, you can disable writes to the `authorized_keys` file:
    The current users' keys are already present in the database, so there is no need for migration
    or for users to re-add their keys.
 
-### How to go back to using the `authorized_keys` file
+### Go back to the `authorized_keys` file
 
 This overview is brief. Refer to the previous instructions for more context.
 

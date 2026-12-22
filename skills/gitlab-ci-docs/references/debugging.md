@@ -371,6 +371,7 @@ On GitLab Self-Managed, administrators can change the timeout with the
 ### Error: `The number of jobs defined in the configuration exceeds the limit`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273615) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `ci_pipeline_job_candidates_limit`. Disabled by default.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/642757) in GitLab 19.8.
 
 > [!flag]
 > The availability of this limit is controlled by a feature flag.

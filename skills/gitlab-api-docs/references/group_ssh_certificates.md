@@ -107,15 +107,15 @@ Example response:
 Deletes a specified group SSH certificate.
 
 ```plaintext
-DELETE /groups/:id/ssh_certificates/:id
+DELETE /groups/:id/ssh_certificates/:ssh_certificates_id
 ```
 
 Parameters:
 
-| Attribute | Type    | Required | Description                   |
-|-----------|---------| -------- |-------------------------------|
-| `id`      | integer | Yes       | The ID of the group           |
-| `id`      | integer | Yes       | The ID of the SSH certificate |
+| Attribute             | Type              | Required | Description                               |
+|:----------------------|:------------------|:---------|:------------------------------------------|
+| `id`                  | integer or string | Yes      | The ID or URL-encoded path of the group.  |
+| `ssh_certificates_id` | integer           | Yes      | The ID of the SSH certificate.            |
 
 Example request:
 

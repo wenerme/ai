@@ -57,7 +57,7 @@ With the Marketplace listing, Jira Cloud does not connect to your instance direc
 GitLab.com receives the requests from Jira and either forwards or redirects them to your instance.
 For more information, see [GitLab.com handling of app lifecycle events](#gitlabcom-handling-of-app-lifecycle-events).
 
-If your instance is behind a firewall, put an internet-facing [reverse proxy](#using-a-reverse-proxy) in front of it.
+If your instance is behind a firewall, put an internet-facing [reverse proxy](#use-a-reverse-proxy) in front of it.
 On the proxy, allow only the inbound sources from the table.
 
 ## Set up OAuth authentication
@@ -616,7 +616,7 @@ under your own Atlassian developer account.
   GitLab publishes changes to the Forge app repository,
   and you decide when to [update the manually installed app](#update-the-manually-installed-app).
 
-## Using a reverse proxy
+## Use a reverse proxy
 
 You should avoid using a reverse proxy in front of your GitLab Self-Managed instance if possible.
 Instead, consider using a public IP address and securing the domain with a firewall.

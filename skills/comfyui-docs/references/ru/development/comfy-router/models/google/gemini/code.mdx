@@ -1,11 +1,11 @@
 ---
 title: "Использовать Google Gemini с Comfy Router"
 description: "Примеры на Python, TypeScript и cURL для вызова текстовых моделей Google Gemini по HTTP через Comfy Router, а также поля запроса и форма результата"
-translationSourceHash: 25bc7c04
+translationSourceHash: 3ab530bb
 translationFrom: development/comfy-router/models/google/gemini/code.mdx
 translationBlockHashes:
   "_intro": 9975ebcd
-  "Quick start": aa23a94e
+  "Quick start": 2d5d60e0
 ---
 
 Ссылка на API для Google Gemini. Google Gemini представляет собой семейство мультимодальных текстовых моделей Google, охватывающее задачи от быстрого черновика до глубокого рассуждения в линейках Flash и Pro.
@@ -721,6 +721,20 @@ model: Указывает, что сообщение сгенерировано 
 
 <ResponseField name="usageMetadata" type="object">
 
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails" type="object[]">
+  Только для вывода. Разбивка кэшированных входных токенов по модальностям.
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].modality" type="string">
+  Тип модальности содержимого входа или выхода.
+
+  Возможные значения: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].tokenCount" type="integer">
+  Количество токенов для указанной модальности.
 </ResponseField>
 
 <ResponseField name="usageMetadata.cachedContentTokenCount" type="integer">
@@ -1545,6 +1559,20 @@ model: Указывает, что сообщение сгенерировано 
 
 <ResponseField name="usageMetadata" type="object">
 
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails" type="object[]">
+  Только для вывода. Разбивка кэшированных входных токенов по модальностям.
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].modality" type="string">
+  Тип модальности содержимого входа или выхода.
+
+  Возможные значения: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].tokenCount" type="integer">
+  Количество токенов для указанной модальности.
 </ResponseField>
 
 <ResponseField name="usageMetadata.cachedContentTokenCount" type="integer">

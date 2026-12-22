@@ -50,6 +50,8 @@ Declaring granular scopes records which fine-grained permissions the application
 
 Across all its granular scopes, an application can declare at most 20 groups and projects.
 
+If you authenticate with a [fine-grained access token](../auth/tokens/fine_grained_access_tokens.md), set `scopes` to `granular` and declare the permissions in `granular_scopes`. Any other value in `scopes` returns `403 Forbidden`.
+
 If successful, returns [`201 Created`](rest/troubleshooting.md#status-codes) and the following response attributes:
 
 | Attribute          | Type             | Description |
@@ -271,6 +273,8 @@ To remove every other scope from an application that has granular scopes, set `s
 GitLab rejects an update that would leave the application without scopes.
 
 Across all its granular scopes, an application can declare at most 20 groups and projects.
+
+If you authenticate with a [fine-grained access token](../auth/tokens/fine_grained_access_tokens.md), you cannot clear the declared set or add scopes to the application. GitLab returns `403 Forbidden` instead.
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following response attributes:
 

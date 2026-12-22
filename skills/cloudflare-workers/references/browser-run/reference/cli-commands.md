@@ -802,6 +802,53 @@ cf browser-run crawl create [options]
 ```
 
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
+- `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
+- `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+- `--authenticate-password` `string` The authenticate.password field
+- `--authenticate-username` `string` The authenticate.username field
+- `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
+- `--browser` `"kitesurf"` Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`.
+- `--content-use` `"reference" | "full"` Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--crawl-purposes` `string` List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'].
+- `--depth` `number` Maximum number of levels deep the crawler will traverse from the starting URL.
+- `--emulate-media-type` `string` The emulateMediaType field
+- `--formats` `string` Formats to return. Default is `html`.
+- `--goto-options-referer` `string` The gotoOptions.referer field
+- `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
+- `--goto-options-timeout` `number` The gotoOptions.timeout field
+- `--json-options-custom-ai` `string` Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. Provide as a JSON array of objects. Shape: \[{"model": string, "authorization"?: string}]. ? marks optional keys.
+- `--json-options-prompt` `string` The jsonOptions.prompt field
+- `--json-options-response-format-json-schema` `string` Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/. Provide as a JSON object. Shape: {"\<key>": unknown}.
+- `--json-options-response-format-type` `string` The jsonOptions.response\_format.type field
+- `--limit` `number` Maximum number of URLs to crawl.
+- `--max-age` `number` Maximum age of a resource that can be returned from cache in seconds. Default is 1 day.
+- `--modified-since` `number` Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future.
+- `--options-exclude-patterns` `string` Exclude links matching the provided wildcard patterns in the crawl job. Example: ' https://example.com/privacy/\*\*'.
+- `--options-include-external-links` `boolean` Include external links in the crawl job. If set to true, includeSubdomains is ignored.
+- `--options-include-patterns` `string` Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: ' https://example.com/blog/\*\*'.
+- `--options-include-subdomains` `boolean` Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.
+- `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
+- `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+- `--render` `boolean` Whether to render the page or fetch static content. True by default.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
+- `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
+- `--source` `"sitemaps" | "links" | "all"` Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default).
+- `--url` `string` URL to navigate to, eg. `https://example.com`.
+- `--viewport-device-scale-factor` `number` The viewport.deviceScaleFactor field
+- `--viewport-has-touch` `boolean` The viewport.hasTouch field
+- `--viewport-height` `number` The viewport.height field
+- `--viewport-is-landscape` `boolean` The viewport.isLandscape field
+- `--viewport-is-mobile` `boolean` The viewport.isMobile field
+- `--viewport-width` `number` The viewport.width field
+- `--wait-for-selector-hidden` `boolean` The waitForSelector.hidden field
+- `--wait-for-selector-selector` `string` The waitForSelector.selector field
+- `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
+- `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

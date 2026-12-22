@@ -241,10 +241,7 @@ only an administrator can
   Also requires the `slack_duo_api_flow` feature flag. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.6.
 - [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
-
-> [!flag]
-> The availability of this feature is controlled by feature flags.
-> For more information, see the history.
+- Feature flags `slack_duo_group` and `slack_duo_api_flow` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/628672) in GitLab 19.8.
 
 Each Slack workspace has one GitLab Duo group: the top-level group where its GitLab Duo sessions run.
 Until a group is chosen, GitLab Duo is off for the workspace.

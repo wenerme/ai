@@ -266,9 +266,9 @@ Upstream credentials for a remote Artifact Central repository. Write-only: no fi
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `authToken` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Bearer token for the upstream. npm only. |
-| `password` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Password for the upstream. Maven and the container formats only; pair it with a username. |
-| `username` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Username for the upstream. Maven and the container formats only; pair it with a password. |
+| `authToken` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Bearer token for the upstream. npm only. Send it instead of a username and password. Sending both returns an error. |
+| `password` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Password for the upstream. Maven, npm, and the container formats use it. Pair it with a username. For npm, send it instead of an auth token. Sending both returns an error. |
+| `username` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Username for the upstream. Maven, npm, and the container formats use it. Pair it with a password. For npm, send it instead of an auth token. Sending both returns an error. |
 
 ## `ArtifactCentralRemoteSettingsInput`
 

@@ -6,6 +6,11 @@ AI-native features and functionality.
 - Add-on: GitLab Duo Pro or Enterprise
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
+> [!warning]
+> GitLab Duo Pro and GitLab Duo Enterprise are no longer available for new purchase.
+> Existing subscribers can continue to use them for their current subscription term.
+> For new AI capabilities, see [GitLab Duo Agent Platform](../duo_agent_platform/_index.md).
+
 The following features are generally available on GitLab.com, GitLab Self-Managed, and GitLab Dedicated.
 They require a Premium or Ultimate subscription and one of the available add-ons.
 

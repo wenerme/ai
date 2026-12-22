@@ -57,6 +57,7 @@ The local snapshot is indexed from [the official source](https://platform.kimi.c
 - [配置多轮对话参数](guide/engage-in-multi-turn-conversations-using-kimi-api.md) · [source](<https://platform.kimi.com/docs/guide/engage-in-multi-turn-conversations-using-kimi-api.md>)
 - [在 Kimi Code CLI 中使用 Kimi API Platform](guide/kimi-code-cli.md) · [source](<https://platform.kimi.com/docs/guide/kimi-code-cli.md>)
 - [Kimi K3.1 Pro](guide/kimi-k3-1-pro-quickstart.md) · [source](<https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart.md>)
+- [Kimi K3.2 Flash](guide/kimi-k3-2-flash-quickstart.md) · [source](<https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart.md>)
 - [Kimi K3](guide/kimi-k3-quickstart.md) · [source](<https://platform.kimi.com/docs/guide/kimi-k3-quickstart.md>)
 - [Kimi 官方合作伙伴](guide/official-partners.md) · [source](<https://platform.kimi.com/docs/guide/official-partners.md>)
 - [在 OpenCode 中使用 Kimi 模型](guide/open-code.md) · [source](<https://platform.kimi.com/docs/guide/open-code.md>)

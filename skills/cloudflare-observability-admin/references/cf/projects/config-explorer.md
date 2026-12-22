@@ -25,7 +25,7 @@ To learn how to structure a project's configuration, refer to [Programmatic conf
 
 Select a highlighted line to show its type and description below it.
 
-Generated from `@cloudflare/config`1.1.1
+Generated from `@cloudflare/config`1.3.1
 
 defineConfig6 optionsWorker21 optionsBindings41 optionsTriggers5 optionsExports7 options
 
@@ -2074,7 +2074,7 @@ A binding that issues short-lived OpenID Connect tokens for the Worker's identit
 
 <details>
 
-<summary>Options (2)</summary>
+<summary>Options (3)</summary>
 
 
 
@@ -2084,7 +2084,12 @@ A binding that issues short-lived OpenID Connect tokens for the Worker's identit
 <dd>The audience (<code>aud</code> claim) of the tokens that the binding issues. It must be 1 to 2048 printable ASCII characters, with no whitespace.</dd>
 
 <dt><code>alg?: "ES256" | "RS256"</code></dt>
-<dd>The JWS algorithm that signs the tokens. Use <code>"RS256"</code> for verifiers that only accept RS256.</dd></dl></details>
+<dd>The JWS algorithm that signs the tokens. Use <code>"RS256"</code> for verifiers that only accept RS256.</dd>
+
+<dt><code>dev?: BindingDevOptions</code></dt>
+<dd>Options that only apply during local development. There's no local signer: with <code>remote: true</code>, the binding signs real tokens through a remote dev session of the deployed Worker, with the subject <code>worker:&lt;script tag&gt;:dev</code>.</dd>
+
+</dl></details>
 
 
 
@@ -2186,7 +2191,7 @@ A binding to a <a href="https://developers.cloudflare.com/workers/runtime-apis/b
 
 <details>
 
-<summary>Options (2)</summary>
+<summary>Options (3)</summary>
 
 
 
@@ -2196,7 +2201,10 @@ A binding to a <a href="https://developers.cloudflare.com/workers/runtime-apis/b
 <dd>The ID of the rate limiting namespace.</dd>
 
 <dt><code>simple: { /** The maximum number of requests allowed in the time period. */ limit: number; /** The length of the period, in seconds. */ period: 10 | 60; }</code></dt>
-<dd>The rate limit to apply.</dd></dl></details>
+<dd>The rate limit to apply.</dd>
+
+<dt><code>scope?: "global"</code></dt>
+<dd><code>"global"</code> counts requests across all Cloudflare locations. When omitted, requests are counted per location.</dd></dl></details>
 
 
 

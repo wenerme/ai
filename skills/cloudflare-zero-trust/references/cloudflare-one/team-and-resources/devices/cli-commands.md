@@ -255,7 +255,8 @@ cf zero-trust devices posture rules create [options]
 - `--input-locations-paths` `string` List of paths to check for client certificate on linux.
 - `--input-locations-trust-stores` `string` List of trust stores to check for client certificate.
 - `--input-subject-alternative-names` `string` List of certificate Subject Alternative Names.
-- `--input-update-window-days` `number` Number of days that the antivirus should be updated within.
+- `--input-system-extensions` `string` System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform. Provide as a JSON array of objects. Shape: \[{"bundle\_id": string, "team\_id": string}].
+- `--input-update-window-days` `number` Number of days that the antivirus should be updated within. Windows only.
 - `--input-compliance-status` `"compliant" | "noncompliant" | "unknown" | "notapplicable" | "ingraceperiod" | "error" | "conflict" | "configmanager"` Compliance Status.
 - `--input-connection-id` `string` Posture Integration ID.
 - `--input-last-seen` `string` For more details on last seen, please refer to the Crowdstrike documentation.
@@ -382,7 +383,8 @@ cf zero-trust devices posture rules update <rule-id> [options]
 - `--input-locations-paths` `string` List of paths to check for client certificate on linux.
 - `--input-locations-trust-stores` `string` List of trust stores to check for client certificate.
 - `--input-subject-alternative-names` `string` List of certificate Subject Alternative Names.
-- `--input-update-window-days` `number` Number of days that the antivirus should be updated within.
+- `--input-system-extensions` `string` System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform. Provide as a JSON array of objects. Shape: \[{"bundle\_id": string, "team\_id": string}].
+- `--input-update-window-days` `number` Number of days that the antivirus should be updated within. Windows only.
 - `--input-compliance-status` `"compliant" | "noncompliant" | "unknown" | "notapplicable" | "ingraceperiod" | "error" | "conflict" | "configmanager"` Compliance Status.
 - `--input-connection-id` `string` Posture Integration ID.
 - `--input-last-seen` `string` For more details on last seen, please refer to the Crowdstrike documentation.

@@ -93,7 +93,7 @@ content specific to the Service Desk ticket or your GitLab instance.
 | `%{ISSUE_PATH}`        | Yes               | Yes | Project path appended with the ticket IID. |
 | `%{ISSUE_URL}`         | Yes               | Yes | URL of the ticket. External participants can only view the ticket if the project is public and ticket is not confidential (Service Desk tickets are confidential by default). |
 | `%{ISSUE_DESCRIPTION}` | Yes               | Yes | Ticket description. If a user has edited the description, it might contain sensitive information that is not intended to be delivered to external participants. Use this placeholder with care and ideally only if you never modify ticket descriptions or your team is aware of the template design. |
-| `%{UNSUBSCRIBE_URL}`   | Yes               | Yes | Unsubscribe URL. Learn how to [unsubscribe as an external participant](external_participants.md#unsubscribing-from-notification-emails) and [use unsubscribe headers in notification emails from GitLab](../../profile/notifications.md#using-an-email-client-or-other-software). |
+| `%{UNSUBSCRIBE_URL}`   | Yes               | Yes | Unsubscribe URL. Learn how to [unsubscribe as an external participant](external_participants.md#unsubscribing-from-notification-emails) and [use unsubscribe headers in notification emails from GitLab](../../profile/notifications.md#use-an-email-client-or-other-software). |
 | `%{NOTE_TEXT}`         | No                | Yes | The new comment added to the ticket by a user. Take care to include this placeholder in `new_note.md`. Otherwise, the external participants might never see the updates on their Service Desk ticket. |
 
 ### Thank you email
@@ -527,7 +527,7 @@ To configure a custom Service Desk email address with Microsoft 365:
 #### Configure a Microsoft 365 account
 
 First, you must create and configure a Microsoft 365 account.
-In this guide, use a licensed user for the custom email mailbox.
+Use a licensed user for the custom email mailbox.
 You can also experiment with other configuration options.
 
 In [Microsoft 365 admin center](https://admin.microsoft.com/Adminportal/Home#/homepage):
@@ -759,10 +759,8 @@ see [Helm IMAP secrets](https://docs.gitlab.com/charts/installation/secrets/#ima
 1. If initially your Service Desk configuration in `docker-compose.yml` looked like:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
-       image: 'gitlab/gitlab-ee:latest'
        restart: always
        hostname: 'gitlab.example.com'
        environment:
@@ -936,7 +934,6 @@ Graph API instead of IMAP. Set up an OAuth 2.0 application for Microsoft Graph
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -967,7 +964,6 @@ configure the `azure_ad_endpoint` and `graph_endpoint` settings:
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:

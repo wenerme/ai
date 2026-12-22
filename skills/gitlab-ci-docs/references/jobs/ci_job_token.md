@@ -23,6 +23,8 @@ By default, the job token's group or project must be [added to the target projec
 If a project is public or internal, you can access some features without being on the allowlist.
 For example, you can fetch artifacts from the project's public pipelines.
 This access can also [be restricted](#limit-job-token-scope-for-public-or-internal-projects).
+If a private project [allows anyone to pull from its package registry](../../user/packages/package_registry/_index.md#allow-anyone-to-pull-from-package-registry),
+you can pull its packages without being on the allowlist.
 
 ## Job token access
 
@@ -93,6 +95,8 @@ project's pipeline:
 
 If your project is public or internal, some publicly accessible resources can be accessed
 with a job token from any project. These resources can also be [limited to only projects on the allowlist](#limit-job-token-scope-for-public-or-internal-projects).
+If your project is private and allows anyone to pull from its package registry, a job token
+from any project can pull its packages.
 
 GitLab Self-Managed administrators can [override and enforce this setting](../../administration/settings/continuous_integration.md#access-job-token-permission-settings).
 When the setting is enforced, the CI/CD job token is always restricted to the project's allowlist.
@@ -153,6 +157,9 @@ Projects not in the allowlist can use a job token to authenticate with public or
 - Access the package registry.
 - Access releases, deployments, and environments.
 - Access the repository.
+
+Projects not in the allowlist can also pull packages from a private project that
+[allows anyone to pull from its package registry](../../user/packages/package_registry/_index.md#allow-anyone-to-pull-from-package-registry).
 
 If an [external user](../../administration/external_users.md) triggers the job, the job token
 can access an internal project only if the user is a member of that project.

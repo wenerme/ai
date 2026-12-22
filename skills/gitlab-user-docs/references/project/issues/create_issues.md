@@ -17,7 +17,7 @@ You can create an issue in many ways in GitLab:
 - [From an issue board](#from-an-issue-board)
 - [By sending an email](#by-sending-an-email)
 - [Using a URL with prefilled values](#using-a-url-with-prefilled-values)
-- [Using Service Desk](#using-service-desk)
+- [Through Service Desk](#through-service-desk)
 
 ## From a project
 
@@ -201,7 +201,7 @@ To create an issue in the GitLab project:
   https://gitlab.com/gitlab-org/gitlab/-/work_items/new?issue[title]=Validate%20new%20concept&issue[description]=Research%20idea&issue[confidential]=true
   ```
 
-## Using Service Desk
+## Through Service Desk
 
 To offer email support, turn on [Service Desk](../service_desk/_index.md) for your project.
 

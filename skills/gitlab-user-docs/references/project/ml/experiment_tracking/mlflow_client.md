@@ -407,7 +407,7 @@ client.log_param(run_id, '<param_name>', '<param_value>')
 client.log_batch(run_id, metric_list, param_list, tag_list)
 ```
 
-Because each file has a size limit of 5 GB, you must partition larger models.
+By default, each file can be up to 10 GiB. To upload a larger model, split it into multiple files.
 
 #### Logging artifacts to a model version
 

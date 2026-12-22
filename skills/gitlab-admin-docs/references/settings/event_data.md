@@ -153,7 +153,7 @@ helm upgrade gitlab gitlab/gitlab \
 Pass the environment variable when starting the container:
 
 ```shell
-docker run --env GITLAB_PRODUCT_USAGE_DATA_ENABLED=false gitlab/gitlab-ee:latest
+docker run --env GITLAB_PRODUCT_USAGE_DATA_ENABLED=false gitlab/gitlab-ee:<version>-ee.0
 ```
 
 Or in a Docker Compose file:
@@ -161,7 +161,6 @@ Or in a Docker Compose file:
 ```yaml
 services:
   gitlab:
-    image: gitlab/gitlab-ee:latest
     environment:
       GITLAB_PRODUCT_USAGE_DATA_ENABLED: 'false'
 ```

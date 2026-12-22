@@ -228,7 +228,7 @@ $ cat /etc/ssh/ssh_host*pub | ssh-keygen -E md5 -l -f -
 2048 MD5:3f:72:be:3d:62:03:5c:62:83:e8:6e:14:34:3a:85:1d root@example.com (RSA)
 ```
 
-Older versions of SSH might require you to remove `-E md5` from the command.
+Earlier versions of SSH might require you to remove `-E md5` from the command.
 
 ## Related topics
 

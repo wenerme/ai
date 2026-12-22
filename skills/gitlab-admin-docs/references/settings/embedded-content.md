@@ -130,7 +130,6 @@ To add or replace embed providers:
 1. Edit `docker-compose.yml` and add the providers to `gitlab_rails['iframe_providers']`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:

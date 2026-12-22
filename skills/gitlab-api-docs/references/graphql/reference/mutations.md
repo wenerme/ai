@@ -1937,7 +1937,7 @@ Updates a repository in Artifact Central. Artifact Central writes the metadata f
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants Artifact Central roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource.
+Grants Artifact Central roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource. Does not grant roles if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRoleBulkGrantInput`
 
@@ -1960,7 +1960,7 @@ Grants Artifact Central roles to users on resources in a single all-or-nothing o
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes Artifact Central roles from users on resources in a single all-or-nothing operation. Users can revoke their own role.
+Revokes Artifact Central roles from users on resources in a single all-or-nothing operation. Users can revoke their own role. Does not revoke roles if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRoleBulkRevokeInput`
 
@@ -1983,7 +1983,7 @@ Revokes Artifact Central roles from users on resources in a single all-or-nothin
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants an Artifact Central role to a user on a resource. Replaces any role the user already holds on that resource.
+Grants an Artifact Central role to a user on a resource. Replaces any role the user already holds on that resource. Does not grant the role if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRoleGrantInput`
 
@@ -2007,7 +2007,7 @@ Grants an Artifact Central role to a user on a resource. Replaces any role the u
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes a user's Artifact Central role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role.
+Revokes a user's Artifact Central role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role. Does not revoke the role if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRoleRevokeInput`
 
@@ -2600,7 +2600,7 @@ Alias of `artifactCentralRepositoryUpdate` kept for one milestone during the Art
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants Artifact Central roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource.
+Grants Artifact Central roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource. Does not grant roles if the `artifact_registry_ui` feature flag is disabled.
 
 Alias of `artifactCentralRoleBulkGrant` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
@@ -2625,7 +2625,7 @@ Alias of `artifactCentralRoleBulkGrant` kept for one milestone during the Artifa
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes Artifact Central roles from users on resources in a single all-or-nothing operation. Users can revoke their own role.
+Revokes Artifact Central roles from users on resources in a single all-or-nothing operation. Users can revoke their own role. Does not revoke roles if the `artifact_registry_ui` feature flag is disabled.
 
 Alias of `artifactCentralRoleBulkRevoke` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
@@ -2650,7 +2650,7 @@ Alias of `artifactCentralRoleBulkRevoke` kept for one milestone during the Artif
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants an Artifact Central role to a user on a resource. Replaces any role the user already holds on that resource.
+Grants an Artifact Central role to a user on a resource. Replaces any role the user already holds on that resource. Does not grant the role if the `artifact_registry_ui` feature flag is disabled.
 
 Alias of `artifactCentralRoleGrant` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
@@ -2676,7 +2676,7 @@ Alias of `artifactCentralRoleGrant` kept for one milestone during the Artifact C
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes a user's Artifact Central role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role.
+Revokes a user's Artifact Central role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role. Does not revoke the role if the `artifact_registry_ui` feature flag is disabled.
 
 Alias of `artifactCentralRoleRevoke` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
@@ -7203,6 +7203,7 @@ Updates GitLab Duo settings.
 | `allowAllUnixSockets` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Whether to allow all Unix sockets for network access. |
 | `allowProjectExtension` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Whether to allow projects to extend the network access domain allowlist. |
 | `autoModelRoutingEnabled` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Indicates whether Auto model routing is turned on for Duo Developer. |
+| `claudeOauthApplicationId` | [`AuthnOauthApplicationID`](scalars.md#authnoauthapplicationid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.OAuth application that GitLab recognizes as Claude in the organization. Set to `null` to clear it. |
 | `duoAgentPlatformServiceUrl` | [`String`](scalars.md#string) | URL for the local Duo Agent Platform service. |
 | `duoCliEnabled` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Indicates whether GitLab Duo CLI access is enabled. |
 | `duoCoreFeaturesEnabled` | [`Boolean`](scalars.md#boolean) | Indicates whether GitLab Duo Core features are enabled. |
@@ -16014,6 +16015,7 @@ Creates or updates a custom attribute on a user. Only available to admins.
 | `orbitSettings` | [`JSON`](scalars.md#json) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Orbit agent settings, e.g.: "{ enabled: false }". |
 | `organizationGroupsProjectsDisplay` | [`OrganizationGroupProjectDisplay`](enums.md#organizationgroupprojectdisplay) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 17.2.Default list view for organization groups and projects. |
 | `organizationGroupsProjectsSort` | [`OrganizationGroupProjectSort`](enums.md#organizationgroupprojectsort) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 17.2.Sort order for organization groups and projects. |
+| `policyAdvancedEditor` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Whether to use the advanced editor for security policies. |
 | `projectsSort` | [`ProjectSort`](enums.md#projectsort) | Sort order for projects. |
 | `sidebarNavigationMode` | [`SidebarNavigationMode`](enums.md#sidebarnavigationmode) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Navigation mode of the left sidebar. Applies only when the `hide_unpinned_sidebar_items` feature flag is enabled; otherwise the sidebar shows all navigation categories. |
 | `useWorkItemsView` | [`Boolean`](scalars.md#boolean) | Deprecated in GitLab 19.5. Work item view is always used. |

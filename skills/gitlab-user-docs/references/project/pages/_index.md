@@ -51,7 +51,7 @@ For more information, see:
 | [Modern static site generators](https://about.gitlab.com/blog/ssg-overview-gitlab-pages-part-2/) | SSG overview. |
 | [Build any SSG site with GitLab Pages](https://about.gitlab.com/blog/ssg-overview-gitlab-pages-part-3-examples-ci/) | Use SSGs for GitLab Pages. |
 
-## Using GitLab Pages
+## Use GitLab Pages
 
 To use GitLab Pages, you must create a project in GitLab to upload your website's
 files to. These projects can be either public, internal, or private.
@@ -83,7 +83,7 @@ To restrict access to your website, turn on [GitLab Pages Access Control](pages_
 
 If you're using a GitLab Self-Managed instance, your websites are published on your
 own server, according to the [Pages settings](../../../administration/pages/_index.md)
-chosen by your sysadmin, who can make them public or internal.
+chosen by your administrator, who can make them public or internal.
 
 ## Maximum size of a Pages site
 

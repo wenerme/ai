@@ -170,6 +170,7 @@ Set the limit to `0` to disable it. Disabled by default.
 ## Maximum number of jobs defined in a pipeline configuration
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273615) in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `ci_pipeline_job_candidates_limit`. Disabled by default.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/642757) in GitLab 19.8.
 
 > [!flag]
 > The availability of this limit is controlled by a feature flag.
@@ -177,7 +178,7 @@ Set the limit to `0` to disable it. Disabled by default.
 > When the feature flag is disabled, pipelines over the defined limit are still created, but GitLab adds an
 > entry with the message `job candidates limit exceeded` to the [`application_json.log`](../logs/_index.md#application_jsonlog) file.
 > The entry includes the project ID, the number of jobs defined, and the limit.
-> Before you enable the feature flag, set the limit and review the log entries to check which projects exceed the limit.
+> To check which projects exceed the limit before pipelines fail, disable the feature flag, set the limit, and review the log entries.
 
 Limit the number of jobs that a pipeline configuration can define. When a pipeline is created,
 GitLab evaluates the [`rules`](../../ci/yaml/_index.md#rules) of every job defined in the configuration.

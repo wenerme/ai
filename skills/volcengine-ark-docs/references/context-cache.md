@@ -288,7 +288,12 @@ class ContextCachePromptCacheKey {
 
 ## 显式缓存
 
-显式缓存仅通过 Responses API 使用。使用前需要 [开通推理（缓存）定价](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&OpenTokenDrawer=false)。使用或继续写入显式缓存时，每次请求都必须设置 `caching.type=enabled`；`store` 默认为 `true`，但响应存储不等于开启显式缓存。显式缓存与隐式缓存不能同时生效。
+显式缓存仅通过 Responses API 使用。使用前需要 [开通推理（缓存）定价](https://ark.volcengine.com/region:cn-beijing/openManagement?LLM=%7B%7D&OpenTokenDrawer=false)。`caching.type` 默认为 `disabled`，省略该字段不等于开启写入；该字段只控制显式缓存，不能关闭隐式缓存。`store` 默认为 `true`，但响应存储不等于开启显式缓存。显式缓存与隐式缓存不能同时生效。
+
+`caching.type` 对写入和读取的影响不同：
+
+- **写入/扩展**：仅 `caching.type=enabled` 会写入或扩展显式缓存；`disabled` 不写入、不扩展本轮缓存，但 `store=true` 仍会存储响应。`disabled` 响应不能作为后续 `enabled` + `previous_response_id` 的前驱（会返回 400 `previous response ... is not cached`）；如需把 `disabled` 轮次的上下文纳入新缓存链，省略 `previous_response_id`、重放完整历史并设置 `enabled` 重新建立。
+- **读取/命中**：`disabled` 不阻止读取已有显式缓存；使用 `previous_response_id` 续接包含已写入缓存响应的链时仍可命中。即使中间经过一个或多个 `disabled` 响应，也读取链上更早的已缓存内容，不包含这些 `disabled` 轮新增内容。整条链从未 `enabled` 时没有可读的旧缓存；未传 `previous_response_id` 时也没有可复用的显式缓存链路。`cached_tokens=0` 也不能单独证明本轮未写入。
 
 <span id="session-cache"></span>
 
@@ -297,9 +302,9 @@ class ContextCachePromptCacheKey {
 Session 缓存按轮次续接，适合多轮对话和连续工具调用：
 
 1. **首轮开启**：首轮设置 `caching.type=enabled`，保持 `store` 实际为 `true`，并保存响应返回的 `id`。
-2. **下一轮续接**：下一轮设置 `caching.type=enabled`，并通过 `previous_response_id` 传入紧邻上一轮的响应 `id`。
+2. **下一轮续接**：下一轮通过 `previous_response_id` 传入紧邻上一轮的响应 `id`。如需继续写入或扩展缓存，设置 `caching.type=enabled`；仅读取已有缓存时，`disabled` 也可命中已有缓存，但不会扩展缓存。
 3. **连续轮次**：后续每轮重复第 2 步；连续多轮请求之间建议加入约 100 毫秒延迟，间隔过短可能导致调用失败。
-4. **前置轮缺失**：任一前置轮未写入缓存时，后续轮次无法补写该轮上下文；此时从仍有效的响应或新请求重新建立 Session 链。
+4. **前置轮未写入**：若某轮为 `disabled`（未写入缓存），后续以该响应为 `previous_response_id` 并设置 `enabled` 会返回 400（`previous response ... is not cached`）。继续用 `disabled` 并通过 `previous_response_id` 续接时，仍可读取链上更早的已缓存内容（不包含 `disabled` 轮新增内容），但不会扩展缓存；整条链从未 `enabled` 时没有可读的旧缓存。如需把这些轮次的上下文纳入缓存，省略 `previous_response_id`、重放完整历史并设置 `enabled` 建立新的缓存链。
 
 #### Session 缓存原理
 
@@ -636,8 +641,10 @@ Prefix 缓存将固定长前缀写入缓存，再由多个请求复用，适合�
 
 1. **创建固定前缀**：准备至少 256 Tokens 的固定前缀；创建请求设置 `caching.type=enabled` 和 `caching.prefix=true`，且不能设置 `stream=true`。
 2. **保存响应 ID**：创建请求只写入前缀、不生成模型输出，`output_tokens` 为 0；保存创建响应返回的 `id`。
-3. **后续复用**：多个后续请求设置 `caching.type=enabled`，并使用同一个 `previous_response_id` 引用创建响应 ID；固定前缀本身不随每轮更新。连续多轮请求之间建议加入约 100 毫秒延迟。
+3. **后续复用**：多个后续请求使用同一个 `previous_response_id` 引用创建响应 ID；如需继续写入或扩展缓存，设置 `caching.type=enabled`，仅读取该前缀缓存时 `disabled` 也可命中。固定前缀本身不随每轮更新。连续多轮请求之间建议加入约 100 毫秒延迟。
 4. **创建失败**：未保存或传错创建响应 ID 时无法复用该前缀缓存；创建失败时先检查 Token 门槛、`stream`、`store`、`caching` 和组合限制。
+
+若最后一轮不再需要扩展缓存，可设置 `caching.type=disabled`，仍可通过 `previous_response_id` 读取已有前缀缓存；不再使用该前缀缓存时，调用 `DELETE /responses/{responseId}` 删除创建响应及其缓存资源，避免后续自然小时继续产生存储费。删除前确认该响应 ID 不再被后续请求引用。
 
 #### Prefix 缓存原理
 
@@ -649,7 +656,7 @@ Prefix 缓存将固定长前缀写入缓存，再由多个请求复用，适合�
 
 #### 代码示例
 
-以下示例展示创建固定前缀、首次复用和再次复用的完整调用。
+以下示例展示创建固定前缀、首次复用和再次复用的完整调用。示例中后续请求保持 `caching.type=enabled` 以继续扩展缓存；若最后一轮只需读取、不再扩展缓存，可改为 `disabled`。
 
 **选项：cURL**
 
@@ -688,6 +695,8 @@ EOF
 步骤 2：首次复用该前缀缓存。
 
 ```Bash
+# This example keeps caching enabled to extend the cache; set caching type to
+# "disabled" if this request only reads the prefix cache.
 curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -707,6 +716,11 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
 步骤 3：再次复用同一前缀缓存。
 
 ```Bash
+# This example keeps caching enabled to extend the cache. If this final request only reads
+# the cache and no longer extends it, set "caching": {"type": "disabled"};
+# previous_response_id still reads the existing prefix cache.
+# When the prefix cache is no longer reused, delete the creation response
+# (DELETE /responses/{response_id}) to avoid further storage fees; keep IDs still referenced.
 curl https://ark.cn-beijing.volces.com/api/v3/responses \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -761,6 +775,9 @@ second_response = client.responses.create(
 )
 print(second_response)
 
+# This example keeps caching enabled to extend the cache on every request.
+# On a final request that only reads the cache and no longer extends it, you can
+# set caching type to "disabled"; previous_response_id still reads the existing prefix cache.
 third_response = client.responses.create(
     model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
@@ -769,6 +786,9 @@ third_response = client.responses.create(
     thinking={"type": "disabled"},
 )
 print(third_response)
+
+# When the prefix cache is no longer reused, delete the creation response
+# (DELETE /responses/{response_id}) to avoid further storage fees; keep IDs still referenced.
 ```
 
 **选项：Go**
@@ -826,6 +846,9 @@ func main() {
     }
     fmt.Println(second_resp)
 
+    // This example keeps caching enabled to extend the cache on every request.
+    // On a final request that only reads the cache and no longer extends it, you can
+    // set caching type to responses.CacheModeDisabled; previous_response_id still reads the existing prefix cache.
     third_resp, third_err := client.CreateResponses(ctx, &responses.ResponsesRequest{
         Model:              "doubao-seed-2-2-turbo-261215",
         PreviousResponseID: responses.NewOptString(resp.ID),
@@ -840,6 +863,9 @@ func main() {
         return
     }
     fmt.Println(third_resp)
+
+    // When the prefix cache is no longer reused, delete the creation response
+    // (DELETE /responses/{response_id}) to avoid further storage fees; keep IDs still referenced.
 }
 
 func easyMessage(role responses.MessageRole, content string) responses.InputItem {
@@ -893,6 +919,9 @@ public class demo {
         Response resp2 = arkService.createResponse(request2);
         System.out.println(resp2);
         System.out.println("---------------------");
+        // This example keeps caching enabled to extend the cache on every request.
+        // On a final request that only reads the cache and no longer extends it, you can
+        // set caching type to CacheMode.DISABLED; previousResponseId still reads the existing prefix cache.
         ResponsesRequest request3 = ResponsesRequest.builder()
                 .model("doubao-seed-2-2-turbo-261215")
                 .previousResponseId(resp.getId())
@@ -905,6 +934,8 @@ public class demo {
         Response resp3 = arkService.createResponse(request3);
         System.out.println(resp3);
 
+        // When the prefix cache is no longer reused, delete the creation response
+        // (DELETE /responses/{response_id}) to avoid further storage fees; keep IDs still referenced.
         arkService.shutdownExecutor();
     }
 }
@@ -952,6 +983,9 @@ second_response = client.responses.create(
 )
 print(second_response)
 
+# This example keeps caching enabled to extend the cache on every request.
+# On a final request that only reads the cache and no longer extends it, you can
+# set caching type to "disabled"; previous_response_id still reads the existing prefix cache.
 third_response = client.responses.create(
     model="doubao-seed-2-2-turbo-261215",
     previous_response_id=response.id,
@@ -962,6 +996,9 @@ third_response = client.responses.create(
     }
 )
 print(third_response)
+
+# When the prefix cache is no longer reused, delete the creation response
+# (DELETE /responses/{response_id}) to avoid further storage fees; keep IDs still referenced.
 ```
 
 <span id="manage-clear"></span>
@@ -970,7 +1007,7 @@ print(third_response)
 
 #### 设置生命周期
 
-`expire_at` 是可选 UTC Unix 秒时间戳，对响应存储和显式缓存同时生效。使用缓存不会重置生命周期；默认值和取值范围见 [支持模型与使用限制](#explicit-support-limits) 的“自定义过期”行。
+`expire_at` 是可选 UTC Unix 秒时间戳，对响应存储和显式缓存同时生效；默认值为创建时刻后 3 天（259200 秒），最长 7 天（604800 秒），使用缓存不会重置生命周期。自定义取值范围见 [支持模型与使用限制](#explicit-support-limits) 的“自定义过期”行。
 
 **选项：cURL**
 
@@ -1149,7 +1186,7 @@ print(response.model_dump_json())
 
 #### 删除缓存
 
-调用 `DELETE /responses/{responseId}` 删除指定响应及其缓存资源。删除结果通过返回的 `id`、`object=response` 和 `deleted` 判断；`deleted=true` 表示删除成功。
+调用 `DELETE /responses/{responseId}` 删除指定响应及其缓存资源。不再使用的响应或缓存可调用该接口删除，避免后续自然小时继续产生存储费；删除前确认该响应 ID 不再被后续请求引用。删除按现有自然小时账期结算，不承诺立即停止当前自然小时计费或立即退款。删除结果通过返回的 `id`、`object=response` 和 `deleted` 判断；`deleted=true` 表示删除成功。
 
 **选项：cURL**
 
@@ -1249,8 +1286,8 @@ print(response)
 
 删除后核对返回的 `id`、`object=response` 和 `deleted`，并在后续请求核对 `cached_tokens` 与重算输入。删除后的状态变化：
 
-- **删除成功**：返回相同 `id`、`object=response` 和 `deleted=true`，该响应及其缓存资源不再可用。
-- **删除中间轮**：后续轮次在下一次请求重新计算并写入新缓存，重算内容按普通输入计费。
+- **删除成功**：返回相同 `id`、`object=response` 和 `deleted=true`，该响应及其缓存资源不再可用，后续自然小时不再对其缓存计费；当前自然小时账期按现有规则结算。
+- **删除中间轮**：后续轮次在下一次请求重新计算并写入新缓存，重算内容按普通输入计费，并产生新的缓存存储费用。
 - **删除失败**：`deleted=false` 或请求报错时，先核对 `responseId` 和错误信息，不要直接重建链路。
 
 <span id="explicit-observation-billing"></span>
@@ -1280,6 +1317,8 @@ print(response)
 
 缓存有效期跨越多个账期时，每个账期分别计算；不足 1 小时的账期按 1 小时计。例如缓存于 10:57 创建、12:27 过期，会计入 10:00-11:00、11:00-12:00 和 12:00-13:00 三个账期。存储单价和缓存输入单价以 [模型价格](https://ark.volcengine.com/docs/model-pricing) 为准。
 
+如果最后一轮或新链不再需要写入或扩展显式缓存，可将 `caching.type` 设为 `disabled`，避免本轮新增或扩展缓存及其后续存储费；该设置不会删除旧缓存，也不会停止旧缓存的存储费，也不能保证总成本一定降低。已无用的缓存可及时通过 [删除缓存](#manage-clear) 清理，在 TTL 到期前避免后续自然小时继续计费；不要在仍需续接的中间轮随意关闭写入，否则后续不能以该响应为前驱再用 `enabled` 续接（仍可继续 `disabled` 读取链上更早缓存，但不会扩展缓存）。
+
 <span id="explicit-support-limits"></span>
 
 ### 支持模型与使用限制
@@ -1289,11 +1328,12 @@ print(response)
 |任务 |必要配置 |缺省行为 |直接验证 |关键边界 |
 | --- | --- | --- | --- | --- |
 |适用 API |使用 Responses API；`model` 传支持显式缓存的 Model ID，或对应模型的推理接入点 ID（Endpoint ID） |Chat、Messages、Batch 不提供本页的显式缓存接入契约 |请求返回 Responses 响应 ID |显式缓存仅适用于 Responses API |
-|开启 Session 缓存 |`caching.type=enabled`；`store` 实际为 `true` |`caching.type` 默认 `disabled`，不开启也不写入显式缓存；`store` 默认 `true`，但只表示存储响应 |响应回显 `caching.type=enabled`，且 `usage.input_tokens_details.cached_tokens` 大于 0 |`enabled` 是必要条件，不是命中已有缓存的充分条件 |
-|关闭显式缓存 |`caching.type=disabled` |当前轮不读取也不写入显式缓存；后续轮次无法补写本轮上下文 |响应不启用显式缓存 |默认值即关闭；不表示请求失败 |
-|Session 续接 |每轮 `caching.type=enabled`；`previous_response_id` 传紧邻上一轮响应 ID |开始新的响应链，不引用已创建的显式缓存 |每轮响应 ID 链完整，`cached_tokens` 大于 0 |任一前置轮未写入时无法补写；连续多轮建议间隔约 100 毫秒；Session 缓存没有独立的最少输入 Token 门槛 |
-|Prefix 创建 |`caching.type=enabled`；`caching.prefix=true`；输入至少 256 Tokens；`stream` 不能为 `true` |`caching.prefix` 默认 `false`，正常生成响应并写入 Session 缓存 |创建响应返回 `id`，`output_tokens` 为 0 |创建成功不代表后续请求自动命中 |
-|Prefix 复用 |`caching.type=enabled`；`previous_response_id` 传创建响应 ID |未保存或传错 ID 时无法复用该前缀缓存 |后续请求 `cached_tokens` 大于 0 |固定前缀不随每轮更新；多个请求引用同一创建 ID |
+|开启 Session 缓存 |`caching.type=enabled`；`store` 实际为 `true` |`caching.type` 默认 `disabled`，不写入也不扩展显式缓存，但仍可读取已有显式缓存；`store` 默认 `true`，但只表示存储响应 |响应回显 `caching.type=enabled`，且 `usage.input_tokens_details.cached_tokens` 大于 0 |`enabled` 是写入或扩展缓存的必要条件，不是命中已有缓存的充分条件 |
+|关闭写入与扩展 |`caching.type=disabled`（省略时默认） |当前轮不写入、不扩展显式缓存；`store=true` 仍存储响应；不阻止通过 `previous_response_id` 读取已有显式缓存 |与引用同一已缓存链路的 `enabled` 请求对照 `cached_tokens`；本轮不新增缓存 Token |默认值即关闭写入；不表示请求失败；不会删除旧缓存或停止其存储费；`disabled` 响应不能作为后续 `enabled` + `previous_response_id` 的前驱 |
+|读取已有显式缓存 |`previous_response_id` 续接包含已写入缓存响应的链；`caching.type` 可为 `enabled` 或 `disabled` |`caching.type` 默认 `disabled`，但仍可读取链上已有缓存；未传 `previous_response_id` 或整条链从未 `enabled` 时，没有可复用的显式缓存链路 |响应 `usage.input_tokens_details.cached_tokens` 大于 0 |`disabled` 只阻止本轮写入/扩展，不阻止读取；经过多个 `disabled` 响应仍可命中链上更早缓存，不含这些轮新增；`cached_tokens=0` 不能单独证明本轮未写入 |
+|Session 续接 |`previous_response_id` 传紧邻上一轮响应 ID；继续写入或扩展时每轮 `caching.type=enabled`，仅读取时 `disabled` 也可 |不传 `previous_response_id` 时开始新的响应链，不引用已创建的显式缓存 |每轮响应 ID 链完整，`cached_tokens` 大于 0 |`disabled` 响应后不能再用 `enabled` + `previous_response_id` 续接；继续 `disabled` 可读取链上更早缓存（不含 `disabled` 轮新增、不扩展），整条链从未 `enabled` 时无旧缓存可读；或省略 `previous_response_id`、重放完整历史并设 `enabled` 新建链；连续多轮建议间隔约 100 毫秒；Session 缓存没有独立的最少输入 Token 门槛 |
+|Prefix 创建 |`caching.type=enabled`；`caching.prefix=true`；输入至少 256 Tokens；`stream` 不能为 `true` |`caching.prefix` 默认 `false`，在 `caching.type=enabled` 时正常生成响应并写入 Session 缓存 |创建响应返回 `id`，`output_tokens` 为 0 |创建成功不代表后续请求自动命中 |
+|Prefix 复用 |`previous_response_id` 传创建响应 ID；继续写入或扩展时 `caching.type=enabled`，仅读取时 `disabled` 也可 |未保存或传错 ID 时无法复用该前缀缓存 |后续请求 `cached_tokens` 大于 0 |固定前缀不随每轮更新；多个请求引用同一创建 ID；不再使用时删除创建响应以避免后续存储费 |
 |自定义过期 |`expire_at` 为 UTC Unix 秒，晚于创建时刻且不晚于创建时刻加 604800 秒 |使用默认过期时刻：创建时刻加 259200 秒 |响应返回实际 `expire_at` |`expire_at` 对 `store` 与 `caching` 同时生效；使用缓存不重置生命周期 |
 |组合使用 |多轮 `thinking` 与首轮一致；`tools` 只在首轮设置 |配置不一致时无法使用或写入缓存 |请求成功且 `cached_tokens` 大于 0 |`caching.type=enabled` 与 `instructions` 冲突；前置轮启用缓存时不支持 `json_schema`，可改用 `json_object`；后续轮重复设置 `tools` 会冲突 |
 
@@ -1327,8 +1367,8 @@ print(response)
 阶段说明：
 
 - **组织输入**：客户端将稳定内容放在前部，将动态问题放在后部；Session 模式保留响应链，Prefix 模式准备固定前缀。
-- **创建或写入**：隐式缓存自动处理；显式缓存要求 `caching.type=enabled` 且 `store` 实际为 `true`，并返回响应 ID。
-- **复用与观测**：隐式模式依赖输入中可复用的相同前缀，由系统自动匹配；显式模式在后续请求中保持 `caching.type=enabled` 并传入正确的 `previous_response_id`，再通过缓存 Token 判断命中。
+- **创建或写入**：隐式缓存自动处理；显式缓存写入或扩展时要求 `caching.type=enabled` 且 `store` 实际为 `true`，并返回响应 ID；`disabled` 仍会存储响应，但不写入、不扩展缓存。
+- **复用与观测**：隐式模式依赖输入中可复用的相同前缀，由系统自动匹配；显式模式在后续请求中传入正确的 `previous_response_id`，如需继续写入或扩展则保持 `caching.type=enabled`，仅读取已有缓存时 `disabled` 也可命中，再通过缓存 Token 判断命中。
 - **终止**：响应返回、缓存到期或删除、请求失败时结束当前链路。
 
 <span id="hit-expiry"></span>
@@ -1337,8 +1377,8 @@ print(response)
 
 - **命中**：缓存 Token 大于 0，表示本次请求复用了部分缓存输入。
 - **未命中**：缓存 Token 为 0，表示本次没有可计量的缓存读取；不代表缓存能力永久失效。
-- **过期或删除**：到期后不能继续引用旧响应 ID；删除中间轮后，后续内容会在下一次请求重新计算和存储。
-- **模型版本切换**：切换窗口内可能暂时无法命中，但请求仍可能写入缓存并产生存储费用；完成切换后再验证历史轮次。
+- **过期或删除**：到期后不能继续引用旧响应 ID；删除中间轮后，后续内容会在下一次请求重新计算和存储；删除无用缓存可避免后续自然小时存储费，删除前确认不再续接。
+- **模型版本切换**：切换窗口内可能暂时无法命中，但启用显式缓存的请求仍可能写入缓存并产生存储费用；完成切换后再验证历史轮次。
 
 不同 API 的命中字段和模式特有条件分别见 [隐式缓存](#implicit-cache) 和 [显式缓存](#explicit-cache)。
 
@@ -1364,7 +1404,15 @@ print(response)
 
 ### 为什么传入 previous_response_id 后显式缓存仍未命中？
 
-确认首轮和每个后续请求都设置 `caching.type=enabled`，`store` 实际为 `true`，`previous_response_id` 对应正确的前缀创建 ID 或 Session 上一轮 ID，并检查缓存生命周期和版本切换窗口。判定口径见 [命中与失效](#hit-expiry)。
+确认 `previous_response_id` 对应正确的前缀创建 ID 或 Session 上一轮 ID；只要链上存在已写入缓存的响应，`caching.type=disabled` 也可命中，即使前驱本身是 `disabled` 响应，仍会读取链上更早缓存（不包含 `disabled` 轮新增）。整条链从未 `enabled` 时没有旧缓存可读；`enabled` 用于继续写入或扩展，不能以 `disabled` 响应为前驱再设置 `enabled` 续接（会返回 400）。同时检查 `store` 是否实际为 `true`、缓存生命周期和版本切换窗口。判定口径见 [命中与失效](#hit-expiry)。
+
+### 省略 caching 字段会开启显式缓存写入吗？
+
+不会。`caching.type` 默认 `disabled`，省略 `caching` 不会开启显式缓存写入；如需写入或扩展显式缓存，需显式设置 `caching.type=enabled`。隐式缓存不受该字段控制。
+
+### 设置 caching.type=disabled 或删除缓存能停止存储费吗？
+
+将 `caching.type` 设为 `disabled` 只能避免本轮新增或扩展显式缓存及其后续存储费，不会删除旧缓存或停止旧缓存的存储费；已无用的缓存可调用 `DELETE /responses/{responseId}` 删除，在 TTL 到期前避免后续自然小时继续计费。删除按现有自然小时账期结算，不承诺立即停止当前自然小时计费或立即退款；不要删除仍需续接的响应 ID，否则后续会重算并产生普通输入费用和新的缓存存储费。
 
 ### 删除中间轮缓存后为什么费用上升？
 

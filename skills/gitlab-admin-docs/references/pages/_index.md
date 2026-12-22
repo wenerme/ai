@@ -59,8 +59,6 @@ IP is not needed.
 
 - Offering: GitLab Self-Managed
 
-This section describes the prerequisites for configuring GitLab Pages.
-
 > [!note]
 > If your GitLab instance and the Pages daemon are deployed in a private network or behind a firewall,
 > your GitLab Pages websites are only accessible to devices and users with access to the private network.
@@ -632,7 +630,7 @@ To turn it on:
 > For this setting to be effective with multi-node setups, apply it to all App nodes and Sidekiq
 > nodes.
 
-### Using Pages with reduced authentication scope
+### Configure the Pages authentication scope
 
 - Offering: GitLab Self-Managed
 
@@ -737,7 +735,7 @@ To use a proxy for GitLab Pages:
 
 1. Save the file and [reconfigure GitLab](../restart_gitlab.md#reconfigure-a-linux-package-installation) for the changes to take effect.
 
-### Using a custom Certificate Authority (CA)
+### Use a custom certificate authority (CA)
 
 When using certificates issued by a custom CA, access control and
 the [online view of HTML job artifacts](../../ci/jobs/job_artifacts.md#download-job-artifacts)

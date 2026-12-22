@@ -88,7 +88,7 @@ Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedanc
 |**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |
 |**[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
 |**[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |
-|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)**【New】 |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
 |**↳ 图片参考** | | | |
 |**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
 |**↳ 视频参考** | | | |
@@ -100,18 +100,17 @@ Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedanc
 | |9 张图 |9 张图 |9 张图 | \
 | |3 个视频 |3 个视频 |3 个视频 | \
 | |3 个音频 |3 个音频 |3 个音频 |
-|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)**【New】 |◉ |◉ |◉ |
-|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)**【New】 |◉ |◉ |◉ |
-|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)**<blockquote>"generate_audio": "true"</blockquote> |◉ |◉ |◉ |
-|**[联网搜索工具](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef)**【New】 |◉ |◉ |◉ |
+|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)** |◉ |◉ |◉ |
+|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)** |◉ |◉ |◉ |
+|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
 |**[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8)** |◯ |◯ |◯ |
-|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)**<blockquote>"return_last_frame": "true"</blockquote> |◉ |◉ |◉ |
+|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |
 |**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
-|**↳ 输出分辨率**<blockquote>"resolution": "720p"</blockquote> |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
+|**↳ 输出分辨率** |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
 | |1080p（8bit 位深） | | | \
 | |4K（10bit 位深） | | |
 |**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |21:9 |21:9 |21:9 | \
-|**↳ 输出宽高比**<blockquote>"ratio":"16:9"</blockquote> |16:9 |16:9 |16:9 | \
+|**↳ 输出宽高比** |16:9 |16:9 |16:9 | \
 | |4:3 |4:3 |4:3 | \
 | |1:1 |1:1 |1:1 | \
 | |3:4 |3:4 |3:4 | \
@@ -119,26 +118,10 @@ Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedanc
 |**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |24 fps |24 fps |24 fps | \
 |**↳ 输出帧率** | | | |
 |**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |4~15 秒 |4~15 秒 |4~15 秒 | \
-|**↳ 输出时长**<blockquote>"duration": 5</blockquote> | | | |
+|**↳ 输出时长** | | | |
 |**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |mp4 |mp4 |mp4 | \
 |**↳ 输出视频格式** | | | |
-|**离线推理**<blockquote>"service_tier": "flex"</blockquote> |◯ |◯ |◯ |
-|**在线推理限流** |非 4K 分辨率： |企业用户：600 |企业用户：600 | \
-|**↳ 最大 RPM** |企业用户：600 |个人用户：180 |个人用户：180 | \
-| |个人用户：180 | | | \
-| | | | | \
-| |4K 分辨率： | | | \
-| |企业用户：15 | | | \
-| |个人用户：15 | | |
-|**在线推理限流** |非 4K 分辨率： |企业用户：10 |企业用户：10 | \
-|**↳ 最大并发数** |企业用户：10 |个人用户：3 |个人用户：3 | \
-| |个人用户：3 | | | \
-| | | | | \
-| |4K 分辨率： | | | \
-| |企业用户：1 | | | \
-| |个人用户：1 | | |
-|**离线推理限流** |◯ |◯ |◯ | \
-|**↳ TPD** | | | |
+|**离线推理** |◯ |◯ |◯ |
 
 ◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 
@@ -1528,275 +1511,6 @@ func main() {
 }
 
 // poll task status
-func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID string) {
-    fmt.Println("----- polling task status -----")
-    for {
-        getReq := taskID
-        getResp, err := client.GetContentGenerationTask(ctx, getReq)
-        if err != nil {
-            fmt.Printf("get content generation task error: %v\n", err)
-            return
-        }
-
-        status := getResp.Status
-        if status == "succeeded" {
-            fmt.Println("----- task succeeded -----")
-            fmt.Printf("Task ID: %s \n", getResp.ID)
-            fmt.Printf("Model: %s \n", getResp.Model)
-            fmt.Printf("Video URL: %s \n", getResp.Content.Or(model.TaskContent{}).VideoURL.Or(""))
-            fmt.Printf("Completion Tokens: %d \n", getResp.Usage.Or(model.TaskUsage{}).CompletionTokens)
-            fmt.Printf("Created At: %d, Updated At: %d\n", getResp.CreatedAt.Or(0), getResp.UpdatedAt.Or(0))
-            return
-        } else if status == "failed" {
-            fmt.Println("----- task failed -----")
-            if getResp.Error.IsSet() {
-                fmt.Printf("Error Code: %s, Message: %s\n", getResp.Error.Value.Code, getResp.Error.Value.Message)
-            }
-            return
-        } else {
-            fmt.Printf("Current status: %s, Retrying in 10 seconds... \n", status)
-            time.Sleep(10 * time.Second)
-        }
-    }
-}
-```
-
-<span id="c40ed3ef"></span>
-### 使用联网搜索
-
-> 联网搜索能力仅适用于纯文本输入
-
-通过配置 tools.**type** 参数为`web_search`即可使用联网搜索工具。
-* 开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。
-* 实际搜索次数可通过 [查询视频生成任务 API](https://ark.volcengine.com/docs/get-video-generation-task-api) 返回的 usage.tool_usage.**web_search** 字段获取，如果为 0 表示未搜索。
-
-|输入：文本 |输出 |
-|---|---|
-|微距镜头对准叶片上翠绿的玻璃蛙。焦点逐渐从它光滑的皮肤，转移到它完全透明的腹部，一颗鲜红的心脏正在有力地、规律地收缩扩张。 |[视频](https://p9-arcosite.byteimg.com/obj/tos-cn-i-goo7wpa0wc/afad79fc76a34d1fbe7b2c809d1e19f1) | \
-| | | \
-|<Tip> | | \
-|联网搜索玻璃蛙的容貌特征。 | | \
-|</Tip> | |
-
-**选项：Python**
-
-```Python
-import os
-import time
-# Install SDK:  python -m pip install --upgrade arkruntime
-from arkruntime import Ark
-# Make sure that you have stored the API Key in the environment variable ARK_API_KEY
-# Initialize the Ark client to read your API Key from an environment variable
-client = Ark(
-    # This is the default path. You can configure it based on the service location
-    base_url="https://ark.cn-beijing.volces.com/api/v3",
-    # Get API Key：https://ark.volcengine.com/region:cn-beijing/apikey
-    api_key=os.environ.get("ARK_API_KEY"),
-)
-if __name__ == "__main__":
-    print("----- create request -----")
-    create_result = client.content_generation.tasks.create(
-        model="doubao-seedance-2-0-260128", # Replace with Model ID
-        content=[
-            {
-                # text prompt
-                "type": "text",
-                "text": "微距镜头对准叶片上翠绿的玻璃蛙。焦点逐渐从它光滑的皮肤，转移到它完全透明的腹部，一颗鲜红的心脏正在有力地、规律地收缩扩张。"
-            }
-        ],
-        generate_audio=True,
-        ratio="16:9",
-        duration=11,
-        watermark=True,
-        tools=[{"type": "web_search"}],
-    )
-    print(create_result)
-
-    # Polling query section
-    print("----- polling task status -----")
-    task_id = create_result.id
-    while True:
-        get_result = client.content_generation.tasks.get(task_id=task_id)
-        status = get_result.status
-        if status == "succeeded":
-            print("----- task succeeded -----")
-            print(get_result)
-            break
-        elif status == "failed":
-            print("----- task failed -----")
-            print(f"Error: {get_result.error}")
-            break
-        else:
-            print(f"Current status: {status}, Retrying after 10 seconds...")
-            time.sleep(10)
-```
-
-**选项：Java**
-
-```Java
-package com.ark.sample;
-
-import com.volcengine.ark.runtime.models.content_generation.*;
-import com.volcengine.ark.runtime.service.ArkService;
-import okhttp3.ConnectionPool;
-import okhttp3.Dispatcher;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-import java.util.Collections;
-
-public class ContentGenerationTaskExample {
-    // Make sure that you have stored the API Key in the environment variable ARK_API_KEY
-    // Initialize the Ark client to read your API Key from an environment variable
-    static String apiKey = System.getenv("ARK_API_KEY");
-    static ConnectionPool connectionPool = new ConnectionPool(5, 1, TimeUnit.SECONDS);
-    static Dispatcher dispatcher = new Dispatcher();
-    static ArkService service = ArkService.builder()
-           .baseUrl("https://ark.cn-beijing.volces.com/api/v3")
-           // The base URL for model invocation
-           .dispatcher(dispatcher)
-           .connectionPool(connectionPool)
-           .apiKey(apiKey)
-           .build();
-
-    public static void main(String[] args) {
-        String model = "doubao-seedance-2-0-260128"; // Replace with Model ID
-        String prompt = "微距镜头对准叶片上翠绿的玻璃蛙。焦点逐渐从它光滑的皮肤，转移到它完全透明的腹部，一颗鲜红的心脏正在有力地、规律地收缩扩张。";
-
-        Boolean generateAudio = true;
-        String videoRatio = "16:9";
-        Long videoDuration = 11L;
-        Boolean showWatermark = true;
-
-        // Create ContentGenerationTool
-        Tool webSearchTool = Tool.builder().type(ToolType.WEB_SEARCH).build();
-
-        System.out.println("----- create request -----");
-        List<ContentItem> contents = new ArrayList<>();
-
-        // text prompt
-        contents.add(ContentItem.builder()
-                .type(ContentType.TEXT)
-                .text(prompt)
-                .build());
-
-        // Create a video generation task
-        CreateContentGenerationTaskRequest createRequest = CreateContentGenerationTaskRequest.builder()
-                .model(model)
-                .content(contents)
-                .generateAudio(generateAudio)
-                .ratio(videoRatio)
-                .duration(videoDuration)
-                .watermark(showWatermark)
-                .tools(Collections.singletonList(webSearchTool))
-                .build();
-        CreateContentGenerationTaskResponse createResult = service.createContentGenerationTask(createRequest);
-        System.out.println(createResult);
-        // Get the details of the task
-        String taskId = createResult.getId();
-        String getRequest = taskId;
-
-        // Polling query section
-        System.out.println("----- polling task status -----");
-        while (true) {
-            try {
-                ContentGenerationTask getResponse = service.getContentGenerationTask(getRequest);
-                String status = getResponse.getStatus().toString();
-                if ("succeeded".equalsIgnoreCase(status)) {
-                    System.out.println("----- task succeeded -----");
-                    System.out.println(getResponse);
-                    break;
-                } else if ("failed".equalsIgnoreCase(status)) {
-                    System.out.println("----- task failed -----");
-                    System.out.println("Error: " + getResponse.getStatus());
-                    break;
-                } else {
-                    System.out.printf("Current status: %s, Retrying in 10 seconds...", status);
-                    TimeUnit.SECONDS.sleep(10);
-                }
-            } catch (InterruptedException ie) {
-                Thread.currentThread().interrupt();
-                System.err.println("Polling interrupted");
-                break;
-            }
-        }
-    }
-}
-```
-
-**选项：Go**
-
-```Go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    "time"
-
-    "github.com/volcengine/ark-runtime-go/arkruntime"
-    model "github.com/volcengine/ark-runtime-go/arkruntime/model/contentgeneration"
-)
-
-func main() {
-    // Make sure that you have stored the API Key in the environment variable ARK_API_KEY
-    // Initialize the Ark client to read your API Key from an environment variable
-    client := arkruntime.NewClientWithApiKey(
-        // Get your API Key from the environment variable. This is the default mode and you can modify it as required
-        os.Getenv("ARK_API_KEY"),
-        // The base URL for model invocation
-        arkruntime.WithBaseUrl("https://ark.cn-beijing.volces.com/api/v3"),
-    )
-    ctx := context.Background()
-
-    // Model ID
-    modelID := "doubao-seedance-2-0-260128"
-    // Text prompt
-    prompt := "微距镜头对准叶片上翠绿的玻璃蛙。焦点逐渐从它光滑的皮肤，转移到它完全透明的腹部，一颗鲜红的心脏正在有力地、规律地收缩扩张。"
-
-    // Output video parameters
-    generateAudio := true
-    videoRatio := "16:9"
-    videoDuration := int64(11)
-    showWatermark := true
-
-    // Create ContentGenerationTool
-    tools := []model.Tool{
-        {Type: model.ToolTypeWebSearch},
-    }
-
-    // Generate a task
-    fmt.Println("----- create request -----")
-    createReq := &model.CreateContentGenerationTaskRequest{
-        Model:     modelID,
-        GenerateAudio: model.NewOptBool(generateAudio),
-        Ratio:     model.NewOptString(videoRatio),
-        Duration:  model.NewOptInt64(videoDuration),
-        Watermark: model.NewOptBool(showWatermark),
-        Tools:     tools,
-        Content: []model.ContentItem{
-            {
-                // Combination of text prompt and parameters
-                Type: model.ContentTypeText,
-                Text: model.NewOptString(prompt),
-            },
-        },
-    }
-    createResp, err := client.CreateContentGenerationTask(ctx, createReq)
-    if err != nil {
-        fmt.Printf("create content generation error: %v\n", err)
-        return
-    }
-
-    taskID := createResp.ID
-    fmt.Printf("Task Created with ID: %s\n", taskID)
-
-    // 2. Poll task status
-    pollTaskStatus(ctx, client, taskID)
-}
-
-    // poll task status
 func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID string) {
     fmt.Println("----- polling task status -----")
     for {

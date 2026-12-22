@@ -8,17 +8,20 @@
 
 > **警告：使用必读**
 >
-> 调用 Seedance-2.6、Seedance-2.5 或 Seedance-2.5-flash 前，请阅读 [使用前必读](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_compatibility)，了解各任务类型的参数限制。
+> 调用 Seedance-2.6 系列、Seedance-2.5 系列前，请阅读 [使用前必读](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_compatibility)，了解各任务类型的参数限制。
 
-> **注意：模型上新**
+> **说明：限时优惠**
 >
-> **Doubao-Seedance-2.6** 已公开上线，支持 [在线体验](https://ark.volcengine.com/region:cn-beijing/experience/gen_video?model=doubao-seedance-2-6-261215) 与 [API 调用](https://ark.volcengine.com/docs/create-video-generation-task-api)。
+> **Seedance 2.6 flash 开启限时优惠活动，所有分辨率均按刊例价 8 折计费。以 480p 为例，最低降至约 0.24 元 / 秒。**
 >
-> **Doubao-Seedance-2.6-flash** 模型信息详见 [模型详情页](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6-flash)，在线体验与 API 调用即将开放，敬请期待。
+> 活动时间（采用 UTC+8 时区）：
+>
+> - **企业用户**：2026 年 12 月 22 日 21:00 至 2027 年 1 月 31 日 24:00。
+> - **个人用户**：2026 年 12 月 22 日 21:00 至 2027 年 1 月 14 日 24:00。
 
 **模型开通条件**
 
-开通 Seedance-2.6、Seedance-2.5 系列和 Seedance-2.0 系列模型前，请确保您**满足以下任一条件**：
+开通 Seedance-2.6 系列、Seedance-2.5 系列和 Seedance-2.0 系列模型前，请确保您**满足以下任一条件**：
 * **【推荐】账户余额 > 200 元**（[前往充值](https://console.volcengine.com/finance/fund/recharge)）
 * **【推荐】购买 200 元档位及以上专属节省计划，且当前有余额**，购买入口：[购买节省计划](https://console.volcengine.com/common-buy/AI-SavingsPlans%7C%7Cd682ppeeq1mp7kd5q0e0)。
 * 已购买对应模型资源包且有可用余量（[前往购买](https://console.volcengine.com/common-buy/ark_bd%7C%7Cd9li7rchmjlhari755h0)）
@@ -27,10 +30,10 @@
 
 **模型能力**
 
-* **Doubao-Seedance-2.6<sup>==new==</sup>、Doubao-Seedance-2.5 系列**（有声视频 / 无声视频）
+* **Doubao-Seedance-2.6 系列<sup>==new==</sup>、Doubao-Seedance-2.5 系列**（有声视频 / 无声视频）
   * **全模态参考生视频**：输入参考图片、参考视频、参考音频与文本提示词（可选）生成 1 个目标视频。支持仅传入音频。支持生成全新视频、编辑视频、延长视频，支持 30 秒视频连贯直出。
     * **Seedance-2.6、Seedance-2.5**：参考图片 0–30 张、参考视频 0–10 个、参考音频 0–10 段。
-    * **Seedance-2.5-flash**：参考图片 0–10 张、参考视频 0–5 个、参考音频 0–5 段。
+    * **Seedance-2.6-flash、Seedance-2.5-flash**：参考图片 0–10 张、参考视频 0–5 个、参考音频 0–5 段。
   * **图生视频-首尾帧**：输入首帧图片 + 尾帧图片 + 文本提示词（可选）生成 1 个目标视频。
   * **图生视频-首帧**：输入首帧图片 + 文本提示词（可选）生成 1 个目标视频。
   * **文生视频**：输入文本提示词生成 1 个目标视频。
@@ -109,7 +112,7 @@
 * 纯文本
 * 文本（可选）+ 图片
 * 文本（可选）+ 视频
-* 文本（可选）+ 音频（仅 Seedance-2.6 和 Seedance-2.5 系列 支持单独传入音频）
+* 文本（可选）+ 音频（仅 Seedance-2.6 系列和 Seedance-2.5 系列 支持单独传入音频）
 * 文本（可选）+ 图片 + 音频
 * 文本（可选）+ 图片 + 视频
 * 文本（可选）+ 视频 + 音频
@@ -118,7 +121,7 @@
 
 > **注意**
 >
-> Seedance-2.6、Seedance-2.5 系列和 Seedance-2.0 系列均不支持直接上传含有真人人脸的参考图片或视频。
+> Seedance-2.6 系列、Seedance-2.5 系列和 Seedance-2.0 系列均不支持直接上传含有真人人脸的参考图片或视频。
 >
 > 为了便利创作者对肖像的使用，平台推出了以下解决方案，详情参见 [教程](https://ark.volcengine.com/docs/seedance-2-0#5c67c9a1)。
 >
@@ -188,7 +191,7 @@
 >     - **图生视频-首尾帧**：2 张
 >     - **全模态参考生视频**：
 >         - **Seedance-2.6、Seedance-2.5**：30 张
->         - **Seedance-2.5-flash**：10 张
+>         - **Seedance-2.6-flash、Seedance-2.5-flash**：10 张
 >         - **Seedance-2.0 系列**：9 张
 
 **role** `string` | 角色/用途
@@ -224,7 +227,7 @@
 
 输入给模型的视频信息。
 
-方舟平台信任 Seedance-2.6、Seedance-2.5 系列和 Seedance-2.0 系列模型生成的含人脸视频，您可使用**本账号下近 30 天内**由上述模型生成的含人脸原始视频，作为输入素材进行二次创作。
+方舟平台信任 Seedance-2.6 系列、Seedance-2.5 系列和 Seedance-2.0 系列模型生成的含人脸视频，您可使用**本账号下近 30 天内**由上述模型生成的含人脸原始视频，作为输入素材进行二次创作。
 
 详情参见 [教程](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#trust-model-output)。
 
@@ -255,7 +258,7 @@
 >
 > - **分辨率**：480p、720p、1080p、4K
 > - **时长**：
->     - **Seedance-2.6、Seedance-2.5 系列**：
+>     - **Seedance-2.6 系列、Seedance-2.5 系列**：
 >         - 单段视频时长 `[2, 30]` s，所有视频总时长不超过 30 s。
 >         - 在 **[视频编辑任务](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_task_type_intro)** 中，被模型判定为待编辑的视频时长必须为 `[4, 30]` s。
 >     - **Seedance-2.0 系列**：单个视频时长 `[2, 15]` s，所有视频总时长不超过 15 s。
@@ -263,12 +266,12 @@
 >     - **宽高比（宽/高）**：`[0.4, 2.5]`
 >     - **宽高长度（px）**：`[300, 6000]`
 >     - **总像素数**：
->         - **Seedance-2.6、Seedance-2.5 系列**：`[614 × 664 = 407696, 4096 × 2160 = 8847360]`
+>         - **Seedance-2.6 系列、Seedance-2.5 系列**：`[614 × 664 = 407696, 4096 × 2160 = 8847360]`
 >         - **Seedance-2.0 系列**：`[614 × 664 = 407696, 3326 × 2494 = 8295044]`
 >
 > - **数量上限**：
 >     - **Seedance-2.6、Seedance-2.5**：10 个
->     - **Seedance-2.5-flash**：5 个
+>     - **Seedance-2.6-flash、Seedance-2.5-flash**：5 个
 >     - **Seedance-2.0 系列**：3 个
 > - **大小**：单个视频不超过 200 MB。
 > - **帧率（FPS）**：`[24, 60]`
@@ -292,7 +295,7 @@
 
 **模型支持**：
 
-* **Seedance-2.6、Seedance-2.5 系列**：可仅传入音频，也可搭配图片或视频。
+* **Seedance-2.6 系列、Seedance-2.5 系列**：可仅传入音频，也可搭配图片或视频。
 * **Seedance-2.0 系列**：不可单独输入音频，应至少包含 1 个参考视频或图片。
 
 **type** `string` `必选` | 内容类型
@@ -321,11 +324,11 @@
 >
 > - **格式**：`wav`、`mp3`
 > - **时长**：
->     - **Seedance-2.6、Seedance-2.5 系列**：单段音频时长 `[2, 30]` s，所有音频总时长不超过 30 s。
+>     - **Seedance-2.6 系列、Seedance-2.5 系列**：单段音频时长 `[2, 30]` s，所有音频总时长不超过 30 s。
 >     - **Seedance-2.0 系列**：单段音频时长 `[2, 15]` s，所有音频总时长不超过 15 s。
 > - **数量上限**：
 >     - **Seedance-2.6、Seedance-2.5**：10 段
->     - **Seedance-2.5-flash**：5 段
+>     - **Seedance-2.6-flash、Seedance-2.5-flash**：5 段
 >     - **Seedance-2.0 系列**：3 段
 > - **大小**：单段音频不超过 15 MB，请求体大小不超过 64 MB。大文件请勿使用 Base64 编码。
 
@@ -376,7 +379,7 @@
 
 **omni_reference_task_type<sup>==new==</sup>** `string` `默认值 auto` | 任务类型引导
 
-Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括参考生视频、视频编辑和视频延长 3 类子任务。不同任务类型对参数有特殊限制，为减少任务创建后异步报错的情况，可通过本参数指定子任务类型，以提前校验对应限制。
+Seedance-2.6 系列和 Seedance-2.5 系列 的**全模态参考生视频任务**包括参考生视频、视频编辑和视频延长 3 类子任务。不同任务类型对参数有特殊限制，为减少任务创建后异步报错的情况，可通过本参数指定子任务类型，以提前校验对应限制。
 
 * 默认情况下，即 `omni_reference_task_type=auto`：模型根据输入素材和提示词自动判定任务类型，再校验参数取值。如果参数与实际任务类型不兼容，任务将触发 [异步报错](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_async_error)（错误码：[`InvalidParameter.TaskTypeConstraint`](https://ark.volcengine.com/docs/error-codes)）。
 * 显式指定任务类型，即 `omni_reference_task_type` 为 `reference`、`edit` 或 `extend`：接口在提交任务时提前校验对应任务的特殊参数限制。不符合要求时，接口立即报错，任务不会创建。
@@ -394,7 +397,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 **模型支持**：
 
-* `Seedance-2.6`
+* `Seedance-2.6 系列`
 * `Seedance-2.5 系列`
 
 **resolution** `string` | 视频分辨率
@@ -403,13 +406,14 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 > **说明**
 >
-> * `Seedance-2.6` 和 `Seedance-2.5` 输出的 1080p、4K 视频，以及 `Seedance-2.0` 输出的 4K 视频，均采用 10bit 位深与 H.265/HEVC 编码。
+> * `Seedance-2.6` 和 `Seedance-2.5` 输出的 1080p、4K 视频，`Seedance-2.6-flash` 输出的 1080p 视频，以及 `Seedance-2.0` 输出的 4K 视频，均采用 10bit 位深与 H.265/HEVC 编码。
 >   * 相较于一般的 8bit 位深，10bit 位深能够保留更丰富的色彩层次与更平滑的渐变过渡，满足专业影视制作与 HDR 视频内容的要求。
 >   * H.265/HEVC 编码在少数播放环境中可能不兼容。如遇问题，建议升级系统、更换设备，或使用 VLC、MPV、QuickTime Player 等播放器查看。播放兼容性说明详见 [10bit 位深与 H.265/HEVC 编码视频播放兼容性说明](https://ark.volcengine.com/docs/seedance-2-0#4k_player)。
 
 **模型支持**：
 
 * **Seedance-2.6**：默认值 `720p`；可选值 `720p`、`1080p`、`4k`
+* **Seedance-2.6-flash**：默认值 `720p`；可选值 `480p`、`720p`、`1080p`
 * **Seedance-2.5**：默认值 `720p`；可选值 `480p`、`720p`、`1080p`、`4k`
 * **Seedance-2.5-flash**：默认值 `720p`；可选值 `480p`、`720p`
 * **Seedance-2.0**：默认值 `720p`；可选值 `480p`、`720p`、`1080p`、`4k`
@@ -423,7 +427,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 不同模型的取值限制和 `adaptive` 适配规则
 
-|任务类型 | |Seedance-2.6、Seedance-2.5 系列 |Seedance-2.0 系列 |
+|任务类型 | |Seedance-2.6 系列、Seedance-2.5 系列 |Seedance-2.0 系列 |
 |---|---|---|---|
 |文生视频 | |支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择 |支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择 | \
 | | |> 支持 `adaptive` 或指定宽高比 |> 支持 `adaptive` 或指定宽高比 |
@@ -438,7 +442,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 图生视频，选择的宽高比与您上传的图片宽高比不一致时，方舟会对您的图片进行裁剪，裁剪时会居中裁剪，详细规则见 [图片裁剪规则](https://ark.volcengine.com/docs/video-generation-tutorial#f76aafc8)。
 
-| 分辨率 | 宽高比 | 宽高像素值 Seedance-2.6、Seedance-2.5 系列 | 宽高像素值 Seedance-2.0 系列 |
+| 分辨率 | 宽高比 | 宽高像素值 Seedance-2.6 系列、Seedance-2.5 系列 | 宽高像素值 Seedance-2.0 系列 |
 | --- | --- | --- | --- |
 | 480p<br>（Seedance-2.6 不支持） | `16:9` | 854×480 | 864×496 |
 | ^^ | `4:3` | 752×560 | 752×560 |
@@ -458,7 +462,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 | ^^ | `3:4` | 1248×1664 | 1248×1664 |
 | ^^ | `9:16` | 1080×1920 | 1080×1920 |
 | ^^ | `21:9` | 2206×946 | 2206×946 |
-| 4K<br>（Seedance-2.5-flash、Seedance-2.0-fast/mini 暂不支持） | `16:9` | 3840×2160 | 3840×2160 |
+| 4K<br>（Seedance-2.6-flash、Seedance-2.5-flash、Seedance-2.0-fast/mini 暂不支持） | `16:9` | 3840×2160 | 3840×2160 |
 | ^^ | `4:3` | 3326×2494 | 3326×2494 |
 | ^^ | `1:1` | 2880×2880 | 2880×2880 |
 | ^^ | `3:4` | 2494×3326 | 2494×3326 |
@@ -467,7 +471,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 > **说明：注意**
 >
-> Seedance-2.6 和 Seedance-2.5 系列 在**视频编辑、视频延长、首帧 / 首尾帧生视频任务**（详见 [任务类型与判定条件](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_task_type_intro)）存在特殊限制： * 仅支持配置`ratio`为 `adaptive`，不支持指定具体宽高比。 * 视频编辑 / 视频延长任务中，模型根据提示词意图选定待编辑视频或待延长视频，并自动保持输出视频宽高比和待编辑视频或待延长视频一致。 * 首帧 / 首尾帧生视频任务中，模型自动保持输出视频宽高比和 `first_frame` 指定的首帧图片一致。
+> Seedance-2.6 系列和 Seedance-2.5 系列 在**视频编辑、视频延长、首帧 / 首尾帧生视频任务**（详见 [任务类型与判定条件](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_task_type_intro)）存在特殊限制： * 仅支持配置`ratio`为 `adaptive`，不支持指定具体宽高比。 * 视频编辑 / 视频延长任务中，模型根据提示词意图选定待编辑视频或待延长视频，并自动保持输出视频宽高比和待编辑视频或待延长视频一致。 * 首帧 / 首尾帧生视频任务中，模型自动保持输出视频宽高比和 `first_frame` 指定的首帧图片一致。
 
 **duration** `integer` | 视频时长
 
@@ -480,10 +484,10 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 | 模型 | **duration** = `-1` 取值规则 |
 | --- | --- |
 | Seedance-2.0 系列 | 模型在 `duration` 的有效取值范围内，自主选择合适的视频长度（整数秒）。 |
-| Seedance-2.6、Seedance-2.5 系列（视频编辑任务） | 模型根据提示词意图选定待编辑视频，并自动保持输出视频时长和待编辑视频基本一致，不支持另行设置。 | \
+| Seedance-2.6 系列、Seedance-2.5 系列（视频编辑任务） | 模型根据提示词意图选定待编辑视频，并自动保持输出视频时长和待编辑视频基本一致，不支持另行设置。 | \
 | |> 输出时长可能为非整数秒 | \
 | |> 输出时长可能略短于待编辑视频，误差约 0.4 秒 |
-| Seedance-2.6、Seedance-2.5 系列（其他任务类型） | 模型在 `duration` 的有效取值范围内，自主选择合适的视频长度（整数秒）。 |
+| Seedance-2.6 系列、Seedance-2.5 系列（其他任务类型） | 模型在 `duration` 的有效取值范围内，自主选择合适的视频长度（整数秒）。 |
 
 > **说明：duration 返回值说明**
 >
@@ -493,13 +497,13 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 > **说明**
 >
-> Seedance-2.6 和 Seedance-2.5 系列 在**视频编辑任务**（详见 [任务类型与判定条件](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_task_type_intro)）存在特殊限制：
+> Seedance-2.6 系列和 Seedance-2.5 系列 在**视频编辑任务**（详见 [任务类型与判定条件](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_task_type_intro)）存在特殊限制：
 > * 仅支持配置`duration`为 `-1`，不支持指定具体输出时长。
 > * 传入的待编辑视频时长需在 `[4, 30]s` 内，否则将触发报错。
 
 **模型支持**：
 
-* **Seedance-2.6、Seedance-2.5 系列**：默认值 `-1`；取值范围 `[4, 30]`；或设置为 `-1`（智能选择）
+* **Seedance-2.6 系列、Seedance-2.5 系列**：默认值 `-1`；取值范围 `[4, 30]`；或设置为 `-1`（智能选择）
 * **Seedance-2.0 系列**：取值范围 `[4, 15]`；或设置为 `-1`（智能选择）
 
 **generate_audio** `boolean` `默认值 true` | 生成有声视频
@@ -539,7 +543,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 **模型支持**：
 
-* `Seedance-2.6`
+* `Seedance-2.6 系列`
 * `Seedance-2.5 系列`
 
 **return_last_frame** `boolean` `默认值 false` | 返回尾帧
@@ -640,7 +644,7 @@ Seedance-2.6 和 Seedance-2.5 系列 的**全模态参考生视频任务**包括
 
 指定使用的工具类型。
 
-* `web_search`：联网搜索工具。开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。[阅读教程](https://ark.volcengine.com/docs/seedance-2-0#c40ed3ef) 获取详细代码示例。
+* `web_search`：联网搜索工具。开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。
 
 > **说明**
 >

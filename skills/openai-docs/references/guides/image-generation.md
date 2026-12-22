@@ -4134,7 +4134,7 @@ end
 
 ### Supported models
 
-When using image generation in the Responses API, `gpt-5` and newer models should support the image generation tool. [Check the model detail page for your model](https://developers.openai.com/api/docs/models) to confirm if your desired model can use the image generation tool.
+In the Responses API, set the top-level `model` to a [supported model](https://developers.openai.com/api/docs/guides/tools-image-generation.md#supported-models) such as `gpt-6.3-astra`. The top-level model decides when to call the `image_generation` tool. The tool's `model` field selects the image model that generates or edits the image.
 
 ## Cost and latency
 

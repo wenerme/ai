@@ -16,13 +16,13 @@ Learn when and how to compact long-running conversations in the [conversation st
 
 Content type: `application/json`
 
-- `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string or null`
+- `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string or null`
 
   Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](/api/docs/models) to browse and compare available models.
 
   For [Daybreak](/api/docs/guides/daybreak), use an explicit model ID approved for your project.
 
-  - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+  - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](/api/docs/models) to browse and compare available models.
 
@@ -75,6 +75,8 @@ Content type: `application/json`
     - `"gpt-5.6-cyber"`
 
     - `"gpt-6-cyber"`
+
+    - `"gpt-6.2-cyber"`
 
     - `"gpt-rosalind-research"`
 

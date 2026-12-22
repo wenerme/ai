@@ -31,6 +31,7 @@ Monitor AI agent sessions, audit logs, and developer exposure across your organi
   - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269500) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_dashboard_side_panels`. Disabled by default.
   - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643580) in GitLab 19.7.
 - Feature flag `ai_governance_sessions_api` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630933) in GitLab 19.7.
+- Review order,  column, and  on the  card [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280619) in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_violations`. Disabled by default.
 
 > [!flag]
 > The availability of some tiles and cards on this page is controlled by feature flags.
@@ -192,6 +193,25 @@ or **GitLab MCP server**.
 Select a session to see its details in a side panel.
 To open the [AI audit event report](ai-audit-events.md), select
 .
+
+#### Sessions that need review
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+On GitLab Self-Managed and GitLab Dedicated, this feature requires
+ClickHouse configured and enabled for analytics.
+
+The card lists sessions that need review first, then reviewed sessions, then the latest other sessions.
+
+The  column shows
+when a session has a violation that is still detected or in review, and
+ when every violation in the session is resolved or dismissed.
+
+When a session needs review, select
+to open the AI audit event report filtered to sessions with violations,
+with the same date range and  setting.
 
 ### Most active users
 

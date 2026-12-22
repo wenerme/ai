@@ -55,7 +55,6 @@ To disable artifacts site-wide:
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:

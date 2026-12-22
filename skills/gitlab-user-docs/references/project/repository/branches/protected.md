@@ -37,7 +37,7 @@ Configure protected branches for individual projects or for all projects in a gr
 > For more information, see
 > [rules across groups and projects](protection_rules.md#rules-across-groups-and-projects).
 
-> [!tip]
+> [!note]
 > When you protect a branch name or pattern, consider also protecting the same
 > name or pattern for tags. Git allows branches and tags to share the same name, so
 > protecting both ensures consistent access controls across all references.
@@ -432,7 +432,7 @@ You can configure these permissions through the API only. Use this feature for:
 
 - Regulatory compliance: Ensure only authorized personnel can modify branch protections.
 - Large organizations: Prevent accidental removal of protections across multiple repositories.
-- Automated governance: Enable scripts to create admin-only protections that development teams
+- Automated governance: Enable scripts to create administrator-only protections that development teams
   cannot override.
 
 For information about valid access levels and constraints for unprotect permissions, see

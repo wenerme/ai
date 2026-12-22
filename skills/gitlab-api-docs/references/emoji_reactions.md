@@ -377,5 +377,5 @@ Example request:
 ```shell
 curl --request DELETE \
   --header "PRIVATE-TOKEN: <your_access_token>" \
-  --url "https://gitlab.example.com/api/v4/projects/1/issues/80/award_emoji/345"
+  --url "https://gitlab.example.com/api/v4/projects/1/issues/80/notes/1/award_emoji/345"
 ```

@@ -264,7 +264,7 @@ curl --request POST \
   --form "key=$KEY_PEM"
 ```
 
-Create a new Pages domain with an [automatic certificate](../user/project/pages/custom_domains_ssl_tls_certification/lets_encrypt_integration.md#enabling-lets-encrypt-integration-for-your-custom-domain):
+Create a new Pages domain with an [automatic certificate](../user/project/pages/custom_domains_ssl_tls_certification/lets_encrypt_integration.md#turn-on-lets-encrypt-integration-for-your-custom-domain):
 
 ```shell
 curl --request POST \

@@ -309,6 +309,7 @@ GitLab Duo Code Review was not automatically added because your account requires
 GitLab Duo Enterprise. Contact your administrator to upgrade your account.
 ```
 
-Contact your administrator to ask them to
-[purchase a GitLab Duo Enterprise seat](../../../subscriptions/subscription-add-ons.md#purchase-gitlab-duo)
-and assign it to you.
+To resolve this error, ask your administrator to either:
+
+- Make sure you meet the [prerequisites for Code Review Flow](../../duo_agent_platform/flows/foundational_flows/code_review/_index.md#prerequisites).
+- Assign you a GitLab Duo Enterprise seat, if your organization has GitLab Duo Enterprise.

@@ -79,7 +79,7 @@ In the Roadmap view, you can also filter by the epics':
 - Your Reaction
 - Groups
 
-[Filtering a GitLab epics roadmap by 'Documentation Update' label, showing additional filter options in the dropdown .]
+[Filtering a GitLab epics roadmap by 'Documentation Update' label, showing additional filter options in the dropdown list.]
 
 From an epic, you can also [view the roadmap filtered to this epic's descendants](../../work_items/child_items.md#view-child-epics-on-a-roadmap).
 

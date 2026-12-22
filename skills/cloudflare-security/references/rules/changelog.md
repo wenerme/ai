@@ -19,6 +19,36 @@ image: https://developers.cloudflare.com/rules/changelog/og.png?v=0e682d94f4e7c3
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/rules.xml)
 
+## 2026-12-22
+
+
+**Origin TLS key exchange group now available in Rulesets**
+
+Cloudflare Rules can now report the TLS key exchange group that Cloudflare negotiated with your origin server. Use the new `cf.tls_origin_key_exchange_group` field to check whether your origin connections use a [hybrid post-quantum key exchange](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement).
+
+| Negotiated group | What it tells you |
+| --- | --- |
+| `X25519MLKEM768` | The origin connection used a hybrid post-quantum key exchange that combines `X25519` with `ML-KEM-768`. |
+| `X25519` | The origin connection used a classical elliptic-curve key exchange. |
+| `P-256` | The origin connection used a classical elliptic-curve key exchange. |
+| Empty (`""`) | Cloudflare did not connect to your origin over TLS for this response, for example on a cache hit. |
+
+This field complements [`cf.tls_client_key_exchange_group`](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/cf.tls_client_key_exchange_group/), which describes the connection from the browser or client to Cloudflare. Together, they show whether both halves of a request were protected with post-quantum key agreement.
+
+The field is available in response phases, including Response Header Transform Rules and custom error rules. No additional entitlement is required.
+
+#### Example: Record the origin key exchange group
+
+To see which groups your origins negotiate, create a [Response Header Transform Rule](https://developers.cloudflare.com/rules/transform/response-header-modification/) that sets a response header, such as `X-Origin-TLS-Key-Exchange-Group`, with this expression as its dynamic value:
+
+```txt
+cf.tls_origin_key_exchange_group
+```
+
+Responses served from cache did not use an origin connection, so the header is empty on cache hits.
+
+For field values and details, refer to the [`cf.tls_origin_key_exchange_group` field reference](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/cf.tls_origin_key_exchange_group/).
+
 ## 2026-12-18
 
 
@@ -37,6 +67,56 @@ For example, a rule with this expression and the Disable Google tag gateway sett
 The setting is available on all plans, in the dashboard and through the API (`"disable_google_tag_gateway": true`). If your own page code loads the Google tag from a hostname's measurement path, keep Google tag gateway on for that hostname; otherwise those requests go to your origin and the tags stop reporting.
 
 For details, refer to [Zone-level configuration](https://developers.cloudflare.com/google-tag-gateway/#zone-level-configuration).
+
+## 2026-12-16
+
+
+**Add response headers to block responses and custom errors**
+
+You can now add HTTP headers to the responses that Cloudflare returns when a rule blocks a request or serves a custom error:
+
+- Custom responses for the *Block* action in [WAF custom rules](https://developers.cloudflare.com/waf/custom-rules/create-api/#example-c) and [rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/#response-headers-for-block-action)
+- [Custom error rules](https://developers.cloudflare.com/rules/custom-errors/reference/parameters/#response-headers)
+
+Each header has either a literal `value` or an `expression` that returns a string. Cloudflare adds headers in the order you list them, up to 30 headers per rule. Use them to tell API clients why a request was blocked, or to point visitors to a support page.
+
+For example, this custom response for a block action adds a static header and a header built from the request path:
+
+```json
+"action_parameters": {
+  "response": {
+    "status_code": 403,
+    "content": "{\"error\": \"Request blocked\"}",
+    "content_type": "application/json",
+    "headers": [
+      { "name": "X-Block-Reason", "value": "waf-attack-score" },
+      { "name": "X-Request-Path", "expression": "http.request.uri.path" }
+    ]
+  }
+}
+```
+
+Response headers are available in the API on any plan that supports custom block responses or custom error rules.
+
+## 2026-12-16
+
+
+**Remove a known prefix or suffix with strip functions**
+
+Cloudflare Rules supports two new functions for removing a known value from the start or end of a string. All HTTP products support these functions on all plans:
+
+- `strip_prefix()` removes a prefix from the start of a value.
+- `strip_suffix()` removes a suffix from the end of a value.
+
+Each function removes the prefix or suffix once, and returns the value unchanged if it does not match. Matching is exact and case-sensitive. If the input value is nil, these functions return nil.
+
+For example, this expression removes your domain from the hostname to compare only the subdomain:
+
+```txt
+strip_suffix(http.host, ".example.com") in {"shop" "store"}
+```
+
+For details, refer to the [`strip_prefix()`](https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#strip_prefix) and [`strip_suffix()`](https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#strip_suffix) function references.
 
 ## 2026-12-11
 

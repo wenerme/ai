@@ -254,6 +254,12 @@ A `AuditEventsStreamingInstanceHeaderID` is a global ID. It is encoded as a stri
 
 An example `AuditEventsStreamingInstanceHeaderID` is: `"gid://gitlab/AuditEvents::Streaming::InstanceHeader/1"`.
 
+## `AuthnOauthApplicationID`
+
+A `AuthnOauthApplicationID` is a global ID. It is encoded as a string.
+
+An example `AuthnOauthApplicationID` is: `"gid://gitlab/Authn::OauthApplication/1"`.
+
 ## `AuthzLdapAdminRoleLinkID`
 
 A `AuthzLdapAdminRoleLinkID` is a global ID. It is encoded as a string.

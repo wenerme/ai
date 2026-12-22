@@ -26,6 +26,9 @@ Git abuse rate limiting does not apply to instance administrators, [deploy token
 
 ## Automatic ban notifications
 
+The email notification includes the IP address of the request that exceeded the limit, when one is available.
+Only administrators see the IP address.
+
 If automatic banning is disabled, a user is not banned automatically when they exceed the limit. However, notifications are still sent to the users listed under **Send notifications to**. You can use this setup to determine the correct values of the rate limit settings before enabling automatic banning.
 
 If automatic banning is enabled, an email notification is sent when a user is about to be banned, and the user is automatically banned from the GitLab instance.

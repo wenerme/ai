@@ -1771,7 +1771,7 @@ MCP 工具调用 `object`
 
 **caching** `object` | 上下文缓存
 
-是否为本次请求开启上下文缓存。
+上下文缓存配置，用于控制显式缓存的写入或扩展；不单独禁止读取已有显式缓存，也不控制隐式缓存。
 
 > **说明**
 >
@@ -1781,7 +1781,7 @@ MCP 工具调用 `object`
 
 `caching.prefix`
 
-是否仅写入前缀缓存，不生成回复。`true` 只写缓存，不返回模型输出；`false` 正常生成回复并写缓存。
+是否仅写入前缀缓存，不生成回复。在 `caching.type=enabled` 时，`true` 只写前缀缓存，不返回模型输出；`false` 正常生成回复，并写入或扩展缓存。
 
 **type** `string` `默认值 disabled` | 缓存模式
 
@@ -1789,8 +1789,8 @@ MCP 工具调用 `object`
 
 缓存模式。
 
-* `enabled`：开启上下文缓存。
-* `disabled`：关闭上下文缓存。
+* `enabled`：写入或扩展显式缓存。
+* `disabled`：不写入、不扩展显式缓存，但不单独禁止通过 `previous_response_id` 读取已写入缓存的响应，也不关闭隐式缓存。
 
 **context_management** `object` | 上下文管理
 
@@ -4316,13 +4316,13 @@ AI 搜索过程中对本轮搜索结果的总结性文字，概括从搜索结�
 
 **caching** `object` | 上下文缓存
 
-是否开启缓存。
+本次响应返回的上下文缓存配置，回显请求中的 caching 设置；配置回显不等于实际读取行为。
 
 **prefix** `boolean` | 仅写缓存
 
 `caching.prefix`
 
-是否仅写入前缀缓存，不生成回复。`true` 只写缓存，不返回模型输出；`false` 正常生成回复并写缓存。
+是否仅写入前缀缓存，不生成回复。在 `caching.type=enabled` 时，`true` 只写前缀缓存，不返回模型输出；`false` 正常生成回复，并写入或扩展缓存。
 
 **type** `string` `默认值 disabled` | 缓存模式
 
@@ -4330,8 +4330,8 @@ AI 搜索过程中对本轮搜索结果的总结性文字，概括从搜索结�
 
 缓存模式。
 
-* `enabled`：开启上下文缓存。
-* `disabled`：关闭上下文缓存。
+* `enabled`：写入或扩展显式缓存。
+* `disabled`：不写入、不扩展显式缓存，但不单独禁止通过 `previous_response_id` 读取已写入缓存的响应，也不关闭隐式缓存。
 
 **context_management** `object` | 上下文管理
 

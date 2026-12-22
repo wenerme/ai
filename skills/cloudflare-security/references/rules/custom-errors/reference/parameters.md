@@ -74,6 +74,44 @@ If you create an HTML error response, make sure the `referrer` meta tag is not p
 <meta name="referrer" (...) />
 ```
 
+### Response headers
+
+API name: **`headers`** `Array<Object>` Optional
+
+A list of HTTP headers to add to the error response, in order. This parameter is only available in the API.
+
+Each header object has a `name` and exactly one of the following:
+
+- **`value`** `String`: A literal header value, up to 4,096 characters.
+- **`expression`** `String`: An expression that returns a string, such as `http.request.uri.path`. Expressions support the functions available in [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) and the fields available in custom error rules.
+
+You can configure up to 30 headers. If you use the same name more than once, Cloudflare adds one header for each entry.
+
+The following headers are reserved and cannot be set:
+
+- `Content-Type` (use the `content_type` parameter instead)
+- `Cache-Control`
+- `Expires`
+- `Referrer-Policy`
+- `X-Frame-Options`
+- `Content-Encoding`
+
+Headers whose names start with `cf-` or `x-cf-`, and other headers that [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/#important-remarks) cannot modify, are also rejected.
+
+For example:
+
+```json
+"action_parameters": {
+  "content": "{\"error\": \"Service unavailable\"}",
+  "content_type": "application/json",
+  "status_code": 503,
+  "headers": [
+    { "name": "X-Error-Source", "value": "custom-error-rule" },
+    { "name": "X-Request-Path", "expression": "http.request.uri.path" }
+  ]
+}
+```
+
 ## Custom error assets
 
 A [custom error asset](https://developers.cloudflare.com/rules/custom-errors/#custom-error-assets) corresponds to a web resource such as an HTML web page (including any referenced images, CSS, and JavaScript code) that Cloudflare fetches and saves based on a URL you provide, to be served to visitors as an error page.
@@ -125,5 +163,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/rules/custom-errors/reference/parameters/#page","headline":"Custom Errors parameters","description":"Configurable parameters for custom error rules.","url":"https://developers.cloudflare.com/rules/custom-errors/reference/parameters/","inLanguage":"en","image":"https://developers.cloudflare.com/rules/custom-errors/reference/parameters/og.png?v=0a7fe7d26b97cc7f","dateModified":"2026-04-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/rules/custom-errors/reference/parameters/#page","headline":"Custom Errors parameters","description":"Configurable parameters for custom error rules.","url":"https://developers.cloudflare.com/rules/custom-errors/reference/parameters/","inLanguage":"en","image":"https://developers.cloudflare.com/rules/custom-errors/reference/parameters/og.png?v=0a7fe7d26b97cc7f","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

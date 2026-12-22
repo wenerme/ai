@@ -354,7 +354,7 @@ Example request:
 ```shell
 curl --request GET \
   --header "PRIVATE-TOKEN: <your_access_token>" \
-  --url "https://gitlab.example.com/api/v4/projects/20/cluster_agents/5/token/1"
+  --url "https://gitlab.example.com/api/v4/projects/20/cluster_agents/5/tokens/1"
 ```
 
 Example response:

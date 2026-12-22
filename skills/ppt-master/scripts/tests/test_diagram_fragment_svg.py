@@ -415,7 +415,8 @@ class DiagramFragmentTests(unittest.TestCase):
         return root, summary
 
     def _export(self, *fragments: ET.Element, host_attrs: str = "", facets: int = 0,
-                view_box: str = "0 0 1280 720") -> ET.Element:
+                view_box: str = "0 0 1280 720", expected_panel_gap: float | None = None,
+                expected_readability: str | None = None) -> ET.Element:
         body = "".join(ET.tostring(el, encoding="unicode") for el in fragments)
         slide = self.project / "svg_output/01_flow.svg"
         slide.write_text(
@@ -425,7 +426,14 @@ class DiagramFragmentTests(unittest.TestCase):
         )
         result = SVGQualityChecker(quick_generate=True, canonical_authoring=True).check_file(str(slide))
         self.assertEqual(result["errors"], [])
-        self.assertEqual(result["warnings"], [])
+        # Preserve the measured type sizes of fixtures that exercise tight geometry and wrapping.
+        expected_rules = [expected_readability] if expected_readability else []
+        if expected_panel_gap is not None:
+            # These dense fixtures exercise card borders and native shape recovery.
+            finding, = [item for item in result["diagnostics"] if item["rule"] == "crowded_sibling_panels"]
+            self.assertEqual(finding["metrics"]["gap_px"], expected_panel_gap)
+            expected_rules.append("crowded_sibling_panels")
+        self.assertCountEqual([item["rule"] for item in result["diagnostics"]], expected_rules, result["warnings"])
         expected = [el for f in fragments for el in f.findall("./g[@data-pptx-object='connector']")]
         arrows = sum(edge.find("path[@marker-end]") is not None for edge in expected)
         self.assertEqual(result["info"]["carrier_receipt"]["geometry"]["marker_uses"]["end"], arrows)
@@ -1435,7 +1443,8 @@ class DiagramFragmentTests(unittest.TestCase):
         root, _ = self._render(spec)
         for block in root.iter("text"):
             self.assertNotIn("•", [line.strip() for line in block.itertext()])
-        self.assertEqual(len(self._export(root).findall(".//a:buChar", NS)), 8)
+        xml = self._export(root)
+        self.assertEqual(len(xml.findall(".//a:buChar", NS)), 8)
 
     def test_shared_pyramid_taper_is_collinear_in_native_drawingml(self) -> None:
         for direction, mode, apex in (("up", "side", "flat"), ("down", "inside", "flat"),
@@ -2189,7 +2198,7 @@ class DiagramFragmentTests(unittest.TestCase):
                 root, _ = self._render(_spec(nodes=nodes, variant=variant))
                 ids = [e.get("id") for e in root.iter() if e.get("id")]
                 self.assertEqual(len(ids), len(set(ids)))
-                xml = self._export(root)
+                xml = self._export(root, expected_panel_gap=8.49 if variant == "stairs-front" else None)
                 self.assertEqual(len(_native_shapes(xml, "blockArc")), 1 + int(variant == "color-snake"))
                 self.assertGreaterEqual(len(_native_shapes(xml, "roundRect")), 6)
 
@@ -2640,7 +2649,8 @@ class DiagramFragmentTests(unittest.TestCase):
                      nodes=[dict(id="a", title="甲乙\n丙丁戊", body="甲\n乙丙\n丁戊"), dict(id="b", title="完")])
         spec["theme"].update(title_size=32, body_size=14)
         root, _ = self._render(spec)
-        self.assertEqual(len(self._export(root).findall(".//a:br", NS)), 6)
+        xml = self._export(root, expected_readability="readability_small_text_ratio")
+        self.assertEqual(len(xml.findall(".//a:br", NS)), 6)
         paint = diagram_fragment_svg.items.render
         with patch.object(diagram_fragment_svg.items, "render",
                           lambda *args: paint(*args).replace(" dy=", " data-dy=")):
@@ -2663,7 +2673,7 @@ class DiagramFragmentTests(unittest.TestCase):
         self.assertEqual((root.get("stroke"), root.get("stroke-width")), ("none", "1"))
         host = ET.Element("g", id="stage", **{"data-pptx-bounds": "0 0 1280 720", "stroke-width": "12"})
         host.append(root)
-        xml = self._export(host)
+        xml = self._export(host, expected_panel_gap=2.0)
         self.assertEqual([int(p.find("a:ln", NS).get("w")) for p in _native_shapes(xml, "roundRect")],
                          [EMU_PER_PX, EMU_PER_PX])
 

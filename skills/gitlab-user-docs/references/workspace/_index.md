@@ -47,7 +47,7 @@ To manage workspaces from a project:
 > When you terminate a workspace, GitLab deletes any unsaved or uncommitted data
 > in that workspace. The data cannot be recovered.
 
-### Deleting resources associated with a workspace
+### Resources deleted with a workspace
 
 When you terminate a workspace, you delete all resources associated with the workspace.
 When you delete a project, `agentk`, user, or token associated with a running workspace:

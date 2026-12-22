@@ -3085,15 +3085,15 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            3.7471元
+            3.747元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            22.4826元
+            22.483元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            22.4826元
+            22.483元
           </td>
         </tr>
 
@@ -3103,7 +3103,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            14.9884元
+            14.988元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -3129,15 +3129,15 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            3.7471元
+            3.747元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            22.4826元
+            22.483元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            22.4826元
+            22.483元
           </td>
         </tr>
 
@@ -3147,7 +3147,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            14.9884元
+            14.988元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -5507,11 +5507,11 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            1.87355元
+            1.874元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            11.2413元
+            11.241元
           </td>
         </tr>
 
@@ -5521,11 +5521,11 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            7.4942元
+            7.494元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            29.9758元
+            29.977元
           </td>
         </tr>
 
@@ -13037,7 +13037,7 @@
           </td>
         </tr>
 
-        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.6</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr>
+        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.6</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr>
       </tbody>
     </table>
   </Tab>
@@ -13085,7 +13085,7 @@
           </td>
         </tr>
 
-        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>21.875元</p></td><td style={{ verticalAlign: "top" }}><p>109.376元</p></td></tr>
+        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>思考与非思考（默认开启思考）</p></td><td style={{ verticalAlign: "top" }}><p>21.875元</p></td><td style={{ verticalAlign: "top" }}><p>109.376元</p></td></tr>
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
@@ -13111,7 +13111,7 @@
           </td>
         </tr>
 
-        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>21.875元</p></td><td style={{ verticalAlign: "top" }}><p>109.376元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td></tr>
+        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>21.875元</p></td><td style={{ verticalAlign: "top" }}><p>109.376元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td></tr>
       </tbody>
     </table>
   </Tab>
@@ -13159,7 +13159,7 @@
           </td>
         </tr>
 
-        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td></tr>
+        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td></tr>
       </tbody>
     </table>
   </Tab>
@@ -13207,7 +13207,7 @@
           </td>
         </tr>
 
-        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p><blockquote><a href="/zh/model-studio/context-cache">上下文缓存</a>享有折扣</blockquote></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p><blockquote><a href="/zh/model-studio/context-cache">上下文缓存</a>享有折扣</blockquote></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td></tr>
+        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p><blockquote><a href="/zh/model-studio/context-cache">上下文缓存</a>享有折扣</blockquote></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>20元</p></td><td style={{ verticalAlign: "top" }}><p>100元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p><blockquote><a href="/zh/model-studio/context-cache">上下文缓存</a>享有折扣</blockquote></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>6.5元</p></td><td style={{ verticalAlign: "top" }}><p>27元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.5</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>21元</p></td></tr>
       </tbody>
     </table>
   </Tab>
@@ -13303,7 +13303,7 @@
           </td>
         </tr>
 
-        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>21.875元</p></td><td style={{ verticalAlign: "top" }}><p>109.376元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>7.119元</p></td><td style={{ verticalAlign: "top" }}><p>29.977元</p></td></tr>
+        <tr><td style={{ verticalAlign: "top" }}><p>kimi-k3</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>非思考和思考模式</p></td><td style={{ verticalAlign: "top" }}><p>21.875元</p></td><td style={{ verticalAlign: "top" }}><p>109.376元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>kimi-k2.7-code</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>仅思考模式</p></td><td style={{ verticalAlign: "top" }}><p>7.119元</p></td><td style={{ verticalAlign: "top" }}><p>29.977元</p></td></tr>
       </tbody>
     </table>
   </Tab>
@@ -13469,7 +13469,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -13495,7 +13495,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -13733,7 +13733,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -13759,7 +13759,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -13785,7 +13785,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -13961,7 +13961,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -13991,7 +13991,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -14191,7 +14191,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -14217,7 +14217,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -14359,7 +14359,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -14385,7 +14385,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -14503,7 +14503,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            非思考和思考模式
+            仅思考模式
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -14933,15 +14933,11 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            输入不超过 512k Token：2.1元
-
-            输入超过 512k Token：4.2元
+            4.2元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            输入不超过 512k Token：8.4元
-
-            输入超过 512k Token：16.8元
+            16.8元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -15586,11 +15582,15 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image-pro</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.562065元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.224826元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-image</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.220177元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image-pro</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.562065元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.224826元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-image</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.220177元/张</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
     <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.6-image</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.20元/张</p></td></tr></tbody></table>
+  </Tab>
+
+  <Tab title="日本（东京）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/张</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18315,24 +18315,24 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 计费规则：
 
 - 世界创建：按世界创建次数计费，`费用 = 世界创建次数 × 单价`。
-- 世界体验：按输出视频时长（秒）计费，`费用 = 视频时长 × 单价`，仅支持 480P。
-- 请求失败不产生任何费用。
+- 世界体验：`费用 = 输出视频时长（秒） × 单价`。Adventure 1.5 支持 480p 和 720p，Adventure 1.0 仅支持 480p。不同分辨率的单价不同。
+- 请求失败不产生费用。
 
 <Note>
-  以下模型所有地域均无免费额度。
+  Adventure 1.5 和 1.0 在以下地域均无免费额度。
 </Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33%" }} /><col style={{ width: "33%" }} /><col style={{ width: "34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>计费项</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyoyster-1.0-adventure</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.05元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480P）</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33%" }} /><col style={{ width: "33%" }} /><col style={{ width: "34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>计费项</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyoyster-1.5-adventure</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.05元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480p）</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（720p）</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyoyster-1.0-adventure</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.05元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480P）</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>计费项</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyoyster-1.0-adventure</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.056146398元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480P）</p></td><td style={{ verticalAlign: "top" }}><p>0.224586元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>计费项</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyoyster-1.5-adventure</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.056146元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480p）</p></td><td style={{ verticalAlign: "top" }}><p>0.224586元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（720p）</p></td><td style={{ verticalAlign: "top" }}><p>0.336878元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyoyster-1.0-adventure</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.056146398元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480P）</p></td><td style={{ verticalAlign: "top" }}><p>0.224586元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>计费项</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyoyster-1.0-adventure</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.05元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480P）</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>计费项</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyoyster-1.5-adventure</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.05元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480p）</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（720p）</p></td><td style={{ verticalAlign: "top" }}><p>0.3元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyoyster-1.0-adventure</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>世界创建</p></td><td style={{ verticalAlign: "top" }}><p>0.05元/次</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>世界体验（480P）</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18342,8 +18342,8 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 - 世界创建：按世界创建次数计费，`费用 = 世界创建次数 × 单价`。是否使用参考图影响单价：无参考图与有参考图分别计价。
 - 指令注入：按注入的指令次数计费，`费用 = 指令次数 × 单价`。
-- 世界体验：按输出视频时长（秒）计费，`费用 = 视频时长 × 单价`，不同分辨率（480P/720P）单价有差异。
-- 请求失败不产生任何费用。
+- 世界体验：`费用 = 输出视频时长（秒） × 单价`。480p 和 720p 的单价不同。
+- 请求失败不产生费用。
 
 <Note>
   以下模型所有地域均无免费额度。
@@ -18365,8 +18365,8 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 - 世界创建：按世界创建次数计费，`费用 = 世界创建次数 × 单价`。
 - 指令注入：按注入的指令次数计费，`费用 = 指令次数 × 单价`。
-- 世界体验：按输出视频时长（秒）计费，`费用 = 视频时长 × 单价`，不同分辨率（480P/720P）单价有差异。
-- 请求失败不产生任何费用。
+- 世界体验：`费用 = 输出视频时长（秒） × 单价`。480p 和 720p 的单价不同。
+- 请求失败不产生费用。
 
 <Note>
   以下模型所有地域均无免费额度。
@@ -18461,6 +18461,8 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
             qwen3.7-text-embedding-flash
 
             > [Batch调用](/zh/model-studio/batch-interfaces-compatible-with-openai)半价
+
+            > Batch调用：0.063元/百万Token（按0.000063元/千Token计费）
           </td>
 
           <td style={{ verticalAlign: "top" }}>

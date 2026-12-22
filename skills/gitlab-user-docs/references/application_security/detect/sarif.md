@@ -238,6 +238,16 @@ for each group. A run that contains findings of more than one inferred type
 produces more than one scan record. Each scan uses the run's `tool.driver.name`
 as its scanner.
 
+A run with an empty `results` array, or with only suppressed results, creates one empty `sarif` scan (successful when the job succeeded) with no findings.
+A run without a `results` array, a run over the results limit whose kept results are all suppressed, or a run with no unsuppressed results and an invocation where `executionSuccessful` is `false`,
+does not mark earlier vulnerabilities as no longer detected.
+If no other run produces a scan, the artifact's `sarif` scan
+fails with an ingestion error that names the scanner. Otherwise, the other scans show a warning that names the scanner.
+A clean run is ignored when another run of the same scanner failed.
+A sibling run of the same scanner that has findings still resolves earlier findings of its own report type.
+For a clean run, earlier vulnerabilities from the same scanner are marked as no longer detected on the default branch
+across all inferred report types, unless another run of that scanner detected them again. Secret detection vulnerabilities are excluded.
+
 Use multi-run reports to combine the output of several scanners into a single
 artifact. For example, a job can run two scanners and emit a single SARIF file that contains two runs.
 

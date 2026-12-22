@@ -39,6 +39,36 @@ This release introduces new rules in the Cloudflare Managed Ruleset and the Clou
 | Cloudflare Free Ruleset | ...e13e782e | PHP - Information Disclosure - [CVE-2026-150728 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-150728) | N/A | Block | This is a new detection |
 | Cloudflare Managed Ruleset | ...79d4c0a8 | PHP - Information Disclosure - [CVE-2026-150728 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-150728) | N/A | Block | This is a new detection |
 
+## 2026-12-16
+
+
+**Add response headers to block responses and custom errors**
+
+You can now add HTTP headers to the responses that Cloudflare returns when a rule blocks a request or serves a custom error:
+
+- Custom responses for the *Block* action in [WAF custom rules](https://developers.cloudflare.com/waf/custom-rules/create-api/#example-c) and [rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/#response-headers-for-block-action)
+- [Custom error rules](https://developers.cloudflare.com/rules/custom-errors/reference/parameters/#response-headers)
+
+Each header has either a literal `value` or an `expression` that returns a string. Cloudflare adds headers in the order you list them, up to 30 headers per rule. Use them to tell API clients why a request was blocked, or to point visitors to a support page.
+
+For example, this custom response for a block action adds a static header and a header built from the request path:
+
+```json
+"action_parameters": {
+  "response": {
+    "status_code": 403,
+    "content": "{\"error\": \"Request blocked\"}",
+    "content_type": "application/json",
+    "headers": [
+      { "name": "X-Block-Reason", "value": "waf-attack-score" },
+      { "name": "X-Request-Path", "expression": "http.request.uri.path" }
+    ]
+  }
+}
+```
+
+Response headers are available in the API on any plan that supports custom block responses or custom error rules.
+
 ## 2026-12-15
 
 
@@ -371,25 +401,6 @@ The existing PHP remote code execution rule in the Cloudflare Free Ruleset cover
 | Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cloudflare Free Ruleset | ...7975ce1b | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619), [CVE-2026-115560 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-115560)) #6 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-
-For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
-
-## 2026-10-22
-
-
-**WAF Release - 2026-10-22 - Emergency - Cloudflare Managed Ruleset**
-
-This emergency release updates the names and metadata of seven existing rules in the Cloudflare Managed Ruleset to identify [CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618) and [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619). Detection logic and rule actions remain unchanged.
-
-| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cloudflare Managed Ruleset | ...c438d5dd | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Managed Ruleset | ...0a0c2f64 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #2 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Managed Ruleset | ...545d163c | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #3 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Managed Ruleset | ...212afcc9 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #4 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Managed Ruleset | ...1867b12e | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #5 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Managed Ruleset | ...9d9c073d | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #6 | Block | N/A | Rule metadata description refined. Detection unchanged. |
-| Cloudflare Managed Ruleset | ...48143645 | N/A | PHP Remote Code Execution Attack ([CVE-2026-109618 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109618), [CVE-2026-109619 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-109619)) #7 | Block | N/A | Rule metadata description refined. Detection unchanged. |
 
 For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
 

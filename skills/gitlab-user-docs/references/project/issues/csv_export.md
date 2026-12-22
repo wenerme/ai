@@ -32,13 +32,13 @@ Prerequisites:
 
 - You must have the Guest, Planner, Reporter, Developer, Maintainer, or Owner role.
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Plan** > **Work items**, then filter by **Type** = **Issue**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > , then filter by  = **Issue**.
 1. Optional. Select additional filters, operators, and values
    to export a subset of issues.
    For more information, see [filter the list of issues](managing_issues.md#filter-the-list-of-issues).
-1. In the upper-right corner, select **Actions** () > **Export as CSV**.
-1. In the dialog, verify that the email address is correct, then select **Export issues**.
+1. In the upper-right corner, select  () > .
+1. In the dialog, verify that the email address is correct, then select .
 
 All matching issues are exported, including those not shown on the first page.
 The exported CSV does not contain attachments from issues.

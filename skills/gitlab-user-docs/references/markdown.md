@@ -2556,7 +2556,7 @@ When rendered, the example looks similar to:
 
 ### Superscripts and subscripts
 
-GitLab Flavored Markdown doesn't support the Redcarpet superscript syntax ( `x^2` ).
+GitLab Flavored Markdown doesn't support the Redcarpet superscript syntax (`x^2`).
 For superscripts and subscripts, use the standard HTML syntax:
 
 ```html
@@ -2569,7 +2569,7 @@ When rendered, the example looks similar to:
 > The formula for water is H<sub>2</sub>O
 > while the equation for the theory of relativity is E = mc<sup>2</sup>.
 
-GitLab Flavored Markdown doesn't support the Redcarpet superscript syntax ( `x^2` ).
+GitLab Flavored Markdown doesn't support the Redcarpet superscript syntax (`x^2`).
 
 ### HTML comments
 

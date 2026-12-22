@@ -517,7 +517,6 @@ If you use ADC, be sure that:
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -703,7 +702,6 @@ The following are the valid connection parameters for Azure. For more informatio
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -1040,7 +1038,6 @@ The following example uses AWS S3 to enable object storage for all supported ser
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -1171,7 +1168,7 @@ The following example uses AWS S3 to enable object storage for all supported ser
 To migrate existing local data to object storage see the following guides:
 
 - [Job artifacts](cicd/job_artifacts.md#migrating-to-object-storage) including archived job logs
-- [LFS objects](lfs/_index.md#migrating-to-object-storage)
+- [LFS objects](lfs/_index.md#migrate-to-object-storage)
 - [Uploads](raketasks/uploads/migrate.md#migrate-to-object-storage)
 - [Merge request diffs](merge_request_diffs.md#using-object-storage)
 - [Packages](packages/_index.md#migrate-packages-between-object-storage-and-local-storage) (optional feature)

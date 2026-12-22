@@ -777,6 +777,14 @@ low/medium/high/minimal
 | | | |最大并发 | \
 | | | |   - 企业用户：1 | \
 | | | |   - 个人用户：1 |
+|[doubao-seedance-2-6-flash-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6-flash) |全模态参考生视频 |分辨率： |最大 RPM: | \
+| | |   - 480p（8bit 位深） | | \
+| |   - 参考生视频 |   - 720p（8bit 位深） |   - 企业用户: 600 | \
+| |   - 编辑视频 |   - 1080p（10bit 位深） |   - 个人用户: 180 | \
+| |   - 延长视频 |帧率：24 fps |最大并发: | \
+| |首尾帧生视频 |时长：4–30 秒 |   - 企业用户: 10 | \
+| |首帧生视频 |视频格式：mp4, mov |   - 个人用户: 3 | \
+| |文生视频 | | |
 |[doubao-seedance-2-5-260628](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5) |全模态参考生视频 |分辨率: |非 4K 分辨率： | \
 | |   - 参考生视频 |   - 480p（8bit 位深） |最大 RPM: | \
 | | |   - 720p（8bit 位深） | | \

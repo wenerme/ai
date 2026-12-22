@@ -50,7 +50,7 @@ with OpenAI() as client:
     sessions = client.beta.agents.sessions
     with sessions.create(
         agent={
-            "model": "gpt-6-astra",
+            "model": "gpt-6.2-sol",
             "instructions": "Use get_customer for customer details. Answer in one short sentence.",
             "tools": [
                 {
@@ -123,7 +123,7 @@ const toolHandlers = {
 
 const start = await sessions.create({
   agent: {
-    model: "gpt-6-astra",
+    model: "gpt-6.2-sol",
     instructions:
       "Use get_customer for customer details. Answer in one short sentence.",
     tools: [
@@ -219,7 +219,7 @@ func main() {
 
 	events := sessions.NewStreaming(ctx, openai.BetaAgentSessionNewParams{
 		Agent: openai.BetaAgentSessionNewParamsAgent{
-			Model:        openai.String("gpt-6-astra"),
+			Model:        openai.String("gpt-6.2-sol"),
 			Instructions: openai.String("Use get_customer for customer details. Answer in one short sentence."),
 			Tools:        []openai.AgentToolParamUnion{lookup},
 		},
@@ -316,7 +316,7 @@ public final class AgentsApiSessionsChatExample {
         SessionCreateParams.builder()
             .agent(
                 SessionCreateParams.Agent.builder()
-                    .model("gpt-6-astra")
+                    .model("gpt-6.2-sol")
                     .instructions(
                         "Use get_customer for customer details. Answer in one short sentence.")
                     .addTool(lookup)
@@ -391,7 +391,7 @@ handlers = {
 
 first = sessions.create_streaming(
   agent: {
-    model: "gpt-6-astra",
+    model: "gpt-6.2-sol",
     instructions: "Use get_customer for customer details. Answer in one short sentence.",
     tools: [
       {
@@ -621,7 +621,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 const events = await client.beta.agents.sessions.create({
   agent: {
-    model: "gpt-6-astra",
+    model: "gpt-6.3-astra",
     instructions: "Write clean code, run it, and report the actual output.",
   },
   environment: { type: "openai_hosted" },
@@ -648,7 +648,7 @@ from openai import OpenAI
 with OpenAI() as client:
     with client.beta.agents.sessions.create(
         agent={
-            "model": "gpt-6-astra",
+            "model": "gpt-6.3-astra",
             "instructions": "Write clean code, run it, and report the actual output.",
         },
         environment={"type": "openai_hosted"},
@@ -674,7 +674,7 @@ ctx := context.Background()
 client := openai.NewClient()
 events := client.Beta.Agents.Sessions.NewStreaming(ctx, openai.BetaAgentSessionNewParams{
 	Agent: openai.BetaAgentSessionNewParamsAgent{
-		Model:        openai.String("gpt-6-astra"),
+		Model:        openai.String("gpt-6.3-astra"),
 		Instructions: openai.String("Write clean code, run it, and report the actual output."),
 	},
 	Environment: openai.EnvironmentParamUnion{OfParamOpenAIHosted: &openai.EnvironmentParamOpenAIHosted{}},
@@ -721,7 +721,7 @@ try (StreamResponse<AgentSessionEvent> events =
             SessionCreateParams.builder()
                 .agent(
                     SessionCreateParams.Agent.builder()
-                        .model("gpt-6-astra")
+                        .model("gpt-6.3-astra")
                         .instructions("Write clean code, run it, and report the actual output.")
                         .build())
                 .environment(EnvironmentParam.OpenAIHosted.builder().build())
@@ -749,7 +749,7 @@ require "json"
 client = OpenAI::Client.new
 events = client.beta.agents.sessions.create_streaming(
   agent: {
-    model: "gpt-6-astra",
+    model: "gpt-6.3-astra",
     instructions: "Write clean code, run it, and report the actual output."
   },
   environment: { type: "openai_hosted" },
@@ -776,7 +776,7 @@ curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \
   -H "Content-Type: application/json" \
   -d '{
     "agent": {
-      "model": "gpt-6-astra",
+      "model": "gpt-6.3-astra",
       "instructions": "Write clean code, run it, and report the actual output."
     },
     "environment": { "type": "openai_hosted" },

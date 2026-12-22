@@ -64,7 +64,7 @@ To enable the integration for your project:
    - For GitGuardian EU SaaS, enter `https://api.eu1.gitguardian.com`.
    - For self-hosted GitGuardian, enter your instance URL (for example, `https://gitguardian.example.com`).
 
-   If you leave this blank, GitLab uses the default US SaaS endpoint ( `https://api.gitguardian.com`).
+   If you leave this blank, GitLab uses the default US SaaS endpoint (`https://api.gitguardian.com`).
 
 1. In **API token**, [paste the token value from GitGuardian](#create-a-gitguardian-api-token).
 1. Optional. Select **Test settings**.

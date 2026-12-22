@@ -1284,6 +1284,20 @@ Artifact Central role that can be assigned to a user.
 | `ARTIFACT_MANAGER` | Manage artifacts and repository configuration. |
 | `ARTIFACT_VIEWER` | Consume artifacts and browse the registry. |
 
+## `ArtifactCentralRoleGroupImportSkipReason`
+
+Reason a group import grants no role to a member on a resource.
+
+| Value | Description |
+| ----- | ----------- |
+| `BLOCKED` | User is blocked, banned, deactivated, or awaiting approval. |
+| `BOT` | Member is a bot, such as a project bot or service account. |
+| `HAS_EQUAL_OR_HIGHER_ROLE` | User already holds an equal or higher role on the resource, directly or on the namespace. |
+| `INVITE` | Member is a pending invitation with no user. |
+| `NOT_IN_ORGANIZATION` | User is not a member of the organization. |
+| `NO_MAPPED_ROLE` | GitLab role of the member maps to no Artifact Central role. |
+| `ORGANIZATION_OWNER` | User owns the organization, which gives more access than any Artifact Central role. |
+
 ## `ArtifactCentralRpmSigningKeyAlgorithm`
 
 Algorithm of an Artifact Registry RPM signing key.
@@ -6957,6 +6971,17 @@ The type of the issue link related to a vulnerability.
 | ----- | ----------- |
 | `CREATED` | Issue is created for the vulnerability. |
 | `RELATED` | Has a related issue. |
+
+## `VulnerabilityManagementBundleTrialState`
+
+State of the Vulnerability Management Bundle trial for a top-level group.
+
+| Value | Description |
+| ----- | ----------- |
+| `ACTIVE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Trial is active. |
+| `ELIGIBLE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Group can start a trial. |
+| `ENDED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Trial expired or used all its credits. |
+| `NOT_ELIGIBLE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Group cannot start a trial. |
 
 ## `VulnerabilityOwasp2021Top10`
 
