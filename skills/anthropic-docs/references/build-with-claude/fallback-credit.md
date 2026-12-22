@@ -60,7 +60,7 @@ Each model has its own prompt cache. A retry on another model writes the convers
 
 Suppose 100,000 tokens were cached, and the fallback model’s input price is $5 USD per million tokens. Caching them again costs $0.625 USD without the token and $0.05 USD with it. The refusal and the retry’s other tokens are billed as usual.
 
-Available on models including Claude Opus 5.6 and Claude Fable 5.2. See [Availability](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#feature-availability) for all supported models.
+See [Availability](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#feature-availability) for the supported models.
 
 ## Basic usage
 
@@ -724,7 +724,7 @@ Fallback credit is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Opus 5.6, Claude Sonnet 5.6 |
 
 1. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
 
@@ -738,7 +738,7 @@ Fallback credit is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5 |
 
 1. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
 

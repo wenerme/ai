@@ -49,7 +49,7 @@ Cloudflare CLI
    cf auth login
    ```
 
-2. Find your queue ID with `cf queues list`, then add [event notification rules](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) with [`cf r2 buckets event-notifications create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-create). Specify trigger actions (such as `PutObject`, `CopyObject`, `CompleteMultipartUpload`, `DeleteObject`, or `LifecycleDeletion`) in `--rules`:
+2. Find your queue ID with `cf queues list`, then add [event notification rules](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) with [`cf r2 buckets event-notifications create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-create). Specify trigger actions (such as `PutObject`, `CopyObject`, `CompleteMultipartUpload`, `DeleteObject`, or `LifecycleDeletion`) in `--rules`. For an unfiltered rule, use this command. To filter by prefix or suffix, use one of the examples after this step instead.
 
    ```sh
    cf r2 buckets event-notifications create <QUEUE_ID> \
@@ -57,7 +57,14 @@ Cloudflare CLI
      --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"]}]'
    ```
 
-To filter by `prefix` or `suffix`, include those fields in each rule object (or pass the contents of a JSON file with `--rules "$(cat rules.json)"`):
+The `create` command adds rules rather than replacing them. If you already added an unfiltered rule for the same queue and actions, R2 rejects a filtered rule that overlaps it. Find the unfiltered rule's ID, then [delete only that rule](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-delete). Omitting `--rule-ids` deletes all rules for that bucket and queue.
+
+```sh
+cf r2 buckets event-notifications get <QUEUE_ID> --bucket-name <BUCKET_NAME>
+cf r2 buckets event-notifications delete <QUEUE_ID> --bucket-name <BUCKET_NAME> --rule-ids <RULE_ID>
+```
+
+To filter by `prefix` or `suffix`, choose one of these examples or pass the contents of a JSON file with `--rules "$(cat rules.json)"`:
 
 ```sh
 # Filter using prefix
@@ -165,5 +172,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/event-notifications/#page","headline":"Event notifications","description":"Send messages to Cloudflare Queues when objects in your R2 bucket change.","url":"https://developers.cloudflare.com/r2/buckets/event-notifications/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/event-notifications/og.png?v=1e5b6563416107fe","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/event-notifications/#page","headline":"Event notifications","description":"Send messages to Cloudflare Queues when objects in your R2 bucket change.","url":"https://developers.cloudflare.com/r2/buckets/event-notifications/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/event-notifications/og.png?v=1e5b6563416107fe","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

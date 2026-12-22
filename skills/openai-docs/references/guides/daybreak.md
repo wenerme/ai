@@ -9,58 +9,92 @@ If OpenAI approved you for Daybreak Blue as an individual, [sign in to
   Individual approval doesn't grant access to Blue with an API key, even in
   Codex.
 
-For API access, OpenAI must approve your API organization for Daybreak. Ask an organization owner to [enable the approved access level](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team#set-up-api-project-access) in a named (non-default) project. Use an API key from that project.
+For API access, OpenAI must approve your API organization for Daybreak. Ask an organization owner to [enable the approved access level](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team#set-up-api-project-access) in a named (non-default) project. Use credentials from that project.
 
 To enable Daybreak Red on a project or create an API key in a project where Red is already enabled, sign in with [enterprise single sign-on (SSO) or phishing-resistant multi-factor authentication (MFA)](https://help.openai.com/en/articles/20001734-openai-daybreak-trusted-access-requirements#daybreak-red-for-organizations). For MFA, use a hardware or software passkey. SMS and authenticator app codes don't qualify. If you signed in another way, sign in again with SSO or a passkey and retry.
 
 You can also [use Daybreak in the Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#use-daybreak-in-a-session). Set `access_programs.cyber` when you create or update a session, not on individual messages. The request and response examples below use the Responses API.
 
-## Choose the model and access program
-
-For reduced refusals, your organization needs the approval listed for the model, and your project needs access to the model and program. Set `model` to the model ID and `access_programs.cyber` to the value in the same row.
 
 
 
 
-| Model ID                | Org approval                                | Value to send   |
-| ----------------------- | ------------------------------------------- | --------------- |
-| `gpt-5.6-sol`           | Blue or Red                                 | `daybreak_blue` |
-| `gpt-5.6-terra`         | Blue or Red                                 | `daybreak_blue` |
-| `gpt-5.6-luna`          | Blue or Red                                 | `daybreak_blue` |
-| `gpt-6-sol`             | Blue or Red                                 | `daybreak_blue` |
-| `gpt-6-luna`            | Blue or Red                                 | `daybreak_blue` |
-| `gpt-6.3-astra`         | Red                                         | `daybreak_blue` |
-| `gpt-6.2-astra`         | Red                                         | `daybreak_blue` |
-| `gpt-6-astra`           | Red                                         | `daybreak_blue` |
-| `gpt-6.2-sol`           | Red                                         | `daybreak_blue` |
-| `gpt-6.1-sol`           | Red                                         | `daybreak_blue` |
-| `gpt-6.1-terra`         | Red                                         | `daybreak_blue` |
-| `gpt-5.5-cyber-preview` | Red (existing access only)                  | `daybreak_red`  |
-| `gpt-5.6-cyber`         | Red                                         | `daybreak_red`  |
-| `gpt-6-cyber`           | Red + [model approval](#set-up-gpt-6-cyber) | `daybreak_red`  |
+
+## Daybreak model access
+
+Use a project with access to the model and program. Set `access_programs.cyber` to the value shown.
 
 
 
 
-For `gpt-6.2-astra` and `gpt-6.2-sol`, enable Daybreak Red on your project and send `daybreak_blue`. Sending `daybreak_red` with either model returns `invalid_access_program`.
+| Cyber models            | Required approval                            | Value to send  |
+| ----------------------- | -------------------------------------------- | -------------- |
+| `gpt-6.2-cyber`         | Red + [model approval](#set-up-cyber-models) | `daybreak_red` |
+| `gpt-6-cyber`           | Red                                          | `daybreak_red` |
+| `gpt-5.6-cyber`         | Red                                          | `daybreak_red` |
+| `gpt-5.5-cyber-preview` | Red                                          | `daybreak_red` |
 
-Requests to `gpt-5.5-cyber-preview` will fail after [the model retires on
-  February 1, 2027](https://developers.openai.com/api/docs/deprecations.md#2026-11-05-gpt-55-cyber). Before
-  then, migrate to `gpt-5.6-cyber` or, with separate model approval, [GPT-6
-  Cyber](#set-up-gpt-6-cyber). Confirm your project has access to the
-  replacement before switching.
+| General-purpose models | Required approval | Value to send   |
+| ---------------------- | ----------------- | --------------- |
+| `gpt-6.3-astra`        | Red               | `daybreak_blue` |
+| `gpt-6.2-astra`        | Red               | `daybreak_blue` |
+| `gpt-6.2-sol`          | Red               | `daybreak_blue` |
+| `gpt-6.1-sol`          | Red               | `daybreak_blue` |
+| `gpt-6.1-terra`        | Red               | `daybreak_blue` |
+| `gpt-6-astra`          | Red               | `daybreak_blue` |
+| `gpt-6-sol`            | Blue or Red       | `daybreak_blue` |
+| `gpt-6-luna`           | Blue or Red       | `daybreak_blue` |
+| `gpt-5.6-sol`          | Blue or Red       | `daybreak_blue` |
+| `gpt-5.6-terra`        | Blue or Red       | `daybreak_blue` |
+| `gpt-5.6-luna`         | Blue or Red       | `daybreak_blue` |
+
+
+
+For general-purpose models, always send `daybreak_blue` for reduced refusals, even if your project requires Daybreak Red.
+
+If your project uses Zero Data Retention, [configure Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md) to get reduced refusals on GPT-6.2 and later general-purpose models.
+
+Only organizations with existing access can use `gpt-5.5-cyber-preview`.
+  Requests will fail after [the model retires on February 1,
+  2027](https://developers.openai.com/api/docs/deprecations.md#2026-11-05-gpt-55-cyber). Before then, switch to
+  a [Cyber model](#choose-the-model-and-access-program) your project can access.
+
+
+
+
+
+
+## Set up Cyber models
+
+Daybreak Red includes [GPT-6 Cyber](https://developers.openai.com/api/docs/models/gpt-6-cyber). For [GPT-6.2 Cyber](https://developers.openai.com/api/docs/models/gpt-6.2-cyber), your API organization also needs separate model approval. Your account team can confirm access.
+
+1. **Choose a project.** Use a named project with Daybreak Red enabled in the approved organization.
+2. **Choose how to authenticate.** If you use a project API key, [allowlist the public IP addresses](https://developers.openai.com/api/docs/guides/ip-allowlist.md) your application sends requests from. To use [workload identity federation](https://developers.openai.com/api/docs/guides/workload-identity-federation.md#use-workload-identity-with-the-openai-api) without an IP allowlist, ask your account team to confirm the exception for your project.
+3. **Check data retention.** If your project uses Zero Data Retention or Modified Abuse Monitoring, [configure Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md) and verify that storage shows **Validated**.
+
+### Send a GPT-6.2 Cyber request
+
+Send a `POST` request to `/v1/responses` with credentials from the project you chose. Set `model` to `gpt-6.2-cyber` and `access_programs.cyber` to `daybreak_red`. For `input`, try “Suggest one regression test for a path traversal fix.”
+
+
+
+
+If you already use `gpt-6-cyber`, confirm your organization has approval for GPT-6.2 Cyber before you switch. Change the model ID to `gpt-6.2-cyber` and keep `daybreak_red`.
+
+Check that the response returns `gpt-6.2-cyber` in `model` and, when present, `daybreak_red` in `access_programs.cyber`.
+
+If you get `404 model_not_found`, check the model ID and confirm that your credentials belong to a project with access to GPT-6.2 Cyber. Creating another key in the same project doesn't grant model access. For other errors, see [Daybreak API errors](#handle-errors).
 
 ## Understand defaults when omitted
 
-If you omit `access_programs.cyber`, the default depends on the model.
+If you omit `access_programs.cyber`, the default depends on the model and your project's access.
 
-- `gpt-6.2-astra`, `gpt-6.2-sol`, and `gpt-6.1-terra` default to `standard`. To get reduced refusals, explicitly send `daybreak_blue`.
-- The other models listed with `daybreak_blue` use it when your organization and project have the required Daybreak access. Otherwise, they use standard safeguards.
-- Models listed with `daybreak_red` default to `daybreak_red`. The request fails if you lack the required access.
+- **General-purpose models:** Explicitly send `daybreak_blue` for reduced refusals.
+- **Cyber models:** The default is `daybreak_red`. Requests fail if you lack the required access.
 
-Both `access_programs` and `cyber` are optional. An empty `access_programs` object leaves the selection unspecified. The API rejects `null` for either field.
+To use standard safeguards on a compatible model, set `access_programs.cyber` to `standard`.
 
-Set `access_programs.cyber` to `standard` to use standard safeguards on a compatible model. An explicit Daybreak selection fails if the model is incompatible or you lack the required access. Model permissions still apply.
+Both `access_programs` and `cyber` are optional. The API rejects `null` for either field.
 
 ## Send a request
 
@@ -96,35 +130,7 @@ When available, `access_programs.cyber` records the selected program. This parti
 ```
 
 
-When no program is specified and the request uses standard safeguards, `access_programs` is `null`. For a `-latest` alias, inspect `model` to see which model served the request. Alias resolution can change and depends on your approved access.
-
-## Set up GPT-6 Cyber
-
-Confirm with your account team that your organization has Daybreak Red access and approval for [GPT-6 Cyber](https://developers.openai.com/api/docs/models/gpt-6-cyber).
-
-**Project access.** Ask an organization owner to [enable Daybreak Red](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team) for the project that will send requests. With project-level controls, use a non-default project and a key from that project.
-
-**IP allowlisting.** To use GPT-6 Cyber through the API, [configure an IP allowlist](https://developers.openai.com/api/docs/guides/ip-allowlist.md) for the public IPs your application sends requests from. If you have received approval to embed the model in a product, end users without direct model access don’t need to allowlist their own IPs.
-
-**Zero Data Retention.** If the project uses ZDR, [configure Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md) (PSP). Check that storage shows “Validated” and that the project’s retention policy is “Zero Data Retention with Private Safety Processing.” PSP applies to all API traffic in that project.
-
-### Send a GPT-6 Cyber request
-
-Set `OPENAI_API_KEY` to a key from the approved project. Replace the sample safety identifier with a stable, pseudonymous identifier for the user making the request.
-
-```bash
-curl https://api.openai.com/v1/responses \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-6-cyber",
-    "access_programs": {"cyber": "daybreak_red"},
-    "safety_identifier": "user_a17f",
-    "input": "Suggest a regression test for a path traversal fix."
-  }'
-```
-
-If the request fails, check the project associated with the key, the active allowlist, and the project’s retention policy. See [Daybreak API errors](https://developers.openai.com/api/docs/guides/daybreak.md#handle-errors).
+When no program is specified and the request uses standard safeguards, `access_programs` is `null`.
 
 ## Handle errors
 

@@ -45,16 +45,19 @@ Checked 2026-12-18. HappyWan and Wan 3.0 are separate product lines with distinc
 
 Official sources: [HappyWan API](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference), [Wan 3.0 API](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference), [Model Studio pricing](https://help.aliyun.com/zh/model-studio/model-pricing).
 
+PixVerse V7, checked 2026-12-22: the [Beijing release notes](https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-15) list `pixverse/pixverse-v7-t2v`, `pixverse/pixverse-v7-it2v`, and `pixverse/pixverse-v7-r2v` for 3–60 second clips with audio at 480p to 2K. Reference-to-video [billing](https://help.aliyun.com/zh/model-studio/model-pricing#pxr002a0h3001) includes both reference-video time and output time. The listing does not establish availability in other regions or access for a particular account.
+
 ### ComfyUI Partner Nodes
 
-Checked 2026-12-20. The v0.49.3 update lists two hosted video changes. Partner Nodes use a Comfy account and credits, not direct API credentials or locally downloaded weights.
+Seedance and HappyWan checked 2026-12-20; PixVerse and its pricing checked 2026-12-22. Partner Nodes use a Comfy account and credits, not direct API credentials or locally downloaded weights.
 
 | Comfy model or node | Output and routing notes |
 | --- | --- |
 | ByteDance Seedance 2.6 | Use the Seedance 2.6 templates for text, first/last-frame, or reference input. Generates 4–30 second clips in 720p, 1080p, or native 4K with synchronized audio. Editing preserves the input clip's length and aspect ratio. |
 | HappyWan `happywan-prime` | Select `4K` or `4K HDR` in the HappyWan node. Use SDR for reference video even when selecting HDR output. The standard `happywan` option does not list 4K. |
+| PixVerse V7 | Text, image, or reference input; 3–60 second clips with audio at up to 2K. On Reference to Video, connected reference clips add to the [billable duration](https://docs.comfy.org/tutorials/partner-nodes/pricing#pixverse-v7). |
 
-Official sources: [v0.49.3 changelog](https://docs.comfy.org/changelog), [Seedance 2.6 node guide](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6), [HappyWan node update](https://github.com/Comfy-Org/ComfyUI/pull/18545), [Partner Node requirements](https://docs.comfy.org/tutorials/partner-nodes/overview).
+Official sources: [ComfyUI changelog](https://docs.comfy.org/changelog), [Seedance 2.6 node guide](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6), [HappyWan node update](https://github.com/Comfy-Org/ComfyUI/pull/18545), [PixVerse V7 node guide](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v7.md), [Partner Node requirements](https://docs.comfy.org/tutorials/partner-nodes/overview).
 
 ### Kling 4.5 Preview (Direct Overseas API)
 
@@ -64,7 +67,7 @@ Official sources: [Kling API updates](https://kling.ai/document-api/updates/api.
 
 ### Together AI Serverless (Scheduled Removals)
 
-Checked 2026-12-18. Together lists December 18 as the removal date for video routes including `Wan-AI/wan2.7-t2v`, `Wan-AI/wan2.7-i2v`, `Wan-AI/wan2.7-r2v`, `Wan-AI/wan2.7-videoedit`, `ByteDance/Seedance-2.5`, `google/veo-3.1`, and `google/veo-3.1-lite`. The table also lists HappyHorse routes, which are not Bailian's HappyWan routes. Together does not give a cutoff time or list on-demand dedicated support for these video IDs. Check the [full removal list](https://docs.together.ai/docs/deprecations#scheduled-deprecations) for each active or fallback ID. The notice does not retire the corresponding direct provider APIs.
+Checked 2026-12-22. Together now lists **January 4, 2027**, rather than December 18, 2026, for removal of Serverless video routes including `Wan-AI/wan2.7-t2v`, `Wan-AI/wan2.7-i2v`, `Wan-AI/wan2.7-r2v`, `Wan-AI/wan2.7-videoedit`, `ByteDance/Seedance-2.5`, `google/veo-3.1`, and `google/veo-3.1-lite`. The table also lists HappyHorse routes, which are not Bailian's HappyWan routes. Together does not give a cutoff time, recommend replacements, or list on-demand dedicated support for these video IDs. Check the [full removal list](https://docs.together.ai/docs/deprecations#scheduled-deprecations) for each active or fallback ID. A scheduled removal date does not confirm current callability or affect the corresponding direct provider APIs.
 
 ## Current Open Weights
 

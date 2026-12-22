@@ -87,3 +87,4 @@ You can use [GraphQL](https://gitlab.com/-/graphql-explorer) to assign seats to 
 
 - [GraphQL API Resources](reference/_index.md)
 - [GraphQL specific entities, like fragments and interfaces](https://graphql.org/learn/)
+- [GitLab Duo seat audit events](../../subscriptions/subscription-add-ons.md#view-gitlab-duo-seat-audit-events)

@@ -480,7 +480,7 @@ Content type: `application/json`
 
           `minLength: 0`, `maxLength: 1048576`
 
-        - `boolean`
+        - `HasMore = boolean`
 
       - `description: optional string`
 
@@ -626,7 +626,7 @@ Content type: `application/json`
 
           `minLength: 0`
 
-        - `boolean`
+        - `HasMore = boolean`
 
       - `confidence: number`
 
@@ -648,7 +648,7 @@ Content type: `application/json`
 
             `minLength: 0`
 
-          - `boolean`
+          - `HasMore = boolean`
 
       - `type: "choice" (default: "choice")`
 
@@ -811,7 +811,7 @@ curl https://api.openai.com/v1/decisions \
 
           `minLength: 0`
 
-        - `boolean`
+        - `HasMore = boolean`
 
       - `confidence: number`
 
@@ -833,7 +833,7 @@ curl https://api.openai.com/v1/decisions \
 
             `minLength: 0`
 
-          - `boolean`
+          - `HasMore = boolean`
 
       - `type: "choice" (default: "choice")`
 

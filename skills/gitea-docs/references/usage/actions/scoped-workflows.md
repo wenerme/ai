@@ -69,3 +69,7 @@ Use `push`, `pull_request`, `pull_request_target`, `pull_request_review`, `pull_
 ## Security considerations
 
 The consuming repository's Actions logs show step scripts and output, even for private sources.
+
+The workflow content is read from the source's default branch and runs with the secrets and `GITEA_TOKEN` of every consuming repository. Anyone who can change that branch can therefore run code with them. Protect the default branch of a source repository and keep the group of users who can push to it or merge into it small.
+
+An instance-level source stays registered when its repository is transferred to another owner. Remove the source before the transfer if the new owner should not control workflows for the whole instance.

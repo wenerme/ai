@@ -25,6 +25,7 @@ The Package Metadata Database is licensed under the
 - v3 advisory data [introduced](https://gitlab.com/groups/gitlab-org/-/epics/23045) in GitLab 19.6 with a flag named `sync_v3_advisories`. Disabled by default.
 - v3 license data [generally available](https://gitlab.com/groups/gitlab-org/-/epics/22880) in GitLab 19.7. Feature flag `sync_v3_license_expressions` removed.
 - v3 advisory data [enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273408) in GitLab 19.7.
+- v3 advisory data [generally available](https://gitlab.com/groups/gitlab-org/-/epics/23045) in GitLab 19.8. Feature flag `sync_v3_advisories` removed.
 
 The Package Metadata Database holds four datasets:
 
@@ -46,22 +47,21 @@ These are versions of the data format, not GitLab versions.
 
 | Format version | Datasets | Distributed from |
 |----------------|----------|------------------|
-| v2             | Licenses for GitLab 19.3 and earlier, advisories for GitLab 19.5 and earlier or with the `sync_v3_advisories` flag disabled, and CVE enrichment. | Public Google Cloud Storage buckets, readable without credentials. |
-| v3             | Licenses for GitLab 19.4 and later, malware advisories, and advisories for GitLab 19.6 and later with the `sync_v3_advisories` flag enabled. The flag is enabled by default in GitLab 19.7 and later. | The Package Metadata Database distribution service, an authenticated GitLab service. |
+| v2             | Licenses for GitLab 19.3 and earlier, advisories before GitLab 19.7, and CVE enrichment. | Public Google Cloud Storage buckets, readable without credentials. |
+| v3             | Licenses for GitLab 19.4 and later, malware advisories, and advisories for GitLab 19.7 and later. | The Package Metadata Database distribution service, an authenticated GitLab service. |
 
 v3 license data carries Software Package Data Exchange (SPDX) license expressions instead of
 single license identifiers. For example, `MIT OR Apache-2.0`.
 
-You do not choose the format version. Your GitLab version determines which one it reads, and for
-advisories, the `sync_v3_advisories` flag:
+You do not choose the format version. Your GitLab version determines which one it reads:
 
 | GitLab version   | Licenses | Advisories | CVE enrichment | Malware advisories |
 |------------------|----------|------------|----------------|--------------------|
 | 19.2 and earlier | v2       | v2         | v2             | Not available      |
 | 19.3             | v2       | v2         | v2             | v3                 |
 | 19.4 and 19.5    | v3       | v2         | v2             | v3                 |
-| 19.6             | v3       | v2, or v3 with the `sync_v3_advisories` flag enabled | v2 | v3 |
-| 19.7 and later   | v3       | v3, or v2 with the `sync_v3_advisories` flag disabled | v2 | v3 |
+| 19.6             | v3       | v2         | v2             | v3                 |
+| 19.7 and later   | v3       | v3         | v2             | v3                 |
 
 ## Synchronization
 
@@ -77,8 +77,8 @@ Allow outbound network access to the hosts for each format version:
 
 | Format version | Datasets | Hosts |
 |----------------|----------|-------|
-| v2             | Licenses for GitLab 19.3 and earlier, advisories for GitLab 19.5 and earlier or with the `sync_v3_advisories` flag disabled, and CVE enrichment. | `storage.googleapis.com` |
-| v3             | Licenses for GitLab 19.4 and later, malware advisories, and advisories for GitLab 19.6 and later with the `sync_v3_advisories` flag enabled. The flag is enabled by default in GitLab 19.7 and later. | `pmdb-dist-svc.runway.gitlab.net` and `852e9d53d0f8adbd9205389356f2303d.r2.cloudflarestorage.com` |
+| v2             | Licenses for GitLab 19.3 and earlier, advisories before GitLab 19.7, and CVE enrichment. | `storage.googleapis.com` |
+| v3             | Licenses for GitLab 19.4 and later, malware advisories, and advisories for GitLab 19.7 and later. | `pmdb-dist-svc.runway.gitlab.net` and `852e9d53d0f8adbd9205389356f2303d.r2.cloudflarestorage.com` |
 
 For v3 data, the instance requests the archives from the distribution service, which returns a
 download link on `852e9d53d0f8adbd9205389356f2303d.r2.cloudflarestorage.com` for each one.

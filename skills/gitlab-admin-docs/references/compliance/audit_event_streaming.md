@@ -310,7 +310,7 @@ When AI audit event streaming:
   Other audit event types continue to stream according to each destination's configuration.
 
 When the `ai_governance_session_gate` feature flag is enabled, GitLab streams AI audit events
-only from groups and projects with [AI Governance turned on](../../user/ai-governance/externally-connected-agents.md#turn-on-ai-governance).
+only from groups and projects with [AI Governance turned on](../../user/ai-governance/settings.md#turn-on-ai-governance).
 Events from external agents also require .
 
 ### Turn on AI audit event streaming

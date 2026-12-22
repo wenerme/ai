@@ -5,7 +5,7 @@ description: "Browse TrustedRouter model IDs, capabilities, context windows, and
 
 # [TrustedRouter logo]TrustedRouter
 
-Access 246 TrustedRouter models through Mastra's model router. Authentication is handled automatically using the `TRUSTEDROUTER_API_KEY` environment variable.
+Access 248 TrustedRouter models through Mastra's model router. Authentication is handled automatically using the `TRUSTEDROUTER_API_KEY` environment variable.
 
 Learn more in the [TrustedRouter documentation](https://trustedrouter.com/docs).
 
@@ -208,6 +208,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 21.1
   },
   {
+    "model": "trustedrouter/anthropic/claude-opus-5.6",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 4.22,
+    "outputCost": 21.1
+  },
+  {
     "model": "trustedrouter/anthropic/claude-sonnet-4.6",
     "imageInput": true,
     "audioInput": false,
@@ -233,6 +245,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "trustedrouter/anthropic/claude-sonnet-5.5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 2.11,
+    "outputCost": 10.55
+  },
+  {
+    "model": "trustedrouter/anthropic/claude-sonnet-5.6",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -360,8 +384,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 163840,
     "maxOutput": 163840,
-    "inputCost": 0.2743,
-    "outputCost": 0.4009
+    "inputCost": 0.28485,
+    "outputCost": 0.43255
   },
   {
     "model": "trustedrouter/deepseek/deepseek-v4-flash",
@@ -804,7 +828,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 16384,
-    "inputCost": 0.1266,
+    "inputCost": 0.1055,
     "outputCost": 0.3587
   },
   {
@@ -949,7 +973,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 131072,
     "maxOutput": 4096,
     "inputCost": 0.15825,
-    "outputCost": 0.47475
+    "outputCost": 0.2321
   },
   {
     "model": "trustedrouter/meta-llama/llama-3.2-3b",
@@ -1104,8 +1128,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 524288,
     "maxOutput": 524288,
-    "inputCost": 0.28485,
-    "outputCost": 1.1605
+    "inputCost": 0.24265,
+    "outputCost": 1.0128
   },
   {
     "model": "trustedrouter/minimax/minimax-m3.1-flash",
@@ -1308,7 +1332,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.701575,
+    "inputCost": 0.68575,
     "outputCost": 3.587
   },
   {
@@ -1320,8 +1344,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.66465,
-    "outputCost": 3.587
+    "inputCost": 0.633,
+    "outputCost": 3.165
   },
   {
     "model": "trustedrouter/moonshotai/kimi-k2.7-code-highspeed",
@@ -1441,7 +1465,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 128000,
     "inputCost": 0.5275,
-    "outputCost": 2.321
+    "outputCost": 2.26825
   },
   {
     "model": "trustedrouter/nvidia/nemotron-3.5-lightning",
@@ -1476,8 +1500,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 0.211,
-    "outputCost": 0.5275
+    "inputCost": 0.15825,
+    "outputCost": 0.49585
   },
   {
     "model": "trustedrouter/openai/gpt-4.1",
@@ -1824,7 +1848,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 131072,
-    "inputCost": 0.039035,
+    "inputCost": 0.03165,
     "outputCost": 0.17935
   },
   {
@@ -2844,7 +2868,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.7174,
+    "inputCost": 0.6541,
     "outputCost": 1.5825
   },
   {

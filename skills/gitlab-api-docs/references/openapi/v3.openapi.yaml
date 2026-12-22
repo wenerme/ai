@@ -17932,12 +17932,8 @@ paths:
       tags:
       - Boards
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesBoard"
+        '204':
+          description: Board was deleted
         '401':
           description: Unauthorized
         '403':
@@ -25674,12 +25670,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -25912,12 +25904,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -26148,12 +26136,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -26388,12 +26372,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -26633,12 +26613,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -26875,12 +26851,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -27120,12 +27092,8 @@ paths:
       tags:
       - Notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Note was deleted
         '404':
           description: Not Found
         '400':
@@ -28352,12 +28320,8 @@ paths:
       tags:
       - Labels
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesProjectLabel"
+        '204':
+          description: Label was deleted
         '404':
           description: Not Found
         '400':
@@ -28482,12 +28446,8 @@ paths:
       tags:
       - Labels
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesProjectLabel"
+        '204':
+          description: Label was deleted
         '400':
           description: Label is locked and was not removed
         '401':
@@ -28747,12 +28707,8 @@ paths:
       tags:
       - Labels
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesGroupLabel"
+        '204':
+          description: Label was deleted
         '404':
           description: Not Found
         '400':
@@ -28879,12 +28835,8 @@ paths:
       tags:
       - Labels
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesGroupLabel"
+        '204':
+          description: Label was deleted
         '400':
           description: Label is locked and was not removed
         '401':
@@ -29085,12 +29037,8 @@ paths:
       tags:
       - Boards
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesList"
+        '204':
+          description: List was deleted
         '404':
           description: Not Found
         '400':
@@ -29462,12 +29410,8 @@ paths:
       tags:
       - Discussions
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Comment was deleted
         '404':
           description: Not Found
         '400':
@@ -29802,12 +29746,8 @@ paths:
       tags:
       - Discussions
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Comment was deleted
         '404':
           description: Not Found
         '400':
@@ -30188,12 +30128,8 @@ paths:
       tags:
       - Discussions
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Comment was deleted
         '404':
           description: Not Found
         '400':
@@ -30530,12 +30466,8 @@ paths:
       tags:
       - Discussions
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Comment was deleted
         '404':
           description: Not Found
         '400':
@@ -30913,12 +30845,8 @@ paths:
       tags:
       - Discussions
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesNote"
+        '204':
+          description: Comment was deleted
         '404':
           description: Not Found
         '400':
@@ -31105,12 +31033,8 @@ paths:
       tags:
       - Boards
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesBoard"
+        '204':
+          description: Board was deleted
         '404':
           description: Not Found
         '400':
@@ -31315,12 +31239,8 @@ paths:
       tags:
       - Boards
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesList"
+        '204':
+          description: List was deleted
         '404':
           description: Not Found
         '400':
@@ -59025,12 +58945,12 @@ paths:
         Re-registering also refreshes the `last_seen_at` timestamp, so clients re-register
         on every application start. When the token is already registered, attributes
         omitted from the request keep their stored values. Each user can register
-        up to 20 devices. Subscriptions not seen for 90 days are removed automatically.
-        Every notification carries the user's pending to-do count as the app badge.
-        When a change to that count creates no to-do item (marking to-do items as
-        done or restoring them, snoozing them, or deleting their target), a badge-only
-        notification with no alert text and no sound is sent a few seconds later.
-        One badge-only notification is sent per user and change window. Badge-only
+        up to 20 devices of each `kind`. Subscriptions not seen for 90 days are removed
+        automatically. Every notification carries the user's pending to-do count as
+        the app badge. When a change to that count creates no to-do item (marking
+        to-do items as done or restoring them, snoozing them, or deleting their target),
+        a badge-only notification with no alert text and no sound is sent a few seconds
+        later. One badge-only notification is sent per user and change window. Badge-only
         notifications were introduced in GitLab 19.6 and are behind a feature flag
         named `mobile_push_badge_sync`, disabled by default. This endpoint is behind
         a feature flag named `mobile_push_registration_api`, disabled by default.
@@ -63946,6 +63866,8 @@ paths:
       responses:
         '200':
           description: OK
+        '204':
+          description: Checksum matches the package file
         '400':
           description: Bad Request
         '401':
@@ -80451,12 +80373,8 @@ paths:
       tags:
       - Draft notes
       responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/APIEntitiesDraftNote"
+        '204':
+          description: Draft note was deleted
         '401':
           description: Unauthorized
         '404':
@@ -82195,6 +82113,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82246,6 +82166,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82303,6 +82225,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82347,6 +82271,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82397,6 +82323,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82448,6 +82376,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82687,6 +82617,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82738,6 +82670,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82795,6 +82729,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82839,6 +82775,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82889,6 +82827,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -82940,6 +82880,8 @@ paths:
           description: OK
         '202':
           description: Accepted
+        '204':
+          description: The index is empty
         '400':
           description: Bad Request
         '401':
@@ -106660,6 +106602,24 @@ components:
         missing_oauth_application:
           type: boolean
         db_replication_lag_seconds:
+          type: integer
+          nullable: true
+        logical_replication_enabled:
+          type: boolean
+          nullable: true
+        logical_replication_subscriptions_count:
+          type: integer
+          nullable: true
+        logical_replication_subscriptions_down_count:
+          type: integer
+          nullable: true
+        logical_replication_subscriptions_disabled_count:
+          type: integer
+          nullable: true
+        logical_replication_subscription_errors_count:
+          type: integer
+          nullable: true
+        logical_replication_relations_not_ready_count:
           type: integer
           nullable: true
         replication_slots_max_retained_wal_bytes:
@@ -153457,6 +153417,16 @@ components:
             is stored. `id_only` sends only record identifiers, for content-free payloads.
             New registrations default to `full`."
           nullable: true
+        kind:
+          type: string
+          enum:
+          - alert
+          - widgets
+          description: 'What the token is for. `alert`: the device token that receives
+            to-do notifications. `widgets`: a WidgetKit push token, which receives
+            only the notification that tells the app''s widgets to reload. New registrations
+            default to `alert`. Introduced in GitLab 19.8.'
+          nullable: true
         content_key:
           type: string
           description: A base64-encoded 32-byte key the device minted; with it, notification
@@ -154815,6 +154785,12 @@ components:
         cloud_id:
           type: string
           description: Jira site (cloud) id the delegation is scoped to
+          nullable: true
+          maxLength: 255
+        app_id:
+          type: string
+          description: Forge app id (ARI) the delegation is scoped to. Must be a configured
+            Forge app id.
           nullable: true
           maxLength: 255
       required:
@@ -163111,6 +163087,11 @@ components:
               description: Object that contains information on replication and verification
                 status metrics for GitLab resources on Geo nodes.
               properties:
+                logical_replication_enabled:
+                  type: boolean
+                  description: If `true`, the secondary site receives its database
+                    through logical replication.
+                  nullable: true
                 logical_replication_subscriptions_count:
                   type: integer
                   description: Number of logical replication subscriptions on the
@@ -163120,6 +163101,11 @@ components:
                   type: integer
                   description: Number of logical replication subscriptions that are
                     missing, disabled, without an apply worker, or not receiving.
+                  nullable: true
+                logical_replication_subscriptions_disabled_count:
+                  type: integer
+                  description: Number of logical replication subscriptions disabled
+                    on the secondary site. They also count as down.
                   nullable: true
                 logical_replication_subscription_errors_count:
                   type: integer

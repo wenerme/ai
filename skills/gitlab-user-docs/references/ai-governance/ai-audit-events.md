@@ -66,7 +66,7 @@ Prerequisites:
   - A custom role with the `read_agent_artifacts` permission.
 
   Without one of these, the  tab shows a message instead of the events.
-- [AI Governance turned on](externally-connected-agents.md#turn-on-ai-governance) for the group or project.
+- [AI Governance turned on](settings.md#turn-on-ai-governance) for the group or project.
   It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
   Without AI Governance, the tab shows no sessions.
@@ -226,12 +226,10 @@ When [ClickHouse for analytics](../../integration/clickhouse.md#enable-clickhous
 GitLab stores the events in ClickHouse.
 Otherwise, GitLab stores the events in the PostgreSQL database.
 
-The setting cascades from instance to group to project:
-
-- When disabled and locked at the group level, projects in that group
-  cannot override it.
-- When enabled and locked at the group level, all projects in that group
-  have storage enabled and cannot disable it.
+The setting cascades from instance to group to project.
+For how locks work, see [cascade and locks](settings.md#cascade-and-locks).
+When the `ai_governance_session_gate` feature flag is enabled, GitLab does not use this setting.
+For more information, see [what the AI Governance settings control](settings.md#what-the-settings-control).
 
 Prerequisites:
 
@@ -286,7 +284,7 @@ The server records the events, so you don't need to add tracking to the client.
 
 Prerequisites:
 
-- [AI Governance](externally-connected-agents.md#turn-on-ai-governance) must be turned on for the group,
+- [AI Governance](settings.md#turn-on-ai-governance) must be turned on for the group,
   project, or namespace that [receives the events](#which-group-receives-the-events).
   It is off by default, and GitLab records nothing without it, including calls that
   a [Deny](tool-governance.md#deny-enforcement) rule blocks.
@@ -406,6 +404,7 @@ GitLab records these events when AI audit events are streamed or stored:
   When the `ai_governance_session_gate` feature flag is enabled, streaming also requires
   AI Governance and
   turned on for the project.
+  For more information, see [AI Governance settings](settings.md#what-the-settings-control).
 - When [AI audit event storage](#enable-ai-audit-event-storage) is turned on for the project,
   the events appear in the  tab.
   Without storage, streamed events don't appear there.

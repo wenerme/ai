@@ -27,7 +27,7 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## Explore Claude models
 
-  If you’re unsure which model to use, start with [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) for most workloads. Use [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use. If your organization uses zero data retention, check the [data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
+  If you’re unsure which model to use, start with [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) for most workloads. Use [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, and tool use. If your organization uses zero data retention, check the [data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
   * [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) (`claude-fable-5-2`) — Most capable — *For demanding reasoning and long-horizon agentic work* — $8 / input MTok, $40 / output MTok
   * [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) (`claude-opus-5-6`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
@@ -346,7 +346,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * December 21, 2026: [Claude Sonnet 5.6](https://platform.claude.com/docs/en/release-notes/overview#claude-sonnet-5-6) — We’ve launched Claude Sonnet 5.6 (claude-sonnet-5-6), built for well-scoped coding, agent, and enterprise workloads.
   * December 21, 2026: [Structured outputs on models later than Claude 5.5](https://platform.claude.com/docs/en/release-notes/overview#structured-outputs-later-models) — On models later than Claude 5.5, a response with structured outputs or strict tool calls can stop with the new stop reason schema\_enforcement\_failed.
   * December 21, 2026: [Claude Academy enrollments in the Admin API](https://platform.claude.com/docs/en/release-notes/overview#academy-enrollments) — Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them.
-  * December 21, 2026: [Thinking titles](https://platform.claude.com/docs/en/release-notes/overview#thinking-titles) — We’ve launched thinking titles in beta on Claude 4 and later models.
+  * December 21, 2026: [Fast mode for Claude Opus 5.6 on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/release-notes/overview#fast-mode-claude-opus-5-6-google-cloud-anthropic-managed) — On Claude Models on Google Cloud (Anthropic managed), we’ve launched fast mode for Claude Opus 5.6.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

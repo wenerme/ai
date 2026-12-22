@@ -310,6 +310,12 @@ Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecatio
 
 ### December, 2026
 
+#### Dec 21
+
+Feature · Model: gpt-6.2-cyber · API: v1/responses
+
+Organizations approved for [GPT-6.2 Cyber](https://developers.openai.com/api/docs/models/gpt-6.2-cyber) can use the Responses API to investigate vulnerabilities in code and binaries and verify patches. If you already use GPT-6 Cyber, [check access to the new model](https://developers.openai.com/api/docs/guides/daybreak.md#set-up-gpt-62-cyber) before switching.
+
 #### Dec 18
 
 Feature · Model: gpt-live-1.2 · API: v1/live/sessions

@@ -117,18 +117,20 @@ In addition to seeing your rate limit on your [account page](https://platform.op
 
 Responses can include the following header fields:
 
-| Field                                | Sample Value | Description                                                                                       |
-| ------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------- |
-| Retry-After                          | 56           | The minimum number of seconds to wait before retrying a temporary rate-limit error, when present. |
-| x-ratelimit-limit-requests           | 60           | The maximum number of requests that are permitted before exhausting the rate limit.               |
-| x-ratelimit-limit-tokens             | 150000       | The maximum number of tokens that are permitted before exhausting the rate limit.                 |
-| x-ratelimit-remaining-requests       | 59           | The remaining number of requests that are permitted before exhausting the rate limit.             |
-| x-ratelimit-remaining-tokens         | 149984       | The remaining number of tokens that are permitted before exhausting the rate limit.               |
-| x-ratelimit-reset-requests           | 1s           | The time until the rate limit (based on requests) resets to its initial state.                    |
-| x-ratelimit-reset-tokens             | 6m0s         | The time until the rate limit (based on tokens) resets to its initial state.                      |
-| x-ratelimit-limit-project-tokens     | 60000        | The token limit for the project.                                                                  |
-| x-ratelimit-remaining-project-tokens | 57000        | The remaining number of tokens permitted before exhausting the project-scoped token rate limit.   |
-| x-ratelimit-reset-project-tokens     | 3s           | The time until the project-scoped token rate limit resets to its initial state.                   |
+| Field                                | Sample Value | Description                                                                                     |
+| ------------------------------------ | ------------ | ----------------------------------------------------------------------------------------------- |
+| x-should-retry                       | false        | If the value is `false`, stop retrying even if the response includes a delay.                   |
+| retry-after-ms                       | 56000        | How long to wait before retrying, in milliseconds.                                              |
+| Retry-After                          | 56           | When to retry, expressed as a delay in seconds or an HTTP date.                                 |
+| x-ratelimit-limit-requests           | 60           | The maximum number of requests that are permitted before exhausting the rate limit.             |
+| x-ratelimit-limit-tokens             | 150000       | The maximum number of tokens that are permitted before exhausting the rate limit.               |
+| x-ratelimit-remaining-requests       | 59           | The remaining number of requests that are permitted before exhausting the rate limit.           |
+| x-ratelimit-remaining-tokens         | 149984       | The remaining number of tokens that are permitted before exhausting the rate limit.             |
+| x-ratelimit-reset-requests           | 1s           | The time until the rate limit (based on requests) resets to its initial state.                  |
+| x-ratelimit-reset-tokens             | 6m0s         | The time until the rate limit (based on tokens) resets to its initial state.                    |
+| x-ratelimit-limit-project-tokens     | 60000        | The token limit for the project.                                                                |
+| x-ratelimit-remaining-project-tokens | 57000        | The remaining number of tokens permitted before exhausting the project-scoped token rate limit. |
+| x-ratelimit-reset-project-tokens     | 3s           | The time until the project-scoped token rate limit resets to its initial state.                 |
 
 Project-token headers may be present when a project-scoped token limit applies. `Retry-After` may be present on `429` responses caused by a temporary rate limit and `503` responses caused by temporary model overload. It does not mean that quota, billing, or other errors that require user action can be resolved by retrying.
 
@@ -164,16 +166,16 @@ The API can return `slow_down` when your request rate increases too quickly, or 
 
 | HTTP status | Error type                  | Error code             | What it means                                  | What to do                                                                                                             |
 | ----------- | --------------------------- | ---------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `429`       | `rate_limit_error`          | `slow_down`            | Your request rate increased too quickly.       | Follow `Retry-After` when it's present, reduce your request rate, and then increase it gradually.                      |
+| `429`       | `rate_limit_error`          | `slow_down`            | Your request rate increased too quickly.       | Follow the [retry guidance for 429 errors](#when-to-manage-retries-yourself) and reduce your request rate.             |
 | `503`       | `service_unavailable_error` | `server_is_overloaded` | The requested model is temporarily overloaded. | Follow `Retry-After` when it's present, then retry. If the error continues, increase the delay between retry attempts. |
 
-If `Retry-After` is missing, increase the delay between retries and add a small random delay.
+If a temporary error has no valid retry delay, increase the delay between retries and add a small random delay.
 
 A `slow_down` error can occur even when your traffic is within its requests-per-minute and tokens-per-minute limits. It reflects how quickly traffic increased, not whether you exhausted those limits.
 
 As a rule of thumb, once your traffic reaches 1 million input tokens per minute (TPM) or 100 concurrent sessions for the Live API, increase it by no more than 50% every 15 minutes. The exact point at which the ramp-rate limit applies can vary by model and traffic conditions.
 
-Enterprise customers whose pay-as-you-go traffic routinely hits ramp-rate limits can consider [Scale Tier](https://openai.com/api-scale-tier/) for more predictable capacity on eligible models. For GPT-5.6 and later models, see [Reserved Tier](https://developers.openai.com/api/docs/guides/reserved-tier.md). Capacity tiers don't change how you should handle a `slow_down` response: follow `Retry-After` when it's present, reduce traffic, and ramp gradually.
+Enterprise customers whose pay-as-you-go traffic routinely hits ramp-rate limits can consider [Scale Tier](https://openai.com/api-scale-tier/) for more predictable capacity on eligible models. For GPT-5.6 and later models, see [Reserved Tier](https://developers.openai.com/api/docs/guides/reserved-tier.md). With any capacity tier, follow the retry guidance for `slow_down`, reduce traffic, and then increase it gradually.
 
 #### Update existing error handlers
 
@@ -205,21 +207,43 @@ The SDK increases the delay between attempts when it retries a request after a t
 | [Ruby](https://github.com/openai/openai-ruby#retries)                         | 2               | `max_retries`           |
 | [.NET](https://github.com/openai/openai-dotnet#automatically-retrying-errors) | 3               | `ClientRetryPolicy`     |
 
-Some SDKs cap the delay between retries. For example, the Java and Ruby SDKs can retry after 8 seconds by default even when the API returns `Retry-After: 56`. To wait the full `Retry-After` delay after a temporary rate limit, set the retry count to `0` and schedule the next attempt in your application.
+A `429` can include `x-should-retry: false`. An SDK that honors the stop header returns the error and request ID for that attempt, even if the response includes a delay. Don't assume every billing error includes this header.
 
-You can also disable retries for a single request in supported SDKs. In Python, call `client.with_options(max_retries=0)` to get a client for that request. In TypeScript, pass `{ maxRetries: 0 }` as the second argument to `responses.create`.
+The listed versions of the Python, TypeScript, Go, Java, and Ruby SDKs honor this header. The default retry policy in .NET 2.15.0 doesn't. Delay limits also vary by version. For example, with `Retry-After: 90`, TypeScript 7.80.0 can retry in less than a second. Java 5.10.0 and Ruby 1.18.0 can retry after 8 seconds. By default, Python 3.74.1 and Go 4.15.0 return the error if the wait exceeds two minutes. If your SDK can't honor the wait or your deadline, [disable SDK retries and schedule them yourself](#when-to-manage-retries-yourself).
+
+##### See how long the SDK waited
+
+Use the retry callback to display the planned wait. Use the completion callback to count actual sends and measure the time spent waiting, even when the call succeeds. The examples connect both callbacks using a local call ID.
+
+| SDK and example                                                                                                                           | First version with both callbacks | Before each wait     | Once per call               |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------- | --------------------------- |
+| [Python](https://github.com/openai/openai-python/blob/v3.69.0/examples/retries.py)                                                        | 3.69.0                            | `on_retry`           | `on_call_finished`          |
+| [TypeScript](https://github.com/openai/openai-node/blob/v7.74.0/examples/client/retries.ts)                                               | 7.74.0                            | `onRetry`            | `onCallFinished`            |
+| [Go](https://github.com/openai/openai-go/blob/v4.7.0/examples/retries/main.go)                                                            | 4.7.0                             | `option.WithOnRetry` | `option.WithOnCallFinished` |
+| [Java](https://github.com/openai/openai-java/blob/v5.3.0/openai-java-example/src/main/java/com/openai/example/RetryObserversExample.java) | 5.3.0                             | `onRetry`            | `onCallFinished`            |
+| [Ruby](https://github.com/openai/openai-ruby/blob/v1.12.0/examples/retries.rb)                                                            | 1.12.0                            | `on_retry`           | `on_call_finished`          |
+
+For example, a temporary `429` followed by success produces one retry callback and a completion callback with two sends. In TypeScript, if you cancel during the wait, the completion callback reports one send and the time already spent waiting. Each HTTP attempt can have its own request ID.
+
+For a stream, the SDK reports success when it hands you the stream. Check the terminal event before counting the work as complete. Record only the fields you need. Ruby's retry callback can include raw response headers or a connection error.
 
 ##### Handle a 429 after SDK retries
 
 Check `error.code` even if the SDK raises a rate limit exception. The API also returns `429` for billing errors. The error type `insufficient_quota` alone can't tell you whether to add credits or change a spend limit.
 
-| Error code                          | What to do                                                                                                                           |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `rate_limit_exceeded`               | Reduce your request rate or token usage. If `Retry-After` is present, wait at least that long before trying again.                   |
-| `slow_down`                         | Reduce traffic and [increase it gradually](#handle-rapid-traffic-increases-and-model-overload).                                      |
-| `credit_balance_exhausted`          | Pause affected work until you [add credits](https://platform.openai.com/settings/organization/billing) and the balance is available. |
-| `project_spend_limit_exceeded`      | Review the [project's spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md) before resuming.                                                   |
-| `organization_spend_limit_exceeded` | Review the [organization's spend limit](https://platform.openai.com/settings/organization/limits) before resuming.                   |
+| Error code                          | What to do                                                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `rate_limit_exceeded`               | If one request exceeds the full limit, reduce its input or output token limit. Otherwise, slow down and follow the retry delay.                                          |
+| `slow_down`                         | Reduce traffic and [increase it gradually](#handle-rapid-traffic-increases-and-model-overload).                                                                          |
+| `flex_unavailable`                  | Follow the [Flex processing guidance](https://developers.openai.com/api/docs/guides/flex-processing.md#resource-unavailable-errors) for temporary capacity limits.                                       |
+| `billing_not_active`                | Ask the paying organization's owner to review its [billing settings](https://platform.openai.com/settings/organization/billing/overview).                                |
+| `credit_balance_exhausted`          | Check the paying organization's [balance](https://platform.openai.com/settings/organization/billing/overview). Add credits if needed and wait for the balance to update. |
+| `api_key_spend_limit_exceeded`      | Ask the key owner or an administrator to review the limit for that [API key](https://platform.openai.com/api-keys).                                                      |
+| `project_spend_limit_exceeded`      | Review the [project's spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md) or wait for it to reset.                                                                               |
+| `organization_spend_limit_exceeded` | Review the [organization's spend limit](https://platform.openai.com/settings/organization/limits) or wait for it to reset.                                               |
+| `organization_usage_limit_exceeded` | Request a higher [usage limit](https://platform.openai.com/settings/organization/limits). Changing a spend limit won't raise it.                                         |
+
+Billing links open the organization selected in your dashboard. Confirm who pays for the request before making changes. After funding or a limit change takes effect, resume only work you know hasn't already completed.
 
 This example allows one SDK retry and passes the original error back to the caller. By the time your handler runs, the SDK may already have retried the request after a billing error. Avoid submitting the same request again until you've resolved the [billing or quota issue](https://developers.openai.com/api/docs/guides/error-codes.md#api-errors).
 
@@ -425,9 +449,16 @@ end
 
 If you use a raw HTTP client or coordinate a queue across workers, you may need to schedule retries yourself. If your worker manages retries, disable SDK retries so the two layers don't multiply attempts. For example, three attempts in a worker with two SDK retries each can send nine requests.
 
-- Retry a request only if the failure is temporary. For a valid `Retry-After` header, wait at least the specified time. Otherwise, increase the delay exponentially and add a small random delay (jitter) so workers don't all retry at once.
-- Limit both the number of attempts and the total elapsed time. SDK support for long server delays varies by version. If the server delay exceeds your budget, defer the work. The SDK can return the original error when it can't wait that long. A per-attempt timeout doesn't bound the whole operation. Stop when the caller cancels or its deadline expires.
-- Pace requests across workers so their combined usage stays within your [request and token limits](#rate-limits-in-headers). For workers sharing one queue in a single process, try the offline Python examples for [Responses](https://github.com/openai/openai-python/blob/main/examples/README.md#pace-responses-workers-offline) or [Embeddings](https://github.com/openai/openai-python/blob/main/examples/README.md#queue-embeddings-offline). Use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) for work that can wait.
+Set the SDK retry count to `0` first. In Python, use `client.with_options(max_retries=0)`. In TypeScript, pass `{ maxRetries: 0 }` as the second argument to `responses.create`. In .NET, set `RetryPolicy` to `new ClientRetryPolicy(maxRetries: 0)`.
+
+Apply these rules in order for each HTTP `429`.
+
+1. Stop if the caller cancels, you reach the attempt limit, or you can't safely replay the request. Never replay a stream you've already started reading.
+2. Stop on `x-should-retry: false`, even with a delay. Return the error and request ID. A value of `true` doesn't override cancellation, replay safety, or your limits.
+3. For a temporary failure, prefer a valid `retry-after-ms` in milliseconds, then `Retry-After` in seconds or as an HTTP date. If neither is valid, use bounded exponential backoff with jitter. A missing delay alone doesn't rule out a retry. Don't use `x-ratelimit-reset-*` to schedule a retry. These headers describe when limits reset.
+4. If the wait would reach or pass your deadline, return the error or defer the work. For example, if you have 10 seconds left and the server asks you to wait 90 seconds, don't retry early. A per-attempt timeout doesn't bound the whole operation.
+
+Pace requests across workers so their combined usage stays within your [request and token limits](#rate-limits-in-headers). For workers sharing one queue in a single process, try the offline Python examples for [Responses](https://github.com/openai/openai-python/blob/main/examples/README.md#pace-responses-workers-offline) or [Embeddings](https://github.com/openai/openai-python/blob/main/examples/README.md#queue-embeddings-offline). Use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) for work that can wait.
 
 <a id="reduce-the-max_tokens-to-match-the-size-of-your-completions"></a>
 

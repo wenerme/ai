@@ -159,6 +159,7 @@ Run interactive inference directly in the browser:
 - Results display with bounding boxes, masks, semantic class maps, or keypoints
 - Auto-inference when an image is provided
 - Supports all task types ([detect](../../tasks/detect.md), [segment](../../tasks/segment.md), [semantic](../../tasks/semantic.md), [depth](../../tasks/depth.md), [classify](../../tasks/classify.md), [pose](../../tasks/pose.md), [OBB](../../tasks/obb.md))
+- [OCR models](../deploy/inference.md#ocr-models) list the text they read
 
 !!! tip "Quick Testing"
 
@@ -166,7 +167,7 @@ Run interactive inference directly in the browser:
 
 ### Export Tab
 
-Export your model to 26 deployment formats. See [Export Model](#export-model) below and the core [Export mode guide](../../modes/export.md) for full details.
+Export your model to 26 deployment formats. See [Export Model](#export-model) below and the core [Export mode guide](../../modes/export.md) for full details. OCR models export to OpenVINO and TensorRT only; the tab marks the other formats **Unsupported**.
 
 ### Deploy Tab
 
@@ -331,7 +332,7 @@ Export jobs progress through the following statuses:
 
 Run CoreML, Core AI, and LiteRT exports on your phone in the free Ultralytics YOLO app ([App Store](https://apps.apple.com/app/ultralytics-yolo/id1452689527), [Google Play](https://play.google.com/store/apps/details?id=com.ultralytics.yolo)):
 
-1. Open the export dialog for **CoreML**, **Core AI**, or **LiteRT**. The app box shows a green check when the settings work in the app, or a yellow warning that names the setting to change. Click **Use iPhone app defaults** or **Use Android app defaults** to apply the settings of the official app models: INT8 CoreML (NMS-free for YOLO26), FP16 Core AI, or INT8 LiteRT, at batch 1 and 640 px (224 px for classification).
+1. Open the export dialog for **CoreML**, **Core AI**, or **LiteRT**. The app box shows a green check when the settings work in the app, or a yellow warning that names the setting to change. Click **Use iPhone app defaults** or **Use Android app defaults** to apply settings that run in the app: INT8 CoreML (NMS-free for YOLO26) and INT8 LiteRT, as the official app models, or FP16 Core AI, at batch 1 and 640 px (224 px for classification). The official Core AI app models are INT8, which takes longer to export than FP16.
 2. Click **Start Export** and wait for the export to complete.
 3. Click the QR button on the completed export.
 4. In the Ultralytics YOLO app, tap the QR button in the bottom bar and point the camera at the code.
@@ -472,6 +473,8 @@ Ultralytics Platform supports the following YOLO architectures, each with an off
 - [**YOLOv5**](../../models/yolov5.md): n, s, m, l, x variants — [platform.ultralytics.com/ultralytics/yolov5](https://platform.ultralytics.com/ultralytics/yolov5)
 
 YOLO26 supports 7 task types: [detect](../../tasks/detect.md), [segment](../../tasks/segment.md), [semantic](../../tasks/semantic.md), [depth](../../tasks/depth.md), [classify](../../tasks/classify.md), [pose](../../tasks/pose.md), and [OBB](../../tasks/obb.md). YOLO11 and YOLOv8 support the same set except semantic segmentation and depth, while YOLOv5 supports detect only.
+
+The YOLO26 project also has [YOLO26-OCR](../../guides/ocr.md) models, which read text. See [OCR models in the Predict tab](../deploy/inference.md#ocr-models).
 
 ### Can I download my trained model?
 

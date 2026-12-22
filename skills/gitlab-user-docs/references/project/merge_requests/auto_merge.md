@@ -185,10 +185,15 @@ To change this behavior:
 ## Prevent merge before a specific date
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/14380) in GitLab 17.6.
+- Removal of old schedules from closed merge requests [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644810) in GitLab 19.7.
 
 If your merge request should not merge before a specific date and time, set a **Merge schedule** date.
 This value sets when the merge (or merge train) can start. The exact time of merge can vary,
 however, depending on the satisfaction of other merge checks or the length of your merge train.
+
+When a merge request is closed and the merge schedule date is more than a week in the past,
+GitLab removes the merge schedule and adds a system note to the merge request.
+A past date doesn't block merging, so if you reopen the merge request, you can still merge it.
 
 Prerequisites:
 

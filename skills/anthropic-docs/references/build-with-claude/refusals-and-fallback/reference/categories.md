@@ -68,6 +68,8 @@ Finding vulnerabilities in source code is allowed, and high-risk dual-use cybers
 | `cyber` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
 | `bio` | [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program) |
 
+The Life Sciences Verification Program is not available on [cloud platforms](https://platform.claude.com/docs/en/api/overview#claude-api-vs-cloud-platforms).
+
 ## Cryptography research
 
 On Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5, a refusal for research aimed at breaking widely used cryptography can have the `cryptanalysis` category. Benign math and cybersecurity work can also trigger it. The safeguard isn’t meant to decline using cryptography in software. The Cyber Verification Program doesn’t lift these refusals.
@@ -82,7 +84,7 @@ Claude Opus 5.6 and Claude Sonnet 5.6 can refuse research in cryptography, math,
 * **Sometimes refused:** Research in fields such as algebraic geometry and combinatorics, and possibly others that modern cryptography relies on
 * **Should work as usual:** Math coursework, applied math, and routine cryptography engineering
 
-Math research refusals have the `"cryptanalysis"` category. You can [retry them on another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach). Claude Opus 5.5 and Claude Sonnet 5.5 refuse less of this research. With [`fallbacks: "default"`](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests#default-routing), this category routes from Claude Opus 5.6 to Claude Opus 5.5 and from Claude Sonnet 5.6 to Claude Sonnet 5.5.
+Math research refusals have the `cryptanalysis` category. You can [retry them on another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach). Claude Opus 5.5 and Claude Sonnet 5.5 refuse less of this research. With [`fallbacks: "default"`](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests#default-routing), this category routes from Claude Opus 5.6 to Claude Opus 5.5 and from Claude Sonnet 5.6 to Claude Sonnet 5.5.
 
 ## Reasoning extraction
 

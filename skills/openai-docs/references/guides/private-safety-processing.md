@@ -33,6 +33,7 @@ If your project uses [Zero Data Retention](https://developers.openai.com/api/doc
 | Model | Model ID |
 | --- | --- |
 | [GPT-6 Cyber](https://developers.openai.com/api/docs/models/gpt-6-cyber) | `gpt-6-cyber` |
+| [GPT-6.2 Cyber](https://developers.openai.com/api/docs/models/gpt-6.2-cyber) | `gpt-6.2-cyber` |
 
 ## Built with Three Principles
 

@@ -349,7 +349,7 @@ def wrap_text(
 
 
 def _wrap_units(units, max_width, measure):
-    """Yield the start unit, text and measured width for each plain or styled line."""
+    """Yield the start unit, text and measured width, preserving oversized units intact."""
     if not units:
         yield 0, '', 0.0
         return
@@ -388,6 +388,18 @@ def _wrap_units(units, max_width, measure):
             line_end = preferred_end
         yield start, _joined_units(units, start, line_end), fit_widths[line_end]
         start = line_end
+
+
+def _validate_unbreakable_width(line, runs, max_width):
+    """Reject a protected unit only when its unpadded advance clearly exceeds the box."""
+    raw = estimate_single_line_text_frame_width(runs, include_headroom=False)
+    if raw > max_width + max(1.0, 0.05 * max_width):
+        token = line if len(line) <= 60 else line[:57] + '...'
+        raise ValueError(
+            f'Unbreakable token {token!r} requires {raw:.2f}px without headroom, '
+            f'but only {max_width:.2f}px is available (overflow {raw - max_width:.2f}px). '
+            'Widen the text box or reflow the content with an explicit break.'
+        )
 
 
 def _render_wrapped_svg(lines: list[str], *, x: float, dy: float, y: float | None) -> str:
@@ -746,9 +758,12 @@ def _font_diagnostics(roles: dict, samples: list[str]) -> list[dict]:
     diagnostics = []
     for name, row in roles.items():
         family, weight = row['family'], row.get('weight', 'normal')
-        fonts = parse_font_family(family)
+        fonts = parse_font_family(family, row.get('language'))
         samples_by_slot = {'latin': characters}
-        if east_asian and fonts['ea'] != fonts['latin']:
+        if row.get('slots'):
+            # Quick verification records painted slots without persisting slide text.
+            samples_by_slot = {slot: set() for slot in row['slots']}
+        elif east_asian and fonts['ea'] != fonts['latin']:
             samples_by_slot = {'latin': characters - east_asian, 'ea': east_asian}
         for slot, chars in samples_by_slot.items():
             target = fonts[slot]

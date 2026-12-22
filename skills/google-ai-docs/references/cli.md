@@ -16,7 +16,7 @@ The Gemini API CLI (`gemini-api`) is a stateless, zero-dependency command-line c
 > npx skills add google-gemini/gemini-skills --skill gemini-api-cli
 > ```
 
-Every feature runs as a standard shell command on the [Interactions API](/docs/interactions-overview). Run the same commands from an agent subprocess, your terminal, or a CI pipeline:
+Commands run as standard shell commands on the [Interactions API](/docs/interactions-overview), and `decide` calls the [Decisions API](/docs/decisions-api). Run the same commands from an agent subprocess, your terminal, or a CI pipeline:
 
 ```bash
 # 1. Install on macOS or Linux
@@ -51,7 +51,7 @@ Use `gemini-api` when an agent or script needs to **call** Gemini directly from 
 
 > **Note:**
 >
-> `gemini-api` is a stateless API client, not an interactive coding agent like `@google/gemini-cli`. Run `gemini-api` from local coding agents with shell access, terminal scripts, and CI pipelines.
+> `gemini-api` is a stateless API client, not an interactive coding agent. It is separate from `@google/gemini-cli`, which is deprecated.
 
 ## How it works {#how-it-works}
 
@@ -194,14 +194,15 @@ Run `gemini-api --help` to list all commands, `gemini-api explore` to browse the
 
 | Group | Command | Default model | What it does |
 | :--- | :--- | :--- | :--- |
-| Create | `generate` | `gemini-4-hydrogen` | Generates text and streams it to `stdout` (`--stream=false` returns one complete result). |
-| Create | `image` | `gemini-nano-banana-2.1` | Generates or edits images (`-i`), writes an image file (default format depends on model; pass `--output-mime-type image/jpeg` to force JPEG), and prints its path. |
+| Create | `generate` | `gemini-4-neon` | Generates text and streams it to `stdout` (`--stream=false` returns one complete result). |
+| Create | `image` | `gemini-nano-banana-3` | Generates or edits images (`-i`), writes an image file (default format depends on model; pass `--output-mime-type image/jpeg` to force JPEG), and prints its path. |
 | Create | `tts` | `gemini-3.8-flash-tts` | Synthesizes 24 kHz mono WAV speech (one or two speakers) with optional `--style` and `--voice-prompt`, and prints the output path. |
-| Create | `music` | `lyria-3.5` | Generates music tracks or loops, writes the audio file, and prints its path. |
+| Create | `music` | `lyria-4` | Generates music tracks, writes the audio file (48 kHz stereo MP3 by default, or WAV with `--body`), and prints its path. |
 | Create | `video` | `gemini-omni-1.2-flash` | Generates or edits MP4 clips and waits until done (`--async` returns an ID immediately). |
-| Understand | `analyze` | `gemini-4-hydrogen` | Answers questions about PDFs, images, audio, video, CSV and text files, Office documents, or public YouTube URLs. |
-| Understand | `transcribe` | `gemini-3.5-transcribe` *(audio)* / `gemini-4-hydrogen` *(video)* | Writes speaker-labeled, timestamped transcripts (`md`, `text`, `json`, or `srt`) and prints the output paths. |
-| Manage | `agent` | `gemini-4-hydrogen` *(model runs)* | Runs models or managed agents (`run`, `status`, `cancel`, `delete-interaction`) and manages custom agent definitions (`create`, `list`, `get`, `delete`). |
+| Understand | `analyze` | `gemini-4-neon` | Answers questions about PDFs, images, audio, video, CSV and text files, Office documents, or public YouTube URLs. |
+| Understand | `decide` | `gemini-decision-2` | Evaluates yes/no, pick-one, and rating questions about text or media and returns calibrated probabilities. |
+| Understand | `transcribe` | `gemini-transcribe-1` *(audio)* / `gemini-4-neon` *(video)* | Writes speaker-labeled, timestamped transcripts (`md`, `text`, `json`, or `srt`) and prints the output paths. |
+| Manage | `agent` | `gemini-4-neon` *(model runs)* | Runs models or managed agents (`run`, `status`, `cancel`, `delete-interaction`) and manages custom agent definitions (`create`, `list`, `get`, `delete`). |
 | Manage | `voices` | — | Designs, replicates, lists, inspects, and deletes custom voices (`create`, `list`, `get`, `delete`). |
 | Manage | `files` | — | Manages files in the Files API (`upload`, `list`, `get`, `delete`, `generated-files-list`, and `register` for Cloud Storage files using OAuth 2.0 `--access-token`). |
 | Manage | `models` | — | Bare `models` prints the offline curated model catalog; `models list` (with optional `--all`) and `models get <id>` query the live API. |
@@ -215,12 +216,14 @@ Run `gemini-api --help` to list all commands, `gemini-api explore` to browse the
 
 Each command defaults to a model suited for its task. Pass `--model` (`-m`) to pick a different model. Run `gemini-api models` for the offline catalog or `gemini-api models list` for live models available to your key.
 
+Several default models (including `gemini-4-neon`, `gemini-nano-banana-3`, and `lyria-4`) require a paid API key. On the Free tier, pass `-m gemini-4-hydrogen` for text and analysis commands.
+
 ### Image generation and editing {#image}
 
-Agents building web or mobile UIs can generate placeholders, icons, and hero images with [Nano Banana](/docs/image-generation) (default: `gemini-nano-banana-2.1`). Pass `--output-mime-type image/jpeg` when saving to `.jpg`, and pass a generated path back in with `-i` (or pass `--previous-interaction-id`) to edit the image:
+Agents building web or mobile UIs can generate placeholders, icons, and hero images with [Nano Banana](/docs/image-generation) (default: `gemini-nano-banana-3`). Pass `--output-mime-type image/jpeg` when saving to `.jpg`, and pass a generated path back in with `-i` (or pass `--previous-interaction-id`) to edit the image:
 
 ```bash
-# Generate a 16:9 JPEG image at 2K resolution (512, 1K, 2K, or 4K) and capture its path
+# Generate a 16:9 JPEG image at 2K resolution (1K, 2K, 4K, 8K, or WxH) and capture its path
 HERO_PATH=$(gemini-api image "Friendly robot mascot in a sunlit workshop, space on left for headline" \
   --aspect-ratio 16:9 \
   --image-size 2K \
@@ -273,7 +276,7 @@ gemini-api voices list --language-code '["en-US"]'
 
 ### Music and video {#music-video}
 
-Compose original tracks with [Lyria](/docs/music-generation) (default: `lyria-3.5`), and generate MP4 clips with [Gemini Omni](/docs/video) (default: `gemini-omni-1.2-flash`):
+Compose original tracks with [Lyria](/docs/music-generation) (default: `lyria-4`), and generate MP4 clips with [Gemini Omni](/docs/video) (default: `gemini-omni-1.2-flash`):
 
 ```bash
 gemini-api music "Warm ambient synth and acoustic guitar background loop, 95 BPM" \
@@ -285,11 +288,13 @@ gemini-api video "A drone shot of a mountain landscape at sunrise." \
   --out ./public/video/mountain-sunrise.mp4
 ```
 
+`lyria-4` accepts text and purely instrumental audio references (passed with `--body`), not images. Pass `-m lyria-3.5` for image-to-music with `--body`, or `-m lyria-3-clip-preview` for 30-second clips.
+
 By default, the `video` command waits for generation to finish and writes the MP4 file to disk. Pass `--async` to return an interaction ID immediately, then run `gemini-api video --resume <id> --out <path>` later. Pass `-i` to animate an existing image, or `--previous-interaction-id` to extend or edit a previous clip.
 
 ### Text generation {#generate}
 
-`gemini-api generate` streams text to `stdout` using `gemini-4-hydrogen` by default:
+`gemini-api generate` streams text to `stdout` using `gemini-4-neon` by default:
 
 ```bash
 gemini-api generate "Write a one-paragraph welcome message for new users of a note-taking app."
@@ -299,13 +304,15 @@ Add `--stdin` to pipe plain text into the prompt (without `--stdin`, piped stdin
 
 ### Document analysis and transcription {#analyze}
 
-`analyze` (`gemini-4-hydrogen`) answers questions about PDFs, images, audio, video, CSV and text files, Office and OpenDocument files, and public YouTube URLs. `transcribe` (`gemini-3.5-transcribe` for audio; automatically falls back to `gemini-4-hydrogen` for video) writes a formatted transcript (`md`, `text`, `json`, or `srt`) to disk:
+`analyze` (`gemini-4-neon`) answers questions about PDFs, images, audio, video, CSV and text files, Office and OpenDocument files, and public YouTube URLs. `transcribe` (`gemini-transcribe-1` for audio; automatically falls back to `gemini-4-neon` for video) writes a formatted transcript (`md`, `text`, `json`, or `srt`) to disk:
 
 ```bash
 gemini-api analyze -i ./docs/product-brief.pdf "List the open questions and who owns each one." > open-questions.md
 
 gemini-api transcribe -i ./fixtures/customer-call.mp4 --format srt --out ./fixtures/customer-call.srt
 ```
+
+`gemini-transcribe-1` supports up to 8 hours of audio for transcription and word-level timestamps, and up to 15 minutes with speaker diarization enabled (see [Audio transcription](/docs/transcribe#speaker-diarization)). Speaker labels are on by default, so pass `--no-speakers` for audio longer than 15 minutes, or pass `-m gemini-3.5-transcribe` for up to 30 minutes with speaker labels. The `transcribe` command runs synchronously and waits for the full transcript before returning.
 
 `-i` (`--input`) accepts local paths, uploaded `files/<id>` URIs, or public YouTube URLs. Other `https://` URLs are rejected, and `transcribe` accepts local files and `files/<id>` only (not YouTube URLs). Pass `-i` multiple times to `analyze` to compare files, such as before-and-after screenshots. When passing spreadsheets or other Office documents (`.xlsx`, `.xls`, `.ods`, `.docx`, `.pptx`), include `--mime-type` explicitly if your OS lacks a matching MIME type entry.
 
@@ -319,6 +326,33 @@ FILE_URI=$(gemini-api files upload ./recordings/all-hands.mp4 --wait)
 gemini-api analyze -i "$FILE_URI" "List action items with owners and timestamps."
 gemini-api transcribe -i "$FILE_URI" --format json --out ./recordings/all-hands.json
 ```
+
+### Structured decisions {#decide}
+
+`gemini-api decide` evaluates yes/no (`noul`), single-select (`choice`), and rubric rating (`score`) questions using the [Decisions API](/docs/decisions-api) (default: `gemini-decision-2`) and returns calibrated probabilities. Pass a quoted question for one yes/no check, or pass `--body` for `choice`, `score`, and batch questions (inspect fields with `--schema`):
+
+```bash
+# Single yes/no check over piped text
+echo "The blue mug arrived cracked on Wednesday." | \
+  gemini-api decide --stdin "Did the item arrive damaged?"
+
+# Route a ticket with a choice question
+gemini-api decide -i ./ticket.txt --body '{
+  "questions": {
+    "queue": {
+      "type": "choice",
+      "instructions": "Which support queue should handle this message?",
+      "criteria": {
+        "billing": "Payment, invoice, or refund questions.",
+        "replacements": "Damaged, missing, or wrong items.",
+        "general": "Product questions and account updates."
+      }
+    }
+  }
+}'
+```
+
+`decide` accepts local files, `files/<id>` URIs, and `https://` links to images, audio, video, or PDFs with `-i`. Pass `-m gemini-decision-1` if you rely on thresholds calibrated for Gemini Decision 1 (see [Model calibration and migration](/docs/decisions-api#calibration-migration)).
 
 ### Run and manage agents {#managed-agents}
 
@@ -339,7 +373,9 @@ Run `gemini-api agent cancel <id>` to stop a running job. You can also launch th
 
 ## Custom request bodies {#custom-bodies}
 
-For options without dedicated flags on `generate`, `image`, `music`, `video`, `agent run`, and resource create or update commands, pass a raw [Interactions API](/docs/interactions-overview) JSON payload with `--body` (inline, as `@file.json`, or `@-` from stdin). Use `--body` to set `response_format` schemas, function-calling tools, `generation_config`, or `"store": false`. Task commands (`tts`, `analyze`, `transcribe`) do not accept `--body` or `--schema`, so use `gemini-api generate` or `gemini-api agent run` when you need full request control (file upload commands `files upload` and `environments files upload` also use dedicated flags instead of `--body`). Run `gemini-api <command> --schema` and redirect to a file or pipe to `jq` to inspect valid fields:
+Pass a raw [Interactions API](/docs/interactions-overview) JSON payload with `--body` (inline, `@file.json`, or `@-` from stdin) on `generate`, `image`, `music`, `video`, `agent run`, and resource create or update commands. `decide` also accepts `--body` and `--schema` using the [Decisions API](/docs/decisions-api) request format. Use `--body` to set `response_format` schemas, function-calling tools, `generation_config`, or `"store": false`.
+
+Task commands (`tts`, `analyze`, `transcribe`) and file upload commands (`files upload`, `environments files upload`) do not accept `--body` or `--schema`. Use `gemini-api generate` or `gemini-api agent run` when you need full request control. Run `gemini-api <command> --schema` and redirect to a file or pipe to `jq` to inspect valid fields:
 
 ```bash
 # Inspect the JSON Schema for the request body
@@ -383,9 +419,9 @@ Run `gemini-api --help-global` to list global flags shared by every command (aut
 
 ## Limitations {#limitations}
 
-- **API version default:** Unlike the latest Google GenAI SDKs (which default to `v1`), `gemini-api` defaults to **`v1beta`** so preview endpoints (such as TTS, transcription, and managed agents) work out of the box. Override it with `--api-version` or `GEMINI_API_VERSION` (see [API versions](/api-reference/api-versions)).
+- **API version default:** Unlike the latest Google GenAI SDKs (which default to `v1`), `gemini-api` defaults to **`v1beta`** so `v1beta` endpoints and models (such as TTS, music, transcription, decisions, and managed agents) work out of the box. Override it with `--api-version` or `GEMINI_API_VERSION` (see [API versions](/api-reference/api-versions)).
 - **Streaming and `--jq`:** Pass `--stream=false` with `-o json` on `generate` and `agent run` to return a single JSON response object instead of NDJSON SSE events. When combining `--jq` with `-o` or `GEMINI_OUTPUT_FORMAT`, include `--stream=false` as well so the filter runs against the complete response.
-- **Inline file size and URL inputs:** Inline `-i` inputs share a **cumulative** cap of ~14 MB raw binary data per request (20 MB payload including base64 encoding). `-i` accepts local paths, `files/<id>`, and public YouTube URLs (not arbitrary `https://` URLs; `transcribe` does not accept YouTube URLs). Upload larger files with `gemini-api files upload` (up to 2 GB per file, 50 MB for PDFs; deleted after 48 hours).
+- **Inline file size and URL inputs:** Inline `-i` inputs share a **cumulative** cap of ~14 MB raw binary data per request (20 MB payload including base64 encoding). On most commands, `-i` accepts local paths, `files/<id>`, and public YouTube URLs (not arbitrary `https://` URLs; `transcribe` does not accept YouTube URLs). `decide` accepts local paths, `files/<id>`, and `https://` links to images, audio, video, and PDFs (not YouTube URLs). Upload larger files with `gemini-api files upload` (up to 2 GB per file, 50 MB for PDFs; deleted after 48 hours).
 - **Flag syntax notes:** `-o` is always `--output-format` (`--out` has no short flag). Array-typed flags (such as `files register --uris`, `webhooks create --subscribed-events`, and `voices list` filters) take a single JSON array string (`'["a","b"]'`), not repeated flags.
 - **No bidirectional streaming:** `gemini-api` supports standard HTTP requests, SSE streaming, and async polling, not bidirectional WebSockets or WebRTC. For real-time voice, video, or interactive worlds, use the [Live API](/docs/live-api) or [Genie 4](/docs/genie) with the [Google GenAI SDKs](/docs/libraries).
 

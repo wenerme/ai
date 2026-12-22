@@ -5,7 +5,7 @@ description: "Browse Kimi For Coding (kimi.ai) model IDs, capabilities, and cont
 
 # [Kimi For Coding (kimi.ai) logo]Kimi For Coding (kimi.ai)
 
-Access 6 Kimi For Coding (kimi.ai) models through Mastra's model router. Authentication is handled automatically using the `KIMI_API_KEY` environment variable.
+Access 7 Kimi For Coding (kimi.ai) models through Mastra's model router. Authentication is handled automatically using the `KIMI_API_KEY` environment variable.
 
 Learn more in the [Kimi For Coding (kimi.ai) documentation](https://www.kimi.com/code/docs/en/kimi-code/models.html).
 
@@ -53,6 +53,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "kimi-code-plan-global/k3.1-pro-highspeed",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "kimi-code-plan-global/k3.2-flash",
     "imageInput": true,
     "audioInput": false,
     "videoInput": true,

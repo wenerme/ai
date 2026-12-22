@@ -200,15 +200,15 @@ We can expand a single invocation to view the relevant logs, and continue to deb
 
 ## Query telemetry via the REST API
 
-You can run Query Builder queries programmatically with `POST /accounts/{account_id}/workers/observability/telemetry/query` and list available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`. Refer to the [Workers Observability REST API](https://developers.cloudflare.com/api/resources/workers/subresources/observability/) reference for the full request and response schemas.
+Run Query Builder queries through the API with `POST /accounts/{account_id}/workers/observability/telemetry/query`. List available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`. For full request and response schemas, refer to the [Workers Observability REST API](https://developers.cloudflare.com/api/resources/workers/subresources/observability/).
 
-Keep these behaviors in mind when calling `POST /accounts/{account_id}/workers/observability/telemetry/query`:
+Keep these details in mind when calling `POST /accounts/{account_id}/workers/observability/telemetry/query`:
 
-- **Granularity**: The `granularity` parameter specifies the bucket width in **milliseconds** (not a bucket count), with a minimum of `1000` ms. When omitted, it defaults to `roundToNearest((to - from) / 60, 1000)`.
-- **Timestamp formats**: Timestamps in `series[].time` use the format `"YYYY-MM-DD HH:MM:SS"` in **UTC** with no timezone suffix, while `events[].timestamp` is in Unix epoch milliseconds.
-- **Empty buckets**: Time buckets with no matching events return `data: []` (an empty array), not `0`.
-- **List filter operators**: The `in` and `not_in` filter operators require a **comma-separated string** value (for example, `"ok,exception"`). Passing a JSON array fails with HTTP `400`.
-- **Ingestion latency**: Expect approximately 15–60 seconds of ingestion latency before newly generated logs appear in query results.
+- **Granularity**: Sets the bucket width in milliseconds (not the number of buckets), with a minimum of 1,000 ms and a maximum of 2,000 buckets per query. When omitted, the API divides the time range by 60 and rounds up to the next 1,000 ms.
+- **Timestamps**: `series[].time` uses UTC in `"YYYY-MM-DD HH:MM:SS"` format without a timezone suffix. `events[].timestamp` uses Unix epoch milliseconds.
+- **Empty buckets**: Time buckets with no matching events return `data: []` instead of `0`.
+- **List filters ( `in` and `not_in`)**: Pass a comma-separated string (for example, `"ok,exception"`). Passing a JSON array returns HTTP `400`.
+- **Ingestion latency**: Newly generated logs typically appear in query results within 15 to 60 seconds.
 
 ## Limits
 
@@ -246,5 +246,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/query-builder/#page","headline":"Query Builder","description":"Write structured queries to investigate and visualize your telemetry data.","url":"https://developers.cloudflare.com/workers/observability/query-builder/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/query-builder/og.png?v=5bd66159bbb69501","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/query-builder/#page","headline":"Query Builder","description":"Write structured queries to investigate and visualize your telemetry data.","url":"https://developers.cloudflare.com/workers/observability/query-builder/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/query-builder/og.png?v=5bd66159bbb69501","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

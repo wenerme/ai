@@ -98,11 +98,11 @@ Both requests return the meeting ID in `data.id` and the dial-in settings in `da
 
 Meeting access
 
-Phone callers join with the reserved `sip_preset` and skip the waiting room. To require a PIN or screen callers, configure your provider to check access before forwarding calls.
+Phone callers skip the waiting room. To require a PIN or screen callers, configure your provider to check access before forwarding calls.
 
 Route your phone number to the full `data.sip.sip_uri` address. For SIP digest authentication, use `data.sip.username` and `data.sip.password`. Share only the phone number with callers.
 
-If you use Twilio, follow the [Twilio setup guide](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/).
+For provider-specific instructions, follow [Telnyx setup](https://developers.cloudflare.com/realtime/sfu/features/sip/telnyx/) or [Twilio setup](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/).
 
 ## Test a call
 
@@ -114,9 +114,9 @@ If you use Twilio, follow the [Twilio setup guide](https://developers.cloudflare
 
 ## What the caller hears
 
-Each caller hears up to [32 audio tracks](https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#sip-dial-in) from other participants, including other phone callers. The mix excludes the caller's own voice, screen-share audio, and video. RealtimeKit updates the mix about 300 ms after someone joins or leaves.
+Each caller hears up to [32 audio tracks](https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#sip-dial-in) from other participants, including other phone callers. The mix excludes the caller's own voice, screen-share audio, and video. When someone joins or leaves, the mix can take a moment to update.
 
-A muted microphone can stay in the mix, but it stays silent until the speaker unmutes. If a host mutes a phone participant, RealtimeKit removes that caller's audio from the other callers' mixes.
+A muted microphone can stay in the mix, but callers cannot hear it. If a host mutes a phone participant, other callers cannot hear that participant.
 
 If audio is missing or a call ends unexpectedly, [troubleshoot meeting audio](https://developers.cloudflare.com/realtime/sfu/observability/sip/#realtimekit-meeting-audio).
 
@@ -164,5 +164,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/#page","headline":"Add phone dial-in to a meeting","description":"Turn on SIP dial-in for a RealtimeKit meeting, route a phone number to it, test two-way audio, and stop new calls.","url":"https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/og.png?v=0f322675d6cf4740","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/#page","headline":"Add phone dial-in to a meeting","description":"Turn on SIP dial-in for a RealtimeKit meeting, route a phone number to it, test two-way audio, and stop new calls.","url":"https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/og.png?v=0f322675d6cf4740","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

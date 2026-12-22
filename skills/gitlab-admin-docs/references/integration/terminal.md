@@ -92,7 +92,8 @@ the `Connection` and `Upgrade` hop-by-hop headers in the first HTTP reverse
 proxy in the chain. For most users, this is the NGINX server bundled with
 Linux package installations. In this case, you need to:
 
-- Find the `nginx['proxy_set_headers']` section of your `gitlab.rb` file
+- Find the `gitlab_rails['nginx']['proxy_set_headers']` section of your `gitlab.rb` file.
+  In GitLab 19.2 and earlier, find the `nginx['proxy_set_headers']` section instead.
 - Ensure the whole block is uncommented, and then comment out or remove the
   `Connection` and `Upgrade` lines.
 

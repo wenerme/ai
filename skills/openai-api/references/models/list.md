@@ -2,7 +2,33 @@
 
 **get** `/models`
 
-Lists the currently available models, and provides basic information about each one such as the owner and availability.
+Lists the models available to your organization.
+
+When pagination is enabled, the response includes `first_id`, `last_id`,
+and `has_more`. When pagination is disabled, the full list is returned
+with only `object` and `data`, and valid paging parameters are ignored.
+
+### Query Parameters
+
+- `after: optional string`
+
+  Pass the previous page's last_id to continue when has_more is true. Each request uses the current catalog and permissions. If the model is no longer visible, the request returns a 400 error. Omit after to restart from the beginning.
+
+  `minLength: 1`
+
+- `limit: optional integer (default: 10000)`
+
+  Maximum number of models to return. Defaults to 10,000.
+
+  `minimum: 1`, `maximum: 10000`
+
+- `order: optional "asc" or "desc" (default: "desc")`
+
+  Sort by creation time. Use `desc` for newest first (the default) or `asc` for oldest first. Exact ties are ordered by model ID in the same direction. Keep the same order when continuing.
+
+  - `"asc"`
+
+  - `"desc"`
 
 ### Returns
 
@@ -34,9 +60,15 @@ Lists the currently available models, and provides basic information about each 
 
     `format: date`
 
+- `first_id: optional string or null`
+
+- `has_more: optional boolean`
+
 - `object: "list"`
 
   - `"list"`
+
+- `last_id: optional string or null`
 
 ### Example
 
@@ -50,6 +82,9 @@ curl https://api.openai.com/v1/models \
 ```json
 {
   "object": "list",
+  "first_id": "gpt-6.3-astra",
+  "last_id": "gpt-6.3-astra",
+  "has_more": false,
   "data": [
     {
       "id": "gpt-6.3-astra",
