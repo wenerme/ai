@@ -7,7 +7,7 @@ Diagnose and fix common errors that occur when you administer GitLab Pages.
 
 When administering GitLab Pages, you might encounter the following issues.
 
-## How to see GitLab Pages logs
+## View GitLab Pages logs
 
 You can see Pages daemon logs by running:
 

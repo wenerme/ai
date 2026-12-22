@@ -1,18 +1,19 @@
 ---
 title: "Модели Comfy Router"
 description: "Все модели Comfy Router по провайдерам с указанием модальностей входа и выхода."
-translationSourceHash: 4d333c38
+translationSourceHash: 6255264b
 translationFrom: development/comfy-router/models.mdx
 translationBlockHashes:
-  "_intro": 3bbd0029
-  "Find by output": 61746df7
-  "Anthropic": 1fbf7a84
+  "_intro": 50cf233b
+  "Find by output": a4452a8c
+  "Anthropic": 97f121f3
   "Beeble": b52ea340
   "Black Forest Labs": 49248326
   "Bria": 2a3723ab
   "BytePlus": c2ba6fa1
   "Byteplusomnihuman": abaa8d61
   "Cartwheel": 723c9346
+  "Comfy Cloud": 55311563
   "Elevenlabs": dd7a7af8
   "fal": 37d578c3
   "Fishaudio": 9f7b0897
@@ -32,7 +33,7 @@ translationBlockHashes:
   "Meta": 4af19400
   "MiniMax": 63f02c44
   "Moss": 720a48d2
-  "OpenAI": ad240991
+  "OpenAI": 1a39c520
   "Openrouter": fc763511
   "Pika": 6075dcb1
   "Pixverse": cf486308
@@ -55,7 +56,7 @@ translationBlockHashes:
   "xAI": 38a131b8
 ---
 
-Всего моделей на странице: 376. По типам вывода: Видео (111), Изображение (149), Аудио (75), 3D (58), Текст (55). Модели с несколькими типами вывода учитываются один раз в общем числе и по одному разу для каждого типа.
+Всего моделей на странице: 379. По типам вывода: Видео (111), Изображение (150), Аудио (75), 3D (58), Текст (57). Модели с несколькими типами вывода учитываются один раз в общем числе и по одному разу для каждого типа.
 
 Каждая модель ниже обслуживается одним и тем же маршрутом `POST /v2/models/{provider}/{model}` с собственным JSON-телом модели. На каждой странице показан рабочий запрос на Python, TypeScript и cURL. Сведения об обнаружении, схемах, ошибках, повторных попытках и выставлении счетов см. в разделе [Использование API Comfy Router](/ru/development/comfy-router/api).
 
@@ -211,6 +212,8 @@ translationBlockHashes:
 - [Seedream 5.0 Flash 260915](/ru/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code): `byteplus/seedream-5-0-flash-260915`
 - [Seedream 5.0 Pro 260628](/ru/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code): `byteplus/seedream-5-0-pro-260628`
 - [Seedream 5.5 261028](/ru/development/comfy-router/models/byteplus/seedream-5-5-261028/code): `byteplus/seedream-5-5-261028`
+- [Comfy Tatami Image To Material](/ru/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code): `comfy-cloud/comfy-tatami-image-to-material`
+- [Comfy Tatami Text To Material](/ru/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code): `comfy-cloud/comfy-tatami-text-to-material`
 - [Crystal Upscaler](/ru/development/comfy-router/models/fal/crystal-upscaler/code): `fal/crystal-upscaler`
 - [Patina](/ru/development/comfy-router/models/fal/patina/code): `fal/patina`
 - [AI Image Relight](/ru/development/comfy-router/models/freepik/ai-image-relight/code): `freepik/ai-image-relight`
@@ -250,7 +253,6 @@ translationBlockHashes:
 - [MiniMax H3 Image](/ru/development/comfy-router/models/minimax/minimax-h3-image/code): `minimax/minimax-h3-image`
 - [Moss Image Base 1.0](/ru/development/comfy-router/models/moss/moss-image-base-1-0/code): `moss/moss-image-base-1.0`
 - [Moss Image Sft 1.0](/ru/development/comfy-router/models/moss/moss-image-sft-1-0/code): `moss/moss-image-sft-1.0`
-- [GPT Image 1.5](/ru/development/comfy-router/models/openai/gpt-image-1-5/code): `openai/gpt-image-1.5`
 - [GPT Image 2.5 Flare](/ru/development/comfy-router/models/openai/gpt-image-2-5-flare/code): `openai/gpt-image-2.5-flare`
 - [GPT Image 2.5 Sunburst](/ru/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code): `openai/gpt-image-2.5-sunburst`
 - [GPT Image 2.6 Flare](/ru/development/comfy-router/models/openai/gpt-image-2-6-flare/code): `openai/gpt-image-2.6-flare`
@@ -468,9 +470,11 @@ translationBlockHashes:
 - [Claude Opus 4.7](/ru/development/comfy-router/models/anthropic/claude-opus-4-7/code): `anthropic/claude-opus-4-7`
 - [Claude Opus 4.8](/ru/development/comfy-router/models/anthropic/claude-opus-4-8/code): `anthropic/claude-opus-4-8`
 - [Claude Opus 5.5](/ru/development/comfy-router/models/anthropic/claude-opus-5-5/code): `anthropic/claude-opus-5-5`
+- [Claude Opus 5.6](/ru/development/comfy-router/models/anthropic/claude-opus-5-6/code): `anthropic/claude-opus-5-6`
 - [Claude Opus 5](/ru/development/comfy-router/models/anthropic/claude-opus-5/code): `anthropic/claude-opus-5`
 - [Claude Sonnet 4.6](/ru/development/comfy-router/models/anthropic/claude-sonnet-4-6/code): `anthropic/claude-sonnet-4-6`
 - [Claude Sonnet 5.5](/ru/development/comfy-router/models/anthropic/claude-sonnet-5-5/code): `anthropic/claude-sonnet-5-5`
+- [Claude Sonnet 5.6](/ru/development/comfy-router/models/anthropic/claude-sonnet-5-6/code): `anthropic/claude-sonnet-5-6`
 - [Claude Sonnet 5](/ru/development/comfy-router/models/anthropic/claude-sonnet-5/code): `anthropic/claude-sonnet-5`
 - [Seed 2.0 Lite 260228](/ru/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code): `byteplus/seed-2-0-lite-260228`
 - [Seed 2.0 Mini 260215](/ru/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code): `byteplus/seed-2-0-mini-260215`
@@ -528,9 +532,11 @@ translationBlockHashes:
 | [Claude Opus 4.7](/ru/development/comfy-router/models/anthropic/claude-opus-4-7/code) | `anthropic/claude-opus-4-7` | Текст, Изображение | Текст |
 | [Claude Opus 4.8](/ru/development/comfy-router/models/anthropic/claude-opus-4-8/code) | `anthropic/claude-opus-4-8` | Текст, Изображение | Текст |
 | [Claude Opus 5.5](/ru/development/comfy-router/models/anthropic/claude-opus-5-5/code) | `anthropic/claude-opus-5-5` | Текст, Изображение | Текст |
+| [Claude Opus 5.6](/ru/development/comfy-router/models/anthropic/claude-opus-5-6/code) | `anthropic/claude-opus-5-6` | Текст, Изображение | Текст |
 | [Claude Opus 5](/ru/development/comfy-router/models/anthropic/claude-opus-5/code) | `anthropic/claude-opus-5` | Текст, Изображение | Текст |
 | [Claude Sonnet 4.6](/ru/development/comfy-router/models/anthropic/claude-sonnet-4-6/code) | `anthropic/claude-sonnet-4-6` | Текст, Изображение | Текст |
 | [Claude Sonnet 5.5](/ru/development/comfy-router/models/anthropic/claude-sonnet-5-5/code) | `anthropic/claude-sonnet-5-5` | Текст, Изображение | Текст |
+| [Claude Sonnet 5.6](/ru/development/comfy-router/models/anthropic/claude-sonnet-5-6/code) | `anthropic/claude-sonnet-5-6` | Текст, Изображение | Текст |
 | [Claude Sonnet 5](/ru/development/comfy-router/models/anthropic/claude-sonnet-5/code) | `anthropic/claude-sonnet-5` | Текст, Изображение | Текст |
 
 ## Beeble
@@ -626,6 +632,13 @@ translationBlockHashes:
 | --- | --- | --- | --- |
 | [Swing Choreo](/ru/development/comfy-router/models/cartwheel/swing-choreo/code) | `cartwheel/swing-choreo` | Текст | 3D |
 | [Swing Sketch](/ru/development/comfy-router/models/cartwheel/swing-sketch/code) | `cartwheel/swing-sketch` | Текст | 3D |
+
+## Comfy Cloud
+
+| Модель | ID | Вход | Выход |
+| --- | --- | --- | --- |
+| [Comfy Tatami Image To Material](/ru/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code) | `comfy-cloud/comfy-tatami-image-to-material` | Изображение | Изображение |
+| [Comfy Tatami Text To Material](/ru/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code) | `comfy-cloud/comfy-tatami-text-to-material` | Текст | Изображение |
 
 ## Elevenlabs
 
@@ -865,7 +878,6 @@ translationBlockHashes:
 | [GPT 6 Astra](/ru/development/comfy-router/models/openai/gpt-6-astra/code) | `openai/gpt-6-astra` | Текст, Изображение | Текст |
 | [GPT 6 Luna](/ru/development/comfy-router/models/openai/gpt-6-luna/code) | `openai/gpt-6-luna` | Текст, Изображение | Текст |
 | [GPT 6 Sol](/ru/development/comfy-router/models/openai/gpt-6-sol/code) | `openai/gpt-6-sol` | Текст, Изображение | Текст |
-| [GPT Image 1.5](/ru/development/comfy-router/models/openai/gpt-image-1-5/code) | `openai/gpt-image-1.5` | Текст, Изображение | Изображение |
 | [GPT Image 2.5 Flare](/ru/development/comfy-router/models/openai/gpt-image-2-5-flare/code) | `openai/gpt-image-2.5-flare` | Текст, Изображение | Изображение |
 | [GPT Image 2.5 Sunburst](/ru/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code) | `openai/gpt-image-2.5-sunburst` | Текст, Изображение | Изображение |
 | [GPT Image 2.6 Flare](/ru/development/comfy-router/models/openai/gpt-image-2-6-flare/code) | `openai/gpt-image-2.6-flare` | Текст, Изображение | Изображение |

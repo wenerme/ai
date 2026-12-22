@@ -114,7 +114,6 @@ To prevent this synchronization, you can set `sync_name` to `false`.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -238,7 +237,6 @@ following.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -376,7 +374,6 @@ like the following.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -485,7 +482,6 @@ To assign the auditor role to LDAP group members:
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -670,7 +666,6 @@ task.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -769,7 +764,6 @@ To enable add-on seat management for groups, you must configure the `duo_add_on_
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -972,7 +966,6 @@ sync to run once every 12 hours at the top of the hour.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -1063,7 +1056,6 @@ sync to run once every two hours at the top of the hour.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -1151,7 +1143,6 @@ You can manually configure LDAP GitLab Duo add-on seat sync times by setting con
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:

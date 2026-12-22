@@ -13,6 +13,7 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 ## Trigger a flow
 
 - Requirement for a composite identity service account when `start_workflow` is `true` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601901) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `enforce_composite_identity_for_api_started_workflows`. Disabled by default.
+- Requirement for a composite identity service account when `start_workflow` is `true` [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/640587) in GitLab 19.8. Feature flag `enforce_composite_identity_for_api_started_workflows` removed.
 - `callback_hook_id` and `client_reference` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249147) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
 - Endpoint [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/607860) in GitLab 19.5.
 - `409 Conflict` for a SAST vulnerability resolution that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274422) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `prevent_duplicate_sast_vulnerability_resolutions`. Enabled by default.
@@ -21,9 +22,8 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279811) to return `429 Too Many Requests` instead of `400 Bad Request` when the top-level group has the maximum number of business logic scans running in GitLab 19.8.
 
 > [!flag]
-> The requirement for a composite identity service account is controlled by a feature flag.
 > The availability of the `callback_hook_id` and `client_reference` attributes is controlled by a
-> separate feature flag. The refusal of a SAST vulnerability resolution that is already in progress
+> feature flag. The refusal of a SAST vulnerability resolution that is already in progress
 > is controlled by another feature flag. The refusal of a SAST false positive detection that is already
 > in progress is controlled by another feature flag. For more information, see the history.
 
@@ -45,8 +45,7 @@ To limit exposure:
 
 Prerequisites:
 
-- If the `enforce_composite_identity_for_api_started_workflows` feature flag is enabled and `start_workflow` is `true`,
-  the flow must have a [composite identity](../user/duo_agent_platform/composite_identity.md) service account.
+- If `start_workflow` is `true`, the flow must have a [composite identity](../user/duo_agent_platform/composite_identity.md) service account.
   The service account is either configured for the flow in the AI Catalog, or is the service account behind the request's composite identity.
   Otherwise, GitLab returns `403 Forbidden` and does not start the flow.
   For example, a request authenticated with a personal access token for a human user cannot start
@@ -574,3 +573,32 @@ Example response:
   ]
 }
 ```
+
+## Troubleshooting
+
+When working with the Flows API, you might encounter the following issues.
+
+### Error: `A composite identity service account is required ...`
+
+When you trigger a flow with `start_workflow` set to `true`, you might get a
+`403 Forbidden` error that states:
+
+```plaintext
+A composite identity service account is required to start this workflow.
+```
+
+This error occurs if GitLab cannot resolve a service account or if the account does not enforce
+[composite identity](../user/duo_agent_platform/composite_identity.md#composite-identity-workflow).
+A service account without composite identity does not meet the requirement.
+In GitLab 19.8 and later, the requirement always applies when `start_workflow` is `true`.
+
+To resolve this issue, use one of these options:
+
+- To start a flow configured in the AI Catalog, verify that its service account enforces composite identity.
+  Set `project_id` and the flow's `ai_catalog_item_consumer_id` in the request.
+- If `workflow_definition` names a foundational flow, make sure the flow is turned on for the
+  project or group and has a composite identity service account. See
+  [service account and automation setup](../user/duo_agent_platform/flows/foundational_flows/_index.md#service-account-and-automation-setup).
+  You do not need to switch to `ai_catalog_item_consumer_id`.
+- If GitLab does not resolve a service account from the AI Catalog, authenticate the request with
+  a composite identity token.

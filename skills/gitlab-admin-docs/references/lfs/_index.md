@@ -62,7 +62,6 @@ LFS is enabled by default. To disable it:
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
@@ -152,7 +151,7 @@ to reduce reads and writes to the local disk, and free up disk space significant
 You should use the
 [consolidated object storage settings](../object_storage.md#configure-a-single-storage-connection-for-all-object-types-consolidated-form).
 
-### Migrating to object storage
+### Migrate to object storage
 
 You can migrate the LFS objects from local storage to object storage. The
 processing is done in the background and requires no downtime.
@@ -273,7 +272,7 @@ processing is done in the background and requires no downtime.
 
 
 
-### Migrating back to local storage
+### Migrate back to local storage
 
 > [!note]
 > For the Helm chart, you should use
@@ -314,7 +313,6 @@ To migrate back to local storage:
 1. Edit `docker-compose.yml` and disable object storage for LFS objects:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:

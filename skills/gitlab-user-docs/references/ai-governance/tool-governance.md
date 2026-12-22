@@ -699,8 +699,8 @@ ancestor.
   If `duo_workflow_background_fail_closed` is turned on, `run_command` with no rule is blocked too.
   To let the Developer Flow run shell commands, set  to  for `run_command`.
   If the `duo_workflow_background_tool_governance` feature flag is turned off, the Developer Flow uses
-   rules instead. A blocked `run_command` then does not stop the flow from starting,
-  but the flow cannot create a branch or merge request.
+   rules instead. If `run_command` is set to  or ,
+  the flow starts but cannot create a branch or merge request.
 - The `search` tool served by the GitLab MCP server aggregates what the GitLab Duo Agent Platform
   exposes as separate, narrower search tools, and replaces those tools in the toolset.
   Rules configured on the narrower tools have no effect while `search` is available, including

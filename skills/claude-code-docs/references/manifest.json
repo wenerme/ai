@@ -253,9 +253,9 @@
   },
   "code-review-costs.md": {
     "url": "https://code.claude.com/docs/en/code-review-costs",
-    "lastModified": "Mon, 21 Dec 2026 19:30:48 GMT",
-    "size": 7298,
-    "updatedAt": "2026-12-21T19:47:36.496Z"
+    "lastModified": "Tue, 22 Dec 2026 17:31:34 GMT",
+    "size": 7539,
+    "updatedAt": "2026-12-22T17:31:34.718Z"
   },
   "code-review-customize.md": {
     "url": "https://code.claude.com/docs/en/code-review-customize",
@@ -271,9 +271,9 @@
   },
   "code-review-pull-requests.md": {
     "url": "https://code.claude.com/docs/en/code-review-pull-requests",
-    "lastModified": "Sat, 19 Dec 2026 04:44:42 GMT",
-    "size": 16251,
-    "updatedAt": "2026-12-19T04:52:51.683Z"
+    "lastModified": "Tue, 22 Dec 2026 17:31:35 GMT",
+    "size": 16711,
+    "updatedAt": "2026-12-22T17:31:35.850Z"
   },
   "code-review-setup.md": {
     "url": "https://code.claude.com/docs/en/code-review-setup",
@@ -283,9 +283,9 @@
   },
   "code-review-troubleshooting.md": {
     "url": "https://code.claude.com/docs/en/code-review-troubleshooting",
-    "lastModified": "Sat, 19 Dec 2026 04:52:52 GMT",
-    "size": 12461,
-    "updatedAt": "2026-12-19T04:52:52.382Z"
+    "lastModified": "Tue, 22 Dec 2026 17:31:36 GMT",
+    "size": 12761,
+    "updatedAt": "2026-12-22T17:31:36.614Z"
   },
   "commands.md": {
     "url": "https://code.claude.com/docs/en/commands",
@@ -655,9 +655,9 @@
   },
   "permission-modes.md": {
     "url": "https://code.claude.com/docs/en/permission-modes",
-    "lastModified": "Mon, 21 Dec 2026 19:30:40 GMT",
-    "size": 130195,
-    "updatedAt": "2026-12-21T19:47:59.043Z"
+    "lastModified": "Tue, 22 Dec 2026 17:32:00 GMT",
+    "size": 130654,
+    "updatedAt": "2026-12-22T17:32:00.227Z"
   },
   "permissions.md": {
     "url": "https://code.claude.com/docs/en/permissions",
@@ -685,9 +685,9 @@
   },
   "pr-steward-pull-requests.md": {
     "url": "https://code.claude.com/docs/en/pr-steward-pull-requests",
-    "lastModified": "Sat, 19 Dec 2026 04:45:05 GMT",
-    "size": 16258,
-    "updatedAt": "2026-12-19T04:53:26.256Z"
+    "lastModified": "Tue, 22 Dec 2026 17:32:13 GMT",
+    "size": 17789,
+    "updatedAt": "2026-12-22T17:32:13.398Z"
   },
   "pr-steward-security.md": {
     "url": "https://code.claude.com/docs/en/pr-steward-security",
@@ -697,9 +697,9 @@
   },
   "pr-steward-setup.md": {
     "url": "https://code.claude.com/docs/en/pr-steward-setup",
-    "lastModified": "Sat, 19 Dec 2026 19:48:03 GMT",
-    "size": 29570,
-    "updatedAt": "2026-12-20T04:42:16.620Z"
+    "lastModified": "Tue, 22 Dec 2026 17:32:14 GMT",
+    "size": 32261,
+    "updatedAt": "2026-12-22T17:32:14.165Z"
   },
   "pr-steward-troubleshooting.md": {
     "url": "https://code.claude.com/docs/en/pr-steward-troubleshooting",

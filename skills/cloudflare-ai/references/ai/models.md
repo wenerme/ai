@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 318 modelsClear filters
+We found 319 modelsClear filters
 
 ## Compare models
 
@@ -665,6 +665,13 @@ Compare
 Compare
 
 [![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>lyria-3.5</h3>GoogleMusic Generation Google's Lyria 3.5 model generates full-length MP3 songs from text prompts and optional image prompts.](https://developers.cloudflare.com/ai/models/google/lyria-3.5/)
+
+- Third-party
+- +1
+
+Compare
+
+[![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>lyria-4</h3>GoogleMusic Generation Generate a song with vocals or an instrumental track from a text prompt. Include an instrumental MP3 or WAV to guide the arrangement.](https://developers.cloudflare.com/ai/models/google/lyria-4/)
 
 - Third-party
 - +1

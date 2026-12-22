@@ -48,6 +48,8 @@ Declaring granular scopes records which fine-grained permissions the application
 
 Each group and project in a `selected_memberships` scope must be one that the authenticated user can access.
 
+If you authenticate with a [fine-grained access token](../auth/tokens/fine_grained_access_tokens.md), set `scopes` to `granular` and declare the permissions in `granular_scopes`. Any other value in `scopes` returns `403 Forbidden`.
+
 Example request:
 
 ```shell
@@ -199,6 +201,8 @@ Declaring granular scopes records which fine-grained permissions the application
 Each group and project in a `selected_memberships` scope must be one that the authenticated user can access.
 
 When an application that already declared a set gets a different one, GitLab revokes the consent that users gave to the application, together with their access tokens and authorization codes. The revocation runs in the background after GitLab responds to the request. Users must authorize the application again to accept the new set.
+
+If you authenticate with a [fine-grained access token](../auth/tokens/fine_grained_access_tokens.md), you cannot clear the declared set or add scopes to the application. GitLab returns `403 Forbidden` instead.
 
 To remove every granular scope from an application that has no other scope, set `scopes` in the same request.
 

@@ -134,16 +134,6 @@ Responses can include the following header fields:
 
 Project-token headers may be present when a project-scoped token limit applies. `Retry-After` may be present on `429` responses caused by a temporary rate limit and `503` responses caused by temporary model overload. It does not mean that quota, billing, or other errors that require user action can be resolved by retrying.
 
-### Fine-tuning rate limits
-
-The fine-tuning rate limits for your organization can be [found in the dashboard as well](https://platform.openai.com/settings/organization/limits), and can also be retrieved via API:
-
-```bash
-curl https://api.openai.com/v1/fine_tuning/model_limits \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-
 ## Model availability
 
 Model access and rate limits are separate. Meeting a usage-tier threshold doesn't grant access to every model. If a documented model is missing from Playground or `GET /v1/models`, or a request returns `model_not_found`:

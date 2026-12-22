@@ -60,20 +60,20 @@ Start with a short prompt that defines the agent's job, when to call tools,
 
 
 
-## Realtime 2.0 Prompting Guide
+## Prompting GPT-Realtime-2.1
 
     
 
-      Use `gpt-realtime-2` when the voice agent needs stronger
+      Use `gpt-realtime-2.1` when the voice agent needs stronger
       reasoning, tool selection, exact entity handling, or long-session state.
       Start with `reasoning.effort: "low"`, test default preamble
       behavior, and define clear confirmation boundaries before write actions.
     
 
 
-## What changed in Realtime 2
+## Prompting a reasoning voice agent
 
-Prompt Realtime 2 as a reasoning voice agent, not as a basic voice bot.
+When migrating from `gpt-realtime-2`, test how your agent handles interruptions, background noise, and spoken letters and numbers. [GPT-Realtime-2 retires on June 1, 2027](https://developers.openai.com/api/docs/deprecations.md).
 
 | Change                                | What it means for prompts                                                                                                                                         |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,7 +82,7 @@ Prompt Realtime 2 as a reasoning voice agent, not as a basic voice bot.
 | Instruction conflicts are more costly | Remove overlapping `always`, `never`, `only`, and `must` rules unless they are truly required. Define priority when rules compete.                                |
 | Tool behavior is more steerable       | Specify when the assistant should act immediately, ask for missing information, confirm high-precision details, retry after failure, or escalate.                 |
 | Preambles are first-class behavior    | The model may speak brief updates before longer reasoning or tool-use flows. Steer when preambles should appear, how short they should be, and when to skip them. |
-| Expanded context window               | `gpt-realtime-2` expands the realtime context window from 32k to 128k tokens, making it better suited for long sessions and larger system prompts.                |
+| Context window                        | `gpt-realtime-2.1` supports a 128,000-token context window for long sessions and large system prompts.                                                            |
 
 Preambles aren't hidden chain-of-thought. They're short spoken updates such as
   "I'll check that order now." Don't ask the model to reveal private reasoning.
@@ -127,7 +127,7 @@ In the [Voice expression playground](https://developers.openai.com/api/docs/guid
 
 ## Set reasoning effort
 
-`gpt-realtime-2` can trade latency for deeper reasoning. Use the lowest reasoning level that still gives the assistant enough intelligence for the workflow.
+`gpt-realtime-2.1` can trade latency for deeper reasoning. Use the lowest reasoning level that still gives the assistant enough intelligence for the workflow.
 
 Start with `low` for most production voice agents. Tune up or down based on task complexity, latency tolerance, and failure cost.
 
@@ -153,7 +153,7 @@ Beyond the API setting, steer the model on when and how much to reason.
 
 Preambles are short spoken updates that keep a voice agent feeling responsive while it reasons, looks something up, or calls a tool. Used well, they reassure the user that the assistant is working. Used poorly, they become filler and increase perceived latency.
 
-`gpt-realtime-2` generates preambles by default. Start by testing the default behavior. If it does not match your product experience, tune it explicitly.
+`gpt-realtime-2.1` generates preambles by default. Start by testing the default behavior. If it does not match your product experience, tune it explicitly.
 
 ![Preamble generation and playback timeline](https://developers.openai.com/images/platform/guides/realtime-2-preambles.png)
 
@@ -224,7 +224,7 @@ Do not exceed two short sentences unless the user needs an explanation before a 
 
 ## Control response length
 
-`gpt-realtime-2` follows length guidance best when the prompt specifies how much detail to give for each task type. Instead of telling the model to "be concise," define what concise means in context: direct answers, tool results, troubleshooting, comparisons, and escalations may each need different response lengths.
+`gpt-realtime-2.1` follows length guidance best when the prompt specifies how much detail to give for each task type. Instead of telling the model to "be concise," define what concise means in context: direct answers, tool results, troubleshooting, comparisons, and escalations may each need different response lengths.
 
 ```text
 ## Verbosity
@@ -245,7 +245,7 @@ Example:
 
 ## Design tool behavior
 
-`gpt-realtime-2` is stronger at tool calling, but tool behavior still depends on prompt and tool-spec design. If the prompt does not define when to act, ask, confirm, or recover, the assistant may call tools too early, ask unnecessary questions, or repeat failed calls.
+`gpt-realtime-2.1` is stronger at tool calling, but tool behavior still depends on prompt and tool-spec design. If the prompt does not define when to act, ask, confirm, or recover, the assistant may call tools too early, ask unnecessary questions, or repeat failed calls.
 
 ### Set tool-call eagerness
 
@@ -397,7 +397,7 @@ Use this for non-addressed audio, not for unclear user requests. If the user is 
 
 ## Use message channels deliberately
 
-`gpt-realtime-2` can produce user-visible intermediate messages in the commentary channel and final user-facing responses in the final channel. Use channel-specific instructions when the behavior depends on where it appears.
+`gpt-realtime-2.1` can produce user-visible intermediate messages in the commentary channel and final user-facing responses in the final channel. Use channel-specific instructions when the behavior depends on where it appears.
 
 | Channel      | User-visible? | Used for                   |
 | ------------ | ------------- | -------------------------- |
@@ -410,9 +410,9 @@ For example, tool calls happen in the commentary channel. If you want the assist
 Before calling tools in the commentary channel, briefly tell the user what you are doing.
 ```
 
-`gpt-realtime-2` can emit multiple response phases in a single turn. In API output, this distinction is represented by the `response.done` event, which includes a `phase` value that indicates whether the content is commentary or the final answer.
+`gpt-realtime-2.1` can produce both commentary and a final answer in a single turn. In the `response.done` event, check each message in `response.output` for a `phase` field.
 
-You can use this field to handle each phase differently in your application. For example, commentary can be played or displayed as a short intermediate update, while `final_answer` can be reserved for the assistant's completed response.
+If the field is present, you can display `commentary` as a brief update and `final_answer` as the completed response. If the field is absent, play or display the message as usual so your app doesn't drop the answer.
 
 ```text
 response.output[0].phase: "commentary"
@@ -692,7 +692,7 @@ Never call tools with guessed, partial, ambiguous, or unconfirmed exact values.
 
 ## Avoid literal instruction traps
 
-`gpt-realtime-2` follows instructions more literally than earlier realtime models. Prompts that worked well on older models may need tuning.
+`gpt-realtime-2.1` follows instructions more literally than earlier realtime models. Prompts that worked well on older models may need tuning.
 
 Use precise language. The model may prioritize the exact wording of an instruction over the broader behavior you intended. Broad or rigid rules can dominate the assistant's behavior in surprising ways, especially when multiple rules overlap.
 
@@ -815,7 +815,7 @@ If uncertain, ask:
 
 ### Accent control
 
-`gpt-realtime-2` can follow accent instructions more strongly, but vague accent prompts can cause drift or unintended language switching.
+`gpt-realtime-2.1` can follow accent instructions more strongly, but vague accent prompts can cause drift or unintended language switching.
 
 Accent-control prompts work best when they specify:
 
@@ -853,9 +853,9 @@ Custom Voices are available only to approved customers. Contact your account tea
 
 ## Maintain state in long sessions
 
-`gpt-realtime-2` expands the realtime context window from 32k to 128k tokens, making it better suited for long sessions. For dense two-way conversations, 128k tokens is best thought of as roughly 1-2 hours of dense raw audio context. This will vary depending on tool use, internal reasoning, injected records, and other session details.
+`gpt-realtime-2.1` supports a 128,000-token context window. For dense two-way conversations, 128k tokens is best thought of as roughly 1-2 hours of dense raw audio context. This will vary depending on tool use, internal reasoning, injected records, and other session details.
 
-For long-context use cases, `gpt-realtime-2` performs best when it can tell what information is current, what is background, and what should be ignored if sources conflict. Do not rely on the model to infer source priority from a raw transcript or large context dump. Use structure.
+For long-context use cases, `gpt-realtime-2.1` performs best when it can tell what information is current, what is background, and what should be ignored if sources conflict. Do not rely on the model to infer source priority from a raw transcript or large context dump. Use structure.
 
 Use a structured pattern when starting a session with a large amount of context, such as retrieved records, prior conversation history, policies, summaries, account notes, or background documents.
 

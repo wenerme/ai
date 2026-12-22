@@ -68,7 +68,7 @@ Your GitLab instance must be reachable (for example, from the public internet) f
 If that's not the case, consider removing the unsubscribe link from your template.
 
 Emails from GitLab also contain special headers that allow supported email clients and other software
-to [unsubscribe external participants automatically](../../profile/notifications.md#using-an-email-client-or-other-software).
+to [unsubscribe external participants automatically](../../profile/notifications.md#use-an-email-client-or-other-software).
 
 ## As a GitLab user
 

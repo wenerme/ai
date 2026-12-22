@@ -18,6 +18,8 @@ Git abuse rate limiting does not apply to top-level group owners, [deploy tokens
 ## Automatic ban notifications
 
 Selected users receive an email notification when a user is banned.
+The email notification includes the IP address of the request that exceeded the limit, when one is available.
+Only users with the Owner role for the group see the IP address.
 
 If automatic banning is disabled, a user is not banned automatically when they exceed the limit. However, notifications are still sent. You can use this setup to determine the correct values of the rate limit settings before enabling automatic banning.
 

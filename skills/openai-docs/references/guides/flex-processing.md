@@ -150,7 +150,7 @@ curl https://api.openai.com/v1/responses \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "${sampleParameters.model}",
+    "model": "gpt-6.1-sol",
     "instructions": "List and describe all the metaphors used in this book.",
     "input": "<very long text of book here>",
     "service_tier": "flex"

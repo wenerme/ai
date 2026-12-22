@@ -48,7 +48,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-21",
+  	compatibilityDate: "2026-12-22",
   	env: {
   		MY_VPC: bindings.vpcNetwork({
   			tunnelId: "550e8400-e29b-41d4-a716-446655440000",
@@ -125,7 +125,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-21",
+  	compatibilityDate: "2026-12-22",
   	env: {
   		MY_VPC: bindings.vpcNetwork({
   			networkId: "cf1:network",
@@ -178,7 +178,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-21",
+  	compatibilityDate: "2026-12-22",
   	env: {
   		EGRESS: bindings.vpcNetwork({
   			networkId: "cf1:network",
@@ -237,7 +237,7 @@ When you route Worker egress through Gateway, note these behaviors:
 - Only calls made on the binding go through Gateway. A global `fetch()` does not.
 - The binding works in request handlers, Durable Object alarms, Queue consumers, and Cron Triggers, because it is part of the Worker version.
 - [Service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) between Workers stay inside Cloudflare. They never reach the public Internet and do not use an egress IP.
-- `connect()` supports plaintext TCP only. Refer to [TCP via `connect()`](#tcp-via-connect).
+- `connect()` supports plaintext TCP and TLS. Refer to [TCP via `connect()`](#tcp-via-connect).
 
 ### Use dedicated egress IPs
 
@@ -268,7 +268,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-21",
+  	compatibilityDate: "2026-12-22",
   	env: {
   		PRODUCTION: bindings.vpcNetwork({
   			networkId: "cf1:vnet:<PRODUCTION_VNET_UUID>",
@@ -400,7 +400,7 @@ Open raw TCP connections to any private destination using [`connect()`](https://
 export default {
 	async fetch(_request, env) {
 		// Open a TCP connection to a private Redis instance
-		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
+		const socket = env.MY_VPC.connect("10.0.1.50:6379");
 
 		// Write a Redis PING command
 		const writer = socket.writable.getWriter();
@@ -418,7 +418,7 @@ export default {
 export default {
 	async fetch(_request: Request, env: Env): Promise<Response> {
 		// Open a TCP connection to a private Redis instance
-		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
+		const socket = env.MY_VPC.connect("10.0.1.50:6379");
 
 		// Write a Redis PING command
 		const writer = socket.writable.getWriter();
@@ -430,11 +430,59 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-When a VPC Network cannot establish a TCP connection, `connect()` throws an exception.
+When a VPC Network cannot establish a TCP connection, `socket.opened` rejects.
 
-Note
+#### TLS
 
-`connect()` over VPC Networks currently supports plaintext TCP only. Workers VPC does not establish TLS for `connect()`, so destinations that require implicit TLS, such as SMTP on port 465, are not supported. To reach an HTTPS destination, use `fetch()` with an `https://` URL.
+To connect to a destination that requires TLS from the start, such as Redis, Valkey, or MQTT over TLS, or SMTP on port 465, pass `secureTransport: "on"`:
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(_request, env) {
+		const socket = env.MY_VPC.connect("redis.internal.example:6380", {
+			secureTransport: "on",
+		});
+
+		// Resolves after the TLS handshake with the destination succeeds
+		await socket.opened;
+
+		const writer = socket.writable.getWriter();
+		await writer.write(new TextEncoder().encode("PING\r\n"));
+		await writer.close();
+
+		return new Response(socket.readable);
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(_request: Request, env: Env): Promise<Response> {
+		const socket = env.MY_VPC.connect("redis.internal.example:6380", {
+			secureTransport: "on",
+		});
+
+		// Resolves after the TLS handshake with the destination succeeds
+		await socket.opened;
+
+		const writer = socket.writable.getWriter();
+		await writer.write(new TextEncoder().encode("PING\r\n"));
+		await writer.close();
+
+		return new Response(socket.readable);
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+Workers VPC establishes TLS with the destination before `socket.opened` resolves. Data you write before then is held and sent only after the handshake succeeds. If the handshake fails, `socket.opened` rejects, and Workers VPC does not fall back to plaintext.
+
+VPC Networks verify the destination's certificate against publicly trusted CAs, using the hostname you pass to `connect()` for Server Name Indication (SNI) and hostname verification. You cannot configure a custom CA or client certificate on a VPC Network binding. For a destination with a certificate issued by a private CA, or one that requires a client certificate (mTLS), create a [VPC Service](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#connect-to-tcp-services-with-connect) with [custom CA and client certificates](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#custom-ca-and-client-certificates).
+
+Opportunistic TLS (`secureTransport: "starttls"` with `socket.startTls()`) is not supported. For HTTPS destinations, use `fetch()` with an `https://` URL.
 
 ## Logs
 
@@ -459,7 +507,8 @@ The following table summarizes the differences:
 | --- | --- | --- |
 | Scope | Cloudflare Tunnel or routes in a virtual network | Specific host + port |
 | Configuration | `tunnelId` / `tunnel_id`, `cf1:network`, or `cf1:vnet:<UUID>` | `id` / `service_id` |
-| Protocols | HTTP (`fetch()`) and TCP (`connect()`) | HTTP (`fetch()`) or TCP (via [Hyperdrive](https://developers.cloudflare.com/hyperdrive/)) |
+| Protocols | HTTP (`fetch()`) and TCP (`connect()`) | HTTP (`fetch()`) or TCP (`connect()` or [Hyperdrive](https://developers.cloudflare.com/hyperdrive/)) |
+| TLS for `connect()` | Publicly trusted certificates | Publicly trusted, Origin CA, or your own CA, with optional mTLS |
 | Service registration | Not required | Required for each target |
 | Use when | Dynamic discovery or access to routes in a virtual network | Fixed, cataloged services |
 
@@ -480,5 +529,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#page","headline":"VPC Networks","description":"Bind Workers to an entire Cloudflare Tunnel or Cloudflare Mesh without pre-registering hosts.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/og.png?v=5276f4b158e0621f","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#page","headline":"VPC Networks","description":"Bind Workers to an entire Cloudflare Tunnel or Cloudflare Mesh without pre-registering hosts.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/og.png?v=5276f4b158e0621f","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

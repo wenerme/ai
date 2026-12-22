@@ -628,7 +628,7 @@ Instance level AI-related data. Admins only.
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Direct Artifact Central role assignments on the given resources. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace, so it is not a complete list of everyone who can access the resource. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
+Direct Artifact Central role assignments on the given resources. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace, so it is not a complete list of everyone who can access the resource. Raises a resource-not-available error if the `artifact_registry_ui` feature flag is disabled. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
 
 **Returns:** [`ArtifactCentralRoleAssignmentConnection`](objects.md#artifactcentralroleassignmentconnection)
 
@@ -640,13 +640,31 @@ Direct Artifact Central role assignments on the given resources. Returns only ro
 | `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for, at most 20. Empty reads the whole organization, which only the organization owner may do. | `[]` |
 | `roles` | [`[ArtifactCentralRole!]`](enums.md#artifactcentralrole) | Only return assignments for these roles. | `[]` |
 
+## `artifactCentralRoleGroupImportPreview`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Preview of a one-time import of group members into Artifact Central roles. Returns `null` when the `artifact_registry_group_import` feature flag is disabled. This field can be resolved only once in any single request.
+
+**Returns:** [`ArtifactCentralRoleGroupImportPreview`](objects.md#artifactcentralrolegroupimportpreview)
+
+### `artifactCentralRoleGroupImportPreview` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `groupId` | [`GroupID!`](scalars.md#groupid) | Global ID of the group whose direct and inherited members to import. |
+| `resourceIds` | [`[String!]!`](scalars.md#string) | UUIDs of the Artifact Central resources to grant roles on: the namespace for the whole registry, or repositories. At most 1000. |
+| `role` | [`ArtifactCentralRole`](enums.md#artifactcentralrole) | Role to give every member, at most `ARTIFACT_MANAGER`. When omitted, GitLab roles map to Artifact Central roles: Guest, Planner, Reporter, and Security Manager to `ARTIFACT_VIEWER`, Developer to `ARTIFACT_CONTRIBUTOR`, Maintainer and Owner to `ARTIFACT_MANAGER`. |
+
 ## `artifactRegistryRoleAssignments`
 
 - Status: Experiment
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Alias of `artifactCentralRoleAssignments` kept for one milestone during the Artifact Central rename. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace. Will be removed in 19.8. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
+Alias of `artifactCentralRoleAssignments` kept for one milestone during the Artifact Central rename. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace. Raises a resource-not-available error if the `artifact_registry_ui` feature flag is disabled. Will be removed in 19.8. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
 
 **Returns:** [`ArtifactCentralRoleAssignmentConnection`](objects.md#artifactcentralroleassignmentconnection)
 
@@ -2534,6 +2552,8 @@ Vulnerabilities reported on projects on the current user's instance security das
 | `authorization` | [`[VulnerabilityAuthorizationFilter!]`](enums.md#vulnerabilityauthorizationfilter) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filter vulnerabilities by whether their component requires elevated privileges. Maximum is 1000 values. To use this argument, you must have advanced search configured, advanced vulnerability management set up and the `vulnerability_report_security_context_filters` feature flag enabled. Returns an error otherwise. Not supported on Instance Security Dashboard queries. Cannot be combined with `trackedRefsScope: ALL_REFS` or with `trackedRefIds` referring to a non-default-branch ref. |  |
 | `clusterAgentId` | [`[ClustersAgentID!]`](scalars.md#clustersagentid) | Filter vulnerabilities by `cluster_agent_id`. Vulnerabilities with a `reportType` of `cluster_image_scanning` are only included with this filter. |  |
 | `clusterId` | [`[ClustersClusterID!]`](scalars.md#clustersclusterid) | Filter vulnerabilities by `cluster_id`. Vulnerabilities with a `reportType` of `cluster_image_scanning` are only included with this filter. |  |
+| `detectedAfter` | [`Date`](scalars.md#date) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Returns only the vulnerabilities detected on or after the start of the date in UTC. To use this argument, you must have advanced search configured and advanced vulnerability management set up and the `vulnerability_detected_date_filter` feature flag enabled. Returns an error if the filter is unavailable or `detectedAfter` is later than `detectedBefore`. Not supported on Instance Security Dashboard queries. |  |
+| `detectedBefore` | [`Date`](scalars.md#date) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Returns only the vulnerabilities detected on or before the end of the date in UTC. To use this argument, you must have advanced search configured and advanced vulnerability management set up and the `vulnerability_detected_date_filter` feature flag enabled. Returns an error if the filter is unavailable or `detectedAfter` is later than `detectedBefore`. Not supported on Instance Security Dashboard queries. |  |
 | `dismissalReason` | [`[VulnerabilityDismissalReason!]`](enums.md#vulnerabilitydismissalreason) | Filter by dismissal reason. Only dismissed Vulnerabilities will be included with the filter. |  |
 | `dueDateAfter` | [`Date`](scalars.md#date) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Returns only the vulnerabilities due on or after the date. To use this argument, you must have advanced search configured and advanced vulnerability management set up and the `vulnerability_due_date_filter` feature flag enabled. Not supported on Instance Security Dashboard queries. |  |
 | `dueDateBefore` | [`Date`](scalars.md#date) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Returns only the vulnerabilities due on or before the date. To use this argument, you must have advanced search configured and advanced vulnerability management set up and the `vulnerability_due_date_filter` feature flag enabled. Not supported on Instance Security Dashboard queries. |  |

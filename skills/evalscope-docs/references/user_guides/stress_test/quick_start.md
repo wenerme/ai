@@ -22,6 +22,8 @@ pip install -e '.[perf]'
 
 ::::
 
+For high-concurrency runs, use Python 3.12 or later when possible. Record the Python and `aiohttp` versions for each run when comparing results. EvalScope measures time to first token (TTFT) on the client, so task scheduling and request upload can contribute to the reported time.
+
 ## Basic Usage
 
 The example uses Qwen2.5-0.5B-Instruct served by vLLM on an A100, with 1,024 input and 1,024 output tokens. Start an OpenAI-compatible service and set the URL, model name and tokenizer path to match it. If the service requires authentication, set the API key as described in the [parameters guide](./parameters.md).
@@ -217,6 +219,26 @@ The following metrics are only shown in speculative decoding scenarios.
 In multi-turn mode, two additional tables are output: **Per-Trace Metrics** (trace-level distribution metrics) and **Workload Throughput** (global token throughput rates across time windows). For details, see [Multi-Turn Stress Testing — Output Metrics](./multi_turn.md#output-metrics).
 
 ## Visualizing Test Results
+
+### View a performance report offline
+
+By default, `perf_report.html` loads Plotly.js from a CDN. To save a separate copy with interactive charts, point
+`output_dir` at the directory containing the `parallel_*` or `rate_*` subdirectories of a completed test.
+
+```python
+from evalscope.perf.utils.report.generate_report import gen_perf_html_report
+
+gen_perf_html_report(
+    output_dir='outputs/<timestamp>/<model>',
+    results={},
+    args=None,
+    output_html_name='perf_report_offline.html',
+    offline=True,
+)
+```
+
+This reads the saved results without rerunning the test. Embedding Plotly.js once adds a few MB. Copy just
+`perf_report_offline.html` to the offline machine and open it in a browser. No server is needed.
 
 ### Web Dashboard
 

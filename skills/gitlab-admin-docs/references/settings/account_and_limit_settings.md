@@ -339,7 +339,7 @@ You can also use the [application settings API](../../api/settings.md) to modify
 You can specify a prefix for personal access tokens. Benefits of using a custom prefix include:
 
 - Tokens are distinct and identifiable.
-- Leaked tokens are more easily identifiable during security scans.
+- Leaked tokens are easier to identify during security scans.
 - Reduced risk of token confusion between different instances.
 
 The default prefix for personal access tokens is `glpat-` but administrators can change it.
@@ -379,7 +379,7 @@ You can set a custom prefix that is prepended to all tokens generated on your in
 using a custom prefix include:
 
 - Tokens are distinct and identifiable.
-- Leaked tokens are more easily identifiable during security scans.
+- Leaked tokens are easier to identify during security scans.
 - Reduced risk of token confusion between different instances.
 
 GitLab adds the instance token prefix and a hyphen in front of the standard token prefix.

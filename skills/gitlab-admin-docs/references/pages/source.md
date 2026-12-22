@@ -9,7 +9,7 @@ Configure GitLab Pages for self-compiled GitLab installations.
 > Before attempting to turn on GitLab Pages, first make sure you have
 > [installed GitLab](../../install/self_compiled/_index.md) successfully.
 
-This document explains how to configure GitLab Pages for self-compiled GitLab installations.
+You can configure GitLab Pages for self-compiled GitLab installations.
 
 For more information about configuring GitLab Pages for Linux package installations (recommended),
 see the [Linux package documentation](_index.md). The Linux package installation contains the latest
@@ -42,7 +42,7 @@ IP is not needed.
 
 Before proceeding with the Pages configuration, make sure that:
 
-- You have a separate domain to serve GitLab Pages from. In this document, this domain is
+- You have a separate domain to serve GitLab Pages from. The examples use
   `example.io`.
 - You have configured a wildcard DNS record for that domain.
 - You have installed the `zip` and `unzip` packages on the same server where GitLab is installed.
@@ -412,7 +412,7 @@ authorized to read that site.
 Access control parameters for Pages are:
 
 - Set in a configuration file by a convention named
-`gitlab-pages-config`.
+  `gitlab-pages-config`.
 - Passed to Pages using the `-config` flag or `CONFIG` environment variable.
 
 Pages access control is turned off by default. To turn it on:

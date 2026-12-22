@@ -5044,17 +5044,16 @@ paths:
         that was deleted, returns `422 Unprocessable entity` with `reason` set to
         `branch_deleted`. If `start_workflow` is `true`, the flow must have a composite
         identity service account, either configured for the flow in the AI Catalog
-        or behind the request's composite identity. This requirement is behind a feature
-        flag named `enforce_composite_identity_for_api_started_workflows`, disabled
-        by default. If the flow resolves a SAST vulnerability that already has a resolution
-        in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress`
-        or `resolution_merge_request_open`. A resolution is in progress when a session
-        for it is `created` or `running`, or when the vulnerability has an open merge
-        request from a resolution. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`,
-        enabled by default. If the flow detects SAST false positives and a session
-        of the flow is already running for the vulnerability, returns `409 Conflict`
-        with `reason` set to `session_in_flight`. This check is behind a feature flag
-        named `sast_fp_detection_one_session_per_vulnerability`, disabled by default.
+        or behind the request's composite identity. If the flow resolves a SAST vulnerability
+        that already has a resolution in progress, returns `409 Conflict` with `reason`
+        set to `resolution_in_progress` or `resolution_merge_request_open`. A resolution
+        is in progress when a session for it is `created` or `running`, or when the
+        vulnerability has an open merge request from a resolution. This check is behind
+        a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
+        by default. If the flow detects SAST false positives and a session of the
+        flow is already running for the vulnerability, returns `409 Conflict` with
+        `reason` set to `session_in_flight`. This check is behind a feature flag named
+        `sast_fp_detection_one_session_per_vulnerability`, disabled by default.
       tags:
       - GitLab Duo workflows
       responses:
@@ -65068,8 +65067,10 @@ paths:
         required: false
         description: Return issues assigned to the iteration with the given ID. `None`
           returns issues that do not belong to an iteration. `Any` returns issues
-          that belong to an iteration. Premium and Ultimate only. Mutually exclusive
-          with `iteration_title`.
+          that belong to an iteration. `Current` returns issues assigned to a current
+          iteration of the group, or of the project's group, including ancestor groups.
+          Without a group or project, `Current` returns no issues. Premium and Ultimate
+          only. Mutually exclusive with `iteration_title`.
         schema:
           oneOf:
           - type: integer
@@ -65528,8 +65529,10 @@ paths:
         required: false
         description: Return issues assigned to the iteration with the given ID. `None`
           returns issues that do not belong to an iteration. `Any` returns issues
-          that belong to an iteration. Premium and Ultimate only. Mutually exclusive
-          with `iteration_title`.
+          that belong to an iteration. `Current` returns issues assigned to a current
+          iteration of the group, or of the project's group, including ancestor groups.
+          Without a group or project, `Current` returns no issues. Premium and Ultimate
+          only. Mutually exclusive with `iteration_title`.
         schema:
           oneOf:
           - type: integer
@@ -66045,8 +66048,10 @@ paths:
         required: false
         description: Return issues assigned to the iteration with the given ID. `None`
           returns issues that do not belong to an iteration. `Any` returns issues
-          that belong to an iteration. Premium and Ultimate only. Mutually exclusive
-          with `iteration_title`.
+          that belong to an iteration. `Current` returns issues assigned to a current
+          iteration of the group, or of the project's group, including ancestor groups.
+          Without a group or project, `Current` returns no issues. Premium and Ultimate
+          only. Mutually exclusive with `iteration_title`.
         schema:
           oneOf:
           - type: integer
@@ -66438,8 +66443,10 @@ paths:
         required: false
         description: Return issues assigned to the iteration with the given ID. `None`
           returns issues that do not belong to an iteration. `Any` returns issues
-          that belong to an iteration. Premium and Ultimate only. Mutually exclusive
-          with `iteration_title`.
+          that belong to an iteration. `Current` returns issues assigned to a current
+          iteration of the group, or of the project's group, including ancestor groups.
+          Without a group or project, `Current` returns no issues. Premium and Ultimate
+          only. Mutually exclusive with `iteration_title`.
         schema:
           oneOf:
           - type: integer
@@ -67098,8 +67105,10 @@ paths:
         required: false
         description: Return issues assigned to the iteration with the given ID. `None`
           returns issues that do not belong to an iteration. `Any` returns issues
-          that belong to an iteration. Premium and Ultimate only. Mutually exclusive
-          with `iteration_title`.
+          that belong to an iteration. `Current` returns issues assigned to a current
+          iteration of the group, or of the project's group, including ancestor groups.
+          Without a group or project, `Current` returns no issues. Premium and Ultimate
+          only. Mutually exclusive with `iteration_title`.
         schema:
           oneOf:
           - type: integer
@@ -67524,8 +67533,10 @@ paths:
         required: false
         description: Return issues assigned to the iteration with the given ID. `None`
           returns issues that do not belong to an iteration. `Any` returns issues
-          that belong to an iteration. Premium and Ultimate only. Mutually exclusive
-          with `iteration_title`.
+          that belong to an iteration. `Current` returns issues assigned to a current
+          iteration of the group, or of the project's group, including ancestor groups.
+          Without a group or project, `Current` returns no issues. Premium and Ultimate
+          only. Mutually exclusive with `iteration_title`.
         schema:
           oneOf:
           - type: integer
@@ -99005,6 +99016,48 @@ paths:
         '403':
           description: Forbidden
   "/api/v4/applications/{id}":
+    put:
+      operationId: putApiV4ApplicationsId
+      summary: Update an application
+      description: Updates an instance application. You cannot update the `redirect_uri`
+        and `confidential` attributes of an existing application. To change them,
+        delete the application and create it again. `granular_scopes` replaces the
+        declared set of access levels and permissions, and an empty array clears it.
+        When an application that already declared a set gets a different one, GitLab
+        revokes the consent that users gave to the application, together with their
+        access tokens and authorization codes. The `granular_scopes` parameter requires
+        the `granular_oauth_tokens` feature flag.
+      tags:
+      - Applications
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesApplication"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+      parameters:
+      - name: id
+        required: true
+        description: ID of the application. Not the `application_id`, which is the
+          OAuth client ID.
+        schema:
+          type: integer
+        in: path
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/putApiV4ApplicationsIdRequest"
     delete:
       operationId: deleteApiV4ApplicationsId
       summary: Delete an application
@@ -167846,6 +167899,59 @@ components:
       - name
       - redirect_uri
       - scopes
+    putApiV4ApplicationsIdRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the application.
+          example: MyApplication
+          nullable: true
+        scopes:
+          type: string
+          description: Scopes available to the application. Separate multiple scopes
+            with a space.
+          minLength: 1
+        granular_scopes:
+          type: array
+          description: List of granular scopes to assign, one object for each scope.
+            Each scope pairs an access level with a list of permissions.
+          items:
+            type: object
+            properties:
+              access:
+                type: string
+                enum:
+                - user
+                - instance
+                - all_memberships
+                - selected_memberships
+                description: Access to configure for the granular scope.
+                minLength: 1
+              permissions:
+                type: array
+                items:
+                  type: string
+                description: List of permissions for the granular scope.
+                nullable: true
+              project_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of projects to associate with the granular scope,
+                  when access is `selected_memberships`.
+                nullable: true
+              group_ids:
+                type: array
+                items:
+                  type: integer
+                description: IDs of groups to associate with the granular scope, when
+                  access is `selected_memberships`.
+                nullable: true
+            required:
+            - access
+            - permissions
+          nullable: true
     putApiV4ApplicationAppearanceRequest:
       type: object
       properties:

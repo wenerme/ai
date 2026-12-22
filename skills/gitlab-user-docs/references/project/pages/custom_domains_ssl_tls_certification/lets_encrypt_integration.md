@@ -35,7 +35,7 @@ The GitLab integration with Let's Encrypt is turned on and available on GitLab.c
 For **GitLab Self-Managed** instances, make sure your administrator has
 [turned it on](../../../../administration/pages/_index.md#lets-encrypt-integration).
 
-## Enabling Let's Encrypt integration for your custom domain
+## Turn on Let's Encrypt integration for your custom domain
 
 After you've met the requirements, turn on Let's Encrypt integration:
 
@@ -103,7 +103,7 @@ Remove and add the domain for GitLab Pages again by following these steps:
 1. In the left sidebar, select  > .
 1. Next to the domain name, select .
 1. [Add the domain again, and verify it](_index.md#step-1-add-a-custom-domain).
-1. [Turn on Let's Encrypt integration for your domain](#enabling-lets-encrypt-integration-for-your-custom-domain).
+1. [Turn on Let's Encrypt integration for your domain](#turn-on-lets-encrypt-integration-for-your-custom-domain).
 1. If you're still getting the same error:
    1. Make sure you have properly set only one `CNAME` or `A` DNS record for your domain.
    1. Make sure your domain does not have an `AAAA` DNS record.

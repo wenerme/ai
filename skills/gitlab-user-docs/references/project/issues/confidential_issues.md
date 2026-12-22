@@ -29,13 +29,13 @@ When you create a new issue, a checkbox right below the text area is available
 to mark the issue as confidential. Check that box and select **Create issue**
 to create the issue.
 
-When you create a confidential issue in a project, the project becomes listed in the **Contributed projects** section in your [profile](../../profile/_index.md). **Contributed projects** does not show information about the confidential issue. It only shows the project name.
+When you create a confidential issue in a project, the project becomes listed in the  section in your [profile](../../profile/_index.md).  does not show information about the confidential issue. It only shows the project name.
 
 To create a confidential issue:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the upper-right corner, select **Create new** ().
-1. From the dropdown list, select **New issue**.
+1. In the top bar, select  and find your project.
+1. In the upper-right corner, select  ().
+1. From the dropdown list, select .
 1. Complete the [fields](create_issues.md#fields-in-the-new-issue-form).
    - Select the **Turn on confidentiality** checkbox.
 1. Select **Create issue**.
@@ -44,9 +44,9 @@ To create a confidential issue:
 
 To change the confidentiality of an existing issue:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Plan** > **Work items**, then filter by **Type** = **Issue** and select your issue.
-1. In the upper-right corner, select **Issue actions** () and then **Turn on confidentiality** (or **Turn off confidentiality** to make the issue non-confidential).
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > , then filter by  = **Issue** and select your issue.
+1. In the upper-right corner, select  () and then  (or  to make the issue non-confidential).
 
 Alternatively, you can use the [`/confidential` quick action](../quick_actions.md#confidential).
 

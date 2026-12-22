@@ -71,5 +71,6 @@ Token：代表常见的字符序列，每个汉字使用的 Token 数目可能�
 
 各模型的能力介绍与适用场景见对应的模型指南：
 
+* [Kimi K3.2 Flash 模型介绍](../guide/kimi-k3-2-flash-quickstart.md)
 * [Kimi K3.1 Pro 模型介绍](../guide/kimi-k3-1-pro-quickstart.md)
 * [Kimi K3 模型介绍](../guide/kimi-k3-quickstart.md)

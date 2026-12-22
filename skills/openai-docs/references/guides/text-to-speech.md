@@ -205,7 +205,7 @@ Our other text-to-speech models are `tts-1` and `tts-1-hd`. The `tts-1` model pr
 
 ### Voice options
 
-The TTS endpoint provides 13 built‑in voices to control how speech is rendered from text. **Hear and play with these voices in [OpenAI.fm](https://openai.fm), our interactive demo for trying the latest text-to-speech model in the OpenAI API**. Voices are currently optimized for English.
+The Speech API provides 13 built-in voices optimized for English.
 
 - `alloy`
 - `ash`

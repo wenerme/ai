@@ -180,6 +180,7 @@ metrics: acceptanceRate, acceptedCount, shownCount
 
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/21212) in GitLab 19.1.
 - The `maxSeries` display option [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23470) in GitLab 19.5.
+- The `maxSeries` display option [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/647441) to apply only to counts and sums in GitLab 19.8.
 
 A column chart visualizes aggregated data from [analytics mode](_index.md#analytics-mode).
 Use a column chart to compare metrics across the categories defined by your dimensions.
@@ -201,6 +202,9 @@ With two dimensions, the `maxSeries` option under `displayConfig` limits how man
 second dimension values get their own segment.
 The values with the largest totals keep theirs, and the rest combine into an `Other (N)` segment.
 A single value past the limit stays as-is.
+`maxSeries` applies only to counts and sums, because the `Other (N)` segment adds up the values
+it combines. For other metrics, such as averages, quantiles, rates, and counts of unique values
+like `usersCount`, GitLab ignores `maxSeries`.
 Without `maxSeries`, every value gets a segment.
 A `maxSeries` value that is not a whole number greater than zero is ignored.
 

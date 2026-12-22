@@ -183,7 +183,7 @@ you can also do the following:
   > [!note]
   > GitLab Duo Non-Agentic Chat is not available for GitLab Duo Core users.
 - If you have GitLab Duo Pro or Enterprise:
-  - Verify that [a subscription add-on has been purchased](../../subscriptions/subscription-add-ons.md#purchase-gitlab-duo).
+  - Verify that [a subscription add-on has been purchased](../../subscriptions/subscription-add-ons.md).
   - Ensure that [seats are assigned to users](../../subscriptions/subscription-add-ons.md#assign-gitlab-duo-seats).
 - For your IDE:
   - Verify that the [extension](../project/repository/code_suggestions/set_up.md#configure-an-editor-extension)

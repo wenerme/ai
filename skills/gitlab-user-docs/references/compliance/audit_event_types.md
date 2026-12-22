@@ -186,6 +186,14 @@ Audit event types belong to the following product categories.
 |:----------|:---------------------|:------------------|:--------------|:------|
 | [`job_artifact_downloaded`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/129608) | A user downloads a job artifact from a project | No | GitLab [16.8](https://gitlab.com/gitlab-org/gitlab/-/issues/250663) | Project |
 
+### Cell
+
+| Type name | Event triggered when | Saved to database | Introduced in | Scope |
+|:----------|:---------------------|:------------------|:--------------|:------|
+| [`encryption_key_rotation_completed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281467) | An encryption key rotation completes | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281467) | Instance |
+| [`encryption_key_rotation_started`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281467) | An encryption key rotation is first seen, before the data is re-encrypted with the new key | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281467) | Instance |
+| [`encryption_key_rotation_table_exhausted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281467) | An encryption key rotation stops re-encrypting a table without verifying that no row is left on an older key | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281467) | Instance |
+
 ### Chat engine
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
@@ -972,6 +980,18 @@ Audit event types belong to the following product categories.
 | [`merge_commit_template_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/107533) | Merge commit template is updated | Yes | GitLab [15.8](https://gitlab.com/gitlab-org/gitlab/-/issues/369314) | Project |
 | [`merged_merge_request_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/118793) | A merged merge request is deleted | No | GitLab [16.0](https://gitlab.com/gitlab-org/gitlab/-/issues/408288) | Project |
 | [`merged_merge_request_deletion_started`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/118793) | A merged merge request's deletion is started | No | GitLab [16.1](https://gitlab.com/gitlab-org/gitlab/-/issues/408288) | Project |
+| [`organization_push_rules_author_email_regex_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting for author email regex is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_branch_name_regex_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting for branch name regex is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_commit_committer_check_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting to reject unverified users is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_commit_message_negative_regex_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting for commit message negative regex is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_commit_message_regex_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting for commit message regex is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_file_name_regex_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting for file name regex is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_max_file_size_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting for maximum file size is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_prevent_secrets_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting to prevent secrets is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_reject_deny_delete_tag_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting to reject tag deletion is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_reject_member_check_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting to check whether the commit author is a GitLab user is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_reject_non_dco_commits_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting to reject non-DCO commits is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
+| [`organization_push_rules_reject_unsigned_commits_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278018) | The organization's push rule setting to reject unsigned commits is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/556397) | Instance |
 | [`prevent_forking_outside_group_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/164973) | Setting for Prevent forking outside current group is changed | Yes | GitLab [17.4](https://gitlab.com/gitlab-org/gitlab/-/issues/486532) | Group |
 | [`project_default_branch_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/117543) | Default branch of a project's repository is updated | Yes | GitLab [16.0](https://gitlab.com/gitlab-org/gitlab/-/issues/374105) | Project |
 | [`project_disable_overriding_approvers_per_merge_request_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/106652) | The disable overriding approvers per MR setting for a project is updated | Yes | GitLab [15.7](https://gitlab.com/gitlab-org/gitlab/-/issues/369288) | Project |

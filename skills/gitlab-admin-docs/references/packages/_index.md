@@ -102,7 +102,6 @@ The package registry is enabled by default. To disable it:
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:

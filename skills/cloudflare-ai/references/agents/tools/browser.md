@@ -49,7 +49,7 @@ pnpm add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works
 bun add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord @cloudflare/codemode
 ```
 
-The Pi packages are optional peer dependencies of `agents`, at `~1.8.0`. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports one Pi minor version. Install the versions your package manager resolves for `agents`.
+The Pi packages are optional peer dependencies of `agents`, at `~1.11.0`. Install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Install the versions your package manager resolves for `agents`.
 
 This example installs a `Browser` and `PiHarness` on a plain Durable Object. Pi chooses when to call the browser tool. [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) starts both components and provides their storage.
 
@@ -168,7 +168,7 @@ Configure the model, browser, Worker Loader, and Durable Object bindings:
 	"name": "persistent-browser-agent",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-22",
 	"compatibility_flags": ["nodejs_compat"],
 	"ai": { "binding": "AI" },
 	"browser": { "binding": "BROWSER" },
@@ -184,7 +184,7 @@ Configure the model, browser, Worker Loader, and Durable Object bindings:
 name = "persistent-browser-agent"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-22"
 compatibility_flags = [ "nodejs_compat" ]
 
 [ai]

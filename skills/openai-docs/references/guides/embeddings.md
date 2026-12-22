@@ -974,6 +974,7 @@ console.log(response.choices[0].message.content);
 ```
 
 ```python
+GPT_MODEL = "gpt-6-luna"
 query = f"""Use the below article on the 2022 Winter Olympics to answer the subsequent question. If the answer cannot be found, write "I don't know."
 
 Article:
@@ -3927,6 +3928,8 @@ console.log(positive > negative ? "positive" : "negative");
 ```
 
 ```python
+model = "text-embedding-3-small"
+
 df = df[df.Score != 3]
 df["sentiment"] = df.Score.replace(
     {1: "negative", 2: "negative", 4: "positive", 5: "positive"}

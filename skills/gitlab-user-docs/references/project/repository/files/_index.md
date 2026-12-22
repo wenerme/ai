@@ -66,8 +66,8 @@ supported markup language.
 
 The priority order for automatic rendering is:
 
-- Previewable files: `README.md`, `index.md`, `_index.md`, etc.
-- Plain text files: `README`, `index`, `_index`, etc.
+- Previewable files, like `README.md`, `index.md`, and `_index.md`.
+- Plain text files, like `README`, `index`, and `_index`.
 
 The first file found in each category (in alphabetical order) is selected, with
 previewable files taking precedence over plain text files. For example, if

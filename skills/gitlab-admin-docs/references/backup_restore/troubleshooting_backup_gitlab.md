@@ -197,6 +197,18 @@ to a newly installed environment where the container registry is not enabled, th
 To also restore the container registry, you need to [enable it](../packages/container_registry.md#enable-the-container-registry) in the new
 environment before you restore the backup.
 
+If the container registry was off when the backup was created, the backup does not include container registry images.
+If the container registry is on in the target environment, the restore skips the container registry images and leaves the existing container registry data unchanged.
+The restore also skips the container registry images if `registry.tar.gz` is missing from the backup for any other reason.
+The restore output includes this message:
+
+```plaintext
+Restoring container registry images ... [SKIPPED] registry.tar.gz is not in the backup
+```
+
+The restore does not stop when `registry.tar.gz` is missing.
+If you expect the backup to include container registry images, check that the backup archive contains `registry.tar.gz` before you restore it.
+
 ## Container registry push failures after restoring from a backup
 
 If you use the [container registry](../../user/packages/container_registry/_index.md),

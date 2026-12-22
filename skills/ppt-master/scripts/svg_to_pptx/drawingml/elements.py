@@ -31,7 +31,7 @@ from pptx_effects import (
     NATIVE_EFFECT_SHA256_ATTR,
     preserved_native_effect_xml,
 )
-from hyperlink_contract import svg_hyperlink_href
+from hyperlink_contract import anchor_wrapped_group, svg_hyperlink_href
 from pptx_to_svg.preset_authoring import (
     AUTHORING_ATTR,
     AUTHORING_VALUE,
@@ -2399,6 +2399,8 @@ def _extract_text_bullet(
     if first_nonspace and (
         first_nonspace.get(_INLINE_FORMULA_KEY) is not None
         or first_nonspace.get(HYPERLINK_RID_KEY) is not None
+        # DrawingML bullet colors cannot preserve gradient or picture fills.
+        or resolve_url_id(first_nonspace.get('fill_raw', '')) is not None
     ):
         return runs, None
     full_text = ''.join(str(run.get('text', '')) for run in runs)
@@ -2409,7 +2411,7 @@ def _extract_text_bullet(
         return runs, None
 
     marker = match.group('marker')
-    marker_run = _first_nonspace_run(runs) or {}
+    marker_run = first_nonspace or {}
     prefix_runs = _take_leading_chars_from_runs(runs, match.end())
     replacement_prefix = _TEXT_BULLET_MARKERS.get(marker, marker) + (match.group('space') or ' ')
     replacement_runs = [{**marker_run, 'text': replacement_prefix}] if marker_run else []
@@ -4748,16 +4750,78 @@ def _resolve_image_meet_fit(
     return (dx, dy, fit_w, fit_h)
 
 
-def _build_image_blip_xml(r_id: str, opacity: float | None) -> str:
-    """Build an image blip with native DrawingML transparency when requested."""
-    if opacity is None:
+_ASVG_EXT_URI = '{96DAC541-7B7A-43D3-8B79-37D633B846F1}'
+_ASVG_NS = 'http://schemas.microsoft.com/office/drawing/2016/SVG/main'
+
+
+def _rasterize_svg_fallback_png(
+    svg_data: bytes,
+    display_w: float,
+    display_h: float,
+) -> bytes | None:
+    """Render a crisp PNG fallback for an embedded SVG blip per Office OOXML spec."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    w = max(1, min(2400, int(round(max(display_w, 1.0) * 2.0))))
+    h = max(1, min(2400, int(round(max(display_h, 1.0) * 2.0))))
+    rsvg = shutil.which('rsvg-convert')
+    if rsvg:
+        try:
+            proc = subprocess.run(
+                [rsvg, '-w', str(w), '-h', str(h), '-f', 'png'],
+                input=svg_data,
+                capture_output=True,
+                timeout=30,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.startswith(b'\x89PNG\r\n\x1a\n'):
+                return proc.stdout
+        except (OSError, subprocess.SubprocessError):
+            pass
+    try:
+        import cairosvg
+        out = cairosvg.svg2png(bytestring=svg_data, output_width=w, output_height=h)
+        if isinstance(out, bytes) and out.startswith(b'\x89PNG\r\n\x1a\n'):
+            return out
+    except Exception:
+        pass
+    try:
+        from ..pptx_package.media import convert_svg_to_png
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'in.svg'
+            dst = Path(tmp) / 'out.png'
+            src.write_bytes(svg_data)
+            if convert_svg_to_png(src, dst, width=w, height=h) and dst.is_file():
+                out = dst.read_bytes()
+                if out.startswith(b'\x89PNG\r\n\x1a\n'):
+                    return out
+    except Exception:
+        pass
+    return None
+
+
+def _build_image_blip_xml(
+    r_id: str,
+    opacity: float | None,
+    *,
+    svg_r_id: str | None = None,
+) -> str:
+    """Build an image blip with optional native transparency and Office svgBlip."""
+    children: list[str] = []
+    if opacity is not None:
+        alpha = quantize_ooxml_alpha(opacity)
+        children.append(f'<a:alphaModFix amt="{alpha}"/>')
+    if svg_r_id is not None:
+        children.append(
+            f'<a:extLst><a:ext uri="{_ASVG_EXT_URI}">'
+            f'<asvg:svgBlip xmlns:asvg="{_ASVG_NS}" r:embed="{svg_r_id}"/>'
+            '</a:ext></a:extLst>'
+        )
+    if not children:
         return f'<a:blip r:embed="{r_id}"/>'
-    alpha = quantize_ooxml_alpha(opacity)
-    return (
-        f'<a:blip r:embed="{r_id}">'
-        f'<a:alphaModFix amt="{alpha}"/>'
-        '</a:blip>'
-    )
+    return f'<a:blip r:embed="{r_id}">{"".join(children)}</a:blip>'
 
 
 def _register_image_media(
@@ -4884,11 +4948,22 @@ def _convert_picture(
         ctx, source.img_data, source.img_format, ext_cx / EMU_PER_PX, ext_cy / EMU_PER_PX,
         visible_source_fraction=visible_source_fraction,
     )
-    r_id = _register_image_media(ctx, img_format, img_data)
+    svg_r_id: str | None = None
+    if img_format == 'svg':
+        png_fallback = _rasterize_svg_fallback_png(
+            img_data, ext_cx / EMU_PER_PX, ext_cy / EMU_PER_PX,
+        )
+        if png_fallback is not None:
+            r_id = _register_image_media(ctx, 'png', png_fallback)
+            svg_r_id = _register_image_media(ctx, img_format, img_data)
+        else:
+            r_id = _register_image_media(ctx, img_format, img_data)
+    else:
+        r_id = _register_image_media(ctx, img_format, img_data)
     shape_id = _claim_element_shape_id(elem, ctx)
     effect_xml = _element_effect_xml(elem, ctx)
     src_rect_xml = _src_rect_xml(src_rect)
-    blip_xml = _build_image_blip_xml(r_id, get_element_opacity(image, ctx))
+    blip_xml = _build_image_blip_xml(r_id, get_element_opacity(image, ctx), svg_r_id=svg_r_id)
     description = shape_description_attr(image)
     return ShapeResult(xml=f'''<p:pic>
 <p:nvPicPr>
@@ -5285,7 +5360,7 @@ def project_nested_svg_crop_errors(root: ET.Element) -> list[str]:
         invalid_ancestor: ET.Element | None = None
         while ancestor is not None and ancestor is not root:
             if (
-                ancestor.tag != f'{{{SVG_NS}}}g'
+                (ancestor.tag != f'{{{SVG_NS}}}g' and anchor_wrapped_group(ancestor) is None)
                 or ancestor.get('data-pptx-part') is not None
             ):
                 invalid_ancestor = ancestor

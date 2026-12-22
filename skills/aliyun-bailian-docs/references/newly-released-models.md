@@ -9,6 +9,31 @@
     ## 2026 年 <span id="region-0-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-0-2026-12-22-happyoyster-1-5-adventure">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-22
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### happyoyster-1.5-adventure
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">世界模型</span>
+          </div>
+
+          与 1.0 相比，HappyOyster 1.5 Adventure 有以下更新：
+
+          1. 创建世界时可选择 480p 或 720p 分辨率。
+          2. 新增挥手、拍手、拾取物品等预设交互动作。
+          3. 支持输入自然语言指令，实时控制场景变化和角色行为。
+          4. 单次体验时长上限从 2 分钟延长至 10 分钟。
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/happyoyster-1.5-adventure)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-0-2026-12-16-vanchin-deepseek-v4-1-flash-1214">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -2600,7 +2625,7 @@
             <span className="rkb-update-tag">全模态</span>
           </div>
 
-          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持超过 10 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
+          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持最长 3 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
 
           <hr />
 
@@ -2624,7 +2649,7 @@
             <span className="rkb-update-tag">全模态</span>
           </div>
 
-          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持超过 10 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
+          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持最长 3 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
         </div>
       </div>
 
@@ -6838,6 +6863,32 @@
     ## 2026 年 <span id="region-1-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-1-2026-12-22-happyoyster-1-5-adventure">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-22
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### happyoyster-1.5-adventure
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">服务部署范围：国际</span>
+            <span className="rkb-update-tag">世界模型</span>
+          </div>
+
+          与 1.0 相比，HappyOyster 1.5 Adventure 有以下更新：
+
+          1. 创建世界时可选择 480p 或 720p 分辨率。
+          2. 新增挥手、拍手、拾取物品等预设交互动作。
+          3. 支持输入自然语言指令，实时控制场景变化和角色行为。
+          4. 单次体验时长上限从 2 分钟延长至 10 分钟。
+
+          [模型详情](https://bailian.console.aliyun.com/ap-southeast-1/model/market/detail/happyoyster-1.5-adventure)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-1-2026-12-15">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -8514,7 +8565,7 @@
             <span className="rkb-update-tag">全模态</span>
           </div>
 
-          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持超过 10 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
+          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持最长 3 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
 
           <hr />
 
@@ -8540,7 +8591,7 @@
             <span className="rkb-update-tag">全模态</span>
           </div>
 
-          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持超过 10 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
+          <p>Qwen3.5-Omni是Qwen全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持最长 3 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。</p>
         </div>
       </div>
 
@@ -10822,6 +10873,32 @@
     ## 2026 年 <span id="region-2-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-2-2026-12-22-happyoyster-1-5-adventure">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-22
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### happyoyster-1.5-adventure
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">服务部署范围：全球</span>
+            <span className="rkb-update-tag">世界模型</span>
+          </div>
+
+          与 1.0 相比，HappyOyster 1.5 Adventure 有以下更新：
+
+          1. 创建世界时可选择 480p 或 720p 分辨率。
+          2. 新增挥手、拍手、拾取物品等预设交互动作。
+          3. 支持输入自然语言指令，实时控制场景变化和角色行为。
+          4. 单次体验时长上限从 2 分钟延长至 10 分钟。
+
+          [模型详情](https://bailian.console.aliyun.com/us-east-1/model/market/detail/happyoyster-1.5-adventure)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-2-2026-12-15">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">

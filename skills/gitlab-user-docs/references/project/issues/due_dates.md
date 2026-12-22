@@ -37,11 +37,11 @@ Issue dates in the past are shown with a red icon ().
 
 To view and sort issues containing due dates in your project:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Plan** > **Work items** and filter by **Type** = **Issue**.
-1. On the right of the filter bar, select **Display** () to open the display preferences drawer.
-1. At the top of the drawer, from the **Sort by** dropdown list, select **Due date**.
-1. Optional. To reverse the sort order, in the display preferences drawer, next to the **Sort by** dropdown list, select **Sort direction** ().
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  >  and filter by  = **Issue**.
+1. On the right of the filter bar, select  () to open the display preferences drawer.
+1. At the top of the drawer, from the  dropdown list, select .
+1. Optional. To reverse the sort order, in the display preferences drawer, next to the  dropdown list, select **Sort direction** ().
 
 ## Set a due date for an issue
 
@@ -49,7 +49,7 @@ All users with permission to view the issue can view its due date.
 
 ### When creating an issue
 
-If you have the Planner, Reporter, Developer, Maintainer, or Owner role, when creating an issue, select **Due date** to show a calendar.
+If you have the Planner, Reporter, Developer, Maintainer, or Owner role, when creating an issue, in the  section, select . Then, for , select a date.
 This date uses the server's time zone, not the current user's time zone.
 
 To remove the date, select the date text, then delete the text.
@@ -62,10 +62,10 @@ Prerequisites:
 
 To do this:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Plan** > **Work items**, then filter by **Type** = **Issue** and select your issue.
-1. In the right sidebar, in the **Dates** section, select **Edit**.
-1. Select your desired date, then select **Apply** to save your changes.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > , then filter by  = **Issue** and select your issue.
+1. In the right sidebar, in the  section, select .
+1. Select your desired date, then select  to save your changes.
 
 ### With a quick action
 
@@ -89,6 +89,7 @@ feed can be added to calendar applications.
    - [Issues in a specific project](managing_issues.md#issue-list)
    - Issues for all projects [in a group](../../group/_index.md)
 
-1. On the right, from the **Actions** () dropdown list, select **Subscribe to calendar** to display the `.ics` file.
+1. On the right, from the  () dropdown list, select  to display the `.ics` file.
+   For issues assigned to you, the dropdown list is  ().
 1. Copy the full link to the page (including the full query string) and use it in your
    preferred calendar application.

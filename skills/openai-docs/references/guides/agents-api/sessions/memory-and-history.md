@@ -19,11 +19,85 @@ If you’re new to the OpenAI API, start with the [Agents API quickstart](https:
 
 ## Get started with memory and history
 
-To use memory and history in your application, create a [memory](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/methods/create) and [history](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/create) store using the REST API. You'll need the generated UUIDs to attach these stores to agents and individual sessions.
+Create a [memory store](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/methods/create) and a [history store](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/create). Save both IDs to attach the stores to agents and sessions.
+
+Use a test project for this example. You can't delete a memory store through the API. [Set your API key](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) for that project.
+
+
+
+
+Import `OpenAI` from `openai` and set `agents = OpenAI().beta.agents`.
+
+
+
+
+
+
+
+Import `OpenAI` from `openai` and set `const agents = new OpenAI().beta.agents`.
+
+
+
+
+
+
+
+Use the `github.com/openai/openai-go/v4` module. In a function that returns an error, set `ctx := context.Background()`, `client := openai.NewClient()`, and `agents := client.Beta.Agents`.
+
+
+
+
+
+
+
+Initialize `agents` with `OpenAIOkHttpClient.fromEnv().beta().agents()`.
+
+
+
+
+
+
+
+Require `openai` and set `agents = OpenAI::Client.new.beta.agents`.
+
+
+
+
+
+
+
+Run the cURL examples in Bash with `jq` installed.
+
+
+
 
 
 
   
+
+```typescript
+const historyStoreId = (await agents.historyStores.create({})).id;
+```
+
+```python
+history_store_id = agents.history_stores.create().id
+```
+
+```go
+history, err := agents.HistoryStores.New(ctx, openai.BetaAgentHistoryStoreNewParams{})
+if err != nil {
+	return err
+}
+historyStoreID := history.ID
+```
+
+```java
+String historyStoreId = agents.historyStores().create().id();
+```
+
+```ruby
+history_store_id = agents.history_stores.create.id
+```
 
 ```bash
 history_store_id=$(curl -fsS https://api.openai.com/v1/agents/history_stores \
@@ -35,6 +109,30 @@ history_store_id=$(curl -fsS https://api.openai.com/v1/agents/history_stores \
   
 
   
+
+```typescript
+const memoryStoreId = (await agents.memoryStores.create({})).id;
+```
+
+```python
+memory_store_id = agents.memory_stores.create().id
+```
+
+```go
+memory, err := agents.MemoryStores.New(ctx, openai.BetaAgentMemoryStoreNewParams{})
+if err != nil {
+	return err
+}
+memoryStoreID := memory.ID
+```
+
+```java
+String memoryStoreId = agents.memoryStores().create().id();
+```
+
+```ruby
+memory_store_id = agents.memory_stores.create.id
+```
 
 ```bash
 memory_store_id=$(curl -fsS https://api.openai.com/v1/agents/memory_stores \
@@ -49,6 +147,65 @@ memory_store_id=$(curl -fsS https://api.openai.com/v1/agents/memory_stores \
 
 
 Use the two IDs in `tools` when you [create an agent](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create).
+
+```typescript
+const agent = await agents.create({
+  model: "gpt-6.3-astra",
+  tools: [
+    { type: "history", store_id: historyStoreId },
+    { type: "memory", store_id: memoryStoreId },
+  ],
+});
+```
+
+```python
+agent = agents.create(
+    model="gpt-6.3-astra",
+    tools=[
+        {"type": "history", "store_id": history_store_id},
+        {"type": "memory", "store_id": memory_store_id},
+    ],
+)
+```
+
+```go
+agent, err := agents.New(ctx, openai.BetaAgentNewParams{
+	Model: "gpt-6.3-astra",
+	Tools: []openai.PersistedAgentToolParamUnion{
+		{OfParamHistory: &openai.PersistedAgentToolParamHistory{StoreID: openai.String(historyStoreID)}},
+		{OfParamMemory: &openai.PersistedAgentToolParamMemory{StoreID: openai.String(memoryStoreID)}},
+	},
+})
+if err != nil {
+	return err
+}
+```
+
+```java
+var agent =
+    agents.create(
+        AgentCreateParams.builder()
+            .model("gpt-6.3-astra")
+            .addTool(PersistedAgentToolParam.History.builder().storeId(historyStoreId).build())
+            .addTool(PersistedAgentToolParam.Memory.builder().storeId(memoryStoreId).build())
+            .build());
+```
+
+```ruby
+agent = agents.create(
+  model: "gpt-6.3-astra",
+  tools: [
+    {
+      type: :history,
+      store_id: history_store_id
+    },
+    {
+      type: :memory,
+      store_id: memory_store_id
+    }
+  ]
+)
+```
 
 ```bash
 curl -fsS https://api.openai.com/v1/agents \
@@ -88,6 +245,86 @@ In addition to configuring memory and history stores when you create an agent, y
 
 When you send [`POST /v1/agents/sessions`](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create), add the `history` tool to [`agent.tools`](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#define-the-agents-behavior). Set its `store_id` to the history store ID you just saved. This session records the traveler’s booking code so the agent can look it up later.
 
+```typescript
+const booking = await agents.sessions.create({
+  agent: {
+    model: "gpt-6.3-astra",
+    tools: [
+      { type: "history", store_id: historyStoreId },
+      { type: "programmatic_tool_calling", enabled: false },
+    ],
+  },
+  environment: { type: "none" },
+  input: "My Paris booking code is ZX721.",
+  stream: true,
+});
+```
+
+```python
+booking = agents.sessions.create(
+    agent={
+        "model": "gpt-6.3-astra",
+        "tools": [
+            {"type": "history", "store_id": history_store_id},
+            {"type": "programmatic_tool_calling", "enabled": False},
+        ],
+    },
+    environment={"type": "none"},
+    input="My Paris booking code is ZX721.",
+    stream=True,
+)
+```
+
+```go
+booking := agents.Sessions.NewStreaming(ctx, openai.BetaAgentSessionNewParams{
+	Agent: openai.BetaAgentSessionNewParamsAgent{
+		Model: openai.String("gpt-6.3-astra"),
+		Tools: []openai.AgentToolParamUnion{
+			{OfParamHistory: &openai.AgentToolParamHistory{StoreID: openai.String(historyStoreID)}},
+			{OfParamProgrammaticToolCalling: &openai.AgentToolParamProgrammaticToolCalling{Enabled: openai.Bool(false)}},
+		},
+	},
+	Environment: openai.EnvironmentParamUnion{OfParamNone: &openai.EnvironmentParamNone{}},
+	Input:       openai.BetaAgentSessionNewParamsInputUnion{OfString: openai.String("My Paris booking code is ZX721.")},
+})
+```
+
+```java
+var booking =
+    SessionCreateParams.builder()
+        .agent(
+            SessionCreateParams.Agent.builder()
+                .model("gpt-6.3-astra")
+                .addTool(AgentToolParam.History.builder().storeId(historyStoreId).build())
+                .addTool(
+                    AgentToolParam.ProgrammaticToolCalling.builder().enabled(false).build())
+                .build())
+        .environmentNone()
+        .input("My Paris booking code is ZX721.")
+        .build();
+var bookingEvents = agents.sessions().createStreaming(booking);
+```
+
+```ruby
+booking = agents.sessions.create_streaming(
+  agent: {
+    model: "gpt-6.3-astra",
+    tools: [
+      {
+        type: :history,
+        store_id: history_store_id
+      },
+      {
+        type: :programmatic_tool_calling,
+        enabled: false
+      }
+    ]
+  },
+  environment: { type: :none },
+  input: "My Paris booking code is ZX721."
+)
+```
+
 ```bash
 curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
@@ -120,7 +357,95 @@ You can configure each tool independently.
 - **Create a new store.** Include the tool and omit `store_id`. The API creates a store when it creates the session.
 - **Leave out a tool.** Omit `memory` or `history` when the agent doesn’t need access to that source.
 
-For this example, [add a note about the user’s preferred units](#create-a-note) to your memory store. Pass `memory_store_id` as the `memory` tool’s `store_id`. Omit `store_id` on the `history` tool to start a separate history.
+For this example, [add a note about the user’s preferred units](#create-a-note) to your memory store. Pass the memory store ID as the `memory` tool’s `store_id`. Omit `store_id` on the `history` tool to start a separate history.
+
+```typescript
+const attachment = await agents.sessions.create({
+  agent: {
+    model: "gpt-6.3-astra",
+    tools: [
+      { type: "memory", store_id: memoryStoreId },
+      { type: "history" },
+      { type: "programmatic_tool_calling", enabled: false },
+    ],
+  },
+  environment: { type: "none" },
+  input:
+    "Which units should I use for measurements? Check my saved preferences.",
+  stream: true,
+});
+```
+
+```python
+attachment = agents.sessions.create(
+    agent={
+        "model": "gpt-6.3-astra",
+        "tools": [
+            {"type": "memory", "store_id": memory_store_id},
+            {"type": "history"},
+            {"type": "programmatic_tool_calling", "enabled": False},
+        ],
+    },
+    environment={"type": "none"},
+    input="Which units should I use for measurements? Check my saved preferences.",
+    stream=True,
+)
+```
+
+```go
+attachment := agents.Sessions.NewStreaming(ctx, openai.BetaAgentSessionNewParams{
+	Agent: openai.BetaAgentSessionNewParamsAgent{
+		Model: openai.String("gpt-6.3-astra"),
+		Tools: []openai.AgentToolParamUnion{
+			{OfParamMemory: &openai.AgentToolParamMemory{StoreID: openai.String(memoryStoreID)}},
+			{OfParamHistory: &openai.AgentToolParamHistory{}},
+			{OfParamProgrammaticToolCalling: &openai.AgentToolParamProgrammaticToolCalling{Enabled: openai.Bool(false)}},
+		},
+	},
+	Environment: openai.EnvironmentParamUnion{OfParamNone: &openai.EnvironmentParamNone{}},
+	Input: openai.BetaAgentSessionNewParamsInputUnion{
+		OfString: openai.String("Which units should I use for measurements? Check my saved preferences."),
+	},
+})
+```
+
+```java
+var attachment =
+    SessionCreateParams.builder()
+        .agent(
+            SessionCreateParams.Agent.builder()
+                .model("gpt-6.3-astra")
+                .addTool(AgentToolParam.Memory.builder().storeId(memoryStoreId).build())
+                .addTool(AgentToolParam.History.builder().build())
+                .addTool(
+                    AgentToolParam.ProgrammaticToolCalling.builder().enabled(false).build())
+                .build())
+        .environmentNone()
+        .input("Which units should I use for measurements? Check my saved preferences.")
+        .build();
+var attachmentEvents = agents.sessions().createStreaming(attachment);
+```
+
+```ruby
+attachment = agents.sessions.create_streaming(
+  agent: {
+    model: "gpt-6.3-astra",
+    tools: [
+      {
+        type: :memory,
+        store_id: memory_store_id
+      },
+      { type: :history },
+      {
+        type: :programmatic_tool_calling,
+        enabled: false
+      }
+    ]
+  },
+  environment: { type: :none },
+  input: "Which units should I use for measurements? Check my saved preferences."
+)
+```
 
 ```bash
 curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions \
@@ -145,7 +470,7 @@ JSON
 ```
 
 
-When you receive `agent.session.created`, find the `history` entry in `session.agent.tools`. Save its `store_id` to reuse the new history store. Keep `history_store_id` set to the store with the booking message for the later example.
+When you receive `agent.session.created`, find the `history` entry in `session.agent.tools`. Save its `store_id` to reuse the new history store. Keep the ID of the store with the booking message for the later example.
 
 ```json snippet=output reason="History tool entry from session.agent.tools"
 { "type": "history", "store_id": "histstore_example" }
@@ -177,7 +502,96 @@ Custom instructions replace the default memory guidance for this session. Includ
 
 ### Create a note
 
-To [create a note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/create), set `memory_store_id` to the ID of the store that should hold it. The `path` identifies the note within the store. The `content` field holds its text.
+To [create a note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/create), use the ID of the memory store that should hold it. The `path` identifies the note within the store. The `content` field holds its text.
+
+
+
+
+Use `OpenAI(max_retries=0)` for note edits to disable automatic retries.
+
+
+
+
+
+
+
+Use `new OpenAI({ maxRetries: 0 })` for note edits to disable automatic retries.
+
+
+
+
+
+
+
+Use `openai.NewClient(option.WithMaxRetries(0))` for note edits to disable automatic retries.
+
+
+
+
+
+
+
+Use `OpenAIOkHttpClient.builder().fromEnv().maxRetries(0).build()` for note edits to disable automatic retries.
+
+
+
+
+
+
+
+Use `OpenAI::Client.new(max_retries: 0)` for note edits to disable automatic retries.
+
+
+
+
+```typescript
+const note = await agents.memoryStores.notes.create(memoryStoreId, {
+  path: "style.md",
+  content: "Use metric units.",
+});
+const noteId = note.id;
+let revision = note.revision;
+```
+
+```python
+note = agents.memory_stores.notes.create(
+    memory_store_id, path="style.md", content="Use metric units."
+)
+note_id = note.id
+```
+
+```go
+var noteID string
+var revision int64
+
+note, err := agents.MemoryStores.Notes.New(ctx, memoryStoreID, openai.BetaAgentMemoryStoreNoteNewParams{
+	Path: "style.md", Content: "Use metric units.",
+})
+if err != nil {
+	return err
+}
+noteID = note.ID
+revision = note.Revision
+```
+
+```java
+var note =
+    agents
+        .memoryStores()
+        .notes()
+        .create(
+            memoryStoreId,
+            NoteCreateParams.builder().path("style.md").content("Use metric units.").build());
+```
+
+```ruby
+note = agents.memory_stores.notes.create(
+  memory_store_id,
+  path: "style.md",
+  content: "Use metric units."
+)
+note_id = note.id
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -189,11 +603,38 @@ curl -sS --fail-with-body \
 ```
 
 
-Save the returned `id` as `note_id` to read, edit, or delete the note.
+Save the returned note ID to read, edit, or delete the note.
 
 ### List and read notes
 
 If you know the path, [list the notes](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/list) and find the matching `path` in `data`. The list returns only metadata. While `has_more` is `true`, pass `last_id` as the `after` query parameter to get the next page.
+
+```typescript
+const notes = await agents.memoryStores.notes.list(memoryStoreId);
+console.log(notes.data);
+```
+
+```python
+notes = agents.memory_stores.notes.list(memory_store_id)
+print(notes.data)
+```
+
+```go
+notes, err := agents.MemoryStores.Notes.List(ctx, memoryStoreID, openai.BetaAgentMemoryStoreNoteListParams{})
+if err != nil {
+	return err
+}
+fmt.Println(notes.Data)
+```
+
+```java
+var notes = agents.memoryStores().notes().list(memoryStoreId);
+```
+
+```ruby
+notes = agents.memory_stores.notes.list(memory_store_id)
+p notes.data
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -211,7 +652,41 @@ curl -sS --fail-with-body \
 }
 ```
 
-Set `note_id` to the matching entry’s `id` and [retrieve the note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/retrieve) to read its text and current version number (`revision`).
+Use the matching entry’s `id` to [retrieve the note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/retrieve). The response includes the note’s text and current version number (`revision`).
+
+```typescript
+const current = await agents.memoryStores.notes.retrieve(noteId, {
+  store_id: memoryStoreId,
+});
+console.log(current.content, current.revision);
+```
+
+```python
+current = agents.memory_stores.notes.retrieve(note_id, store_id=memory_store_id)
+print(current.content, current.revision)
+```
+
+```go
+current, err := agents.MemoryStores.Notes.Get(ctx, memoryStoreID, noteID)
+if err != nil {
+	return err
+}
+fmt.Println(current.Content, current.Revision)
+```
+
+```java
+var current =
+    agents
+        .memoryStores()
+        .notes()
+        .retrieve(noteId, NoteRetrieveParams.builder().storeId(memoryStoreId).build());
+long revision = current.revision();
+```
+
+```ruby
+current = agents.memory_stores.notes.retrieve(note_id, store_id: memory_store_id)
+puts current.content, current.revision
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -232,7 +707,61 @@ curl -sS --fail-with-body \
 
 ### Update a note
 
-When you [update a note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/update), use the `revision` from the note you just read. For the response above, set `revision=1`. Passing that value as `expected_revision` prevents the edit from overwriting a concurrent change.
+When you [update a note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/update), use the `revision` from the note you just read. In the response above, the revision is `1`. Passing that value as `expected_revision` prevents the edit from overwriting a concurrent change.
+
+```typescript
+const updated = await agents.memoryStores.notes.update(noteId, {
+  store_id: memoryStoreId,
+  content: "Use metric units and Celsius.",
+  expected_revision: current.revision,
+});
+revision = updated.revision;
+```
+
+```python
+updated = agents.memory_stores.notes.update(
+    note_id,
+    store_id=memory_store_id,
+    content="Use metric units and Celsius.",
+    expected_revision=current.revision,
+)
+revision = updated.revision
+```
+
+```go
+updated, err := agents.MemoryStores.Notes.Update(ctx, memoryStoreID, noteID, openai.BetaAgentMemoryStoreNoteUpdateParams{
+	Content: "Use metric units and Celsius.", ExpectedRevision: current.Revision,
+})
+if err != nil {
+	return err
+}
+revision = updated.Revision
+```
+
+```java
+var updated =
+    agents
+        .memoryStores()
+        .notes()
+        .update(
+            noteId,
+            NoteUpdateParams.builder()
+                .storeId(memoryStoreId)
+                .content("Use metric units and Celsius.")
+                .expectedRevision(revision)
+                .build());
+revision = updated.revision();
+```
+
+```ruby
+updated = agents.memory_stores.notes.update(
+  note_id,
+  store_id: memory_store_id,
+  content: "Use metric units and Celsius.",
+  expected_revision: current.revision
+)
+revision = updated.revision
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -255,7 +784,48 @@ If the API returns `409` or `503`, read the note again and compare the stored co
 
 ### Delete a note
 
-Set `revision` to the latest value returned by the API. To [delete the note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/delete), pass `expected_revision` as a query parameter.
+To [delete the note](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores/subresources/notes/methods/delete), pass its latest revision as `expected_revision`.
+
+```typescript
+await agents.memoryStores.notes.delete(noteId, {
+  store_id: memoryStoreId,
+  expected_revision: revision,
+});
+```
+
+```python
+agents.memory_stores.notes.delete(
+    note_id, store_id=memory_store_id, expected_revision=revision
+)
+```
+
+```go
+if _, err := agents.MemoryStores.Notes.Delete(ctx, memoryStoreID, noteID,
+	openai.BetaAgentMemoryStoreNoteDeleteParams{ExpectedRevision: revision}); err != nil {
+	return err
+}
+```
+
+```java
+var deleted =
+    agents
+        .memoryStores()
+        .notes()
+        .delete(
+            noteId,
+            NoteDeleteParams.builder()
+                .storeId(memoryStoreId)
+                .expectedRevision(revision)
+                .build());
+```
+
+```ruby
+agents.memory_stores.notes.delete(
+  note_id,
+  store_id: memory_store_id,
+  expected_revision: revision
+)
+```
 
 ```bash
 curl -sS --fail-with-body -X DELETE \
@@ -269,7 +839,34 @@ curl -sS --fail-with-body -X DELETE \
 
 Attach the `history` tool when you create each session whose messages you want the agent to search. Reuse the same history store ID to make those sessions searchable together. To limit a search to one conversation, include its session ID in `input` and ask the agent to use the `session_id` filter.
 
-To browse the history in your application, set `history_store_id` to the ID on the `history` tool and [list the sessions](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/subresources/sessions/methods/list).
+To browse the history in your application, use the store ID on the `history` tool to [list the sessions](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/subresources/sessions/methods/list).
+
+```typescript
+const sessions = await agents.historyStores.sessions.list(historyStoreId);
+console.log(sessions.data);
+```
+
+```python
+sessions = agents.history_stores.sessions.list(history_store_id)
+print(sessions.data)
+```
+
+```go
+page, err := agents.HistoryStores.Sessions.List(ctx, historyStoreID, openai.BetaAgentHistoryStoreSessionListParams{})
+if err != nil {
+	return err
+}
+fmt.Println(page.Data)
+```
+
+```java
+var historySessions = agents.historyStores().sessions().list(historyStoreId);
+```
+
+```ruby
+sessions = agents.history_stores.sessions.list(history_store_id)
+p sessions.data
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -283,12 +880,55 @@ The list returns full session objects. While `has_more` is `true`, pass `next` a
 
 ## Inspect what each tool retrieved
 
-A single [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) can use both tools. This example uses an application-written note and a message from an earlier session. Set `memory_store_id` and `history_store_id` to the IDs of the stores that hold those inputs.
+A single [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) can use both tools. This example uses an application-written note and a message from an earlier session. Use the IDs of the stores that hold those inputs.
 
 <details>
 <summary>Populate both stores with sample data</summary>
 
 Write a note directly to the memory store.
+
+```typescript
+const preference = await agents.memoryStores.notes.create(memoryStoreId, {
+  path: "preferences.md",
+  content: "Prefers aisle seats.",
+});
+```
+
+```python
+preference = agents.memory_stores.notes.create(
+    memory_store_id, path="preferences.md", content="Prefers aisle seats."
+)
+```
+
+```go
+preference, err := agents.MemoryStores.Notes.New(ctx, memoryStoreID, openai.BetaAgentMemoryStoreNoteNewParams{
+	Path: "preferences.md", Content: "Prefers aisle seats.",
+})
+if err != nil {
+	return err
+}
+```
+
+```java
+var preference =
+    agents
+        .memoryStores()
+        .notes()
+        .create(
+            memoryStoreId,
+            NoteCreateParams.builder()
+                .path("preferences.md")
+                .content("Prefers aisle seats.")
+                .build());
+```
+
+```ruby
+preference = agents.memory_stores.notes.create(
+  memory_store_id,
+  path: "preferences.md",
+  content: "Prefers aisle seats."
+)
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -300,11 +940,128 @@ curl -sS --fail-with-body \
 ```
 
 
-Set `history_store_id` to the ID of the store with the booking message. If you skipped the earlier example, [send the booking message in a session with history enabled](#attach-stores-to-a-session).
+Use the history store with the booking message. If you skipped the earlier example, [send the booking message in a session with history enabled](#attach-stores-to-a-session).
 
 </details>
 
 Attach both stores to a new session.
+
+```typescript
+const combined = await agents.sessions.create({
+  agent: {
+    model: "gpt-6.3-astra",
+    tools: [
+      {
+        type: "memory",
+        store_id: memoryStoreId,
+        instructions:
+          "Read the user's saved seat preference. Leave the notes unchanged.",
+      },
+      { type: "history", store_id: historyStoreId },
+      { type: "programmatic_tool_calling", enabled: false },
+    ],
+  },
+  environment: { type: "none" },
+  input:
+    "Use my saved seat preference to pick 12A (window) or 12C (aisle). " +
+    "Find my Paris booking code in session history and include it in your answer.",
+  stream: true,
+});
+```
+
+```python
+combined = agents.sessions.create(
+    agent={
+        "model": "gpt-6.3-astra",
+        "tools": [
+            {
+                "type": "memory",
+                "store_id": memory_store_id,
+                "instructions": "Read the user's saved seat preference. Leave the notes unchanged.",
+            },
+            {"type": "history", "store_id": history_store_id},
+            {"type": "programmatic_tool_calling", "enabled": False},
+        ],
+    },
+    environment={"type": "none"},
+    input=(
+        "Use my saved seat preference to pick 12A (window) or 12C (aisle). "
+        "Find my Paris booking code in session history and include it in your answer."
+    ),
+    stream=True,
+)
+```
+
+```go
+combined := agents.Sessions.NewStreaming(ctx, openai.BetaAgentSessionNewParams{
+	Agent: openai.BetaAgentSessionNewParamsAgent{
+		Model: openai.String("gpt-6.3-astra"),
+		Tools: []openai.AgentToolParamUnion{
+			{OfParamMemory: &openai.AgentToolParamMemory{
+				StoreID:      openai.String(memoryStoreID),
+				Instructions: openai.String("Read the user's saved seat preference. Leave the notes unchanged."),
+			}},
+			{OfParamHistory: &openai.AgentToolParamHistory{StoreID: openai.String(historyStoreID)}},
+			{OfParamProgrammaticToolCalling: &openai.AgentToolParamProgrammaticToolCalling{Enabled: openai.Bool(false)}},
+		},
+	},
+	Environment: openai.EnvironmentParamUnion{OfParamNone: &openai.EnvironmentParamNone{}},
+	Input: openai.BetaAgentSessionNewParamsInputUnion{
+		OfString: openai.String("Use my saved seat preference to pick 12A (window) or 12C (aisle). " +
+			"Find my Paris booking code in session history and include it in your answer."),
+	},
+})
+```
+
+```java
+var combined =
+    SessionCreateParams.builder()
+        .agent(
+            SessionCreateParams.Agent.builder()
+                .model("gpt-6.3-astra")
+                .addTool(
+                    AgentToolParam.Memory.builder()
+                        .storeId(memoryStoreId)
+                        .instructions(
+                            "Read the user's saved seat preference. Leave the notes unchanged.")
+                        .build())
+                .addTool(AgentToolParam.History.builder().storeId(historyStoreId).build())
+                .addTool(
+                    AgentToolParam.ProgrammaticToolCalling.builder().enabled(false).build())
+                .build())
+        .environmentNone()
+        .input(
+            "Use my saved seat preference to pick 12A (window) or 12C (aisle). "
+                + "Find my Paris booking code in session history and include it in your answer.")
+        .build();
+var combinedEvents = agents.sessions().createStreaming(combined);
+```
+
+```ruby
+combined = agents.sessions.create_streaming(
+  agent: {
+    model: "gpt-6.3-astra",
+    tools: [
+      {
+        type: :memory,
+        store_id: memory_store_id,
+        instructions: "Read the user's saved seat preference. Leave the notes unchanged."
+      },
+      {
+        type: :history,
+        store_id: history_store_id
+      },
+      {
+        type: :programmatic_tool_calling,
+        enabled: false
+      }
+    ]
+  },
+  environment: { type: :none },
+  input: "Use my saved seat preference to pick 12A (window) or 12C (aisle). " \
+         "Find my Paris booking code in session history and include it in your answer."
+)
+```
 
 ```bash
 curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions \
@@ -333,7 +1090,45 @@ JSON
 ```
 
 
-Set `session_id` to the new session’s `id` from `agent.session.created`. After [the turn completes](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#follow-progress-and-handle-outcomes), [list the session’s items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns).
+Save the new session’s `id` from `agent.session.created`. After [the turn completes](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#follow-progress-and-handle-outcomes), [list the session’s items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns).
+
+```typescript
+const items = await agents.sessions.items.list(sessionId, {
+  order: "asc",
+  limit: 100,
+});
+console.log(items.data);
+```
+
+```python
+items = agents.sessions.items.list(session_id, order="asc", limit=100)
+print(items.data)
+```
+
+```go
+items, err := agents.Sessions.Items.List(ctx, sessionID, openai.BetaAgentSessionItemListParams{
+	Order: "asc", Limit: openai.Int(100),
+})
+if err != nil {
+	return err
+}
+fmt.Println(items.Data)
+```
+
+```java
+var items =
+    agents
+        .sessions()
+        .items()
+        .list(
+            sessionId,
+            ItemListParams.builder().order(ItemListParams.Order.ASC).limit(100).build());
+```
+
+```ruby
+items = agents.sessions.items.list(session_id, order: :asc, limit: 100)
+p items.data
+```
 
 ```bash
 curl -sS --fail-with-body \
@@ -395,6 +1190,55 @@ For both lists, pass `next` as the `page` query parameter while `has_more` is `t
 
 To rename a store or change its metadata, send `name`, `metadata`, or both. If you send `metadata`, include every key you want to keep.
 
+```typescript
+const updatedHistory = await agents.historyStores.update(historyStoreId, {
+  metadata: { team: "support", region: "eu" },
+});
+console.log(updatedHistory.metadata);
+```
+
+```python
+history = agents.history_stores.update(
+    history_store_id, metadata={"team": "support", "region": "eu"}
+)
+```
+
+```go
+updatedHistory, err := agents.HistoryStores.Update(ctx, historyStoreID, openai.BetaAgentHistoryStoreUpdateParams{
+	Metadata: map[string]string{"team": "support", "region": "eu"},
+})
+if err != nil {
+	return err
+}
+fmt.Println(updatedHistory.Metadata)
+```
+
+```java
+var updatedHistory =
+    agents
+        .historyStores()
+        .update(
+            historyStoreId,
+            HistoryStoreUpdateParams.builder()
+                .metadata(
+                    HistoryStoreUpdateParams.Metadata.builder()
+                        .putAdditionalProperty("team", JsonValue.from("support"))
+                        .putAdditionalProperty("region", JsonValue.from("eu"))
+                        .build())
+                .build());
+```
+
+```ruby
+history = agents.history_stores.update(
+  history_store_id,
+  metadata: {
+    team: "support",
+    region: "eu"
+  }
+)
+p history.metadata
+```
+
 ```bash
 curl -sS --fail-with-body \
   "https://api.openai.com/v1/agents/history_stores/$history_store_id" \
@@ -407,7 +1251,29 @@ curl -sS --fail-with-body \
 
 ### Delete a history store
 
-To [delete a history store](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/delete), set `history_store_id` to the store’s ID. The original sessions remain available by session ID. To remove their saved work, [delete the sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session).
+To [delete a history store](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/delete), pass the store’s ID. The original sessions remain available by session ID. To remove their saved work, [delete the sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session).
+
+```typescript
+await agents.historyStores.delete(historyStoreId);
+```
+
+```python
+agents.history_stores.delete(history_store_id)
+```
+
+```go
+if _, err := agents.HistoryStores.Delete(ctx, historyStoreID); err != nil {
+	return err
+}
+```
+
+```java
+var deleted = agents.historyStores().delete(historyStoreId);
+```
+
+```ruby
+agents.history_stores.delete(history_store_id)
+```
 
 ```bash
 curl -sS --fail-with-body -X DELETE \

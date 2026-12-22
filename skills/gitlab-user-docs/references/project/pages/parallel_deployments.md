@@ -125,7 +125,7 @@ delete older deployments, see
 ## Expiration
 
 By default, parallel deployments [expire](_index.md#expiring-deployments) after 24 hours,
-after which they are deleted. If you're using a self-hosted instance, your instance admin can
+after which they are deleted. On GitLab Self-Managed, your administrator can
 [configure a different default duration](../../../administration/pages/_index.md#configure-the-default-expiry-for-parallel-deployments).
 
 To customize the expiry time, [configure `pages.expire_in`](_index.md#expiring-deployments).

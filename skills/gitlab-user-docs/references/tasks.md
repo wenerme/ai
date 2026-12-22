@@ -111,7 +111,7 @@ To edit a task:
 1. Select **Save changes**.
 1. Select the close icon ().
 
-### Using the rich text editor
+### Use the rich text editor
 
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/169256) the minimum user role from Reporter to Planner in GitLab 17.7.
 
@@ -257,7 +257,7 @@ To sort tasks in the **Work items** list:
    - Due date
    - Popularity
    - Label priority
-   - Manual (drag items into your preferred order; sort direction is ignored)
+   - Manual (drag items into your preferred order, and sort direction is ignored)
    - Title
    - Start date
 

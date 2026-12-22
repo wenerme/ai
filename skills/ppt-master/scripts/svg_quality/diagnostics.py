@@ -55,6 +55,42 @@ def record(
     ))
 
 
+def body_readability_issue(
+    result: dict, *, blocking: bool, mode: str, total: int, median: float, target_pt: float,
+    threshold_pt: float, limit_pct: int, below_pct: float,
+) -> None:
+    """Show the median and the character share even when only one trips the rule."""
+    median_threshold = threshold_pt if blocking else target_pt
+    target = (
+        "18-22 px (13.5-16.5 pt, start 20 px)" if mode == "balanced"
+        else f"{target_pt / 0.75:g} px ({target_pt:g} pt)"
+    )
+    if blocking:
+        hint = (
+            f"Main body copy fell below {threshold_pt:g} pt ({threshold_pt / 0.75:g} px on 1280x720). "
+            "Trim slide wordiness, move secondary detail to Speaker Notes, "
+            f"or split the slide so body text is {target}."
+        )
+    else:
+        hint = (
+            f"Target {target} for {mode} body prose on 1280x720; "
+            "tighten wording or move detail to Speaker Notes instead of shrinking text."
+        )
+    record(
+        result, "error" if blocking else "warning",
+        f"Body font median {median:g} pt ({mode}, {'floor' if blocking else 'target'} "
+        f"{median_threshold:g} pt), {below_pct:g}% of {total} body characters "
+        f"below {threshold_pt:g} pt ({limit_pct}% limit).",
+        rule="readability_body_too_small" if blocking else "readability_body_small_text",
+        repair_kind="layout_decision", fix_hint=hint,
+        metrics=dict(
+            consumption_mode=mode, body_total=total, body_median_pt=median,
+            median_threshold_pt=median_threshold,
+            small_threshold_pt=threshold_pt, body_below_pct=below_pct, limit_pct=limit_pct,
+        ),
+    )
+
+
 def text_container_issue(
     result: dict, text: ET.Element, group_id: str | None, subject: str, metrics: dict,
 ) -> None:
@@ -78,6 +114,44 @@ def text_container_issue(
             f"Increase the rectangle {dimension}, move the text {direction}, "
             "or widen the text box and reflow the lines."
         ),
+    )
+
+
+def dangling_accent_bar(
+    result: dict, bounds: tuple, group_id: str | None, element_id: str | None, content_bottom: float,
+) -> None:
+    """Report the empty tail against the lowest adjacent content."""
+    x, y, right, bottom = bounds
+    height, dangling = bottom - y, bottom - content_bottom
+    hint = 'Measure and place text first, then fit the bar to [text_top, text_bottom] or center the text beside it.'
+    record(
+        result, 'warning',
+        f'Accent bar at ({x:g}, {y:g}), height {height:g}px, extends {dangling:.1f}px '
+        f'below adjacent content ending at y={content_bottom:.1f}. {hint}',
+        rule='dangling_accent_bar', repair_kind='layout_decision', fix_hint=hint,
+        group_id=group_id, element_id=element_id,
+        metrics=dict(bar_bounds=[x, y, right - x, height], content_bottom=content_bottom, dangling_px=dangling),
+    )
+
+
+def top_heavy_box_content(
+    result: dict, bounds: tuple, group_id: str | None, element_id: str | None,
+    top_pad: float, bottom_pad: float, lines: int, single: bool,
+) -> None:
+    """Distinguish one-line placement from sizing a complete content stack."""
+    x, y, right, bottom = bounds
+    width, height = right - x, bottom - y
+    hint = (
+        'Use valign="middle" with box_h or container in g.text().' if single else
+        'Use s.measure_text() to shrink the box or vertically center the stack.'
+    )
+    record(
+        result, 'warning',
+        f'Top-heavy {width:g} × {height:g}px box at ({x:g}, {y:g}) has '
+        f'{top_pad:.1f}px top padding and {bottom_pad:.1f}px bottom padding. {hint}',
+        rule='top_heavy_box_content', repair_kind='layout_decision', fix_hint=hint,
+        group_id=group_id, element_id=element_id,
+        metrics=dict(box_bounds=[x, y, width, height], top_pad=top_pad, bottom_pad=bottom_pad, line_count=lines),
     )
 
 
@@ -228,6 +302,10 @@ _PROJECT_HINTS = {
     "template": "Reconcile the template roster and placeholders with its design_spec.md.",
     "communication_trace": "Match design_spec.md page IDs and declarations to the authored SVG roster.",
     "pptx_structure": "Check the reported Master/Layout and slot declarations against the selected prototype.",
+    "visual_craft": "Upgrade visual variety, surface depth, and native visual carriers before publishing.",
+    "deck_table_overuse": (
+        "Limit full-page text tables to 1-2 slides; convert multi-region, process, or numeric slides into geo_map.py maps, diagrams, or charts."
+    ),
 }
 
 
@@ -238,9 +316,10 @@ def project_diagnostic(scope: str, severity: str, message: str, kind: str = "") 
         hint = "Check design_spec.md and rerun project_manager.py compile-lock followed by validate."
     if scope == "communication_trace" and "Native-ready" in message:
         hint = "Match the design_spec.md Native-ready keys to the page's data-pptx-replace-with markers."
+    repair_kind = "layout_decision" if scope == "visual_craft" else "semantic_decision"
     return dict(
         rule=kind or scope, severity=severity, page=None, element_id=None, group_id=None,
-        message=message, metrics={}, repair_kind="semantic_decision",
+        message=message, metrics={}, repair_kind=repair_kind,
         fix_hint=hint,
     )
 

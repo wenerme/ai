@@ -1187,7 +1187,7 @@ cf zero-trust access infrastructure audit-ssh-settings update [options]
 
 ### `zero-trust access infrastructure ssh-ca create`
 
-Adds a new SSH Certificate Authority (CA).
+Adds a new SSH Certificate Authority (CA). An account has at most one. Returns 409 with error code 12114 if the account already has one.
 
 ```sh
 cf zero-trust access infrastructure ssh-ca create
@@ -1199,15 +1199,12 @@ cf zero-trust access infrastructure ssh-ca create
 
 ### `zero-trust access infrastructure ssh-ca delete`
 
-Deletes an SSH Certificate Authority.
+Deletes the account's SSH Certificate Authority (CA). Succeeds, with an empty `id`, if the account has none.
 
 ```sh
-cf zero-trust access infrastructure ssh-ca delete <certificate-id>
+cf zero-trust access infrastructure ssh-ca delete
 ```
 
-- `<CERTIFICATE-ID>` `string` required
-
-  UUID.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1215,12 +1212,12 @@ cf zero-trust access infrastructure ssh-ca delete <certificate-id>
 
   Skip confirmation (useful in scripts and CI)
 
-### `zero-trust access infrastructure ssh-ca list`
+### `zero-trust access infrastructure ssh-ca get`
 
-Lists SSH Certificate Authorities (CA).
+Gets the account's SSH Certificate Authority (CA). An account has at most one. Returns 404 with error code 12112 if the account has none.
 
 ```sh
-cf zero-trust access infrastructure ssh-ca list
+cf zero-trust access infrastructure ssh-ca get
 ```
 
 - `--dry-run` `boolean` default: false
@@ -1987,7 +1984,7 @@ cf zero-trust organization get
 
 ### `zero-trust organization trust-settings delete`
 
-Resets the trust settings for your Zero Trust organization.
+Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
 
 ```sh
 cf zero-trust organization trust-settings delete
@@ -2002,7 +1999,7 @@ cf zero-trust organization trust-settings delete
 
 ### `zero-trust organization trust-settings get`
 
-Returns the trust settings for your Zero Trust organization.
+Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
 
 ```sh
 cf zero-trust organization trust-settings get
@@ -2014,7 +2011,7 @@ cf zero-trust organization trust-settings get
 
 ### `zero-trust organization trust-settings replace`
 
-Replaces the trust settings for your Zero Trust organization.
+Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
 
 ```sh
 cf zero-trust organization trust-settings replace [options]
@@ -2031,7 +2028,7 @@ cf zero-trust organization trust-settings replace [options]
 
 ### `zero-trust organization trust-settings update`
 
-Updates the trust settings for your Zero Trust organization.
+Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
 
 ```sh
 cf zero-trust organization trust-settings update [options]

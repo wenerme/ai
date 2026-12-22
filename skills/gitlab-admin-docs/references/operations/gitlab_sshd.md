@@ -124,12 +124,6 @@ To display the correct host key fingerprints on a self-compiled installation:
    and the `git` user must have permission to read them.
 
 1. Save the file and [restart GitLab](../restart_gitlab.md#self-compiled-installations).
-1. To refresh the fingerprints, which GitLab caches for 24 hours, run the following command
-   in a [Rails console](rails_console.md):
-
-   ```ruby
-   Rails.cache.delete('instance_configuration')
-   ```
 
 ## Configure SSH algorithms
 

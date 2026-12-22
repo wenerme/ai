@@ -454,3 +454,24 @@ or the `pages:deploy` job fails.
 
 The content directory is `public/` by default, or a directory specified with the
 `pages.publish` keyword in your `.gitlab-ci.yml` file.
+
+### Error: `GitLab Pages is disabled for this project`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/606596) in GitLab 19.8 [with a feature flag](../../../administration/feature_flags/_index.md) named `fail_pages_deploy_when_pages_disabled`. Disabled by default.
+
+> [!flag]
+> Whether Pages deployments fail when Pages is turned off for the project is controlled by a feature flag.
+> For more information, see the history.
+
+The `pages:deploy` job fails with this error if Pages is turned off for the project.
+
+To resolve this issue, either:
+
+- Turn on Pages for the project:
+  - If Pages access control is turned on for the instance, in the project,
+    select  > .
+    Expand
+    and turn on the  toggle.
+  - Otherwise, use the
+    [Projects API](../../../api/projects.md#update-a-project) to set `pages_access_level` to `enabled`.
+- Remove the `pages` job from your `.gitlab-ci.yml` file, if you no longer use Pages.

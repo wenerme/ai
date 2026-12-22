@@ -180,7 +180,7 @@ If you have configured a Jira Connect Proxy URL and the problem persists after c
 
 ### Error: `Invalid audience`
 
-If you're using a [reverse proxy](jira_cloud_app.md#using-a-reverse-proxy),
+If you're using a [reverse proxy](jira_cloud_app.md#use-a-reverse-proxy),
 [`exceptions_json.log`](../logs/_index.md#exceptions_jsonlog) might contain a message like:
 
 ```plaintext
@@ -256,7 +256,7 @@ For the second log, you might have one of the following scenarios:
       and `gitlab.com`.
     - The GitLab Self-Managed instance is unable to decrypt the JWT token from Jira. The
       [`exceptions_json.log`](../logs/_index.md#exceptions_jsonlog) contains more information about the error.
-    - If a [reverse proxy](jira_cloud_app.md#using-a-reverse-proxy) is in front of your GitLab Self-Managed instance,
+    - If a [reverse proxy](jira_cloud_app.md#use-a-reverse-proxy) is in front of your GitLab Self-Managed instance,
       the `Host` header sent to the GitLab Self-Managed instance might not match the reverse proxy FQDN.
       Check the [Workhorse logs](../logs/_index.md#workhorse-logs) on the GitLab Self-Managed instance:
 
@@ -342,7 +342,7 @@ This error can be returned for multiple reasons.
   To resolve this issue, ensure the Jira user that installs and configures the app
   meets certain [requirements](jira_cloud_app.md#jira-user-requirements).
 
-- This error might also occur if you use a `rewrite` or `sub_filter` directive with a [reverse proxy](jira_cloud_app.md#using-a-reverse-proxy).
+- This error might also occur if you use a `rewrite` or `sub_filter` directive with a [reverse proxy](jira_cloud_app.md#use-a-reverse-proxy).
   The app key used in requests contains part of the server hostname, which some reverse proxy filters might capture.
   The app key in Atlassian and GitLab must match for authentication to work correctly.
 

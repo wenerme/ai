@@ -8347,6 +8347,20 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
+            glm-5.2-fast-preview
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            5,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
             glm-5.1
           </td>
 
@@ -8838,6 +8852,24 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
           <td style={{ verticalAlign: "top" }}>
             500
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            glm-5.2-fast-preview
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            国际
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            5,000
           </td>
 
           <td style={{ verticalAlign: "top" }}>

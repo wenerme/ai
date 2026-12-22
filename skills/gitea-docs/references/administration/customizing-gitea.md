@@ -93,12 +93,19 @@ For sensitive diagrams, [host your own PlantUML server](https://plantuml.com/ser
 
 ```html
 <script nonce="{{ctx.CspScriptNonce}}">
-  $(async () => {
-    if (!$('.language-plantuml').length) return;
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!document.querySelector('.language-plantuml')) return;
+    const loadScript = (src) => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.addEventListener('load', resolve);
+      script.addEventListener('error', reject);
+      document.head.append(script);
+    });
     await Promise.all([
-      $.getScript('https://your-gitea-server.com/assets/deflate.js'),
-      $.getScript('https://your-gitea-server.com/assets/encode.js'),
-      $.getScript('https://your-gitea-server.com/assets/plantuml_codeblock_parse.js'),
+      loadScript('https://your-gitea-server.com/assets/deflate.js'),
+      loadScript('https://your-gitea-server.com/assets/encode.js'),
+      loadScript('https://your-gitea-server.com/assets/plantuml_codeblock_parse.js'),
     ]);
     parsePlantumlCodeBlocks("https://www.plantuml.com/plantuml");
   });

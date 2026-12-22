@@ -362,18 +362,18 @@
   "openai-docs/guides/agents-api/quickstart.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/quickstart.md",
     "skill": "openai-docs",
-    "etag": "W/\"eff46cbb4272cf06af7a4287b508bf68\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:26 GMT",
-    "size": 22992,
-    "updatedAt": "2026-12-19T05:01:26.354Z"
+    "etag": "W/\"170dc3bc4ec009041bc8f21e161969f3\"",
+    "lastModified": "Tue, 22 Dec 2026 17:39:58 GMT",
+    "size": 23004,
+    "updatedAt": "2026-12-22T17:39:58.101Z"
   },
   "openai-docs/guides/agents-api/sessions.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions.md",
     "skill": "openai-docs",
-    "etag": "W/\"3f2c166b5a4f70c6a43508139abf357b\"",
-    "lastModified": "Fri, 18 Dec 2026 03:01:54 GMT",
-    "size": 24777,
-    "updatedAt": "2026-12-18T05:05:30.845Z"
+    "etag": "W/\"7cea5d8d5b39c9bce79fc2187e42d265\"",
+    "lastModified": "Tue, 22 Dec 2026 17:39:58 GMT",
+    "size": 24789,
+    "updatedAt": "2026-12-22T17:39:58.378Z"
   },
   "openai-docs/guides/agents-api/sessions/approvals.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals.md",
@@ -410,10 +410,10 @@
   "openai-docs/guides/agents-api/sessions/memory-and-history.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md",
     "skill": "openai-docs",
-    "etag": "W/\"1d2e94396057dd09105dedef3de97d4b\"",
-    "lastModified": "Wed, 16 Dec 2026 20:00:06 GMT",
-    "size": 23306,
-    "updatedAt": "2026-12-16T20:00:06.419Z"
+    "etag": "W/\"55b524b6f04ee481e3596b82d0a98f7f\"",
+    "lastModified": "Tue, 22 Dec 2026 17:39:59 GMT",
+    "size": 43631,
+    "updatedAt": "2026-12-22T17:39:59.594Z"
   },
   "openai-docs/guides/agents-api/sessions/outcomes.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes.md",
@@ -586,10 +586,10 @@
   "openai-docs/guides/api-keys.md": {
     "url": "https://developers.openai.com/api/docs/guides/api-keys.md",
     "skill": "openai-docs",
-    "etag": "W/\"fc822304375bc580f4460351aa9bfc63\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:32 GMT",
-    "size": 10567,
-    "updatedAt": "2026-12-19T05:01:32.795Z"
+    "etag": "W/\"f0cd0ac9bdba043cdc661b33753166df\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:04 GMT",
+    "size": 10726,
+    "updatedAt": "2026-12-22T17:40:04.986Z"
   },
   "openai-docs/guides/asymmetric-keys.md": {
     "url": "https://developers.openai.com/api/docs/guides/asymmetric-keys.md",
@@ -826,10 +826,10 @@
   "openai-docs/guides/embeddings.md": {
     "url": "https://developers.openai.com/api/docs/guides/embeddings.md",
     "skill": "openai-docs",
-    "etag": "W/\"6bb116e5ac07c4cfd5abb5839b48a20d\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:40 GMT",
-    "size": 158723,
-    "updatedAt": "2026-12-19T05:01:40.048Z"
+    "etag": "W/\"9757517ff0cabd8e4e92e2468ec597ba\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:09 GMT",
+    "size": 158782,
+    "updatedAt": "2026-12-22T17:40:11.967Z"
   },
   "openai-docs/guides/error-codes.md": {
     "url": "https://developers.openai.com/api/docs/guides/error-codes.md",
@@ -898,10 +898,10 @@
   "openai-docs/guides/flex-processing.md": {
     "url": "https://developers.openai.com/api/docs/guides/flex-processing.md",
     "skill": "openai-docs",
-    "etag": "W/\"36fd2b3ca574af02f6f6eeb477926e46\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:42 GMT",
-    "size": 7395,
-    "updatedAt": "2026-12-19T05:01:42.421Z"
+    "etag": "W/\"82ce305ceec602e0eba3199ca54bef27\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:14 GMT",
+    "size": 7381,
+    "updatedAt": "2026-12-22T17:40:14.136Z"
   },
   "openai-docs/guides/frontend-prompt.md": {
     "url": "https://developers.openai.com/api/docs/guides/frontend-prompt.md",
@@ -954,10 +954,10 @@
   "openai-docs/guides/image-generation.md": {
     "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
     "skill": "openai-docs",
-    "etag": "W/\"cc7e0743cc682a449143a1647a19948f\"",
-    "lastModified": "Sat, 19 Dec 2026 05:00:45 GMT",
-    "size": 147980,
-    "updatedAt": "2026-12-19T05:01:44.080Z"
+    "etag": "W/\"d639ff39197825f9207616573d5cd93a\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:15 GMT",
+    "size": 148043,
+    "updatedAt": "2026-12-22T17:40:15.804Z"
   },
   "openai-docs/guides/image-prompting.md": {
     "url": "https://developers.openai.com/api/docs/guides/image-prompting.md",
@@ -1130,10 +1130,10 @@
   "openai-docs/guides/optimizing-llm-accuracy.md": {
     "url": "https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy.md",
     "skill": "openai-docs",
-    "etag": "W/\"b86b84a7dbb54b714dab3a4a8f860252\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:10 GMT",
-    "size": 30922,
-    "updatedAt": "2026-12-11T03:23:46.171Z"
+    "etag": "W/\"5479957d20cfaa184ceadab54386b5a3\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:21 GMT",
+    "size": 31021,
+    "updatedAt": "2026-12-22T17:40:21.033Z"
   },
   "openai-docs/guides/organization-blocking.md": {
     "url": "https://developers.openai.com/api/docs/guides/organization-blocking.md",
@@ -1178,10 +1178,10 @@
   "openai-docs/guides/production-best-practices.md": {
     "url": "https://developers.openai.com/api/docs/guides/production-best-practices.md",
     "skill": "openai-docs",
-    "etag": "W/\"b9b11c06a1d60834c20dbf3f478dfb98\"",
-    "lastModified": "Mon, 21 Dec 2026 05:15:49 GMT",
-    "size": 19692,
-    "updatedAt": "2026-12-21T05:16:15.152Z"
+    "etag": "W/\"3a37becefba55a71dd119bdcc0999aa3\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:22 GMT",
+    "size": 19805,
+    "updatedAt": "2026-12-22T17:40:22.453Z"
   },
   "openai-docs/guides/prompt-caching.md": {
     "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
@@ -1306,10 +1306,10 @@
   "openai-docs/guides/rate-limits.md": {
     "url": "https://developers.openai.com/api/docs/guides/rate-limits.md",
     "skill": "openai-docs",
-    "etag": "W/\"509576d4b5981cfec3d73d22582e4fcd\"",
-    "lastModified": "Tue, 22 Dec 2026 05:55:41 GMT",
-    "size": 35169,
-    "updatedAt": "2026-12-22T06:33:24.917Z"
+    "etag": "W/\"1a1e73ec9e8873d2dd747ea65511c0e4\"",
+    "lastModified": "Tue, 22 Dec 2026 17:39:43 GMT",
+    "size": 34838,
+    "updatedAt": "2026-12-22T17:40:26.241Z"
   },
   "openai-docs/guides/rbac.md": {
     "url": "https://developers.openai.com/api/docs/guides/rbac.md",
@@ -1586,10 +1586,10 @@
   "openai-docs/guides/text-to-speech.md": {
     "url": "https://developers.openai.com/api/docs/guides/text-to-speech.md",
     "skill": "openai-docs",
-    "etag": "W/\"3762b696887da3b92203c53100d7c7df\"",
-    "lastModified": "Sat, 19 Dec 2026 12:24:56 GMT",
-    "size": 15443,
-    "updatedAt": "2026-12-19T15:36:16.563Z"
+    "etag": "W/\"056783a8f7b52f8dbe560d59c8504995\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:11 GMT",
+    "size": 15221,
+    "updatedAt": "2026-12-22T17:40:34.445Z"
   },
   "openai-docs/guides/text.md": {
     "url": "https://developers.openai.com/api/docs/guides/text.md",
@@ -1794,10 +1794,10 @@
   "openai-docs/guides/voice-prompting.md": {
     "url": "https://developers.openai.com/api/docs/guides/voice-prompting.md",
     "skill": "openai-docs",
-    "etag": "W/\"e6f62a5ff6c3a8628e22c4a05dbabae2\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:10 GMT",
-    "size": 114768,
-    "updatedAt": "2026-12-11T03:24:04.953Z"
+    "etag": "W/\"e0c07a528be84456be0e5af57188401f\"",
+    "lastModified": "Tue, 22 Dec 2026 17:40:11 GMT",
+    "size": 114794,
+    "updatedAt": "2026-12-22T17:40:40.508Z"
   },
   "openai-docs/guides/voice-server-controls.md": {
     "url": "https://developers.openai.com/api/docs/guides/voice-server-controls.md",
@@ -4004,10 +4004,10 @@
   "openai-api/beta.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/index.md",
     "skill": "openai-api",
-    "etag": "W/\"1e1ffba8320055a2662cd92b537474be\"",
-    "lastModified": "Mon, 21 Dec 2026 05:17:39 GMT",
-    "size": 11258882,
-    "updatedAt": "2026-12-21T05:17:39.340Z"
+    "etag": "W/\"a56d75c0272b1241be1ef9bffd541386\"",
+    "lastModified": "Tue, 22 Dec 2026 17:41:46 GMT",
+    "size": 11259274,
+    "updatedAt": "2026-12-22T17:41:46.405Z"
   },
   "openai-api/beta/agents.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/agents/index.md",
@@ -4916,26 +4916,26 @@
   "openai-api/beta/responses.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/index.md",
     "skill": "openai-api",
-    "etag": "W/\"d1a347159e68df856bf1416108bd3a51\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:06 GMT",
-    "size": 8816312,
-    "updatedAt": "2026-12-21T05:18:06.638Z"
+    "etag": "W/\"753807e351a26fb3a0f85c8dda70fb11\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:13 GMT",
+    "size": 8816704,
+    "updatedAt": "2026-12-22T17:42:13.862Z"
   },
   "openai-api/beta/responses/cancel.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/cancel/index.md",
     "skill": "openai-api",
-    "etag": "W/\"090c544b86cda622a190227a4f78f051\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:06 GMT",
-    "size": 354745,
-    "updatedAt": "2026-12-21T05:18:06.912Z"
+    "etag": "W/\"c6a9c007ca7195e33983d38ee510565e\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:14 GMT",
+    "size": 354772,
+    "updatedAt": "2026-12-22T17:42:14.153Z"
   },
   "openai-api/beta/responses/compact.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/compact/index.md",
     "skill": "openai-api",
-    "etag": "W/\"8cdd7521ec61773925de333dba825cd3\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:07 GMT",
-    "size": 540474,
-    "updatedAt": "2026-12-21T05:18:07.185Z"
+    "etag": "W/\"cd4b83c861f33b7d95c9955cf831adca\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:14 GMT",
+    "size": 540499,
+    "updatedAt": "2026-12-22T17:42:14.422Z"
   },
   "openai-api/beta/responses/connect.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/connect/index.md",
@@ -4948,10 +4948,10 @@
   "openai-api/beta/responses/create.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/create/index.md",
     "skill": "openai-api",
-    "etag": "W/\"68c3eacf6ebddfcdab2dd0381413bc74\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:07 GMT",
-    "size": 773083,
-    "updatedAt": "2026-12-21T05:18:07.690Z"
+    "etag": "W/\"4b2d97214c4e2dd5ce8c52b92fd542b2\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:14 GMT",
+    "size": 773135,
+    "updatedAt": "2026-12-22T17:42:14.938Z"
   },
   "openai-api/beta/responses/delete.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/delete/index.md",
@@ -4964,10 +4964,10 @@
   "openai-api/beta/responses/retrieve.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/retrieve/index.md",
     "skill": "openai-api",
-    "etag": "W/\"12a467a471f295ad6012d1f086c2bb86\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:08 GMT",
-    "size": 356348,
-    "updatedAt": "2026-12-21T05:18:08.251Z"
+    "etag": "W/\"26da296da1d78e0c3d61c20d3cb54dcf\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:15 GMT",
+    "size": 356375,
+    "updatedAt": "2026-12-22T17:42:15.493Z"
   },
   "openai-api/beta/responses/input_items.md": {
     "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/subresources/input_items/index.md",
@@ -6196,26 +6196,26 @@
   "openai-api/responses.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/index.md",
     "skill": "openai-api",
-    "etag": "W/\"c4ba618bb3c342832c4abc642e81cd31\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:51 GMT",
-    "size": 7285387,
-    "updatedAt": "2026-12-21T05:18:51.272Z"
+    "etag": "W/\"fff49da36faaf027937e4c04476eaf2d\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:57 GMT",
+    "size": 7285779,
+    "updatedAt": "2026-12-22T17:42:57.148Z"
   },
   "openai-api/responses/cancel.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/methods/cancel/index.md",
     "skill": "openai-api",
-    "etag": "W/\"fd5d02a8e6f5413fc3b649a4d76163c6\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:51 GMT",
-    "size": 317951,
-    "updatedAt": "2026-12-21T05:18:51.543Z"
+    "etag": "W/\"12278f8f793e9172d13fda054062fd16\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:57 GMT",
+    "size": 317978,
+    "updatedAt": "2026-12-22T17:42:57.416Z"
   },
   "openai-api/responses/compact.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/methods/compact/index.md",
     "skill": "openai-api",
-    "etag": "W/\"cdab68b4add8a5c89dceb85ded568e09\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:51 GMT",
-    "size": 485938,
-    "updatedAt": "2026-12-21T05:18:51.816Z"
+    "etag": "W/\"74c5b30b181e4c987df94b88f9829ff6\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:57 GMT",
+    "size": 485963,
+    "updatedAt": "2026-12-22T17:42:57.685Z"
   },
   "openai-api/responses/connect.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/methods/connect/index.md",
@@ -6228,10 +6228,10 @@
   "openai-api/responses/create.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/methods/create/index.md",
     "skill": "openai-api",
-    "etag": "W/\"c26e366d6081d30aade03437eceb65e3\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:52 GMT",
-    "size": 696760,
-    "updatedAt": "2026-12-21T05:18:52.335Z"
+    "etag": "W/\"1f95c0e8cc3510e22a9ae24f2e538ef3\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:58 GMT",
+    "size": 696812,
+    "updatedAt": "2026-12-22T17:42:58.215Z"
   },
   "openai-api/responses/delete.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/methods/delete/index.md",
@@ -6244,10 +6244,10 @@
   "openai-api/responses/retrieve.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/methods/retrieve/index.md",
     "skill": "openai-api",
-    "etag": "W/\"6aca64da46e20bf4c48cf6bf9b7fa7ec\"",
-    "lastModified": "Mon, 21 Dec 2026 05:18:52 GMT",
-    "size": 319550,
-    "updatedAt": "2026-12-21T05:18:52.841Z"
+    "etag": "W/\"45ac8bcc345ad0150946fb2d18ad882b\"",
+    "lastModified": "Tue, 22 Dec 2026 17:42:58 GMT",
+    "size": 319577,
+    "updatedAt": "2026-12-22T17:42:58.748Z"
   },
   "openai-api/responses/input_items.md": {
     "url": "https://developers.openai.com/api/reference/resources/responses/subresources/input_items/index.md",

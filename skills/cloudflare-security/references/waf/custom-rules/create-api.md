@@ -84,6 +84,46 @@ To define a specific position for the new rule, include a `position` object in t
 
 For instructions on creating an entry point ruleset and defining its rules using a single API call, refer to [Add rules to phase entry point rulesets](https://developers.cloudflare.com/ruleset-engine/basic-operations/add-rule-phase-rulesets/).
 
+### Example C
+
+This example request adds a rule with a custom response that includes HTTP response headers. Cloudflare adds the headers to the block response in the order you list them.
+
+*Create a zone ruleset rulebash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/rulesets/$RULESET_ID/rules" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"description": "Block with custom response headers",
+		"expression": "(ip.src.country eq \"GB\" or ip.src.country eq \"FR\") and cf.waf.score lt 20",
+		"action": "block",
+		"action_parameters": {
+				"response": {
+						"status_code": 403,
+						"content": "{\"error\": \"Request blocked\"}",
+						"content_type": "application/json",
+						"headers": [
+								{
+										"name": "X-Block-Reason",
+										"value": "waf-attack-score"
+								},
+								{
+										"name": "X-Request-Path",
+										"expression": "http.request.uri.path"
+								}
+						]
+				}
+		}
+	}'
+```
+
+Each header has a `name` and either a literal `value` or an `expression` that returns a string. Expressions support the functions available in [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) and the fields available in custom rules for your plan.
+
+You can configure up to 30 headers. You cannot set `Content-Type` (use `content_type` instead), `Cache-Control`, `Expires`, `Referrer-Policy`, `X-Frame-Options`, `Content-Encoding`, or `Retry-After`. Headers that [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/#important-remarks) cannot modify, including names that start with `cf-` or `x-cf-`, are also rejected.
+
+Response headers are currently only available in the API. Custom responses require a Pro plan or above.
+
 ---
 
 ## Next steps
@@ -111,5 +151,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/custom-rules/create-api/#page","headline":"Create a custom rule via API","description":"Create WAF custom rules using the Rulesets API.","url":"https://developers.cloudflare.com/waf/custom-rules/create-api/","inLanguage":"en","image":"https://developers.cloudflare.com/waf/custom-rules/create-api/og.png?v=9b8bef602046ca43","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/custom-rules/create-api/#page","headline":"Create a custom rule via API","description":"Create WAF custom rules using the Rulesets API.","url":"https://developers.cloudflare.com/waf/custom-rules/create-api/","inLanguage":"en","image":"https://developers.cloudflare.com/waf/custom-rules/create-api/og.png?v=9b8bef602046ca43","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

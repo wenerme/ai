@@ -379,6 +379,20 @@ In this example:
 - `script` does not merge, but `script: ['rake rspec']` overwrites
   `script: ['echo "Hello world!"']`. You can use [YAML anchors](#anchors) to merge arrays.
 
+GitLab merges `extends` before it resolves `!reference` tags.
+
+That means, for example, that GitLab cannot merge two `variables` sections if one uses a `!reference` tag
+for the entire section, as in `variables: !reference [.referenced_section, variables]`.
+The later `variables` section replaces the earlier one.
+GitLab can merge two `variables` sections if the tag points to a specific variable, for example:
+
+```yaml
+variables:
+  MY_VAR: !reference [.referenced_section, variables, REFERENCED_VAR]
+```
+
+For another example, see `test-vars-2` in [`!reference` tags](#reference-tags).
+
 ## `!reference` tags
 
 Use the `!reference` custom YAML tag to select keyword configuration from other job

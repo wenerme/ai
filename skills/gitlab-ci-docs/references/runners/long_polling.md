@@ -69,10 +69,8 @@ Enable long polling with the `gitlab.webservice.workhorse.extraArgs` setting.
 1. Edit `docker-compose.yml`:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
-       image: 'gitlab/gitlab-ee:latest'
        restart: always
        hostname: 'gitlab.example.com'
        environment:

@@ -16151,6 +16151,67 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorData'
+      x-codeSamples:
+        - lang: Python
+          label: Together AI SDK (Python)
+          source: |
+            from together import Together
+
+            # TOGETHER_API_KEY must be a project API key.
+            client = Together()
+
+            windows = client.organization.usage.costs.list(
+                month="2026-12",
+                granularity="day",
+            )
+            for window in windows:
+                for item in window.line_items:
+                    print(window.start_time, item.type, item.product_name, item.cost)
+        - lang: TypeScript
+          label: Together AI SDK (TypeScript)
+          source: |
+            import Together from "together-ai";
+
+            // TOGETHER_API_KEY must be a project API key.
+            const client = new Together();
+
+            const windows = client.organization.usage.costs.list({
+              month: "2026-12",
+              granularity: "day",
+            });
+            for await (const window of windows) {
+              for (const item of window.line_items) {
+                console.log(window.start_time, item.type, item.product_name, item.cost);
+              }
+            }
+        - lang: JavaScript
+          label: Together AI SDK (JavaScript)
+          source: |
+            import Together from "together-ai";
+
+            // TOGETHER_API_KEY must be a project API key.
+            const client = new Together();
+
+            const windows = client.organization.usage.costs.list({
+              month: "2026-12",
+              granularity: "day",
+            });
+            for await (const window of windows) {
+              for (const item of window.line_items) {
+                console.log(window.start_time, item.type, item.product_name, item.cost);
+              }
+            }
+        - lang: Shell
+          label: cURL
+          source: |
+            # TOGETHER_API_KEY must be a project API key.
+            # First page
+            curl "https://api.together.ai/v1/billing/usage?month=2026-12&granularity=day" \
+                 -H "Authorization: Bearer $TOGETHER_API_KEY"
+
+            # Next page: pass the previous response's next_cursor
+            curl "https://api.together.ai/v1/billing/usage?month=2026-12&granularity=day&after=<NEXT_CURSOR>" \
+                 -H "Authorization: Bearer $TOGETHER_API_KEY"
   /v1/org/billing/usage:
     get:
       tags: ['Billing']

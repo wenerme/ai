@@ -201,6 +201,18 @@ Refer to <a href="https://developers.cloudflare.com/rules/configuration-rules/cr
 
 Use this setting to turn on or off Cloudflare Fonts for matching requests.
 
+Include the \`/cf-fonts/\` path
+
+Cloudflare Fonts rewrites font links in your HTML so that browsers request font files from your own domain under the `/cf-fonts/` path prefix. Cloudflare only serves these requests when Cloudflare Fonts is turned on for that path. Otherwise, the requests go to your origin server and the fonts fail to load.
+
+If your rule turns on Cloudflare Fonts for only some paths (for example, `/blog`), make sure the rule expression also matches the `/cf-fonts/` path prefix. For example:
+
+```txt
+starts_with(http.request.uri.path, "/blog") or starts_with(http.request.uri.path, "/cf-fonts/")
+```
+
+To turn on Cloudflare Fonts for all requests, use the [zone setting](https://developers.cloudflare.com/speed/optimization/content/fonts/#get-started) instead of a configuration rule.
+
 <details>
 
 <summary>
@@ -314,6 +326,18 @@ Refer to <a href="https://developers.cloudflare.com/rules/configuration-rules/cr
 [Opportunistic Encryption](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/) allows browsers to access HTTP URIs over an encrypted TLS channel.
 
 Use this setting to turn on or off Opportunistic Encryption for matching requests.
+
+Include the \`/.well-known/http-opportunistic\` path
+
+Opportunistic Encryption relies on a follow-up request. After receiving the `Alt-Svc` header, the browser requests `/.well-known/http-opportunistic` to confirm that the origin supports Opportunistic Encryption, as defined in [RFC 8164 ↗︎](https://www.rfc-editor.org/rfc/rfc8164#section-2.1). Cloudflare only responds to this request when Opportunistic Encryption is turned on for that path. Otherwise, the request goes to your origin server, which usually returns a `404` error.
+
+If your rule turns on Opportunistic Encryption for only some paths (for example, `/abc`), make sure the rule expression also matches `/.well-known/http-opportunistic`. Otherwise, Opportunistic Encryption will not work. For example:
+
+```txt
+http.request.uri.path eq "/abc" or http.request.uri.path eq "/.well-known/http-opportunistic"
+```
+
+To turn on Opportunistic Encryption for all requests, use the [zone setting](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/#enable-opportunistic-encryption) instead of a configuration rule.
 
 <details>
 
@@ -522,5 +546,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/rules/configuration-rules/settings/#page","headline":"Configuration Rules settings","description":"Available settings you can customize with Configuration Rules.","url":"https://developers.cloudflare.com/rules/configuration-rules/settings/","inLanguage":"en","image":"https://developers.cloudflare.com/rules/configuration-rules/settings/og.png?v=95e11c2c62bb02d8","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/rules/configuration-rules/settings/#page","headline":"Configuration Rules settings","description":"Available settings you can customize with Configuration Rules.","url":"https://developers.cloudflare.com/rules/configuration-rules/settings/","inLanguage":"en","image":"https://developers.cloudflare.com/rules/configuration-rules/settings/og.png?v=95e11c2c62bb02d8","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

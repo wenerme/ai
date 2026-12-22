@@ -1,11 +1,11 @@
 ---
 title: "Comfy Router で Google Gemini を使用する"
 description: "Comfy Router経由でHTTPを通じてGoogle Geminiのテキストモデルを呼び出すためのPython、TypeScript、cURLのスニペット、およびリクエストフィールドと結果の形状"
-translationSourceHash: 25bc7c04
+translationSourceHash: 3ab530bb
 translationFrom: development/comfy-router/models/google/gemini/code.mdx
 translationBlockHashes:
   "_intro": 9975ebcd
-  "Quick start": aa23a94e
+  "Quick start": 2d5d60e0
 ---
 
 Google Gemini の API リファレンスです。Google Gemini は Google のマルチモーダルテキストモデル群で、Flash と Pro の各ティアを通じて、高速なドラフト作成から深い推論までをカバーします。
@@ -720,6 +720,20 @@ Router が `GET /v2/models/vertexai/gemini-3.1-pro-preview/openapi.json` で提�
 
 <ResponseField name="usageMetadata" type="object">
 
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails" type="object[]">
+  出力専用。キャッシュされた入力トークンのモダリティ別の内訳。
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].modality" type="string">
+  入力または出力コンテンツのモダリティの種類。
+
+  可能な値: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].tokenCount" type="integer">
+  指定されたモダリティのトークン数。
 </ResponseField>
 
 <ResponseField name="usageMetadata.cachedContentTokenCount" type="integer">
@@ -1543,6 +1557,20 @@ Router が `GET /v2/models/vertexai/gemini-3.5-flash/openapi.json` で提供す�
 
 <ResponseField name="usageMetadata" type="object">
 
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails" type="object[]">
+  出力専用。キャッシュされた入力トークンのモダリティ別の内訳。
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].modality" type="string">
+  入力または出力コンテンツのモダリティの種類。
+
+  可能な値: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].tokenCount" type="integer">
+  指定されたモダリティのトークン数。
 </ResponseField>
 
 <ResponseField name="usageMetadata.cachedContentTokenCount" type="integer">

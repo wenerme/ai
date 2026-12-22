@@ -142,9 +142,9 @@ To configure instance-level SSH certificate authentication:
 
    1. Save the file and apply the new values:
 
-   ```shell
-   helm upgrade -f gitlab_values.yaml gitlab gitlab/gitlab
-   ```
+      ```shell
+      helm upgrade -f gitlab_values.yaml gitlab gitlab/gitlab
+      ```
 
    For more information about the Helm chart configuration, see the
    [GitLab Shell chart documentation](https://docs.gitlab.com/charts/charts/gitlab/gitlab-shell/#instance-level-ssh-certificates-gitlab-sshd).

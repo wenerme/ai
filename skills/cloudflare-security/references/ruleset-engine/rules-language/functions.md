@@ -741,6 +741,48 @@ Returns `true` when the source starts with a given substring. Returns `false` ot
 
 For example, if `http.request.uri.path` is `"/blog/first-post"`, then `starts_with(http.request.uri.path, "/blog")` will return `true`.
 
+### `strip_prefix`
+
+`strip_prefix(source String | Bytes, prefix String)`: `String | Bytes`
+
+Removes `prefix` from the start of `source` once. If `source` does not start with `prefix`, the function returns `source` unchanged.
+
+The `source` must be a field or a function result. It cannot be a literal value. The `prefix` argument must be a non-empty constant string.
+
+The function matches bytes exactly and is case-sensitive.
+
+If `source` is nil, the function returns nil. For details, refer to [Missing values](https://developers.cloudflare.com/ruleset-engine/rules-language/values/#missing-values).
+
+All HTTP products support this function on all plans.
+
+For example, if `http.request.uri.path` is `"/api/v1/users"`, this expression returns `"/v1/users"`:
+
+```txt
+strip_prefix(http.request.uri.path, "/api")
+```
+
+The function removes the prefix only once. If `http.request.uri.path` is `"/api/api/users"`, the same expression returns `"/api/users"`.
+
+### `strip_suffix`
+
+`strip_suffix(source String | Bytes, suffix String)`: `String | Bytes`
+
+Removes `suffix` from the end of `source` once. If `source` does not end with `suffix`, the function returns `source` unchanged.
+
+The `source` must be a field or a function result. It cannot be a literal value. The `suffix` argument must be a non-empty constant string.
+
+The function matches bytes exactly and is case-sensitive.
+
+If `source` is nil, the function returns nil. For details, refer to [Missing values](https://developers.cloudflare.com/ruleset-engine/rules-language/values/#missing-values).
+
+All HTTP products support this function on all plans.
+
+For example, if `http.host` is `"shop.example.com"`, this expression returns `"shop"`:
+
+```txt
+strip_suffix(http.host, ".example.com")
+```
+
 ### `substring`
 
 `substring(field String | Bytes, start Integer, end Integer optional)`: `String`
@@ -1106,5 +1148,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#page","headline":"Functions","description":"Functions available for transforming values in rule expressions.","url":"https://developers.cloudflare.com/ruleset-engine/rules-language/functions/","inLanguage":"en","image":"https://developers.cloudflare.com/ruleset-engine/rules-language/functions/og.png?v=5260fd9806ba8159","dateModified":"2026-11-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#page","headline":"Functions","description":"Functions available for transforming values in rule expressions.","url":"https://developers.cloudflare.com/ruleset-engine/rules-language/functions/","inLanguage":"en","image":"https://developers.cloudflare.com/ruleset-engine/rules-language/functions/og.png?v=5260fd9806ba8159","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

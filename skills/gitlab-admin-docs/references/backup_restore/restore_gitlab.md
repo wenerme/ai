@@ -131,6 +131,10 @@ Certain configuration is coupled to data in PostgreSQL. For example:
 
 For more information, see [Data not included in backup](backup_gitlab.md#data-not-included-in-a-backup).
 
+Before you restore the backup, turn off any services in the target environment that were off when the backup was created.
+For example, if the container registry was off, the backup does not include container registry images.
+For more information, see [Container registry is not restored](troubleshooting_backup_gitlab.md#container-registry-is-not-restored).
+
 ### Restoring directories that are mount points
 
 If you're restoring into directories that are mount points, you must ensure these directories are

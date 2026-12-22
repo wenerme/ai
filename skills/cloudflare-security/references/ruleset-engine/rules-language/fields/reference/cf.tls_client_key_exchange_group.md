@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/og-docs.png
 
 The TLS key exchange group negotiated between the browser or client and Cloudflare.
 
-Examples include `X25519`, `P-256`, and the [hybrid post-quantum group `X25519MLKEM768`](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement). The field describes the client connection to Cloudflare. It does not describe the connection from Cloudflare to your origin.
+Examples include `X25519`, `P-256`, and the [hybrid post-quantum group `X25519MLKEM768`](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement). The field describes the client connection to Cloudflare. For the connection from Cloudflare to your origin, use [`cf.tls_origin_key_exchange_group`](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/cf.tls_origin_key_exchange_group/).
 
 The field returns `UNK` if TLS metadata is present but the group is unknown, `NONE` if no named group was negotiated, or an empty string (`""`) if client TLS metadata is unavailable.
 

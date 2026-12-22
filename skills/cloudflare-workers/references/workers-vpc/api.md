@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/workers-vpc/api/og.png?v=0d6af50308a7b1
 
 # Workers Binding API
 
-VPC bindings provide APIs for accessing private services from your Worker. Both [VPC Services](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/) and [VPC Networks](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/) expose a `fetch()` method for HTTP traffic. VPC Networks also expose a `connect()` method for raw TCP connections. The difference between binding types is in routing scope, not in API surface.
+VPC bindings provide APIs for accessing private services from your Worker. Both [VPC Services](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/) and [VPC Networks](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/) expose a `fetch()` method for HTTP traffic and a `connect()` method for TCP connections, with or without TLS. The difference between binding types is in routing scope, not in API surface.
 
 Note
 
@@ -31,6 +31,7 @@ A VPC Service binding routes requests to a specific pre-registered host and port
 
 - The **host** provided in `fetch()` does not control routing. It only populates the `Host` header and, when using `https`, the Server Name Indication (SNI) value.
 - The **port** provided in `fetch()` is ignored — the port specified in the VPC Service configuration is always used.
+- The **address** provided in `connect()` is ignored. The socket always connects to the host and TCP port in the VPC Service configuration.
 
 ### VPC Network
 
@@ -134,23 +135,30 @@ export default {
 
 ## connect()
 
-Opens a raw TCP connection to a private destination through the bound Cloudflare Tunnel or Cloudflare Mesh. Available on VPC Network bindings only.
+Opens a TCP connection to a private destination through the bound Cloudflare Tunnel or Cloudflare Mesh. Available on VPC Network bindings and on `tcp` VPC Service bindings.
 
 ```js
-const socket = await env.MY_BINDING.connect(address);
+const socket = env.MY_BINDING.connect(address, options);
 ```
 
 ### Parameters
 
-- `address` (string | SocketAddress) — The destination to connect to. Pass a string in `"host:port"` format (for example, `"10.0.1.50:6379"`) or a [`SocketAddress`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketaddress/) object with `hostname` and `port`.
+- `address` (string | SocketAddress) — The destination to connect to. Pass a string in `"host:port"` format (for example, `"10.0.1.50:6379"`) or a [`SocketAddress`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketaddress/) object with `hostname` and `port`. VPC Service bindings ignore `address` and always connect to the host and TCP port in the VPC Service configuration.
+- `options` (optional SocketOptions) — Socket options, including:
+  - `secureTransport` — `"off"` (default) for plaintext TCP, or `"on"` to establish TLS with the destination before the socket opens. Opportunistic TLS ( `"starttls"` with `socket.startTls()`) is not supported.
 
 ### Return value
 
-Returns a `Promise<Socket>` that resolves to a [`Socket`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socket/) with `readable` and `writable` streams. If `connect()` cannot establish the connection, it throws an exception.
+Returns a [`Socket`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socket/) with `readable` and `writable` streams. If Workers VPC cannot establish the connection, `socket.opened` rejects.
 
-Note
+### TLS
 
-`connect()` over VPC Networks currently supports plaintext TCP only.
+When you set `secureTransport: "on"`, Workers VPC establishes TLS with your destination and verifies its certificate before `socket.opened` resolves. Data you write before then is held and sent only after the TLS handshake succeeds. If the handshake fails, for example because the certificate is not trusted, `socket.opened` rejects and Workers VPC does not fall back to plaintext.
+
+How Workers VPC verifies the certificate depends on the binding type:
+
+- **VPC Service:** Uses the TLS settings of the VPC Service, including the [certificate verification mode](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#tls-certificate-verification-mode) and any [custom CA and client certificate](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#custom-ca-and-client-certificates).
+- **VPC Network:** Verifies the certificate against publicly trusted CAs, using the hostname you pass to `connect()` for Server Name Indication (SNI) and hostname verification. To reach a destination with a certificate from a private CA, or one that requires a client certificate, use a VPC Service.
 
 ### Examples
 
@@ -159,7 +167,7 @@ Note
 ```js
 export default {
 	async fetch(request, env) {
-		const socket = await env.MY_BINDING.connect("10.0.1.50:6379");
+		const socket = env.MY_BINDING.connect("10.0.1.50:6379");
 
 		const writer = socket.writable.getWriter();
 		await writer.write(new TextEncoder().encode("PING\r\n"));
@@ -175,7 +183,7 @@ export default {
 ```js
 export default {
 	async fetch(request, env) {
-		const socket = await env.MY_BINDING.connect({
+		const socket = env.MY_BINDING.connect({
 			hostname: "10.0.1.50",
 			port: 6379,
 		});
@@ -187,6 +195,62 @@ export default {
 		return new Response(socket.readable);
 	},
 };
+```
+
+#### Connect over TLS
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(_request, env) {
+		const socket = env.MY_BINDING.connect("redis.internal.example:6380", {
+			secureTransport: "on",
+		});
+
+		try {
+			// Resolves after the TLS handshake with the destination succeeds
+			await socket.opened;
+		} catch (err) {
+			return new Response(`TLS connection failed: ${err.message}`, {
+				status: 502,
+			});
+		}
+
+		const writer = socket.writable.getWriter();
+		await writer.write(new TextEncoder().encode("PING\r\n"));
+		await writer.close();
+
+		return new Response(socket.readable);
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(_request: Request, env: Env): Promise<Response> {
+		const socket = env.MY_BINDING.connect("redis.internal.example:6380", {
+			secureTransport: "on",
+		});
+
+		try {
+			// Resolves after the TLS handshake with the destination succeeds
+			await socket.opened;
+		} catch (err) {
+			return new Response(`TLS connection failed: ${(err as Error).message}`, {
+				status: 502,
+			});
+		}
+
+		const writer = socket.writable.getWriter();
+		await writer.write(new TextEncoder().encode("PING\r\n"));
+		await writer.close();
+
+		return new Response(socket.readable);
+	},
+} satisfies ExportedHandler<Env>;
 ```
 
 ## Required roles
@@ -215,5 +279,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/api/#page","headline":"Workers Binding API","description":"API reference for VPC Service and VPC Network bindings in Workers.","url":"https://developers.cloudflare.com/workers-vpc/api/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/api/og.png?v=0d6af50308a7b1f2","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/api/#page","headline":"Workers Binding API","description":"API reference for VPC Service and VPC Network bindings in Workers.","url":"https://developers.cloudflare.com/workers-vpc/api/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/api/og.png?v=0d6af50308a7b1f2","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

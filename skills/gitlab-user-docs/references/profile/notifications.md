@@ -409,7 +409,7 @@ On GitLab Self-Managed and Dedicated instances, even after doing this, certain e
 
 You can unsubscribe from notification emails from GitLab on a per-resource basis (for example a specific issue).
 
-### Using the unsubscribe link
+### Use the unsubscribe link
 
 Every notification email from GitLab contains an unsubscribe link at the bottom.
 
@@ -419,7 +419,7 @@ To unsubscribe:
 1. If you are signed in to GitLab in your browser, you are unsubscribed immediately.
 1. If you are not signed in, you need to confirm the action.
 
-### Using an email client or other software
+### Use an email client or other software
 
 Your email client might show **Unsubscribe** when you view an email from GitLab.
 To unsubscribe, select this button.

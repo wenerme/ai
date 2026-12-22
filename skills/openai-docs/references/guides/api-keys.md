@@ -50,4 +50,6 @@ The API returns the full value of a service-account key only when you create the
 
 Set an expiration that complies with your organization's and project's policies. To rotate a key, issue a replacement, update the workload, verify that it works, and revoke the previous key. A service account's identity can remain the same while its keys change.
 
+If you revoke a key or change its permissions, check [when API key changes take effect](https://developers.openai.com/api/reference/overview#authentication).
+
 Review the workload's access when its responsibilities change, and revoke credentials when you retire it. See [production API key guidance](https://developers.openai.com/api/docs/guides/production-best-practices.md#api-keys) for key governance and expiration policies, and [workload identity federation](https://developers.openai.com/api/docs/guides/workload-identity-federation.md) for authentication without a stored API key.

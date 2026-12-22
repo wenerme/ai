@@ -95,12 +95,12 @@ To delete the open issue board:
 
 If the board you've deleted was the last one, a new `Development` board is created.
 
-## Issue boards use cases
+## Issue board examples
 
 You can tailor GitLab issue boards to your own preferred workflow.
 For workflow-based documentation, see the [plan and track your work tutorial](../../tutorials/plan_and_track.md).
 
-### Use cases for a single issue board
+### Examples for a single issue board
 
 With the [GitLab Flow](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/) you can
 discuss proposals in issues, label them, and organize and prioritize them with issue boards.

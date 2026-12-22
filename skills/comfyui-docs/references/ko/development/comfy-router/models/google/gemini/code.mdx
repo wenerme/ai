@@ -1,11 +1,11 @@
 ---
 title: "Comfy Router로 Google Gemini 사용하기"
 description: "Comfy Router를 통해 HTTP로 Google Gemini 텍스트 모델을 호출하는 Python, TypeScript, cURL 스니펫과 요청 필드 및 결과 형태"
-translationSourceHash: 25bc7c04
+translationSourceHash: 3ab530bb
 translationFrom: development/comfy-router/models/google/gemini/code.mdx
 translationBlockHashes:
   "_intro": 9975ebcd
-  "Quick start": aa23a94e
+  "Quick start": 2d5d60e0
 ---
 
 Google Gemini API 레퍼런스. Google Gemini는 Google의 멀티모달 텍스트 모델 계열로, Flash 및 Pro 등급에 걸쳐 빠른 초안 작성부터 심층 추론까지 다룹니다.
@@ -721,6 +721,20 @@ Top-P는 모델이 출력을 위해 토큰을 선택하는 방식을 변경합�
 
 <ResponseField name="usageMetadata" type="object">
 
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails" type="object[]">
+  출력 전용. 캐시된 입력 토큰의 모달리티별 내역입니다.
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].modality" type="string">
+  입력 또는 출력 콘텐츠의 모달리티 유형.
+
+  가능한 값: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].tokenCount" type="integer">
+  주어진 모달리티에 대한 토큰 수.
 </ResponseField>
 
 <ResponseField name="usageMetadata.cachedContentTokenCount" type="integer">
@@ -1551,6 +1565,20 @@ Top-P는 모델이 출력을 위해 토큰을 선택하는 방식을 변경합�
 
 <ResponseField name="usageMetadata" type="object">
 
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails" type="object[]">
+  출력 전용. 캐시된 입력 토큰의 모달리티별 내역입니다.
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].modality" type="string">
+  입력 또는 출력 콘텐츠의 모달리티 유형.
+
+  가능한 값: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+</ResponseField>
+
+<ResponseField name="usageMetadata.cacheTokensDetails[].tokenCount" type="integer">
+  주어진 모달리티에 대한 토큰 수.
 </ResponseField>
 
 <ResponseField name="usageMetadata.cachedContentTokenCount" type="integer">

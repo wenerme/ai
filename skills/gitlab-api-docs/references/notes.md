@@ -352,7 +352,7 @@ Parameters:
 
 ```shell
 curl --request POST --header "PRIVATE-TOKEN: <your_access_token>" \
-  --url "https://gitlab.example.com/api/v4/projects/5/snippet/11/notes?body=note"
+  --url "https://gitlab.example.com/api/v4/projects/5/snippets/11/notes?body=note"
 ```
 
 ### Update a snippet note

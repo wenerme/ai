@@ -912,7 +912,7 @@ incoming_email:
 
 For Microsoft Cloud for US Government or [other Azure deployments](https://learn.microsoft.com/en-us/graph/deployments), configure the `azure_ad_endpoint` and `graph_endpoint` settings.
 
-- Example for Microsoft Cloud for US Government:
+Example for Microsoft Cloud for US Government:
 
 ```ruby
 gitlab_rails['incoming_email_inbox_options'] = {
@@ -978,10 +978,8 @@ Use a Kubernetes secret to store the incoming email password. For more informati
 1. If initially your incoming email configuration in `docker-compose.yml` looked like:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
-       image: 'gitlab/gitlab-ee:latest'
        restart: always
        hostname: 'gitlab.example.com'
        environment:

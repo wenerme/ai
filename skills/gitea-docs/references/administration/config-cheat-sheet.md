@@ -361,7 +361,7 @@ Proxy requests to Gitea or copy the assets from `$GITEA_BUILD/public`.
 | `SSH_SERVER_CIPHERS` | _empty_ | Built-in SSH ciphers. Empty uses Go defaults. |
 | `SSH_SERVER_KEY_EXCHANGES` | _empty_ | Built-in SSH key exchange algorithms. Empty uses Go defaults. |
 | `SSH_SERVER_MACS` | _empty_ | Built-in SSH MAC algorithms. Empty uses Go defaults. |
-| `SSH_SERVER_HOST_KEYS` | ssh/gitea.rsa, ssh/gitea.ed25519, ssh/gitea.ecdsa, ssh/gitea.mldsa44-ed25519, ssh/gogs.rsa | Built-in SSH private key paths relative to `APP_DATA_PATH`. |
+| `SSH_SERVER_HOST_KEYS` | ssh/gitea.rsa, ssh/gitea.ed25519, ssh/gitea.ecdsa, ssh/gitea.mldsa44-ed25519, ssh/gogs.rsa | Built-in SSH private key paths relative to `APP_DATA_PATH`. Missing `gitea.*` default keys are created on startup. |
 | `SSH_EXPOSE_ANONYMOUS` | false | Show SSH clone URLs to anonymous visitors. |
 | `SSH_PER_WRITE_TIMEOUT` | `{PER_WRITE_TIMEOUT}` | SSH write timeout (`-1` to disable). |
 | `SSH_PER_WRITE_PER_KB_TIMEOUT` | `{PER_WRITE_PER_KB_TIMEOUT}` | Extra SSH write timeout per KB. |
@@ -555,7 +555,6 @@ For LevelDB, use `leveldb://relative/path?option=value` or `leveldb:///absolute/
 | --- | --- | --- |
 | `DISABLE_WEBHOOKS` | false | Disable webhooks. |
 | `ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET` | true | Require the Gitea environment for local pushes. |
-| `IMPORT_LOCAL_PATHS` | false | Allow imports from server paths. |
 | `INTERNAL_TOKEN` | Random at installation unless a URI is set | Authenticate internal Gitea requests. |
 | `INTERNAL_TOKEN_URI` | _empty_ | Token file URI, e.g. `file:/etc/gitea/internal_token`. |
 | `PASSWORD_HASH_ALGO` | pbkdf2 | Password hash algorithm. |
@@ -590,7 +589,7 @@ For LevelDB, use `leveldb://relative/path?option=value` or `leveldb:///absolute/
 - One port (`192.168.1.0/24:3000`), a range (`*.mydomain.com:3000-3010`), a set (`*.mydomain.com:[80|443]` or `*.mydomain.com:[80|443|3000-3010]`) or all ports (`*.mydomain.com:*`).
 
 Omitting the port allows all ports in `lax` mode and only 80 and 443 in `strict` mode.
-For private, loopback and special-use addresses, specify an IP, CIDR or built-in network.
+For private, loopback, link-local and CGNAT addresses, specify an IP, CIDR or built-in network.
 
 ## Audit (`audit`)
 
@@ -969,6 +968,7 @@ Configure tasks in `[cron.<name>]`. The tables show defaults.
 | `cron.check_merge_queues` | true | false | `@every 1m` | Enforce merge queue timeouts and minimum group waits. |
 | `cron.update_mirrors` | true | false | `@every 10m` | Update mirrors. `PULL_LIMIT` and `PUSH_LIMIT` each default to `50` per run (`0` disables, negative for unlimited). |
 | `cron.repo_health_check` | true | false | `@midnight` | Run [`git fsck`](http://git-scm.com/docs/git-fsck) with `TIMEOUT` (default `60s`) and optional `ARGS`, e.g. `--unreachable --tags`. |
+| `cron.repo_maintenance` | true | false | `@hourly` | Run Git maintenance on all repositories. |
 | `cron.check_repo_stats` | true | true | `@midnight` | Check repository statistics. |
 | `cron.cleanup_hook_task_table` | true | false | `@midnight` | Set `CLEANUP_TYPE` to `OlderThan` (default) to delete deliveries older than `OLDER_THAN` (`168h`), or `PerWebhook` to keep the latest `NUMBER_TO_KEEP` (`10`) per webhook. |
 | `cron.cleanup_packages` | true | true | `@midnight` | Delete unreferenced package data. |
@@ -991,7 +991,6 @@ Set `UPDATE_EXISTING = false` to create accounts only.
 | Section | `ENABLED` | `RUN_AT_START` | `SCHEDULE` | Task |
 | --- | --- | --- | --- | --- |
 | `cron.delete_inactive_accounts` | false | false | `@annually` | Delete inactive accounts. |
-| `cron.git_gc_repos` | false | false | `@every 72h` | Run `git gc` on all repositories. `TIMEOUT` defaults to `60s`. Set `ARGS` (default `[git].GC_ARGS`) to pass options like `--aggressive --auto`. |
 | `cron.resync_all_sshkeys` | false | false | `@every 72h` | Rewrite `.ssh/authorized_keys` with Gitea SSH keys. |
 | `cron.resync_all_sshprincipals` | false | false | `@every 72h` | Rewrite `.ssh/authorized_principals`. |
 | `cron.resync_all_hooks` | false | false | `@every 72h` | Sync pre-receive, update and post-receive hooks. |
@@ -1040,7 +1039,7 @@ These tasks require `[actions].ENABLED = true`.
 | `MAX_GIT_DIFF_FILES` | 100 | Maximum files per diff. |
 | `COMMITS_RANGE_SIZE` | 50 | Commits per page and maximum `?limit=`. |
 | `BRANCHES_RANGE_SIZE` | 20 | Branches per page. |
-| `GC_ARGS` | _empty_ | [`git gc`](http://git-scm.com/docs/git-gc/) arguments, such as `--aggressive --auto`. |
+| `GC_ARGS` | _empty_ | [`git gc`](http://git-scm.com/docs/git-gc/) arguments, such as `--aggressive`. |
 | `PULL_REQUEST_PUSH_MESSAGE` | true | Show a pull request link after pushing a non-default branch when pull requests are enabled. |
 | `VERBOSE_PUSH` | true | Show push progress. |
 | `VERBOSE_PUSH_DELAY` | 5s | Delay before showing push progress. |
@@ -1065,7 +1064,8 @@ Override defaults with `some.configKey = value`.
 | --- | --- |
 | `diff.algorithm` | histogram |
 | `core.logAllRefUpdates` | true |
-| `maintenance.strategy` | gc |
+| `maintenance.auto` | false |
+| `receive.autogc` | false |
 
 ## Metrics (`metrics`)
 

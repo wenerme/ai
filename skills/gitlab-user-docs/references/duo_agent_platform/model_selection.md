@@ -186,14 +186,20 @@ based on the complexity of the task.
 Less complex tasks can run on smaller models, and more complex tasks can run on more capable models.
 GitLab evaluates new models and updates the routing pool over time.
 
-### Turn auto model routing on or off
-
-Auto model routing turns on automatically when you
-[turn on experiment and beta features](turn_on_off.md#turn-on-beta-and-experimental-features)
-and no setting for auto model routing is selected.
+If the `duo_developer_model_routing` feature flag is enabled
+and no setting for auto model routing is selected,
+auto model routing turns on automatically when you
+[turn on experiment and beta features](turn_on_off.md#turn-on-beta-and-experimental-features).
 Otherwise, GitLab keeps the current setting for auto model routing.
 
-### On GitLab.com
+When auto model routing is turned on,  replaces
+the GitLab default model for GitLab Duo Developer.
+If you select a specific model, GitLab uses only that model and does not route.
+To use auto model routing again, select .
+
+### Turn auto model routing on or off
+
+- Offering: GitLab.com
 
 Prerequisites:
 
@@ -209,26 +215,8 @@ To turn auto model routing on or off for a top-level group:
     checkbox.
 1. Select .
 
-### On GitLab Self-Managed
-
-Prerequisites:
-
-- Administrator access.
-- [Experiment and beta features](turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
-
-To turn auto model routing on or off for an instance:
-
-1. In the upper-right corner, select .
-1. In the left sidebar, select .
-1. Select .
-1. Under , select or clear the
-    checkbox.
-1. Select .
-
-When auto model routing is turned on,  replaces
-the GitLab default model for GitLab Duo Developer.
-If you select a specific model, GitLab uses only that model and does not route.
-To use auto model routing again, select .
+To turn auto model routing on or off for a GitLab Self-Managed instance,
+see [select a model for GitLab Duo Developer](../../administration/gitlab_duo/model_selection.md#select-a-model-for-gitlab-duo-developer).
 
 ### Used models
 

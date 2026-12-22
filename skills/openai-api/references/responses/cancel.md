@@ -6259,7 +6259,7 @@ the `background` parameter set to `true` can be cancelled.
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -6268,6 +6268,8 @@ the `background` parameter set to `true` can be cancelled.
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 

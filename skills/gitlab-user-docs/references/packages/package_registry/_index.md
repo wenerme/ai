@@ -118,6 +118,7 @@ to **Only Project Members**, the package registry is then public. Turning off th
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/468058) in GitLab 17.4 to support NuGet group endpoints.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/468059) in GitLab 17.5 to support Maven group endpoint.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/468062) in GitLab 17.5 to support Terraform module namespace endpoints.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281577) in GitLab 19.8 to allow job tokens from projects outside the job token allowlist.
 
 To allow anyone to pull from the package registry, regardless of project visibility:
 
@@ -128,6 +129,8 @@ To allow anyone to pull from the package registry, regardless of project visibil
 1. Select **Save changes**.
 
 Anyone on the internet can access the package registry for the project.
+CI/CD jobs from any project can also pull with a [job token](../../../ci/jobs/ci_job_token.md),
+even if the job's project is not on the [job token allowlist](../../../ci/jobs/ci_job_token.md#add-a-group-or-project-to-the-job-token-allowlist).
 
 To allow anyone to pull, you can also [use the API](../../../api/projects.md#update-a-project).
 

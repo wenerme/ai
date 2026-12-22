@@ -327,6 +327,19 @@ see [offline environments](../offline_deployments/_index.md).
 
 ## Troubleshooting
 
+### Error: Found no compilation commands in `compile_commands.json`
+
+This issue occurs when the analyzer filters out every entry in `compile_commands.json`.
+This happens if the source files match `SAST_EXCLUDED_PATHS` or are deeper than `SEARCH_MAX_DEPTH`.
+
+To resolve this issue:
+
+1. Confirm that `compile_commands.json` exists and contains entries.
+1. Check whether `SAST_EXCLUDED_PATHS` excludes all the source paths you want to scan, or whether
+   `SEARCH_MAX_DEPTH` is too low for them.
+   Adjust the values if needed.
+1. Run the scan again.
+
 ### Rebasing paths with `cdb-rebase`
 
 If the paths inside the CDB do not match the container paths in your CI/CD job, adjust them with [cdb-rebase](https://gitlab.com/gitlab-org/security-products/analyzers/clangsa/-/tree/main/cmd/cdb-rebase).

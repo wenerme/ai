@@ -17,6 +17,7 @@
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
 |---|---|---|---|---|
 |字节跳动 |doubao-seedance-2-6-261215 |视频生成模型 |新发布 |Seedance 系列的新一代模型，在高动态表现、画面美感和指令遵循方面进一步提升。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
+|字节跳动 |doubao-seedance-2-6-flash-261215 |视频生成模型 |新发布 |面向高频、批量视频生产的轻量级模型，延续 Seedance-2.6 的核心创作能力，兼顾生成效果与成本。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |本次升级围绕多模态理解与 Agent 能力展开：新增音频输入，模型可统一理解文本、图像、视频与音频；面向专业办公与创作类任务，任务规划、工具编排与成果交付进一步成熟。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |doubao-seed-2-2-turbo-261215 |深度思考模型 |新发布 |Seed 系列的新一代模型，在通用 Agent、办公与知识工作、多模态理解等方向均有升级。模型具备稳定的任务规划与工具调用能力，可端到端完成信息调研、数据分析与长文档交付，同时在推理效率与单位任务成本上进行了优化，更适配企业高频、规模化的业务场景。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |coze-2-2-turbo-261215 |深度思考模型 |新发布 |Coze 系列首款模型，专门面向企业生产场景进行增强。模型在 Coding 与 Agent 两条主线上同步提升，并且在能力增强的同时 Token 效率进一步增强。在全栈开发、游戏开发、芯片开发等工程场景客户已充分验证，在通用办公与营销类 Agent 场景保持稳定表现。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |

@@ -141,7 +141,7 @@ if both of the following are true:
 For example, if the path to your workspace project is `top-level-group/subgroup-1/subgroup-2/workspace-project`,
 you can use any configured agent in `top-level-group` and in any of its subgroups.
 
-## Configuring user access with remote development
+## Configure user access with remote development
 
 You can configure the `user_access` module to access the connected Kubernetes cluster with your GitLab credentials.
 This module is configured and runs independently of the `remote_development` module.

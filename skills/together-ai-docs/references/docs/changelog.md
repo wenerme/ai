@@ -8,6 +8,32 @@ agent:
 
 # Changelog
 
+**December 22, 2026**
+
+## Post-training: multi-LoRA deployment for DeepSeek V4.1 Flash 1214
+
+Low-rank adapters (LoRAs) trained on `deepseek-ai/DeepSeek-V4.1-Flash-1214` or its single-node variant `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200` in [post-training](https://docs.together.ai/docs/post-training/overview.md) now register against `deepseek-ai/DeepSeek-V4.1-Flash-1214-MXFP4`. You can [attach them to a multi-LoRA deployment](https://docs.together.ai/docs/post-training/multi-lora-deployment.md) of that model and choose an adapter per request. These adapters can't deploy with `--merge`. Inference checkpoints saved before this change aren't in the model registry, so they can't be deployed.
+
+See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
+
+## Post-training: longer context on the DeepSeek V4.1 Flash single-node variants
+
+The [single-node variants](https://docs.together.ai/docs/post-training/supported-models.md#single-node-variants) of DeepSeek V4.1 Flash now train on up to 131,072 tokens per sample, up from 114,688, and their generators handle up to 135,168 tokens, up from 118,784:
+
+* `deepseek-ai/DeepSeek-V4.1-Flash-8xb200`
+* `deepseek-ai/DeepSeek-V4.1-Flash-1017-8xb200`
+* `deepseek-ai/DeepSeek-V4.1-Flash-1214-8xb200`
+
+Each generator replica of these variants holds up to 24 full-length samples at once, down from 27. Shorter samples still run up to 128 at a time.
+
+**December 21, 2026**
+
+## Project-scoped billing usage
+
+[`GET /v1/billing/usage`](https://docs.together.ai/reference/billing-usage) now returns only the usage attributed to the project of the API key you call it with.
+
+If you call this endpoint with a project key for organization-wide reporting, switch to [`GET /v1/org/billing/usage`](https://docs.together.ai/reference/org-billing-usage) with an [organization API key](https://docs.together.ai/docs/administration/api-keys.md#organization-api-keys) or an organization admin's CLI session. It returns usage across all projects, plus charges that aren't attributed to a project, such as reservations, provisioned throughput, and model storage. See [Track costs](https://docs.together.ai/docs/administration/cost-tracking.md#pull-usage-with-the-api) for details.
+
 **December 18, 2026**
 
 ## Model deprecations
@@ -17,6 +43,16 @@ The following models have been deprecated and are no longer available on serverl
 * `reflection/Beam-1.0-501B-A23B`. Use `thinkingmachines/Inkling-2-Small` instead.
 
 `reflection/Beam-1.0-501B-A23B` remains available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md). See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
+
+**December 18, 2026**
+
+## Fine-tuning: LoRA jobs on most base models no longer build a merged model
+
+On most base models, new fine-tuning jobs that train a [low-rank adapter (LoRA)](https://docs.together.ai/docs/fine-tuning/lora-vs-full.md) now produce only the adapter, without a merged model. The platform merges the adapter into the base model when you deploy the job on a dedicated endpoint. LoRA jobs that continue from an earlier checkpoint or start from a Hugging Face model still build a merged model.
+
+For a job without a merged model, a download that omits `checkpoint` returns the adapter, and `checkpoint=merged` returns a 404 error. Together CLI 3.6.0 and earlier request the merged model by default, so upgrade the CLI or pass `--checkpoint-type adapter`. To get merged weights, download the adapter and merge it into the base model yourself.
+
+See [Choose a checkpoint type](https://docs.together.ai/docs/fine-tuning/deployment.md#choose-a-checkpoint-type) for details.
 
 **December 17, 2026**
 
@@ -78,6 +114,14 @@ New [post-training](https://docs.together.ai/docs/post-training/overview.md) mod
 * **No `organization_id` parameter:** The key identifies the organization.
 
 See [Get organization billing usage](https://docs.together.ai/reference/org-billing-usage.md) for details.
+
+## Together Python SDK and CLI 3.7.0
+
+**What's new:**
+
+* **Fine-tuning downloads from the model registry:** [`tg fine-tuning download`](https://docs.together.ai/reference/cli/finetune#download-model-weights) now downloads a checkpoint from the model registry as a directory of files, instead of as one `.tar.zst` archive. Without `--output-dir`, it names the directory after the checkpoint's model object ID. For a checkpoint without a registry copy, the command fails with `This checkpoint is not in the model registry.`
+* **Config release channels:** [`tg models configs`](https://docs.together.ai/reference/cli/models#configs-list) shows each config revision's release channels in a new **Channels** column. The new `--channel` flag takes `stable`, the default, which lists the revisions that published deployment profiles pin.
+* **Billing usage in the SDK:** `client.organization.billing.list_usage()` returns your organization's line items from the [billing usage API](https://docs.together.ai/reference/org-billing-usage.md) (`GET /v1/org/billing/usage`).
 
 **December 10, 2026**
 

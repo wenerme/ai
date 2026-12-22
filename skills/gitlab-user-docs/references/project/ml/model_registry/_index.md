@@ -123,7 +123,7 @@ Alternatively, you can drag and drop files in the drop area. The artifacts are a
 
 If you upload a file with the same path and name as an existing artifact, the new file replaces the existing artifact.
 
-Because each file has a size limit of 5 GB, you must partition larger models.
+By default, each file can be up to 10 GiB. To upload a larger model, split it into multiple files.
 
 ### Delete artifacts from a model version
 

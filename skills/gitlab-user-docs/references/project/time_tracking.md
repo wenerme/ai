@@ -86,7 +86,7 @@ Prerequisites:
 
 - You must have the Planner, Reporter, Developer, Maintainer, or Owner role for the project.
 
-#### Using the user interface
+#### Use the user interface
 
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/150564) in GitLab 17.0. When you don't specify when time was spent, current time is used.
 
@@ -103,7 +103,7 @@ To add a time entry using the user interface:
 
 The **Spent** total in the sidebar is updated and you can view all entries in a [time tracking report](#view-an-items-time-tracking-report).
 
-#### Using a quick action
+#### Use a quick action
 
 To enter time spent, use the [`/spend` quick action](quick_actions.md#spend), followed by the time.
 
@@ -128,7 +128,7 @@ enter `/spend 1h 2021-01-31`.
 
 If you type a future date, no time is logged.
 
-#### Using commit messages
+#### Use commit messages
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/16543) in GitLab 18.3 with a flag named `commit_time_tracking`. Disabled by default.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/215244/) in GitLab 18.7. Feature flag `commit_time_tracking` removed.

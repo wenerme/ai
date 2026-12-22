@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 531 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 566 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
+> List of all 533 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 568 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -107,6 +107,7 @@
 | bytedance/seedance-2.5 | video | 0 | $0.00/1M | $0.00/1M | bytedance, tencent | video-generation, vision, image-to-video, text-to-video, reference-to-video |
 | bytedance/seedance-2.5-flash | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, vision, image-to-video, text-to-video, reference-to-video |
 | bytedance/seedance-2.6 | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, vision, image-to-video, text-to-video, reference-to-video |
+| bytedance/seedance-2.6-flash | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, vision, image-to-video, text-to-video, reference-to-video |
 | bytedance/seedance-v1.0-pro | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, text-to-video |
 | bytedance/seedance-v1.0-pro-fast | video | 0 | $0.00/1M | $0.00/1M | bytedance | video-generation, text-to-video |
 | bytedance/seedream-4.0 | image | 0 | $0.00/1M | $0.00/1M | bytedance | image-generation |
@@ -235,7 +236,8 @@
 | inference-net/schematron-v2-small | chat | 128K | $0.05/1M | $0.23/1M | inference-net | structured-output |
 | inference-net/schematron-v2-turbo | chat | 128K | $0.03/1M | $0.15/1M | inference-net | structured-output |
 | interfaze/interfaze-beta | chat | 1M | $1.50/1M | $3.50/1M | interfaze | file-input, reasoning, tool-use, vision, structured-output |
-| inworld/inworld-stt-1 | transcription | 0 | $0.15/hr | — | inworld | transcription |
+| inworld/inworld-stt-1 | transcription | 0 | $0.10/hr | — | inworld | transcription |
+| inworld/inworld-stt-1.5 | transcription | 0 | $0.10/hr | — | inworld | transcription |
 | inworld/inworld-tts-2 | speech | 0 | $25.00/1M | $0.00/1M | inworld | speech |
 | inworld/inworld-tts-2-flash | speech | 0 | $15.00/1M | $0.00/1M | inworld | speech |
 | juice/juice-1 | chat | 32K | $4.00/1M | $22.00/1M | juice | reasoning, vision |
@@ -1377,6 +1379,13 @@ Seedance 2.6 is ByteDance's flagship joint audio-video generation model. It gene
 - **Video cost:** $11.70/1M
 - **Details:** <https://vercel.com/ai-gateway/models/bytedance/seedance-2.6>
 
+### bytedance/seedance-2.6-flash
+
+Seedance 2.6 Flash is the lower-cost edition of Seedance 2.6 for joint audio-video generation. It generates video with synchronized audio from text, a first-frame image, or image and video references, producing 4 to 30 second clips at 480p, 720p or 1080p and 24 fps.
+
+- **Video cost:** $3.76/1M
+- **Details:** <https://vercel.com/ai-gateway/models/bytedance/seedance-2.6-flash>
+
 ### bytedance/seedance-v1.0-pro
 
 A video generation model that supports multi-shot storytelling. It excels in semantic understanding and instruction following, producing smooth, detailed, and cinematic 1080P HD videos.
@@ -2419,8 +2428,15 @@ Interfaze is an AI model built on a new architecture that merges specialized DNN
 
 Inworld's speech-to-text model for multilingual transcription with word-level timestamps.
 
-- **Transcription duration cost:** $0.15/hr
+- **Transcription duration cost:** $0.10/hr
 - **Details:** <https://vercel.com/ai-gateway/models/inworld/inworld-stt-1>
+
+### inworld/inworld-stt-1.5
+
+Inworld's speech-to-text model for multilingual transcription in 30 languages with word-level timestamps, custom vocabulary prompts, and lower word error rates on conversational English than STT-1.
+
+- **Transcription duration cost:** $0.10/hr
+- **Details:** <https://vercel.com/ai-gateway/models/inworld/inworld-stt-1.5>
 
 ### inworld/inworld-tts-2
 

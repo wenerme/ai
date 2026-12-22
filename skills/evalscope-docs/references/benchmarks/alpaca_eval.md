@@ -32,7 +32,7 @@ AlpacaEval 2.0 is an evaluation framework for instruction-following language mod
 | Property | Value |
 |----------|-------|
 | **Benchmark Name** | `alpaca_eval` |
-| **Dataset ID** | [AI-ModelScope/alpaca_eval](https://modelscope.cn/datasets/AI-ModelScope/alpaca_eval/summary) |
+| **Dataset ID** | [evalscope/alpaca_eval](https://modelscope.cn/datasets/evalscope/alpaca_eval/summary) |
 | **Paper** | N/A |
 | **Tags** | `Arena`, `InstructionFollowing` |
 | **Metrics** | `win_rate` |
@@ -88,6 +88,7 @@ evalscope eval \
     --api-url OPENAI_API_COMPAT_URL \
     --api-key EMPTY_TOKEN \
     --datasets alpaca_eval \
+    --judge '{"strategy":"llm","models":[{"model_id":"YOUR_JUDGE_MODEL"}]}' \
     --limit 10  # Remove this line for formal evaluation
 ```
 
@@ -102,6 +103,7 @@ task_cfg = TaskConfig(
     api_url='OPENAI_API_COMPAT_URL',
     api_key='EMPTY_TOKEN',
     datasets=['alpaca_eval'],
+    judge={'strategy': 'llm', 'models': [{'model_id': 'YOUR_JUDGE_MODEL'}]},
     limit=10,  # Remove this line for formal evaluation
 )
 

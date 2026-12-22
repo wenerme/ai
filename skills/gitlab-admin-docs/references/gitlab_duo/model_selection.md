@@ -66,8 +66,8 @@ To select a model for a feature:
 If your GitLab instance has both GitLab-managed and self-hosted models,
 the **Managed by** column shows the model each feature uses.
 
-For more information about automatic model selection for GitLab Duo Developer,
-see [auto model routing](../../user/duo_agent_platform/model_selection.md#auto-model-routing-for-gitlab-duo-developer).
+To use automatic model selection for GitLab Duo Developer,
+see [select a model for GitLab Duo Developer](#select-a-model-for-gitlab-duo-developer).
 
 Semantic code search uses an embedding model that you configure separately.
 To select an embedding model, see [configure an embedding model](../semantic_code_search.md#configure-an-embedding-model).
@@ -105,6 +105,37 @@ To select a model for Agentic Chat:
    > [!note]
    > To restrict Agentic Chat to specific models, you must select a GitLab-managed
    > model as the default model.
+
+### Select a model for GitLab Duo Developer
+
+- Offering: GitLab Self-Managed
+- Status: Experiment
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/24613) as an [experiment](../../policy/development_stages_support.md#experiment) in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `duo_developer_model_routing`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+With [auto model routing](../../user/duo_agent_platform/model_selection.md#auto-model-routing-for-gitlab-duo-developer),
+GitLab selects a model for each GitLab Duo Developer session based on the complexity of the task.
+
+Prerequisites:
+
+- Administrator access.
+- [Experiment and beta features](../../user/duo_agent_platform/turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
+
+To turn auto model routing on or off for an instance:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select .
+1. Under , select or clear the
+    checkbox.
+1. Select .
+
+For the models that auto model routing uses and how requests are billed,
+see [used models](../../user/duo_agent_platform/model_selection.md#used-models).
 
 ### Select a model for Code Review Flow
 

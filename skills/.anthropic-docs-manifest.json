@@ -371,6 +371,18 @@
     "size": 12966,
     "updatedAt": "2026-12-21T19:48:55.204Z"
   },
+  "anthropic-docs/build-with-claude/structured-outputs/later-models.md": {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+    "skill": "anthropic-docs",
+    "size": 9238,
+    "updatedAt": "2026-12-21T19:54:31.346Z"
+  },
+  "anthropic-docs/build-with-claude/structured-outputs/output-that-never-matches.md": {
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+    "skill": "anthropic-docs",
+    "size": 15338,
+    "updatedAt": "2026-12-21T19:54:31.597Z"
+  },
   "anthropic-docs/build-with-claude/structured-outputs/troubleshooting.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
     "skill": "anthropic-docs",
@@ -694,6 +706,48 @@
     "skill": "anthropic-docs",
     "size": 9909,
     "updatedAt": "2026-12-21T19:49:09.780Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/async-tools.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+    "skill": "anthropic-docs",
+    "size": 11312,
+    "updatedAt": "2026-12-22T06:32:40.823Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/make-tool-calls-async.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async",
+    "skill": "anthropic-docs",
+    "size": 43196,
+    "updatedAt": "2026-12-18T05:05:10.632Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/async-tool-loop.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop",
+    "skill": "anthropic-docs",
+    "size": 79550,
+    "updatedAt": "2026-12-18T05:05:09.533Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/handle-async-tool-output-safely.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+    "skill": "anthropic-docs",
+    "size": 11629,
+    "updatedAt": "2026-12-16T19:59:41.370Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/manage-async-tool-calls.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls",
+    "skill": "anthropic-docs",
+    "size": 8477,
+    "updatedAt": "2026-12-21T05:15:28.084Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/async-tools-with-other-features.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features",
+    "skill": "anthropic-docs",
+    "size": 15486,
+    "updatedAt": "2026-12-10T00:54:39.543Z"
+  },
+  "anthropic-docs/agents-and-tools/tool-use/async-tool-errors.md": {
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors",
+    "skill": "anthropic-docs",
+    "size": 21478,
+    "updatedAt": "2026-12-21T05:15:26.104Z"
   },
   "anthropic-docs/agents-and-tools/tool-use/tool-reference.md": {
     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference",
@@ -1348,6 +1402,54 @@
     "skill": "anthropic-docs",
     "size": 56125,
     "updatedAt": "2026-12-21T19:49:34.312Z"
+  },
+  "anthropic-docs/managed-agents/async-tools.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools",
+    "skill": "anthropic-docs",
+    "size": 8794,
+    "updatedAt": "2026-12-21T19:54:37.118Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-run.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-run",
+    "skill": "anthropic-docs",
+    "size": 16730,
+    "updatedAt": "2026-12-16T19:59:50.692Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-tutorial.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial",
+    "skill": "anthropic-docs",
+    "size": 38741,
+    "updatedAt": "2026-12-18T05:05:17.641Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-safety.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-safety",
+    "skill": "anthropic-docs",
+    "size": 4866,
+    "updatedAt": "2026-12-10T00:54:46.120Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-manage.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-manage",
+    "skill": "anthropic-docs",
+    "size": 6595,
+    "updatedAt": "2026-12-10T00:54:45.005Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-features.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-features",
+    "skill": "anthropic-docs",
+    "size": 10013,
+    "updatedAt": "2026-12-10T00:54:44.659Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-rules.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-rules",
+    "skill": "anthropic-docs",
+    "size": 15722,
+    "updatedAt": "2026-12-10T00:54:45.392Z"
+  },
+  "anthropic-docs/managed-agents/async-tools-errors.md": {
+    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-errors",
+    "skill": "anthropic-docs",
+    "size": 4978,
+    "updatedAt": "2026-12-10T00:54:44.328Z"
   },
   "anthropic-docs/managed-agents/workload-authorization-grants.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants",
@@ -7787,60 +7889,6 @@
     "size": 37157,
     "updatedAt": "2026-12-21T19:54:21.447Z"
   },
-  "anthropic-docs/agents-and-tools/tool-use/async-tool-errors.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors",
-    "skill": "anthropic-docs",
-    "size": 21478,
-    "updatedAt": "2026-12-21T05:15:26.104Z"
-  },
-  "anthropic-docs/agents-and-tools/tool-use/async-tool-loop.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop",
-    "skill": "anthropic-docs",
-    "size": 79550,
-    "updatedAt": "2026-12-18T05:05:09.533Z"
-  },
-  "anthropic-docs/agents-and-tools/tool-use/async-tools.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
-    "skill": "anthropic-docs",
-    "size": 11312,
-    "updatedAt": "2026-12-22T06:32:40.823Z"
-  },
-  "anthropic-docs/agents-and-tools/tool-use/async-tools-with-other-features.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features",
-    "skill": "anthropic-docs",
-    "size": 15486,
-    "updatedAt": "2026-12-10T00:54:39.543Z"
-  },
-  "anthropic-docs/agents-and-tools/tool-use/handle-async-tool-output-safely.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
-    "skill": "anthropic-docs",
-    "size": 11629,
-    "updatedAt": "2026-12-16T19:59:41.370Z"
-  },
-  "anthropic-docs/agents-and-tools/tool-use/make-tool-calls-async.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async",
-    "skill": "anthropic-docs",
-    "size": 43196,
-    "updatedAt": "2026-12-18T05:05:10.632Z"
-  },
-  "anthropic-docs/agents-and-tools/tool-use/manage-async-tool-calls.md": {
-    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls",
-    "skill": "anthropic-docs",
-    "size": 8477,
-    "updatedAt": "2026-12-21T05:15:28.084Z"
-  },
-  "anthropic-docs/build-with-claude/structured-outputs/later-models.md": {
-    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
-    "skill": "anthropic-docs",
-    "size": 9238,
-    "updatedAt": "2026-12-21T19:54:31.346Z"
-  },
-  "anthropic-docs/build-with-claude/structured-outputs/output-that-never-matches.md": {
-    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
-    "skill": "anthropic-docs",
-    "size": 15338,
-    "updatedAt": "2026-12-21T19:54:31.597Z"
-  },
   "anthropic-docs/manage-claude/inference-hooks-file-checks.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks",
     "skill": "anthropic-docs",
@@ -7900,54 +7948,6 @@
     "skill": "anthropic-docs",
     "size": 16490,
     "updatedAt": "2026-12-16T19:59:46.363Z"
-  },
-  "anthropic-docs/managed-agents/async-tools.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools",
-    "skill": "anthropic-docs",
-    "size": 8794,
-    "updatedAt": "2026-12-21T19:54:37.118Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-errors.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-errors",
-    "skill": "anthropic-docs",
-    "size": 4978,
-    "updatedAt": "2026-12-10T00:54:44.328Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-features.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-features",
-    "skill": "anthropic-docs",
-    "size": 10013,
-    "updatedAt": "2026-12-10T00:54:44.659Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-manage.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-manage",
-    "skill": "anthropic-docs",
-    "size": 6595,
-    "updatedAt": "2026-12-10T00:54:45.005Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-rules.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-rules",
-    "skill": "anthropic-docs",
-    "size": 15722,
-    "updatedAt": "2026-12-10T00:54:45.392Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-run.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-run",
-    "skill": "anthropic-docs",
-    "size": 16730,
-    "updatedAt": "2026-12-16T19:59:50.692Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-safety.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-safety",
-    "skill": "anthropic-docs",
-    "size": 4866,
-    "updatedAt": "2026-12-10T00:54:46.120Z"
-  },
-  "anthropic-docs/managed-agents/async-tools-tutorial.md": {
-    "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial",
-    "skill": "anthropic-docs",
-    "size": 38741,
-    "updatedAt": "2026-12-18T05:05:17.641Z"
   },
   "anthropic-docs/managed-agents/self-hosted/accept-workload-authorization-grants.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/accept-workload-authorization-grants",

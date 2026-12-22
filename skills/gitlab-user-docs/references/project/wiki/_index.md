@@ -372,7 +372,7 @@ You can export a wiki page as a PDF file:
 
 A PDF of the wiki page is created.
 
-## Creating diagrams in the wiki using Draw.io
+## Create diagrams in the wiki with Draw.io
 
 With the diagrams.net integration, you can create and embed SVG diagrams on wiki pages. The diagram editor is available in both the plain text editor and the rich text editor.
 

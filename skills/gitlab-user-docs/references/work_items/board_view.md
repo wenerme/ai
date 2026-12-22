@@ -11,6 +11,8 @@ View work items as a board grouped by status, and move them between columns.
 - [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279907) in GitLab 19.7.
 - [Removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277744) the `planning_view_boards` feature flag in GitLab 19.8.
 - [Removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284103) the `planning_view_boards_group` feature flag in GitLab 19.8.
+- Total weight in the column header [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278410) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `work_item_board_total_weight`. Disabled by default.
+- Total weight in the column header [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/285294) in GitLab 19.8. Feature flag `work_item_board_total_weight` removed.
 
 The board view shows the [work items list](_index.md#view-all-work-items) as a board.
 It uses the same filters and saved views as the list.
@@ -81,6 +83,20 @@ The board shows up to 25 columns.
 If your group or project has more than 25 statuses, the board shows the first 25.
 To choose which columns to show, select  () > .
 To change the column order in this drawer, set  to .
+
+## Total weight of a column
+
+The column header shows the number of work items in the column and their total weight
+().
+
+The total is the sum of the weight assigned to each work item.
+It does not include the
+[roll up weight](weight.md#view-the-work-item-roll-up-weight) of child items.
+The total follows the filters you apply to the board.
+
+If a column has more than 1,000 work items, the header shows **1,000+** as the count.
+A dash replaces the total weight.
+To see the total weight, filter the board to reduce the number of work items in the column.
 
 ## Choose the fields shown on work items
 

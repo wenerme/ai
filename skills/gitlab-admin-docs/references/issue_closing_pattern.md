@@ -61,7 +61,6 @@ To change the default issue closing pattern to suit your needs:
    value:
 
    ```yaml
-   version: "3.6"
    services:
      gitlab:
        environment:
