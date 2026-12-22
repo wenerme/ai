@@ -12,6 +12,7 @@ REST API to register and unregister mobile devices for push notifications.
 - Notifications for subscriptions without a `content_key` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274499) to carry identifiers only in GitLab 19.7. Clear-text content for these subscriptions is behind a [flag](../administration/feature_flags/_index.md) named `mobile_push_clear_text_without_content_key`. Disabled by default.
 - Feature flag `mobile_push_notifications` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607603) in GitLab 19.6.
 - Feature flag `mobile_push_clear_text_without_content_key` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282974) in GitLab 19.8. Subscriptions without a `content_key` always get identifiers only.
+- Widget reload notifications [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284391) in GitLab 19.8 [with a flag](../administration/feature_flags/_index.md) named `mobile_push_widget_reload`. Disabled by default.
 - Notification preview [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283232) in GitLab 19.8 [with a flag](../administration/feature_flags/_index.md) named `mobile_push_preview`. Disabled by default.
 
 Register mobile devices to receive push notifications for the authenticated
@@ -35,6 +36,13 @@ notification a few seconds later: no alert text and no sound, only the new
 count. One badge-only notification is sent per user and change window, however
 many to-do items the change affected.
 
+A subscription of `kind` `widgets` holds the push token of the app's widgets
+instead of the device token. It never receives an alert or a badge. When the
+`mobile_push_widget_reload` feature flag is also enabled, a change to the
+user's to-do items sends that token a notification with no content, which
+makes the widgets reload what they show. At most one is sent per user each
+minute. Working hours do not apply to it.
+
 ## Register a device
 
 Registers a device token for the authenticated user. This endpoint is an
@@ -46,7 +54,7 @@ belongs to another user reassigns it to the authenticated user and discards
 that user's `content_key` and `payload_mode`. Until the device sends its own
 `content_key`, its notifications carry identifiers only.
 
-Each user can register up to 20 devices. Subscriptions not seen for 90 days
+Each user can register up to 20 devices of each `kind`. Subscriptions not seen for 90 days
 are removed automatically.
 
 ```plaintext
@@ -60,6 +68,7 @@ Supported attributes:
 | `device_token`     | string | Yes      | The hexadecimal APNs device token. |
 | `platform`         | string | No       | The device platform. Either `ios` or `macos`. New registrations default to `ios`. |
 | `apns_environment` | string | No       | The APNs environment the token was issued for: `production` or `sandbox`. Default: `production`. |
+| `kind`             | string | No       | What the token is for: `alert` for the device token that receives notifications, `widgets` for the push token of the app's widgets. New registrations default to `alert`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284391) in GitLab 19.8. |
 | `bundle_id`        | string | No       | The application bundle identifier. |
 | `device_name`      | string | No       | A human-readable device name. |
 | `app_version`      | string | No       | The installed application version. |

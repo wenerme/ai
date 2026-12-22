@@ -132,6 +132,8 @@ For these sessions:
 ### Automated DAP flows
 
 - [Added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245926) for the Developer Flow in GitLab 19.3 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_workflow_background_tool_governance`. Disabled by default.
+- Enabled on GitLab.com in GitLab 19.7.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274793) in GitLab 19.8.
 
 > [!flag]
 > The availability of this access type is controlled by a feature flag.
@@ -157,7 +159,7 @@ To allow the tool in the Developer Flow, set
 to .
 
 The Developer Flow does not start when `run_command` is blocked, or when `create_file_with_contents`,
-`edit_file`, `mkdir`, and `run_tests` are all blocked.
+`edit_file`, `mkdir`, and `run_tests` are all blocked. The error lists the blocked tools.
 
 ### External surfaces for GitLab Duo
 
@@ -691,14 +693,14 @@ ancestor.
   unless  is set to  or .
 - A rule applies to a whole tool and cannot match the command a call runs.
   `run_command` is the only tool in the default Developer Flow toolset that runs shell commands, including `git` and `glab`.
-  If `run_command` is set to , the flow starts but cannot create a branch or merge request.
-  The setting that applies is , or  when the
-  `duo_workflow_background_tool_governance` feature flag is turned on.
-  With the flag turned on, an  setting of  or  also blocks `run_command`
+  If `run_command` is blocked, the Developer Flow does not start.
+  An  setting of  or  also blocks `run_command`
   when  is not set.
-  If `duo_workflow_background_fail_closed` is also turned on, `run_command` with no rule is blocked too.
+  If `duo_workflow_background_fail_closed` is turned on, `run_command` with no rule is blocked too.
   To let the Developer Flow run shell commands, set  to  for `run_command`.
-  With `duo_workflow_background_tool_governance` turned off, do not set  to  or  for `run_command`.
+  If the `duo_workflow_background_tool_governance` feature flag is turned off, the Developer Flow uses
+   rules instead. A blocked `run_command` then does not stop the flow from starting,
+  but the flow cannot create a branch or merge request.
 - The `search` tool served by the GitLab MCP server aggregates what the GitLab Duo Agent Platform
   exposes as separate, narrower search tools, and replaces those tools in the toolset.
   Rules configured on the narrower tools have no effect while `search` is available, including

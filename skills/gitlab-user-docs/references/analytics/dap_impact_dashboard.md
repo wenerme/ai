@@ -210,9 +210,11 @@ Prerequisites:
 1. Select **DAP Impact**.
 1. Select the tabs to view the different metrics.
 1. Optional. By default the dashboard displays metrics for the top-level group in the last 30 days.
+   If you have access to the organization scope, the dashboard displays metrics for the organization instead.
    You can filter the results:
 
    - To view metrics for specific groups or projects, in the respective tab, from the **Scope** dropdown list, select the groups or projects you want to view.
+   - To view metrics for the whole organization, in the respective tab, from the **Scope** dropdown list, select the organization name at the top of the list.
    - To view metrics for a different time period, in the respective tab, from the **Date range** dropdown list, select the period you want to view.
    - To reset the selected scope and period, select **Reset**.
 
@@ -222,3 +224,26 @@ Prerequisites:
    The agent must be [turned on](../duo_agent_platform/agents/foundational_agents/_index.md#turn-foundational-agents-on-or-off)
    for your [default GitLab Duo namespace](../profile/preferences.md#set-a-default-gitlab-duo-namespace).
    If the agent is turned off, Chat can't analyze the dashboard and displays a warning.
+
+### Organization scope
+
+- Offering: GitLab Self-Managed, GitLab Dedicated
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/628028) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `explore_dashboards_organization_scope`. Disabled by default.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283917) in GitLab 19.8.
+
+> [!flag]
+> The availability of the organization scope is controlled by a feature flag.
+> For more information, see the history.
+
+Use the organization scope to view metrics for every group and project in your organization at once.
+On GitLab Self-Managed and GitLab Dedicated, the [default organization](../organization/_index.md#the-default-organization-on-gitlab-self-managed-and-gitlab-dedicated)
+is the only organization.
+The organization scope covers every group and project on the instance.
+
+Administrators and organization administrators have access to the organization scope.
+For these users:
+
+- The  dropdown list shows the organization name at the top, with groups and projects nested under it.
+- The dashboard displays metrics for the organization by default.
+- If you select the organization, the dashboard clears any groups and projects you selected.

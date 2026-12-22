@@ -478,7 +478,7 @@ Content type: `application/json`
 
           `minLength: 0`, `maxLength: 1048576`
 
-        - `boolean`
+        - `HasMore = boolean`
 
       - `description: optional string`
 
@@ -624,7 +624,7 @@ Content type: `application/json`
 
           `minLength: 0`
 
-        - `boolean`
+        - `HasMore = boolean`
 
       - `confidence: number`
 
@@ -646,7 +646,7 @@ Content type: `application/json`
 
             `minLength: 0`
 
-          - `boolean`
+          - `HasMore = boolean`
 
       - `type: "choice" (default: "choice")`
 

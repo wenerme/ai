@@ -152,9 +152,24 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
 
 Go to the [AWS Console > Bedrock > Model Access](https://console.aws.amazon.com/bedrock/home?region=us-west-2#/modelaccess) and request access to Anthropic models. Note that Anthropic model availability varies by region. See the [AWS documentation on model availability by region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for the latest information.
 
+### Data retention
+
+[Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
+
+Unless Anthropic or AWS has confirmed that your account can use Claude Opus 5.6 with zero data retention, it runs only in a [data retention mode](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) that retains prompts and responses, such as `aws_review`:
+
+* If your account already has data retention turned on, for example to use Claude Fable, prompts and responses for Claude Opus 5.6 are retained too. That setting applies across your AWS account in each region where you set it. A project can also have its own setting.
+* If it’s turned off and your account isn’t confirmed for zero data retention, Amazon Bedrock rejects requests to this model. To turn on 30-day retention, open the model’s card from AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) and follow its instructions.
+
+If you’re eligible for [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock), your own use of this model can qualify for zero data retention. That doesn’t require an Amazon S3 bucket. Before you rely on it, confirm with AWS that zero data retention is on for your account. If you already have a bucket connected, ask AWS whether it receives this model’s data. The [Cyber Verification Program has its own requirements](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#amazon-bedrock).
+
+If you need zero data retention, stay on Claude Opus 5.5 until your AWS or Anthropic account team confirms your account.
+
+In AWS GovCloud (US), Claude Opus 5.6 is available only with zero data retention, to customers who are eligible for [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview). You don’t set up Enterprise Frontier Safeguards to get this access. Ask your AWS account team whether your account can use the model there.
+
 ### API model IDs
 
-To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, global.anthropic.claude-opus-5-5 calls Claude Opus 5.5. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
+To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, global.anthropic.claude-opus-5-6 calls Claude Opus 5.6. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
 
 In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
 
@@ -167,6 +182,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
+| Claude Opus 5.6 | `anthropic.claude-opus-5-6` | Yes | Yes | No | No | No |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Yes | Yes | Yes | Yes | Yes |
@@ -174,6 +190,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
+| Claude Sonnet 5.6 | `anthropic.claude-sonnet-5-6` | Yes | Yes | No | No | No |
 | Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
 | Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
@@ -341,6 +358,8 @@ The following examples print the base model IDs of all the Claude models availab
 
 ### Making requests
 
+Before you call a [Covered Model](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), such as Claude Opus 5.6, make sure that you meet its [data retention requirement](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention).
+
 The following examples show how to generate text from Claude on Bedrock:
 
 <Tabs>
@@ -351,7 +370,7 @@ The following examples show how to generate text from Claude on Bedrock:
     # Set the variables from your AWS CLI configuration
     eval "$(aws configure export-credentials --format env)"
 
-    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-5/invoke \
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
       --aws-sigv4 "aws:amz:us-west-2:bedrock" \
       -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
       -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
@@ -378,7 +397,7 @@ The following examples show how to generate text from Claude on Bedrock:
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model global.anthropic.claude-opus-5-5 \
+      --model global.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```
@@ -614,7 +633,7 @@ The following examples show how to generate text from Claude on Bedrock:
     )
 
     response = bedrock.invoke_model(
-        body=body, modelId="global.anthropic.claude-opus-5-5"
+        body=body, modelId="global.anthropic.claude-opus-5-6"
     )
 
     response_body = json.loads(response.get("body").read())
@@ -636,7 +655,7 @@ This request sends the `compact-2026-09-04` beta to summarize a conversation wit
 <CodeGroup>
   <CodeGroupItem>
     ```bash cURL
-    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-5/invoke \
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
       --aws-sigv4 "aws:amz:us-west-2:bedrock" \
       -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
       -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
@@ -662,7 +681,7 @@ This request sends the `compact-2026-09-04` beta to summarize a conversation wit
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant beta:messages create \
       --beta compact-2026-09-04 <<'YAML'
     anthropic_version: bedrock-2023-05-31
-    model: global.anthropic.claude-opus-5-5
+    model: global.anthropic.claude-opus-5-6
     max_tokens: 16000
     messages:
       - role: user
@@ -915,7 +934,7 @@ This request sends the `compact-2026-09-04` beta to summarize a conversation wit
   }
 
   response = bedrock.invoke_model(
-      modelId="global.anthropic.claude-opus-5-5", body=json.dumps(body)
+      modelId="global.anthropic.claude-opus-5-6", body=json.dumps(body)
   )
   message = json.loads(response["body"].read())
   print(f"Stop reason: {message['stop_reason']}")
@@ -944,7 +963,7 @@ You can also pass the token to an SDK client. These examples send a request with
     AWS_BEARER_TOKEN_BEDROCK="your-bearer-token" \
       ANTHROPIC_BEDROCK_REGION=us-west-2 \
       ant messages create \
-        --model us.anthropic.claude-opus-5-5 \
+        --model us.anthropic.claude-opus-5-6 \
         --max-tokens 1024 \
         --message '{role: user, content: "Hello!"}'
     ```
@@ -1252,7 +1271,7 @@ To use global endpoints, add the `global.` prefix to the base model ID:
     To set the credential variables, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
-    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-5/invoke \
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
       --aws-sigv4 "aws:amz:us-west-2:bedrock" \
       -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
       -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
@@ -1270,7 +1289,7 @@ To use global endpoints, add the `global.` prefix to the base model ID:
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model global.anthropic.claude-opus-5-5 \
+      --model global.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```
@@ -1449,7 +1468,7 @@ To use regional endpoints, replace the `global.` prefix with a [regional prefix 
     To set the credential variables, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
-    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/us.anthropic.claude-opus-5-5/invoke \
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/us.anthropic.claude-opus-5-6/invoke \
       --aws-sigv4 "aws:amz:us-west-2:bedrock" \
       -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
       -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
@@ -1467,7 +1486,7 @@ To use regional endpoints, replace the `global.` prefix with a [regional prefix 
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model us.anthropic.claude-opus-5-5 \
+      --model us.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```

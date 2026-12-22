@@ -49,6 +49,10 @@ this.ctx.container.start({
 });
 ```
 
+Outbound HTTPS interception and CA certificates
+
+`cloudflare/debian-trixie` does not include the `ca-certificates` package, and Node.js does not trust the outbound HTTPS interception CA by default. Set `NODE_EXTRA_CA_CERTS` when you launch Node.js to trust the interception CA without changing the OS trust store. Refer to [Trust the CA in the managed Node.js image](https://developers.cloudflare.com/containers/configuration/outbound-traffic/#trust-the-ca-in-the-managed-nodejs-image) for an example.
+
 ### Configure named images
 
 Configure one or more named images in the `images` map. Each entry must use exactly one image source. Set `dockerfile` to build an image from a local Dockerfile. Set `reference` (in `cloudflare.config.ts`) or `image` (in Wrangler) to use a digest-pinned image from the Cloudflare managed registry.
@@ -85,7 +89,7 @@ export default defineConfig({
   	name: "agent-computer",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		AgentComputer: exports.durableObject({
   			storage: "sqlite",
@@ -388,7 +392,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -465,7 +469,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -690,7 +694,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -816,7 +820,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -945,7 +949,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -1012,7 +1016,7 @@ export default defineConfig({
   	name: "agent-computer",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-22",
   	exports: {
   		AgentComputer: exports.durableObject({
   			storage: "sqlite",
@@ -1070,5 +1074,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/image-management/#page","headline":"Image Management","description":"Configure and update Container images with the durable_object and default scheduling policies.","url":"https://developers.cloudflare.com/containers/guides/image-management/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/image-management/og.png?v=3fd9a8c2d3fb3253","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/image-management/#page","headline":"Image Management","description":"Configure and update Container images with the durable_object and default scheduling policies.","url":"https://developers.cloudflare.com/containers/guides/image-management/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/image-management/og.png?v=3fd9a8c2d3fb3253","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -9,6 +9,7 @@ Use this API to interact with personal access tokens and impersonation tokens. F
 
 - `last_used_ips` in the response [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250307) in GitLab 19.4.
 - `granular_scopes` parameter and response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/630541) in GitLab 19.6.
+- Deprecated permissions in `granular_scopes` [rejected](https://gitlab.com/gitlab-org/gitlab/-/issues/640448) in GitLab 19.8.
 
 Creates a personal access token for a specified user. To create a
 [fine-grained personal access token](../auth/tokens/fine_grained_access_tokens.md),
@@ -35,7 +36,7 @@ Supported attributes:
 | `scopes`     | array   | Conditional | Array of approved scopes. For a list of possible values, see [access token scopes](../security/tokens/access_token_scopes.md). Required if `granular_scopes` is not provided. Cannot be used with `granular_scopes`. |
 | `granular_scopes` | array | Conditional | Fine-grained scopes of the token, one object for each scope. Required if `scopes` is not provided. Cannot be used with `scopes`. |
 | `granular_scopes[].access` | string | yes | Resources the scope grants access to. One of `personal_projects`, `all_memberships`, `selected_memberships`, `user`, or `instance`. |
-| `granular_scopes[].permissions` | array | yes | Permissions the scope grants. For more information, see [available fine-grained permissions](../auth/tokens/fine_grained_access_tokens.md#available-fine-grained-permissions). |
+| `granular_scopes[].permissions` | array | yes | Permissions the scope grants. For more information, see [available fine-grained permissions](../auth/tokens/fine_grained_access_tokens.md#available-fine-grained-permissions). A deprecated permission returns a `400 Bad request` error that names the permissions that replace it, or says that it can no longer be assigned. |
 | `granular_scopes[].group_ids` | integer array | no | IDs of the groups the scope applies to, when `access` is `selected_memberships`. |
 | `granular_scopes[].project_ids` | integer array | no | IDs of the projects the scope applies to, when `access` is `selected_memberships`. |
 
@@ -92,6 +93,7 @@ Example response:
 - `granular_scopes` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243428) in GitLab 19.2.
 - `last_used_ips` in the response [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250307) in GitLab 19.4.
 - `granular_scopes` in the response [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/632314) in GitLab 19.5.
+- Deprecated permissions in `granular_scopes` [rejected](https://gitlab.com/gitlab-org/gitlab/-/issues/640448) in GitLab 19.8.
 
 Creates a personal access token for your account. To create a
 [fine-grained personal access token](../auth/tokens/fine_grained_access_tokens.md),
@@ -119,7 +121,7 @@ Supported attributes:
 | `expires_at` | date  | no       | Expiration date of the access token in ISO format (`YYYY-MM-DD`). If undefined and the token requires an expiration date, defaults to the [maximum allowable lifetime limit](../user/profile/personal_access_tokens.md#access-token-expiration). If not required, the token has no expiration date. |
 | `granular_scopes` | array | Conditional | Fine-grained scopes of the token, one object for each scope. Required if `scopes` is not provided. Cannot be used with `scopes`. |
 | `granular_scopes[].access` | string | yes | Resources the scope grants access to. One of `personal_projects`, `all_memberships`, `selected_memberships`, `user`, or `instance`. |
-| `granular_scopes[].permissions` | array | yes | Permissions the scope grants. For more information, see [available fine-grained permissions](../auth/tokens/fine_grained_access_tokens.md#available-fine-grained-permissions). |
+| `granular_scopes[].permissions` | array | yes | Permissions the scope grants. For more information, see [available fine-grained permissions](../auth/tokens/fine_grained_access_tokens.md#available-fine-grained-permissions). A deprecated permission returns a `400 Bad request` error that names the permissions that replace it, or says that it can no longer be assigned. |
 | `granular_scopes[].group_ids` | integer array | no | IDs of the groups the scope applies to, when `access` is `selected_memberships`. |
 | `granular_scopes[].project_ids` | integer array | no | IDs of the projects the scope applies to, when `access` is `selected_memberships`. |
 
@@ -308,6 +310,7 @@ Example response:
 - `last_used_ips` in the response [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/242819) in GitLab 19.2 [with a feature flag](../administration/feature_flags/_index.md) named `expose_last_used_ips_for_access_tokens`. Disabled by default.
 - `last_used_ips` in the response [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/603636) in GitLab 19.4. Feature flag `expose_last_used_ips_for_access_tokens` removed.
 - `granular_scopes` in the response [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/632315) in GitLab 19.5.
+- Deprecated permissions in `granular_scopes` [rejected](https://gitlab.com/gitlab-org/gitlab/-/issues/640448) in GitLab 19.8.
 
 Creates an impersonation token for a specified user. These tokens are used to act on behalf of a user and can perform API calls as well as Git read and write actions. These tokens are not visible to the associated user on their profile settings page.
 To create a fine-grained impersonation token, use `granular_scopes` instead of `scopes`.
@@ -333,7 +336,7 @@ Supported attributes:
 | `scopes`     | array   | Conditional | Array of approved scopes. For a list of possible values, see [access token scopes](../security/tokens/access_token_scopes.md). Required if `granular_scopes` is not provided. Cannot be used with `granular_scopes`. |
 | `granular_scopes` | array | Conditional | Fine-grained scopes of the token, one object for each scope. Required if `scopes` is not provided. Cannot be used with `scopes`. |
 | `granular_scopes[].access` | string | yes | Resources the scope grants access to. One of `personal_projects`, `all_memberships`, `selected_memberships`, `user`, or `instance`. |
-| `granular_scopes[].permissions` | array | yes | Permissions the scope grants. For more information, see [available fine-grained permissions](../auth/tokens/fine_grained_access_tokens.md#available-fine-grained-permissions). |
+| `granular_scopes[].permissions` | array | yes | Permissions the scope grants. For more information, see [available fine-grained permissions](../auth/tokens/fine_grained_access_tokens.md#available-fine-grained-permissions). A deprecated permission returns a `400 Bad request` error that names the permissions that replace it, or says that it can no longer be assigned. |
 | `granular_scopes[].group_ids` | integer array | no | IDs of the groups the scope applies to, when `access` is `selected_memberships`. |
 | `granular_scopes[].project_ids` | integer array | no | IDs of the projects the scope applies to, when `access` is `selected_memberships`. |
 

@@ -166,16 +166,13 @@ Overage covers occasional spikes above your limit.
 On each day your group exceeds its plan or Advanced Capacity Pack limit, you pay a fixed daily price.
 Your group cannot exceed the overage band you select when you buy or renew. For the bands, see
 [GitLab pricing](https://about.gitlab.com/pricing/).
-Overage is on by default when you buy or renew a subscription. An Owner of the top-level group can
-turn off overage at any time, which keeps the group at its plan or Advanced Capacity Pack limit.
 
 The Enterprise Capacity Pack covers sustained needs above the Advanced Capacity Pack.
 For more information, contact your account team or [GitLab sales](https://about.gitlab.com/sales/).
 
-If your usage is already above a new plan limit, requests above that limit are not rate-limited
-through your current subscription term. The new Premium and Ultimate limits are planned to take
-effect in January 2027, and GitLab does not enforce them until Advanced Capacity is available to buy.
-For more information, see [GitLab pricing](https://about.gitlab.com/pricing/).
+GitLab does not enforce the Premium and Ultimate [rate limits by plan](#rate-limits-by-plan)
+until further notice. Advanced Capacity is available for purchase. For more information, see
+[GitLab pricing](https://about.gitlab.com/pricing/).
 
 ## Current rate limits
 

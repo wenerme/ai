@@ -143,7 +143,7 @@ Each operation returns `200` with the [call state](#get-call-state) on success:
 | [Change what the caller hears](#change-what-the-caller-hears) | `POST /calls/{callId}/mix` |
 | [End a call](#end-a-call) | `POST /calls/{callId}/terminate` |
 
-If an accept, reject, or terminate request times out or returns `503`, check `GET /calls/{callId}` before retrying. The first decision wins. A conflicting decision returns `409`.
+If an accept, reject, or terminate request times out or returns `503`, check `GET /calls/{callId}` before retrying. Once you accept or reject a call, the opposite decision returns `409`.
 
 ### Get call state
 
@@ -205,7 +205,9 @@ For example, `{"statusCode":486,"reason":"Busy Here"}` sends SIP `486` to the pr
 
 ### End a call
 
-To hang up an accepted or connected call, send only `reason`, for example `{"reason":"agent_hangup"}`. Use a nonempty, single-line string up to 256 UTF-8 bytes. Repeating the request returns the final state without changing the original reason. For a pending call, [reject it](#reject-a-call) instead.
+To end an accepted or connected call, send only `reason`, for example `{"reason":"agent_hangup"}`. Use a nonempty, single-line string up to 256 UTF-8 bytes. Repeating the request returns the final state without changing the original reason. For a pending call, [reject it](#reject-a-call) instead.
+
+`SIP_CALL_STATUS_TERMINATED` describes the SFU side of the call. It does not confirm that your provider received the SIP `BYE`. If the phone stays connected, refer to [Known issues in beta](https://developers.cloudflare.com/realtime/sfu/features/sip/#known-issues-in-beta).
 
 ## Change what the caller hears
 
@@ -226,12 +228,14 @@ Both `mixConfig.inputs` and `initialMixConfig.inputs` accept up to 32 distinct `
 
 Choose published audio tracks in the same app without variants. Supported codecs are Opus, PCMA, and PCMU. Exclude the caller's own `callsIngress` track.
 
-Send one update at a time per call. Give each change a new, nonblank `requestId` of 1 to 256 UTF-8 bytes. Handle the result as follows:
+Send one update at a time per call. Give each change a new, nonblank `requestId` of 1 to 256 UTF-8 bytes.
+
+In the [call state](#get-call-state), `desiredMixConfig` and `desiredMixRevision` describe the last mix you requested. Only a `200` response to the mix update confirms that the change took effect:
 
 | Result | Next action |
 | --- | --- |
-| `200` | Cloudflare installed the mix. If the phone is silent, check that the publishers are sending audio. |
-| Timeout or `503` | Retry with the same `requestId` and the same set of inputs. `GET` reports the desired revision even if installation failed or remains unconfirmed. |
+| `200` | If the phone is silent, check that the publishers are sending audio. |
+| Timeout or `503` | Retry with the same `requestId` and the same set of inputs. |
 | `400` | Check the input constraints. Reusing the current `requestId` with different tracks is invalid. |
 | `409` | Check the call state. Do not replay a change that a newer update replaced. |
 | `422` | The previous mix keeps playing. Check the tracks and send a corrected mix with a new `requestId`. |
@@ -255,7 +259,7 @@ Use the HTTP status and `errorCode` to decide whether to retry:
 | `401` | `unauthorized` | Check the bearer token. Use the App Secret, not the SIP password or webhook signing secret. |
 | `404` | `not_found` | Check the app, configuration, or call ID. |
 | `405` | `invalid_params` | Use the HTTP method listed for the path. |
-| `409` | `invalid_state` | Read the call state. The caller may have hung up, or another decision or mix change may have won. |
+| `409` | `invalid_state` | Check whether the call ended or your request conflicts with a previous decision or a newer mix. |
 | `409` | `conflict` | The app changed during a configuration request. Check the app before retrying. |
 | `413` | `invalid_params` | Reduce the JSON body to 256 KiB or less. |
 | `422` | `mix_attachment_failed` | Check that every requested track is available and supported. |
@@ -274,5 +278,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/features/sip/api/#page","headline":"SIP API reference","description":"Manage Realtime SFU SIP dial-in addresses, accept or reject incoming calls, change the caller's audio mix, and handle API errors.","url":"https://developers.cloudflare.com/realtime/sfu/features/sip/api/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/features/sip/api/og.png?v=58c9d8e74eb97653","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/features/sip/api/#page","headline":"SIP API reference","description":"Manage Realtime SFU SIP dial-in addresses, accept or reject incoming calls, change the caller's audio mix, and handle API errors.","url":"https://developers.cloudflare.com/realtime/sfu/features/sip/api/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/features/sip/api/og.png?v=58c9d8e74eb97653","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -91,7 +91,19 @@ When making a subrequest with the `fetch()` API, you can specify which forms of 
 
 Workers supports both the gzip and brotli compression algorithms. Usually it is not necessary to specify `Accept-Encoding` or `Content-Encoding` headers in the Workers Runtime production environment – brotli or gzip compression is automatically requested when fetching from an origin and applied to the response when returning data to the client, depending on the capabilities of the client and origin server.
 
-To support requesting brotli from the origin, you must enable the [`brotli_content_encoding`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#brotli-content-encoding-support) compatibility flag in your Worker. Soon, this compatibility flag will be enabled by default for all Workers past an upcoming compatibility date.
+Brotli (`br`) content encoding support in `fetch()` is enabled by default for compatibility dates on or after `2024-04-29`. For earlier compatibility dates, add the [`brotli_content_encoding`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#brotli-content-encoding-support) compatibility flag to opt in. To opt out on compatibility dates on or after `2024-04-29`, add the `no_brotli_content_encoding` compatibility flag.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), add the flag to `worker.compatibilityFlags` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) and run `cf deploy`. For example, to opt in on an earlier date, use `compatibilityFlags: ["brotli_content_encoding"]`.
+
+Wrangler
+
+With Wrangler, add the flag to `compatibility_flags` in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) and run `wrangler deploy`. For example, to opt in on an earlier date, use `"compatibility_flags": ["brotli_content_encoding"]` in `wrangler.jsonc`.
+
+This compatibility flag controls only whether the Workers runtime supports Brotli content encoding on `fetch()`. Compression negotiation with origins and clients (`Accept-Encoding` and `Content-Encoding`) and [Compression Rules](https://developers.cloudflare.com/rules/compression-rules/) are configured separately.
 
 ### Passthrough behavior
 
@@ -138,17 +150,15 @@ This flag applies to all global `fetch()` calls in the Worker, not just requests
 
 ## Outbound `fetch()` IP protections
 
-When a deployed Worker calls global `fetch()`, Cloudflare's edge enforces outbound IP protections regardless of whether [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) is enabled:
+When a deployed Worker calls global `fetch()`, Cloudflare automatically protects against requests to non-public or internal IP targets. These protections always apply, regardless of whether [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) is turned on:
 
-- **Private, loopback, or link-local IP literals**: Direct IP literals to private, loopback, or link-local addresses (for example, `127.0.0.1`, `10.0.0.1`, `169.254.169.254`, or `[::1]`) are blocked with HTTP `403` (error `1003`).
-- **Hostnames resolving to reserved or private IP ranges**: Hostnames that resolve to `0.0.0.0/8`, `10.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.168.0.0/16`, `255.255.255.255/32`, `::1/128`, `fc00::/7`, or `fe80::/10` are blocked with HTTP `530` ([error `1016`](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/#workers)).
-- **Hostnames resolving to internal Cloudflare IPs**: Hostnames that resolve to Cloudflare-owned IP addresses are blocked with HTTP `409` ([error `1024`](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers)).
+- **Direct IP literals**: Fetching an IPv4 or IPv6 address directly (private or public, except Cloudflare's `1.1.1.1` resolver endpoints) returns HTTP `403` (error `1003`). Use a hostname instead. Refer to [Fetch to IP addresses](https://developers.cloudflare.com/workers/platform/known-issues/#fetch-to-ip-addresses).
+- **Reserved or private DNS targets**: Hostnames that resolve to private, loopback, link-local, or broadcast ranges ( `0.0.0.0/8`, `10.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.168.0.0/16`, `255.255.255.255/32`, `::1/128`, `fc00::/7`, or `fe80::/10`) return HTTP `530` ([error `1016`](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/#workers)).
+- **Internal Cloudflare IPs**: Hostnames that resolve to internal Cloudflare infrastructure IP ranges return HTTP `409` ([error `1024`](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers) or error `1001`).
 
-Public IP literals remain allowed.
+The [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) flag controls same-zone routing rather than IP blocking. It sends same-zone global `fetch()` calls through Cloudflare's front door so WAF, Access, and Worker routes apply instead of going straight to the origin server. It has no effect on bindings or local `workerd`.
 
-The [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) flag controls same-zone routing rather than IP blocking: it routes same-zone global `fetch()` requests through Cloudflare's public front door so WAF, Access, and Worker routes apply, instead of bypassing Cloudflare to the origin server. It does not affect requests made through bindings or local `workerd`.
-
-When fetching untrusted URLs, set `redirect: "error"` (which requires the [`fetch_redirect_error`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch) compatibility flag for compatibility dates before `2026-12-22`) or `redirect: "manual"` so your Worker can inspect redirect targets before following them.
+When fetching untrusted URLs, set `redirect: "error"` to reject redirects, or `redirect: "manual"` to inspect the target before following it. For compatibility dates before `2026-12-22`, `redirect: "error"` requires the [`fetch_redirect_error`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch) compatibility flag.
 
 ## Related resources
 
@@ -168,5 +178,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/fetch/#page","headline":"Fetch","description":"An interface for asynchronously fetching resources via HTTP requests inside of a Worker.","url":"https://developers.cloudflare.com/workers/runtime-apis/fetch/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/fetch/og.png?v=1475ba548190f898","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/fetch/#page","headline":"Fetch","description":"An interface for asynchronously fetching resources via HTTP requests inside of a Worker.","url":"https://developers.cloudflare.com/workers/runtime-apis/fetch/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/fetch/og.png?v=1475ba548190f898","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

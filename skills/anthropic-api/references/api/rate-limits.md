@@ -249,9 +249,11 @@ The Message Batches API has its own set of rate limits, which are shared across 
 
 ### Fast mode rate limits
 
-[Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) requests (`speed: "fast"`) have their own rate limits, separate from standard rate limits. These limits apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5. When you exceed a fast mode rate limit, the API returns a 429 error with a `retry-after` header.
+[Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) requests (`speed: "fast"`) have their own rate limits, separate from standard rate limits. These limits apply to every [model with fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability). Fast mode is in research preview for Claude Opus 5. When you exceed a fast mode rate limit, the API returns a 429 error with a `retry-after` header.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
+
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability).
 
 To see your limits, go to the [Rate limits](https://platform.claude.com/spending/rate-limits) page in the Claude Console. To track your usage against them, read the [`anthropic-fast-*` response headers](https://platform.claude.com/docs/en/build-with-claude/fast-mode#rate-limits).
 

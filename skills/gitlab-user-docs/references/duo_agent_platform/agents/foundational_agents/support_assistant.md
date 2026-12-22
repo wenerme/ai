@@ -2,9 +2,10 @@
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated, GitLab Dedicated for Government
-- Status: Beta
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/237380) as a [beta](../../../../policy/development_stages_support.md#beta) in GitLab 19.2.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279807) in GitLab 19.8.
+- [Changed](https://gitlab.com/gitlab-org/customers-gitlab-com/-/work_items/20090) to usage-based billing in GitLab 19.8.
 
 The Support Assistant is a specialized agent that helps you:
 
@@ -23,7 +24,6 @@ For more information on the Support Assistant, see the [agent configuration file
 Prerequisites:
 
 - [Turn on foundational agents](_index.md#turn-foundational-agents-on-or-off).
-- [Turn on beta and experimental features](../../turn_on_off.md#turn-on-beta-and-experimental-features).
 
 To use the Support Assistant:
 

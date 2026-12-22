@@ -21,7 +21,7 @@ To delete an R2 bucket, you must first remove all objects from it. Once the buck
 
 ## Empty a bucket
 
-Emptying a bucket deletes every object inside it. The bucket itself and its configuration (lifecycle rules, CORS, event notifications, custom domains) are preserved.
+Emptying a bucket deletes the objects inside it without deleting the bucket itself.
 
 Objects removed during this process cannot be recovered. If your bucket has [bucket lock rules](https://developers.cloudflare.com/r2/buckets/bucket-locks/), you must remove them before emptying the bucket.
 
@@ -60,33 +60,32 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-[`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace) replaces the bucket's full lifecycle configuration. If the bucket has existing lifecycle rules you want to keep after emptying it, save them first:
+[`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace) replaces the entire ruleset. To keep your existing rules, including the default rule that aborts incomplete multipart uploads, start by saving the current rules to a file:
 
 ```sh
 cf r2 buckets lifecycle get <BUCKET_NAME> > lifecycle.json
 ```
 
-Apply a lifecycle rule that expires all objects after 1 day:
+Add the following rule to the `rules` array in `lifecycle.json` without removing any existing rules. If `expire-all` is already in use, choose a different ID.
 
-```sh
-cf r2 buckets lifecycle replace <BUCKET_NAME> \
-  --rules '[{"id":"expire-all","enabled":true,"conditions":{"prefix":""},"deleteObjectsTransition":{"condition":{"type":"Age","maxAge":86400}}}]'
+```json
+{
+  "id": "expire-all",
+  "enabled": true,
+  "conditions": { "prefix": "" },
+  "deleteObjectsTransition": {
+    "condition": { "type": "Age", "maxAge": 86400 }
+  }
+}
 ```
 
-After the bucket is empty, clear the lifecycle rules (or restore your saved rules with `cf r2 buckets lifecycle replace <BUCKET_NAME> --body "$(cat lifecycle.json)"`):
+Apply the complete ruleset:
 
 ```sh
-cf r2 buckets lifecycle replace <BUCKET_NAME> --rules '[]'
+cf r2 buckets lifecycle replace <BUCKET_NAME> --body "$(cat lifecycle.json)"
 ```
 
-Alternatively, submit a background delete job with [`cf r2 buckets jobs create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-jobs-create) and poll its status with [`cf r2 buckets jobs get`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-jobs-get). Before you submit the job:
-
-- Remove any [event notifications](https://developers.cloudflare.com/r2/buckets/event-notifications/) from the bucket. The API rejects the request with HTTP `409` while event notifications exist.
-- Abort any active [multipart uploads](https://developers.cloudflare.com/r2/objects/upload-objects/#multipart-upload). A job that completes synchronously does not abort them.
-
-```sh
-cf r2 buckets jobs create <BUCKET_NAME> --job-type prefixDelete --prefix ""
-```
+After the bucket is empty, fetch the current rules again. Remove only the temporary rule from the file, then run the `replace` command again with all remaining rules.
 
 Wrangler
 
@@ -103,6 +102,26 @@ npx wrangler r2 bucket lifecycle remove <BUCKET_NAME> --id <RULE_ID>
 ```
 
 For the full list of lifecycle commands, refer to [R2 CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/). You can also configure lifecycle rules using the S3 API or the dashboard. For more information, refer to [Object lifecycles](https://developers.cloudflare.com/r2/buckets/object-lifecycles/).
+
+### Background delete job
+
+You can submit a background delete job with the Cloudflare CLI (`cf`), but not with Wrangler. If the bucket has [event notifications](https://developers.cloudflare.com/r2/buckets/event-notifications/) configured, the job fails with HTTP `409` (error code `10083`). To keep the notification rules, [delete the objects in batches](#other-approaches) instead.
+
+Before starting the job, stop writes to the bucket and abort any in-progress [multipart uploads](https://developers.cloudflare.com/r2/objects/upload-objects/#multipart-upload). A job that completes synchronously does not abort them. Do not resume writes or start new uploads while the job is running.
+
+Submit the job with [`cf r2 buckets jobs create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-jobs-create):
+
+```sh
+cf r2 buckets jobs create <BUCKET_NAME> --job-type prefixDelete --prefix ""
+```
+
+Use the returned job ID to check its status with [`cf r2 buckets jobs get`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-jobs-get):
+
+```sh
+cf r2 buckets jobs get <JOB_ID> --bucket-name <BUCKET_NAME>
+```
+
+Wait for the job to complete successfully before deleting the bucket.
 
 ### Other approaches
 
@@ -196,5 +215,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/delete-buckets/#page","headline":"Delete buckets","description":"Empty all objects from an R2 bucket and permanently delete it.","url":"https://developers.cloudflare.com/r2/buckets/delete-buckets/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/delete-buckets/og.png?v=8521b26ac883fa76","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/delete-buckets/#page","headline":"Delete buckets","description":"Empty all objects from an R2 bucket and permanently delete it.","url":"https://developers.cloudflare.com/r2/buckets/delete-buckets/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/delete-buckets/og.png?v=8521b26ac883fa76","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

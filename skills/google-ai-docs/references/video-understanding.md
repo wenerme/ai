@@ -18,7 +18,7 @@ You can provide videos as input to Gemini in the following ways:
 
 | Input method | Max size | Recommended use case |
 | :--- | :--- | :--- |
-| [File API](/docs/video-understanding#upload-video) | 20GB (paid) / 2GB (free) | Large files (100MB+), long videos (10min+), reusable files. |
+| [File API](/docs/video-understanding#upload-video) | 2GB per file (20GB per project) | Large files (100MB+), long videos (10min+), reusable files. |
 | [Cloud Storage Registration](/docs/file-input-methods#registration) | 2GB (per file, no storage limits) | Large files (100MB+), long videos (10min+), persistent, reusable files. |
 | [Inline Data](/docs/video-understanding#inline-video) | < 100MB | Small files (<100MB), short duration (<1min), one-off inputs. |
 | [YouTube URLs](/docs/video-understanding#youtube) | N/A | Public YouTube videos. |
@@ -825,10 +825,9 @@ routing applies only to requests from supported Google GenAI SDK versions:
 
 Older SDK versions, unlisted languages, unverified third-party SDKs, and direct
 REST callers fall back to `"static"` by default to protect multi-turn clients
-that do not replay `processing_call` and `processing_result` steps. Requests
-with `background` set to `true` also fall back to `"static"` when you omit
-`processing`. Pass `"processing": "auto"` explicitly to use automatic routing
-regardless of client, SDK version, or `background` setting.
+that do not replay `processing_call` and `processing_result` steps. Pass
+`"processing": "auto"` explicitly to use automatic routing regardless of client
+or SDK version.
 
 When a video runs agentically, the model performs multiple inspection passes to
 navigate the timeline. To avoid losing progress if a network connection drops on

@@ -28,7 +28,7 @@ When a Worker running in production has an error that prevents it from returning
 | Error code | Meaning |
 | --- | --- |
 | `1101` | Worker threw a JavaScript exception. |
-| `1102` | Worker exceeded its [CPU time limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time) or [memory limit](https://developers.cloudflare.com/workers/platform/limits/#memory). |
+| `1102` | Worker exceeded its [CPU time limit](https://developers.cloudflare.com/workers/platform/limits/#exceeded-cpu) or [memory limit](https://developers.cloudflare.com/workers/platform/limits/#exceeded-memory). Refer to [Error 1102: Worker exceeded resource limits](#error-1102-worker-exceeded-resource-limits). |
 | `1103` | Worker execution is blocked. Check whether a [Workers spending limit](https://developers.cloudflare.com/workers/platform/spend-management/#what-stops-at-the-limit) was reached. If no spending limit explains the block, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/). |
 | `1105` | Cloudflare could not get a usable response from the Workers runtime. Refer to [Error 1105: Temporarily unavailable](#error-1105-temporarily-unavailable). |
 | `1019` | Worker hit [loop limit](#loop-limit). |
@@ -36,11 +36,21 @@ When a Worker running in production has an error that prevents it from returning
 | `1022` | Cloudflare has failed to route the request to the Worker. |
 | `1024` | Worker cannot make a subrequest to a Cloudflare-owned IP address. |
 | `1027` | Worker exceeded free tier [daily request limit](https://developers.cloudflare.com/workers/platform/limits/#daily-requests). |
-| `1042` | Worker tried to fetch from another Worker on the same zone, which is only [supported](https://developers.cloudflare.com/workers/runtime-apis/fetch/) when the [`global_fetch_strictly_public` compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) is used. Also returned (with HTTP `404`) for a `workers.dev` URL with no Worker serving it, such as a Worker with its [`workers.dev` route](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) disabled. Newly deployed Workers and newly enabled `workers.dev` subdomains or preview URLs can also transiently return HTTP `404` (error `1042`) while routing propagates globally (typically a few seconds, up to 1–2 minutes). |
-| `1050` | HTTP `403` — `This resource is blocked by this account's Default-Deny policy. To grant access, please contact your administrator to define an Access Application policy.` Returned when Zero Trust [Require Access protection](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/require-access-protection/) (Default-Deny) is turned on for the account and the requested `*.workers.dev` or custom hostname has no matching Access Allow or Bypass application policy. |
+| `1042` | Worker tried to fetch another Worker on the same zone without the [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) flag. Also returned with HTTP `404` when no Worker serves a `workers.dev` URL, such as when its [`workers.dev` route](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) is off or while a newly deployed Worker or preview URL finishes propagating (typically a few seconds, up to two minutes). |
+| `1050` | Returned by Cloudflare Access with HTTP `403` (`Default-Deny policy`). Occurs when Zero Trust [Require Access protection](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/require-access-protection/) is turned on for the account and the requested `*.workers.dev` or custom hostname has no matching Access Allow or Bypass policy. |
 | `10162` | Module has an unsupported Content-Type. |
 
 Other `11xx` errors generally indicate a problem with the Workers runtime itself. Refer to the [status page ↗︎](https://www.cloudflarestatus.com) if you are experiencing an error.
+
+### Error 1102: Worker exceeded resource limits
+
+Cloudflare returns error `1102` when a Worker exceeds its [CPU time limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time) (`exceededCpu`) or [memory limit](https://developers.cloudflare.com/workers/platform/limits/#memory) (`exceededMemory`).
+
+If the invocation outcome is `exceededCpu` after upgrading from Workers Free to Workers Paid, check whether you uploaded the serving [Worker version](https://developers.cloudflare.com/workers/versions-and-deployments/#versions) before the upgrade. Cloudflare sets the default CPU time limit at upload time, so an existing version does not automatically receive the [Workers Paid CPU time limit for its invocation type](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).
+
+If you uploaded the version before the upgrade, deploy a new version (for example, run [`npx wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy)) and retest. You do not need to change your code or configuration. If `exceededCpu` persists, refer to [Error: exceeded CPU time limit](https://developers.cloudflare.com/workers/platform/limits/#exceeded-cpu).
+
+If the invocation outcome is `exceededMemory`, redeploying does not change the memory limit. Refer to [Error: exceeded memory limit](https://developers.cloudflare.com/workers/platform/limits/#exceeded-memory).
 
 ### Error 1105: Temporarily unavailable
 
@@ -287,11 +297,18 @@ This means that you are doing work in the top-level scope of your Worker that al
 
 ### Inherit binding errors (10057)
 
-An `inherit` binding copies a binding from an earlier version of your Worker. You can use it to keep secrets and other bindings without sending their values again. If an `inherit` binding cannot be resolved, the upload fails with error 10057. The API returns one error for each binding that fails.
+An `inherit` binding copies a binding from an earlier version of your Worker. You can use it to keep secrets and other bindings without sending their values again. If an `inherit` binding cannot be resolved, the upload fails with error `10057`. The API returns one error for each binding that fails.
 
-The script upload and settings endpoints — [Upload Worker Module](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/) (`PUT /accounts/{account_id}/workers/scripts/{script_name}`), [Upload Version](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/versions/methods/create/) (`POST /accounts/{account_id}/workers/scripts/{script_name}/versions`), and [Script and Version Settings](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/script_and_version_settings/) (`PATCH /accounts/{account_id}/workers/scripts/{script_name}/settings`) — inherit from the most recently uploaded version of your Worker. That version is not always the deployed version. These endpoints accept only the literal `"latest"` for `version_id` and return error `10057` when:
+These endpoints inherit from the most recently uploaded version of your Worker (which is not always the deployed version) and accept only `"latest"` for `version_id`:
 
-- `version_id` is set to anything other than `"latest"` (including a version UUID).
+- [Upload Worker Module](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/) ( `PUT /accounts/{account_id}/workers/scripts/{script_name}`)
+- [Upload Version](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/versions/methods/create/) ( `POST /accounts/{account_id}/workers/scripts/{script_name}/versions`)
+- [Script and Version Settings](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/script_and_version_settings/methods/edit/) ( `PATCH /accounts/{account_id}/workers/scripts/{script_name}/settings`)
+
+All three endpoints return error `10057` when `version_id` is set to anything other than `"latest"` (including a version UUID).
+
+[Upload Worker Module](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/) and [Upload Version](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/versions/methods/create/) also support the `bindings_inherit=strict` query parameter and return error `10057` when:
+
 - No earlier version exists, and the request sets `bindings_inherit=strict`.
 - The earlier version has no binding with the inherited name, and the request sets `bindings_inherit=strict`.
 
@@ -312,6 +329,7 @@ The following runtime messages and outcomes can help you investigate a Worker fa
 | `Network connection lost` | Connection failure. Catch a `fetch` or binding invocation and retry it. |
 | `Memory limit`<br>`would be exceeded`<br> `before EOF` | Trying to read a stream or buffer that would take you over the [memory limit](https://developers.cloudflare.com/workers/platform/limits/#memory). |
 | `daemonDown` | The runtime could not serve the request. Refer to [error 1105](#error-1105-temporarily-unavailable). |
+| `exceededCpu` | Worker exceeded its [CPU time limit](https://developers.cloudflare.com/workers/platform/limits/#exceeded-cpu). Refer to [error 1102](#error-1102-worker-exceeded-resource-limits). |
 
 ## Identify errors: Workers Metrics
 
@@ -330,7 +348,7 @@ The **Errors by outcome** panel shows invocations that did not succeed, broken d
 | Outcome | Meaning |
 | --- | --- |
 | `Uncaught exception` | Your Worker code threw a JavaScript exception during execution. |
-| `Exceeded CPU limit` | Worker exceeded CPU time limit or other resource constraints. |
+| `Exceeded CPU limit` | Worker exceeded its [CPU time limit](https://developers.cloudflare.com/workers/platform/limits/#exceeded-cpu) (`exceededCpu`). Refer to [error 1102](#error-1102-worker-exceeded-resource-limits). |
 | `Exceeded memory limit` | Worker exceeded the memory limit during execution. |
 | `Internal error` | An internal error occurred in the Workers runtime. |
 | `Client disconnected` | The client disconnected or canceled the request before the Worker finished responding. |
@@ -491,5 +509,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/errors/#page","headline":"Errors and exceptions","description":"Review Workers errors and exceptions.","url":"https://developers.cloudflare.com/workers/observability/errors/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/errors/og.png?v=d4d7666e14bbf04d","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/errors/#page","headline":"Errors and exceptions","description":"Review Workers errors and exceptions.","url":"https://developers.cloudflare.com/workers/observability/errors/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/errors/og.png?v=d4d7666e14bbf04d","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

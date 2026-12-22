@@ -1,7 +1,7 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 526 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 561 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> List of all 531 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 566 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
 > [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `moonshotai/kimi-k3.1-pro`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
@@ -68,7 +68,7 @@
 | anthropic/claude-opus-5-fast | chat | 1M | $10.00/1M | $50.00/1M | anthropic | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
 | anthropic/claude-opus-5.5 | chat | 1M | $4.00/1M | $20.00/1M | anthropic, vertexAnthropic, claudeaws, bedrock | explicit-caching, fast, file-input, reasoning, tool-use, vision, structured-output, web-search |
 | anthropic/claude-opus-5.5-fast | chat | 1M | $8.00/1M | $40.00/1M | anthropic | explicit-caching, file-input, reasoning, tool-use, vision, structured-output, web-search |
-| anthropic/claude-opus-5.6 | chat | 1M | $4.00/1M | $20.00/1M | anthropic, bedrock | explicit-caching, file-input, reasoning, structured-output, tool-use, vision, web-search |
+| anthropic/claude-opus-5.6 | chat | 1M | $4.00/1M | $20.00/1M | anthropic, vertexAnthropic, bedrock | explicit-caching, file-input, reasoning, structured-output, tool-use, vision, web-search |
 | anthropic/claude-sonnet-4.5 | chat | 1M | $3.00/1M | $15.00/1M | bedrock | file-input, reasoning, tool-use, vision, explicit-caching, structured-output |
 | anthropic/claude-sonnet-4.6 | chat | 1M | $3.00/1M | $15.00/1M | anthropic, vertexAnthropic, bedrock, claudeaws | file-input, reasoning, tool-use, vision, explicit-caching, structured-output, web-search |
 | anthropic/claude-sonnet-5 | chat | 1M | $2.00/1M | $10.00/1M | anthropic, vertexAnthropic, bedrock, claudeaws | reasoning, tool-use, explicit-caching, file-input, vision, structured-output, web-search |
@@ -312,8 +312,12 @@
 | mistral/mistral-nemo | chat | 131.1K | $0.03/1M | $0.03/1M | deepinfra | tool-use, structured-output, open-weights |
 | mistral/mistral-small | chat | 262.1K | $0.15/1M | $0.60/1M | mistral | tool-use, vision, structured-output, open-weights |
 | mistral/voxtral-mini-transcribe-3 | transcription | 65.5K | $0.21/hr | — | mistral | transcription |
-| mistral/voxtral-mini-tts-3 | speech | 4.1K | $16.00/1M | $0.00/1M | mistral | speech |
+| mistral/voxtral-mini-transcribe-3.1 | transcription | 65.5K | $0.21/hr | — | mistral | transcription |
+| mistral/voxtral-mini-transcribe-realtime-3.1 | transcription | 65.5K | $0.48/hr | — | mistral | websockets |
+| mistral/voxtral-mini-tts-3 | speech | 4.1K | $13.00/1M | $0.00/1M | mistral | speech |
+| mistral/voxtral-mini-tts-3.1 | speech | 4.1K | $13.00/1M | $0.00/1M | mistral | speech |
 | mistral/voxtral-small-transcribe-3 | transcription | 65.5K | $0.24/hr | — | mistral | transcription |
+| mistral/voxtral-small-transcribe-3.1 | transcription | 65.5K | $0.24/hr | — | mistral | transcription |
 | mixedbread/toast-1 | chat | 131K | $0.30/1M | $0.72/1M | mixedbread | implicit-caching, tool-use, structured-output |
 | modaic/mo | decision | 262.1K | $0.04/1M | $0.00/1M | modaic | decision, vision |
 | moonshotai/kimi-k2.5 | chat | 256K | $0.60/1M | $3.00/1M | bedrock | reasoning, vision, tool-use, structured-output, open-weights |
@@ -322,7 +326,7 @@
 | moonshotai/kimi-k2.7-code-highspeed | chat | 262.1K | $1.90/1M | $8.00/1M | moonshotai | reasoning, tool-use, vision, file-input, implicit-caching, video-input, structured-output, open-weights |
 | moonshotai/kimi-k3 | chat | 1.0M | $1.18/1M | $9.00/1M | moonshotai, fireworks, baseten, morph, nebius, togetherai, digitalocean, modal, wafer, alibaba, deepinfra, parasail, inference-net, bedrock | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, open-weights |
 | moonshotai/kimi-k3-fast | chat | 1M | $4.50/1M | $22.50/1M | fireworks, morph | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, open-weights |
-| moonshotai/kimi-k3.1-pro | chat | 1.0M | $0.79/1M | $3.94/1M | moonshotai, togetherai, inference-net, nebius, morph, alibaba, baseten, modal, fireworks, parasail, runware, wafer, deepinfra, boundless, relace, digitalocean, pareto, particle | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| moonshotai/kimi-k3.1-pro | chat | 1.0M | $0.70/1M | $3.94/1M | moonshotai, togetherai, inference-net, nebius, morph, alibaba, baseten, modal, fireworks, parasail, runware, wafer, deepinfra, boundless, relace, digitalocean, pareto, particle | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | moonshotai/kimi-k3.1-pro-highspeed | chat | 1.0M | $4.00/1M | $20.00/1M | moonshotai, bedrock, alibaba, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | morph/morph-v3-fast | chat | 81.9K | $0.80/1M | $1.20/1M | morph | structured-output |
 | morph/morph-v3-large | chat | 81.9K | $0.90/1M | $1.90/1M | morph | structured-output |
@@ -399,6 +403,7 @@
 | openai/gpt-image-2.6-sunburst | image | 0 | $5.00/1M | $30.00/1M | openai | image-generation, implicit-caching |
 | openai/gpt-live-1 | realtime | 0 | $0.00/1M | $0.00/1M | openai | audio-input |
 | openai/gpt-live-1.1 | realtime | 0 | $0.00/1M | $0.00/1M | openai | audio-input |
+| openai/gpt-live-1.2 | realtime | 0 | $0.00/1M | $0.00/1M | openai | audio-input |
 | openai/gpt-live-transcribe | transcription | 0 | $1.02/hr | — | openai | websockets |
 | openai/gpt-oss-120b | chat | 131.1K | $0.35/1M | $0.75/1M | baseten, bedrock, groq, parasail, nebius, cerebras | reasoning, tool-use, structured-output, open-weights |
 | openai/gpt-oss-20b | chat | 131.1K | $0.07/1M | $0.30/1M | bedrock, groq, deepinfra, parasail | reasoning, tool-use, structured-output, open-weights |
@@ -526,7 +531,7 @@
 | zai/glm-5.1 | chat | 204.8K | $1.38/1M | $4.40/1M | zai, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2 | chat | 1.0M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, nebius, friendli, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2-fast | chat | 1M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.3 | chat | 1.0M | $0.25/1M | $1.32/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| zai/glm-5.3 | chat | 1.0M | $0.07/1M | $1.32/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-fast | chat | 1.0M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx | chat | 1M | $0.37/1M | $1.25/1M | zai | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
@@ -3030,12 +3035,35 @@ Fast, cost-efficient multilingual transcription with speaker diarization and voc
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-mini-transcribe-3>
 
+### mistral/voxtral-mini-transcribe-3.1
+
+Fast, cost-efficient multilingual transcription in 54 languages with speaker diarization, named speaker references, language hints and vocabulary biasing, designed for high-volume audio processing.
+
+- **Transcription duration cost:** $0.21/hr
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-mini-transcribe-3.1>
+
+### mistral/voxtral-mini-transcribe-realtime-3.1
+
+Realtime streaming transcription in 46 languages and dialects with sub-500ms latency, end-of-turn detection, on-demand flush, language hints and context biasing, for live captions and voice agents. Streaming only.
+
+- **Transcription WebSocket cost:** $0.48/hr
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-mini-transcribe-realtime-3.1>
+
 ### mistral/voxtral-mini-tts-3
 
 Generates natural, expressive speech with preset or cloned voices and inline controls for emotion and pace.
 
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-mini-tts-3>
+
+### mistral/voxtral-mini-tts-3.1
+
+Generates natural, expressive speech in 39 languages and 50+ dialects with 43 preset or cloned voices and inline controls for emotion, pace and pauses.
+
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-mini-tts-3.1>
 
 ### mistral/voxtral-small-transcribe-3
 
@@ -3044,6 +3072,14 @@ Mistral’s flagship transcription model, optimized for multilingual accuracy, s
 - **Transcription duration cost:** $0.24/hr
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-small-transcribe-3>
+
+### mistral/voxtral-small-transcribe-3.1
+
+Mistral's flagship transcription model, optimized for multilingual accuracy in 54 languages, speaker diarization with named speaker references, language hints and domain-specific vocabulary.
+
+- **Transcription duration cost:** $0.24/hr
+- **Zero data retention:** available
+- **Details:** <https://vercel.com/ai-gateway/models/mistral/voxtral-small-transcribe-3.1>
 
 ### mixedbread/toast-1
 
@@ -3838,6 +3874,12 @@ Our premier model for natural, expressive voice conversations with smooth interr
 GPT-Live-1.1 is OpenAI's full-duplex voice model for multilingual conversations. It can listen while it speaks, transcribes speech more accurately than GPT-Live-1, and keeps a more consistent accent and voice across languages, with function calling and delegation of reasoning or tool use to a backend.
 
 - **Details:** <https://vercel.com/ai-gateway/models/openai/gpt-live-1.1>
+
+### openai/gpt-live-1.2
+
+GPT-Live-1.2 is OpenAI's full-duplex voice model. It can listen while it speaks, reasons through spoken requests and follows instructions more reliably than GPT-Live-1.1, and sounds more natural across languages, with adjustable speech eagerness and delegation of reasoning or tool use to a backend.
+
+- **Details:** <https://vercel.com/ai-gateway/models/openai/gpt-live-1.2>
 
 ### openai/gpt-live-transcribe
 
@@ -4829,7 +4871,7 @@ Fast version of GLM 5.2 with 120-250 TPS.
 GLM 5.3 delivers comprehensive advancements in complex software engineering and agent capabilities. It uses the same base model as GLM-5.2, with all improvements driven by post-training.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.09/1M
+- **Cached input cost:** $0.07/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Token Pass:** included

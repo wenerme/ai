@@ -92,8 +92,8 @@
   "google-ai-docs/audio.md": {
     "url": "https://aistudio.google.com/docs/audio",
     "skill": "google-ai-docs",
-    "size": 51204,
-    "updatedAt": "2026-12-19T05:04:41.663Z"
+    "size": 51202,
+    "updatedAt": "2026-12-22T06:36:09.200Z"
   },
   "google-ai-docs/video.md": {
     "url": "https://aistudio.google.com/docs/video",
@@ -542,8 +542,8 @@
   "google-ai-docs/video-understanding.md": {
     "url": "https://aistudio.google.com/docs/video-understanding",
     "skill": "google-ai-docs",
-    "size": 60949,
-    "updatedAt": "2026-12-19T05:04:57.627Z"
+    "size": 60835,
+    "updatedAt": "2026-12-22T06:36:22.572Z"
   },
   "google-ai-docs/models/gemini-3.5-transcribe.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe",
@@ -614,8 +614,8 @@
   "google-ai-docs/cli.md": {
     "url": "https://aistudio.google.com/docs/cli",
     "skill": "google-ai-docs",
-    "size": 26985,
-    "updatedAt": "2026-12-17T11:36:39.027Z"
+    "size": 29508,
+    "updatedAt": "2026-12-22T06:36:46.063Z"
   },
   "google-ai-docs/agents.md": {
     "url": "https://aistudio.google.com/docs/agents",
@@ -1220,7 +1220,7 @@
   "google-ai-docs/whats-new-gemini-helium.md": {
     "url": "https://aistudio.google.com/docs/whats-new-gemini-helium",
     "skill": "google-ai-docs",
-    "size": 22903,
-    "updatedAt": "2026-12-19T05:04:57.259Z"
+    "size": 22456,
+    "updatedAt": "2026-12-22T06:36:22.223Z"
   }
 }

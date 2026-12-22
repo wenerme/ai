@@ -245,7 +245,7 @@ For a full list of region codes, refer to [AWS regions ↗︎](https://docs.aws.
 
 ## Placement behavior
 
-Workers placement behaves in a similar fashion when you use either Smart Placement or Placement Hints. The following behavior applies to both.
+Smart Placement and Placement Hints share the same runtime behavior.
 
 ### Review limitations
 
@@ -254,7 +254,7 @@ The following limitations apply to both Smart Placement and Placement Hints:
 - Placement only affects the execution of [`fetch()` event handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) on a Worker's default entrypoint. It does not affect [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/), [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints), or [`scheduled()` handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/).
   - Workers without a `fetch()` event handler are ignored by placement.
   - [Static assets](https://developers.cloudflare.com/workers/static-assets/) are always served from the location nearest to the incoming request. If your code retrieves assets via the [static assets binding](https://developers.cloudflare.com/workers/static-assets/binding/), assets are served from the location where your Worker runs.
-- Placement does not forward [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) from a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) when a `fetch()` call is forwarded across a remote placement hop. On a remote hop, `ctx.props` is `{}` (an empty object). Calls that execute locally in the data center where they arrive preserve their `props`. If your Worker relies on `ctx.props`, call it through [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or a [named entrypoint](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints) (which are not affected by placement), or pass caller metadata in request headers or the request body.
+- Placement does not forward [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) across remote hops. On a remote hop, `ctx.props` is `{}`, while local calls keep their `props`. Pass caller metadata in request headers or the request body instead. If your Worker relies on `ctx.props`, call it through [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or a [named entrypoint](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints), which placement does not affect.
 
 ### `cf-placement` header
 
@@ -265,7 +265,7 @@ The header value includes a placement type and an airport code indicating the ex
 - `remote-LHR` — The request was routed with placement to a data center near London.
 - `local-EWR` — The request ran in the ingress data center near Newark without a remote placement hop.
 
-Inside a placed Worker's `fetch()` handler, [`request.cf.colo`](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties) reports the ingress data center where the request entered Cloudflare's network, not the execution data center. Inspect the `cf-placement` response header (`remote-<COLO>` or `local-<COLO>`) to verify where the Worker ran.
+Inside a placed Worker, [`request.cf.colo`](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties) reports where the request entered Cloudflare's network, not where the Worker ran. Check the `cf-placement` response header (`remote-<COLO>` or `local-<COLO>`) to verify the execution location.
 
 Caution
 
@@ -273,7 +273,7 @@ The `cf-placement` header may be removed before Smart Placement exits beta.
 
 ## Multiple Workers
 
-If you are building full-stack applications on Workers, split your edge logic (authentication, routing) and back-end logic (database queries, API calls) into separate Workers. Connect them with [HTTP Service Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/http/) by calling `fetch()` on the placed Worker's default entrypoint.
+For full-stack applications, split edge work like authentication and routing from back-end work like database queries. Connect the two Workers with an [HTTP Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/http/) that calls `fetch()` on the placed Worker's default entrypoint.
 
 ![Smart Placement and Service Bindings](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1444,height=692,format=webp/_astro/smart-placement-service-bindings.Ce58BYeF.png)
 
@@ -281,7 +281,7 @@ Enable placement on your back-end Worker to invoke it close to your database, wh
 
 Note
 
-Placement triggers only on `fetch()` calls targeting a Worker's default entrypoint. [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) (`WorkerEntrypoint` methods) and [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints) do not trigger placement — they always run in the same location as the caller. Because [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) on a Service Binding resets to `{}` across a remote placement hop, pass caller metadata such as an authenticated user ID in request headers or the request body.
+Use `fetch()` on the default entrypoint, not [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints), which always run in the caller's location. Pass caller metadata like a user ID in headers or the request body, because [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) resets to `{}` on remote hops.
 
 ### Example: Edge authentication with a placed back-end
 
@@ -290,10 +290,37 @@ This example shows two Workers:
 - `auth-worker` — runs at the edge (no placement), handles authentication, and forwards requests with `env.APP.fetch()`
 - `app-worker` — placed near your database, handles data queries in its default `fetch()` handler
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "auth-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-22",
+  	env: {
+  		APP: bindings.worker({ worker: "app-worker" }),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
 	"name": "auth-worker",
 	"main": "src/index.ts",
+	// Set this to today's date
+	"compatibility_date": "2026-12-22",
 	"upload_source_maps": true,
 	"services": [{ "binding": "APP", "service": "app-worker" }],
 }
@@ -302,6 +329,8 @@ This example shows two Workers:
 ```toml
 name = "auth-worker"
 main = "src/index.ts"
+# Set this to today's date
+compatibility_date = "2026-12-22"
 upload_source_maps = true
 
 [[services]]
@@ -350,7 +379,7 @@ Cloudflare CLI
 *cloudflare.config.tsts*
 
 ```ts
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -358,10 +387,14 @@ export default defineConfig({
   	name: "app-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-18",
+  	compatibilityDate: "2026-12-22",
   	workersDev: false,
+  	previewUrls: false,
   	placement: {
   		region: "aws:us-east-1",
+  	},
+  	env: {
+  		DB: bindings.d1({ name: "my-database" }),
   	},
   },
 });
@@ -373,7 +406,10 @@ Wrangler
 {
 	"name": "app-worker",
 	"main": "src/index.ts",
+	// Set this to today's date
+	"compatibility_date": "2026-12-22",
 	"workers_dev": false,
+	"preview_urls": false,
 	"upload_source_maps": true,
 	"placement": {
 		// Use one of the following options (mutually exclusive):
@@ -382,17 +418,32 @@ Wrangler
 		// "host": "db.example.com:5432", // A host to probe (TCP/layer 4), such as a database host
 		// "hostname": "api.example.com", // A hostname to probe (HTTP/layer 7), such as an API endpoint
 	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "my-database",
+			"database_id": "<DATABASE_ID>",
+		},
+	],
 }
 ```
 
 ```toml
 name = "app-worker"
 main = "src/index.ts"
+# Set this to today's date
+compatibility_date = "2026-12-22"
 workers_dev = false
+preview_urls = false
 upload_source_maps = true
 
 [placement]
 region = "aws:us-east-1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "my-database"
+database_id = "<DATABASE_ID>"
 ```
 
 *app-worker/src/index.tsts*
@@ -405,7 +456,7 @@ interface Env {
 export default {
 	// Default fetch() handler runs near your database - multiple queries stay fast
 	async fetch(request: Request, env: Env): Promise<Response> {
-		// Safe because workers_dev is false and no public routes are configured
+		// Safe because workers_dev and preview_urls are false and no public routes are configured
 		const userId = request.headers.get("X-User-Id");
 		if (!userId) {
 			return new Response("Missing user ID", { status: 400 });
@@ -448,7 +499,7 @@ export default {
 };
 ```
 
-The `auth-worker` runs at the edge to reject unauthorized requests quickly. Authenticated requests are forwarded through `env.APP.fetch()` to the default `fetch()` handler of `app-worker`, which runs near your database for fast queries. Setting `"workers_dev": false` and configuring no public routes on `app-worker` keeps it unreachable from the public Internet so only `auth-worker` can call it via the Service Binding and supply `X-User-Id`.
+`auth-worker` runs at the edge to reject unauthorized requests quickly. It forwards authenticated requests through `env.APP.fetch()` to `app-worker`, which runs near your database. Turning off `workers.dev` and [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) with no public routes keeps `app-worker` private, so only `auth-worker` can set `X-User-Id`. Set `preview_urls` (`previewUrls` in `cloudflare.config.ts`) to `false` on existing Workers too, because setting `workers_dev` to `false` alone leaves existing Version URLs active.
 
 ### Durable Objects
 
@@ -491,9 +542,9 @@ export class AgentHistory extends DurableObject {
 
 [`scheduled()` handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/) invoked by [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) are not placed directly. They run on underutilized machines across Cloudflare's network regardless of your Placement configuration.
 
-To run scheduled work in a placed location, bind the Worker to itself (or to a separate placed Worker) with a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) and call `await env.SELF.fetch(...)` from `scheduled()`. Calling `fetch()` on the Service Binding routes the work through the Worker's default `fetch()` handler in the placed data center.
+To run scheduled work in a placed location, add a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) to the same Worker (or a separate placed Worker) and call `await env.SELF.fetch(...)` from `scheduled()`. That routes the work through the placed default `fetch()` handler.
 
-Use an explicit [Placement Hint](#configure-explicit-placement-hints) (`region`, `host`, or `hostname`) rather than `mode: "smart"` for low-traffic or cron-only Workers. Smart Placement requires `fetch()` execution-time measurements across multiple locations before it optimizes routing. Without sufficient traffic, it reports `INSUFFICIENT_INVOCATIONS` and runs locally.
+Use an explicit [Placement Hint](#configure-explicit-placement-hints) (`region`, `host`, or `hostname`) instead of `mode: "smart"` for low-traffic or cron-only Workers. Smart Placement needs steady `fetch()` traffic from multiple locations to optimize routing — otherwise it reports `INSUFFICIENT_INVOCATIONS` and runs locally.
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -510,8 +561,9 @@ export default defineConfig({
   	name: "my-cron-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-18",
+  	compatibilityDate: "2026-12-22",
   	workersDev: false,
+  	previewUrls: false,
   	placement: {
   		region: "aws:us-east-1",
   	},
@@ -529,7 +581,10 @@ Wrangler
 {
 	"name": "my-cron-worker",
 	"main": "src/index.ts",
+	// Set this to today's date
+	"compatibility_date": "2026-12-22",
 	"workers_dev": false,
+	"preview_urls": false,
 	"triggers": {
 		"crons": ["*/15 * * * *"],
 	},
@@ -543,7 +598,10 @@ Wrangler
 ```toml
 name = "my-cron-worker"
 main = "src/index.ts"
+# Set this to today's date
+compatibility_date = "2026-12-22"
 workers_dev = false
+preview_urls = false
 
 [triggers]
 crons = [ "*/15 * * * *" ]
@@ -566,6 +624,8 @@ export default {
 			method: "POST",
 			headers: { "X-Cron": controller.cron },
 		});
+
+		await response.body?.cancel();
 
 		if (!response.ok) {
 			throw new Error(`Scheduled job failed with status ${response.status}`);
@@ -600,6 +660,8 @@ export default {
 			headers: { "X-Cron": controller.cron },
 		});
 
+		await response.body?.cancel();
+
 		if (!response.ok) {
 			throw new Error(`Scheduled job failed with status ${response.status}`);
 		}
@@ -614,7 +676,7 @@ export default {
 };
 ```
 
-Setting `"workers_dev": false` (or `workersDev: false` in `cloudflare.config.ts`) and configuring no public routes prevents external requests from invoking the internal cron path directly. If this Worker must also serve public traffic, verify a shared secret header before executing scheduled work.
+Turning off `workers.dev` and [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) with no public routes blocks external requests from hitting `/cron`. Set `preview_urls` (`previewUrls` in `cloudflare.config.ts`) to `false` on existing Workers too, because setting `workers_dev` to `false` alone leaves existing Version URLs active. If this Worker also serves public traffic, check a shared secret header before running scheduled work.
 
 Was this helpful?
 
@@ -625,5 +687,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/placement/#page","headline":"Placement","description":"Control where your Worker runs to reduce latency.","url":"https://developers.cloudflare.com/workers/configuration/placement/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/placement/og.png?v=1bd74349c7db3306","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/placement/#page","headline":"Placement","description":"Control where your Worker runs to reduce latency.","url":"https://developers.cloudflare.com/workers/configuration/placement/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/placement/og.png?v=1bd74349c7db3306","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

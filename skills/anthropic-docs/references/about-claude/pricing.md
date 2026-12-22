@@ -181,14 +181,15 @@ For more information, see [Data residency](https://platform.claude.com/docs/en/m
 | ----- | ----- | ----- |
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
+| Claude Opus 5.6 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
-[Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model. Fast mode is in research preview for Claude Opus 5.
+[Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model. For Claude Opus 5.6, these prices apply on Claude Models on Google Cloud (Anthropic managed). Fast mode is in research preview for Claude Opus 5.
 
 [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) and the [data residency multiplier](https://platform.claude.com/docs/en/about-claude/pricing#data-residency-pricing) apply on top of fast mode prices. Fast mode is not available with the [Batch API](https://platform.claude.com/docs/en/about-claude/pricing#batch-processing).
 
-On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices and for how other cloud platforms bill, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
+On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices, including the price for Claude Opus 5.6. For those prices and for how other cloud platforms bill, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
 
 ### Batch processing
 
@@ -253,7 +254,7 @@ When you use `tools`, the API also automatically includes a special system promp
 
 | Model | Tool use system prompt tokens: auto, none | Tool use system prompt tokens: any, tool |
 | :---- | :---- | :---- |
-| Claude Opus 5.6 | 287 tokens |  |
+| Claude Opus 5.6 | 285 tokens |  |
 | Claude Opus 5.5 | 286 tokens |  |
 | Claude Opus 5 | 286 tokens | 406 tokens |
 | Claude Opus 4.8 | 290 tokens | 410 tokens |
@@ -262,7 +263,7 @@ When you use `tools`, the API also automatically includes a special system promp
 | Claude Opus 4.5 | 496 tokens | 588 tokens |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
-| Claude Sonnet 5.6 | 287 tokens |  |
+| Claude Sonnet 5.6 | 285 tokens |  |
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
@@ -464,7 +465,7 @@ Runtime is measured to the millisecond and accrues only while the session’s st
 
 ### Worked example
 
-A 1-hour coding session using Claude Opus 5.6 that consumes 50,000 input tokens and 15,000 output tokens:
+In this example, a 1-hour coding session using Claude Opus 5.6 consumes 50,000 input tokens and 15,000 output tokens:
 
 | Line item | Calculation | Cost |
 | ----- | ----- | ----- |

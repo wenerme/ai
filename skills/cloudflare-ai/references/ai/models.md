@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 314 modelsClear filters
+We found 318 modelsClear filters
 
 ## Compare models
 
@@ -219,6 +219,12 @@ Compare
 
 Compare
 
+[![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)<h3>claude-opus-5.6</h3>AnthropicText Generation Claude Opus 5.6 is Anthropic's model for long-running agentic coding and knowledge work. It combines a one million token context window with adaptive thinking that is always on and a 128K token maximum output.](https://developers.cloudflare.com/ai/models/anthropic/claude-opus-5.6/)
+
+- Third-party
+
+Compare
+
 [![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)<h3>claude-sonnet-4.5</h3>AnthropicText Generation Claude Sonnet 4.5 is the best coding model to date, with significant improvements across the entire development lifecycle.](https://developers.cloudflare.com/ai/models/anthropic/claude-sonnet-4.5/)
 
 - Third-party
@@ -241,6 +247,13 @@ Compare
 Compare
 
 [![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)<h3>claude-sonnet-5.5</h3>AnthropicText Generation Claude Sonnet 5.5 offers the best combination of speed and intelligence, with adaptive thinking for coding, tool use, reasoning, and long-horizon work.](https://developers.cloudflare.com/ai/models/anthropic/claude-sonnet-5.5/)
+
+- Third-party
+- +1
+
+Compare
+
+[![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)<h3>claude-sonnet-5.6</h3>AnthropicText Generation Claude Sonnet 5.6 offers the best combination of speed and intelligence, with adaptive thinking for coding, tool use, reasoning, and long-horizon work.](https://developers.cloudflare.com/ai/models/anthropic/claude-sonnet-5.6/)
 
 - Third-party
 - +1
@@ -599,6 +612,19 @@ Compare
 Compare
 
 [![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>gemini-decision-1</h3>GoogleText Generation Gemini Decision 1 evaluates typed questions over shared text, images, audio, video, and PDFs. It returns calibrated yes/no probabilities, choices, and rubric scores for classification, routing, and ranking, with zero output tokens.](https://developers.cloudflare.com/ai/models/google/gemini-decision-1/)
+
+- Third-party
+- +1
+
+Compare
+
+[![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>gemini-decision-2</h3>GoogleText Generation Gemini Decision 2 evaluates typed questions over shared text, images, audio, video, and PDFs, with higher accuracy and lower latency than Gemini Decision 1 at the same price. It returns calibrated yes/no probabilities across the full 0 to 1 range, choices, and rubric scores with spread-aware confidence, with zero output tokens.](https://developers.cloudflare.com/ai/models/google/gemini-decision-2/)
+
+- Third-party
+
+Compare
+
+[![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>gemini-helium</h3>GoogleText Generation Gemini Helium is Google's successor to Gemini 4 Hydrogen, combining strong coding, reasoning, and agentic performance with five configurable thinking levels across a 1M-token context window.](https://developers.cloudflare.com/ai/models/google/gemini-helium/)
 
 - Third-party
 - +1

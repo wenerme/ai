@@ -42,7 +42,7 @@ Supported attributes:
 | `confidential` | boolean           | no       | If `true`, the application can securely store client credentials, such as the client secret. Non-confidential applications (such as native mobile apps and Single Page Apps) might expose client credentials. If unspecified, defaults to `true`. |
 | `granular_scopes` | array | no | Granular scopes to declare on the application, each pairing an access level with a list of permissions. |
 | `granular_scopes[].access` | string | yes | Access level of the scope. One of `user` or `selected_memberships`. |
-| `granular_scopes[].permissions` | array of strings | yes | Names of the permissions the scope grants, for example `execute_mcp_tool` or `read_member_role`. |
+| `granular_scopes[].permissions` | array of strings | yes | Names of the permissions the scope grants, for example `execute_mcp_tool` or `read_member_role`. A deprecated permission returns a `400 Bad request` error that names the permissions that replace it, or says that it can no longer be assigned. |
 | `granular_scopes[].group_ids` | array of integers | no | IDs of the groups the scope applies to. Used only when `access` is `selected_memberships`. Each group must be the group or one of its subgroups. |
 | `granular_scopes[].project_ids` | array of integers | no | IDs of the projects the scope applies to. Used only when `access` is `selected_memberships`. Each project must belong to the group or one of its subgroups. |
 
@@ -256,7 +256,7 @@ Supported attributes:
 | `application_id` | integer           | yes      | ID of the application. Differs from the `application_id` field in the response, which is the OAuth client ID. |
 | `granular_scopes` | array | no | Granular scopes to declare on the application, each pairing an access level with a list of permissions. |
 | `granular_scopes[].access` | string | yes | Access level of the scope. One of `user` or `selected_memberships`. |
-| `granular_scopes[].permissions` | array of strings | yes | Names of the permissions the scope grants, for example `execute_mcp_tool` or `read_member_role`. |
+| `granular_scopes[].permissions` | array of strings | yes | Names of the permissions the scope grants, for example `execute_mcp_tool` or `read_member_role`. A deprecated permission returns a `400 Bad request` error that names the permissions that replace it, or says that it can no longer be assigned. |
 | `granular_scopes[].group_ids` | array of integers | no | IDs of the groups the scope applies to. Used only when `access` is `selected_memberships`. Each group must be the group or one of its subgroups. |
 | `granular_scopes[].project_ids` | array of integers | no | IDs of the projects the scope applies to. Used only when `access` is `selected_memberships`. Each project must belong to the group or one of its subgroups. |
 | `name`           | string            | no       | Name of the application. |

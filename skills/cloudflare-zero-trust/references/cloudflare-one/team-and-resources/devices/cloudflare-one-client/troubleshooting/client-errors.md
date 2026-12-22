@@ -241,6 +241,23 @@ The device does not have enough memory to run the Cloudflare One Client.
 1. Ensure that your device meets the [minimum memory requirements](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/) for the Cloudflare One Client.
 2. List all running processes to check memory usage.
 
+## CF\_INVALID\_SERVER\_AUTH\_CONFIGURATION
+
+### Symptoms
+
+- Unable to connect the Cloudflare One Client
+- The client shows **Invalid server authentication configuration**
+
+### Cause
+
+An MDM file sets the [`server_auth_config` or `regionalization` parameter](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#server_auth_config) incorrectly. For example, the file sets `regionalization` without `server_auth_config`, sets `server_auth_config` without `regionalization` on a [regionalized account](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/), or contains a malformed value.
+
+### Resolution
+
+1. On the device, run `warp-cli settings`. If the `Server auth config` line starts with `(local policy)` and shows `invalid`, the reason follows in parentheses.
+2. In the MDM file, correct or remove the parameter that the reason refers to.
+3. If the device does not use an MDM file, or the error continues, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) and [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
 ## CF\_LOCAL\_POLICY\_FILE\_FAILED\_TO\_PARSE
 
 ### Symptoms
@@ -326,6 +343,45 @@ The device uses the [macOS Network Extension](https://developers.cloudflare.com/
 1. Wait for the client to retry.
 2. If the error continues, restart the Mac.
 3. If this does not resolve the error, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) for the device.
+
+## CF\_REGIONAL\_CONFIGURATION\_REJECTED
+
+### Symptoms
+
+- Unable to connect the Cloudflare One Client
+- The client shows **Regional configuration rejected**
+
+### Cause
+
+The Cloudflare server did not accept the device's regional configuration. One of the following occurred:
+
+- The server reported that the device's configuration does not match the account's region. This can happen to any account, for example shortly after the account's [processing region](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/#switch-regions) changes.
+- On a [regionalized account](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/), the client could not verify the server's certificate, or the server ended the TLS handshake.
+
+The client fetches the latest configuration and retries automatically. The wait between retries starts at a few seconds and increases to a maximum of five minutes.
+
+### Resolution
+
+1. Wait for the client to retry. After a region switch, the client usually connects once it receives the new configuration.
+2. If the error continues, run `warp-cli settings` on the device. If the `Regionalization` or `Server auth config` line starts with `(local policy)`, an MDM file pins the device to a region. Update or remove the [`regionalization` and `server_auth_config` parameters](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#regionalization) so that they match the account's active processing region.
+3. Ensure that no third-party security product performs TLS decryption on traffic to the [Cloudflare One Client ingress IPs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/firewall/#warp-ingress-ip).
+4. If this does not resolve the error, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) and [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
+## CF\_REGIONAL\_TRANSPORT\_UNSUPPORTED
+
+### Symptoms
+
+- Unable to connect the Cloudflare One Client
+- The client shows **Unsupported tunnel protocol for your region**
+
+### Cause
+
+The account is [regionalized](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/), which requires the MASQUE [device tunnel protocol](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#device-tunnel-protocol) over HTTP/3. The device is configured to use WireGuard.
+
+### Resolution
+
+1. In the device profile, set **Device tunnel protocol** to **MASQUE**.
+2. If the device uses an MDM file, set [`warp_tunnel_protocol`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#warp_tunnel_protocol) to `masque`, or remove the parameter.
 
 ## CF\_REGISTRATION\_MISSING
 
@@ -517,5 +573,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#page","headline":"Client errors","description":"Reference information for Client errors in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/og.png?v=ef947ab86cd3e080","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#page","headline":"Client errors","description":"Reference information for Client errors in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/og.png?v=ef947ab86cd3e080","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
 ```

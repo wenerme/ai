@@ -6081,7 +6081,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            11.2413元
+            7.2元
           </td>
         </tr>
 
@@ -6095,7 +6095,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            29.9758元
+            29.9768元
           </td>
         </tr>
 
@@ -6135,7 +6135,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            29.9758元
+            29.9768元
           </td>
         </tr>
 

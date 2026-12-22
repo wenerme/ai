@@ -1289,6 +1289,8 @@ The two platforms handle your data differently:
 * **Bedrock:** AWS is the data processor and Anthropic does not retain inference inputs or outputs. Anthropic’s ZDR program does not apply there.
 * **Claude Platform on AWS:** Anthropic processes inference data as an independent data processor. ZDR follows the first-party Claude API policy: it is available on request through your Anthropic account representative.
 
+The data retention requirement for Covered Models applies on both platforms. To learn where each platform keeps that data, see [Model-specific data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+
 ### Commercial considerations
 
 * **Anthropic terms of service:** Using Claude Platform on AWS requires accepting Anthropic’s Commercial Terms of Service and Usage Policy. If your organization hasn’t already accepted these (for example, if you’ve only used Claude through Bedrock), you’re prompted during account setup. See [Set up your account](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#set-up-your-account).

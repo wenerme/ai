@@ -133,9 +133,22 @@ Pass options as the fourth argument:
 | Option | Description |
 | --- | --- |
 | `retry` | Overrides the scheduler's retry policy for this schedule |
-| `idempotent` | Returns an existing schedule with the same callback, timing, and payload instead of adding a row |
+| `idempotent` | Reuses an existing matching schedule instead of adding a row (matching criteria depend on type) |
 
 `idempotent` defaults to `true` for cron and interval schedules. You can create recurring schedules in `onStart()` without adding a row on every wake. It defaults to `false` for delayed and dated schedules, which add a row on every call unless you pass `{ idempotent: true }`.
+
+When `idempotent` is `true`, the scheduler compares pending schedules owned by the same capability on schedule `type`, `callback`, and serialized `payload`, plus type-specific fields:
+
+| Schedule type | Additional matching criteria |
+| --- | --- |
+| `cron` | `cron` expression |
+| `interval` | `intervalSeconds` |
+| `delayed` | None (requested delay is not compared) |
+| `scheduled` | None (requested `Date` is not compared) |
+
+One-shot deduplication keeps the original run time
+
+Because `delayed` and `scheduled` deduplication ignores the requested run time, calling `set()` with `{ idempotent: true }` for an existing type, callback, and payload returns the existing schedule ID and keeps its original run time instead of moving it. To reschedule a one-shot job, call `cancel(id)` first and create its replacement. To schedule two independent one-shot runs with the same callback and payload, leave `idempotent` off.
 
 ## Manage schedules
 
@@ -282,5 +295,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/#page","headline":"Scheduler","description":"Run callbacks on a Durable Object after a delay, at a date, from a cron expression, or on an interval with the Scheduler capability.","url":"https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/og.png?v=fbed24b7d2760191","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/#page","headline":"Scheduler","description":"Run callbacks on a Durable Object after a delay, at a date, from a cron expression, or on an interval with the Scheduler capability.","url":"https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/og.png?v=fbed24b7d2760191","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -296,8 +296,14 @@ For an example response, see [Retrieve a Geo site status](#retrieve-a-geo-site-s
 ## List all Geo site statuses
 
 - `namespaces` [deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/4286) in GitLab 10.5.
+- `logical_replication_enabled` and `logical_replication_*_count` fields [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643365) in GitLab 19.8.
 
 Lists all Geo site statuses.
+
+For a secondary site, `logical_replication_enabled` is `true` when its database receives data through logical
+replication, and `false` for streaming replication. It is `null` for the primary site and for a secondary site
+on an earlier GitLab version. The `logical_replication_*_count` fields are `null` unless the secondary site uses
+logical replication and could read its subscriptions.
 
 The `namespaces` attribute in the response is [deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/4286) in GitLab 10.5. Use `selective_sync_type` instead.
 
@@ -839,6 +845,12 @@ Example response:
     "health_status": "Healthy",
     "missing_oauth_application": false,
     "db_replication_lag_seconds": null,
+    "logical_replication_enabled": null,
+    "logical_replication_subscriptions_count": null,
+    "logical_replication_subscriptions_down_count": null,
+    "logical_replication_subscriptions_disabled_count": null,
+    "logical_replication_subscription_errors_count": null,
+    "logical_replication_relations_not_ready_count": null,
     "replication_slots_max_retained_wal_bytes": 0,
     "repositories_checked_count": null,
     "repositories_checked_failed_count": null,
@@ -1380,6 +1392,12 @@ Example response:
     "health_status": "Healthy",
     "missing_oauth_application": false,
     "db_replication_lag_seconds": 0,
+    "logical_replication_enabled": false,
+    "logical_replication_subscriptions_count": null,
+    "logical_replication_subscriptions_down_count": null,
+    "logical_replication_subscriptions_disabled_count": null,
+    "logical_replication_subscription_errors_count": null,
+    "logical_replication_relations_not_ready_count": null,
     "replication_slots_max_retained_wal_bytes": null,
     "repositories_checked_count": null,
     "repositories_checked_failed_count": null,
@@ -1405,8 +1423,14 @@ Example response:
 ## Retrieve a Geo site status
 
 - `namespaces` [deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/4286) in GitLab 10.5.
+- `logical_replication_enabled` and `logical_replication_*_count` fields [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643365) in GitLab 19.8.
 
 Retrieves a specified Geo site status.
+
+For a secondary site, `logical_replication_enabled` is `true` when its database receives data through logical
+replication, and `false` for streaming replication. It is `null` for the primary site and for a secondary site
+on an earlier GitLab version. The `logical_replication_*_count` fields are `null` unless the secondary site uses
+logical replication and could read its subscriptions.
 
 The `namespaces` attribute in the response is [deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/4286) in GitLab 10.5. Use `selective_sync_type` instead.
 
@@ -1947,6 +1971,12 @@ Example response:
     "health_status": "Healthy",
     "missing_oauth_application": false,
     "db_replication_lag_seconds": 0,
+    "logical_replication_enabled": false,
+    "logical_replication_subscriptions_count": null,
+    "logical_replication_subscriptions_down_count": null,
+    "logical_replication_subscriptions_disabled_count": null,
+    "logical_replication_subscription_errors_count": null,
+    "logical_replication_relations_not_ready_count": null,
     "replication_slots_max_retained_wal_bytes": null,
     "repositories_checked_count": null,
     "repositories_checked_failed_count": null,

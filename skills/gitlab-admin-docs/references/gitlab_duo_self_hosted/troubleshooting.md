@@ -282,10 +282,16 @@ If not successful, verify your network configurations.
 
 ## The image's platform does not match the host
 
-When you [use an AI Gateway image](../../install/install_ai_gateway.md#ai-gateway-images),
-you might get an error that states `The requested image's platform (linux/amd64) does not match the detected host`.
+When you [use an AI Gateway image](../../install/install_ai_gateway.md#ai-gateway-images)
+on an Arm64 host, you might get an error that states
+`The requested image's platform (linux/amd64) does not match the detected host`.
 
-To work around this error, add `--platform linux/amd64` to the `docker run` command:
+AI Gateway images for GitLab 19.6 and later are available for `linux/amd64` and `linux/arm64`,
+and Docker pulls the image that matches your host.
+Images for GitLab 19.5 and earlier are available for `linux/amd64` only.
+
+If you use an image for GitLab 19.5 or earlier on an Arm64 host,
+add `--platform linux/amd64` to the `docker run` command:
 
 ```shell
 docker run --platform linux/amd64 -e AIGW_GITLAB_URL=<your-gitlab-endpoint> <image>

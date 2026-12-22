@@ -81,22 +81,22 @@ Single source of truth for Guided Mode projects (`<!-- ppt-master-schema: design
 ```
 
 - Custom directions add `Mode References`/`Mode Behavior` or `Visual Style References`/`Visual Style Behavior` (never write geometry or carrier bans).
-- Whenever §VIII has `Acquire Via: ai` and rendering is restricted, add `### AI Image Strategy` (`Image Rendering`, plus `Image Rendering Behavior`/`References` for `custom`).
+- Whenever `image_strategy` is restricted (a named preset ID or `custom`, even before §VIII lists `ai` rows) or §VIII has `Acquire Via: ai` with restricted rendering, add `### AI Image Strategy` (`- **Image Rendering**: <preset-id | custom>`, plus `Image Rendering Behavior`/`References` for `custom`).
 
 ### §IV. Typography System (omit if unrestricted)
 
 ```markdown
 ## IV. Typography System
 
-- **Title stack**: Microsoft YaHei, Georgia
-- **Body stack**: Microsoft YaHei, Arial
+- **Title stack**: Cambria, Microsoft YaHei
+- **Body stack**: Arial, Microsoft YaHei
 
 | Purpose | Anchor Size (px) |
 | --- | ---: |
-| Body | 18 |
-| Title | 36 |
-| Subtitle | 22 |
-| Annotation | 13 |
+| Body | 24 |
+| Title | 42 |
+| Subtitle | 32 |
+| Annotation | 18 |
 ```
 
 ### §V. Layout Principles & §VI. Icon Usage Specification (omit if unrestricted)

@@ -381,7 +381,95 @@ When HTTPS interception is active, an ephemeral CA file is created at `/etc/clou
 
 ### Trust the CA certificate
 
-For HTTPS interception to work, you must trust the CA file. The CA is ephemeral and only exists at runtime, so do not try to bake it into your image during `docker build`. Instead, copy it into your distro's trust store and refresh the trust store from the container `entrypoint` before your application starts.
+For HTTPS interception to work, your HTTPS client must trust the CA file. Cloudflare creates the file at runtime, so do not bake it into your image.
+
+#### Trust the CA in the managed Node.js image
+
+With the [Cloudflare-managed `cloudflare/debian-trixie` image](https://developers.cloudflare.com/containers/guides/image-management/#use-the-cloudflare-managed-image), set `NODE_EXTRA_CA_CERTS` when you launch Node.js. Node.js adds the interception CA to its default trust roots. You do not need to install `ca-certificates` or update the OS trust store for this setup.
+
+Use this code in a method in your Durable Object. The example uses the [`OutboundHandler` defined earlier](#define-outbound-handlers) and logs the HTTP status of the intercepted request:
+
+```js
+const container = this.ctx.container;
+if (!container.running) {
+	await container.interceptOutboundHttps(
+		"example.com",
+		this.ctx.exports.OutboundHandler,
+	);
+	if (!container.running) {
+		container.start({
+			image: "cloudflare/debian-trixie",
+			entrypoint: ["sleep", "infinity"],
+			enableInternet: false,
+		});
+	}
+}
+
+const process = await container.exec(
+	[
+		"node",
+		"--input-type=module",
+		"--eval",
+		'const response = await fetch("https://example.com"); console.log(response.status);',
+	],
+	{
+		env: {
+			NODE_EXTRA_CA_CERTS: "/etc/cloudflare/certs/cloudflare-containers-ca.crt",
+		},
+	},
+);
+const output = await process.output();
+const decoder = new TextDecoder();
+if (output.exitCode !== 0) {
+	throw new Error(`HTTPS request failed: ${decoder.decode(output.stderr)}`);
+}
+console.log(decoder.decode(output.stdout).trim());
+```
+
+```ts
+const container = this.ctx.container!;
+if (!container.running) {
+	await container.interceptOutboundHttps(
+		"example.com",
+		this.ctx.exports.OutboundHandler,
+	);
+	if (!container.running) {
+		container.start({
+			image: "cloudflare/debian-trixie",
+			entrypoint: ["sleep", "infinity"],
+			enableInternet: false,
+		});
+	}
+}
+
+const process = await container.exec(
+	[
+		"node",
+		"--input-type=module",
+		"--eval",
+		'const response = await fetch("https://example.com"); console.log(response.status);',
+	],
+	{
+		env: {
+			NODE_EXTRA_CA_CERTS: "/etc/cloudflare/certs/cloudflare-containers-ca.crt",
+		},
+	},
+);
+const output = await process.output();
+const decoder = new TextDecoder();
+if (output.exitCode !== 0) {
+	throw new Error(`HTTPS request failed: ${decoder.decode(output.stderr)}`);
+}
+console.log(decoder.decode(output.stdout).trim());
+```
+
+Check `running` again after registering the handler. Another request to the same Durable Object can start the container while the registration is pending.
+
+Pass `NODE_EXTRA_CA_CERTS` in the `env` option of each relevant [`exec()`](https://developers.cloudflare.com/containers/api/durable-object-container/#exec) call. In production, `exec()` does not inherit variables from `start()` or the image, except `PATH`. Local Docker development can inherit them, so testing locally without the `env` option may hide a production failure.
+
+#### Update the OS trust store
+
+If your HTTPS client uses the OS trust store, copy the CA file into your distro's trust store and refresh it from the container `entrypoint` before your application starts.
 
 If your base image does not already include the trust-store tooling, install the distro's `ca-certificates` package in your image first.
 
@@ -404,6 +492,7 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /usr/local/share/ca-certificates/cloudflare-containers-ca.crt",
 		"update-ca-certificates",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
@@ -416,6 +505,7 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /usr/local/share/ca-certificates/cloudflare-containers-ca.crt",
 		"update-ca-certificates",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
@@ -428,6 +518,7 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /etc/pki/ca-trust/source/anchors/cloudflare-containers-ca.crt",
 		"update-ca-trust",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
@@ -440,14 +531,20 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /etc/ca-certificates/trust-source/anchors/cloudflare-containers-ca.crt",
 		"trust extract-compat",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
 ```
 
-Replace `node server.js` with the command that starts your application.
+Replace `node server.js` with the command that starts your application. Tools that read the OS trust store will then trust the interception CA. The examples also set `NODE_EXTRA_CA_CERTS` for Node.js, which uses its own trust roots by default.
 
-Most runtimes will then trust the CA through the system root store automatically. If your runtime uses its own CA bundle, point it at `/etc/cloudflare/certs/cloudflare-containers-ca.crt` directly, for example with `NODE_EXTRA_CA_CERTS` or `REQUESTS_CA_BUNDLE`.
+Runtimes with bundled root CAs
+
+Clients that use a bundled CA store do not pick up OS trust store updates by default. Configure them to trust the interception CA:
+
+- **Node.js:** `NODE_EXTRA_CA_CERTS` adds the interception CA to Node.js's default trust roots. After updating the OS trust store, you can instead start Node.js with `--use-system-ca` on Node.js 24 or later, or on the Node.js 22 release line starting with 22.15.0.
+- **Python Requests:** `REQUESTS_CA_BUNDLE` replaces the default bundle. Point it to a bundle that contains both your usual trust roots and the interception CA. If you updated the OS trust store, you can use its combined bundle, such as `/etc/ssl/certs/ca-certificates.crt` on Debian or Ubuntu.
 
 ## Non-HTTP traffic
 
@@ -551,5 +648,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/configuration/outbound-traffic/#page","headline":"Handle outbound traffic","description":"Intercept and handle outbound HTTP from containers using Workers.","url":"https://developers.cloudflare.com/containers/configuration/outbound-traffic/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/configuration/outbound-traffic/og.png?v=2e06fa362fbb8548","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/configuration/outbound-traffic/#page","headline":"Handle outbound traffic","description":"Intercept and handle outbound HTTP from containers using Workers.","url":"https://developers.cloudflare.com/containers/configuration/outbound-traffic/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/configuration/outbound-traffic/og.png?v=2e06fa362fbb8548","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

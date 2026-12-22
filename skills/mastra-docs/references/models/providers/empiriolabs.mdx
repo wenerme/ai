@@ -5,7 +5,7 @@ description: "Browse EmpirioLabs AI model IDs, capabilities, context windows, an
 
 # [EmpirioLabs AI logo]EmpirioLabs AI
 
-Access 72 EmpirioLabs AI models through Mastra's model router. Authentication is handled automatically using the `EMPIRIOLABS_API_KEY` environment variable.
+Access 83 EmpirioLabs AI models through Mastra's model router. Authentication is handled automatically using the `EMPIRIOLABS_API_KEY` environment variable.
 
 Learn more in the [EmpirioLabs AI documentation](https://docs.empiriolabs.ai).
 
@@ -98,6 +98,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 393216,
     "inputCost": 1.32,
     "outputCost": 3.96
+  },
+  {
+    "model": "empiriolabs/ernie-5-5-flash-preview",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 0.21,
+    "outputCost": 0.8475
+  },
+  {
+    "model": "empiriolabs/ernie-light-dt-1-0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.8475,
+    "outputCost": 2.955
   },
   {
     "model": "empiriolabs/fugu-max",
@@ -194,6 +218,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 32768,
     "inputCost": null,
     "outputCost": null
+  },
+  {
+    "model": "empiriolabs/glm-4-6v-flashx",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 32768,
+    "inputCost": 0.04,
+    "outputCost": 0.4
   },
   {
     "model": "empiriolabs/glm-4-7-flash",
@@ -448,6 +484,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.44
   },
   {
+    "model": "empiriolabs/muse-glimmer-1-5-30b",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 32768,
+    "inputCost": 0.15,
+    "outputCost": 0.6
+  },
+  {
     "model": "empiriolabs/muse-glimmer-30b",
     "imageInput": true,
     "audioInput": false,
@@ -494,6 +542,66 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 1.25,
     "outputCost": 4.25
+  },
+  {
+    "model": "empiriolabs/nova-lite-1-0",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 317379,
+    "maxOutput": 10000,
+    "inputCost": 0.069,
+    "outputCost": 0.28
+  },
+  {
+    "model": "empiriolabs/nova-lite-2",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 0.36,
+    "outputCost": 3
+  },
+  {
+    "model": "empiriolabs/nova-micro-1-0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 133003,
+    "maxOutput": 10000,
+    "inputCost": 0.04,
+    "outputCost": 0.16
+  },
+  {
+    "model": "empiriolabs/nova-pro-1-0",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 317319,
+    "maxOutput": 10000,
+    "inputCost": 0.9,
+    "outputCost": 3.6
+  },
+  {
+    "model": "empiriolabs/qwen-audio-3-1-understanding",
+    "imageInput": false,
+    "audioInput": true,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 65536,
+    "maxOutput": 65536,
+    "inputCost": 1.06,
+    "outputCost": 0.48
   },
   {
     "model": "empiriolabs/qwen3-5-4b",
@@ -820,6 +928,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 2.7
   },
   {
+    "model": "empiriolabs/stepaudio-2-5-chat",
+    "imageInput": false,
+    "audioInput": true,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 262144,
+    "maxOutput": 131072,
+    "inputCost": 1.5,
+    "outputCost": 3.5
+  },
+  {
     "model": "empiriolabs/stepaudio-3-chat",
     "imageInput": false,
     "audioInput": true,
@@ -830,6 +950,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 1.5,
     "outputCost": 3.5
+  },
+  {
+    "model": "empiriolabs/unlimited-svg",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 32768,
+    "maxOutput": 32768,
+    "inputCost": 0.3,
+    "outputCost": 1.2
   }
 ]}
 />
@@ -870,7 +1002,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "empiriolabs/stepaudio-3-chat"
+      ? "empiriolabs/unlimited-svg"
       : "empiriolabs/deepseek-v4-1-flash-1017";
   }
 });

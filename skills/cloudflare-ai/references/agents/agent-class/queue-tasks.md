@@ -21,7 +21,7 @@ The Agents SDK provides a built-in queue system that allows you to schedule task
 
 ## Overview
 
-The queue system is built into the base `Agent` class. Tasks are stored in a SQLite table and processed automatically in FIFO (First In, First Out) order.
+The queue system is built into the base `Agent` class. Tasks are stored in the [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) in SQLite and processed automatically in FIFO (First In, First Out) order.
 
 ## `QueueItem` type
 
@@ -168,24 +168,24 @@ agent.dequeueAllByCallback("processEmail");
 
 ### `getQueue()`
 
-Retrieves a specific queued task by ID. This method is synchronous.
+Retrieves a specific queued task by ID. This method is asynchronous.
 
 ```ts
-getQueue<T>(id: string): QueueItem<T> | undefined
+async getQueue<T>(id: string): Promise<QueueItem<T> | undefined>
 ```
 
 **Parameters:**
 
 - `id` - The ID of the task to retrieve
 
-**Returns:** The `QueueItem` with parsed payload or `undefined` if not found
+**Returns:** A `Promise` that resolves to the `QueueItem` with parsed payload, or `undefined` if not found
 
-The payload is automatically parsed from JSON before being returned.
+The payload is automatically parsed from JSON before being returned. Always `await` the call before checking for absence — testing an unawaited `Promise` in `if (task)` always evaluates to truthy, even when no task exists.
 
 **Example:**
 
 ```js
-const task = agent.getQueue("abc123def");
+const task = await agent.getQueue("abc123def");
 if (task) {
 	console.log(`Task callback: ${task.callback}`);
 	console.log(`Task payload:`, task.payload);
@@ -193,7 +193,7 @@ if (task) {
 ```
 
 ```ts
-const task = agent.getQueue("abc123def");
+const task = await agent.getQueue("abc123def");
 if (task) {
 	console.log(`Task callback: ${task.callback}`);
 	console.log(`Task payload:`, task.payload);
@@ -202,10 +202,10 @@ if (task) {
 
 ### `getQueues()`
 
-Retrieves all queued tasks that match a specific key-value pair in their payload. This method is synchronous.
+Retrieves all queued tasks that match a specific key-value pair in their payload. This method is asynchronous.
 
 ```ts
-getQueues<T>(key: string, value: string): QueueItem<T>[]
+async getQueues<T>(key: string, value: string): Promise<QueueItem<T>[]>
 ```
 
 **Parameters:**
@@ -213,7 +213,7 @@ getQueues<T>(key: string, value: string): QueueItem<T>[]
 - `key` - The key to filter by in the payload
 - `value` - The value to match
 
-**Returns:** Array of matching `QueueItem` objects
+**Returns:** A `Promise` that resolves to an array of matching `QueueItem` objects
 
 This method fetches all queue items and filters them in memory by parsing each payload and checking if the specified key matches the value.
 
@@ -221,12 +221,12 @@ This method fetches all queue items and filters them in memory by parsing each p
 
 ```js
 // Find all tasks for a specific user
-const userTasks = agent.getQueues("userId", "12345");
+const userTasks = await agent.getQueues("userId", "12345");
 ```
 
 ```ts
 // Find all tasks for a specific user
-const userTasks = agent.getQueues("userId", "12345");
+const userTasks = await agent.getQueues("userId", "12345");
 ```
 
 ## How queue processing works
@@ -234,10 +234,10 @@ const userTasks = agent.getQueues("userId", "12345");
 1. **Validation**: When calling `queue()`, the method validates that the callback exists as a function on the agent.
 2. **Automatic processing**: After queuing, the system automatically attempts to flush the queue.
 3. **FIFO order**: Tasks are processed in the order they were created ( `created_at` timestamp).
-4. **Context preservation**: Each queued task runs with the same agent context (connection, request, email).
+4. **Agent instance context**: Each queued callback runs in the Agent instance's context ( `this` and [`getCurrentAgent()`](https://developers.cloudflare.com/agents/runtime/lifecycle/get-current-agent/) expose the `agent` instance), but it does not retain the originating `request`, `connection`, or `email` (those fields are `undefined`). Pass any serializable identifiers or job inputs you need in the task `payload` or store them in durable state.
 5. **Automatic dequeue**: Successfully executed tasks are automatically removed from the queue.
 6. **Error handling**: If a callback method does not exist at execution time, an error is logged and the task is skipped.
-7. **Persistence**: Tasks are stored in the `cf_agents_queues` SQL table and survive agent restarts.
+7. **Persistence**: Tasks are stored in the [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) in SQLite and survive agent restarts. Use the SDK queue methods to inspect or clean up tasks rather than querying internal tables directly.
 
 ## Queue callback methods
 
@@ -458,7 +458,7 @@ The queue system works with other Agent SDK features:
 
 - **State management**: Access agent state within queued callbacks.
 - **Scheduling**: Combine with [`schedule()`](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/) for time-based queue processing.
-- **Context**: Queued tasks maintain the original request context.
+- **Context**: Queued callbacks run with access to the Agent instance ( `this` and `getCurrentAgent().agent`), not the originating `request`, `connection`, or `email`. Include needed serializable identifiers or inputs in the task `payload` or store them in durable state.
 - **Database**: Uses the same database as other agent data.
 
 ## Limitations
@@ -469,13 +469,13 @@ The queue system works with other Agent SDK features:
 
 ## Queue vs Schedule
 
-Use **queue** when you want tasks to execute as soon as possible in order. Use [**schedule**](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/) when you need tasks to run at specific times or on a recurring basis.
+Use **queue** when you want tasks to execute as soon as possible in order. Use [**schedule**](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/) when you need tasks to run at specific times or on a recurring basis. Both are backed by the shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) in SQLite (legacy `cf_agents_queues` and `cf_agents_schedules` tables are migrated automatically). Use the SDK queue and schedule APIs for inspection and cleanup instead of querying private internal tables.
 
 | Feature | Queue | Schedule |
 | --- | --- | --- |
-| Execution timing | Immediate (FIFO) | Specific time or cron |
+| Execution timing | Immediate (FIFO) | Specific time, delay, interval, or cron |
 | Use case | Background processing | Delayed or recurring tasks |
-| Storage | `cf_agents_queues` table | `cf_agents_schedules` table |
+| Storage | Shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) | Shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) |
 
 ## Next steps
 
@@ -500,5 +500,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/#page","headline":"Queue tasks","description":"Add background tasks to a built-in FIFO queue for asynchronous processing within Cloudflare Agents.","url":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/og.png?v=63ff62770e95a3dd","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/#page","headline":"Queue tasks","description":"Add background tasks to a built-in FIFO queue for asynchronous processing within Cloudflare Agents.","url":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/og.png?v=63ff62770e95a3dd","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -186,7 +186,8 @@ sudo setfacl -m u:git:r /etc/ssh/sshd_config
 Current sync information can be found manually by running this Rake task on any
 node running Rails (Puma, Sidekiq, or Geo Log Cursor) on the Geo secondary site.
 
-GitLab does not verify objects that are stored in Object Storage. If you are using Object Storage, you will see all of the "verified" checks showing 0 successes. This is expected and not a cause for concern.
+By default, GitLab verifies objects that are stored in Object Storage by their size.
+If the `geo_object_storage_verification` feature flag is disabled, GitLab does not verify objects in Object Storage, and all of the "verified" checks show 0 successes.
 
 ```shell
 sudo gitlab-rake gitlab:geo:status
@@ -790,7 +791,7 @@ Consider these remediations in order:
 
 If you're experiencing high database load due to frequent Geo metrics collection, you can reduce the frequency of the `geo_metrics_update_worker` job. This adjustment can help alleviate database strain in large GitLab instances where metrics collection significantly impacts database performance.
 
-Increasing the interval means that your Geo metrics are updated less frequently. This results in metrics being out-of-date for longer periods of time, which may impact your ability to monitor Geo replication in real-time. If metrics are out-of-date for more than 10 minutes, the site is arbitrarily marked as "Unhealthy" in the Admin Area.
+Increasing the interval means that your Geo metrics are updated less frequently. This results in metrics being out-of-date for longer periods of time, which might impact your ability to monitor Geo replication in real-time. If metrics are out-of-date for more than 1 hour, the site is arbitrarily marked as "Unhealthy" in the **Admin** area.
 
 The following example sets the job to run every 30 minutes. Adjust the cron schedule based on your needs.
 

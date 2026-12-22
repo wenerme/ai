@@ -73,3 +73,21 @@ For `pull_request`, the test merge ref is `refs/pull/:prNumber/merge`.
 ## How do I share private actions and reusable workflows?
 
 Configure [cross-repository access](token-permissions.md#cross-repository-access).
+
+Reference them without credentials. The runner fetches them with `GITEA_TOKEN`.
+
+```yaml
+- uses: https://gitea.example.com/owner/private-action@v1
+```
+
+For actions on another host, check them out with a token and use them locally.
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    repository: owner/private-action
+    github-server-url: https://other.example.com
+    token: ${{ secrets.ACTION_TOKEN }}
+    path: private-action
+- uses: ./private-action
+```

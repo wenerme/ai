@@ -90,9 +90,9 @@ You may define up to 100 header rules. Each line in the `_headers` file has a 2,
 
 If a header is applied twice in the `_headers` file, the values are joined with a comma separator.
 
-Workers Static Assets stores rules keyed by path or URL pattern and evaluates matching rules in UTF-8 byte (lexicographical) order of the path or URL pattern, not in file order. For example, `/*` always runs before `/a/*` because `*` (`0x2A`) precedes `a` (`0x61`), regardless of which block appears first in `_headers`.
+Matching rules run in alphabetical (UTF-8 byte) order of their path or URL pattern, not in the order they appear in `_headers`. For example, `/*` always runs before `/a/*` because `*` sorts before `a`.
 
-If you define multiple blocks with the exact same path or URL pattern, Workers merges them into a single rule. Within any rule, all detach (`!` ) directives execute before header assignments. As a result, a later block for the exact same path cannot detach a header set by an earlier block for that path.
+Multiple blocks with the exact same pattern merge into a single rule. Within any rule, detach (`!` ) directives always run before header assignments. A second block for the same path cannot detach a header set in an earlier block for that path.
 
 Caution
 
@@ -108,14 +108,14 @@ To give one file a different value from the rule that already covers it, [detach
 
 ### Detach a header
 
-You can remove a Cloudflare default header or a header added by another matching rule by prepending the header name with an exclamation mark followed by a space (`! Header-Name`).
+To remove a Cloudflare default header or a header from an earlier matching rule, prefix the header name with `!` (for example, `! Header-Name`). Include the space after `!` — writing `!Header-Name` fails deployment with HTTP `400` (error `100324`: `Expected a colon-separated header pair`).
 
-Include a space after `!` (write `! Header-Name`, not `!Header-Name`). Omitting the space fails deployment with HTTP `400`, error code `100324` (`Expected a colon-separated header pair`).
+Because rules run in UTF-8 byte order, `!` only removes default headers or headers from patterns that sort earlier. Watch for two cases where a narrower pattern sorts before a broader one:
 
-Because matching rules run in UTF-8 byte order of the path or URL pattern, `!` removes a header only if it is a Cloudflare default header or was added by a rule whose pattern sorts earlier in UTF-8 byte order. Watch for patterns where a narrower rule sorts before a broader rule:
-
-- Digits ( `0`– `9`, `0x30`– `0x39`) sort before the placeholder character `:` ( `0x3A`). Because `/p/0.txt` runs before `/p/:name`, a `!` directive in `/p/0.txt` cannot detach a header set in `/p/:name`.
-- Relative paths starting with `/` ( `0x2F`) sort before absolute URLs starting with `https://` ( `0x68`). Because `/abs/item.txt` runs before `https://example.com/abs/*`, a `!` directive in `/abs/item.txt` cannot detach a header set in `https://example.com/abs/*`.
+| Narrower pattern | Broader pattern | Why `!` in the narrower rule has no effect |
+| --- | --- | --- |
+| `/p/0.txt` | `/p/:name` | Digits (`0`–`9`) sort before `:` |
+| `/abs/item.txt` | `https://example.com/abs/*` | Relative paths (`/`) sort before absolute URLs (`https://`) |
 
 ```txt
 /*
@@ -136,7 +136,7 @@ Detaching and setting the header again gives one file a different value for a he
   Cache-Control: public, max-age=604800
 ```
 
-`/assets/model.bin` is served with `Cache-Control: public, max-age=604800` alone. Because `/assets/*` (`*` is `0x2A`) always sorts before `/assets/model.bin` (`m` is `0x6D`) regardless of file order, reversing the two blocks produces the same `Cache-Control: public, max-age=604800` result.
+`/assets/model.bin` receives only `Cache-Control: public, max-age=604800`. Because `/assets/*` always sorts before `/assets/model.bin`, reversing the two blocks produces the same result.
 
 ### Match a path
 
@@ -230,5 +230,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/static-assets/headers/#page","headline":"Headers","description":"Learn about default and custom headers for Workers static assets, including Cache-Control, ETag, and Content-Type behavior.","url":"https://developers.cloudflare.com/workers/static-assets/headers/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/static-assets/headers/og.png?v=c0efe7f62561fc5f","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/static-assets/headers/#page","headline":"Headers","description":"Learn about default and custom headers for Workers static assets, including Cache-Control, ETag, and Content-Type behavior.","url":"https://developers.cloudflare.com/workers/static-assets/headers/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/static-assets/headers/og.png?v=c0efe7f62561fc5f","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

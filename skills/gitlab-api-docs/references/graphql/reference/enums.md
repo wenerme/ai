@@ -2564,7 +2564,7 @@ Outcome of a Sync of a DAP Software Factory configuration.
 | ----- | ----------- |
 | `FAILED` | Sync stopped before applying the file. |
 | `INVALID` | Nothing was applied because the file is not valid. |
-| `PARTIAL` | Some stages could not be applied. |
+| `PARTIAL` | Some stages could not be applied, or Publish did not turn on flows. |
 | `SYNCED` | Every stage was applied. |
 
 ## `DapFactoryTriggersBuildStatus`

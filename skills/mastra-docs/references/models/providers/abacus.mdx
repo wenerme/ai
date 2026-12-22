@@ -5,7 +5,7 @@ description: "Browse Abacus model IDs, capabilities, context windows, and pricin
 
 # [Abacus logo]Abacus
 
-Access 86 Abacus models through Mastra's model router. Authentication is handled automatically using the `ABACUS_API_KEY` environment variable.
+Access 88 Abacus models through Mastra's model router. Authentication is handled automatically using the `ABACUS_API_KEY` environment variable.
 
 Learn more in the [Abacus documentation](https://abacus.ai).
 
@@ -196,6 +196,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 40
   },
   {
+    "model": "abacus/claude-opus-5-6",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 4,
+    "outputCost": 20
+  },
+  {
     "model": "abacus/claude-sonnet-4-6",
     "imageInput": true,
     "audioInput": false,
@@ -221,6 +233,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "abacus/claude-sonnet-5-5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 2,
+    "outputCost": 10
+  },
+  {
+    "model": "abacus/claude-sonnet-5-6",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,

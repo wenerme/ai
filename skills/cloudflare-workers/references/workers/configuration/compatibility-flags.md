@@ -620,9 +620,9 @@ Previously, only basic `Error` types were serialized, and own properties added t
 | **Flag to enable** | `enable_python_external_sdk` |
 | **Flag to disable** | `disable_python_external_sdk` |
 
-Starting `2026-04-21`, [Python Workers](https://developers.cloudflare.com/workers/languages/python/) expect the `workers-runtime-sdk` package (`workers-py` version `1.9` or later) to be bundled by `pywrangler` rather than provided implicitly by the Workers runtime.
+Starting `2026-04-21`, [Python Workers](https://developers.cloudflare.com/workers/languages/python/) load the `workers` SDK from the bundled `workers-runtime-sdk` package instead of the Workers runtime. Projects deployed with `pywrangler` (`workers-py` `1.9` or later) bundle this package automatically.
 
-When uploading a Python Worker directly through the Cloudflare API without vendored SDK files, include `"disable_python_external_sdk"` in `compatibility_flags`. Otherwise, compatibility dates on or after `2026-04-21` fail at runtime with `ModuleNotFoundError: No module named 'workers'`.
+If you upload a Python Worker directly through the Cloudflare API without vendoring `workers-runtime-sdk`, include `"disable_python_external_sdk"` in `compatibility_flags`. Without it, Workers using a compatibility date of `2026-04-21` or later fail with `ModuleNotFoundError: No module named 'workers'`.
 
 ### Use an isolated PID namespace for containers
 
@@ -1635,13 +1635,13 @@ const response = await fetch(request);
 | --- | --- |
 | **Flag to disable** | `global_fetch_private_origin` |
 
-When the `global_fetch_strictly_public` compatibility flag is enabled, the global [`fetch()` function](https://developers.cloudflare.com/workers/runtime-apis/fetch/) routes requests as if they were made from the public Internet.
+When the `global_fetch_strictly_public` compatibility flag is turned on, the global [`fetch()` function](https://developers.cloudflare.com/workers/runtime-apis/fetch/) routes requests as if they were made from the public Internet.
 
-Requests to a Worker's own zone route through Cloudflare's public front door so Cloudflare WAF, Access, and Worker routes apply — including potentially looping back to the same Worker — rather than bypassing Cloudflare directly to the zone's origin server. When `global_fetch_strictly_public` is not enabled, same-zone global `fetch()` requests go directly to the zone's origin server, ignoring Workers mapped to the URL and bypassing Cloudflare security settings.
+With this flag on, requests to the Worker's own zone pass through Cloudflare's front door instead of going directly to the origin server. Cloudflare WAF, Access, and Worker routes apply, which means a request can loop back to the same Worker. Without this flag, same-zone global `fetch()` calls go straight to the origin server, skipping Workers and Cloudflare security settings.
 
 This flag applies only to global `fetch()` calls on deployed Workers. It does not affect requests made through bindings (such as service bindings) and has no effect in local `workerd`.
 
-Regardless of whether `global_fetch_strictly_public` is enabled, Cloudflare's edge blocks outbound `fetch()` requests to private, loopback, link-local, and internal Cloudflare IP addresses. Public IP literals remain allowed. For exact status codes, blocked CIDR ranges, and redirect handling guidance for untrusted URLs, refer to [Outbound `fetch()` IP protections](https://developers.cloudflare.com/workers/runtime-apis/fetch/#outbound-fetch-ip-protections).
+Regardless of this flag, Cloudflare's edge blocks direct IP literals (except Cloudflare's `1.1.1.1` resolver endpoints) and hostnames that resolve to private, loopback, link-local, broadcast, or internal Cloudflare IP ranges. For status codes, blocked ranges, and redirect guidance, refer to [Outbound `fetch()` IP protections](https://developers.cloudflare.com/workers/runtime-apis/fetch/#outbound-fetch-ip-protections).
 
 ### Handle cross-request promise resolution correctly
 

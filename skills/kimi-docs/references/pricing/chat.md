@@ -17,7 +17,7 @@ agent:
 
 ### K3 系列模型
 
-K3 系列模型均支持 1,048,576 tokens 上下文窗口。
+K3 系列模型均支持 1,048,576 tokens 上下文窗口。**`kimi-k3.2-flash`暂未上线 API 开放平台，如有采购需求，请 [联系销售](https://www.kimi.com/contact-sales)**。
 
 <table>
   <thead>

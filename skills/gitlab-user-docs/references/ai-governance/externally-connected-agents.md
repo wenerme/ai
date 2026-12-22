@@ -1,10 +1,10 @@
 # Connect external agents to the AI Governance dashboard
 
-Record Claude Code, OpenCode, Cursor, and Codex sessions with the GitLab CLI so they appear on the AI Governance dashboard as external agents.
+Record Claude Code, Cursor, Codex, and OpenCode sessions with the GitLab CLI so they appear on the AI Governance dashboard as external agents.
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
-- Status: Limited availability
+- Status: Beta
 
 - Session capture for coding agents [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245529) in GitLab 19.3 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_agent_session_tracking`. Disabled by default.
 - Cursor and Codex sessions [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260978) in GitLab 19.5.
@@ -14,8 +14,13 @@ Record Claude Code, OpenCode, Cursor, and Codex sessions with the GitLab CLI so 
 > The availability of this feature is controlled by a feature flag.
 > For more information, see the history.
 
-When coding agents such as Claude Code, OpenCode, Cursor, and Codex run on a developer's computer,
-the AI Governance dashboard can show them as external agents through the GitLab CLI (`glab`).
+You can use the GitLab CLI (`glab`) to connect local coding agents to the AI Governance dashboard.
+The `--agents` flag accepts these supported agents:
+
+- Claude Code (`claude-code`)
+- Cursor (`cursor`)
+- Codex (`codex`)
+- OpenCode (`opencode`)
 
 External agents can also run in CI/CD pipelines as
 [AI Catalog external agents](../duo_agent_platform/agents/external.md).
@@ -56,10 +61,10 @@ Sessions in folders without such a remote are not sent.
   [external agents](../duo_agent_platform/agents/external.md#turn-external-agents-on-or-off)
   that run in CI/CD pipelines, and it also controls session capture.
   Turning it off stops the sessions of local coding agents too.
-- [AI Governance turned on](#turn-on-ai-governance) for the group. It is off by default.
+- [AI Governance turned on](settings.md#turn-on-ai-governance) for the group. It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled,
   which it is not by default.
--  [turned on](#turn-on-ai-governance)
+-  [turned on](settings.md#turn-on-ai-governance)
   for the group. It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
 - On GitLab.com, a project in a group. Sessions for projects in a personal namespace are not recorded.
@@ -85,9 +90,8 @@ AI Governance is off by default. When the `ai_governance_session_gate` feature f
 GitLab rejects the sessions that `glab` sends until AI Governance and
  are turned on.
 
-Turn them on for a group. The settings are applied to all its subgroups and projects
-in the background, which can take a few minutes.
-On GitLab.com, projects in a personal namespace are not supported.
+For what these settings control and other ways to change them, see
+[AI Governance settings](settings.md#turn-on-ai-governance).
 
 Prerequisites:
 
@@ -107,16 +111,28 @@ curl --request PUT \
 
 To stop subgroup Owners from turning them off, also set `lock_ai_governance_enabled`
 and `lock_ai_governance_external_agents_dashboard_enabled` to `true`.
+For more information, see [cascade and locks](settings.md#cascade-and-locks).
 
 ## Set up session capture
 
-Set up session capture once for each user account on each computer that runs an agent.
-The commands in this section are documented in the
-[`glab minder` reference](https://docs.gitlab.com/cli/minder/).
+For each user account on each computer that runs an agent:
 
-Choose the agents to capture with `--agents`.
-Without it, `glab minder setup` sets up the agents from earlier runs, or Claude Code if there are none.
-`glab` asks for confirmation. If calling `glab` in a script, pass `--yes`.
+1. To connect the agents on this computer, run:
+
+   ```shell
+   glab minder setup --agents <agents>
+   ```
+
+   Replace `<agents>` with one or more supported agent IDs, separated by commas.
+1. To check the connection, run:
+
+   ```shell
+   glab minder doctor
+   ```
+
+If you omit `--agents`, `glab minder setup` uses the agents you connected earlier, or Claude Code if you have not connected any agents.
+`glab` asks for confirmation. If you run `glab minder setup` in a script, pass `--yes`.
+For more setup options, see the [GitLab CLI command reference](https://docs.gitlab.com/cli/minder/).
 
 Each run adds to the agents that earlier runs set up.
 For example, if you capture Cursor and Codex sessions, run `glab minder setup --agents opencode`.
@@ -190,13 +206,7 @@ To stop capturing Cursor and Codex sessions, run `glab minder setup --uninstall`
 
 ### Verify the setup
 
-To check that session capture is configured correctly, run:
-
-```shell
-glab minder doctor
-```
-
-The command:
+The `glab minder doctor` command:
 
 - Checks that `glab` is signed in to your default GitLab host and is in your `PATH`.
 - Checks that the Claude Code hooks are in `~/.claude/settings.json` and that the GitLab API is reachable.
@@ -344,12 +354,74 @@ Without the Stop hook, the background job also skips Claude Code sessions.
 
 Sessions already sent to GitLab stay on the dashboard.
 
+## `glab minder` reference
+
+The `setup`, `doctor`, and `audit` subcommands manage session capture. Except for
+`glab minder update`, `glab` forwards other subcommands to the GitLab Endpoint Agent Platform
+binary (`agent-client`). The binary runs only on Linux. This restriction does not apply to
+`glab minder setup`, `glab minder doctor`, or `glab minder audit`, which run on both Linux and macOS.
+
+### Flags and update command
+
+`glab` handles these flags directly:
+
+- `--install`: Install the binary without running it.
+- `--update`: Check for and install updates to the binary. Equivalent to `glab minder update`.
+- `--yes`: Skip confirmation prompts.
+
+### Configuration keys
+
+Use these `glab` configuration keys to control how `glab` uses `agent-client`:
+
+- `minder_cli_auto_run`: Set to `true` to skip the run confirmation prompt.
+- `minder_cli_auto_download`: Set to `true` to skip the download confirmation prompt.
+- `minder_cli_binary_path`: Set to the path of a local binary to use instead of the managed binary.
+
+### Environment variables
+
+You can also set these environment variables:
+
+- `GLAB_MINDER_CLI_BINARY_PATH`: Set to the path of a local binary to use instead of the managed binary.
+  `glab` skips downloads, version checks, and updates for the local binary.
+- `GLAB_MINDER_CLI_AUTO_DOWNLOAD`: Set to `true` to skip the download confirmation prompt.
+- `GLAB_MINDER_CLI_AUTO_RUN`: Set to `true` to skip the run confirmation prompt.
+
+To download and run the managed binary in a non-interactive environment such as CI,
+set both `GLAB_MINDER_CLI_AUTO_DOWNLOAD` and `GLAB_MINDER_CLI_AUTO_RUN` to `true`.
+
+### Examples
+
+To install the GitLab Endpoint Agent Platform and configure its Claude Code hook, run:
+
+```shell
+glab minder install
+glab minder hook claude-code
+```
+
+To show the binary version, run:
+
+```shell
+glab minder version
+```
+
+To install the managed binary without running it, use:
+
+```shell
+glab minder --install
+```
+
+To check for and install updates to the managed binary, run:
+
+```shell
+glab minder update
+```
+
 ## Troubleshooting
 
 | Problem | Cause | Resolution |
 |---------|-------|------------|
 | `glab minder doctor` reports a failed check. | The setup on this computer is incomplete. | Follow the fix that the check prints. |
-| The last-run line of `glab minder doctor` says governance is not enabled for a project. | [AI Governance](#turn-on-ai-governance) or  is not turned on for the group, or the project is in a personal namespace on GitLab.com. GitLab reports this only when the `ai_governance_session_gate` feature flag is enabled. | Ask a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator to turn both settings on. Projects in a personal namespace on GitLab.com are not supported. |
+| The last-run line of `glab minder doctor` says governance is not enabled for a project. | [AI Governance](settings.md#turn-on-ai-governance) or  is not turned on for the group, or the project is in a personal namespace on GitLab.com. GitLab reports this only when the `ai_governance_session_gate` feature flag is enabled. | Ask a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator to turn both settings on. Projects in a personal namespace on GitLab.com are not supported. |
 | `glab minder audit sync --all` prints a `403 Forbidden` warning, or `glab minder doctor` shows it as the last run's error. | Your role on the project is below Developer, the group does not have GitLab Duo Agent Platform,  is turned off for the top-level group or the project is in a personal namespace on GitLab.com (both when the `ai_governance_session_gate` feature flag is disabled), or a group Owner revoked this computer's agent identity. For Claude Code and OpenCode in a fork checkout, the session went to the upstream project. | Check the role and the settings with a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator. In a fork checkout, run `glab repo set-default` and choose the project the sessions should go to. |
 | A session appears, but has no events or tool calls. | **Store AI audit events** is turned off for the group or project. | Turn the setting on. You need the Owner or Security Manager role. Events from before the change are not recorded. |
 | A session was sent, but is not on the dashboard. | The dashboard reads data that is processed in the background, or the filters exclude the session. | Set  to  or , check the date range, then wait a few minutes and reload the page. |

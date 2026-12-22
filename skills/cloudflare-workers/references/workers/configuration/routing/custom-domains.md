@@ -48,7 +48,7 @@ You cannot create a Custom Domain on a hostname with an existing CNAME DNS recor
 
 Reassign a Custom Domain via the API
 
-Reassigning a Custom Domain that is already attached to another Worker via `PUT /accounts/{account_id}/workers/domains` returns HTTP `409` (error code `100116`) unless you pass `"override_existing_origin": true` in the request body.
+To move a Custom Domain from another Worker with `PUT /accounts/{account_id}/workers/domains`, set `"override_existing_origin": true` in the request body. Without it, the request returns HTTP `409` (error code `100116`).
 
 ### Set up a Custom Domain in the dashboard
 
@@ -89,7 +89,7 @@ export default defineConfig({
   	name: "shop",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-21",
+  	compatibilityDate: "2026-12-22",
   	domains: ["shop.example.com"],
   },
 });
@@ -131,7 +131,7 @@ export default defineConfig({
   	name: "shop",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-21",
+  	compatibilityDate: "2026-12-22",
   	domains: ["shop.example.com", "shop-two.example.com"],
   },
 });
@@ -310,5 +310,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#page","headline":"Custom Domains","description":"Connect a Cloudflare Worker to a domain or subdomain with automatic DNS and certificate management.","url":"https://developers.cloudflare.com/workers/configuration/routing/custom-domains/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/routing/custom-domains/og.png?v=e0a6245914b36406","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#page","headline":"Custom Domains","description":"Connect a Cloudflare Worker to a domain or subdomain with automatic DNS and certificate management.","url":"https://developers.cloudflare.com/workers/configuration/routing/custom-domains/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/routing/custom-domains/og.png?v=e0a6245914b36406","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

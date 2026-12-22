@@ -145,7 +145,7 @@ To restrict network access, you can [add your resource to a private network](htt
 
 After creating your resource, deploy a Claude model to make it available for API calls.
 
-Before you deploy Claude Opus 5.6 for this page’s examples, check its [data retention requirement](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#models-that-require-data-retention). That model is [hosted on Anthropic](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options) only. If you need Azure hosting or a US Data Zone deployment, choose a [model hosted on Azure](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments).
+Before you deploy Claude Opus 5.6, check its [data retention requirement](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#models-that-require-data-retention). That model is [hosted on Anthropic](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options) only. If you need Azure hosting or a US Data Zone deployment, choose a [model hosted on Azure](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments).
 
 To deploy a model in the new Foundry portal (the **New Foundry** toggle is on), follow these steps:
 
@@ -716,7 +716,7 @@ Deployments hosted on Azure also replace [images from MCP tools](https://platfor
 
 ## Legacy zero data retention and HIPAA readiness
 
-You can request two data handling arrangements under either [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options):
+You can request two data handling arrangements:
 
 * **[Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention):** Available to eligible customers, on request and subject to Anthropic’s approval.
 * **[HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#hipaa-readiness):** Use this arrangement if your organization handles protected health information (PHI). Claude in Microsoft Foundry is an eligible service if you meet the requirements.

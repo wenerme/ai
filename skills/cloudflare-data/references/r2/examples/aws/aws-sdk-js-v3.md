@@ -25,13 +25,35 @@ JavaScript or TypeScript users may continue to use the [`@aws-sdk/client-s3` ↗
 
 Using the SDK in a Worker
 
-The AWS SDK for JavaScript v3 works in [Workers](https://developers.cloudflare.com/workers/) with the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) compatibility flag enabled. Operations that parse an XML response, such as `ListObjectsV2`, `CopyObject`, `DeleteObjects`, and multipart uploads, can fail with `ReferenceError: DOMParser is not defined` when bundled for Workers. This happens because the `browser` field of `@aws-sdk/xml-builder` swaps in a parser that depends on `DOMParser`, which the Workers runtime does not provide. To work around this, install `@aws-sdk/xml-builder` as a direct dependency (for example, `npm i @aws-sdk/xml-builder`) so that it resolves from your project root, then alias the package to its CommonJS build:
+When your [Worker](https://developers.cloudflare.com/workers/) uses the Wrangler bundler, enable the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) compatibility flag. Operations that parse an XML response, such as `ListObjectsV2`, `CopyObject`, `DeleteObjects`, and multipart uploads, can fail with `ReferenceError: DOMParser is not defined`. By default, the bundler selects the browser build of `@aws-sdk/xml-builder`, which depends on `DOMParser`. The Workers runtime does not provide `DOMParser`.
+
+To work around this, install `@aws-sdk/xml-builder` as a direct dependency so the alias can resolve from your project root:
+
+npmyarnpnpmbun
+
+```
+npm i @aws-sdk/xml-builder
+```
+
+```
+yarn add @aws-sdk/xml-builder
+```
+
+```
+pnpm add @aws-sdk/xml-builder
+```
+
+```
+bun add @aws-sdk/xml-builder
+```
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
 Cloudflare CLI
 
-In `cloudflare.config.ts`, enable `nodejs_compat`:
+This workaround applies to `cf` projects that use the [Wrangler bundler](https://developers.cloudflare.com/cf/wrangler/migrate/#choose-a-bundler), not the Vite bundler.
+
+Set `compatibilityFlags` in `cloudflare.config.ts`. Replace `<COMPATIBILITY_DATE>` with your project's compatibility date and keep any other flags you already use:
 
 *cloudflare.config.tsts*
 
@@ -41,7 +63,7 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
 	worker: {
-		name: "my-worker",
+		name: "r2-worker",
 		entrypoint,
 		compatibilityDate: "<COMPATIBILITY_DATE>",
 		compatibilityFlags: ["nodejs_compat"],
@@ -49,31 +71,29 @@ export default defineConfig({
 });
 ```
 
-In `vite.config.ts`, alias `@aws-sdk/xml-builder` to its CommonJS build:
+Alias the package to its CommonJS build in `wrangler.config.ts`:
 
-*vite.config.tsts*
+*wrangler.config.tsts*
 
 ```ts
-import { defineConfig } from "vite";
-import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineWranglerConfig } from "wrangler/experimental-config";
 
-export default defineConfig({
-	plugins: [cloudflare()],
-	resolve: {
-		alias: {
-			"@aws-sdk/xml-builder": "@aws-sdk/xml-builder/dist-cjs/index.js",
-		},
+export default defineWranglerConfig({
+	alias: {
+		"@aws-sdk/xml-builder": "@aws-sdk/xml-builder/dist-cjs/index.js",
 	},
 });
 ```
 
 Wrangler
 
+Set the compatibility flag and alias the package to its CommonJS build in your Wrangler configuration:
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Set this to today's date
-  "compatibility_date": "2026-12-08",
+  "compatibility_date": "2026-12-22",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -85,7 +105,7 @@ Wrangler
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-22"
 compatibility_flags = ["nodejs_compat"]
 
 [alias]
@@ -96,7 +116,7 @@ If you only need object reads and writes from a Worker, the [R2 Workers API bind
 
 Note
 
-To test S3 clients against a local bucket during `cf dev` or `wrangler dev`, configure the experimental [local S3-compatible endpoint](https://developers.cloudflare.com/r2/local-development/#serve-buckets-over-the-s3-api).
+To test an S3 client running outside the Worker, [configure a bucket for the experimental local S3-compatible endpoint](https://developers.cloudflare.com/r2/local-development/#configure-a-bucket). Use the example in the linked guide to add local S3 credentials for `cf dev` or `wrangler dev`.
 
 ```ts
 import {
@@ -272,5 +292,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/#page","headline":"aws-sdk-js-v3","description":"Configure the AWS SDK for JavaScript v3 to work with Cloudflare R2.","url":"https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/og.png?v=b3b1215c38bb1dfd","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/#page","headline":"aws-sdk-js-v3","description":"Configure the AWS SDK for JavaScript v3 to work with Cloudflare R2.","url":"https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/og.png?v=b3b1215c38bb1dfd","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

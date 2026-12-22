@@ -26,7 +26,7 @@ Use `self:` for actions and workflows on your instance.
 - [`schedule`](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule) accepts `@yearly`, `@monthly`, `@weekly`, `@daily` and `@hourly`.
 - [`merge_group`](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onmerge_groupbranchesbranches-ignore) accepts `paths` and `paths-ignore`.
 - Gitea ignores [`jobs.<job_id>.environment`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idenvironment).
-- Gitea checks [context availability](https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability) in `run-name`, `jobs.<job_id>.if` and `jobs.<job_id>.with`.
+- Gitea checks [context availability](https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability) in `run-name`, `uses`, `jobs.<job_id>.if` and `jobs.<job_id>.with`.
 - For reusable workflows, use `secrets: inherit` or map secrets directly to `${{ secrets.NAME }}`.
 
 ## Permissions

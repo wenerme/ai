@@ -70,7 +70,7 @@ Prerequisites:
 - On GitLab Self-Managed and GitLab Dedicated, [ClickHouse is configured and enabled for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics).
   Without it, the  tile does not show, and the tool call cards
   and the  card show an empty state.
-- [AI Governance turned on](externally-connected-agents.md#turn-on-ai-governance) for the group or project.
+- [AI Governance turned on](settings.md#turn-on-ai-governance) for the group or project.
   It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
   Without AI Governance, the summary tiles and most cards show no data.

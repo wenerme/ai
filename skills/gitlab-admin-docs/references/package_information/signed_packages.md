@@ -16,9 +16,9 @@ to delivery to our community.
 
 ## GnuPG Public Keys
 
-All packages are signed with [GnuPG](https://www.gnupg.org/), in a method appropriate for their format. The key used to
-sign these packages can be found on [MIT PGP Public Key Server](https://pgp.mit.edu) at
-[`0x3cfcf9baf27eab47`](https://pgp.mit.edu/pks/lookup?op=vindex&search=0x3CFCF9BAF27EAB47).
+All packages are signed with [GnuPG](https://www.gnupg.org/), in a method appropriate for their format.
+To get the key that signs current packages, see
+[current package signing key](https://docs.gitlab.com/omnibus/update/package_signatures/#current-package-signing-key).
 
 ## Verifying Signatures
 

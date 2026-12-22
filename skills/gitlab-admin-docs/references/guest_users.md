@@ -17,7 +17,7 @@ Users with the Guest role:
   - Incident reports
   - Issues and epics
   - Licenses
-- Cannot create projects, groups, and snippets in their personal namespaces.
+- Can create groups and personal projects by default. On GitLab Self-Managed and GitLab Dedicated, an administrator can turn this off with the  setting.
 - Cannot modify existing data they didn't create.
 - Cannot view code in projects.
 

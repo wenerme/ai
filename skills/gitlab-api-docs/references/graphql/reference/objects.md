@@ -158,8 +158,10 @@ Permission that belongs to a granular scope.
 | `boundaries` | [`[PermissionBoundary!]!`](enums.md#permissionboundary) | List of resource types that the permission can be applied to. |
 | `category` | [`String!`](scalars.md#string) | Permission category. |
 | `categoryName` | [`String!`](scalars.md#string) | Display name of the permission category. |
+| `deprecated` | [`Boolean!`](scalars.md#boolean) | Indicates the permission is deprecated. A deprecated permission cannot be assigned. |
 | `description` | [`String!`](scalars.md#string) | Description of the permission. |
 | `name` | [`String!`](scalars.md#string) | Name of the permission. |
+| `replacedBy` | [`[String!]!`](scalars.md#string) | Permissions that replace a deprecated permission. Empty for any other permission, and for a deprecated permission that can no longer be assigned. |
 | `resource` | [`String!`](scalars.md#string) | Resource of the permission. |
 | `resourceDescription` | [`String!`](scalars.md#string) | Description of the resource. |
 | `resourceName` | [`String!`](scalars.md#string) | Display name of the resource. |
@@ -840,7 +842,7 @@ State of a Software Factory configured in a project.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `definitionUpdateAvailable` | [`Boolean!`](scalars.md#boolean) | Indicates the triggers of the Software Factory were built from a factory definition version older than the current one. Always `false` when the Software Factory has no triggers. |
-| `lastTriggersBuild` | [`DapFactoryTriggersBuild`](#dapfactorytriggersbuild) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Outcome of the last run that built the triggers of the Software Factory. `null` when the Software Factory is disabled or no recent outcome is kept. |
+| `lastTriggersBuild` | [`DapFactoryTriggersBuild`](#dapfactorytriggersbuild) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Outcome of the last run that built the triggers of the Software Factory. `null` when no recent outcome is kept. |
 | `mustUpdate` | [`Boolean!`](scalars.md#boolean) | Indicates the triggers of the Software Factory were built from a factory definition version below the minimum version of the current definition, so they are off until the project updates the Software Factory. Always `false` when the Software Factory has no triggers. |
 | `newerVersionAvailable` | [`Boolean!`](scalars.md#boolean) | Indicates the Software Factory has a released version newer than the version the project is pinned to. Always `false` when the project tracks the latest version. |
 
@@ -1947,6 +1949,7 @@ Paginated collection of [`AiModelSelectionOfferedModel`](#aimodelselectionoffere
 | `duoProjectMemoryEnabled` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Indicates whether project memory is allowed for the namespace. |
 | `duoWorkflowMcpEnabled` | [`Boolean!`](scalars.md#boolean) | Indicates whether the namespace has MCP enabled. |
 | `externalAgentAuditEventContentEnabled` | [`Boolean!`](scalars.md#boolean) | Indicates whether AI audit events from external agent sessions that glab uploads keep content. When false, they keep metadata only. Set on the top-level group, which applies it to all its subgroups and projects. |
+| `fileAttachmentsAllowed` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Indicates whether the current user can attach files in GitLab Duo Chat in the namespace. The same answer as `fileAttachmentsAllowed` of a session there, available before one exists. Returns `false` when the `dap_web_chat_file_attachments` feature flag is disabled. On GitLab.com, the top-level group setting decides. On GitLab Self-Managed and GitLab Dedicated, the instance setting decides. |
 | `promptInjectionProtectionLevel` | [`PromptInjectionProtectionLevel!`](enums.md#promptinjectionprotectionlevel) | Level of prompt injection protection for the namespace. |
 | `webSearchEnabled` | [`Boolean!`](scalars.md#boolean) | Indicates whether web search is allowed in GitLab Duo Chat for the namespace. |
 
@@ -8122,8 +8125,8 @@ Outcome of the last Sync of a DAP Software Factory configuration.
 | `commitSha` | [`String`](scalars.md#string) | Commit of the default branch that was synced. |
 | `createdStages` | [`[String!]!`](scalars.md#string) | Stages whose triggers were created. |
 | `deletedStages` | [`[String!]!`](scalars.md#string) | Stages whose triggers were deleted. |
-| `errors` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Why the Sync did not apply the file, or applied only part of it, when its status is `INVALID`, `FAILED`, or `PARTIAL`. |
-| `failedStages` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Stages whose triggers could not be applied. |
+| `errors` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Why the Sync or Publish did not apply the file when its status is `INVALID` or `FAILED`, or why Publish did not turn on flows when its status is `PARTIAL`. |
+| `failedStages` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Stages whose triggers could not be applied. Lists the failures of a Sync with status `PARTIAL`. |
 | `status` | [`DapFactorySyncStatus!`](enums.md#dapfactorysyncstatus) | Outcome of the Sync. |
 | `syncedAt` | [`Time`](scalars.md#time) | Timestamp of when the Sync ran. |
 | `updatedStages` | [`[String!]!`](scalars.md#string) | Stages whose triggers were updated. |
@@ -8153,7 +8156,6 @@ Trigger that the last triggers build of a Software Factory could not build.
 | ---- | ---- | ----------- |
 | `key` | [`String!`](scalars.md#string) | Key of the trigger in the Software Factory definition. |
 | `message` | [`String`](scalars.md#string) | Why the trigger could not be built. |
-| `reason` | [`String`](scalars.md#string) | Machine-readable reason the trigger could not be built. Not a stable set of values. |
 | `stage` | [`String`](scalars.md#string) | Stage of the trigger. `null` for a trigger that belongs to no stage. |
 | `triggerPaused` | [`Boolean!`](scalars.md#boolean) | Indicates the existing trigger was paused because its flow is missing or invalid. |
 
