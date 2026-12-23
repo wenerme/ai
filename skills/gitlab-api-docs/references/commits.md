@@ -205,7 +205,7 @@ If successful, returns [`201 Created`](rest/troubleshooting.md#status-codes) and
 | `message`         | string | Full commit message. |
 | `parent_ids`      | array  | Array of parent commit SHAs. |
 | `short_id`        | string | Short SHA of the created commit. |
-| `stats`           | object | Statistics about the commit (additions, deletions, total). |
+| `stats`           | object | Statistics about the commit (additions, deletions, total). Omitted if `stats` is `false` or if the statistics cannot be loaded, for example because of a timeout on a large commit. |
 | `status`          | string | Status of the commit. |
 | `title`           | string | Title of the commit message. |
 | `web_url`         | string | Web URL of the commit. |
@@ -339,7 +339,7 @@ If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the 
 | `message`         | string | Full commit message. |
 | `parent_ids`      | array  | Array of parent commit SHAs. |
 | `short_id`        | string | Short SHA of the commit. |
-| `stats`           | object | Statistics about the commit (additions, deletions, total). |
+| `stats`           | object | Statistics about the commit (additions, deletions, total). Omitted if `stats` is `false` or if the statistics cannot be loaded, for example because of a timeout on a large commit. |
 | `status`          | string | Status of the commit. |
 | `title`           | string | Title of the commit message. |
 | `web_url`         | string | Web URL of the commit. |
@@ -1058,7 +1058,7 @@ POST /projects/:id/statuses/:sha
 | `state`             | string            | Yes      | The state of the status. Can be one of the following: `pending`, `running`, `success`, `failed`, `canceled`, `skipped`. |
 | `coverage`          | float             | No       | The total code coverage. |
 | `description`       | string            | No       | The short description of the status. Must be 255 characters or fewer. |
-| `name` or `context` | string            | No       | The label to differentiate this status from the status of other systems. Default value is `default`. |
+| `name` or `context` | string            | No       | The label to differentiate this status from the status of other systems. If both are set, `name` is used. If neither is set, the value is `default`. |
 | `pipeline_id`       | integer           | No       | The ID of the pipeline to set status. Use in case of several pipelines on the same SHA. |
 | `ref`               | string            | No       | The `ref` (branch or tag) to which the status refers. Must be 255 characters or fewer. |
 | `target_url`        | string            | No       | The target URL to associate with this status. Must be 255 characters or fewer. |

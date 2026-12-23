@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Callable, Dict, List, Tuple
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
@@ -73,6 +73,7 @@ from typography_summary import format_typography, summarize_svg_typography
 
 from . import (
     diagnostics,
+    image_occlusion,
     image_references,
     line_geometry,
     panel_spacing,
@@ -1616,6 +1617,8 @@ class SVGQualityChecker:
                     self._check_opaque_pattern_overlay(root, result)
                     self._check_readability(root, svg_path, result, content)
                     self._check_cjk_orphan_wraps(root, result)
+                    if self.canonical_authoring:
+                        self._check_production_copy(root, result)
                     self._check_panel_spacing(root, result)
                     self._record_craft_page(root, svg_path)
 
@@ -3230,31 +3233,40 @@ class SVGQualityChecker:
         return False
 
     @staticmethod
-    def _has_shaped_image_clip(
+    def _resolved_image_clip(
         display_owner: ET.Element,
-        crop,
+        target: ET.Element,
         definitions: Dict[str, ET.Element],
         duplicates: set[str],
         parent_by_id: Dict[int, ET.Element],
-    ) -> bool:
-        """Count only a resolved, effective clip on this placement."""
-        target = crop.image if crop is not None and crop.image.get('clip-path') else display_owner
+    ) -> ET.Element | None:
+        """Resolve a single visible clip using the native picture contract."""
         match = re.fullmatch(r'url\(#([^)]+)\)', target.get('clip-path', '').strip())
         if not match or match[1] in duplicates or _project_clip_path_errors is None:
-            return False
+            return None
         clip = definitions.get(match[1])
         if clip is None or clip.tag != f'{{{SVG_NS}}}clipPath':
-            return False
+            return None
         if _empty_clip_path_reason(target, definitions, parent_by_id):
-            return False
+            return None
 
         # Isolate this reference so an invalid sibling cannot suppress a valid clip.
         instance = ET.Element(f'{{{SVG_NS}}}svg')
         ET.SubElement(instance, f'{{{SVG_NS}}}defs').append(clip)
         instance.append(display_owner)
         try:
-            if _project_clip_path_errors(instance):
-                return False
+            return None if _project_clip_path_errors(instance) else clip
+        except (ValueError, ArithmeticError):
+            return None
+
+    @classmethod
+    def _has_shaped_image_clip(cls, display_owner, crop, definitions, duplicates, parent_by_id) -> bool:
+        """Count only a resolved, effective clip on this placement."""
+        target = crop.image if crop is not None and crop.image.get('clip-path') else display_owner
+        clip = cls._resolved_image_clip(display_owner, target, definitions, duplicates, parent_by_id)
+        if clip is None:
+            return False
+        try:
             if target is not display_owner:
                 # An inner clip uses the visible crop window in source coordinates.
                 frame = (crop.view_box_x, crop.view_box_y, crop.view_box_width, crop.view_box_height)
@@ -5189,10 +5201,10 @@ class SVGQualityChecker:
         )
 
     @classmethod
-    def _container_rect_bounds(
+    def _container_shape_bounds(
         cls, rect, parents, definitions, *, include_stroke: bool = False,
     ) -> text_containers.Bounds | None:
-        """Only filled rectangles can host text. Outlines also define panel gaps."""
+        """Resolve filled label backplates. Outlines also define panel gaps."""
         if cls._container_exempt(rect) or not cls._visible_panel_frame(rect, parents):
             return None
         try:
@@ -5200,7 +5212,15 @@ class SVGQualityChecker:
                 include_stroke and cls._visible_rect_paint(rect, parents, definitions, 'stroke')
             ):
                 return None
-            bounds = cls._rect_geometry(rect)
+            if _local_name(rect) == 'circle':
+                cx = _parse_project_geometry_length(rect.get('cx', '0'), 'cx')
+                cy = _parse_project_geometry_length(rect.get('cy', '0'), 'cy')
+                radius = _parse_project_geometry_length(rect.get('r'), 'r')
+                if radius <= 0:
+                    return None
+                bounds = (cx - radius, cy - radius, 2 * radius, 2 * radius)
+            else:
+                bounds = cls._rect_geometry(rect)
         except (TypeError, ValueError):
             return None
         return cls._transformed_rect_bounds(rect, bounds, parents)
@@ -5247,7 +5267,7 @@ class SVGQualityChecker:
             tag = _local_name(node)
             graphic_id = None
             if tag == 'rect':
-                bounds = cls._container_rect_bounds(node, parents, definitions, include_stroke=True)
+                bounds = cls._container_shape_bounds(node, parents, definitions, include_stroke=True)
                 parent = parents.get(id(node))
                 if parent is not None and not node.get('id') and parent.get('data-pptx-alt', '').strip():
                     graphic_id = id(parent)
@@ -5310,12 +5330,9 @@ class SVGQualityChecker:
         return False
 
     @classmethod
-    def _effective_line_opacity(cls, node: ET.Element, parents: dict[int, ET.Element], alpha: float) -> float:
-        """Multiply inherited group opacities with stroke-opacity and stroke alpha."""
-        op = alpha
-        stroke_op = _effective_presentation_value(node, 'stroke-opacity', parents)
-        if stroke_op is not None:
-            op *= _parse_project_opacity(stroke_op)
+    def _accumulated_opacity(cls, node: ET.Element, parents: dict[int, ET.Element]) -> float:
+        """Multiply object and ancestor opacity independently of paint channels."""
+        op = 1.0
         cur: ET.Element | None = node
         while cur is not None:
             style = _parse_inline_style(cur.get('style')) if _parse_inline_style is not None else {}
@@ -5334,7 +5351,7 @@ class SVGQualityChecker:
         parents: dict[int, ET.Element],
         canvas: text_containers.Bounds,
     ) -> None:
-        """Collect visible standalone <line> rules and axis-aligned text boxes for advisory geometry checks."""
+        """Check visible text lines against standalone rules and foreground pictures."""
         if _parse_project_geometry_length is None or _parse_project_paint is None or _transform_point is None:
             return
 
@@ -5367,7 +5384,10 @@ class SVGQualityChecker:
                 continue
             rx1, ry1 = _transform_point(matrix, x1, y1)
             rx2, ry2 = _transform_point(matrix, x2, y2)
-            opacity = cls._effective_line_opacity(node, parents, alpha)
+            opacity = cls._accumulated_opacity(node, parents) * alpha
+            stroke_op = _effective_presentation_value(node, 'stroke-opacity', parents)
+            if stroke_op is not None:
+                opacity *= _parse_project_opacity(stroke_op)
             if opacity <= 0:
                 continue
             group_id = None
@@ -5385,10 +5405,11 @@ class SVGQualityChecker:
                 element_id=node.get('id'),
             ))
 
-        if not rules:
+        pictures = bool(result.get('path') and root.find(f'.//{{{SVG_NS}}}image') is not None)
+        if not rules and not pictures:
             return
 
-        text_spans: list[line_geometry.TextSpan] = []
+        spans: dict[ET.Element, list[line_geometry.TextSpan]] = {}
         for owner, text_el, polys in collision_candidates:
             if cls._line_geometry_exempt(text_el, parents):
                 continue
@@ -5401,13 +5422,59 @@ class SVGQualityChecker:
                     continue
                 xs = [pt[0] for pt in quad]
                 ys = [pt[1] for pt in quad]
-                text_spans.append(line_geometry.TextSpan(
+                spans.setdefault(text_el, []).append(line_geometry.TextSpan(
                     left=min(xs), top=min(ys), right=max(xs), bottom=max(ys),
                     font_size=font_size, text=raw_text,
                     group_id=group_id, element_id=text_el.get('id'),
                 ))
 
-        line_geometry.check_lines(result, rules, text_spans, canvas)
+        if rules:
+            line_geometry.check_lines(result, rules, [s for lines in spans.values() for s in lines], canvas)
+        if pictures and spans:
+            cls._check_foreground_images(root, result, parents, spans)
+
+    @classmethod
+    def _check_foreground_images(cls, root, result, parents, spans) -> None:
+        """Only an image later in SVG paint order can obscure an earlier text line."""
+        earlier: list[line_geometry.TextSpan] = []
+        definitions = None
+        for node in root.iter():
+            if node in spans and not cls._is_invisible_text_paint(node, parents, check_color_alpha=True):
+                earlier.extend(spans[node])
+            if not earlier or node.tag != f'{{{SVG_NS}}}image':
+                continue
+            parent = parents.get(id(node))
+            nested = parent is not None and parent is not root and _local_name(parent) == 'svg'
+            owner = parent if nested else node
+            if cls._line_geometry_exempt(owner, parents) or cls._is_hidden_element(node, parents):
+                continue
+            if (_effective_presentation_value(node, 'filter', parents) or 'none') != 'none':
+                continue
+            crop = clip = None
+            try:
+                opacity = cls._accumulated_opacity(node, parents)
+                if nested:
+                    if _parse_project_nested_svg_crop is None:
+                        continue
+                    crop = _parse_project_nested_svg_crop(owner, parents)
+                    frame = crop.x, crop.y, crop.width, crop.height
+                    if node.get('clip-path'):
+                        if definitions is None:
+                            definitions = _project_definition_index(root)
+                        clip = cls._resolved_image_clip(owner, node, *definitions, parents)
+                        if clip is None:
+                            continue
+                else:
+                    frame = cls._rect_geometry(node)
+            except (TypeError, ValueError, ArithmeticError):
+                continue
+            if opacity < 0.9:
+                continue
+            bounds = cls._transformed_rect_bounds(owner, frame, parents)
+            matrix = cls._accumulated_transform_matrix(owner, parents)
+            if bounds and matrix:
+                image_occlusion.check_picture(result, owner, earlier, bounds, matrix, frame, opacity,
+                                              crop=crop, clip=clip)
 
     @classmethod
     def _alignment_shape(cls, node, parents, definitions, tag, preset):
@@ -5553,19 +5620,25 @@ class SVGQualityChecker:
         if not aligned or matrix is None or matrix[0] <= 0 or matrix[3] <= 0:
             return
         rects = []
+        previous = None
         for child in group:
             if child is text:
                 break
+            previous = child
             if _local_name(child) != 'rect':
                 continue
             bounds = rect_bounds(child)
             if bounds is not None:
                 rects.append(bounds)
-        if not rects:
-            return
         size *= matrix[3]
         anchor_x, baseline = _transform_point(matrix, lines[0][1], lines[0][2])
-        host = text_containers.infer_host(
+        circle = None
+        if (previous is not None and _local_name(previous) == 'circle' and len(lines) == 1
+                and _effective_presentation_value(text, 'text-anchor', parents) == 'middle'):
+            plate = rect_bounds(previous)
+            if plate and text_containers.matches_badge(plate, text_bounds, anchor_x, size):
+                circle = plate
+        host = circle or text_containers.infer_host(
             rects, canvas, anchor_x=anchor_x, baseline=baseline,
             center_x=(corners[0][0] + corners[1][0]) / 2, font_size=size,
         )
@@ -5576,6 +5649,8 @@ class SVGQualityChecker:
             host, text_bounds, font_size=size, line_count=len(lines), last_baseline=last_baseline,
         )
         if metrics:
+            if circle:
+                metrics['host_kind'] = 'circle'
             diagnostics.text_container_issue(
                 result, text, group_id, self._text_diagnostic_label(text), metrics,
             )
@@ -5627,7 +5702,7 @@ class SVGQualityChecker:
 
         @cache
         def rect_bounds(rect: ET.Element) -> text_containers.Bounds | None:
-            return self._container_rect_bounds(rect, parent_by_id, definitions)
+            return self._container_shape_bounds(rect, parent_by_id, definitions)
 
         collision_candidates: List[
             Tuple[ET.Element, ET.Element, List[Tuple[Tuple[Tuple[float, float], ...], float, bool]]]
@@ -6387,6 +6462,23 @@ class SVGQualityChecker:
                     'source_width': actual_w, 'source_height': actual_h,
                     'frame_width': display_w, 'frame_height': display_h, 'render_scale': render_scale,
                 }
+                if (self.canonical_authoring and not self.template_mode
+                        and align == 'none' and min(display_w, display_h) > 0):
+                    # An explicit crop selects a fraction of the raster. Compare
+                    # that region with the painted frame, never the full original.
+                    drift = self._stretch_deviation((display_w, display_h, 1, 1), (visible_w, visible_h))
+                    if drift is not None and drift > .02 + 1e-9:
+                        diagnostics.record(
+                            result, 'warning',
+                            f"Image {href} changes the selected aspect by {drift:.1%} "
+                            f"({visible_w:.1f}x{visible_h:.1f} into {display_w:.1f}x{display_h:.1f}). "
+                            "Use cover, contain or a crop matching the frame.",
+                            rule='image_stretch', repair_kind='layout_decision',
+                            element_id=display_owner.get('id') or image.get('id'),
+                            metrics=dict(image_metrics, visible_width=visible_w, visible_height=visible_h,
+                                         aspect_deviation=drift),
+                            fix_hint='Fit the selected region with photo_view or keep a subject visible with keep.',
+                        )
                 if render_scale > IMAGE_UPSCALE_WARN_RATIO:
                     diagnostics.record(
                         result, 'warning',
@@ -7884,6 +7976,39 @@ class SVGQualityChecker:
         lines.append(''.join(current).strip())
         return [line for line in lines if line]
 
+    def _check_production_copy(self, root: ET.Element, result: Dict) -> None:
+        """Ask about visible editing or fitting directions. Never rewrite source text or disclosures."""
+        editing = re.compile(
+            r'(?:文字|文本|箭头|图形|标注|标题|图表|图片|形状|元素)[^。！？；]{0,14}'
+            r'(?:可(?:单独|独立|直接)?(?:编辑|修改|改动)|可改(?=$|[，。；）]))'
+            r'|\b(?:keep|leave|make)\b[^.!?;]{0,36}\b(?:text|labels?|arrows?|shapes?|charts?)\b'
+            r'[^.!?;]{0,24}\beditable\b', re.I,
+        )
+        # Require both a layout cue and a fitting direction, not a caption about the subject.
+        placement = re.compile(r'顺序不限|排列顺序|横竖|排版要求|\bin any order\b|\blayout instructions?\b', re.I)
+        fitting = re.compile(r'保持原样|完整展示|不(?:要|得)?裁[切剪]|不拉伸|保留原[始图]比例'
+                             r'|\b(?:do not crop|uncropped|keep (?:the )?aspect ratio)\b', re.I)
+        delivery = re.compile(
+            r'(?:不要|请勿|别)(?:把[^。！？；，]{1,12})?(?:讲|解说|描述)成'
+            r'|\b(?:do not|never)\s+(?:describe|introduce|present)\s+(?:it|this|the image)\s+as\b', re.I,
+        )
+        blocks = self._visible_svg_text_blocks(root)
+        examples = []
+        for block in blocks:
+            normalized = re.sub(r'(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])', '', block)
+            cue = editing.search(normalized) or delivery.search(normalized)
+            cue = cue or (placement.search(normalized) and fitting.search(normalized))
+            if cue:
+                examples.append(normalized[max(0, cue.start()-24):cue.end()+24])
+        if examples:
+            diagnostics.record(
+                result, 'warning',
+                f'Possible production note in audience copy: "{examples[0]}". '
+                'Review the wording. Keep audience requirements, caveats and required quotes.',
+                rule='production_copy', metrics=dict(count=len(examples), samples=examples[:3]),
+                fix_hint='Apply production instructions in the layout. Keep the visible line if readers need it.',
+            )
+
     def _check_cjk_orphan_wraps(self, root: ET.Element, result: Dict) -> None:
         """Flag CJK wrapped prose/title blocks that strand 1-2 hanzi alone on the final line."""
         cjk_re = re.compile(r'[\u4e00-\u9fff]')
@@ -7907,6 +8032,14 @@ class SVGQualityChecker:
                 cur = parents.get(id(cur))
             return False
 
+        # A short cover title can wrap with fewer characters than ordinary prose.
+        cover_sizes = {}
+        canvas = _parse_viewbox_values(root.get('viewBox', ''))
+        if root.get('data-pptx-page-role') == 'cover' and canvas and _resolve_project_font_sizes:
+            try:
+                cover_sizes = _resolve_project_font_sizes(root)
+            except ValueError:
+                pass  # Font validation reports invalid sizes.
         orphans: list[str] = []
         for elem in root.iter():
             if _local_name(elem) != 'text' or is_exempt(elem):
@@ -7923,7 +8056,11 @@ class SVGQualityChecker:
             if not core_last or not all(cjk_re.match(ch) for ch in core_last):
                 continue
             prev_compact_len = len(re.sub(r'\s+', '', prev_line))
-            if (len(core_last) == 1 and prev_compact_len >= 8) or (
+            display_title = (
+                canvas is not None and len(lines) == 2 and cover_sizes.get(id(elem), 0) >= canvas[3] / 15
+                and not self._is_hidden_element(elem, parents) and not self._has_zero_opacity(elem, parents)
+            )
+            if (len(core_last) == 1 and prev_compact_len >= (4 if display_title else 8)) or (
                 len(core_last) == 2 and prev_compact_len >= 12
             ):
                 orphans.append(last_line)
@@ -8691,9 +8828,9 @@ class SVGQualityChecker:
             'defs', 'clipPath', 'mask', 'filter', 'pattern', 'symbol',
             'metadata', 'title', 'desc', 'style', 'marker',
         }
-        # Layers in paint order: (kind, bbox, rgb_or_none)
-        # kind is 'solid' for opaque solid rects, or 'unknown' for images/gradients/shapes.
-        layers: list[Tuple[str, Tuple[float, float, float, float], Tuple[int, int, int] | None]] = []
+        # Paint order. Unknown colors stop the search only where the layer covers the sample.
+        layers: list[tuple[Callable[[float, float], bool] | None, text_containers.Bounds,
+                           tuple[int, int, int] | None]] = []
         reported_pairs: set[Tuple[str, str, str]] = set()
         warnings_added = 0
 
@@ -8725,9 +8862,9 @@ class SVGQualityChecker:
                 return None
 
         def _bg_at_point(px: float, py: float) -> Tuple[int, int, int] | None:
-            for kind, (x1, y1, x2, y2), rgb in reversed(layers):
-                if x1 <= px <= x2 and y1 <= py <= y2:
-                    return rgb if kind == 'solid' else None
+            for contains, (x1, y1, x2, y2), rgb in reversed(layers):
+                if x1 <= px <= x2 and y1 <= py <= y2 and (contains is None or contains(px, py)):
+                    return rgb
             return None
 
         def _blend(fg: Tuple[int, int, int], bg: Tuple[int, int, int], alpha: float) -> Tuple[int, int, int]:
@@ -8775,17 +8912,13 @@ class SVGQualityChecker:
             ok_tf, dtx, dty = _parse_translate_only(elem.get('transform'))
             if not ok_tf:
                 if tag in {'rect', 'image', 'svg', 'circle', 'ellipse', 'path', 'polygon', 'g'}:
-                    layers.append(('unknown', parent_bounds or canvas_box, None))
+                    layers.append((None, parent_bounds or canvas_box, None))
                 return
             ntx, nty = tx + dtx, ty + dty
 
             role = (elem.get('data-pptx-role') or '').strip().lower()
-            if role in {'watermark', 'decoration'}:
-                if tag in {'rect', 'image', 'svg', 'circle', 'ellipse', 'path', 'polygon'}:
-                    layers.append(('unknown', parent_bounds or canvas_box, None))
-                return
-
-            next_special = in_special or (
+            # A decorative plate still changes the background of subsequent text.
+            next_special = in_special or role in {'watermark', 'decoration'} or (
                 elem.get('data-pptx-replace-with') is not None
                 or elem.get('data-pptx-authoring') == 'preset'
             )
@@ -8813,9 +8946,9 @@ class SVGQualityChecker:
                     if fill_raw.strip().lower() in {'none', 'transparent'}:
                         return
                     if rgb is not None and alpha >= 0.99 and not elem.get('clip-path'):
-                        layers.append(('solid', box, rgb))
+                        layers.append((None, box, rgb))
                     else:
-                        layers.append(('unknown', box, None))
+                        layers.append((None, box, None))
                 return
 
             if tag in {'image', 'svg'} and elem is not root:
@@ -8824,7 +8957,7 @@ class SVGQualityChecker:
                 iw = _parse_float(inline.get('width') or elem.get('width'), 0.0)
                 ih = _parse_float(inline.get('height') or elem.get('height'), 0.0)
                 if ix is not None and iy is not None and iw and ih and iw > 0 and ih > 0:
-                    layers.append(('unknown', (ix + ntx, iy + nty, ix + ntx + iw, iy + nty + ih), None))
+                    layers.append((None, (ix + ntx, iy + nty, ix + ntx + iw, iy + nty + ih), None))
                 return
 
             if tag == 'circle':
@@ -8834,7 +8967,7 @@ class SVGQualityChecker:
                 if cx is not None and cy is not None and r and r > 0:
                     fill_raw = (_effective_presentation_value(elem, 'fill', parent_by_id) or '#000000').strip().lower()
                     if fill_raw not in {'none', 'transparent'}:
-                        layers.append(('unknown', (cx + ntx - r, cy + nty - r, cx + ntx + r, cy + nty + r), None))
+                        layers.append((None, (cx + ntx - r, cy + nty - r, cx + ntx + r, cy + nty + r), None))
                 return
 
             if tag == 'ellipse':
@@ -8845,7 +8978,7 @@ class SVGQualityChecker:
                 if cx is not None and cy is not None and rx and ry and rx > 0 and ry > 0:
                     fill_raw = (_effective_presentation_value(elem, 'fill', parent_by_id) or '#000000').strip().lower()
                     if fill_raw not in {'none', 'transparent'}:
-                        layers.append(('unknown', (cx + ntx - rx, cy + nty - ry, cx + ntx + rx, cy + nty + ry), None))
+                        layers.append((None, (cx + ntx - rx, cy + nty - ry, cx + ntx + rx, cy + nty + ry), None))
                 return
 
             if tag in {'path', 'polygon'}:
@@ -8856,11 +8989,37 @@ class SVGQualityChecker:
                         if len(nums) >= 6:
                             xs = [nums[i] + ntx for i in range(0, len(nums) - 1, 2)]
                             ys = [nums[i + 1] + nty for i in range(0, len(nums) - 1, 2)]
-                            layers.append(('unknown', (min(xs), min(ys), max(xs), max(ys)), None))
+                            layers.append((None, (min(xs), min(ys), max(xs), max(ys)), None))
                         else:
-                            layers.append(('unknown', next_bounds or canvas_box, None))
+                            layers.append((None, next_bounds or canvas_box, None))
                     else:
-                        layers.append(('unknown', next_bounds or canvas_box, None))
+                        fill_op = _effective_presentation_value(elem, 'fill-opacity', parent_by_id)
+                        rgb, alpha = self._resolve_solid_rgb_and_alpha(fill_raw, fill_op, eff_op)
+                        if rgb is None or alpha < 0.99 or any(
+                            (_effective_presentation_value(elem, attr, parent_by_id) or 'none') != 'none'
+                            for attr in ('clip-path', 'mask', 'filter')
+                        ):
+                            layers.append((None, next_bounds or canvas_box, None))
+                            return
+                        try:
+                            import pathops
+                            from svg_to_pptx.drawingml.paths import (
+                                normalize_path_commands,
+                                parse_svg_path,
+                                path_commands_to_pathops,
+                                svg_path_to_absolute,
+                            )
+
+                            commands = svg_path_to_absolute(parse_svg_path(elem.get('d', '')))
+                            path = path_commands_to_pathops(normalize_path_commands(commands), pathops)
+                            if _effective_presentation_value(elem, 'fill-rule', parent_by_id) == 'evenodd':
+                                path.fillType = pathops.FillType.EVEN_ODD
+                            x0, y0, x1, y1 = path.bounds
+                        except (ImportError, TypeError, ValueError, OverflowError):
+                            layers.append((None, next_bounds or canvas_box, None))
+                            return
+                        bounds = (x0 + ntx, y0 + nty, x1 + ntx, y1 + nty)
+                        layers.append((lambda x, y: path.contains((x - ntx, y - nty)), bounds, rgb))
                 return
 
             if tag == 'use' and elem.get('data-icon') is not None:

@@ -136,6 +136,17 @@ This error occurs when the instance has reached the maximum number of concurrent
 
 Wait a few minutes, then request a new review. If the error persists, contact your administrator.
 
+## `Error DCR4014`
+
+You might get an error that states
+`Code Review Flow could not start. Identity verification is required in order to run CI jobs. The user who triggered this job must verify their account. Verify your account. Error code: DCR4014`.
+
+This error occurs on GitLab.com when the user who requested the review has not verified their identity,
+so Code Review Flow can't run its CI/CD job.
+
+To resolve this error, the user who requested the review must
+[verify their identity](../../../../../security/identity_verification.md), then request a new review.
+
 ## `Error DCR5000`
 
 You might get an error that states

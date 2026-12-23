@@ -5,7 +5,7 @@ description: "Browse Charm Hyper model IDs, capabilities, context windows, and p
 
 # [Charm Hyper logo]Charm Hyper
 
-Access 25 Charm Hyper models through Mastra's model router. Authentication is handled automatically using the `HYPER_API_KEY` environment variable.
+Access 27 Charm Hyper models through Mastra's model router. Authentication is handled automatically using the `HYPER_API_KEY` environment variable.
 
 Learn more in the [Charm Hyper documentation](https://hyper.charm.land).
 
@@ -88,6 +88,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.4
   },
   {
+    "model": "hyper/deepseek-v4.1-flash-1214-economy",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": 0.2,
+    "outputCost": 0.75
+  },
+  {
     "model": "hyper/ergo-1.0",
     "imageInput": false,
     "audioInput": false,
@@ -158,6 +170,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 1.7,
     "outputCost": 5
+  },
+  {
+    "model": "hyper/glm-5.4-economy",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 1.1,
+    "outputCost": 3.6
   },
   {
     "model": "hyper/gpt-oss-120b",

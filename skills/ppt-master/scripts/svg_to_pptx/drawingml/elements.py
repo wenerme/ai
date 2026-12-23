@@ -25,10 +25,15 @@ from pptx_shapes import (
     validate_ooxml_xfrm,
 )
 from pptx_effects import (
+    PICTURE_CONTROLS,
+    SHADOW_ALPHA_ATTR,
+    arch_geometry,
+    picture_effects,
     EFFECT_REASON_ATTR,
     EFFECT_STATUS_ATTR,
     NATIVE_EFFECT_ATTR,
     NATIVE_EFFECT_SHA256_ATTR,
+    NATIVE_PICTURE_3D_ATTRIBUTES,
     preserved_native_effect_xml,
 )
 from hyperlink_contract import anchor_wrapped_group, svg_hyperlink_href
@@ -720,9 +725,13 @@ def _element_effect_xml(elem: ET.Element, ctx: ConvertContext) -> str:
             if id(target) in ctx.parent_by_id
             else _combined_transform_matrix(ctx, elem.get('transform'))
         )
-        return build_effect_xml(
-            ctx.defs[filt_id], get_element_opacity(elem, ctx), matrix=matrix,
-        )
+        effect = ctx.defs[filt_id]
+        opacity = get_element_opacity(elem, ctx)
+        if effect.get(SHADOW_ALPHA_ATTR) == 'native' and elem.tag.rsplit('}', 1)[-1] == 'image':
+            # Imported picture opacity represents a:blip/a:alphaModFix. The
+            # shadow has its own alpha and only shares ancestor compositing.
+            opacity = ctx.opacity_multiplier
+        return build_effect_xml(effect, opacity, matrix=matrix)
     return preserved_native_effect_xml(elem) or ''
 
 
@@ -2752,6 +2761,15 @@ def _build_text_runs(
     return _normalize_text_run_whitespace(runs)
 
 
+def register_text_image_fill(pattern: ET.Element, ctx: ConvertContext) -> tuple[str, str]:
+    """Bind a visible texture to a new slide-local image relationship."""
+    mode, image = resolve_project_text_image_fill(pattern)
+    source = load_project_image_source(image, ctx.svg_dir, ctx.resource_root)
+    return mode, _register_image_media(
+        ctx, source.img_format, source.img_data, reuse_text_fill=True,
+    )
+
+
 def _build_text_fill_xml(
     fill: str,
     fill_raw: str,
@@ -2774,18 +2792,7 @@ def _build_text_fill_xml(
                 "text",
             )
         if paint_tag == 'pattern':
-            mode, image = resolve_project_text_image_fill(paint)
-            source = load_project_image_source(
-                image,
-                ctx.svg_dir,
-                ctx.resource_root,
-            )
-            r_id = _register_image_media(
-                ctx,
-                source.img_format,
-                source.img_data,
-                reuse_text_fill=True,
-            )
+            mode, r_id = register_text_image_fill(paint, ctx)
             blip_xml = _build_image_blip_xml(r_id, opacity)
             if mode == 'stretch':
                 fill_mode_xml = '<a:stretch><a:fillRect/></a:stretch>'
@@ -3632,6 +3639,9 @@ def convert_text(elem: ET.Element, ctx: ConvertContext) -> ShapeResult | None:
             '<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" '
             'anchor="t" anchorCtr="0">\n<a:spAutoFit/>\n</a:bodyPr>'
         )
+
+    if warp := arch_geometry(elem):
+        body_pr_xml = body_pr_xml.replace(">", ">" + warp, 1)
 
     def _shape_xml(sp_id: int, sp_paragraphs_xml: str) -> str:
         return f'''<p:sp>
@@ -4962,6 +4972,7 @@ def _convert_picture(
         r_id = _register_image_media(ctx, img_format, img_data)
     shape_id = _claim_element_shape_id(elem, ctx)
     effect_xml = _element_effect_xml(elem, ctx)
+    effect_xml = picture_effects(image, effect_xml)
     src_rect_xml = _src_rect_xml(src_rect)
     blip_xml = _build_image_blip_xml(r_id, get_element_opacity(image, ctx), svg_r_id=svg_r_id)
     description = shape_description_attr(image)
@@ -5104,6 +5115,8 @@ _NESTED_CROP_OUTER_ATTRIBUTES = frozenset({
     'height',
 })
 _NESTED_CROP_IMAGE_ATTRIBUTES = frozenset({
+    *PICTURE_CONTROLS.values(),
+    *NATIVE_PICTURE_3D_ATTRIBUTES,
     'clip-path',
     'data-pptx-alt',
     'href',

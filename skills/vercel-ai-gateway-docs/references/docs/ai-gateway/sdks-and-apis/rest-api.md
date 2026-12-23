@@ -5,6 +5,7 @@ url: "https://vercel.com/docs/ai-gateway/sdks-and-apis/rest-api"
 docs_index: /llms.txt
 lastUpdated: 2026-12-17
 navTitle: "REST API"
+type: reference
 related:
   - /docs/ai-gateway/sdks-and-apis/ai-sdk
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/chat-completions
@@ -184,7 +185,7 @@ Each model row gains a `model_eligibility` field, and the response adds request-
 | `catalog_status`                             | string | `complete`, or `partial` when virtual model resolution was incomplete                                               |
 | `evaluation_context`                         | object | The evaluation scope: `credential_mode: "runtime_default"` and `request_constraints: "default_only"`                |
 
-A model can serve a request when its status is `eligible` and the matching `request_context_availability` runtime is `available`. Treat `unknown` as neither approval nor denial; it means a dependency could not be resolved.
+Check both `model_eligibility.status` and the matching runtime in `request_context_availability`. The model must be `eligible` and the runtime must be `available`. These checks don't guarantee that a live request will succeed. Treat `unknown` as neither approval nor denial; it means a dependency could not be resolved.
 
 | Request                                       | Response                                                                                                                       |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -192,7 +193,7 @@ A model can serve a request when its status is `eligible` and the matching `requ
 | `include_availability` with authentication    | The same catalog with annotations. `Cache-Control: private, no-store`.                                                         |
 | `include_availability` without authentication | `401`                                                                                                                          |
 
-Annotated requests share a per-team rate limit. A blocked request returns `429` with `Retry-After: 60`.
+Annotated requests share a per-team rate limit. If you exceed it, AI Gateway returns `429` with `Retry-After: 60`.
 
 ### Get model endpoints
 
@@ -409,13 +410,13 @@ Returns detailed information about a specific generation, including cost, latenc
 
 For a complete request-and-lookup example with the AI SDK, see [Look up a generation with the AI SDK](https://vercel.com/docs/ai-gateway/observability-and-spend/usage#look-up-a-generation-with-the-ai-sdk).
 
-Usage events are ingested asynchronously, so a lookup issued immediately after the generation completes returns `Usage event not found` rather than the record. Allow a few seconds, and treat that response as "not yet" rather than "never" when polling.
+AI Gateway ingests usage events asynchronously. If a lookup returns `Usage event not found` immediately after a generation completes, wait a few seconds and retry.
 
 For the AI SDK equivalent, see [Generation Lookup](https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway#generation-lookup).
 
 #### Parameters
 
-- `id` (required): The generation ID to look up. Format: `gen_<ulid>`.
+- `id` (required): The generation ID to look up. Format: `gen_<ulid>`. Replace the sample ID with the `id` from your chat completion response.
 
 #### Example request
 
@@ -583,7 +584,7 @@ For the full response shape, sample JSON, and the per-field reference (which gro
 
 ## Error responses
 
-Errors return a JSON body with an `error` field. Some endpoints additionally include a `type` discriminator on the error object.
+Errors return a JSON body with an `error` field. Some endpoints also include a `type` discriminator on the error object.
 
 ```json title="Error response"
 {

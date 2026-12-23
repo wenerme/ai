@@ -5791,6 +5791,80 @@ In this example:
 
 - `needs` in rules override any `needs` defined at the job-level. When overridden, the behavior is same as [job-level `needs`](#needs).
 - `needs` in rules can accept [`artifacts`](#needsartifacts) and [`optional`](#needsoptional).
+- To depend on jobs that use [`parallel`](#parallel) or [`parallel:matrix`](#parallelmatrix),
+  see [`rules:needs:parallel:matrix`](#rulesneedsparallelmatrix).
+
+---
+
+##### `rules:needs:parallel:matrix`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/468456) in GitLab 19.8 [with a flag](../../administration/feature_flags/_index.md) named `ci_expand_parallel_rules_needs`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Jobs can use [`parallel`](#parallel) or [`parallel:matrix`](#parallelmatrix) to run a job
+multiple times in parallel in a single pipeline.
+
+When a `needs` entry in `rules` names a parallelized job, the job depends on all
+instances of the parallelized job.
+Use `rules:needs:parallel:matrix` to depend on only specific instances.
+
+**Keyword type**: Job keyword. You can use it only as part of a job. Must be used with `rules:needs` and a job name.
+
+**Supported values**: An array of hashes of matrix identifiers:
+
+- The identifiers and values must be selected from the identifiers and values defined in the `parallel:matrix` job.
+- You cannot use [matrix expressions](matrix_expressions.md).
+
+**Example of `rules:needs:parallel:matrix`**:
+
+```yaml
+build:
+  stage: build
+  script: echo "Building..."
+  parallel:
+    matrix:
+      - OS: [linux, windows]
+
+test:
+  stage: test
+  script: echo "Testing..."
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      needs: ['build']
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      needs:
+        - job: build
+          parallel:
+            matrix:
+              - OS: linux
+```
+
+The previous example generates the following jobs:
+
+```plaintext
+build: [linux]
+build: [windows]
+test
+```
+
+In this example:
+
+- If the pipeline runs on the default branch, the `test` job needs both
+  `build: [linux]` and `build: [windows]`.
+- If the pipeline runs on any other branch, the `test` job needs only `build: [linux]`.
+
+**Additional details**:
+
+- A `needs` entry that names a parallelized job without `parallel:matrix` expands to all
+  instances of the job, including when the entry uses [`optional`](#needsoptional).
+- The [maximum number of needs](../../administration/cicd/limits.md#maximum-number-of-needs-dependencies)
+  applies to the job's expanded needs after its rules are evaluated.
+- You cannot use `rules:needs:parallel:matrix` with [`optional`](#needsoptional) in the same `needs` entry.
+- The order of the matrix identifiers must match the order of the matrix variables in the needed job,
+  the same as with [`needs:parallel:matrix`](#needsparallelmatrix).
 
 ---
 

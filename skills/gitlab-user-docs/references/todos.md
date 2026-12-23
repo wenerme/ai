@@ -144,10 +144,7 @@ Hi, please message @frank :incoming_envelope:
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251726) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `todo_for_comment`. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/639189) in GitLab 19.7.
 - [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278320) in GitLab 19.7.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Feature flag `todo_for_comment` removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280863) in GitLab 19.8.
 
 You can add a to-do item for one comment on an issue, merge request, epic, or task.
 The to-do item links to the comment.

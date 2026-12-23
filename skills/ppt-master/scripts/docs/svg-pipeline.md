@@ -127,10 +127,154 @@ Compose flat editable SVG slides from project-local Python scripts under `<proje
 - `Group` (`with s.group("id", alt=...) as g:`) computes `data-pptx-bounds` automatically, wraps `\n`-separated prose via `text_measure.py` (`g.text` with optional `preserve_space=True`, `stroke_opacity`, `fill_opacity`), performs continuous focal-point crops and shaped clips (`g.photo`), supports bindable primitive IDs (`g.rect/circle/ellipse(..., id=...)`), emits expanded native Office presets (`g.preset` / `g.connector` with unified `dash`/`cap`/`join`/`miterlimit`/`marker_*`/`name`), Booleans (`g.boolean(..., piece_fills=, exclude_cutters=)`), icons (`g.icon`, longest-side aspect-preserving unless both `w` and `h` are set), `g.plot_area(...)` for bespoke SVG-only charts, and `g.picture_text(..., w=...)`.
 - `s.group(id, role="footer")` marks a structural group for exclusion from automatic animation. `with g.subgroup(id, rotate=0, pivot=None, href=None, alt=None) as part:` creates an editable group in page coordinates that shares the root group's bounds and playback, supporting shared pivot rotation, independent child links, and accessibility descriptions.
 - `s.measure_text` and `g.text` measure each span with its own `font` or `font-family`, support signed scalar `dx`, independent span `stroke`/`stroke_width`/`stroke_opacity`/`fill_opacity`, and accept slide gradients or `s.picture_fill(...)` references on `fill` (inline formulas require a visible solid color). Gradient/pattern paint tuples `(url_ref, alpha)` set independent channel opacity.
-- `g.line`/`g.rule` accept `cap`, `g.polygon` accepts `join`/`miterlimit`, and `g.path` accepts `cap`/`join`/`miterlimit`/`rotate`.
+- `line` and `rule` accept `cap` and `stroke_opacity` on slides and groups. Stroke opacity multiplies the paint alpha and shared `opacity`. `rect`, `circle`, `ellipse` and `polygon` accept `cap` for dashed borders. `g.polygon` also accepts `join`/`miterlimit`, and `g.path` accepts `cap`/`join`/`miterlimit`/`rotate`. Supply `stroke_width` or `width` to `line`, and `width` to `rule`. For `rect`, `ellipse`, `circle`, `polygon` and `path`, optional `fill_opacity` and `stroke_opacity` multiply their paint alpha and shared `opacity`.
+- Use `g.text_box((x, y, w, h), content, size=...)` for a label inside a rectangle. It centers both axes by default, supports `align` and `valign`, and checks the measured text against the box. With `g.text`, x is the anchor (left, center or right) and y is the top.
 - Size a backplate with `s.measure_text(...)`, or pass `container=Rect(x, y, w, h)` to `g.text(...)` to enforce all four edges before drawing. Both calls reject unbreakable tokens whose unpadded width exceeds the line by more than `max(1px, 5% of width)`.
 - `g.text` defaults to `valign="top"` at `y`. Use `valign="middle"` (alias `"center"`) to center visible ink or `"bottom"` to align the full frame. Both use `box_h` starting at `y`, falling back to the container's vertical span. The returned bottom includes descent.
 - `s.save(...)` publishes each page atomically and records its SHA-256 digest in `validation/svg_slide_hashes.json` under the project directory write lock; subsequent reruns refuse to overwrite an SVG modified outside `svg_slide.py` unless `force=True` is passed.
+
+### Intent-led regions and native treatments
+
+Use `composition_recall.py --job <job> --items <semantic-count> [--images <available-count>] [--frame X Y W H]` for short, non-binding proposals. Repeat `--job` to compare different meanings for the same inputs. Counts describe content units. A leader plus five peers has six units, whereas two channels each illustrated with three photos have two. For reusable coordinates call `from composition_recall import composition_regions` then `composition_regions("channels", 2, (60, 100, 1160, 530))`. The named regions are editable construction aids. Measure actual copy and recompose the page when evidence no longer fits.
+
+Native treatments on `g.photo` accept `effects={"camera":"perspectiveRight","yaw":-30,"depth":4,"bevel":1.5,"reflection":.22}`. Supply `effects=[...,None,...]` in source order for `g.photos`. Use `soft_edge`, `inner_shadow`, `depth` and `bevel` in slide units. Reflection is a fade length fraction in [0,1]. Yaw uses signed degrees strictly between -90 and 90. Keep filter layers separate from picture effect lists. Use `g.text(...,warp="textArchUp",box_h=100)` or `textArchDown` with one line, one text run and top alignment. Flat SVG views do not project the camera or warp the label. LibreOffice may omit 3D perspective and reflections. Verify these effects in PowerPoint before changing them. A matching, positioned outline for a single arched label may produce a `pdf_outlined_arch` advisory in LibreOffice. Review those glyphs visually.
+
+### Private native reference banks
+
+For local reconstruction and explicit reuse of an existing native page, work from an authorized PPTX. The following invocations use paths relative to the repository root.
+
+```bash
+python3 skills/ppt-master/scripts/layout_bank.py learn "reference.pptx" --name "editorial"
+python3 skills/ppt-master/scripts/layout_bank.py learn "decks_dir/" --overwrite
+python3 skills/ppt-master/scripts/layout_bank.py capture "source.pptx" -o "study.pptbank"
+python3 skills/ppt-master/scripts/layout_bank.py inspect "study.pptbank" --page 4
+python3 skills/ppt-master/scripts/layout_bank.py build "study.pptbank" -o "all.pptx"
+python3 skills/ppt-master/scripts/layout_bank.py build "study.pptbank" --pages 4 7 --bindings "changes.json" -o "adapted.pptx"
+python3 skills/ppt-master/scripts/layout_bank.py catalog "study.pptbank" --labels "jobs.json" -o "catalog.json"
+python3 skills/ppt-master/scripts/composition_recall.py --job compare --items 2 --catalog "catalog.json"
+```
+
+- Capture splits each slide into DrawingML frames and independent text, picture, chart and placement records. It checks canonical XML after reassembly and keeps package dependencies. The bank contains original content including private assets, notes, embedded files and links. Keep it local. It is neither a sanitized deck nor a registered template.
+- All pages rebuild in presentation order by default. Select source page numbers to reuse a subset. Source indexes start at 1 and include hidden pages. Selected rosters inherit the existing native clone engine's dependency and hyperlink checks. Output must be a new path. Verify results with `pptx_delivery_check.py` and inspect renders. Faithful assembly preserves source defects.
+- Bind by original page and inspected slot, e.g. `{"4":{"t1":"New title","p2":"view.jpg"},"7":{"c1":{"series":[[7,12,8]]}}}`. A text string inherits the first run's style. Use a same-length run list for mixed formatting. Text also covers table paragraphs. Check wrapping. Image paths resolve beside the JSON. Local JPEG or PNG replacements use a centered crop within an untiled picture, shape or group with explicit dimensions. The mask stays editable. For native charts use same-length `names` or `series` in the original plot order, including combination charts. Scatter series replace Y values while preserving X. Use `categories` only for aligned category series. Validate chart labels and the workbook. Use Edit Native for more complex changes.
+- Omitted slots keep the original data, including any literal KPI callouts. All occurrences of a source page receive its overrides. For a reference-only redesign take structural cues from the catalog and author from the new facts. Never use partial rebinding to generate a clean deck from an unrelated reference.
+- `catalog` keeps only pages listed in a job map such as `{"4":{"job":"compare","items":2}}`.
+  `learn` infers jobs for unlabelled pages. Both omit slide text, media, paths and chart values.
+- `learn` accepts one PPTX or a directory of PPTX files. Each writes a Git-ignored
+  `templates/local/compositions/<stem>.regions.json`. Use `--overwrite` to replace it. For one deck, choose
+  `--name` or `-o <file.json>` and optionally supply a partial `--labels` map. A job forces inclusion of any page
+  with extractable regions, even a hidden page. A `null` entry excludes that page.
+- Check `skipped_pages` for hidden slides (unless `--include-hidden`), empty or sparse pages, fragment dumps,
+  bare covers, closings, dividers, credits and other filler, screenshots, text walls and repeated layouts.
+  Filtering inspects headings in memory. Dense maps and directories can qualify regardless of region count.
+- `composition_recall.py --job compare --items 2 --technique shadow` filters studies by an observed treatment.
+  The proposal and its `design_test` remain available independently. `--page` and `layout_bank.py inspect --page`
+  return `design.treatments` grouped by target, settings and slide-local object IDs. Repeated IDs can represent
+  multiple text runs. `explicit_pt` lists explicit run sizes only. In photo sequences and peer studies,
+  `picture_windows` estimates capacity from relative picture areas, excluding likely backgrounds and small
+  accents. This breaks ties between unlabelled studies only. Authored `items` remains a separate semantic count.
+- The study reads slide-local declarations. Theme references, hidden objects, baked pixels and alternate branches can differ from the visible result. Gradient stops and opacity use fractions, angles use degrees, and distances use points. Palette slots are relative to the original theme. Inspect the visual role before mapping an effect onto a new layer. Native blur radius and SVG standard deviation differ. See [the effect reference](../../references/svg-effects.md) for supported exports.
+- Regions approximate visible content bounds in thousandths of the canvas (role, left, top, width, height).
+  They can overlap and include background pictures. Placeholders inherit available layout and master geometry.
+  Picture contours use normalized coordinates or preset names. Complex outlines may be absent.
+  Check proportions before reuse and review studies before sharing.
+- Recall reads only JSON studies and never opens presentations. Valid local `*.regions.json` files override
+  matching names in `templates/compositions/`. A broken override falls back to the built-in file by absolute path.
+  `--no-local` bypasses both libraries. `--catalog` selects one catalog, preferring explicit paths and existing
+  working-directory files over library names. Pass the returned `catalog` unchanged to `s.study`.
+- Reserve copy space with `--reserve X Y W H` in frame fractions, e.g. `--reserve .34 .70 .32 .22`.
+  Matching item counts come first. Overlapping media lower the rank. Check backgrounds, masks and contrast.
+- Pass positive width/height ratios in reading order, e.g. `--aspects 16:9,.75 4/3 --aspects .8`. Spaces, commas and repeated flags can be mixed. The query keeps studies whose estimated main picture count matches, ignoring full backgrounds and small ornaments. Within comparable matches it prefers the highest minimum `box_retained`. Each value is the fraction of an original that would fit its rectangle before silhouette clipping. A fractional `--frame` scales the study canvas. Check subjects and reading order visually. `binding.slots` lists picture numbers in input order. For interchangeable peers only, `--reorder` may swap slots to improve the worst crop.
+- Each `references[].layout` summarizes principal picture count, proportions, arrangement and the busiest text zones. Use a match directly below. For object-order diagnostics, `composition_recall.py --catalog "catalog.json" --page 4 --frame 0 0 1280 720` returns boxes, projected clips and picture options. New catalogs store a rounded custom contour as `roundRectAxes` only when expanding its coordinates reproduces every original command. `catalog_clips` also reads the original command lists and presets.
+- `--frame` sets the coordinate system for the result. For job suggestions the default `--gap` is 16 in slide units and zero for a frame within the unit square (`--frame 0 0 1 1`). Explicit gaps use the frame units. `--reserve` always uses fractions.
+
+### Picture treatments from a composition study
+
+For a two-picture match with a shadow in `picture_treatments`, supply your own images in reading order.
+
+```python
+study = s.study(ref["catalog"], page=ref["page"], frame=(64, 90, 1152, 544))
+targets = study.photos(["low.jpg", "high.jpg"], ids=["low", "high"], techniques=["shadow"])
+```
+
+- `study.pictures` lists main windows and `study.texts` lists copy frames, each in reading order. Each slot retains its original `.key` and editable `.box`, e.g. `g.text_box(study.texts[0].box, title, size=32)`. `study.slots["picture-2"]` addresses any original window, including backgrounds and accents.
+- Supply one file per main window or select original numbers with `slots=[3, 1]` or `slots=ref["binding"]["slots"]` after `--reorder`. Use `group="views"` instead of `ids` for one playback unit. Both forms preserve picture stacking and return `(group, frame)` pairs in input order.
+- Before placement, assign a new frame to a slot’s `.box`. Clips follow the new frame. `study.photos` applies only the requested `techniques` from unambiguous picture links, including picture fills. Older catalogs without links still supply geometry. Pass a positive `scale` to resize physical lengths. Shared `Group.photo` keywords override catalog settings. Slot options win last, e.g. `study.pictures[0].options.update(clip=None, fit="contain")`.
+- For manual construction, `composition_recall` still exposes `read_catalog`, `catalog_regions`, `catalog_clips` and `catalog_picture_styles`. The latter returns all supported picture settings when called without `techniques`. Page-wide `treatments` can include separate decorations, type and gradients outside the picture controls.
+
+- Structured `effects` for `shadow`, `inner_shadow`, `reflection`, `camera` and `bevel` take the corresponding settings from a picture study. Lengths ending in `_pt` are points. Angles are degrees. Opacity, gradient endpoints and scales use fractions. For example, `effects={"shadow": {"blur_pt": 15, "distance_pt": 6, "angle": 180, "ink": "accent1", "alpha": .2}}`. A theme color follows the new theme. An explicit RGB color stays fixed. Luminance modifiers accept signed fractions, including `lumMod` above 1 and negative `lumOff`. Empty `bevel` and `reflection` dictionaries select Office defaults. Catalog reuse skips unsupported layers such as shadows bound to unresolved `phClr` placeholders.
+- Numeric `soft_edge` and the original scalar controls still use slide units. Keep `yaw` and `depth` separate from structured cameras, which carry `lon` and `depth_pt`. A picture with native shadow or reflection cannot also carry an SVG filter. Check the rendered subject, light direction, crop and contrast. Presentation viewers may differ on 3D and shadow rendering.
+
+### Overview and same-source details
+
+For a whole picture with independently editable close-ups, use `view = g.photo_view((x,y,w,h), file)`. This fits the complete picture without distortion. The returned `view.frame` is the painted rectangle inside the available space. Use `view.point(x,y)` or `view.box((x,y,w,h))` to locate source landmarks. All inputs use fractions of the original source by default. With `pixels=True`, supply coordinates in the actual file's pixel grid, including any transparent margins.
+
+```python
+view = s.group("whole").photo_view((48, 106, 650, 500), "panel.jpg")
+zoom = view.detail(s.group("dial"), (804, 160, 300, 300), (.42, .38, .1, .1),
+                   padding=.35, circle=True, guide="#A54A2C")
+```
+
+- For each detail choose a separate group and an original source region. The content expands to the frame aspect when possible. Padding is a fraction of the selected size per side. At source edges the crop can shift and the destination can shrink to preserve the whole selection. Check `zoom.frame` for label placement. Circular windows enclose the selected region or report a cut corner.
+- `guide` draws a locator, border and edge-to-edge line for separated views on one slide. Without it a later slide can use the same overview. Use a distinct group ID for each animation target. A detail can carry a `filter` directly on the picture or on a matching native `backing` such as `"#FFFFFF"` for a paper shadow.
+- For editable marks on illustrations pass `marks=[(region, painter), ...]` to `photo_view`. A painter receives the group and a scaled `Rect`. Draw relative to that rectangle, scaling strokes with it. Fully visible marks replay at each magnification. Crops cutting a mark require adjustment. Keep labels and page-specific annotations outside the painter. Check the source and final rendering for accuracy.
+- `composition_recall.py --job inspect --items 3 --frame 64 90 1152 544` returns the overview `field` plus a `comment` area. For multiple details it also divides that area into `detail-N` and `caption-N` pairs. Use the whole area or its subdivisions.
+
+### Fixed-view comparisons
+
+Use `g.photo_view(frame, src, crop=region)` for an exact initial selection. The region and all marks use the original image coordinates in the chosen units. Its aspect ratio is preserved. Start from the complete picture when calling `detail`.
+
+Use `other = view.variant(group, frame, marks=[(region, painter)])` for alternative designs against the same scene. It keeps the source and exact crop of the overview or detail, centering it inside a differently proportioned frame. Use equal frames to compare size. Omit `marks` to repeat the existing marks, or pass `marks=[]` to show the bare image. Replacement regions use the original coordinate system and must fit inside the crop.
+
+A variant may live on a later slide. Supply a new `alt`, border or filter per placement as needed. The underlying image dimensions are resolved once per overview. Keep the same file throughout construction. Source locators, guides and captions belong to each page. See `svg_slide.py describe photo` for examples.
+
+### Multi-picture composition
+
+Run `python3 skills/ppt-master/scripts/svg_slide.py describe photo` for single pictures, independent animation targets and one panorama. The geometry helper exposes the same examples through `photo_layout.py --help`.
+
+For a single-slide study, run the standalone example from the repository root with local files. It creates a new Quick workspace, copies the inputs, runs `quick-verify` with notes and animation disabled, and publishes the verified native slide under the reported project's `exports/`. Use `--dir` to choose the parent directory. Inspect narrow ends in the preview before reusing the slide.
+
+```bash
+python3 skills/ppt-master/scripts/photo_layout_demo.py --layout fan --gap 16 --label "River" --label "Valley" --label "Hill" --border "#FFFFFF" --border-width 3 --shadow --title "Field notes" "a.jpg" "b.jpg" "c.jpg"
+python3 skills/ppt-master/scripts/photo_layout_demo.py --layout wave --count 4 --focal 0.7 0.5 "vista.jpg"
+python3 skills/ppt-master/scripts/photo_layout_demo.py --layout album --gap 14 --reorder "portrait.jpg" "landscape.jpg" "sketch.png"
+python3 skills/ppt-master/scripts/photo_layout_demo.py --layout study --catalog "catalog.json" --page 21 --technique shadow --text 1 36 "Tides" "low.jpg" "high.jpg"
+python3 skills/ppt-master/scripts/photo_layout_demo.py --layout inspect --detail .3 .2 .1 .15 --label "Dial" --detail .6 .5 .12 .1 --label "Switch" --circle --shadow --backing "#FFFFFF" "panel.jpg"
+```
+
+For `album` or `gallery`, use independent pictures. The composer fits rows or columns of intact originals, centers the entire arrangement and leaves any extra space at the outside. Album justifies rows or columns with the requested gutter. Gallery displays each image at equal area, with at least the requested spacing. Omit focal controls, source insets and shape adjustments. Use `reorder=True` (`--reorder` in the demo) only for unordered peers. It can group similar proportions without changing which source, caption, alt or animation ID belongs to each frame. Return order stays in source order. For a reading sequence keep the default. Code that plans geometry only can pass `aspects=[w1/h1, w2/h2, ...]` to `photo_windows(..., layout="album")`. For manually placed captions, reserve `caption_h=40` below each picture and place `g.text_box((box.x, box.bottom, box.w, 40), label, size=22)` in its group. The demo also supports one `--label` per source in input order.
+
+For `study`, inspect the page in the chosen content-free catalog. Bind one source per picture in catalog object order or repeat `--slot N` in input order to select specific picture numbers. Use `--auto-slots` for the main windows in left-to-right rows, optionally with `--reorder` to improve fitting. Use explicit slots for directed sequences or to override the main-window estimate. The slide retains the selected windows' drawing order. For editable copy repeat `--text N SIZE COPY` against numbered text frames. Inspect wrapping and contrast. Geometry is automatic, picture treatments are opt-in via repeated `--technique`. Check the available `picture_options` first. For a shadow on a matching paper mount use `--backing "#FFFFFF" --shadow` alone. `--technique shadow` keeps the original effect on the picture. This one-slide study uses the new assets and local numeric regions only. Use the native bank for an explicit full-page reconstruction.
+
+For `inspect`, supply a single local image and repeat `--detail X Y W H` in source fractions. Use one `--label` per region or omit all labels. Use `--circle` for round views, and `--guide "#D29A52"` for optional locators and connecting lines. Check leader crossings in the preview.
+
+Repeat `--focal X Y` per source. The demo supplies staggered default sites for `mosaic`, or accepts repeated `--center U V` pairs. For placement on a real content slide use the group method directly.
+
+`Group.photos(x, y, w, h, sources, *, layout, count=None, gap=8, bend=None, clip=None, reorder=False, caption_h=0, labels=None, label_size=24, label_color=None, centers=None, focal=None, focals=None, keeps=None, source_inset=0, backing=None, mount=None, overlay=None, inner_ratio=None, alts=None, border=None, border_width=1, filter=None, effects=None)` returns a tuple of tight `Rect` frames in source order. Adjacent bounding rectangles may overlap even when the clipped pictures do not.
+
+```python
+g = slide.group("ridgeline")
+cells = g.photos(60, 80, 1160, 460, ["a.jpg", "b.jpg", "c.jpg"],
+                 layout="fan", gap=14, border="#FFFFFF", border_width=3,
+                 filter=slide.drop_shadow(), focals=[(.3, .5), None, (.6, .2)])
+g.photos(60, 560, 1160, 90, "vista.jpg", count=4, layout="strip", gap=6)
+```
+
+For independent entrances or Morph, use `s.photo_groups(*box, files, ids=names, layout="slant")`. It accepts the same window options, creates a top-level playback group per picture and returns `(group, frame)` pairs in source order. Give each group a unique ID. A single panorama uses the number of IDs as its default window count. Keep captions in their picture group when they should move together. Use `hrefs=["#slide-2", "#slide-3", None]` to attach optional jumps in input order, even after reordering. In the demo add `--tour` to an array or catalog study for a linked overview and an intact slide per input. Click a picture or the gallery glyph to return. A divided panorama links all windows to one original.
+
+- Pass one short name per window in `labels` (CLI `--label` repeated in input order). Each label remains editable. `album` and `gallery` reserve a line below each picture. Other layouts fit a single line inside the lower half of each silhouette and add a dark fade behind it. Shorten names that cannot fit. Check subjects and contrast in preview. For custom captions, `cell.caption_box(width, height, padding=10)` returns the usable strip as a frame. Supply the measured dimensions of one line.
+- On one `g.photo` or an array, `overlay=slide.scrim_fill(side="bottom", extent=.5)` adds a native gradient along that contour. Extent is the fraction of the frame covered by the fade. An explicit overlay replaces the automatic one. A translucent color or another local paint works too. Keep these flat layers off projected 3D faces and transparent cutouts.
+- With a sequence, omit `count` and supply optional per-picture `focals` (normalized cover offsets, `None` centers). With a single path, set `count` and optionally a single `focal`. The latter fits the parent once and projects each window through the same transform. It preserves the portion of the scene hidden by gaps. `alts` supplies one description per window in either mode.
+- With `g.photo` or `s.bg_photo`, pass `keep=(u,v,w,h)` in source fractions to preserve one required region during cover fitting. Include breathing room in the region. An optional `avoid=(x,y,w,h)` reserves a text box in slide coordinates before rotation. The crop pans on the available axis, keeping the subject near the center while clearing that box and the actual silhouette. For independent windows use `keeps=[region,None,...]` or one `--keep U V W H` per input in the demo. Built-in labels reserve their own boxes. A single photo takes only one of `keep`, `focal`, or `crop`. Use intact prints or change the frame when the region cannot fit. Inspect the result after applying perspective or other effects.
+- Use two or more windows. `strip` shares a baseline. `fan` spans concentric elliptical arcs. `bow` and `wave` share a smooth ribbon. `slant` and `fold` use parallel or alternating cuts. `seam` requires exactly two. `steps` increases in height. `focus` reserves the first image at left. `mosaic` clips perpendicular bisectors around user-supplied normalized `centers`, in image order.
+- For mixed proportions, `layout="poster"` sizes rows or columns from source aspects and fills the frame using cover crops. Every tile in a chosen partition retains the same fraction before masking. Use `reorder=True` only for interchangeable subjects. Check the crop or use `keeps` for critical regions. For any cropped array, `clip="arch"` (CLI `--clip arch`) intersects all windows with a common silhouette before fitting. Each must remain connected. For a panorama use a single picture and `layout="strip"` with `count`. A paper mount or an intact album cannot be cut.
+- `gap` measures physical separation normal to straight cuts and horizontal separation along curved seams. `bend` is a fraction strictly between zero and one, default 0.36 (0.56 for the lead width in `focus`). It controls relative band displacement, panel shear, seam control offset, first step inset or lead width. `strip` and `mosaic` have no bend.
+- With `layout="fan"` set `bend` to the outer arc rise divided by fan height and optional `inner_ratio` (CLI `--inner-ratio`) to the distance between inner tips divided by the distance between outer tips. Both fractions lie strictly between zero and one. Omit `inner_ratio` to keep the default curvature. For example, `bend=.375, inner_ratio=.725` opens the lower arc for a longer title.
+- If a scan or print already has margins, `source_inset=.04` (CLI `--source-inset 0.04`) excludes 4% per edge before cover fitting, keeping the original embedded. Check that the crop leaves the subjects intact. Panorama windows share one inset. The default is zero.
+- `border` and `border_width` draw an editable outline along each contour. A shared `filter=slide.drop_shadow()` casts one shadow per picture. Allow room in the gaps for both. Reserve `effects` for pictures without a filter. Run `photo_layout.py --help` for API examples.
+- For a paper mount, add `backing="#FFFFFF"` or another solid color (CLI `--backing "#FFFFFF"`). The shadow then belongs to a native shape underneath each picture, following the same outline. This helps viewers that omit effects on pictures. Leave the backing unset for artwork that must remain transparent.
+- Use `mount="print"` for a wide paper margin or `mount="stamp"` for a perforated one (CLI `--mount`). Supported layouts are `strip`, `steps`, `focus`, `album` and `gallery`. The mount, picture and optional caption move together. Captions occupy paper below the print. The gap is between mounts, and the returned frames still describe the pictures. For a single perforated picture without a margin use `g.photo(..., clip="stamp")`.
+- Use `photo_layout.photo_windows((x, y, w, h), n, layout=...)` for geometry only. Each window provides a `frame` tuple (also `x`, `y`, `w`, `h`) and optional `clip` path for an independent `g.photo`. Keep an intact original elsewhere when a source must remain uncropped. A clip is a framing choice and cannot guarantee that a face or label survives it.
 
 ## Procedural vector drafting (`svg_draft.py`)
 
@@ -359,15 +503,21 @@ omit source slides:
 }
 ```
 
-`source_slide` is the one-based source presentation index. `svg` defaults to
-that source slide's canonical imported filename, normally `slide_03.svg`, and
-must name one file directly inside `authoring-svg-flat/`. Each output entry
-must use a different SVG filename. To author independent edits from one source
-page, copy its SVG to a new filename and list that filename on the repeated
-entry. The exporter always compares the copy with the baseline regenerated
-from its declared `source_slide`, so source-ref restoration, proxy checks, and
-edit detection remain source-correct. Every extra authoring SVG must appear in
-the plan; an unknown, duplicate, or cross-owned canonical filename fails.
+`source_slide` is the one-based source presentation index (within the source
+slide count); `pages` must be non-empty, and only `source_slide` and optional
+`svg` fields are accepted. `svg` defaults to that source slide's canonical
+imported filename, normally `slide_03.svg`, and must name one file directly
+inside `authoring-svg-flat/`. Each output entry must use a different SVG
+filename. To author independent edits from one source page, copy its SVG to a
+new filename and list that filename on the repeated entry. To build a new page
+on an empty canvas, copy the closest source page under a new filename, list it
+with that `source_slide`, and delete its Slide-local elements except any
+externally linked picture proxies (inherited Master/Layout proxies stay, and
+the page exports as `rebuilt`). The exporter always compares the copy with the
+baseline regenerated from its declared `source_slide`, so source-ref
+restoration, proxy checks, and edit detection remain source-correct. Every
+extra authoring SVG must appear in the plan; an unknown, duplicate, or
+cross-owned canonical filename fails.
 
 Move an object between pages before export with the authoring helper:
 
@@ -376,12 +526,15 @@ python3 scripts/svg_authoring_view.py <authoring-dir> \
   --adopt-object <from.svg>:<element-id> --into <target.svg>
 ```
 
-The helper appends a copy to the target page, removes its source/native restore
-transport, gives colliding ids fresh local names, inlines any source-owned
-`icons/imported/` vector reference, and refreshes the page-plan-aware summary.
-It refuses a source proxy because that atomic object cannot leave its source
-page. Raw cross-page source refs remain invalid and export reports that the page
-contains unknown source refs.
+The helper appends a copy to the target page, materializes its effective
+inherited presentation attributes and ancestor transforms, removes its
+source/native restore transport, gives colliding ids fresh local names,
+inlines any source-owned `icons/imported/` vector reference, and refreshes the
+page-plan-aware summary. It refuses a source proxy because that atomic object
+cannot leave its source page (and on its own page, externally linked picture
+proxies and inherited Master/Layout proxies cannot be deleted). Raw cross-page
+source refs remain invalid and export reports that the page contains unknown
+source refs.
 
 An unchanged planned page keeps the source slide XML and receives its own
 relationship graph. Repeated pages clone notes slides, charts, diagrams,
@@ -416,11 +569,14 @@ inherits its source row from `animations.json` unless that output stem has its
 own row. Canonical pages keep identity notes semantics: a manifest `notes.file`
 must equal `notes/<svg-stem>.md`; deleting that file removes the source notes,
 different bytes override them, and matching bytes remain unchanged. A canonical
-page without source notes treats a present stem-keyed file as an addition. For
-a copied SVG, a present `notes/<svg-stem>.md` overrides its inherited source
-notes and an absent file keeps them. Deleting inherited source notes only on a
-copy is not supported in v1. The same output-stem rule applies to narration
-audio.
+page without source notes treats a present stem-keyed file as an addition. For a copied SVG, a present `notes/<svg-stem>.md` overrides its inherited
+source notes (an empty file strips notes on that copy, though empty notes fail
+TTS preflight), while deleting or omitting the copy's file reverts to
+inheriting source notes. Note that if the canonical source slide's Markdown
+note was edited, `notes_to_audio.py` falls back to that edited workspace note
+for copies without their own file while PPTX export keeps the source package
+note unless overridden — give copies their own note files whenever canonical
+notes change. The same output-stem rule applies to narration audio.
 
 Imported notes Markdown excludes text in author-hidden notes shapes or groups
 and records a `hidden-notes-content` diagnostic. Unchanged round-trip notes
@@ -509,6 +665,13 @@ For new SVGs and templates see [`shared-standards-core.md`](../../references/sha
 §1.5 and the [registry checks](./svg-contract.md#15-authored-native-powerpoint-presets--machine-contract).
 
 ## Native connector bindings
+
+In `svg_slide.py`, give each target an `id` and draw shapes and connectors in either order.
+Use `g.connector("straightConnector1", start_target="a:right", end_target="b:left")`
+or the same call on `Slide`. A named side (`top`, `right`, `bottom`, `left`) snaps bound
+ends to actual sites after rotation. Ties favor the center, then the lowest Office index.
+Supply `x, y, w, h` for a free endpoint or numeric-only bindings, which retain the
+authored frame. The SVG stores numeric indices in either case.
 
 Attach either end to a unique same-slide SVG shape ID and a zero-based Office site.
 For a horizontal link from (200, 140) to (400, 140) between rectangles, run
@@ -1410,7 +1573,12 @@ the audit or if the target collides with an input or symlink).
 - Optional `--pdf` checks an existing render for page count, U+FFFD, words
   more than 3 pt outside a page and missing extractable slide text. It compares
   static runs in slide order after Unicode normalization, ignoring whitespace,
-  symbols and chart internals. Missing PyMuPDF skips PDF checks with a warning.
+  symbols and chart internals. A single Han character wrapped onto its own
+  line in a rendered native run can trigger a `pdf_cjk_orphan_wrap` advisory.
+  Adjacent lines splitting one no-wrap figure or its short unit can trigger
+  `pdf_figure_wrap`. Inspect the pages and samples in `quick-verify`'s
+  `delivery.wraps` against the render. Intentional breaks are excluded.
+  Missing PyMuPDF skips PDF checks with a warning.
 - Optional `--odp` inspects an Impress round-trip `.odp` (`content.xml`, stdlib
   only) for page count alignment, dropped per-slide transitions or animations
   (`odp_transition_dropped` / `odp_animation_dropped`), and severe effect-count
@@ -1509,7 +1677,8 @@ Use Arial, Times New Roman, Georgia, Verdana, Calibri, Cambria, Trebuchet MS, or
 Garamond for bundled per-glyph advance measurements from
 `svg_to_pptx/drawingml/font_advances.json` in regular, bold, italic, and
 bold-italic styles; Tahoma and Segoe UI carry regular and bold only (Segoe UI is
-measured from Selawik, Microsoft's OFL metric-compatible replacement). Expect a
+measured from Selawik, Microsoft's OFL metric-compatible replacement).
+Arial Black uses one measured upright face for regular and bold. Expect a
 missing style or another family to keep the class-average estimate, with the
 existing fixed advances for monospaced faces.
 
@@ -1640,7 +1809,19 @@ advances and positioned line ascents and descents. Backgrounds, header bars,
 thin strips, ambiguous overlaps, rotated or clipped/masked content, native
 chart/table internals, slots and Morph staging are excluded. The report gives
 the inferred host `[x, y, width, height]`, available and required space, and
-per-edge excess in SVG pixels. Resize the plate, move the text or reflow it.
+per-edge excess in SVG pixels. Resize the plate, move the text or reflow it. For compact plates, a horizontally centered label anchored on the edge can also trigger this warning. Use `align="middle"` with the center x coordinate.
+
+For a short centered label, the immediately preceding filled circular badge takes precedence over a ribbon behind it. A label crossing the top or bottom of the circle can still trigger this check. For a badge with center `(cx, cy)` and radius `r`, place the text with `g.text_box((cx-r, cy-r, 2*r, 2*r), label)`.
+
+The contrast advisory includes opaque decorative plates under text. For filled paths it checks the sampled position against the contour, including holes. Masked and filtered path fills are uncertain.
+
+`production_copy` is a non-blocking review of visible copy during canonical authoring. It samples possible editing, speaker and image placement directions in Chinese or English. Confirm that the audience needs the line. Preserve mandated wording, qualifications, source credits and meaningful explanations of editing features.
+
+`cjk_orphan_wrap` also checks a two-line cover title set at 48 px or larger on a 720 px high canvas, scaled by canvas height. Inspect a lone final Han character after four or more characters. Intentional line breaks remain editable.
+
+`image_stretch` flags a measured aspect change above 2% on visible local raster images with explicit stretching during canonical authoring. For a crop it compares the selected source area with the displayed frame. Use cover for a filled window, contain for a whole original, or `photo_view` for an intact detail. This warning is independent of file-size advice and existing no-crop checks.
+
+`image_over_text` flags a visible line where a later raster picture appears to obscure a continuous part of the text. The check samples the transformed raster, including letterboxing, slice crops and nested viewports with a single source contour. It skips masks, other clips, filters and rotated text. Inspect the preview and move the label or place it above the picture.
 
 `dangling_accent_bar` reports a vertical accent extending at least 32 px
 and 22% of its height below adjacent content. `top_heavy_box_content`
@@ -1657,9 +1838,9 @@ edge on the other axis. The check measures independent visible rectangles
 and native chart/table frames. It skips nested details, counts shared seams
 once and ignores gaps between anonymous marks in a single group with alt text.
 Review outer spacing before reducing type or padding. In `quick-verify`,
-`text_container_overflow` has first priority, followed by
+`text_container_overflow` has first priority, followed by `image_over_text`,
 `crowded_sibling_panels`, `near_axis_slanted_line`, and `rule_crosses_text`.
-All four warnings allow export.
+These warnings allow export.
 
 `near_axis_slanted_line` warns once per slide when a standalone non-marker
 `<line>` (outside charts, tables, diagrams, icons, presets, and connectors) is
@@ -1871,8 +2052,7 @@ rely on — mapping tables, accepted-but-warned spellings, rejection boundaries,
 and imported native-shape metadata — is documented in
 [`svg-contract.md`](svg-contract.md). This tool guide does not repeat it.
 
-For the first-pair approximation of odd-length or multi-segment custom
-`stroke-dasharray` lists and stroke-width normalization, see
+For custom `stroke-dasharray` lists and stroke-width normalization, see
 [`svg-contract.md`](svg-contract.md) §6.6.
 
 `svg_quality_checker.py` validates source SVG before finalization.

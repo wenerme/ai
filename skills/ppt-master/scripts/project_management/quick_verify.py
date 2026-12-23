@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from pptx_effects import PICTURE_CONTROLS, TEXT_ARCH
 from project_utils import missing_design_error
 from slide_roster import discover_slide_svgs
 from svg_to_pptx.animation_config import resolve_animation_config_source
@@ -41,6 +42,10 @@ _EXPANDERS = {
     "data-pptx-preset": "preset_shape_svg",
     MERMAID_ATTR: "mermaid_to_svg",
     "data-pptx-visual-spec": "data_visual_svg",
+}
+_UNPREVIEWED = {
+    **{PICTURE_CONTROLS[key]: key for key in ("camera", "reflection", "bevel", "soft_edge")},
+    TEXT_ARCH: "warp",
 }
 _SWITCHES = {
     "--native-charts-and-tables": "Export declared native charts and tables",
@@ -87,21 +92,37 @@ def _export_options(args: argparse.Namespace) -> list[str]:
     return flags
 
 
-def _expanders(slides: list[Path]) -> list[str]:
+def _scan_slides(slides: list[Path], *, skip_expand: bool) -> tuple[list[str], dict[str, list[int]]]:
     """Inspect exact attribute names once, ignoring comments and expanded provenance."""
+    expanders = {} if skip_expand else _EXPANDERS
+    markers = tuple(key.encode() for key in (*expanders, *_UNPREVIEWED))
     found = set()
-    for slide in slides:
+    pages = {name: [] for name in _UNPREVIEWED.values()}
+    for page, slide in enumerate(slides, 1):
         source = slide.read_bytes()
-        if not any(marker.encode() in source for marker in _EXPANDERS):
+        if not any(marker in source for marker in markers):
             continue
         try:
             root = ET.fromstring(source)
         except ET.ParseError:
             # Let the final checker report malformed pages with the other diagnostics.
             continue
+        effects = set()
         for element in root.iter():
-            found.update(_EXPANDERS.keys() & element.attrib.keys())
-    return [script for marker, script in _EXPANDERS.items() if marker in found]
+            found.update(expanders.keys() & element.attrib.keys())
+            for key in _UNPREVIEWED.keys() & element.attrib.keys():
+                name, value = _UNPREVIEWED[key], element.get(key)
+                if name in ("reflection", "bevel", "soft_edge") and not value.startswith("{"):
+                    try:
+                        if not float(value):
+                            continue  # A zero scalar emits no native effect.
+                    except ValueError:
+                        continue  # The checker diagnoses invalid controls.
+                effects.add(name)
+        for name in effects:
+            pages[name].append(page)
+    scripts = [script for marker, script in expanders.items() if marker in found]
+    return scripts, {name: ids for name, ids in pages.items() if ids}
 
 
 def _run(script: str, *args: str | Path, receipt: bool = False) -> dict:
@@ -203,10 +224,13 @@ def _compact_warnings(receipt: dict, report: dict) -> list[dict]:
         items = sorted(buckets.values(), key=lambda entry: (-int(entry["count"]), str(entry["rule"])))
     priority = {
         "text_container_overflow": 0,
-        "crowded_sibling_panels": 1,
-        "near_axis_slanted_line": 2,
-        "rule_crosses_text": 3,
-        "readability_body_small_text": 4,
+        "image_over_text": 1,
+        "image_stretch": 1,
+        "crowded_sibling_panels": 2,
+        "near_axis_slanted_line": 3,
+        "rule_crosses_text": 4,
+        "readability_body_small_text": 5,
+        "production_copy": 6,
     }
     ordered = sorted(
         (item for item in items if isinstance(item, dict)),
@@ -218,7 +242,9 @@ def _compact_warnings(receipt: dict, report: dict) -> list[dict]:
         sample = str(entry.get("sample") or "")
         if entry.get("rule") == "text_container_overflow":
             sample = sample.partition(" — ")[0]
-        elif entry.get("rule") in {"crowded_sibling_panels", "near_axis_slanted_line", "rule_crosses_text"}:
+        elif entry.get("rule") in {
+            "image_over_text", "crowded_sibling_panels", "near_axis_slanted_line", "rule_crosses_text",
+        }:
             sample = sample.partition(". ")[0]
         record = {
             "rule": str(entry.get("rule") or "warning"),
@@ -254,6 +280,7 @@ def _json_receipt(summary: dict) -> str:
 
     for entry in reversed(warnings):
         trim(entry.get("files") or [], 1)
+    trim((summary.get("delivery") or {}).get("wraps") or [], 1)
     trim(warnings, 2)
     trim(checker.get("font_notes") or [], 1)
     page_lists = ("densest_slides", "smallest_slides")
@@ -263,6 +290,12 @@ def _json_receipt(summary: dict) -> str:
         if key in typography and over_budget():
             del typography[key]
             output = encode()
+    if over_budget() and (effects := summary.get("unpreviewed_effects")):
+        for name, ids in effects["pages"].items():
+            if len(ids) > 8:
+                effects["pages"][name] = ids[:4] + ids[-4:]
+                effects["truncated"] = True
+        output = encode()
     trim(warnings, 1)
     if not over_budget():
         return output
@@ -372,6 +405,13 @@ def _delivery(draft: Path, renders: list[str], summary: dict) -> None:
     summary["delivery"] = {
         "status": result["status"], "blockers": result["blocking_count"], "warnings": result["warning_count"],
     }
+    wraps = [
+        {"rule": item["code"], "page": item["page"], "sample": " / ".join(item["samples"])[:48]}
+        for item in result.get("issues", [])
+        if item.get("code") in {"pdf_cjk_orphan_wrap", "pdf_figure_wrap"}
+    ]
+    if wraps:
+        summary["delivery"]["wraps"] = wraps[:3]
     if result["status"] not in ("passed", "passed-with-advisories") or result["blocking_count"]:
         errors = [item for item in result.get("issues", []) if item["severity"] == "error"]
         detail = " | ".join(f"[{item['code']}] {item['message']}"[:220] for item in errors[:3])
@@ -442,12 +482,18 @@ def _verify(args: argparse.Namespace) -> dict:
         checker_flags = ("--no-animations",) if args.no_animations else config_flags
 
         step = "expand"
-        if not args.skip_expand:
-            slides = discover_slide_svgs(project / "svg_output")
-            summary["slide_count"] = len(slides)
-            for script in _expanders(slides):
-                _run(f"{script}.py", "expand", project)
-                summary["expanded"].append(script)
+        slides = discover_slide_svgs(project / "svg_output")
+        summary["slide_count"] = len(slides)
+        scripts, effects = _scan_slides(slides, skip_expand=args.skip_expand)
+        if effects:
+            summary["unpreviewed_effects"] = {
+                "pages": effects,
+                "note": "LibreOffice may omit native PowerPoint effects, "
+                        "so do not remove them solely because the preview looks flat.",
+            }
+        for script in scripts:
+            _run(f"{script}.py", "expand", project)
+            summary["expanded"].append(script)
 
         step = "checker"
         _check(project, summary, mode_flags + checker_flags)

@@ -319,10 +319,11 @@ To turn GitLab Duo off, select **Turn off GitLab Duo**, then select **Turn off G
 - Access to other conversations in public channels [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/627432) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_mcp_server`. Disabled by default.
 - Access to other conversations in public channels [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/641673) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `duo_interactive_flow_authorization` to require at least the Guest role, instead of the Developer role. Disabled by default.
+- Mention of the requester in the reply with the result [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/627323) in GitLab 19.8 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_mention_requester`. Disabled by default.
 
 > [!flag]
-> The availability of the Guest role requirement and of access to other conversations
-> in public channels is controlled by feature flags.
+> The availability of the Guest role requirement, of access to other conversations
+> in public channels, and of the mention in the reply is controlled by feature flags.
 > For more information, see the history.
 
 Each user must connect their own GitLab account the first time they mention GitLab Duo.
@@ -354,6 +355,7 @@ To use GitLab Duo in Slack:
 1. In Slack, type `@GitLab` followed by your request again.
 1. GitLab Duo acknowledges your request and starts working on the task.
 1. When the task is complete, GitLab Duo posts a threaded reply with the result.
+   The reply mentions you, so Slack notifies you even if you don't follow the thread.
 
 When you connect your GitLab account:
 

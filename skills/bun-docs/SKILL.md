@@ -9,6 +9,11 @@ Official Bun docs (sourced from [github.com/oven-sh/bun/docs](https://github.com
 
 CRITICAL: grep `references/` for keywords before answering.
 
+## Check the installed version
+
+- If the snapshot does not list a command or flag, check the installed Bun's help before ruling it out. Run help for `bun check` outside the project when its `package.json` defines a `check` script: on older Bun releases the script can shadow the native command, even for a help query. Verify support for `--no-script` on the installed version, or run the native checker outside the package and pass an absolute `--project` path.
+- If a Bun Shell command needs a deadline, use `Bun.spawn` with its `timeout` option rather than assuming the shell template supports a per-command timeout.
+
 ## Topic Index
 
 ### Runtime

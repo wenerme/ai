@@ -10,7 +10,7 @@ npx skills add wenerme/ai --skill <skill-name>
 <!--region skills-->
 ## Skills
 
-> 159 skills available
+> 160 skills available
 
 | Skill | Description | Source |
 |-------|-------------|--------|
@@ -100,6 +100,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | justfile (just) documentation — a command runner with make-inspired syntax. Covers recipes (parameters, dependencies,... | [casey/just](https://github.com/casey/just) |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | K3s documentation — lightweight Kubernetes for IoT/edge. Covers installation (air-gap, private registry, HA),... | [k3s-io/docs](https://github.com/k3s-io/docs) |
 | [kimi-docs](./skills/kimi-docs/SKILL.md) | Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面), including Chat Completions, Responses,... | [platform.kimi.com](https://platform.kimi.com/docs/llms.txt) |
+| [kling-docs](./skills/kling-docs/SKILL.md) | USE THIS SKILL WHEN integrating the official Kling AI (Kuaishou, 可灵) API for Kling 4.0 or 4.0 Flash video generation,... | [kling.ai](https://kling.ai/document-api/llms.txt) |
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | Use when developing with Lark/Feishu Open Platform using @larksuiteoapi/node-sdk, including API calls, event handling,... | [larksuite/node-sdk](https://github.com/larksuite/node-sdk) |
 | [linear-docs](./skills/linear-docs/SKILL.md) | Use when working with Linear product workflows, issues, projects, cycles, initiatives, views, integrations, workspace... | [linear.app](https://linear.app/llms.txt) |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | LiteLLM documentation — unified Python SDK and proxy server for 100+ LLM providers (OpenAI, Anthropic, Google, Azure,... | [BerriAI/litellm](https://github.com/BerriAI/litellm) |
@@ -1038,6 +1039,16 @@ Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面)
 
 </details>
 <details>
+<summary><code>kling-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill kling-docs
+```
+
+USE THIS SKILL WHEN integrating the official Kling AI (Kuaishou, 可灵) API for Kling 4.0 or 4.0 Flash video generation, choosing text-to-video or image-to-video routes, authenticating requests, polling tasks, handling callbacks, or checking model availability and pricing.
+
+</details>
+<details>
 <summary><code>lark-node-sdk</code></summary>
 
 ```bash
@@ -1770,13 +1781,15 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 159 skills, 63257 files, 686 MiB total
+> 160 skills, 63303 files, 689 MiB total
+>
+> Updated: 2026-12-23 17:40 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
 | [agent-browser](./skills/agent-browser/SKILL.md) | 1 | 3.5 KiB |
 | [ai-sdk](./skills/ai-sdk/SKILL.md) | 1 | 5.7 KiB |
-| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.6 MiB |
+| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.5 MiB |
 | [aliyun-cli-docs](./skills/aliyun-cli-docs/SKILL.md) | 27 | 183 KiB |
 | [alpine-aports-docs](./skills/alpine-aports-docs/SKILL.md) | 7 | 41 KiB |
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
@@ -1802,14 +1815,14 @@ Use when implementing React state management with Zustand, including context-sco
 | [bun-ffi-interop-pattern](./skills/bun-ffi-interop-pattern/SKILL.md) | 1 | 4.8 KiB |
 | [byteplus-modelark-docs](./skills/byteplus-modelark-docs/SKILL.md) | 19 | 810 KiB |
 | [caddy-docs](./skills/caddy-docs/SKILL.md) | 82 | 667 KiB |
-| [chrome-devtools](./skills/chrome-devtools/SKILL.md) | 1 | 4.6 KiB |
+| [chrome-devtools](./skills/chrome-devtools/SKILL.md) | 1 | 5.9 KiB |
 | [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 176 | 9.5 MiB |
 | [clickhouse-docs](./skills/clickhouse-docs/SKILL.md) | 1105 | 10 MiB |
 | [cloudflare-ai](./skills/cloudflare-ai/SKILL.md) | 1750 | 16 MiB |
 | [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 336 | 3.3 MiB |
 | [cloudflare-docs](./skills/cloudflare-docs/SKILL.md) | 3 | 39 KiB |
 | [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 850 | 6.2 MiB |
-| [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1482 | 11 MiB |
+| [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1486 | 11 MiB |
 | [cloudflare-security](./skills/cloudflare-security/SKILL.md) | 1080 | 6.5 MiB |
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 925 | 11 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 986 | 22 MiB |
@@ -1839,19 +1852,19 @@ Use when implementing React state management with Zustand, including context-sco
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 428 | 5.9 MiB |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | 104 | 637 KiB |
 | [gitea-cli](./skills/gitea-cli/SKILL.md) | 9 | 42 KiB |
-| [gitea-docs](./skills/gitea-docs/SKILL.md) | 106 | 433 KiB |
+| [gitea-docs](./skills/gitea-docs/SKILL.md) | 106 | 435 KiB |
 | [gitlab-admin-docs](./skills/gitlab-admin-docs/SKILL.md) | 377 | 5.1 MiB |
-| [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | 263 | 16 MiB |
+| [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | 263 | 17 MiB |
 | [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 178 | 2.1 MiB |
 | [gitlab-user-docs](./skills/gitlab-user-docs/SKILL.md) | 943 | 9.7 MiB |
-| [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
-| [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 770 KiB |
+| [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 23 KiB |
+| [glab-docs](./skills/glab-docs/SKILL.md) | 363 | 773 KiB |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | 37 | 1.8 MiB |
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 200 | 5.3 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 654 | 7.3 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
 | [hono-docs](./skills/hono-docs/SKILL.md) | 97 | 418 KiB |
-| [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 355 KiB |
+| [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 354 KiB |
 | [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 374 | 2.4 MiB |
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 21 KiB |
 | [image-prompt-guide](./skills/image-prompt-guide/SKILL.md) | 9 | 323 KiB |
@@ -1860,10 +1873,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | 115 | 173 KiB |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | 59 | 2.0 MiB |
 | [kimi-docs](./skills/kimi-docs/SKILL.md) | 84 | 1.1 MiB |
+| [kling-docs](./skills/kling-docs/SKILL.md) | 23 | 377 KiB |
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 627 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 626 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
@@ -1892,7 +1906,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13218 | 41 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13235 | 42 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 328 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1919,11 +1933,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 393 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
-| [vitest-docs](./skills/vitest-docs/SKILL.md) | 260 | 1.7 MiB |
+| [vitest-docs](./skills/vitest-docs/SKILL.md) | 261 | 1.7 MiB |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.4 MiB |
 | [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.7 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
-| [waku-docs](./skills/waku-docs/SKILL.md) | 43 | 350 KiB |
+| [waku-docs](./skills/waku-docs/SKILL.md) | 44 | 355 KiB |
 | [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |

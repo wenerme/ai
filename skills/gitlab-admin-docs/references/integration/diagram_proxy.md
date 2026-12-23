@@ -26,3 +26,11 @@ To turn on the diagram proxy:
 1. Select the  or
     checkbox.
 1. Select .
+
+## Redirects
+
+The diagram proxy does not follow HTTP redirects from the diagram service.
+If the service returns a redirect, the diagram does not load.
+
+Set the Kroki or PlantUML URL to the address that serves the diagrams directly.
+For example, if the service redirects `http://` to `https://`, use `https://` in the URL.

@@ -12,6 +12,16 @@ agent:
 
 All
 
+**2026-12-22**
+
+Inference
+
+# GLM 5.3 Flash Ultra-fast (preview)
+
+Ultra-fast is now available in Preview for **[GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash)**. Ultra-fast variants aim for 3-6x generation speed, and up to 8x for agentic coding tasks, with the same model and quality. To use it, set `model` to `accounts/fireworks/routers/glm-5p3-flash-ultrafast`.
+
+It is priced at \$0.375 input / \$0.075 cached input / \$1.25 output per 1M tokens. While in Preview, it uses ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM. Preview modes are under active development and may change quickly. See [Serverless Modes](https://docs.fireworks.ai/serverless/serverless-modes.md), [Serverless pricing](../serverless/pricing.md), and [Serverless rate limits](../serverless/rate-limits.md#models-by-tier).
+
 **2026-12-14**
 
 Training

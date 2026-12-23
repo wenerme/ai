@@ -3147,7 +3147,7 @@ response attributes:
 | `scheduled_at` | datetime | When the current transfer was scheduled. `null` unless `status` is `scheduled` or `in_progress`. |
 | `status`       | string   | Status of the latest transfer. One of `scheduled`, `in_progress`, or `failed`. `null` if no transfer was requested, or if the latest transfer succeeded. |
 
-While GitLab retries a transfer after an unexpected error, `status` can change from `failed` back to `scheduled` or `in_progress`.
+If an attempt fails unexpectedly, GitLab retries the transfer, and `status` goes back to `scheduled` instead of `failed` until the last retry fails.
 
 Example request:
 

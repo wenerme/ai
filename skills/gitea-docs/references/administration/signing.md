@@ -4,7 +4,9 @@ aliases:
   - /en-us/signing
 ---
 
-# GPG/SSH Commit Signatures
+# Commit Signatures
+
+## GPG and SSH Signatures
 
 Gitea verifies GPG signatures with registered keys, the [instance key](#signing_key) and Git's enabled global OpenPGP key.
 For SSH, it checks the committer's verified keys, [`TRUSTED_SSH_KEYS`](#general-configuration) and the configured instance SSH key.
@@ -18,6 +20,22 @@ Gitea skips expiration and revocation checks.
 | Signature fails verification with a known GPG key | Red unlocked icon |
 
 > **note**: The signer can differ from the author and committer.
+
+## X.509 (S/MIME) Signatures
+
+Gitea verifies commits signed with X.509 (S/MIME) certificates, for example by `gpgsm` or `smimesign`,
+when `TRUSTED_X509_CA` points to a PEM file of trusted CAs. Restart Gitea after changing the file.
+
+```ini
+[repository.signing]
+TRUSTED_X509_CA = trusted-x509-ca.pem
+```
+
+A commit is verified when its certificate chains to a trusted CA, can sign email, was valid at the signing time,
+which must not be earlier than the committer date, and lists the committer's email as subject alternative name.
+That email must be an activated email of a Gitea account, which then counts as the signer.
+
+CRLs in the PEM file revoke the certificates they list. Gitea does not fetch CRLs itself.
 
 ## Automatic Signing
 

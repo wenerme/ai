@@ -1059,6 +1059,7 @@ the following stages:
 | `EXECUTOR_JOB_SECTION_ATTEMPTS` | The number of attempts to run a section in a job after a [`No Such Container`](https://gitlab.com/gitlab-org/gitlab-runner/-/issues/4450) error ([Docker executor](https://docs.gitlab.com/runner/executors/docker/) only). |
 | `GET_SOURCES_ATTEMPTS`          | Number of attempts to fetch sources running a job |
 | `RESTORE_CACHE_ATTEMPTS`        | Number of attempts to restore the cache running a job |
+| `WINDOWS_NETWORK_ATTACH_ATTEMPTS` | Number of attempts to create the per-build network on a Windows Docker daemon. Applies only when the [`FF_NETWORK_PER_BUILD`](https://docs.gitlab.com/runner/configuration/feature-flags/) feature flag is enabled ([Docker executor](https://docs.gitlab.com/runner/executors/docker/) only). |
 
 The default is one single attempt.
 

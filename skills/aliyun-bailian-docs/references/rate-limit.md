@@ -11985,6 +11985,26 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
   </Tab>
 </Tabs>
 
+### HappyOyster-世界探索（Adventure） <span id="happyoyster-adventure-rate-limit" />
+
+<Tabs>
+  <Tab title="华北2（北京）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "50%" }} /><col style={{ width: "50%" }} /></colgroup><thead><tr><th>模型名称</th><th>RPM（每分钟请求数）</th></tr></thead><tbody><tr><td>happyoyster-1.5-adventure</td><td>18000</td></tr></tbody></table>
+  </Tab>
+
+  <Tab title="新加坡">
+    部署范围：国际
+
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "50%" }} /><col style={{ width: "50%" }} /></colgroup><thead><tr><th>模型名称</th><th>RPM（每分钟请求数）</th></tr></thead><tbody><tr><td>happyoyster-1.5-adventure</td><td>6000</td></tr></tbody></table>
+  </Tab>
+
+  <Tab title="美国（弗吉尼亚）">
+    部署范围：全球
+
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "50%" }} /><col style={{ width: "50%" }} /></colgroup><thead><tr><th>模型名称</th><th>RPM（每分钟请求数）</th></tr></thead><tbody><tr><td>happyoyster-1.5-adventure</td><td>6000</td></tr></tbody></table>
+  </Tab>
+</Tabs>
+
 ### 向量与排序模型 <span id="68ae4e7d1ehra" />
 
 #### 文本向量 <span id="953ddcd76495l" />

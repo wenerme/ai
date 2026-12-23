@@ -91,7 +91,7 @@ Write solid paint as `#RRGGBB`, `none`, or `url(#id)`. Put alpha on the owning c
 
 ### 6.6 Lines, Connectors, Borders, and Markers
 
-**Lines** — Native preset `stroke-dasharray` sequences (commas or spaces): `none` (`solid`), `1,3` (`dot`), `4,4` or `6,3` (`dash`), `8,4` (`lgDash`), `4,4,1,4` (`dashDot`), `8,4,2,4` (`lgDashDot`), `8,4,2,4,2,4` (`lgDashDotDot`); system dashes: `2,2` (`sysDot`), `3,3` (`sysDash`), `3,3,1,3` (`sysDashDot`), `3,3,1,3,1,3` (`sysDashDotDot`). For a custom dash use one positive unitless `dash gap` pair (longer custom arrays keep only the first pair). `stroke-dashoffset` is specific to §6.10. Caps support `butt|round|square`, joins `miter|round|bevel`, unitless `stroke-miterlimit ≥ 1`, and `vector-effect="non-scaling-stroke"` resolves to native line width.
+**Lines** — Native preset `stroke-dasharray` sequences (commas or spaces): `none` (`solid`), `1,3` (`dot`), `4,4` or `6,3` (`dash`), `8,4` (`lgDash`), `4,4,1,4` (`dashDot`), `8,4,2,4` (`lgDashDot`), `8,4,2,4,2,4` (`lgDashDotDot`); system dashes: `2,2` (`sysDot`), `3,3` (`sysDash`), `3,3,1,3` (`sysDashDot`), `3,3,1,3,1,3` (`sysDashDotDot`). For custom dashes use positive unitless `dash gap` pairs. `stroke-dashoffset` is specific to §6.10. Caps support `butt|round|square`, joins `miter|round|bevel`, unitless `stroke-miterlimit ≥ 1`, and `vector-effect="non-scaling-stroke"` resolves to native line width.
 
 **Markers** — Match solid marker paint to matching solid line paint using fill for closed ends and stroke for open ends (gradient strokes cannot combine with line-end markers). Marker `<path>` commands must use explicit `M`/`L` per vertex (no `H`/`V`/curves); `markerWidth` maps to DrawingML `sm` (`≤ 2.0`), `med` (`2.0–3.5`), or `lg` (`≥ 3.5`) relative to `stroke-width`. See §1.1 for native line-end geometry.
 
@@ -133,12 +133,20 @@ All SVG path commands, `<polygon>`, and `<polyline>` export cleanly (arcs `Appro
 
 ---
 
+### Native picture treatments
+
+**PowerPoint enhancements** — Start with the cross-renderer options in [`executor-base.md`](./executor-base.md) §1.3. LibreOffice may omit picture depth, reflections or soft edges and show curved type as straight. Keep the flat layout balanced and the copy legible without relying on a reflection to fill empty space. Check the native result in PowerPoint before removing an effect based on the preview.
+
+Use `g.photo(..., effects={"camera":"perspectiveLeft", "reflection":.22})` for an editable Office exhibit. On `g.photos`, pass one dictionary or `None` per window. Use opposing `perspectiveLeft` / `perspectiveRight` for side views. Keep verification material flat. Reflection sets the fraction fading to zero. Set `yaw` in degrees between -90 and 90, excluding the endpoints. `soft_edge`, `inner_shadow`, `depth` and `bevel` use canvas units. Keep SVG filters separate.
+
+Use `g.text(..., align="middle", box_h=110, warp="textArchUp")` or `textArchDown` with one line, one text run and top alignment. The SVG shows straight text. Check the exported curve for legibility and clearance.
+
 ### 6.12 Unsupported Effects and Native-Safe Alternatives
 
 | Unsupported (Bake-required) | Native-safe alternative |
 |---|---|
 | Source/backdrop blur, `feTurbulence`, `feColorMatrix`, `feDisplacementMap` | Use a prepared bitmap for actual pixel changes. Native shadow and glow affect the silhouette only |
-| Inner shadow, soft edge, reflection | Explicit inset/highlight shapes or baked bitmap |
+| Inner shadow, soft edge, reflection on non-picture SVG artwork | Explicit inset/highlight shapes or baked bitmap |
 | `<mask>`, blend modes, knockouts | Direct geometry, `<clipPath>` on `<image>`, Boolean `subtract`, or bake |
 | Unannotated `<pattern>` / `patternTransform` | [`native-data-interface.md`](./native-data-interface.md) preset pattern, supported geometry, or bake |
 | Skew / shear matrix | Pre-transformed path coordinates; bake text/image |

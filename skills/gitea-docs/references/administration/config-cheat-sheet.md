@@ -184,6 +184,7 @@ For SSH, set `SIGNING_FORMAT = ssh` and point `SIGNING_KEY` to the `.pub` file. 
 | `SIGNING_KEY` | default | Git's key and format (`default`), a GPG key ID, an SSH public key path or `none` to disable signing. |
 | `SIGNING_FORMAT` | openpgp | Explicit key format, `openpgp` or `ssh`. |
 | `TRUSTED_SSH_KEYS` | _empty_ | Comma-separated SSH public keys for `SIGNING_NAME` and `SIGNING_EMAIL`. |
+| `TRUSTED_X509_CA` | _empty_ | PEM file of CAs trusted to verify X.509 (S/MIME) signed commits, relative to `CustomPath`. Empty disables X.509 verification. CRLs in the file revoke the certificates they list. |
 | `SIGNING_NAME` and `SIGNING_EMAIL` | _empty_ | Published signer name and email for an explicit key. |
 | `INITIAL_COMMIT` | always | Sign the initial commit with `always`, `never`, `pubkey` (user has a public key) or `twofa` (user signed in with 2FA). |
 | `DEFAULT_TRUST_MODEL` | collaborator | Require a collaborator's key (`collaborator`), a signer matching the committer (`committer`) or both (`collaboratorcommitter`). |
@@ -1381,7 +1382,7 @@ PROXY_HOSTS = *.github.com
 | `ABANDONED_JOB_TIMEOUT` | 24h | Cancel jobs that wait this long for a runner. |
 | `SKIP_WORKFLOW_STRINGS` | [skip ci], [ci skip], [no ci], [skip actions], [actions skip] | Skip workflows if a commit message or pull request title contains a listed string. |
 | `WORKFLOW_DIRS` | .gitea/workflows, .github/workflows | Search the first existing directory in this comma-separated list. |
-| `SCOPED_WORKFLOW_DIRS` | .gitea/scoped_workflows | Comma-separated [scoped workflow](../usage/actions/scoped-workflows.md) directories. Use `,` to disable scanning. |
+| `SCOPED_WORKFLOW_DIRS` | .gitea/scoped_workflows | Comma-separated [scoped workflow](../usage/actions/scoped-workflows.md) directories. Leave empty to disable scanning. |
 | `MAX_RERUN_ATTEMPTS` | 50 | Maximum workflow attempts, including the first. |
 | `MAX_CONCURRENT_TASK_PICKS` | 16 | Maximum runners picking up tasks concurrently per instance. |
 

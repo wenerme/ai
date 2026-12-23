@@ -32,6 +32,10 @@ You can use the free public cloud instance `https://kroki.io` or you can [instal
 on your own infrastructure.
 After you've installed Kroki, make sure to update the **Kroki URL** in the settings to point to your instance.
 
+If you install your own instance, use Kroki 0.38.0 or later. Earlier versions have critical
+[security vulnerabilities](https://github.com/yuzutech/kroki/security/advisories), including remote
+code execution. To get fixes for new vulnerabilities, keep Kroki up to date.
+
 > [!note]
 > Kroki diagrams are not stored on GitLab, so standard GitLab access controls and other user permission restrictions are not in force.
 

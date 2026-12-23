@@ -30,6 +30,8 @@ Flagship provides official OpenFeature-compatible SDKs for TypeScript, Python, G
 | Go | [`github.com/cloudflare/flagship/sdks/go` ↗︎](https://pkg.go.dev/github.com/cloudflare/flagship/sdks/go) | Go server applications | HTTP, local evaluation |
 | Rust | [`cloudflare-flagship` ↗︎](https://crates.io/crates/cloudflare-flagship) | Async Rust server applications | HTTP, local evaluation |
 
+For languages without an official SDK, such as .NET, use an [OpenFeature Remote Evaluation Protocol (OFREP) provider](https://developers.cloudflare.com/flagship/sdk/ofrep/). OFREP providers evaluate flags over HTTP and do not support local evaluation or the Workers binding.
+
 ## SDKs
 
 Flagship SDKs are organized by language. The TypeScript SDK has separate setup guides for server-side and browser usage because they use different OpenFeature packages and runtime behavior.
@@ -39,6 +41,7 @@ Flagship SDKs are organized by language. The TypeScript SDK has separate setup g
 - [Python SDK](https://developers.cloudflare.com/flagship/sdk/python/) — For Python server applications.
 - [Go SDK](https://developers.cloudflare.com/flagship/sdk/go/) — For Go server applications.
 - [Rust SDK](https://developers.cloudflare.com/flagship/sdk/rust/) — For async Rust server applications.
+- [OFREP providers](https://developers.cloudflare.com/flagship/sdk/ofrep/) — For .NET and other languages without an official SDK.
 
 Note
 
@@ -56,6 +59,7 @@ The TypeScript, Python, and Go SDKs support structured context from version `0.6
 | Python provider | Recursive JSON values and `datetime` |
 | Go provider | Recursive JSON values and `time.Time` |
 | Rust provider | Recursive JSON values and OpenFeature date-time values |
+| OFREP providers | Recursive JSON values |
 | Cloudflare CLI (`cf`) | Recursive JSON with `flags evaluate --context` (`POST`); `evaluate get` (`GET`) accepts only `--targeting-key` as context. |
 | Wrangler | String values from each `--context` argument |
 | Evaluation API `POST` | Recursive JSON values |
@@ -131,6 +135,7 @@ cargo add cloudflare-flagship
 - Set up the [Python SDK](https://developers.cloudflare.com/flagship/sdk/python/) for Python server applications.
 - Set up the [Go SDK](https://developers.cloudflare.com/flagship/sdk/go/) for Go server applications.
 - Set up the [Rust SDK](https://developers.cloudflare.com/flagship/sdk/rust/) for async Rust server applications.
+- Use an [OFREP provider](https://developers.cloudflare.com/flagship/sdk/ofrep/) for .NET and other languages.
 
 Was this helpful?
 
@@ -141,5 +146,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/flagship/sdk/#page","headline":"OpenFeature SDK","description":"Use the official Flagship OpenFeature SDKs to evaluate feature flags from Workers, Node.js, browsers, Python, Go, and Rust applications.","url":"https://developers.cloudflare.com/flagship/sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/sdk/og.png?v=e2162f8929b4958f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/flagship/sdk/#page","headline":"OpenFeature SDK","description":"Use the official Flagship OpenFeature SDKs to evaluate feature flags from Workers, Node.js, browsers, Python, Go, and Rust applications.","url":"https://developers.cloudflare.com/flagship/sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/sdk/og.png?v=e2162f8929b4958f","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

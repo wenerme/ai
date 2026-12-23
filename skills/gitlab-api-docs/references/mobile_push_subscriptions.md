@@ -11,6 +11,7 @@ REST API to register and unregister mobile devices for push notifications.
 - `content_key` and encrypted push content [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262797) in GitLab 19.7.
 - Notifications for subscriptions without a `content_key` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274499) to carry identifiers only in GitLab 19.7. Clear-text content for these subscriptions is behind a [flag](../administration/feature_flags/_index.md) named `mobile_push_clear_text_without_content_key`. Disabled by default.
 - Feature flag `mobile_push_notifications` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607603) in GitLab 19.6.
+- Feature flag `mobile_push_badge_sync` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282762) in GitLab 19.8.
 - Feature flag `mobile_push_clear_text_without_content_key` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282974) in GitLab 19.8. Subscriptions without a `content_key` always get identifiers only.
 - Widget reload notifications [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284391) in GitLab 19.8 [with a flag](../administration/feature_flags/_index.md) named `mobile_push_widget_reload`. Disabled by default.
 - Notification preview [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283232) in GitLab 19.8 [with a flag](../administration/feature_flags/_index.md) named `mobile_push_preview`. Disabled by default.
@@ -29,12 +30,11 @@ not sent individually; one summary notification is sent to every registered
 device when the working hours begin.
 
 Every notification carries the user's pending to-do count as the app badge.
-When the `mobile_push_badge_sync` feature flag is also enabled, a change to
-that count that creates no to-do item (marking to-do items as done or
-restoring them, snoozing them, or deleting their target) sends a badge-only
-notification a few seconds later: no alert text and no sound, only the new
-count. One badge-only notification is sent per user and change window, however
-many to-do items the change affected.
+A change to that count that creates no to-do item (marking to-do items as
+done or restoring them, snoozing them, or deleting their target) sends a
+badge-only notification a few seconds later: no alert text and no sound, only
+the new count. One badge-only notification is sent per user and change window,
+however many to-do items the change affected.
 
 A subscription of `kind` `widgets` holds the push token of the app's widgets
 instead of the device token. It never receives an alert or a badge. When the

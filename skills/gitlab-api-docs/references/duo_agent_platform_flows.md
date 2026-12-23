@@ -20,6 +20,7 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) to return `403 Forbidden` when `start_workflow` is `true` and `workflow_definition` names neither a GitLab flow nor a foundational agent that can run in a CI job in GitLab 19.7.
 - `409 Conflict` for a SAST false positive detection that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276517) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `sast_fp_detection_one_session_per_vulnerability`. Disabled by default.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279811) to return `429 Too Many Requests` instead of `400 Bad Request` when the top-level group has the maximum number of business logic scans running in GitLab 19.8.
+- `409 Conflict` for a SAST false positive detection that is already in progress [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/648080) in GitLab 19.8.
 
 > [!flag]
 > The availability of the `callback_hook_id` and `client_reference` attributes is controlled by a

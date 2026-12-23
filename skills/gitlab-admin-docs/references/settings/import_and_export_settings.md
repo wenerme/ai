@@ -462,10 +462,8 @@ For more information, see [application settings API](../../api/settings.md).
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4
   [with a feature flag](../feature_flags/_index.md) named `limit_concurrent_project_exports`.
 - [Enabled by default](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273045) in GitLab 19.7.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/614166) in GitLab 19.8.
+  Feature flag `limit_concurrent_project_exports` removed.
 
 Project file exports run on Sidekiq nodes with limited memory and disk space, so too many
 concurrent exports can saturate those nodes and delay every export on the instance.

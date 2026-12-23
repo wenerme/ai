@@ -42,6 +42,7 @@ glab mr merge 42 --remove-source-branch
 Notes:
 - Some `glab` versions do not have `--description-file` on `mr create`; use `--description "$(cat /tmp/body.md)"` if help confirms only `--description` is available.
 - After creating an MR, verify `web_url`, `head_pipeline.status`, conflicts, squash, and source-branch removal settings with `glab mr view --output=json`.
+- When merging a reviewed MR, pass the full reviewed source commit ID with `glab mr merge <iid> --sha <commit>`. Check the project's merge method first; fast-forward-only projects need the source branch to contain the current target tip.
 
 ## Issue Workflow
 
@@ -63,18 +64,31 @@ glab ci run                       # Trigger pipeline
 glab ci retry                     # Retry failed pipeline
 ```
 
-**Wait for pipeline in scripts** (glab has no built-in blocking wait):
+**Wait for a specific pipeline in a Bash script:** Find it by both ref and full commit ID, then poll its ID. Bound the loop and configure a request or job timeout so a stalled API call cannot keep it running indefinitely.
 
 ```bash
-while true; do
-  status=$(glab api "projects/:id/pipelines?ref=$(git branch --show-current)&per_page=1" \
-    | jq -r '.[0].status')
-  case "$status" in
-    success) echo "Pipeline passed"; break ;;
-    failed|canceled) echo "Pipeline $status"; exit 1 ;;
-    *) echo "Status: $status, waiting..."; sleep 15 ;;
-  esac
-done
+# Pass a branch and the full commit ID from that branch's push.
+wait_pipeline() {
+  local ref=$1 sha=$2 deadline id='' status response
+  deadline=$(( $(date +%s) + ${3:-1500} ))
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    if [ -z "$id" ]; then
+      response=$(glab api -X GET 'projects/:id/pipelines' -f "ref=$ref" -f "sha=$sha" -f per_page=1) || return 1
+      id=$(jq -r '.[0].id // empty' <<< "$response") || return 1
+    fi
+    if [ -n "$id" ]; then
+      response=$(glab api "projects/:id/pipelines/$id") || return 1
+      status=$(jq -er '.status | strings' <<< "$response") || return 1
+      case "$status" in
+        success) return 0 ;;
+        failed|canceled|skipped) printf 'Pipeline %s: %s\n' "$id" "$status" >&2; return 1 ;;
+      esac
+    fi
+    sleep 15
+  done
+  printf 'Timed out waiting for pipeline for %s\n' "$sha" >&2
+  return 1
+}
 ```
 
 **Auto-merge when pipeline succeeds:**
@@ -90,6 +104,8 @@ glab api projects/:id/merge_requests
 glab api --paginate "projects/:id/pipelines/123/jobs?per_page=100"
 glab api --method POST projects/:id/issues --field title="Bug"
 ```
+
+Use `--raw-field` for literal strings such as an MR title beginning with `[API-123]`; `--field` can interpret bracketed values as structured data. Read back the field after updating it.
 
 ## Quick Fixes
 

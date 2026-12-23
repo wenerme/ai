@@ -1169,10 +1169,11 @@ The [secure files API](../api/secure_files.md) enforces the following limits:
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/89032) in GitLab 15.1 [with a feature flag](feature_flags/_index.md) named `changelog_commits_limitation`. Disabled by default.
 - [Enabled on GitLab.com and by default on GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/issues/33893) in GitLab 15.3.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/364101) in GitLab 17.3. Feature flag `changelog_commits_limitation` removed.
+- Commit range limit [increased](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273194) from 15000 to 20000 commits in GitLab 19.7.
 
 The [changelog API](../api/repositories.md#add-changelog-data-to-file) enforces the following limits:
 
-- The commit range between `from` and `to` cannot exceed 15000 commits.
+- The commit range between `from` and `to` cannot exceed 20000 commits.
 
 ## Value Stream Analytics limits
 

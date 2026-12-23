@@ -562,7 +562,7 @@ PUT /projects/:id/pipeline_schedules/:pipeline_schedule_id/variables/:key
 | `key`                  | string            | Yes      | Key of a variable. |
 | `pipeline_schedule_id` | integer           | Yes      | ID of the pipeline schedule. |
 | `value`                | string            | No       | Value of a variable. |
-| `variable_type`        | string            | No       | Type of a variable. Available types are: `env_var` (default) and `file`. |
+| `variable_type`        | string            | No       | Type of a variable. Available types are: `env_var` and `file`. If not set, the type is not changed. |
 
 ```shell
 curl --request PUT \

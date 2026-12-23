@@ -42,7 +42,9 @@ image configurations, see
 To use the execution environment sandbox, you need:
 
 - GitLab Duo Agent Platform enabled in your project.
-- Privileged runner mode enabled. It is [required for sandboxing to function](flows/execution/_index.md#configure-runners-to-execute-flows).
+- A runner whose jobs can create user and mount namespaces. For images that run as root, such as
+  the default image, set `privileged = true`. For more information, see
+  [use the execution environment sandbox to secure flows](flows/execution/_index.md#use-the-execution-environment-sandbox-to-secure-flows).
 - A compatible Docker image: this could be the [default GitLab Docker](https://gitlab.com/gitlab-org/duo-workflow/default-docker-image/container_registry) image on version `v0.0.6` or above, or a [custom image with Anthropic Sandbox Runtime (SRT) installed](#install-anthropic-sandbox-runtime-srt-on-a-custom-image).
 
 ## How it works
@@ -86,8 +88,8 @@ $ echo "Testing SRT sandbox capabilities..."
 Testing SRT sandbox capabilities...
 ```
 
-The following error might occur during runtime, which may indicate that dependencies for SRT are
-not available:
+The following error might occur during runtime. The cause might be missing SRT dependencies,
+or a job that cannot create the required namespaces:
 
 ```plaintext
 Warning: SRT found but can't create sandbox (insufficient privileges), running command directly without sandbox
@@ -112,6 +114,9 @@ To resolve this:
    ```plaintext
    Error: Sandbox dependencies are not available on this system. Required: ripgrep (rg), bubblewrap (bwrap), and socat.
    ```
+
+1. If the dependencies are installed, check that your runner meets the namespace requirement in the
+   [prerequisites](#prerequisites).
 
 ## Network and file system restrictions
 

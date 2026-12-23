@@ -249,8 +249,8 @@ curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/s
 gemini-api generate "Explain how AI works in a few words"
 ```
 
-Install on Windows or with Go and configure authentication in the [Gemini API
-CLI](/docs/cli) guide.
+Install on Windows or with Go, configure authentication, and see free-tier
+model options in the [Gemini API CLI](/docs/cli) guide.
 
 While the SDKs expose the full response, they also provide convenience
 properties like `interaction.output_text` and `interaction.output_image` to
@@ -1465,6 +1465,7 @@ CLI
 ```bash
 gemini-api image "Generate an image of a futuristic city skyline at sunset" \
   -m gemini-nano-banana-3 \
+  --output-mime-type image/png \
   --out generated_image.png
 ```
 

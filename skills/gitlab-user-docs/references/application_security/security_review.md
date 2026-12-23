@@ -164,6 +164,28 @@ Automatic reviews do not run for these merge requests:
 - Merge requests from forks
 - Merge requests created by bots or service accounts
 - Merge requests whose author cannot run the flow in the project
+- Merge requests that change only documentation, text, or image files
+
+  These files count as code, so they do not skip the review:
+
+  - Dependency manifests, including `CMakeLists.txt`. Manifests are text files with `requirements`
+    or `constraints` in the name, such as `dev-requirements.txt`, and text files in a
+    `requirements/` folder.
+  - SVG files.
+  - Agent instruction files, including:
+    - `AGENTS.md`, `AGENT.md`, `CLAUDE.md`, `GEMINI.md`, `QWEN.md`, and `SKILL.md`, with an optional
+      middle part in the name, such as `AGENTS.override.md`.
+    - `.github/copilot-instructions.md`.
+    - Anything under `.ai/`, `.claude/`, `.cursor/`, `.agents/`, `.gitlab/duo/`,
+      `.github/instructions/`, `.github/agents/`, `.github/chatmodes/`, `.clinerules/`,
+      `.roo/rules/`, `.windsurf/`, `.gemini/`, `.junie/`, `.kiro/`, `.continue/`, `.amazonq/`, or
+      a folder with a name that ends in `prompts`, such as `system_prompts/`.
+
+To review one of these merge requests anyway,
+or after you add code to a documentation-only merge request,
+assign the flow as a reviewer.
+If the flow is already a reviewer, remove it and assign it again,
+or use the `/request_review` quick action.
 
 ### Respond to a finding
 

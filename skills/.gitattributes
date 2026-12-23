@@ -11,6 +11,7 @@ deepseek-docs/references/** whitespace=-trailing-space
 fireworks-ai-docs/references/** whitespace=-trailing-space
 huawei-modelarts-maas-docs/references/** whitespace=-trailing-space
 kimi-docs/references/** whitespace=-trailing-space
+kling-docs/references/** whitespace=-trailing-space
 mimo-docs/references/** whitespace=-trailing-space
 minimax-docs/references/** whitespace=-trailing-space
 siliconflow-docs/references/** whitespace=-trailing-space

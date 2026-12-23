@@ -27,6 +27,11 @@ The source uses renderer-conditional sections. The sync preserves these as `> **
 - MUST distinguish Storybook configuration (`.storybook/main`, `.storybook/preview`, project annotations) from application code and test-runner configuration.
 - NEVER invent `@storybook/*` import paths, CSF fields, CLI flags, framework package names, builder options, or version-migration steps without checking the references.
 
+## Check the installed version
+
+- Read the installed `storybook/package.json` to identify the version. The Storybook dispatcher can delegate commands outside its local dev/build/index paths to `@storybook/cli` and invoke a package runner if the CLI is unavailable. Do not assume `storybook --version` is a read-only check.
+- The `next` references may describe newer APIs than the installed package. Verify config fields with the installed types before using them. If a validation command unexpectedly starts installing packages, switch to a verified local entry point and report any writes rather than reverting unrelated dependency changes.
+
 ## Fast Lookup
 
 ```bash
