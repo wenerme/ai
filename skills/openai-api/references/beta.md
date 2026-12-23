@@ -88957,11 +88957,11 @@ the `background` parameter set to `true` can be cancelled.
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -100636,11 +100636,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -112521,11 +112521,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -118523,11 +118523,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -131333,11 +131333,11 @@ Content type: `application/json`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -142556,7 +142556,7 @@ curl https://api.openai.com/v1/responses \
 
 ```json
 {
-  "id": "resp_67ccd3a9da748190baa7f1570fe91ac604becb25c45c1d41",
+  "id": "resp_story123",
   "object": "response",
   "access_programs": null,
   "created_at": 1741476777,
@@ -142566,17 +142566,17 @@ curl https://api.openai.com/v1/responses \
   "incomplete_details": null,
   "instructions": null,
   "max_output_tokens": null,
-  "model": "gpt-6.3-astra",
+  "model": "gpt-6.2-sol",
   "output": [
     {
       "type": "message",
-      "id": "msg_67ccd3acc8d48190a77525dc6de64b4104becb25c45c1d41",
+      "id": "msg_story123",
       "status": "completed",
       "role": "assistant",
       "content": [
         {
           "type": "output_text",
-          "text": "The image depicts a scenic landscape with a wooden boardwalk or pathway leading through lush, green grass under a blue sky with some clouds. The setting suggests a peaceful natural area, possibly a park or nature reserve. There are trees and shrubs in the background.",
+          "text": "The little unicorn tucked the moon behind a cloud and fell asleep under the stars.",
           "annotations": [],
           "logprobs": []
         }
@@ -142602,16 +142602,16 @@ curl https://api.openai.com/v1/responses \
   "top_p": 1,
   "truncation": "disabled",
   "usage": {
-    "input_tokens": 328,
+    "input_tokens": 36,
     "input_tokens_details": {
       "cached_tokens": 0,
       "cache_write_tokens": 0
     },
-    "output_tokens": 52,
+    "output_tokens": 16,
     "output_tokens_details": {
       "reasoning_tokens": 0
     },
-    "total_tokens": 380
+    "total_tokens": 52
   },
   "tool_usage": {
     "image_gen": {
@@ -144032,11 +144032,11 @@ Retrieves a model response with the given ID.
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -155418,11 +155418,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -166448,11 +166448,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -178451,11 +178451,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -189981,11 +189981,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -190163,11 +190163,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
           - `end_index: integer`
 
-            The index of the last character of the URL citation in the message.
+            The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
           - `start_index: integer`
 
-            The index of the first character of the URL citation in the message.
+            Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
           - `title: string`
 
@@ -190668,11 +190668,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
           - `end_index: integer`
 
-            The index of the last character of the URL citation in the message.
+            The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
           - `start_index: integer`
 
-            The index of the first character of the URL citation in the message.
+            Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
           - `title: string`
 
@@ -192543,11 +192543,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -204444,11 +204444,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -216634,11 +216634,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -228348,11 +228348,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -239897,11 +239897,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -246965,11 +246965,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -254018,11 +254018,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -262811,11 +262811,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -269876,11 +269876,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -275610,11 +275610,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -281363,11 +281363,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -287108,11 +287108,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
           - `end_index: integer`
 
-            The index of the last character of the URL citation in the message.
+            The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
           - `start_index: integer`
 
-            The index of the first character of the URL citation in the message.
+            Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
           - `title: string`
 
@@ -287313,11 +287313,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       - `end_index: integer`
 
-        The index of the last character of the URL citation in the message.
+        The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
       - `start_index: integer`
 
-        The index of the first character of the URL citation in the message.
+        Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
       - `title: string`
 
@@ -287447,11 +287447,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
       - `end_index: integer`
 
-        The index of the last character of the URL citation in the message.
+        The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
       - `start_index: integer`
 
-        The index of the first character of the URL citation in the message.
+        Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
       - `title: string`
 
@@ -288169,11 +288169,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -302491,11 +302491,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                     - `end_index: integer`
 
-                      The index of the last character of the URL citation in the message.
+                      The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                     - `start_index: integer`
 
-                      The index of the first character of the URL citation in the message.
+                      Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                     - `title: string`
 
@@ -315538,11 +315538,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -317260,11 +317260,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -325281,11 +325281,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                   - `end_index: integer`
 
-                    The index of the last character of the URL citation in the message.
+                    The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                   - `start_index: integer`
 
-                    The index of the first character of the URL citation in the message.
+                    Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                   - `title: string`
 
@@ -343136,11 +343136,11 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -356159,11 +356159,11 @@ Returns a list of input items for a given response.
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -362103,11 +362103,11 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -368032,11 +368032,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 

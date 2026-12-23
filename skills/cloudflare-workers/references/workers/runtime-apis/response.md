@@ -120,6 +120,60 @@ Using any other type of `ReadableStream` as the body of a response will result i
 
 ---
 
+## Modify a fetched `Response`
+
+### Immutable headers
+
+HTTP responses from `fetch()`, including `fetch()` calls on service bindings and Durable Object stubs, have immutable headers. Calling `response.headers.set()`, `response.headers.append()`, or `response.headers.delete()` on them throws a `TypeError`.
+
+To edit the headers, create a new response with `new Response(response.body, response)` before you consume the body. The constructor reuses the body stream and copies the status, status text, and headers. Passing the original response as the initializer also preserves its `cf` properties, body encoding setting, and any attached `webSocket`. A plain `ResponseInit` object such as `{ status, headers }` does not inherit options you omit.
+
+### WebSocket upgrades (`101 Switching Protocols`)
+
+If an upstream response has an attached `webSocket` and you do not need to change its headers, return it directly. If you need to change the headers, use `new Response(response.body, response)` to keep the socket. Constructing a response with status `101` without a `webSocket` throws a `RangeError`. Calling `response.clone()` on a WebSocket upgrade response throws a `TypeError`.
+
+This example adds a header to HTTP responses and passes WebSocket upgrades through unchanged:
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(request) {
+		const response = await fetch(request);
+
+		if (response.webSocket) {
+			return response;
+		}
+
+		const mutableResponse = new Response(response.body, response);
+		mutableResponse.headers.set("X-Frame-Options", "DENY");
+
+		return mutableResponse;
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(request): Promise<Response> {
+		const response = await fetch(request);
+
+		if (response.webSocket) {
+			return response;
+		}
+
+		const mutableResponse = new Response(response.body, response);
+		mutableResponse.headers.set("X-Frame-Options", "DENY");
+
+		return mutableResponse;
+	},
+} satisfies ExportedHandler;
+```
+
+---
+
 ## Differences
 
 The Workers implementation of the `Response` interface includes several extensions to the web standard `Response` API. These differences are intentional and provide additional functionality specific to the Workers runtime.
@@ -162,5 +216,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/response/#page","headline":"Response","description":"Interface that represents an HTTP response.","url":"https://developers.cloudflare.com/workers/runtime-apis/response/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/response/og.png?v=5a3e3f032dcd14c6","dateModified":"2026-11-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/response/#page","headline":"Response","description":"Interface that represents an HTTP response.","url":"https://developers.cloudflare.com/workers/runtime-apis/response/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/response/og.png?v=5a3e3f032dcd14c6","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

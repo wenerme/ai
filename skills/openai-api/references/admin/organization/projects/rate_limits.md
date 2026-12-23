@@ -81,7 +81,7 @@ Returns the rate limits per model for a project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

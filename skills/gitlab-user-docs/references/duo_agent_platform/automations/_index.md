@@ -462,9 +462,17 @@ time to reduce load.
 - Email when your group or instance runs out of GitLab Credits [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/641250) in GitLab 19.7.
 - Email for each failed run [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639832) in GitLab 19.7. GitLab sends an email only when it deactivates the schedule.
 - Deactivation after three consecutive skipped runs [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/640772) in GitLab 19.7.
+- Deactivation after repeated transient failures [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639879) in GitLab 19.8 [with a feature flag](../../../administration/feature_flags/_index.md) named `ai_flow_schedule_transient_failures`. Disabled by default.
+
+> [!flag]
+> Counting transient failures separately is controlled by a feature flag.
+> For more information, see the history.
 
 A run fails if, for example, the service account is missing from the project, is inactive,
 has the Owner role, or has a role that GitLab cannot lower to match the flow.
+
+A run might also fail because of a temporary problem, for example, when a GitLab service is unavailable and GitLab cannot create a pipeline.
+GitLab counts these transient failures separately.
 
 GitLab skips a scheduled run, and does not count a failure, when:
 
@@ -479,13 +487,30 @@ Skipped runs count toward deactivation, except when the automation is turned off
 
 After three consecutive failures, or three consecutive skipped runs, GitLab deactivates the schedule
 and turns off the automation.
-A successful run resets both counts.
+A successful run resets all counts.
+
+Transient failures do not count toward the three consecutive failures.
+GitLab deactivates the schedule only when both of these conditions are true:
+
+- At least three transient failures happened after the last successful run.
+- The first of these transient failures happened more than 12 hours ago.
+
+GitLab checks both conditions only when a transient failure happens.
+
+How long a failing schedule keeps running depends on how often it runs:
+
+- A schedule that runs every 15 minutes reaches three failures in 30 minutes, so GitLab deactivates it after about 12 hours of failures.
+- A daily schedule reaches three failures in two days, so GitLab deactivates it after its third failure.
+
+A transient failure does not reset the count of other failures, and a failure that is not transient does not reset the count of transient failures.
 
 When GitLab deactivates the schedule, it emails users with the Owner or Maintainer role for the project.
 If the project has no users with these roles, GitLab emails users with the Owner or Maintainer role for the group.
 GitLab does not send an email for each failed or skipped run, and does not send one if
 email notifications are turned off for the project.
 For skipped runs, the email names the reason for the last skipped run.
+For transient failures, the email states that the schedule failed at least three times over more
+than 12 hours, and names the last error.
 
 To check the status of the last run, view the schedule in  > .
 For earlier runs, see [investigate scheduled run outcomes](#investigate-scheduled-run-outcomes).
@@ -496,7 +521,8 @@ this happens, instead of one for each skipped run. The email names one of the af
 If credits are available again before GitLab deactivates the schedule, scheduled runs start again.
 
 To resume a deactivated schedule, fix the cause that the deactivation email describes, then turn the automation back on.
-When the schedule resumes, the failure and skip counts reset.
+A deactivated schedule keeps its frequency and time, and the last run still shows its status and error.
+When the schedule resumes, the failure, transient failure, and skip counts reset.
 
 ### Turn scheduled automations on or off
 
@@ -899,7 +925,10 @@ The line includes these fields:
 | `flow_trigger_id` | The automation the schedule belongs to. |
 | `gl_project_id`, `gl_root_namespace_id` | The project and its top-level group. |
 | `duo_workflow_id` | The session the run created. Set on a failed run too, when the run created a session and then failed to start it. Not set when the run ended before it created a session. |
-| `consecutive_failure_count`, `deactivated` | On a failure, the new count and whether it crossed the threshold. |
+| `consecutive_failure_count`, `deactivated` | On a failure, the new count of failures that are not transient, and whether GitLab deactivated the schedule on this run. |
+| `consecutive_transient_failure_count`, `failing_since` | On a failure, the number of consecutive transient failures and when the first one happened. |
+| `transient_failure` | On a failure, whether GitLab counted it as a transient failure. |
+| `deactivation_cause` | On a failure, set only when `deactivated` is `true`. The rule that made GitLab deactivate the schedule: `consecutive_failures` or `prolonged_transient_failures`. |
 | `consecutive_skip_count`, `deactivated` | On a skip that counts toward deactivation, the new count and whether it crossed the threshold. |
 
 Runs that GitLab skips, which do not count as failures, use these reasons:
@@ -921,15 +950,39 @@ Skips with the reasons `beta_features_unavailable`, `flow_execution_disabled`, `
 `project_pending_deletion`, `scheduled_automations_disabled`, and `usage_quota_exceeded` count
 toward the three consecutive skipped runs that deactivate a schedule.
 
-A failed run counts toward the three consecutive failures that deactivate a schedule.
-GitLab assigns these reasons:
+A failed run counts toward the three consecutive failures that deactivate a schedule, unless it is a transient failure.
+Transient failures deactivate a schedule only after at least three of them happen over more than 12 hours.
+GitLab assigns these reasons to failures that are not transient:
 
 | `outcome_reason` | Meaning |
 |------------------|---------|
 | `unsupported_target` | The flow does not support being scheduled. |
 | `excess_service_account_access` | The service account holds more access than the flow, and GitLab could not lower it. |
-| `unexpected_error` | The run raised an exception. The exception is also in Sentry. |
 | `run_service_error` | The run failed before it created a session, for a reason the flow did not name. |
+| `workflow_workload_failure` | GitLab created the pipeline but could not record it for the session. |
+
+GitLab assigns these reasons to transient failures:
+
+| `outcome_reason` | Meaning |
+|------------------|---------|
+| `unexpected_error` | The run raised an exception. The exception is also in Sentry. |
+| `workload_failure` | GitLab could not create the pipeline for the flow. |
+| `invalid_duo_workflow_token`, `invalid_oauth_token` | GitLab could not create a token for the session. |
+| `git_command_error` | A Git command failed while GitLab prepared the branch for the run. |
+| `governance_resolution_failed` | GitLab could not resolve the governance settings for the session. |
+
+`workload_failure` covers every error that stops GitLab from creating the pipeline.
+Some of these errors do not go away on their own. For example, a job variable is too large,
+or the service account cannot create pipelines.
+GitLab still counts them as transient failures. A schedule that runs often can fail for 12 hours
+before GitLab deactivates it, and the email describes the failures as transient.
+
+When the `ai_flow_schedule_transient_failures` feature flag is off, every failure counts toward the three consecutive failures.
+
+When the feature flag is on, GitLab counts `run_service_error` as a failure that is not transient,
+because this reason also covers configuration errors.
+GitLab also counts reasons such as `concurrent_scan_limit`, `no_eligible_runner`, and `namespace_ci_minutes_used_up`
+as failures that are not transient.
 
 When the flow names its own reason, GitLab logs that instead.
 Common values are `unsupported_event` when the flow has no goal template for a schedule,

@@ -198,7 +198,7 @@ Returns a list of users in the project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/users?after=user_abc&limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc/users?after=user_abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

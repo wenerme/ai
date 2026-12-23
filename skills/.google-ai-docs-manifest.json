@@ -62,8 +62,8 @@
   "google-ai-docs/quickstart.md": {
     "url": "https://aistudio.google.com/docs/get-started",
     "skill": "google-ai-docs",
-    "size": 105303,
-    "updatedAt": "2026-12-18T16:20:48.936Z"
+    "size": 105366,
+    "updatedAt": "2026-12-23T05:57:29.327Z"
   },
   "google-ai-docs/api-versions.md": {
     "url": "https://aistudio.google.com/api-reference/api-versions",
@@ -104,8 +104,8 @@
   "google-ai-docs/document-processing.md": {
     "url": "https://aistudio.google.com/docs/document-processing",
     "skill": "google-ai-docs",
-    "size": 76422,
-    "updatedAt": "2026-12-19T05:04:42.980Z"
+    "size": 76961,
+    "updatedAt": "2026-12-23T05:57:34.180Z"
   },
   "google-ai-docs/structured-output.md": {
     "url": "https://aistudio.google.com/docs/structured-output",
@@ -200,8 +200,8 @@
   "google-ai-docs/changelog.md": {
     "url": "https://aistudio.google.com/docs/changelog",
     "skill": "google-ai-docs",
-    "size": 93106,
-    "updatedAt": "2026-12-19T05:04:29.642Z"
+    "size": 93225,
+    "updatedAt": "2026-12-23T05:57:19.840Z"
   },
   "google-ai-docs/deprecations.md": {
     "url": "https://aistudio.google.com/docs/deprecations",
@@ -236,8 +236,8 @@
   "google-ai-docs/coding-agents.md": {
     "url": "https://aistudio.google.com/docs/coding-agents",
     "skill": "google-ai-docs",
-    "size": 13642,
-    "updatedAt": "2026-12-17T11:36:10.944Z"
+    "size": 13869,
+    "updatedAt": "2026-12-23T05:57:46.117Z"
   },
   "google-ai-docs/agent-setup-prompt.md": {
     "url": "https://aistudio.google.com/docs/agent-setup-prompt",
@@ -308,8 +308,8 @@
   "google-ai-docs/billing.md": {
     "url": "https://aistudio.google.com/docs/billing",
     "skill": "google-ai-docs",
-    "size": 47195,
-    "updatedAt": "2026-12-18T16:21:10.494Z"
+    "size": 47040,
+    "updatedAt": "2026-12-23T05:57:53.147Z"
   },
   "google-ai-docs/music-generation.md": {
     "url": "https://aistudio.google.com/docs/music-generation",
@@ -404,8 +404,8 @@
   "google-ai-docs/image-generation.md": {
     "url": "https://aistudio.google.com/docs/image-generation",
     "skill": "google-ai-docs",
-    "size": 356976,
-    "updatedAt": "2026-12-17T11:36:23.178Z"
+    "size": 357108,
+    "updatedAt": "2026-12-23T05:57:58.937Z"
   },
   "google-ai-docs/models/gemini-nano-banana-2.1.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
@@ -416,8 +416,8 @@
   "google-ai-docs/zdr.md": {
     "url": "https://aistudio.google.com/docs/zdr",
     "skill": "google-ai-docs",
-    "size": 5448,
-    "updatedAt": "2026-12-17T11:36:24.142Z"
+    "size": 5639,
+    "updatedAt": "2026-12-23T05:57:59.630Z"
   },
   "google-ai-docs/mid-conversation-instructions.md": {
     "url": "https://aistudio.google.com/docs/mid-conversation-instructions",
@@ -614,8 +614,8 @@
   "google-ai-docs/cli.md": {
     "url": "https://aistudio.google.com/docs/cli",
     "skill": "google-ai-docs",
-    "size": 29508,
-    "updatedAt": "2026-12-22T06:36:46.063Z"
+    "size": 36200,
+    "updatedAt": "2026-12-23T05:58:13.381Z"
   },
   "google-ai-docs/agents.md": {
     "url": "https://aistudio.google.com/docs/agents",

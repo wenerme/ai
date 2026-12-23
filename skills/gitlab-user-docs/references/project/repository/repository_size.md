@@ -82,9 +82,11 @@ If you [archive](../working_with_projects.md#archive-a-project) before doing the
 cleanup, the repository will be read-only. This ensures no one can make
 changes while the cleanup is in progress.
 
-Archiving a repository will also remove the fork relation. This means you can
-clean up the data. But if the data was pulled up into a fork, cleanup would need
-to happen there as well.
+Archiving a repository also removes the fork relation, unless the
+`keep_fork_relationship_on_archive` feature flag is enabled. If the flag is enabled,
+[remove the fork relationship](forking_workflow.md#unlink-a-fork) before the cleanup.
+After the fork relation is removed, you can clean up the data. But if the data was pulled
+up into a fork, cleanup would need to happen there as well.
 
 ## Methods to reduce repository size
 

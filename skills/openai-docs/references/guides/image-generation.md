@@ -4174,14 +4174,23 @@ For `gpt-image-2`, the options are `low`, `medium`, and `high`.
 The models can use different token counts for the same quality setting and share the same price per image output token.
 Use explicit quality and size values for this estimate; `auto` depends on the generated image.
 
-<GptImageTokenCalculator
-  client:load
-  outputPricePerMillion={Number(
-    pricing.latest.subsections
-      .find((section) => section.price_type === "Image tokens")
-      ?.items.find((item) => item.name === "gpt-image-2")?.values.main.output
-  )}
-/>
+Estimated output tokens and Standard cost per image, excluding inputs and partial images.
+
+| Model family | Quality | 1024 × 1024 | 1536 × 1024 or 1024 × 1536 |
+| --- | --- | --- | --- |
+| GPT-Image-2 | low | 196 tokens · $0.00588 | 158 tokens · $0.00474 |
+| GPT-Image-2 | medium | 1,756 tokens · $0.05268 | 1,372 tokens · $0.04116 |
+| GPT-Image-2 | high | 7,024 tokens · $0.21072 | 5,488 tokens · $0.16464 |
+| GPT-Image-2.5 | low | 196 tokens · $0.00588 | 158 tokens · $0.00474 |
+| GPT-Image-2.5 | medium | 439 tokens · $0.01317 | 343 tokens · $0.01029 |
+| GPT-Image-2.5 | high | 1,756 tokens · $0.05268 | 1,372 tokens · $0.04116 |
+| GPT-Image-2.5 | xhigh | 3,122 tokens · $0.09366 | 2,459 tokens · $0.07377 |
+| GPT-Image-2.5 | max | 7,024 tokens · $0.21072 | 5,488 tokens · $0.16464 |
+| GPT-Image-2.6 | low | 824 tokens · $0.02472 | 664 tokens · $0.01992 |
+| GPT-Image-2.6 | medium | 1,449 tokens · $0.04347 | 1,132 tokens · $0.03396 |
+| GPT-Image-2.6 | high | 1,756 tokens · $0.05268 | 1,372 tokens · $0.04116 |
+| GPT-Image-2.6 | xhigh | 3,122 tokens · $0.09366 | 2,459 tokens · $0.07377 |
+| GPT-Image-2.6 | max | 7,024 tokens · $0.21072 | 5,488 tokens · $0.16464 |
 
 ### Partial images cost
 

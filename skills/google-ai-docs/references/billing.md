@@ -324,9 +324,6 @@ The Gemini API supports monthly spend caps at both the billing account tier and
 project levels. These controls are designed to protect your account from
 unexpected overages, and the ecosystem to ensure service availability.
 
-*Note that spend caps are not available for [Invoiced (or Offline)](https://docs.cloud.google.com/billing/docs/concepts#billing_account_types)
-accounts.*
-
 ### Project spend caps {#project-spend-caps}
 
 Experimental: The feature is experimental and limited in scope. You are subject

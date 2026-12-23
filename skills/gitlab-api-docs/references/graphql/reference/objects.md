@@ -1444,6 +1444,18 @@ Single bucket of an AI governance KPI trend series.
 | `bucketStart` | [`Time!`](scalars.md#time) | Timestamp of the start of the bucket. |
 | `count` | [`Int!`](scalars.md#int) | Count of items in the bucket. |
 
+## `AiGovernanceLinkedSession`
+
+GitLab Duo session that another AI governance session is linked to.
+
+### `AiGovernanceLinkedSession` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `flowType` | [`String`](scalars.md#string) | Flow type of the session, for example `chat`. |
+| `id` | [`AiDuoWorkflowsWorkflowID!`](scalars.md#aiduoworkflowsworkflowid) | Global ID of the session. |
+| `webPath` | [`String`](scalars.md#string) | Path of the session page. Null for sessions without a project. |
+
 ## `AiGovernanceMetrics`
 
 Aggregated AI governance dashboard metrics.
@@ -1500,6 +1512,7 @@ AI session recorded for AI governance, from GitLab Duo or an external agent.
 | `violationsCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of compliance violations detected in the session, from its `ai_compliance_violation_detected` audit events. Requires ClickHouse. Returns `null` without ClickHouse or if the `ai_governance_violations` feature flag is disabled for the top-level group. |
 | `webPath` | [`String`](scalars.md#string) | Path of the session page. Null for sessions from sources other than GitLab Duo, and for GitLab Duo sessions without a project. |
 | `workItemLinks` | [`AiGovernanceSessionWorkItemLinkConnection`](#aigovernancesessionworkitemlinkconnection) | Links to work items the session was started from or created. Empty for sessions from sources other than GitLab Duo. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
+| `workflowLinks` | [`AiGovernanceSessionWorkflowLinkConnection`](#aigovernancesessionworkflowlinkconnection) | Links to the session that the session was restarted from. Empty for sessions from sources other than GitLab Duo. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 
 ## `AiGovernanceSessionConnection`
 
@@ -1618,6 +1631,23 @@ Link between an AI governance session and a work item.
 ## `AiGovernanceSessionWorkItemLinkConnection`
 
 Paginated collection of [`AiGovernanceSessionWorkItemLink`](#aigovernancesessionworkitemlink). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
+
+## `AiGovernanceSessionWorkflowLink`
+
+Link between an AI governance session and another GitLab Duo session.
+
+### `AiGovernanceSessionWorkflowLink` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the link was created. |
+| `id` | [`GlobalID!`](scalars.md#globalid) | Global ID of the link. |
+| `linkType` | [`DuoWorkflowWorkflowLinkType!`](enums.md#duoworkflowworkflowlinktype) | How the linked session relates to the session. |
+| `linkedSession` | [`AiGovernanceLinkedSession`](#aigovernancelinkedsession) | Earlier session that the session was restarted from. Null when the current user cannot read it. |
+
+## `AiGovernanceSessionWorkflowLinkConnection`
+
+Paginated collection of [`AiGovernanceSessionWorkflowLink`](#aigovernancesessionworkflowlink). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
 
 ## `AiGovernanceToolCall`
 
@@ -12049,6 +12079,7 @@ GPG signature for a signed commit.
 | `duoWorkflowSessionArtifacts` | [`DuoWorkflowSessionArtifactConnection`](#duoworkflowsessionartifactconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.1.Duo Agent Platform session artifacts for the group. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `duoWorkflowSessionArtifacts`:</strong> <dl><dt>`agentClass` ([`AiGovernanceAgentClass`](enums.md#aigovernanceagentclass))</dt><dd>Filter sessions by agent class. Defaults to all agent classes.</dd><dt>`not` ([`DuoWorkflowSessionArtifactNegatedFilterInput`](input_objects.md#duoworkflowsessionartifactnegatedfilterinput))</dt><dd>Negated filter conditions.</dd><dt>`projectPath` ([`String`](scalars.md#string))</dt><dd>Filter by project full path.</dd><dt>`triggeredByUserId` ([`UserID`](scalars.md#userid))</dt><dd>Filter to sessions triggered by the user with the given global ID.</dd><dt>`workflowCreatedAfter` ([`Time`](scalars.md#time))</dt><dd>Return sessions created after the timestamp. Defaults to 180 days before `workflowCreatedBefore`, or before now, and is moved up to that bound when it is earlier.</dd><dt>`workflowCreatedBefore` ([`Time`](scalars.md#time))</dt><dd>Return sessions created before the timestamp. Defaults to now.</dd><dt>`workflowDefinition` ([`String`](scalars.md#string))</dt><dd>Filter by workflow definition.</dd><dt>`workflowId` ([`AiDuoWorkflowsWorkflowID`](scalars.md#aiduoworkflowsworkflowid))</dt><dd>Filter to a single session by its workflow (session) global ID. No default time window applies when given.</dd></dl> |
 | `duoWorkflowStatusCheck` | [`DuoWorkflowGroupEnablement`](#duoworkflowgroupenablement) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.GitLab Duo Agent Platform foundational flow settings of the group. This field can be resolved for at most 10 groups in any single request. |
 | `duoWorkflowUsableRunnerType` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Runner type (instance_type, group_type, or project_type) of the runner that can pick up GitLab Duo Agent Platform workloads, or null when none can. Shares its runner scan with duoWorkflowRunnerAvailable when both are requested. This field can be resolved for at most 10 groups in any single request. |
+| `duoWorkflowWorkflows` | [`DuoWorkflowConnection`](#duoworkflowconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Flows for the group, its subgroups, and their projects, for all users (remote flows only). Returns no flows when the `dap_group_sessions_page` feature flag is disabled. Sorting by status is not supported, `type` (other than `non_foundational_chat_agents`) requires an `UPDATED_*` sort, `last` requires `before`, and pages can start at most 1,000 flows in. With `type`, `excludeTypes`, `excludeSourceTypes`, `environment`, `updatedAfter` with a `CREATED_*` sort, or `search` (other than only session IDs) with an `UPDATED_*` sort, only flows created (or, for `UPDATED_*` sorts, updated) in the last 30 days are returned, unless `projectId`, `projectPath` or `ids` is set. This field can be resolved for only one group in any single request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `duoWorkflowWorkflows`:</strong> <dl><dt>`environment` ([`WorkflowEnvironment`](enums.md#workflowenvironment))</dt><dd>Environment, for example, IDE or web.</dd><dt>`excludeCreatedInteractiveCliSessions` ([`Boolean`](scalars.md#boolean))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Exclude `CREATED` sessions from the `DUO_CLI_INTERACTIVE` and `DUO_CLI_ACP` sources. Explicit `ids` and `workflowId` lookups bypass this filter.</dd><dt>`excludeSourceTypes` ([`[DuoWorkflowSourceType!]`](enums.md#duoworkflowsourcetype))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Source types to exclude. Sessions with no recorded source type are never excluded.</dd><dt>`excludeTypes` ([`[String!]`](scalars.md#string))</dt><dd>Types of flows to exclude (for example, ["software_development", "chat"]).</dd><dt>`ids` ([`[AiDuoWorkflowsWorkflowID!]`](scalars.md#aiduoworkflowsworkflowid))</dt><dd>Filter flows by a list of IDs.</dd><dt>`mergeRequestIid` ([`String`](scalars.md#string))</dt><dd>IID of a merge request to filter flows by. Requires `projectId` or `projectPath` outside a project.</dd><dt>`namespaceId` ([`NamespaceID`](scalars.md#namespaceid))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Global ID of the namespace the flows were created in without a project, for example a chat started from an epic. Flows of its projects and subgroups are not included. Not supported on a project.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project that contains the flows.</dd><dt>`projectPath` ([`ID`](scalars.md#id))</dt><dd>Full path of the project that contains the flows.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Flow title or goal to search for. Words shorter than 3 characters are ignored and at most 10 words are matched. If every word is shorter than 3 characters, the whole term must match the title or goal exactly. Searches also only match sessions created in the last 30 days, unless the search is only session IDs.</dd><dt>`sort` ([`DuoWorkflowsWorkflowSort`](enums.md#duoworkflowsworkflowsort))</dt><dd>Sort flows by the criteria.</dd><dt>`statusGroup` ([`DuoWorkflowStatusGroup`](enums.md#duoworkflowstatusgroup))</dt><dd>Status group to filter flow sessions by.</dd><dt>`statuses` ([`[DuoWorkflowStatus!]`](enums.md#duoworkflowstatus))</dt><dd>Exact statuses to filter flow sessions by. Cannot be combined with statusGroup.</dd><dt>`type` ([`String`](scalars.md#string))</dt><dd>Type of flow to filter by (for example, software_development or foundational_chat_agents).</dd><dt>`updatedAfter` ([`ISO8601DateTime`](scalars.md#iso8601datetime))</dt><dd>Filters flows updated after a given date.</dd><dt>`workItemIid` ([`String`](scalars.md#string))</dt><dd>IID of a work item to filter flows by. Outside a project, requires `projectId` or `projectPath`, or `namespaceId` for a work item of the namespace itself, such as an epic.</dd><dt>`workflowId` ([`AiDuoWorkflowsWorkflowID`](scalars.md#aiduoworkflowsworkflowid))</dt><dd>Flow ID to filter by.</dd></dl> |
 | `editPath` | [`String!`](scalars.md#string) | Path for editing group. |
 | `emailsDisabled` | [`Boolean`](scalars.md#boolean) | Indicates if a group has email notifications disabled. |
 | `emailsEnabled` | [`Boolean`](scalars.md#boolean) | Indicates if a group has email notifications enabled. |

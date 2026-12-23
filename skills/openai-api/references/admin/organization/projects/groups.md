@@ -219,7 +219,7 @@ Lists the groups that have access to a project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc123/groups?limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc123/groups?limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

@@ -2529,7 +2529,7 @@ Returns a list of voice consent recordings.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/audio/voice_consents?limit=20 \
+curl "https://api.openai.com/v1/audio/voice_consents?limit=20" \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 

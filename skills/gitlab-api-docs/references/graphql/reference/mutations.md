@@ -943,6 +943,7 @@ Updates or creates settings for AI features.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `aiFeatureSettings` | [`[AiFeatureSetting!]!`](objects.md#aifeaturesetting) | List of AI feature settings after mutation. |
+| `errorCodes` | [`[AiModelSelectionErrorCode!]!`](enums.md#aimodelselectionerrorcode) | Machine-readable codes for errors along with error messages. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
 ## `aiFlowScheduleCreate`
@@ -1178,6 +1179,7 @@ Updates or creates settings for AI features for a namespace.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `aiFeatureSettings` | [`[AiModelSelectionNamespaceFeatureSetting!]!`](objects.md#aimodelselectionnamespacefeaturesetting) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.1.List of AI feature settings after mutation. |
+| `errorCodes` | [`[AiModelSelectionErrorCode!]!`](enums.md#aimodelselectionerrorcode) | Machine-readable codes for errors along with error messages. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
 ## `aiProjectMemoryDelete`

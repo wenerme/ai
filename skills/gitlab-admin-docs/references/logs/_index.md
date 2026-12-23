@@ -1524,7 +1524,7 @@ The `tools_call` line also has these fields:
 | `request_id` | The JSON-RPC request `id`. |
 | `duration_s` | How long the tool ran, in seconds. For a call that GitLab rejects before the tool runs, how long GitLab took to reject it. |
 | `argument_keys` | The names of the arguments the client sent. This field does not contain the values. |
-| `normalized_arguments` | A list of the changes GitLab made to arguments that use an older format. Each change has the form `from->to`, for example `["id:gid->work_item_iid"]`. Present only when GitLab changes an argument. |
+| `normalized_arguments` | A list of the changes GitLab made to arguments before the tool ran. A renamed argument has the form `from->to`. For example `id->project_id` or `id:gid->work_item_iid`. A changed type has the form `argument:from->to`. For example, `project_id:integer->string`. Present only when GitLab changes an argument. |
 | `gl_user_id` | The ID of the user who made the call. |
 
 ### Expanded logging
@@ -1560,7 +1560,7 @@ For example, the list matches:
 The list matches names only, including the names of nested keys.
 GitLab logs the values of arguments with other names, even when a value contains sensitive data.
 
-The `arguments` field shows the arguments after GitLab changes arguments that use an older format.
+The `arguments` field shows the arguments after GitLab changes arguments that use an older format or a mismatched ID type.
 For a tool that runs one of several underlying tools, the field shows the arguments that GitLab
 passed to the underlying tool.
 The names can differ from `argument_keys`.
@@ -1636,6 +1636,14 @@ Expanded logging does not add fields to this line.
 If the `X-Gitlab-Enabled-Mcp-Server-Tools` header names tools that GitLab does not recognize, GitLab also logs a warning with `message` set to
 `Unknown MCP tool names in allowed_tools`, and the unrecognized names in a `names` field.
 GitLab does not recognize Orbit tool names unless the request selects the `orbit` tool group.
+
+If the `X-Gitlab-Enabled-Mcp-Server-Toolsets` header includes a name GitLab does not recognize,
+GitLab logs one warning with `message` set to `Ignoring unknown MCP toolsets` and the unrecognized
+names in a `names` field.
+GitLab writes this warning when it continues with the recognized toolsets, and when every name is
+unrecognized and the request returns `400 Bad Request`.
+The `tools_list` line is not written for that failed request.
+`tools/call` ignores the toolsets header, so a tool call does not write this warning.
 
 #### GitLab Duo session refused
 

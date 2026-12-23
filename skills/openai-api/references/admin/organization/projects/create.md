@@ -57,7 +57,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `Project object { id, created_at, object, 5 more }`
+- `Project object { id, created_at, object, 6 more }`
 
   Represents an individual project.
 
@@ -76,6 +76,22 @@ Content type: `application/json`
     The object type, which is always `organization.project`
 
     - `"organization.project"`
+
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
 
   - `archived_at: optional integer or null`
 

@@ -20,6 +20,7 @@ image: https://developers.cloudflare.com/durable-objects/observability/og.png?v=
 - [Troubleshooting](https://developers.cloudflare.com/durable-objects/observability/troubleshooting/)
 - [Metrics and analytics](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/)
 - [Data Studio](https://developers.cloudflare.com/durable-objects/observability/data-studio/)
+- [Export a SQLite database for debugging](https://developers.cloudflare.com/durable-objects/observability/export-database/)
 
 Was this helpful?
 

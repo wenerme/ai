@@ -30,7 +30,6 @@ Use with the [Workers AI binding](https://developers.cloudflare.com/ai-gateway/u
 Calling the provider directly? Use the provider's model name instead, including with [provider-native endpoints](https://developers.cloudflare.com/ai-gateway/usage/providers/) or the provider's own SDK. For example, Anthropic's name for `anthropic/claude-opus-4.8` is `claude-opus-4-8`.
 
 - Third-party
-- Zero data retention
 
 Gemini Helium is Google's successor to Gemini 4 Hydrogen, combining strong coding, reasoning, and agentic performance with five configurable thinking levels across a 1M-token context window.
 
@@ -39,7 +38,6 @@ Gemini Helium is Google's successor to Gemini 4 Hydrogen, combining strong codin
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 1,048,576 tokens |
 | Terms and License | [link ↗](https://ai.google.dev/gemini-api/terms) |
 | More information | [link ↗](https://ai.google.dev/gemini-api/docs/models/gemini-helium) |
-| Zero data retention | Yes |
 | Request formats | Chat Completions |
 
 ## Providers

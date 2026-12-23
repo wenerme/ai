@@ -1,9 +1,8 @@
-# Changelog
+# Updates
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
 ## What's new
-
 
 
 
@@ -18,8 +17,6 @@ Set `session.model` to `gpt-live-1.2` and [add video to your WebRTC connection](
 
 
 
-
-
 ### Test an organization webhook
 
 Use an Admin API key to [create an organization webhook endpoint](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/webhooks/methods/create) and [send a test event](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/webhooks/methods/test). Read `status_code` to check how your server responded.
@@ -28,9 +25,7 @@ Use an Admin API key to [create an organization webhook endpoint](https://develo
 
 
 
-
-
-### Have an evaluator check an agent’s work
+### Check an agent’s work
 
 In the Agents API public beta, [set a session outcome](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes.md#set-an-outcome) with criteria the evaluator can check. Set `outcome.max_iterations` to `2` to allow one revision if the first verdict is `needs_revision`.
 
@@ -38,15 +33,11 @@ In the Agents API public beta, [set a session outcome](https://developers.openai
 
 
 
-
-
-### [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+### GPT-6.3 Astra
 
 Send a recording to the Responses API and ask what happened between two lines of dialogue. GPT-6.3 Astra can hear sounds a transcript leaves out. For video, add the `video_read` tool so the model can inspect individual frames.
 
 [Start building with GPT-6.3 Astra →](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md)
-
-
 
 
 
@@ -85,8 +76,6 @@ Ask GPT-6.3 Astra what interrupted a speaker, then check the timestamp against t
 For a follow-up, reuse the file ID with a new question. [Delete the file](https://developers.openai.com/api/reference/resources/files/methods/delete) when you're done.
 
 </details>
-
-
 
 
 
@@ -135,8 +124,6 @@ A requested interval doesn't show which frames came back. If the bounce falls be
 
 
 
-
-
 ### Test a tournament schedule with persistent reasoning
 
 Ask GPT-6.3 Astra for a 28-match tennis schedule, then check that each player changes courts every round and never faces the same opponent twice.
@@ -161,8 +148,6 @@ Ask GPT-6.3 Astra for a 28-match tennis schedule, then check that each player ch
 4. When the status is `completed`, check the schedule in the assistant message. Each row should contain A through H exactly once. Sort the letters in each pair so `BA` and `AB` count as the same match. You should have 28 distinct pairs. Track each player’s court number by round. All four courts should appear, with no consecutive repeats.
 
 </details>
-
-
 
 
 
@@ -200,8 +185,6 @@ You can also [set the limit in the dashboard](https://developers.openai.com/api/
 
 
 
-
-
 ### Choose a discounted completion window in the Responses API
 
 Set `background_options.completion_window` to `8h` for a 40% discount on Standard token rates for a background request.
@@ -232,8 +215,6 @@ Choose `2h` for a 30% discount. The window is a completion target, not a guarant
 
 
 
-
-
 ### Trace a spending spike to a project and API key
 
 Compare request counts and token usage to tell whether your app sent more requests or used more tokens per request.
@@ -258,13 +239,9 @@ See [dashboard filters and reporting permissions](https://help.openai.com/en/art
 
 
 
-
-
 ### Manage organization settings with the Admin API
 
 Use an Admin API key to [read your organization’s settings](https://developers.openai.com/api/reference/resources/admin/subresources/organization/). Check who can create project and service account keys before you change either policy.
-
-
 
 
 
@@ -278,13 +255,20 @@ Use an Admin API key to [read your organization’s settings](https://developers
 
 
 
-
-
 ### Break down API costs by line item
 
 [Query the Costs API](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) with `group_by` set to `["line_item"]`. Compare the returned amounts by model and token type where available.
 
+<details>
+<summary>Inspect one day’s charges</summary>
 
+1. Use an Admin API key to call `GET /v1/organization/costs`. Set `start_time` to midnight UTC and `end_time` to the next midnight, both in Unix seconds.
+2. In the day’s `results` array, find the `line_item` you want to investigate. Read `amount.value` and `amount.currency` together to see the charge.
+3. Check `quantity` and `quantity_unit` to see what the charge covers. In the example response, the `gpt-6.3-astra, input_tokens` line shows a charge of $0.054 for 10,000 input tokens.
+
+To see which projects contributed to that charge, pass the exact line item name in `line_items` and add `project_id` to `group_by`.
+
+</details>
 
 
 
@@ -298,13 +282,11 @@ Check [eligibility and supported models](https://help.openai.com/en/articles/200
 
 
 
-
-
 ### Test the latest ChatGPT snapshot
 
 Run a set of saved prompts with [`chat-latest`](https://developers.openai.com/api/docs/models/chat-latest) and compare the results with your production model. Repeat the comparison when the snapshot changes.
 
-## Full changelog
+## Changelog
 
 Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecations).
 

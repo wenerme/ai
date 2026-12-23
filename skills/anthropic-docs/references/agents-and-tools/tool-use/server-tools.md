@@ -36,7 +36,7 @@ Here’s how to handle the `pause_turn` stop reason:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -52,7 +52,7 @@ Here’s how to handle the `pause_turn` stop reason:
   # Initial request. If "stop_reason" in the output is "pause_turn", re-run with
   # the assistant content appended to messages.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   tools:
     - {type: web_search_20250305, name: web_search, max_uses: 10}
@@ -66,7 +66,7 @@ Here’s how to handle the `pause_turn` stop reason:
 
   # Initial request with web search
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -90,7 +90,7 @@ Here’s how to handle the `pause_turn` stop reason:
 
       # Send the continuation request
       continuation = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           messages=messages,
           tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 10}],
@@ -106,7 +106,7 @@ Here’s how to handle the `pause_turn` stop reason:
 
   // Initial request with web search
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -138,7 +138,7 @@ Here’s how to handle the `pause_turn` stop reason:
 
     // Send the continuation request
     const continuation = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       messages,
       tools: [
@@ -161,7 +161,7 @@ Here’s how to handle the `pause_turn` stop reason:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [
           new UserMessageParam
@@ -179,7 +179,7 @@ Here’s how to handle the `pause_turn` stop reason:
       // Continue the conversation with the paused content
       var continuationParams = new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Messages = [
               new UserMessageParam
@@ -213,7 +213,7 @@ Here’s how to handle the `pause_turn` stop reason:
   }
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Search for comprehensive information about quantum computing breakthroughs in 2025")),
@@ -227,7 +227,7 @@ Here’s how to handle the `pause_turn` stop reason:
   if response.StopReason == anthropic.StopReasonPauseTurn {
   	// Pass the paused response back as-is so Claude can continue the turn
   	continuation, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Search for comprehensive information about quantum computing breakthroughs in 2025")),
@@ -252,7 +252,7 @@ Here’s how to handle the `pause_turn` stop reason:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Search for comprehensive information about quantum computing breakthroughs in 2025")
           .addTool(WebSearchTool20250305.builder()
@@ -264,7 +264,7 @@ Here’s how to handle the `pause_turn` stop reason:
 
       if (response.stopReason().map(StopReason.PAUSE_TURN::equals).orElse(false)) {
           MessageCreateParams continuationParams = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .addUserMessage("Search for comprehensive information about quantum computing breakthroughs in 2025")
               .addMessage(response)
@@ -292,7 +292,7 @@ Here’s how to handle the `pause_turn` stop reason:
               'content' => 'Search for comprehensive information about quantum computing breakthroughs in 2025'
           ]
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           [
               'type' => 'web_search_20250305',
@@ -317,7 +317,7 @@ Here’s how to handle the `pause_turn` stop reason:
       $continuation = $client->messages->create(
           maxTokens: 4096,
           messages: $messages,
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: [
               [
                   'type' => 'web_search_20250305',
@@ -337,7 +337,7 @@ Here’s how to handle the `pause_turn` stop reason:
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -368,7 +368,7 @@ Here’s how to handle the `pause_turn` stop reason:
     ]
 
     continuation = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 4096,
       messages: messages,
       tools: [
@@ -394,7 +394,7 @@ Here’s how to handle the `pause_turn` stop reason:
       "Search for comprehensive information about quantum computing breakthroughs in 2025",
   );
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(WebSearchTool20250305::new().max_uses(10))
@@ -421,6 +421,8 @@ When handling `pause_turn`:
 * **Preserve tool state:** Include the same tools in the continuation request. A paused turn can end with a `server_tool_use` block whose tool has not run yet, and the API returns a validation error if that tool is missing from the continuation.
 * **Keep the container:** If the response includes a `container`, as it does with the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool), send its ID back in the continuation request. Without it, the request runs in a new container, and files from earlier in the turn are lost.
 * **Repeat as needed:** A continued turn can pause again. Check `stop_reason` on each response and continue until you get a different stop reason, capping the number of continuations as you would any retry loop. Keep every paused response in `messages`, in order. A continuation holds only new content, so a request that leaves out an earlier paused response loses that work and can return a 400 error.
+
+If the request enables Resumable Messages, which are in beta, continue a `pause_turn` response with its resumption token. A continuation request that enables Resumable Messages and has no token can return a 400 error. For the steps, see [Server tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#server-tools) in Resumable Messages with other features.
 
 For the other `stop_reason` values and general handling patterns, see [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
 
@@ -538,7 +540,7 @@ The following example enables web fetch together with a user-defined `run_comman
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -566,7 +568,7 @@ The following example enables web fetch together with a user-defined `run_comman
   # result block, run the client tools and re-run with the assistant content and
   # a user message of only their tool_result blocks appended.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -608,7 +610,7 @@ The following example enables web fetch together with a user-defined `run_comman
   ]
 
   response = client.messages.create(
-      model="claude-opus-5-5", max_tokens=4096, tools=tools, messages=messages
+      model="claude-opus-5-6", max_tokens=4096, tools=tools, messages=messages
   )
 
   tool_results = [
@@ -626,7 +628,7 @@ The following example enables web fetch together with a user-defined `run_comman
       # A server_tool_use block with no result block in this response is not finished; its result arrives in a later response.
       # Send back only the client tool_result blocks, with the same tools.
       continuation = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           tools=tools,
           messages=[
@@ -670,7 +672,7 @@ The following example enables web fetch together with a user-defined `run_comman
   ];
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     tools: [webFetchTool, runCommandTool],
     messages
@@ -692,7 +694,7 @@ The following example enables web fetch together with a user-defined `run_comman
     // A server_tool_use block with no result block in this response is not finished; its result arrives in a later response.
     // Send back only the client tool_result blocks, with the same tools.
     const continuation = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       tools: [webFetchTool, runCommandTool],
       messages: [
@@ -738,7 +740,7 @@ The following example enables web fetch together with a user-defined `run_comman
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Tools = tools,
       Messages = [userMessage]
@@ -764,7 +766,7 @@ The following example enables web fetch together with a user-defined `run_comman
       // Send back only the client tool_result blocks, with the same tools.
       var continuation = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Tools = tools,
           Messages =
@@ -811,7 +813,7 @@ The following example enables web fetch together with a user-defined `run_comman
   userMessage := anthropic.NewUserMessage(anthropic.NewTextBlock("Summarize https://example.com/article and run uname -a to tell me what system this is on."))
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Tools:     tools,
   	Messages:  []anthropic.MessageParam{userMessage},
@@ -833,7 +835,7 @@ The following example enables web fetch together with a user-defined `run_comman
   	// A server_tool_use block with no result block in this response is not finished; its result arrives in a later response.
   	// Send back only the client tool_result blocks, with the same tools.
   	continuation, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Tools:     tools,
   		Messages: []anthropic.MessageParam{
@@ -870,7 +872,7 @@ The following example enables web fetch together with a user-defined `run_comman
       String prompt = "Summarize https://example.com/article and run uname -a to tell me what system this is on.";
 
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addTool(WebFetchTool20250910.builder()
               .maxUses(5L)
@@ -897,7 +899,7 @@ The following example enables web fetch together with a user-defined `run_comman
           // A server_tool_use block with no result block in this response is not finished; its result arrives in a later response.
           // Send back only the client tool_result blocks, with the same tools.
           Message continuation = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .addTool(WebFetchTool20250910.builder()
                   .maxUses(5L)
@@ -938,7 +940,7 @@ The following example enables web fetch together with a user-defined `run_comman
   $response = $client->messages->create(
       maxTokens: 4096,
       messages: [$userMessage],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: $tools,
   );
 
@@ -964,7 +966,7 @@ The following example enables web fetch together with a user-defined `run_comman
               ['role' => 'assistant', 'content' => $response->content],
               ['role' => 'user', 'content' => $toolResults],
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: $tools,
       );
       // If a web_fetch was deferred, it runs on this request and its
@@ -998,7 +1000,7 @@ The following example enables web fetch together with a user-defined `run_comman
   }
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     tools: tools,
     messages: [user_message]
@@ -1020,7 +1022,7 @@ The following example enables web fetch together with a user-defined `run_comman
     # A server_tool_use block with no result block in this response is not finished; its result arrives in a later response.
     # Send back only the client tool_result blocks, with the same tools.
     continuation = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 4096,
       tools: tools,
       messages: [
@@ -1056,7 +1058,7 @@ The following example enables web fetch together with a user-defined `run_comman
           this is on.";
       let question = MessageParam::user(prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_tool(WebFetchTool20250910::new().max_uses(5))
@@ -1171,6 +1173,8 @@ See [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/s
 ## Batch requests
 
 All server tools support batch processing. In a batch, the agentic loop runs just as it does for synchronous requests, with a higher per-turn iteration limit. If the loop reaches that limit, the response ends with `stop_reason: "pause_turn"`; you can continue it by submitting a follow-up request with the returned content. See [Server tools and the agentic loop](https://platform.claude.com/docs/en/build-with-claude/batch-processing#server-tools-and-the-agentic-loop) for details.
+
+Resumable Messages, which are in beta, aren’t available in batch requests. See [Message Batches](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#message-batches) in Resumable Messages with other features.
 
 Common batch workloads include enriching a dataset with information from the web, checking a large set of documents against current sources, and running analysis code over many files.
 

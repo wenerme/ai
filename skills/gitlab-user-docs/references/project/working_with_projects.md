@@ -394,6 +394,12 @@ To restore a project pending deletion:
 ## Archive a project
 
 - Pages removal [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/343109) in GitLab 17.5.
+- Keeping fork relationships when archiving [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649875) in GitLab 19.8 [with a flag](../../administration/feature_flags/_index.md) named `keep_fork_relationship_on_archive`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/649886) in GitLab 19.8.
+
+> [!flag]
+> The availability of keeping fork relationships when archiving is controlled by a feature flag.
+> For more information, see the history.
 
 Archive a project to make it read-only and preserve its data for future reference.
 
@@ -410,7 +416,7 @@ When you archive a project:
 - With the API, you can still delete webhooks and turn off integrations
 - The **Protected branches** settings section is hidden, but branch rules are still listed under **Branch rules**
 - [External status check](merge_requests/status_checks.md) services cannot [set the status of a check](../../api/status_checks.md#set-status-of-an-external-status-check) on a merge request. The API returns a `403 Forbidden` error.
-- Fork relationships are removed and open merge requests from forks are closed
+- Open merge requests from and to forks are closed. Fork relationships are kept if the `keep_fork_relationship_on_archive` feature flag is enabled, and removed otherwise
 - Deployed Pages are removed along with custom domains
 - Scheduled CI/CD pipelines stop running
 - Pull mirroring stops

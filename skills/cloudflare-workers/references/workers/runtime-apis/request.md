@@ -442,6 +442,54 @@ Using any other type of `ReadableStream` as the body of a request will result in
 
 ---
 
+## Modify an incoming `Request`
+
+An incoming `Request` has immutable headers. Calling `request.headers.set()` or `request.headers.delete()` directly on it throws a `TypeError`.
+
+Choose how to construct the new request based on what you want to keep:
+
+- **Keep the URL:** Use `new Request(request)` to create a request with mutable headers. The new request takes over the original body stream, if present.
+- **Change the URL and keep the request's settings:** Use `new Request(url, request)` to copy the method, headers, redirect mode, `cache` mode, and `cf` properties. Both requests share the same body stream, if present.
+- **Change the URL and choose what to forward:** Use a URL string and a plain `RequestInit` object. Set the options you want explicitly. The new request does not inherit `cf` or `cache` from the original.
+
+When you build a `RequestInit` object, use `new Headers(request.headers)` if you want to copy and edit the incoming headers. That copies HTTP cache headers such as `Cache-Control` too. Omit `body` for `GET` and `HEAD` requests.
+
+Construct the new request before reading the original body. This example forwards a request to your API origin and adds the original host as a header:
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(request) {
+		const originalUrl = new URL(request.url);
+		const targetUrl = new URL(originalUrl);
+		targetUrl.hostname = "api.example.com";
+
+		const forwardedRequest = new Request(targetUrl.toString(), request);
+		forwardedRequest.headers.set("X-Forwarded-Host", originalUrl.host);
+		return fetch(forwardedRequest);
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(request): Promise<Response> {
+		const originalUrl = new URL(request.url);
+		const targetUrl = new URL(originalUrl);
+		targetUrl.hostname = "api.example.com";
+
+		const forwardedRequest = new Request(targetUrl.toString(), request);
+		forwardedRequest.headers.set("X-Forwarded-Host", originalUrl.host);
+		return fetch(forwardedRequest);
+	},
+} satisfies ExportedHandler;
+```
+
+---
+
 ## Differences
 
 The Workers implementation of the `Request` interface includes several extensions to the web standard `Request` API. These differences are intentional and provide additional functionality specific to the Workers runtime.
@@ -460,7 +508,7 @@ The `headers` property returns a Workers-specific [`Headers`](https://developers
 
 ### Immutability
 
-Incoming `Request` objects passed to the [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) are immutable. To modify properties of an incoming request, you must create a new `Request` object.
+The [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) receives an immutable `Request`. To change its properties or headers, [create a new `Request`](#modify-an-incoming-request).
 
 ### Redirect handling
 

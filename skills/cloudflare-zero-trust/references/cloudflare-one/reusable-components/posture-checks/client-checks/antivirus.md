@@ -17,11 +17,53 @@ image: https://developers.cloudflare.com/cloudflare-one/reusable-components/post
 
 # Antivirus
 
-The Antivirus device posture attribute checks if any antivirus software is installed and active on a device. The Cloudflare One Client queries the [Windows Security Center API ↗︎](https://learn.microsoft.com/en-us/windows/win32/api/iwscapi/ne-iwscapi-wsc_security_product_state) to determine the state of registered security products. For the posture check to pass, Windows Security Center must report that a security product is turned on and up to date.
+The Antivirus device posture attribute checks if antivirus software is active on a device.
+
+- **Windows**: The Cloudflare One Client detects any antivirus registered with Windows Security Center, using the [Windows Security Center API ↗︎](https://learn.microsoft.com/en-us/windows/win32/api/iwscapi/ne-iwscapi-wsc_security_product_state). For the posture check to pass, Windows Security Center must report that a security product is turned on and up to date.
+- **macOS**: You must specify which antivirus or Endpoint Detection and Response (EDR) products to accept by entering the team ID and bundle ID of their system extensions. To find these values, [run `systemextensionsctl list`](#find-system-extensions-on-macos). For the posture check to pass, at least one of the specified system extensions must be activated and enabled on the device.
+
+<details>
+
+<summary>
+
+Feature availability
+
+</summary>
+
+| System | Availability | Minimum client version |
+| --- | --- | --- |
+| Windows | ✅ | 2025.10.186.0 |
+| macOS | ✅ | 2026.10.2792.1 |
+| Linux | ❌ | |
+| iOS | ❌ | |
+| Android | ❌ | |
+| ChromeOS | ❌ | |
+
+</details>
 
 ## Prerequisites
 
 - Cloudflare One Client is [deployed](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/) on the device. For a list of supported modes and operating systems, refer to [Cloudflare One Client Checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/).
+
+## Find system extensions on macOS
+
+To check macOS devices, you need the team ID and bundle ID of each system extension that should count as antivirus software.
+
+1. On a Mac with the antivirus or EDR product installed, open Terminal.
+2. List the system extensions on the device:
+
+   ```sh
+   systemextensionsctl list
+   ```
+
+   ```txt
+   enabled	active	teamID	bundleID (version)	name	[state]
+   *	*	4AYE5J54KN	com.sentinelone.network-monitoring (<VERSION>)	SentinelOne Network Monitoring	[activated enabled]
+   ```
+
+3. Copy the `teamID` and `bundleID` columns of each extension you want to accept. Do not include the version in parentheses.
+
+Some EDR products register only some of their components as system extensions. For example, the SentinelOne network extension appears in `systemextensionsctl list`, but its Endpoint Security component does not. List the extensions that `systemextensionsctl list` shows.
 
 ## Enable the antivirus check
 
@@ -30,7 +72,9 @@ The Antivirus device posture attribute checks if any antivirus software is insta
 3. Select **Antivirus**.
 4. Enter a descriptive name for the check.
 5. Select your operating system.
-6. (Optional) Set the maximum number of days allowed since the last antivirus signature update. If the device exceeds this limit (for example, you set 30 days but it has been 31 days since the last update), the device will fail the posture check.
+6. Configure the check for the operating system:
+   - **Windows**: (Optional) Set the maximum number of days allowed since the last antivirus signature update. If the device exceeds this limit (for example, you set 30 days but it has been 31 days since the last update), the device will fail the posture check.
+   - **macOS**: Under **System extensions**, enter the **Team ID** and **Bundle ID** of a [system extension](#find-system-extensions-on-macos). To accept more than one product, select **Add system extension**.
 7. Select **Save**.
 
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
@@ -48,7 +92,90 @@ cf zero-trust devices posture rules create \
 - `--match`: The operating system to run the check on. Do not pass `--input-operating-system` for this check type.
 - `--input-update-window-days`: (Optional) The maximum number of days allowed since the last antivirus signature update.
 
+The Cloudflare CLI does not support macOS antivirus checks yet. To create a macOS check, use the dashboard or the API.
+
 Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
+
+Send a `POST` request to the [Create a device posture rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/create/) endpoint.
+
+For Windows, `update_window_days` is optional:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
+*Create posture rulebash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/devices/posture" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"name": "Antivirus on Windows",
+		"type": "antivirus",
+		"match": [
+				{
+						"platform": "windows"
+				}
+		],
+		"input": {
+				"update_window_days": 30
+		}
+	}'
+```
+
+For macOS, `system_extensions` is required and lists up to 25 system extensions:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
+*Create posture rulebash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/devices/posture" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"name": "Antivirus on macOS",
+		"type": "antivirus",
+		"match": [
+				{
+						"platform": "mac"
+				}
+		],
+		"input": {
+				"system_extensions": [
+						{
+								"team_id": "4AYE5J54KN",
+								"bundle_id": "com.sentinelone.network-monitoring"
+						}
+				]
+		}
+	}'
+```
+
+Note the `id` in the response to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the antivirus check is returning the expected results.
 
@@ -81,6 +208,17 @@ You can use the following commands to validate if the posture check is working a
    To determine which antivirus product is running, select **Virus & threat protection** > **Manage providers**. You will see the name of the antivirus product (for example, `Windows Defender Antivirus`) and its current state.
 4. If you configured a maximum antivirus signature age in your posture check, compare the `timestamp` in the PowerShell output against the current system time. If the difference exceeds the configured number of days, the posture check will fail.
 
+### macOS
+
+1. Open Terminal.
+2. List the system extensions on the device:
+
+   ```sh
+   systemextensionsctl list
+   ```
+
+3. Find a system extension whose `teamID` and `bundleID` match an entry in your posture check. The posture check passes only if its state is `[activated enabled]`. Extensions that are waiting for user approval, turned off, or waiting to uninstall do not count.
+
 Was this helpful?
 
 YesNo
@@ -90,5 +228,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/antivirus/#page","headline":"Antivirus","description":"Antivirus in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/antivirus/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/antivirus/og.png?v=511d789e341712a8","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Posture"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/antivirus/#page","headline":"Antivirus","description":"Antivirus in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/antivirus/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/antivirus/og.png?v=511d789e341712a8","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Posture"]}
 ```

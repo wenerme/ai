@@ -588,7 +588,9 @@ This page documents updates to the Gemini API.
     client for AI coding agents, scripts, and CI pipelines. Use `gemini-api` on
     the [Interactions API](/docs/interactions-overview) to generate text and
     media, analyze files, and run [Gemini managed agents](/docs/agents). See the
-    [Gemini API CLI guide](/docs/cli) to get started.
+    [Gemini API CLI guide](/docs/cli) to get started, and [GitHub
+    Releases](https://github.com/google-gemini/gemini-api-cli/releases) for
+    ongoing CLI release notes.
 
 ## October 26, 2026 {#10-26-2026}
 

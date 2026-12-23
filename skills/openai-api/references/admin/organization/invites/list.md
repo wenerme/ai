@@ -105,7 +105,7 @@ Returns a list of invites in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/invites?after=invite-abc&limit=20 \
+curl "https://api.openai.com/v1/organization/invites?after=invite-abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

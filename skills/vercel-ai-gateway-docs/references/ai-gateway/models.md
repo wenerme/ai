@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 533 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 568 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
+> List of all 535 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 570 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `amazon/ergo-1.0`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -36,7 +36,7 @@
 | alibaba/qwen3.8-max-prime | chat | 1M | $4.00/1M | $12.00/1M | alibaba | implicit-caching, reasoning, structured-output, tool-use, vision, explicit-caching |
 | alibaba/qwen3.8-omni-flash | chat | 1M | $0.15/1M | $0.47/1M | alibaba | audio-input, implicit-caching, reasoning, structured-output, tool-use, video-input, vision |
 | alibaba/qwen4-35b-a3b | chat | 1.0M | $0.06/1M | $0.36/1M | alibaba, callstack, modal, deepinfra | reasoning, tool-use, structured-output, vision, video-input, implicit-caching, explicit-caching, open-weights |
-| alibaba/qwen4-max | chat | 1M | $1.50/1M | $4.50/1M | alibaba | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
+| alibaba/qwen4-max | chat | 1M | $1.50/1M | $4.50/1M | alibaba, fireworks | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | alibaba/wan-v2.5-t2v-preview | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video |
 | alibaba/wan-v2.6-i2v | video | 0 | $0.00/1M | $0.00/1M | alibaba | image-to-video |
 | alibaba/wan-v2.6-i2v-flash | video | 0 | $0.00/1M | $0.00/1M | alibaba | image-to-video |
@@ -145,7 +145,7 @@
 | deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.29/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.22/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.22/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean, sail-research | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214-fast | chat | 1.0M | $0.50/1M | $2.00/1M | baseten, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214-ultrafast | chat | 1.0M | $0.38/1M | $1.50/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
@@ -162,7 +162,7 @@
 | elevenlabs/eleven-v4-turbo | speech | 0 | $40.00/1M | $0.00/1M | elevenlabs | websocket-speech |
 | elevenlabs/music-v2 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | music |
 | elevenlabs/music-v2.5 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | music |
-| elevenlabs/scribe-v2 | transcription | 0 | $0.22/hr | — | elevenlabs | transcription |
+| elevenlabs/scribe-v2 | transcription | 0 | $0.20/hr | — | elevenlabs | transcription |
 | elevenlabs/scribe-v2-realtime | transcription | 0 | $0.39/hr | — | elevenlabs | websockets |
 | elevenlabs/sound-effects-v2 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | sound-effects |
 | elorian/glimpse | chat | 220K | $0.60/1M | $3.00/1M | elorian | implicit-caching, reasoning, video-input, vision |
@@ -299,7 +299,7 @@
 | minimax/minimax-m2.5 | chat | 1M | $0.30/1M | $1.20/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
 | minimax/minimax-m3 | chat | 1.0M | $0.30/1M | $1.20/1M | minimax, fireworks, nebius | implicit-caching, reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | minimax/minimax-m3.1-flash | chat | 1.0M | $0.10/1M | $0.50/1M | minimax, fireworks, togetherai, inference-net, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
-| minimax/minimax-m4 | chat | 1.0M | $0.80/1M | $3.10/1M | minimax, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| minimax/minimax-m4 | chat | 1.0M | $0.80/1M | $3.10/1M | minimax, fireworks, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | mistral/codestral | chat | 128K | $0.30/1M | $0.90/1M | mistral | tool-use, structured-output |
 | mistral/codestral-embed | embedding | 0 | $0.15/1M | $0.00/1M | mistral |  |
 | mistral/ministral-14b | chat | 262.1K | $0.20/1M | $0.20/1M | mistral | file-input, tool-use, vision, structured-output, open-weights |
@@ -491,7 +491,7 @@
 | tencent/hy-mt2-plus | chat | 8K | $0.07/1M | $0.29/1M | tencent | structured-output, open-weights |
 | tencent/hy-mt2-pro | chat | 8K | $0.07/1M | $0.29/1M | tencent | structured-output, open-weights |
 | tencent/hy3 | chat | 262.1K | $0.13/1M | $0.53/1M | novita, tencent | reasoning, tool-use, implicit-caching, open-weights |
-| tencent/hy4 | chat | 1.0M | $0.42/1M | $1.25/1M | tencent | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| tencent/hy4 | chat | 1.0M | $0.42/1M | $1.25/1M | tencent, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-flash | chat | 1.0M | $0.07/1M | $0.28/1M | fireworks, tencent | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
 | thinkingmachines/inkling-2-mini | chat | 1.0M | $0.03/1M | $0.14/1M | deepinfra, fireworks, boundless | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
@@ -504,6 +504,8 @@
 | typesafe-ai/jev-1.13.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai, digitalocean | decision, vision |
 | typesafe-ai/jev-1.14.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai | decision, vision |
 | typesafe-ai/jev-1.16.0 | decision | 32K | $0.02/1M | $0.00/1M | typesafe-ai | decision, vision |
+| upstage/solar-mini-4.5 | chat | 524.3K | $0.03/1M | $0.12/1M | upstage | implicit-caching, reasoning, structured-output, tool-use |
+| upstage/solar-pro-4 | chat | 524.3K | $0.15/1M | $0.60/1M | upstage | implicit-caching, reasoning, tool-use |
 | voyage/rerank-2.5 | reranking | 32K | $0.05/1M | $0.00/1M | voyage | reranking |
 | voyage/rerank-2.5-lite | reranking | 32K | $0.02/1M | $0.00/1M | voyage | reranking |
 | voyage/rerank-3 | reranking | 32K | $0.05/1M | $0.00/1M | voyage | reranking |
@@ -1810,7 +1812,7 @@ Music generation from text prompts, billed per second of generated audio.
 
 Multilingual speech-to-text with speaker diarization, word-level timestamps, and audio event tagging. Supports more than 90 languages and is billed per second of input audio.
 
-- **Transcription duration cost:** $0.22/hr
+- **Transcription duration cost:** $0.20/hr
 - **Details:** <https://vercel.com/ai-gateway/models/elevenlabs/scribe-v2>
 
 ### elevenlabs/scribe-v2-realtime
@@ -2929,6 +2931,7 @@ MiniMax M4 is MiniMax's 3T-parameter flagship model with a 1M-token context wind
 - **Max output tokens:** 1.0M
 - **Cached input cost:** $0.05/1M
 - **Zero data retention:** available
+- **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m4>
 
 ### mistral/codestral
@@ -4564,8 +4567,9 @@ Built for real-world business scenarios, Hy3 features a 295B/21B active MoE arch
 
 Tencent Hy4 is a text model for coding, reasoning, and agentic workflows. It supports tool calling, structured outputs, and prompt caching, with a 1M-token context window for tasks such as software engineering, document analysis, and office automation.
 
-- **Max output tokens:** 64K
+- **Max output tokens:** 1.0M
 - **Cached input cost:** $0.02/1M
+- **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4>
 
 ### tencent/hy4-flash
@@ -4660,6 +4664,22 @@ Jev 1.16.0 is TypeSafe AI's System One evaluation model for fast, structured dec
 
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/typesafe-ai/jev-1.16.0>
+
+### upstage/solar-mini-4.5
+
+Solar Mini 4.5 is Upstage's compact, cost-efficient model for agentic work at scale, with 34B total and 3B active parameters. It reads up to 524,288 tokens, can reason before it answers at a selectable effort, and supports tool calling and JSON schema structured outputs in English, Korean, and Japanese.
+
+- **Max output tokens:** 131.1K
+- **Cached input cost:** $0.003/1M
+- **Details:** <https://vercel.com/ai-gateway/models/upstage/solar-mini-4.5>
+
+### upstage/solar-pro-4
+
+Solar Pro 4 is Upstage's flagship model for agentic work. It reads up to 524,288 tokens, can reason before it answers at a selectable effort, and calls tools, with particular strength in document-based work, coding, and business tasks across English, Korean, and Japanese.
+
+- **Max output tokens:** 131.1K
+- **Cached input cost:** $0.03/1M
+- **Details:** <https://vercel.com/ai-gateway/models/upstage/solar-pro-4>
 
 ### voyage/rerank-2.5
 

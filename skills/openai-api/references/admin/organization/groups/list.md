@@ -73,7 +73,7 @@ Lists all groups in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/groups?limit=20&order=asc \
+curl "https://api.openai.com/v1/organization/groups?limit=20&order=asc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

@@ -247,7 +247,8 @@ response = client.responses.create(
 ```
 
 
-**Example `apply_patch_call` object**
+This `apply_patch_call` renames `fib` and updates its recursive calls in
+`lib/fib.py` from the Python example. Updating `run.py` requires a separate call.
 
 Example apply_patch_call object
 
@@ -259,14 +260,7 @@ Example apply_patch_call object
     "call_id": "call_Rjsqzz96C5xzPb0jUWJFRTNW",
     "operation": {
         "type": "update_file",
-        "diff": "
-@@
--def fib(n):
-+def fibonacci(n):
-    if n <= 1:
-        return n
--    return fib(n-1) + fib(n-2)                                                  +    return fibonacci(n-1) + fibonacci(n-2),
-",
+        "diff": "@@\n-def fib(n):\n+def fibonacci(n):\n     if n <= 1:\n         return n\n-    return fib(n-1) + fib(n-2)\n+    return fibonacci(n-1) + fibonacci(n-2)\n",
         "path": "lib/fib.py"
     }
 }
@@ -866,11 +860,17 @@ The model can then adjust future diffs (for example, by re-reading a file in you
     
 
       [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
+      
+Supported
+
     
 
     
 
       [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+      
+Not supported
+
     
 
     

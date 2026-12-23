@@ -161,8 +161,8 @@ Model responses that use the web search tool will include two parts:
   - `open_page`, which represents a page being opened. Supported in reasoning models.
   - `find_in_page`, which represents searching within a page. Supported in reasoning models.
 - A `message` output item containing:
-  - The text result in `message.content[0].text`
-  - Annotations `message.content[0].annotations` for the cited URLs
+  - The `text` of each `output_text` part in `message.content`
+  - The `annotations` from that same part for the cited URLs
 
 By default, the model's response will include inline citations for URLs found in the web search results. In addition to this, the `url_citation` annotation object will contain the URL, title and location of the cited source.
 
@@ -177,7 +177,7 @@ When your interface displays web results or information from them, you must
     "status": "completed",
     "action": {
       "type": "search",
-      "query": "latest news about AI"
+      "queries": ["site:github.com/openai/openai-python README OPENAI_API_KEY"]
     }
   },
   {
@@ -188,14 +188,14 @@ When your interface displays web results or information from them, you must
     "content": [
       {
         "type": "output_text",
-        "text": "On March 6, 2025, several news...",
+        "text": "By default, the Python SDK reads your API key from `OPENAI_API_KEY`. ([github.com](https://github.com/openai/openai-python/blob/main/README.md?plain=1))",
         "annotations": [
           {
             "type": "url_citation",
-            "start_index": 2606,
-            "end_index": 2758,
-            "url": "https://...",
-            "title": "Title..."
+            "start_index": 69,
+            "end_index": 152,
+            "url": "https://github.com/openai/openai-python/blob/main/README.md?plain=1",
+            "title": "openai-python/README.md at main · openai/openai-python · GitHub"
           }
         ]
       }
@@ -203,6 +203,10 @@ When your interface displays web results or information from them, you must
   }
 ]
 ```
+
+The citation starts at `start_index` and ends just before `end_index` in the original `text`. For example, replace that range with a **Source** link that points to the annotation’s `url`.
+
+> By default, the Python SDK reads your API key from `OPENAI_API_KEY`. [Source](https://github.com/openai/openai-python/blob/main/README.md?plain=1)
 
 
 
@@ -1399,11 +1403,17 @@ The web search context window is limited to 128k, even when the underlying model
     
 
       [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
+      
+Supported
+
     
 
     
 
       [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+      
+Search models only
+
     
 
     

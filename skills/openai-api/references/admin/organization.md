@@ -364,7 +364,7 @@ List organization API keys
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/admin_api_keys?after=key_abc&limit=20 \
+curl "https://api.openai.com/v1/organization/admin_api_keys?after=key_abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -7338,7 +7338,7 @@ Lists all groups in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/groups?limit=20&order=asc \
+curl "https://api.openai.com/v1/organization/groups?limit=20&order=asc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -8385,7 +8385,7 @@ Lists the users assigned to a group.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/groups/group_01J1F8ABCDXYZ/users?limit=20 \
+curl "https://api.openai.com/v1/organization/groups/group_01J1F8ABCDXYZ/users?limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -10391,7 +10391,7 @@ Returns a list of invites in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/invites?after=invite-abc&limit=20 \
+curl "https://api.openai.com/v1/organization/invites?after=invite-abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -10632,7 +10632,7 @@ Archives a project in the organization. Archived projects cannot be used or upda
 
 ### Returns
 
-- `Project object { id, created_at, object, 5 more }`
+- `Project object { id, created_at, object, 6 more }`
 
   Represents an individual project.
 
@@ -10651,6 +10651,22 @@ Archives a project in the organization. Archived projects cannot be used or upda
     The object type, which is always `organization.project`
 
     - `"organization.project"`
+
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
 
   - `archived_at: optional integer or null`
 
@@ -10784,7 +10800,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `Project object { id, created_at, object, 5 more }`
+- `Project object { id, created_at, object, 6 more }`
 
   Represents an individual project.
 
@@ -10803,6 +10819,22 @@ Content type: `application/json`
     The object type, which is always `organization.project`
 
     - `"organization.project"`
+
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
 
   - `archived_at: optional integer or null`
 
@@ -10920,6 +10952,22 @@ Returns a list of projects.
 
     - `"organization.project"`
 
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
+
   - `archived_at: optional integer or null`
 
     The Unix timestamp (in seconds) of when the project was archived or `null`.
@@ -10985,7 +11033,7 @@ Returns a list of projects.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects?after=proj_abc&limit=20&include_archived=false \
+curl "https://api.openai.com/v1/organization/projects?after=proj_abc&limit=20&include_archived=false" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -11025,7 +11073,7 @@ Retrieves a project.
 
 ### Returns
 
-- `Project object { id, created_at, object, 5 more }`
+- `Project object { id, created_at, object, 6 more }`
 
   Represents an individual project.
 
@@ -11044,6 +11092,22 @@ Retrieves a project.
     The object type, which is always `organization.project`
 
     - `"organization.project"`
+
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
 
   - `archived_at: optional integer or null`
 
@@ -11134,6 +11198,18 @@ Modifies a project in the organization.
 
 Content type: `application/json`
 
+- `access_programs: optional object { cyber }`
+
+  Access settings for an existing project. Omit this field to keep the current settings. Send changes to `external_key_id` in a separate request.
+
+  - `cyber: optional "standard" or "daybreak_blue"`
+
+    Use `standard` or `daybreak_blue` to disable or enable Daybreak Blue. The API rejects `daybreak_red` and changes to Cyber access on Red projects. Log into the dashboard using SSO or phishing-resistant MFA to change Daybreak Red access.
+
+    - `"standard"`
+
+    - `"daybreak_blue"`
+
 - `external_key_id: optional string or null`
 
   External key ID to associate with the project.
@@ -11149,7 +11225,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `Project object { id, created_at, object, 5 more }`
+- `Project object { id, created_at, object, 6 more }`
 
   Represents an individual project.
 
@@ -11168,6 +11244,22 @@ Content type: `application/json`
     The object type, which is always `organization.project`
 
     - `"organization.project"`
+
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
 
   - `archived_at: optional integer or null`
 
@@ -11239,6 +11331,9 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc \
   "id": "id",
   "created_at": 0,
   "object": "organization.project",
+  "access_programs": {
+    "cyber": "standard"
+  },
   "archived_at": 0,
   "external_key_id": "external_key_id",
   "name": "name",
@@ -11251,7 +11346,7 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc \
 
 ### Project
 
-- `Project object { id, created_at, object, 5 more }`
+- `Project object { id, created_at, object, 6 more }`
 
   Represents an individual project.
 
@@ -11270,6 +11365,22 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc \
     The object type, which is always `organization.project`
 
     - `"organization.project"`
+
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
 
   - `archived_at: optional integer or null`
 
@@ -13479,7 +13590,7 @@ Lists the groups that have access to a project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc123/groups?limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc123/groups?limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -16216,7 +16327,7 @@ Returns the rate limits per model for a project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -16634,7 +16745,7 @@ Lists the roles configured for a project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/projects/proj_abc123/roles?limit=20 \
+curl "https://api.openai.com/v1/projects/proj_abc123/roles?limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -17141,7 +17252,7 @@ Returns a list of service accounts in the project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/service_accounts?after=custom_id&limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc/service_accounts?after=custom_id&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -18180,7 +18291,7 @@ Lists project spend alerts.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/spend_alerts?limit=20&order=asc \
+curl "https://api.openai.com/v1/organization/projects/proj_abc/spend_alerts?limit=20&order=asc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -19228,7 +19339,7 @@ Returns a list of users in the project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/users?after=user_abc&limit=20 \
+curl "https://api.openai.com/v1/organization/projects/proj_abc/users?after=user_abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -20495,7 +20606,7 @@ Lists the roles configured for the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/roles?limit=20 \
+curl "https://api.openai.com/v1/organization/roles?limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -21180,7 +21291,7 @@ Lists organization spend alerts.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/spend_alerts?limit=20&order=asc \
+curl "https://api.openai.com/v1/organization/spend_alerts?limit=20&order=asc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -33828,7 +33939,7 @@ Lists all of the users in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/users?after=user_abc&limit=20 \
+curl "https://api.openai.com/v1/organization/users?after=user_abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

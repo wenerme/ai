@@ -282,7 +282,7 @@ Lists organization spend alerts.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/spend_alerts?limit=20&order=asc \
+curl "https://api.openai.com/v1/organization/spend_alerts?limit=20&order=asc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

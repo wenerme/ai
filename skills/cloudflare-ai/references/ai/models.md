@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 319 modelsClear filters
+We found 323 modelsClear filters
 
 ## Compare models
 
@@ -394,6 +394,12 @@ Compare
 
 Compare
 
+[![ByteDance logo](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-cd92743fe8fc5e29.svg)![ByteDance logo](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-dark-71d96657839e4823.svg)<h3>seedance-2.6</h3>ByteDanceText-to-Video ByteDance's newest flagship video model with synchronized native audio, 30-second clips, steadier motion consistency, and 10-bit H.265 output at 1080p and 4K. Supports text-to-video, first/last-frame image-to-video, and multimodal reference-to-video, editing, and extension with up to 30 reference images, 10 reference videos, and 10 reference audio clips.](https://developers.cloudflare.com/ai/models/bytedance/seedance-2.6/)
+
+- Third-party
+
+Compare
+
 [![ByteDance logo](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-cd92743fe8fc5e29.svg)![ByteDance logo](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-dark-71d96657839e4823.svg)<h3>seedream-4.0</h3>ByteDanceText-to-Image Seedream 4.0 is ByteDance's image creation model that combines text-to-image generation and image editing into a single architecture, offering fast, high-resolution output up to 4K.](https://developers.cloudflare.com/ai/models/bytedance/seedream-4.0/)
 
 - Third-party
@@ -435,6 +441,13 @@ Compare
 [![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-6d09c070e1b529fe.svg)![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-dark-b249645e0554d04c.svg)<h3>deepseek-v4-pro</h3>DeepSeekText Generation DeepSeek V4 Pro is a high-capability reasoning model from DeepSeek, served via Fireworks infrastructure for production-grade inference.](https://developers.cloudflare.com/ai/models/deepseek/deepseek-v4-pro/)
 
 - Third-party
+
+Compare
+
+[![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-6d09c070e1b529fe.svg)![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-dark-b249645e0554d04c.svg)<h3>deepseek-v4.1-flash-1214</h3>DeepSeekText Generation DeepSeek V4.1 Flash 1214 is a multimodal reasoning model optimized for coding agents, computer use, mathematics, and tool-driven workflows. It supports vision, parallel function calling, and a one million token context window.](https://developers.cloudflare.com/ai/models/deepseek/deepseek-v4.1-flash-1214/)
+
+- Third-party
+- +1
 
 Compare
 
@@ -627,7 +640,6 @@ Compare
 [![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>gemini-helium</h3>GoogleText Generation Gemini Helium is Google's successor to Gemini 4 Hydrogen, combining strong coding, reasoning, and agentic performance with five configurable thinking levels across a 1M-token context window.](https://developers.cloudflare.com/ai/models/google/gemini-helium/)
 
 - Third-party
-- +1
 
 Compare
 
@@ -880,6 +892,13 @@ Compare
 Compare
 
 [![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-ember-1.1</h3>MetaText Generation Muse Ember 1.1 is Meta's successor to Muse Ember 1.0, a fast, efficient model built for subagent workloads.](https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/)
+
+- Third-party
+- +1
+
+Compare
+
+[![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-image-2.0</h3>MetaText-to-Image Muse Image 2 is Meta's most capable image model. It generates and edits images from text and up to 10 input images, with clean lettering and people and products that stay recognizable from one image to the next.](https://developers.cloudflare.com/ai/models/meta/muse-image-2.0/)
 
 - Third-party
 - +1
@@ -1821,6 +1840,13 @@ Compare
 Compare
 
 [![BAAI logo](https://examples.aig.cloudflare.com/provider-icons/baai/brand-c0c532c71a33198d.svg)![BAAI logo](https://examples.aig.cloudflare.com/provider-icons/baai/brand-dark-d10c2d61a2a405de.svg)<h3>bge-reranker-base</h3>BAAIText Classification Different from embedding model, reranker uses question and document as input and directly output similarity instead of embedding. You can get a relevance score by inputting query and passage to the reranker. And the score can be mapped to a float value in \[0,1\] by sigmoid function.](https://developers.cloudflare.com/ai/models/@cf/baai/bge-reranker-base/)
+
+- Cloudflare-hosted
+- +1
+
+Compare
+
+[![BAAI logo](https://examples.aig.cloudflare.com/provider-icons/baai/brand-c0c532c71a33198d.svg)![BAAI logo](https://examples.aig.cloudflare.com/provider-icons/baai/brand-dark-d10c2d61a2a405de.svg)<h3>bge-reranker-base-v2</h3>BAAIText Classification Different from embedding model, reranker uses question and document as input and directly output similarity instead of embedding. You can get a relevance score by inputting query and passage to the reranker. And the score can be mapped to a float value in \[0,1\] by sigmoid function.](https://developers.cloudflare.com/ai/models/@cf/baai/bge-reranker-base-v2/)
 
 - Cloudflare-hosted
 - +1

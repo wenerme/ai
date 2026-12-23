@@ -5,7 +5,7 @@ description: "Browse Hugging Face model IDs, capabilities, context windows, and 
 
 # [Hugging Face logo]Hugging Face
 
-Access 112 Hugging Face models through Mastra's model router. Authentication is handled automatically using the `HF_TOKEN` environment variable.
+Access 113 Hugging Face models through Mastra's model router. Authentication is handled automatically using the `HF_TOKEN` environment variable.
 
 Learn more in the [Hugging Face documentation](https://huggingface.co).
 
@@ -48,8 +48,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.9,
-    "outputCost": 2.7
+    "inputCost": 0.869,
+    "outputCost": 2.63
   },
   {
     "model": "huggingface/ByteDance-Seed/UI-TARS-1.5-7B",
@@ -228,8 +228,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.888188,
-    "outputCost": 1.5082
+    "inputCost": 0.814586,
+    "outputCost": 1.5581
   },
   {
     "model": "huggingface/deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -276,8 +276,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 384000,
-    "inputCost": 0.035,
-    "outputCost": 0.22
+    "inputCost": 0.04,
+    "outputCost": 0.08
   },
   {
     "model": "huggingface/dphn/Dolphin-Mistral-24B-Venice-Edition",
@@ -348,8 +348,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 32768,
-    "inputCost": 0.06375,
-    "outputCost": 0.19125
+    "inputCost": 0.075,
+    "outputCost": 0.225
   },
   {
     "model": "huggingface/google/gemma-4-31B-it",
@@ -700,6 +700,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 5
   },
   {
+    "model": "huggingface/Motif-Technologies/Motif-3",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 262144,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
     "model": "huggingface/NousResearch/Hermes-4-405B",
     "imageInput": false,
     "audioInput": false,
@@ -744,8 +756,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 128000,
-    "inputCost": 0.3,
-    "outputCost": 1.2
+    "inputCost": 0.25,
+    "outputCost": 2
   },
   {
     "model": "huggingface/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
@@ -1093,7 +1105,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 65536,
     "inputCost": 0.1,
-    "outputCost": 0.89
+    "outputCost": 0.88
   },
   {
     "model": "huggingface/Qwen/Qwen3.8-2.4T-A95B",
@@ -1200,8 +1212,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 65536,
-    "inputCost": 0.0195,
-    "outputCost": 0.07175
+    "inputCost": 0.035,
+    "outputCost": 0.1405
   },
   {
     "model": "huggingface/thinkingmachines/Inkling",
@@ -1284,8 +1296,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.25,
-    "outputCost": 0.8
+    "inputCost": 0.14,
+    "outputCost": 0.28
   },
   {
     "model": "huggingface/XiaomiMiMo/MiMo-V2.6-Pro-RL",

@@ -1,16 +1,16 @@
 ---
 title: "Comfy Router 模型"
 description: "Comfy Router 提供的全部模型，按提供方分组，并列出每个模型的输入和输出模态。"
-translationSourceHash: 6255264b
+translationSourceHash: 7f242240
 translationFrom: development/comfy-router/models.mdx
 translationBlockHashes:
-  "_intro": 50cf233b
-  "Find by output": a4452a8c
+  "_intro": 5e78d562
+  "Find by output": 4c2c3f8c
   "Anthropic": 97f121f3
   "Beeble": b52ea340
-  "Black Forest Labs": 49248326
+  "Black Forest Labs": 3245800b
   "Bria": 2a3723ab
-  "BytePlus": c2ba6fa1
+  "BytePlus": 3f0013e7
   "Byteplusomnihuman": abaa8d61
   "Cartwheel": 723c9346
   "Comfy Cloud": 55311563
@@ -24,7 +24,7 @@ translationBlockHashes:
   "HeyGen": 76fe1a0d
   "Hi3d": 327a635c
   "Higgsfield": 0ce2b918
-  "Ideogram": 29ebe4aa
+  "Ideogram": d42fed3b
   "Kling": 3c8ab01d
   "Krea": 16b83e5e
   "LTX": 2ed12752
@@ -37,7 +37,7 @@ translationBlockHashes:
   "Openrouter": fc763511
   "Pika": 6075dcb1
   "Pixverse": cf486308
-  "Pruna": f111dd21
+  "Pruna": b6b54167
   "Quiver": 628c27f9
   "Qwen": b3ef78a1
   "Recraft": f3c07e5f
@@ -56,7 +56,7 @@ translationBlockHashes:
   "xAI": 38a131b8
 ---
 
-本页共列出 379 个模型。 按输出类型统计，视频 (111), 图像 (150), 音频 (75), 3D (58), 文本 (57)。 有多种输出的模型在总数中只计一次，在每种输出类型下各计一次。
+本页共列出 384 个模型。 按输出类型统计，视频 (115), 图像 (151), 音频 (78), 3D (58), 文本 (57)。 有多种输出的模型在总数中只计一次，在每种输出类型下各计一次。
 
 下方每个模型都通过同一路由 `POST /v2/models/{provider}/{model}` 提供，并使用该模型自己的 JSON 请求体。每个页面都提供可用的 Python、TypeScript 和 cURL 请求示例。有关发现、Schema、错误、重试和计费，请参阅 [使用 Comfy Router API](/zh/development/comfy-router/api)。
 
@@ -69,6 +69,7 @@ translationBlockHashes:
 - [FLUX 3 Video](/zh/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
 - [FLUX Video Upscale](/zh/development/comfy-router/models/black-forest-labs/flux-video-upscale/code): `bfl/video-upscale-v1`
 - [Video Edit V1](/zh/development/comfy-router/models/black-forest-labs/video-edit-v1/code): `bfl/video-edit-v1`
+- [Video Upscale V2](/zh/development/comfy-router/models/black-forest-labs/video-upscale-v2/code): `bfl/video-upscale-v2`
 - [Video Edit Erase](/zh/development/comfy-router/models/bria/video-edit-erase/code): `bria/video-edit-erase`
 - [Video Edit Green Screen](/zh/development/comfy-router/models/bria/video-edit-green-screen/code): `bria/video-edit-green-screen`
 - [Video Edit Remove Background](/zh/development/comfy-router/models/bria/video-edit-remove-background/code): `bria/video-edit-remove-background`
@@ -79,6 +80,7 @@ translationBlockHashes:
 - [Dreamina Seedance 2.5 260628](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code): `byteplus/dreamina-seedance-2-5-260628`
 - [Dreamina Seedance 2.5 Flash 261115](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code): `byteplus/dreamina-seedance-2-5-flash-261115`
 - [Dreamina Seedance 2.6 261215](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code): `byteplus/dreamina-seedance-2-6-261215`
+- [Dreamina Seedance 2.6 Flash 261215](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code): `byteplus/dreamina-seedance-2-6-flash-261215`
 - [Seed Audio 1.5 261128](/zh/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code): `byteplus/seed-audio-1-5-261128`
 - [Seedance 1.0 Pro 250528](/zh/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code): `byteplus/seedance-1-0-pro-250528`
 - [Seedance 1.0 Pro Fast 251015](/zh/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code): `byteplus/seedance-1-0-pro-fast-251015`
@@ -128,7 +130,9 @@ translationBlockHashes:
 - [V6](/zh/development/comfy-router/models/pixverse/v6/code): `pixverse/v6`
 - [V7](/zh/development/comfy-router/models/pixverse/v7/code): `pixverse/v7`
 - [P Video 2 Pro Avatar](/zh/development/comfy-router/models/pruna/p-video-2-pro-avatar/code): `pruna/p-video-2-pro-avatar`
+- [P Video 2 Pro Lipsync](/zh/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code): `pruna/p-video-2-pro-lipsync`
 - [P Video 2 Pro Reference](/zh/development/comfy-router/models/pruna/p-video-2-pro-reference/code): `pruna/p-video-2-pro-reference`
+- [P Video 2 Pro Replace](/zh/development/comfy-router/models/pruna/p-video-2-pro-replace/code): `pruna/p-video-2-pro-replace`
 - [P Video 2](/zh/development/comfy-router/models/pruna/p-video-2/code): `pruna/p-video-2`
 - [P Video Upscale](/zh/development/comfy-router/models/pruna/p-video-upscale/code): `pruna/p-video-upscale`
 - [Aleph 2](/zh/development/comfy-router/models/runway/aleph2/code): `runway/aleph2`
@@ -233,6 +237,7 @@ translationBlockHashes:
 - [Embroidery](/zh/development/comfy-router/models/hi3d/embroidery/code): `hi3d/embroidery`
 - [Relief](/zh/development/comfy-router/models/hi3d/relief/code): `hi3d/relief`
 - [Ideogram 4.5](/zh/development/comfy-router/models/ideogram/ideogram-4-5/code): `ideogram/ideogram-4-5`
+- [Ideogram 4.6 Layerize](/zh/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code): `ideogram/ideogram-4-6-layerize`
 - [Ideogram 4.6](/zh/development/comfy-router/models/ideogram/ideogram-4-6/code): `ideogram/ideogram-4-6`
 - [Ideogram V3](/zh/development/comfy-router/models/ideogram/ideogram-v3/code): `ideogram/ideogram-v3`
 - [Ideogram 4.0](/zh/development/comfy-router/models/ideogram/ideogram-v4/code): `ideogram/ideogram-v4`
@@ -336,6 +341,7 @@ translationBlockHashes:
 - [Dreamina Seedance 2.5 260628](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code): `byteplus/dreamina-seedance-2-5-260628`
 - [Dreamina Seedance 2.5 Flash 261115](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code): `byteplus/dreamina-seedance-2-5-flash-261115`
 - [Dreamina Seedance 2.6 261215](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code): `byteplus/dreamina-seedance-2-6-261215`
+- [Dreamina Seedance 2.6 Flash 261215](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code): `byteplus/dreamina-seedance-2-6-flash-261215`
 - [Seed Audio 1.0 Multilingual](/zh/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code): `byteplus/seed-audio-1.0-multilingual`
 - [Seed Audio 1.0](/zh/development/comfy-router/models/byteplus/seed-audio-1-0/code): `byteplus/seed-audio-1.0`
 - [Seed Audio 1.5 261128](/zh/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code): `byteplus/seed-audio-1-5-261128`
@@ -376,7 +382,9 @@ translationBlockHashes:
 - [Pika Music](/zh/development/comfy-router/models/pika/pika-music/code): `pika/pika-music`
 - [Pika Soundtrack](/zh/development/comfy-router/models/pika/pika-soundtrack/code): `pika/pika-soundtrack`
 - [P Video 2 Pro Avatar](/zh/development/comfy-router/models/pruna/p-video-2-pro-avatar/code): `pruna/p-video-2-pro-avatar`
+- [P Video 2 Pro Lipsync](/zh/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code): `pruna/p-video-2-pro-lipsync`
 - [P Video 2 Pro Reference](/zh/development/comfy-router/models/pruna/p-video-2-pro-reference/code): `pruna/p-video-2-pro-reference`
+- [P Video 2 Pro Replace](/zh/development/comfy-router/models/pruna/p-video-2-pro-replace/code): `pruna/p-video-2-pro-replace`
 - [P Video 2](/zh/development/comfy-router/models/pruna/p-video-2/code): `pruna/p-video-2`
 - [P Video Upscale](/zh/development/comfy-router/models/pruna/p-video-upscale/code): `pruna/p-video-upscale`
 - [Magi 2 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-image-to-video/code): `sandbase/magi-2-image-to-video`
@@ -562,6 +570,7 @@ translationBlockHashes:
 | [FLUX Pro 1.0 Fill](/zh/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code) | `bfl/flux-pro-1.0-fill` | 图像, 文本 | 图像 |
 | [FLUX Video Upscale](/zh/development/comfy-router/models/black-forest-labs/flux-video-upscale/code) | `bfl/video-upscale-v1` | 视频 | 视频 |
 | [Video Edit V1](/zh/development/comfy-router/models/black-forest-labs/video-edit-v1/code) | `bfl/video-edit-v1` | 视频, 文本 | 视频 |
+| [Video Upscale V2](/zh/development/comfy-router/models/black-forest-labs/video-upscale-v2/code) | `bfl/video-upscale-v2` | 视频 | 视频 |
 | [VTO V1](/zh/development/comfy-router/models/black-forest-labs/vto-v1/code) | `bfl/vto-v1` | 图像 | 图像 |
 
 ## Bria
@@ -603,6 +612,7 @@ translationBlockHashes:
 | [Dreamina Seedance 2.5 260628](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code) | `byteplus/dreamina-seedance-2-5-260628` | 文本, 图像, 视频, 音频 | 视频 + 音频 |
 | [Dreamina Seedance 2.5 Flash 261115](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code) | `byteplus/dreamina-seedance-2-5-flash-261115` | 文本, 图像, 视频, 音频 | 视频 + 音频 |
 | [Dreamina Seedance 2.6 261215](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code) | `byteplus/dreamina-seedance-2-6-261215` | 文本, 图像, 视频, 音频 | 视频 + 音频 |
+| [Dreamina Seedance 2.6 Flash 261215](/zh/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code) | `byteplus/dreamina-seedance-2-6-flash-261215` | 文本, 图像, 视频, 音频 | 视频 + 音频 |
 | [Seed 2.0 Lite 260228](/zh/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code) | `byteplus/seed-2-0-lite-260228` | 文本, 图像 | 文本 |
 | [Seed 2.0 Mini 260215](/zh/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code) | `byteplus/seed-2-0-mini-260215` | 文本, 图像 | 文本 |
 | [Seed 2.0 Pro 260328](/zh/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code) | `byteplus/seed-2-0-pro-260328` | 文本, 图像 | 文本 |
@@ -749,6 +759,7 @@ translationBlockHashes:
 | 模型 | ID | 输入 | 输出 |
 | --- | --- | --- | --- |
 | [Ideogram 4.5](/zh/development/comfy-router/models/ideogram/ideogram-4-5/code) | `ideogram/ideogram-4-5` | 文本, 图像 | 图像 |
+| [Ideogram 4.6 Layerize](/zh/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code) | `ideogram/ideogram-4-6-layerize` | 文本, 图像 | 图像 |
 | [Ideogram 4.6](/zh/development/comfy-router/models/ideogram/ideogram-4-6/code) | `ideogram/ideogram-4-6` | 文本, 图像 | 图像 |
 | [Ideogram V3](/zh/development/comfy-router/models/ideogram/ideogram-v3/code) | `ideogram/ideogram-v3` | 文本 | 图像 |
 | [Ideogram 4.0](/zh/development/comfy-router/models/ideogram/ideogram-v4/code) | `ideogram/ideogram-v4` | 文本 | 图像 |
@@ -917,7 +928,9 @@ translationBlockHashes:
 | 模型 | ID | 输入 | 输出 |
 | --- | --- | --- | --- |
 | [P Video 2 Pro Avatar](/zh/development/comfy-router/models/pruna/p-video-2-pro-avatar/code) | `pruna/p-video-2-pro-avatar` | 图像, 音频, 文本 | 视频 + 音频 |
+| [P Video 2 Pro Lipsync](/zh/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code) | `pruna/p-video-2-pro-lipsync` | 视频, 音频 | 视频 + 音频 |
 | [P Video 2 Pro Reference](/zh/development/comfy-router/models/pruna/p-video-2-pro-reference/code) | `pruna/p-video-2-pro-reference` | 文本, 图像, 视频, 音频 | 视频 + 音频 |
+| [P Video 2 Pro Replace](/zh/development/comfy-router/models/pruna/p-video-2-pro-replace/code) | `pruna/p-video-2-pro-replace` | 视频, 图像, 文本 | 视频 + 音频 |
 | [P Video 2](/zh/development/comfy-router/models/pruna/p-video-2/code) | `pruna/p-video-2` | 文本, 图像, 音频 | 视频 + 音频 |
 | [P Video Upscale](/zh/development/comfy-router/models/pruna/p-video-upscale/code) | `pruna/p-video-upscale` | 视频 | 视频 + 音频 |
 

@@ -113331,6 +113331,8 @@ components:
           type: string
         work_item_hierarchy_add_children_limit:
           type: string
+        work_item_link_create_limit:
+          type: string
         work_item_move_limit:
           type: string
         work_item_update_limit:
@@ -132521,9 +132523,10 @@ components:
         archive_subgroup:
           type: boolean
           description: Ability to archive or unarchive a subgroup. This ability does
-            not allow archiving top-level groups. Archiving unlinks projects from
-            their fork networks and closes their open cross-fork merge requests, and
-            unarchiving does not restore either.
+            not allow archiving top-level groups. Archiving closes the open cross-fork
+            merge requests of its projects and, unless the keep_fork_relationship_on_archive
+            feature flag is enabled, unlinks the projects from their fork networks.
+            Unarchiving does not restore either.
           nullable: true
           default: false
         admin_ai_catalog_item_consumer:
@@ -132865,9 +132868,10 @@ components:
         archive_subgroup:
           type: boolean
           description: Ability to archive or unarchive a subgroup. This ability does
-            not allow archiving top-level groups. Archiving unlinks projects from
-            their fork networks and closes their open cross-fork merge requests, and
-            unarchiving does not restore either.
+            not allow archiving top-level groups. Archiving closes the open cross-fork
+            merge requests of its projects and, unless the keep_fork_relationship_on_archive
+            feature flag is enabled, unlinks the projects from their fork networks.
+            Unarchiving does not restore either.
           nullable: true
           default: false
         admin_ai_catalog_item_consumer:
@@ -137675,6 +137679,14 @@ components:
             of issues and work items in REST API requests. Default: `120`. Set to
             `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027)
             in GitLab 19.7.'
+          nullable: true
+        work_item_link_create_limit:
+          type: integer
+          description: 'Maximum number of work items each user can link every minute
+            through the `workItemAddLinkedItems` GraphQL mutation. Each linked work
+            item counts once. Default: `0`, which disables the rate limit. Behind
+            a feature flag named `work_item_link_create_rate_limit`, disabled by default.
+            This parameter is in beta and might be changed or removed without notice.'
           nullable: true
         password_authentication_enabled:
           type: boolean

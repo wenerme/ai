@@ -19,9 +19,9 @@
   不支持缓存命中的模型计费：费用 = 输入Token数量 \* 输入Token单价 + 输出Token使用数量 \* 输出Token单价
   支持缓存命中的模型计费：费用 =输入Token数量 \* 输入Token单价 + 缓存命中Token数量 \* 缓存命中Token单价 + 输出Token使用数量 \* 输出Token单价
   ![](https://support.huaweicloud.com/price-maas/public_sys-resources/notice_3.0-zh-cn.png)
-  MaaS 支持按时段差异化计费。具体计费以北京时间（GMT+8）为准，空闲时段的计费单价低于高峰时段；系统按实际调用所属时段自动匹配相应单价
-  - DeepSeek-V4.1-Flash-1017、GLM-5.2： 高峰时段：08:00-21:00。
-    空闲时段：21:00-次日08:00；
+  MaaS 支持按时段差异化计费。具体计费以**北京时间**（GMT+8）为准，空闲时段的计费单价低于高峰时段；系统按实际调用所属时段自动匹配相应单价
+  - DeepSeek-V4.1-Flash-1017、GLM-5.2： 高峰时段：08:00-21:00；
+    空闲时段：21:00-次日08:00。
     
   
   - DeepSeek-V4.1-Flash-1214： 高峰时段：工作日09:00-12:00，14:00-18:00；
