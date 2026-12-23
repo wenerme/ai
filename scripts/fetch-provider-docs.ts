@@ -133,7 +133,7 @@ function parseSpec(path: string, content: string) {
 
 function stripDocIndex(content: string): string {
   return content.replace(
-    /^> ## Documentation Index\n> Fetch the complete documentation index at: [^\n]+\n> Use this file to discover all available pages before exploring further\.\s*\n+/,
+    /^> ## Documentation Index\n(?:>[ \t]*\n)?> Fetch the complete documentation index at: [^\n]+\n> Use this file to discover all available pages before exploring further\.\s*\n+/,
     "",
   );
 }
@@ -248,6 +248,46 @@ function normalizeVercelModelCatalog(content: string): string {
     + ids.map((id) => descriptions.get(id)).join("\n\n") + (footer?.[0] ?? "\n");
 }
 
+function omitKlingCallbackVector(content: string): string {
+  const lines = content.split("\n");
+  const fixtureLabel = /^[ \t]*(?:Secret|Expected[ \t]+signature)[ \t]*:/i;
+  const formatChanged = () => new Error("Kling callback test vector format changed; review the official page before refreshing");
+  let fence: { start: number; marker: string; info: string } | undefined;
+  let omitted: { start: number; end: number } | undefined;
+  for (const [index, line] of lines.entries()) {
+    const marker = /^ {0,3}(`{3,}|~{3,})([^\n]*)$/.exec(line);
+    if (!marker) {
+      if (!fence && fixtureLabel.test(line)) throw formatChanged();
+      continue;
+    }
+    if (!fence) {
+      if (marker[1][0] !== "`" || !marker[2].includes("`")) {
+        fence = { start: index, marker: marker[1], info: marker[2].trim() };
+      }
+      continue;
+    }
+    if (marker[1][0] !== fence.marker[0] || marker[1].length < fence.marker.length || marker[2].trim()) continue;
+    const body = lines.slice(fence.start + 1, index);
+    const labels = body.flatMap((value, position) => fixtureLabel.test(value) ? [position] : []);
+    if (labels.length) {
+      const [secret, signature] = labels;
+      // A second or differently formatted block (even inside a nested example) is not approved for omission.
+      if (omitted || fence.info !== "text" || labels.length !== 2 || secret !== 0 || signature < 2
+        || !/^Secret:[ \t]*$/.test(body[secret]) || !body[1]?.trim()
+        || !/^Expected signature:[ \t]*$/i.test(body[signature]) || !body[signature + 1]?.trim()) {
+        throw formatChanged();
+      }
+      omitted = { start: fence.start, end: index };
+    }
+    fence = undefined;
+  }
+  if (fence || !omitted) throw new Error("Kling callback test vector is missing or incomplete; review the official page before refreshing");
+  lines.splice(omitted.start, omitted.end - omitted.start + 1,
+    "The signature verification test vector is omitted from this snapshot. See the complete [official callback example](<https://kling.ai/document-api/api/get-started/callbacks>).",
+  );
+  return lines.join("\n");
+}
+
 export function normalizePages(pages: readonly Page[], source?: ProviderSource): Page[] {
   const byUrl = new Map(pages.map(({ url, path }) => [linkKey(new URL(url)), path]));
   return pages.map((page) => {
@@ -263,6 +303,9 @@ export function normalizePages(pages: readonly Page[], source?: ProviderSource):
     let inTable = false;
     let emptyTables = false;
     let raw = source?.apiKeyEnv ? redactCurlHeaders(page.content, source.apiKeyEnv) : page.content;
+    if (page.url === "https://kling.ai/document-api/api/get-started/callbacks.md" && page.path === "api/get-started/callbacks.md") {
+      raw = omitKlingCallbackVector(raw);
+    }
     if (page.url === "https://vercel.com/ai-gateway/models.md") raw = normalizeVercelModelCatalog(raw);
     const content = raw.split("\n").map((line) => {
       const marker = /^\s*(`{3,}|~{3,})(.*)$/.exec(line);

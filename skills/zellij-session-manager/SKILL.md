@@ -279,6 +279,8 @@ PANE=$(zellij --session "$SESSION" action new-pane --name "$OP_ID" -- cargo buil
 # zellij run/new-tab 是替代 API，不是 ambiguous create 后的重试手段。
 ```
 
+直接 `new-pane -- COMMAND` 不经过交互 shell，继承 Zellij server 的资源限制。排查文件描述符耗尽时，先从实际 pane 或目标进程记录 soft/hard 限制；外部终端的 `ulimit -n` 不代表 pane 的限制。需要调整时，只在该任务的 wrapper 中提高 soft limit，且不超过 hard limit；不要为单个任务修改全局配置。用同一命令复测，并保留失败日志，不能仅凭一次通过就判定根因。
+
 ### 在新面板中运行命令（blocking，等待完成）
 
 仅在用户明确要求 Zellij，或命令必须留在用户可见 pane 中时使用。blocking flag 不会让创建变成幂等操作；调用超时或输出不明确时，仍按 `OP_ID` reconciliation，禁止重跑命令。

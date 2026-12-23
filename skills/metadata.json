@@ -71,6 +71,7 @@
     "justfile-docs": { "repo": "casey/just" },
     "k3s-docs": { "repo": "k3s-io/docs" },
     "kimi-docs": { "url": "https://platform.kimi.com/docs/llms.txt" },
+    "kling-docs": { "url": "https://kling.ai/document-api/llms.txt" },
     "lark-node-sdk": { "repo": "larksuite/node-sdk" },
     "linear-docs": { "url": "https://linear.app/llms.txt" },
     "litellm-docs": { "repo": "BerriAI/litellm" },

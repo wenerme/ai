@@ -140,6 +140,7 @@ function formatBytes(bytes: number): string {
 
 const totalFiles = skills.reduce((sum, skill) => sum + skill.files, 0);
 const totalSizeBytes = skills.reduce((sum, skill) => sum + skill.sizeBytes, 0);
+const statsSummary = `> ${skills.length} skills, ${totalFiles} files, ${formatBytes(totalSizeBytes)} total`;
 
 // Generate markdown
 const lines = [
@@ -168,7 +169,7 @@ const lines = [
   "",
   "## Stats",
   "",
-  `> ${skills.length} skills, ${totalFiles} files, ${formatBytes(totalSizeBytes)} total`,
+  statsSummary,
   "",
   "| Skill | Files | Size |",
   "|-------|-------|------|",
@@ -176,14 +177,16 @@ const lines = [
   "",
 ];
 
-const block = lines.join("\n");
-
-// Update README
+const block = `<!--region skills-->\n${lines.join("\n")}\n<!--endregion-->`;
 const readme = readFileSync(readmePath, "utf-8");
-const updated = readme.replace(
-  /<!--region skills-->[\s\S]*?<!--endregion-->/,
-  `<!--region skills-->\n${block}\n<!--endregion-->`,
-);
-
-writeFileSync(readmePath, updated);
-console.log(`Updated README.md with ${skills.length} skills.`);
+const region = /<!--region skills-->[\s\S]*?<!--endregion-->/.exec(readme);
+if (!region) throw new Error("Missing generated skills region in README.md");
+const withoutTimestamp = region[0].replace(/(^> \d+ skills, [^\n]+ total\n)>\n> Updated: \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\n/m, "$1");
+if (withoutTimestamp === block) {
+  console.log(`README.md already lists ${skills.length} skills.`);
+} else {
+  const timestamp = new Date().toISOString().slice(0, 16).replace("T", " ");
+  const stamped = block.replace(`${statsSummary}\n`, () => `${statsSummary}\n>\n> Updated: ${timestamp} UTC\n`);
+  writeFileSync(readmePath, readme.slice(0, region.index) + stamped + readme.slice(region.index + region[0].length));
+  console.log(`Updated README.md with ${skills.length} skills.`);
+}

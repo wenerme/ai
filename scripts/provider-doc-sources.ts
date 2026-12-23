@@ -279,6 +279,22 @@ export const providerSources: readonly ProviderSource[] = [
     apiKeyEnv: "SILICONFLOW_API_KEY",
   },
   {
+    skill: "kling-docs",
+    origin: "https://kling.ai",
+    discovery: { kind: "llms", path: "/document-api/llms.txt" },
+    ...curated("/document-api/", [
+      "guides/get-started/quick-start.md", "guides/capability-map/video.md", "guides/capability-map/image.md",
+      "api/get-started/authentication.md", "api/get-started/error-codes.md", "api/get-started/concurrency-rules.md",
+      "api/get-started/callbacks.md", "api/get-started/kling-skills.md", "api/usage-guide/kling-4-0.md",
+      "api/video/4-0/text-to-video/create-text-to-video.md", "api/video/4-0/text-to-video/query-text-to-video-single.md",
+      "api/video/4-0/image-to-video/create-image-to-video.md", "api/video/4-0/image-to-video/query-image-to-video-single.md",
+      "api/video/4-0-flash/text-to-video/create-text-to-video.md", "api/video/4-0-flash/text-to-video/query-text-to-video-single.md",
+      "api/video/4-0-flash/image-to-video/create-image-to-video.md", "api/video/4-0-flash/image-to-video/query-image-to-video-single.md",
+      "api/video/4-0-flash/video-omni/create-omni-video.md", "api/video/4-0-flash/video-omni/query-omni-video-single.md",
+      "pricing/base/video.md", "updates/api.md",
+    ]),
+  },
+  {
     skill: "aliyun-bailian-docs",
     refreshInCI: "domestic",
     origin: "https://help.aliyun.com",

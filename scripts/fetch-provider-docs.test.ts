@@ -270,6 +270,33 @@ paths:
     expect(renderIndex(source, [out, api])).toContain("[Guide](api/%E6%8E%A5%E5%8F%A3.md) · [source](<https://example.invalid/cn/api/%E6%8E%A5%E5%8F%A3.md>)");
   });
 
+  test("accepts Kling's BOM and empty index quote without accepting an HTML shell", () => {
+    const notice = "\uFEFF> ## Documentation Index\n>\n> Fetch the complete documentation index at: https://kling.ai/document-api/llms.txt\n> Use this file to discover all available pages before exploring further.\n\n";
+    expect(parsePage(guide, "text/markdown", notice + markdown).content).toBe(markdown);
+    expect(() => parsePage(guide, "text/markdown", notice + "<html>application shell</html>")).toThrow("incomplete");
+  });
+
+  test("omits only the coupled Kling callback test vector", () => {
+    const route = { url: "https://kling.ai/document-api/api/get-started/callbacks.md", path: "api/get-started/callbacks.md" };
+    const nested = "\n````markdown\n```text\nThis inner example is not a callback test vector.\n```\n````\n";
+    const vector = "\n````text\nSecret:\nfixture-key\n\nExpected signature:\nfixture-output\n`````\n";
+    const tail = "\n```text\nAnother example.\n```\n";
+    const text = markdown + nested + vector + tail;
+    const [callback, other] = normalizePages([parsePage(route, "text/markdown", text), parsePage(guide, "text/markdown", text)]);
+    expect(callback.content).not.toContain("fixture-key");
+    expect(callback.content).not.toContain("fixture-output");
+    expect(callback.content).toContain("<https://kling.ai/document-api/api/get-started/callbacks>");
+    expect(callback.content).toContain(nested);
+    expect(callback.content).toContain(tail);
+    expect(other.content).toBe(text);
+    expect(() => normalizePages([parsePage(route, "text/markdown", markdown + nested + tail)])).toThrow("missing or incomplete");
+    expect(() => normalizePages([parsePage(route, "text/markdown", markdown + nested + vector.replace("Expected signature:", "Output:") + tail)])).toThrow("format changed");
+    expect(() => normalizePages([parsePage(route, "text/markdown", text + vector)])).toThrow("format changed");
+    expect(() => normalizePages([parsePage(route, "text/markdown", text + vector.replace("\nSecret:", "\n\nSecret:"))])).toThrow("format changed");
+    const nestedVector = "\n``````markdown\n" + vector + "``````\n";
+    expect(() => normalizePages([parsePage(route, "text/markdown", text + nestedVector)])).toThrow("format changed");
+  });
+
   test("uses environment variables for literal curl credentials without altering the header kind", () => {
     const shell = [
       `  -H 'Authorization: Bearer <token>'`,
