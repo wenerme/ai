@@ -5,7 +5,7 @@ description: "Browse GreenPT model IDs, capabilities, context windows, and prici
 
 # [GreenPT logo]GreenPT
 
-Access 44 GreenPT models through Mastra's model router. Authentication is handled automatically using the `GREENPT_API_KEY` environment variable.
+Access 48 GreenPT models through Mastra's model router. Authentication is handled automatically using the `GREENPT_API_KEY` environment variable.
 
 Learn more in the [GreenPT documentation](https://docs.greenpt.ai).
 
@@ -86,6 +86,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 262144,
     "inputCost": 0.364922,
     "outputCost": 1.438222
+  },
+  {
+    "model": "greenpt/deepseek-v4.1-flash-1214-honey",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": 0.363936,
+    "outputCost": 1.434336
   },
   {
     "model": "greenpt/gemma4",
@@ -244,6 +256,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.511016
   },
   {
+    "model": "greenpt/glm-5.3-flash-honey",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 0.117744,
+    "outputCost": 0.470976
+  },
+  {
+    "model": "greenpt/glm-5.3-honey",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 1.17744,
+    "outputCost": 4.70976
+  },
+  {
     "model": "greenpt/gpt-oss-120b",
     "imageInput": false,
     "audioInput": false,
@@ -372,8 +408,20 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 3.762,
-    "outputCost": 18.81
+    "inputCost": 2.312064,
+    "outputCost": 11.56032
+  },
+  {
+    "model": "greenpt/kimi-k3.1-pro-honey",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 2.312064,
+    "outputCost": 11.56032
   },
   {
     "model": "greenpt/llama-3.3-70b-instruct",

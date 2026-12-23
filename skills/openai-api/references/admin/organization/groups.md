@@ -193,7 +193,7 @@ Lists all groups in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/groups?limit=20&order=asc \
+curl "https://api.openai.com/v1/organization/groups?limit=20&order=asc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -1240,7 +1240,7 @@ Lists the users assigned to a group.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/groups/group_01J1F8ABCDXYZ/users?limit=20 \
+curl "https://api.openai.com/v1/organization/groups/group_01J1F8ABCDXYZ/users?limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

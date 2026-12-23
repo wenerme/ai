@@ -1,0 +1,76 @@
+---
+# Don't modify this file manually. This file is auto generated from source, and you will lose your changes next time the website is built.
+# Head to the `biomejs/biome` repository, and modify the source code in there.
+editUrl: false
+title: useGithubActionsWorkflowName (YAML)
+description: YAML documentation for useGithubActionsWorkflowName
+localized: false
+---
+
+<RuleLanguageLinks current="yaml" languages={[{"id":"yaml","label":"YAML","href":"/linter/rules/use-github-actions-workflow-name/yaml/"}]} />
+
+> **caution**: This rule is part of the [nursery](/linter/#nursery) group. This means that it is experimental and the behavior can change at any time.
+
+## Summary
+- Rule available since: `v2.6.12`
+- Diagnostic Category: [`lint/nursery/useGithubActionsWorkflowName`](/reference/diagnostics#diagnostic-category)
+- This rule doesn't have a fix.
+- The default severity of this rule is [**warning**](/reference/diagnostics#warning).
+- This rule belongs to the following domains:
+  - [`github`](/linter/domains#github)
+## How to configure
+```json title="biome.json"
+{
+	"linter": {
+		"rules": {
+			"nursery": {
+				"useGithubActionsWorkflowName": "error"
+			}
+		}
+	}
+}
+
+```
+## Description
+Require a `name` for GitHub Actions workflows.
+
+GitHub shows the `name` of a workflow in the Actions tab, in pull request checks, and in
+notifications. When a workflow has no `name`, GitHub shows the path of the file instead,
+for example `.github/workflows/ci.yml`. A short, descriptive name makes the workflow easier
+to find and to tell apart from the other workflows of the repository.
+
+## Examples
+
+### Invalid
+
+```yaml title='.github/workflows/ci.yml'
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello"
+```
+
+<Fragment set:html={"<pre class=\"language-text\"><code class=\"language-text\">/.github/workflows/ci.yml:1:1 <a href=\"https://biomejs.dev/linter/rules/use-github-actions-workflow-name\">lint/nursery/useGithubActionsWorkflowName</a> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━  <strong><span style=\"color: Orange;\">⚠</span></strong> <span style=\"color: Orange;\">This GitHub Actions workflow doesn't have a valid </span><span style=\"color: Orange;\"><strong>name</strong></span><span style=\"color: Orange;\">.</span>    <strong><span style=\"color: Tomato;\">&gt;</span></strong> <strong>1 │ </strong>on: push   <strong>   │ </strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong>  <strong><span style=\"color: Tomato;\">&gt;</span></strong> <strong>2 │ </strong>jobs:  <strong><span style=\"color: Tomato;\">&gt;</span></strong> <strong>3 │ </strong>  build:  <strong><span style=\"color: Tomato;\">&gt;</span></strong> <strong>4 │ </strong>    runs-on: ubuntu-latest  <strong><span style=\"color: Tomato;\">&gt;</span></strong> <strong>5 │ </strong>    steps:  <strong><span style=\"color: Tomato;\">&gt;</span></strong> <strong>6 │ </strong>      - run: echo &quot;Hello&quot;   <strong>   │ </strong>      <strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong><strong><span style=\"color: Tomato;\">^</span></strong>    <strong>7 │ </strong>    <strong><span style=\"color: lightgreen;\">ℹ</span></strong> <span style=\"color: lightgreen;\">Without a name, GitHub shows the path of the workflow file in the Actions tab and in pull request checks, which makes workflows harder to tell apart.</span>    <strong><span style=\"color: lightgreen;\">ℹ</span></strong> <span style=\"color: lightgreen;\">Set a non-empty, descriptive top-level </span><span style=\"color: lightgreen;\"><strong>name</strong></span><span style=\"color: lightgreen;\"> that describes what the workflow does.</span>    <strong><span style=\"color: lightgreen;\">ℹ</span></strong> <span style=\"color: lightgreen;\">This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit </span><span style=\"color: lightgreen;\"><a href=\"https://biomejs.dev/linter/#nursery\">https://biomejs.dev/linter/#nursery</a></span><span style=\"color: lightgreen;\"> for more information.</span>  </code></pre>"} />
+
+### Valid
+
+```yaml title='.github/workflows/ci.yml'
+name: CI
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello"
+```
+
+## Related links
+
+- [Disable a rule](/linter/#disable-a-rule)
+- [Configure the code fix](/linter#configure-the-code-fix)
+- [Rule options](/linter/#rule-options)
+- [Source Code (Edit this Page)](https://github.com/biomejs/biome/blob/main/crates/biome_yaml_analyze/src/lint/nursery/use_github_actions_workflow_name.rs)
+- [Test Cases](https://github.com/biomejs/biome/blob/main/crates/biome_yaml_analyze/tests/specs/nursery/useGithubActionsWorkflowName)
+- <RulePlaygroundLink rule="useGithubActionsWorkflowName" category="lint" language="yaml" code={"on: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Hello\"\n"} />

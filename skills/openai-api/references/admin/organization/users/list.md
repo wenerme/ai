@@ -139,7 +139,7 @@ Lists all of the users in the organization.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/users?after=user_abc&limit=20 \
+curl "https://api.openai.com/v1/organization/users?after=user_abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

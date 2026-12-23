@@ -146,9 +146,21 @@ WebSocket messages received by a Worker have a size limit of 32 MiB (33,554,432 
 
 ## Connection lifetime
 
-During routine Workers runtime updates, existing WebSocket connections to Workers can remain open until the process running the previous version of the Workers runtime exits. Connections still open when the [grace period for runtime updates](https://developers.cloudflare.com/workers/platform/limits/#runtime-updates) ends are disconnected. Crashes and shutdowns can disconnect clients earlier.
+WebSocket connections can end when a client disconnects or loses network connectivity. A disconnect does not necessarily mean the server shut down.
 
-Design clients to reconnect after a disconnection and restore application state.
+### Close code 1006
+
+A client reports close code `1006` when the connection ends without receiving a Close frame. The client reports this code itself; the server does not send it ([RFC 6455, section 7.4.1 ↗︎](https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1)).
+
+The code alone does not identify the cause of the disconnection.
+
+### Reconnect and restore state
+
+After an unexpected disconnect, [reconnect with backoff and jitter ↗︎](https://www.rfc-editor.org/rfc/rfc6455#section-7.2.3). Restore the application session when the new connection is established.
+
+### Runtime updates
+
+During routine Workers runtime updates, existing WebSocket connections to Workers can remain open until the process running the previous version of the Workers runtime exits. Connections still open when the [grace period for runtime updates](https://developers.cloudflare.com/workers/platform/limits/#runtime-updates) ends are disconnected. Crashes and shutdowns can disconnect clients earlier.
 
 ## Close behavior
 
@@ -286,5 +298,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/websockets/#page","headline":"WebSockets","description":"Communicate in real time with your Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/runtime-apis/websockets/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/websockets/og.png?v=49b51a22cdccba75","dateModified":"2026-11-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/websockets/#page","headline":"WebSockets","description":"Communicate in real time with your Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/runtime-apis/websockets/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/websockets/og.png?v=49b51a22cdccba75","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

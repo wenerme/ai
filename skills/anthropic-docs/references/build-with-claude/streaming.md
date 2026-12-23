@@ -361,6 +361,8 @@ Each stream uses the following event flow:
   The token counts shown in the `usage` field of the `message_delta` event are *cumulative*.
 </Warning>
 
+If the request enables Resumable Messages, which are in beta, a `content_block_stop` event can have `incomplete: true`. That block isn’t part of the final `content`, so don’t parse its tool input or wait for its thinking signature. See [Stream events](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stream-events) in Resumable Messages responses and streams.
+
 ### Ping events
 
 Event streams might also include any number of `ping` events.
@@ -408,7 +410,7 @@ data: {"type": "content_block_delta","index": 1,"delta": {"type": "input_json_de
 
 By default, the API buffers each key and value in `input` until it is complete. With tools, there might be delays between streaming events while the model generates a value. Once the API has a complete `input` key and value, it emits them as multiple `content_block_delta` events with chunked partial JSON.
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the input of a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls) might arrive all at once at the end of the call. The `tool_use` block can also stay open, with no `content_block_stop` event. No block follows an open block. Run tool calls only when the stop reason is `tool_use`.
+The input of a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls) might arrive all at once at the end of the call. The `tool_use` block can also stay open, with no `content_block_stop` event. No block follows an open block. Run tool calls only when the stop reason is `tool_use`.
 
 ### Thinking delta
 
@@ -1659,7 +1661,14 @@ For Claude 4.6 and later models, the same capture-and-resume strategy applies, b
 1. **Use SDK features:** Rely on the SDK’s built-in message accumulation and error handling capabilities.
 2. **Handle content types:** Be aware that messages can contain multiple content blocks (`text`, `tool_use`, `thinking`). Tool use and thinking blocks cannot be partially recovered. You can resume streaming from the most recent text block.
 
-If a stream with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) or strict tools is interrupted on a model later than Claude 5.5, don’t continue from the partial output. Discard it and send the request again.
+A stream with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or strict tools is the exception. If it’s interrupted, don’t continue from the partial output. Discard it and send the request again.
+
+### If the request enables Resumable Messages
+
+Resumable Messages are in beta. If the request enables them, two cases have their own steps:
+
+* **The stream reaches `max_tokens` or the server timeout:** The stream ends with a stop reason. If the `message_delta` event has a resumption token, [resume the stream](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stream-events). To learn when the server timeout ends in a `timeout_error` instead, see [Server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout).
+* **The stream fails on a request that sent a resumption token:** Send that request again with the same token. See [A resuming request fails or never returns](https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting#a-resuming-request-fails-or-never-returns).
 
 ## Next steps
 

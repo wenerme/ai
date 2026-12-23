@@ -19,7 +19,10 @@ For the full response schema, see the [Messages API reference](https://platform.
 | [`pause_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn) | A server-tool loop reached its iteration limit. | Send the assistant content back to continue. |
 | [`refusal`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal) | Claude declined to respond. | Read `stop_details` and [retry on a fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). |
 | [`model_context_window_exceeded`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded) | The response filled the model’s context window. | Treat the response as truncated. |
-| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the output never matched your schema. | Discard the response, and don’t run its tool calls. |
+| [`server_timeout`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#server-timeout) (beta) | The API ended a request with Resumable Messages enabled at or before its [server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout). | Treat the response as truncated. [Resume the turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) if `stop_details.resumption` has the type `available`. |
+| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | In rare cases, the output doesn’t match your schema. | Discard the response, and don’t run its tool calls. |
+
+With Resumable Messages, which are in beta, one turn can span several requests. If a request enables them, follow [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) instead of this page’s steps and samples for `max_tokens`, `tool_use`, `pause_turn`, `refusal`, and `model_context_window_exceeded`.
 
 ## The stop\_reason field
 
@@ -986,7 +989,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 <Accordion title="Incomplete tool use blocks">
   If Claude’s response is cut off because it hit the `max_tokens` limit, and the truncated response contains an incomplete tool use block, you’ll need to retry the request with a higher `max_tokens` value to get the full tool use.
 
-  Without streaming, on models later than Claude 5.5, the response leaves out a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) that is cut off and doesn’t match its schema. `content` can then be empty or hold only thinking. For these requests, retry with a higher limit after any `max_tokens` stop. The following example is for tools that aren’t strict.
+  With [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), retry with a higher limit after any `max_tokens` stop, because the response can leave out the cut-off call. The following example is for requests without strict tools.
 
   <CodeGroup exclude="shell:cURL, shell:CLI">
     <CodeGroupItem language="cURL">
@@ -1677,6 +1680,8 @@ Claude is calling a tool that you need to run.
   ```
 </CodeGroup>
 
+If the request enables Resumable Messages, which are in beta, the tool calls can be in earlier responses of the turn. See [Client tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#client-tools) in Resumable Messages with other features.
+
 #### When a server tool is still waiting
 
 Claude can call a [server tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools) and a client tool (a tool that your code runs) in the same group of [parallel tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use). The API then returns a `tool_use` response without running the server tool so that you can run the client tools first.
@@ -1995,6 +2000,8 @@ If the response includes a `container`, also send its ID back so that the turn k
 
 Your application should handle `pause_turn` in any agent loop that uses server tools. For a loop that handles repeated pauses and sends the container ID back, see [Implement retry logic for pause\_turn](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#implement-retry-logic-for-pause-turn).
 
+If the request enables Resumable Messages, which are in beta, continue a `pause_turn` response with its resumption token. A continuation request that enables Resumable Messages and has no token can return a 400 error. For the steps, see [Server tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#server-tools) in Resumable Messages with other features.
+
 ### refusal
 
 Claude declined to generate a response. Safety classifiers return this stop reason as a normal HTTP 200 response, not an error.
@@ -2158,6 +2165,8 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 </CodeGroup>
 
 On a refusal, the [`stop_details`](https://platform.claude.com/docs/en/api/messages/create#message.stop_details) object identifies the policy category that triggered it. [Refusal categories](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories) lists the categories, and [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response) shows the full refusal response shape. `stop_details` is `null` for all stop reasons other than `refusal`.
+
+The exception is a request that enables Resumable Messages, which are in beta. In that case, [every response has `stop_details`](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stop-reasons), and its `type` repeats `stop_reason`.
 
 You can usually get a response by retrying the refused request on another Claude model. For a `reasoning_extraction` refusal, change the prompt to [keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) instead.
 
@@ -2338,11 +2347,16 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   ```
 </CodeGroup>
 
+### server\_timeout
+
+The API ended the request at or before its [server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout). Only a request that enables Resumable Messages, which are in beta, gets this value. Treat the response as truncated, because `content` holds only the complete blocks. The `type` of `stop_details.resumption` determines what you do next:
+
+* **`available`:** [Resume the turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) with the token in that object.
+* **Any other type:** See [The response has no token](https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting#the-response-has-no-token) in Resumable Messages troubleshooting.
+
 ### schema\_enforcement\_failed
 
-Claude’s output never matched your schema. On models later than Claude 5.5, a request with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can return this stop reason as an HTTP 200 response.
-
-`content` can be empty or cut short. Discard the response, and don’t run its tool calls. You’re billed for the response. For the next steps, an example, and the requests that return an error instead, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+In rare cases, a response with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) might not match your schema. On models later than Claude 5.5, this stop reason can tell you when. Discard the response, and don’t run its tool calls. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 ## Best practices for handling stop reasons
 
@@ -2503,7 +2517,7 @@ Make it a habit to check the `stop_reason` in your response handling logic:
   ```
 </CodeGroup>
 
-These examples treat any other value as a complete response. On models later than Claude 5.5, add a case for [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) if you use structured outputs or strict tools.
+These examples treat any other value as a complete response. Add a case for [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) if you use structured outputs or strict tools.
 
 ### Handle truncated responses gracefully
 
@@ -3050,6 +3064,8 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
 
 The function returns the last response, which holds only the final part of the turn. To show the whole turn or to continue the conversation, keep the paused responses as well.
 
+If the request enables Resumable Messages, which are in beta, continue a `pause_turn` response with its resumption token. A continuation request that enables Resumable Messages and has no token can return a 400 error. For the steps, see [Server tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#server-tools) in Resumable Messages with other features.
+
 ## Stop reasons versus errors
 
 It’s important to distinguish between `stop_reason` values and actual errors:
@@ -3058,7 +3074,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
 * Part of the response body
 * Indicate why generation stopped normally
-* Response contains valid content, unless the stop reason is [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed)
+* Response contains a message
 
 ### Errors (failed requests)
 
@@ -3729,6 +3745,8 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 </CodeGroup>
 
 ### Ensuring complete responses
+
+If the request enables Resumable Messages, which are in beta, `content` leaves out the incomplete block, so these samples can lose text. Follow [Resume a turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) in Resumable Messages instead.
 
 <CodeGroup exclude="shell">
   ```python Python

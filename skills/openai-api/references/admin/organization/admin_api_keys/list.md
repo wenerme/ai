@@ -103,7 +103,7 @@ List organization API keys
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/admin_api_keys?after=key_abc&limit=20 \
+curl "https://api.openai.com/v1/organization/admin_api_keys?after=key_abc&limit=20" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

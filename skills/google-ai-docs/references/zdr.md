@@ -83,7 +83,9 @@ specific actions or avoid specific features within each of these areas:
       (never served to another project), and is never used to train models on
       Paid Services. **Projects with an approved zero data retention exception
       are opted out of durable storage** and remain on in-memory (RAM-only)
-      caching.
+      caching. Starting January 12, 2027, to apply cache discounts, Gemini
+      stores a keyed hash of each cached prompt prefix for up to 48 hours. The
+      hash can't be used to recover prompt content.
 
 
 ## What's next {#whats-next}

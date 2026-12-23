@@ -322,11 +322,11 @@ Content type: `application/json`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -4859,11 +4859,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -9956,11 +9956,11 @@ List all items for a conversation with the given ID.
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -14939,11 +14939,11 @@ Get a single item from a conversation with the given IDs.
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -19859,11 +19859,11 @@ curl https://api.openai.com/v1/conversations/conv_123/items/msg_abc \
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -24760,11 +24760,11 @@ curl https://api.openai.com/v1/conversations/conv_123/items/msg_abc \
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 

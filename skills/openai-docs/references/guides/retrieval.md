@@ -2193,6 +2193,155 @@ puts(results.data)
 ```
 
 
+Sample result formatting function
+
+```typescript
+function formatResults(
+  items: import("openai/resources/vector-stores").VectorStoreSearchResponse[]
+) {
+  let formattedResults = "";
+  for (const result of items) {
+    let formattedResult = `<result file_id='${result.file_id}' file_name='${result.filename}'>`;
+    for (const part of result.content) {
+      formattedResult += `<content>${part.text}</content>`;
+    }
+    formattedResults += formattedResult + "</result>";
+  }
+  return `<sources>${formattedResults}</sources>`;
+}
+```
+
+```python
+def format_results(items):
+    formatted_results = ""
+    for result in items:
+        formatted_result = (
+            f"<result file_id='{result.file_id}' file_name='{result.filename}'>"
+        )
+        for part in result.content:
+            formatted_result += f"<content>{part.text}</content>"
+        formatted_results += formatted_result + "</result>"
+    return f"<sources>{formatted_results}</sources>"
+```
+
+```go
+package main
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/openai/openai-go/v3"
+)
+
+func formatResults(results []openai.VectorStoreSearchResponse) string {
+	var sources strings.Builder
+	sources.WriteString("<sources>")
+	for _, result := range results {
+		fmt.Fprintf(&sources, "<result file_id=%q file_name=%q>", result.FileID, result.Filename)
+		for _, content := range result.Content {
+			fmt.Fprintf(&sources, "<content>%s</content>", content.Text)
+		}
+		sources.WriteString("</result>")
+	}
+	sources.WriteString("</sources>")
+	return sources.String()
+}
+```
+
+```java
+import com.openai.models.vectorstores.VectorStoreSearchResponse;
+import java.util.List;
+
+static String formatResults(List<VectorStoreSearchResponse> results) {
+  var formatted = new StringBuilder("<sources>");
+  for (var result : results) {
+    formatted
+        .append("<result file_id='")
+        .append(result.fileId())
+        .append("' file_name='")
+        .append(result.filename())
+        .append("'>");
+    for (var part : result.content()) {
+      formatted.append("<content>").append(part.text()).append("</content>");
+    }
+    formatted.append("</result>");
+  }
+  return formatted.append("</sources>").toString();
+}
+```
+
+```csharp
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+
+namespace OpenAI.Docs.Examples.RetrievalExamples.ResultFormatting;
+
+internal static class SampleResultFormattingFunction
+{
+    // Application-owned data: formatting does not require a vector-search client.
+    internal sealed record SearchContent(string Text);
+
+    internal sealed record SearchResult(
+        string FileId,
+        string Filename,
+        IReadOnlyList<SearchContent> Content
+    );
+
+    internal static string FormatResults(IEnumerable<SearchResult> results)
+    {
+        XElement sources = new("sources");
+        foreach (SearchResult result in results)
+        {
+            XElement element = new(
+                "result",
+                new XAttribute("file_id", result.FileId),
+                new XAttribute("file_name", result.Filename)
+            );
+            foreach (SearchContent part in result.Content)
+            {
+                element.Add(new XElement("content", part.Text));
+            }
+            sources.Add(element);
+        }
+        StringBuilder output = new();
+        // Entitize whitespace that XML parsers would otherwise normalize.
+        using XmlWriter writer = XmlWriter.Create(
+            output,
+            new XmlWriterSettings
+            {
+                OmitXmlDeclaration = true,
+                Indent = false,
+                NewLineHandling = NewLineHandling.Entitize,
+                CheckCharacters = true,
+            }
+        );
+        writer.WriteStartElement("sources");
+        foreach (XElement result in sources.Elements())
+        {
+            result.WriteTo(writer);
+        }
+        writer.WriteFullEndElement();
+        writer.Flush();
+        return output.ToString();
+    }
+
+}
+```
+
+```ruby
+def format_results(results)
+  sources = results.map do |result|
+    content = result.content.map { |part| "<content>#{part.text}</content>" }.join
+    "<result file_id=\"#{result.file_id}\" file_name=\"#{result.filename}\">#{content}</result>"
+  end
+
+  "<sources>#{sources.join}</sources>"
+end
+```
+
+
 Synthesize a response based on results
 
 ```typescript
@@ -2369,155 +2518,4 @@ puts(completion.choices.fetch(0).message.content)
 
 ```json
 "Our return policy allows returns within 30 days of purchase."
-```
-
-This uses a sample `format_results` function, which could be implemented like
-so:
-
-Sample result formatting function
-
-```typescript
-function formatResults(results: {
-  data: import("openai/resources/vector-stores").VectorStoreSearchResponse[];
-}) {
-  let formattedResults = "";
-  for (const result of results.data) {
-    let formattedResult = `<result file_id='${result.file_id}' file_name='${result.filename}'>`;
-    for (const part of result.content) {
-      formattedResult += `<content>${part.text}</content>`;
-    }
-    formattedResults += formattedResult + "</result>";
-  }
-  return `<sources>${formattedResults}</sources>`;
-}
-```
-
-```python
-def format_results(results):
-    formatted_results = ""
-    for result in results.data:
-        formatted_result = (
-            f"<result file_id='{result.file_id}' file_name='{result.filename}'>"
-        )
-        for part in result.content:
-            formatted_result += f"<content>{part.text}</content>"
-        formatted_results += formatted_result + "</result>"
-    return f"<sources>{formatted_results}</sources>"
-```
-
-```go
-package main
-
-import (
-	"fmt"
-	"strings"
-
-	"github.com/openai/openai-go/v3"
-)
-
-func formatResults(results []openai.VectorStoreSearchResponse) string {
-	var sources strings.Builder
-	sources.WriteString("<sources>")
-	for _, result := range results {
-		fmt.Fprintf(&sources, "<result file_id=%q file_name=%q>", result.FileID, result.Filename)
-		for _, content := range result.Content {
-			fmt.Fprintf(&sources, "<content>%s</content>", content.Text)
-		}
-		sources.WriteString("</result>")
-	}
-	sources.WriteString("</sources>")
-	return sources.String()
-}
-```
-
-```java
-import com.openai.models.vectorstores.VectorStoreSearchResponse;
-import java.util.List;
-
-static String formatResults(List<VectorStoreSearchResponse> results) {
-  var formatted = new StringBuilder("<sources>");
-  for (var result : results) {
-    formatted
-        .append("<result file_id='")
-        .append(result.fileId())
-        .append("' file_name='")
-        .append(result.filename())
-        .append("'>");
-    for (var part : result.content()) {
-      formatted.append("<content>").append(part.text()).append("</content>");
-    }
-    formatted.append("</result>");
-  }
-  return formatted.append("</sources>").toString();
-}
-```
-
-```csharp
-using System.Text;
-using System.Xml;
-using System.Xml.Linq;
-
-namespace OpenAI.Docs.Examples.RetrievalExamples.ResultFormatting;
-
-internal static class SampleResultFormattingFunction
-{
-    // Application-owned data: formatting does not require a vector-search client.
-    internal sealed record SearchContent(string Text);
-
-    internal sealed record SearchResult(
-        string FileId,
-        string Filename,
-        IReadOnlyList<SearchContent> Content
-    );
-
-    internal static string FormatResults(IEnumerable<SearchResult> results)
-    {
-        XElement sources = new("sources");
-        foreach (SearchResult result in results)
-        {
-            XElement element = new(
-                "result",
-                new XAttribute("file_id", result.FileId),
-                new XAttribute("file_name", result.Filename)
-            );
-            foreach (SearchContent part in result.Content)
-            {
-                element.Add(new XElement("content", part.Text));
-            }
-            sources.Add(element);
-        }
-        StringBuilder output = new();
-        // Entitize whitespace that XML parsers would otherwise normalize.
-        using XmlWriter writer = XmlWriter.Create(
-            output,
-            new XmlWriterSettings
-            {
-                OmitXmlDeclaration = true,
-                Indent = false,
-                NewLineHandling = NewLineHandling.Entitize,
-                CheckCharacters = true,
-            }
-        );
-        writer.WriteStartElement("sources");
-        foreach (XElement result in sources.Elements())
-        {
-            result.WriteTo(writer);
-        }
-        writer.WriteFullEndElement();
-        writer.Flush();
-        return output.ToString();
-    }
-
-}
-```
-
-```ruby
-def format_results(results)
-  sources = results.map do |result|
-    content = result.content.map { |part| "<content>#{part.text}</content>" }.join
-    "<result file_id=\"#{result.file_id}\" file_name=\"#{result.filename}\">#{content}</result>"
-  end
-
-  "<sources>#{sources.join}</sources>"
-end
 ```

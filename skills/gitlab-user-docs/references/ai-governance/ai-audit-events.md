@@ -151,6 +151,7 @@ no longer on the first page does not open.
 
 -  section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266063) in GitLab 19.6.
 - Pipelines in the  section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281698) in GitLab 19.8.
+- Restarted-from session in the  section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281699) in GitLab 19.8.
 
 To inspect the events within a session:
 
@@ -162,17 +163,19 @@ To inspect the events within a session:
 
 For GitLab Duo Agent Platform sessions, the panel also shows a
  section.
-It lists the merge requests, work items, comments, and pipelines that the session is linked to, in two groups:
+It lists the merge requests, work items, comments, pipelines, and sessions that the session is linked to, in two groups:
 
 - : The items that started the session or triggered it.
+  This includes the earlier session that a restarted session was restarted from.
 - : The items that the session created.
 
-Comments appear as `Comment by <author>`, and pipelines as `Pipeline #<ID>`.
+Comments appear as `Comment by <author>`, pipelines as `Pipeline #<ID>`,
+and the earlier session by its flow type followed by `#<ID>`.
 The section hides items you don't have permission to view.
 Sessions from external agents connected with the GitLab CLI and from the GitLab MCP server have no linked items.
 For these sessions, and for sessions with no links, the panel doesn't show the section.
 
-The section shows up to 20 merge requests, 20 work items, 20 comments, and 20 pipelines.
+The section shows up to 20 merge requests, 20 work items, 20 comments, 20 pipelines, and 20 sessions.
 When a session has more links, the section shows
 
 When the session has a details page, the message also links to it.

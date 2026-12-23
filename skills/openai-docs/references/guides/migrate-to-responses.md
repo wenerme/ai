@@ -29,20 +29,20 @@ The Responses API contains several benefits over Chat Completions:
 
 
 
-| Capabilities        | Chat Completions API  | Responses API         |
-| ------------------- | --------------------- | --------------------- |
-| Text generation     | | |
-| Audio               | Input and output      | Input only            |
-| Vision              | | |
-| Structured Outputs  | | |
-| Function calling    | | |
-| Web search          | | |
-| File search         | | |
-| Computer use        | | |
-| Code interpreter    | | |
-| MCP                 | | |
-| Image generation    | | |
-| Reasoning summaries | | |
+| Capabilities        | Chat Completions API                                                                    | Responses API                                                            |
+| ------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Text generation     | Yes                | Yes |
+| Audio               | Input and output                                                                        | Input only                                                               |
+| Vision              | Yes                | Yes |
+| Structured Outputs  | Yes                | Yes |
+| Function calling    | Yes                | Yes |
+| Web search          | Search models only | Yes |
+| File search         | No                           | Yes |
+| Computer use        | No                           | Yes |
+| Code interpreter    | No                           | Yes |
+| MCP                 | No                           | Yes |
+| Image generation    | No                           | Yes |
+| Reasoning summaries | No                           | Yes |
 
 
 

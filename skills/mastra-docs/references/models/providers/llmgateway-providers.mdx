@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 567 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 572 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -2306,6 +2306,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 943718,
     "inputCost": 0.1,
     "outputCost": 0.7
+  },
+  {
+    "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-1214-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 0.25,
+    "outputCost": 0.65
   },
   {
     "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-latest",
@@ -4984,6 +4996,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": null
   },
   {
+    "model": "llmgateway-providers/perplexity/glm-5.3-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": false,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.15,
+    "outputCost": 0.5
+  },
+  {
     "model": "llmgateway-providers/perplexity/sonar",
     "imageInput": false,
     "audioInput": false,
@@ -5186,6 +5210,54 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 2,
     "outputCost": 12
+  },
+  {
+    "model": "llmgateway-providers/quiver/arrow-2",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 65536,
+    "inputCost": 4,
+    "outputCost": 20
+  },
+  {
+    "model": "llmgateway-providers/quiver/arrow-2-telos",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1050000,
+    "maxOutput": 65536,
+    "inputCost": 6,
+    "outputCost": 30
+  },
+  {
+    "model": "llmgateway-providers/quiver/arrow-2.5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 65536,
+    "inputCost": 4,
+    "outputCost": 20
+  },
+  {
+    "model": "llmgateway-providers/quiver/arrow-2.5-telos",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 125000,
+    "inputCost": 6,
+    "outputCost": 30
   },
   {
     "model": "llmgateway-providers/reka-ai/deepseek-v4.1-flash",
@@ -5402,18 +5474,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
-  },
-  {
-    "model": "llmgateway-providers/runware/gemma-4-31b-it",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 32768,
-    "inputCost": 0.102,
-    "outputCost": 0.297
   },
   {
     "model": "llmgateway-providers/runware/glm-5.2",

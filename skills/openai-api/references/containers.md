@@ -16,7 +16,7 @@ Content type: `application/json`
 
 - `expires_after: optional object { anchor, minutes }`
 
-  Container expiration time in seconds relative to the 'anchor' time.
+  The container expires after the specified number of minutes of inactivity.
 
   - `anchor: "last_active_at"`
 

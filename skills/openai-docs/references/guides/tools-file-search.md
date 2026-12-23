@@ -1076,11 +1076,17 @@ _For `text/` MIME types, the encoding must be one of `utf-8`, `utf-16`, or `asci
 
 
     [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
+    
+Supported
+
 
 
 
 
     [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+    
+Not supported
+
 
 
 

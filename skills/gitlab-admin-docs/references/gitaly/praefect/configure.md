@@ -964,8 +964,8 @@ tool to use to verify.
 If the `dig` command is not installed, install the package for your
 operating system:
 
-- On Red Hat Enterprise Linux, AlmaLinux, Oracle Linux, or Amazon Linux 2023,
-  install `bind-utils`.
+- On Red Hat Enterprise Linux, AlmaLinux, Oracle Linux, Amazon Linux 2023,
+  SUSE Linux Enterprise Server, or openSUSE Leap, install `bind-utils`.
 - On Debian or Ubuntu, install `bind9-dnsutils`.
 
 ```console

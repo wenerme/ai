@@ -632,6 +632,14 @@ Whether a model boundary allows a model.
 | `ALLOWED` | No rule of the boundary blocks the model. |
 | `BLOCKED` | Rule of the boundary blocks the model. |
 
+## `AiModelSelectionErrorCode`
+
+Machine-readable codes for errors returned when updating the selected model.
+
+| Value | Description |
+| ----- | ----------- |
+| `MODEL_REQUIRES_CREDITS` | Selected model requires purchased GitLab Credits. |
+
 ## `AiModelSelectionFeatures`
 
 AI features that can be configured through the Model Selection feature settings.
@@ -4337,7 +4345,7 @@ Member role permission.
 | `ADMIN_WEB_HOOK` | Manage webhooks. |
 | `APPLY_SECURITY_SCAN_PROFILES` | Apply security scan profiles. |
 | `ARCHIVE_PROJECT` | Allows archiving of projects. |
-| `ARCHIVE_SUBGROUP` | Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving unlinks projects from their fork networks and closes their open cross-fork merge requests, and unarchiving does not restore either. |
+| `ARCHIVE_SUBGROUP` | Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving closes the open cross-fork merge requests of its projects and, unless the keep_fork_relationship_on_archive feature flag is enabled, unlinks the projects from their fork networks. Unarchiving does not restore either. |
 | `CREATE_SECURITY_SCAN_PROFILES` | Create security scan profiles. |
 | `DELETE_SECURITY_SCAN_PROFILES` | Delete security scan profiles. |
 | `DESTROY_PACKAGE` | Delete packages and package files in the package registry. |
@@ -4397,7 +4405,7 @@ Member role standard permission.
 | `ADMIN_WEB_HOOK` | Manage webhooks. |
 | `APPLY_SECURITY_SCAN_PROFILES` | Apply security scan profiles. |
 | `ARCHIVE_PROJECT` | Allows archiving of projects. |
-| `ARCHIVE_SUBGROUP` | Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving unlinks projects from their fork networks and closes their open cross-fork merge requests, and unarchiving does not restore either. |
+| `ARCHIVE_SUBGROUP` | Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving closes the open cross-fork merge requests of its projects and, unless the keep_fork_relationship_on_archive feature flag is enabled, unlinks the projects from their fork networks. Unarchiving does not restore either. |
 | `CREATE_SECURITY_SCAN_PROFILES` | Create security scan profiles. |
 | `DELETE_SECURITY_SCAN_PROFILES` | Delete security scan profiles. |
 | `DESTROY_PACKAGE` | Delete packages and package files in the package registry. |

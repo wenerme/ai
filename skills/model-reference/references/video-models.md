@@ -25,14 +25,16 @@ Official sources: <https://ai.google.dev/gemini-api/docs/veo>, <https://ai.googl
 
 ### Seedance (Direct APIs)
 
-Checked 2026-12-19. The two regional API references list Seedance 2.6 as publicly available for online trials and API calls after activation. Use the model ID, regional endpoint, and credentials for the selected channel.
+Checked 2026-12-23. The two regional API references now document both Seedance 2.6 and Seedance 2.6 Flash for API use after model activation. Verify account eligibility, then use the model ID, endpoint, and credentials for that region.
 
-| Direct channel | Seedance 2.6 model ID | Official references |
-| --- | --- | --- |
-| Volcengine Ark, Beijing (`cn-beijing`) | `doubao-seedance-2-6-261215` | [API and activation](https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api) · [capabilities](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-and-2-6) · [pricing](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing) |
-| BytePlus ModelArk, Singapore (`ap-southeast-1`) | `dreamina-seedance-2-6-261215` | [API and activation](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) · [capabilities](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) · [pricing](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing) |
+| Direct channel | Seedance 2.6 model ID | Seedance 2.6 Flash model ID | Official references |
+| --- | --- | --- | --- |
+| Volcengine Ark, Beijing (`cn-beijing`) | `doubao-seedance-2-6-261215` | `doubao-seedance-2-6-flash-261215` | [API and activation](https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api) · [capabilities](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-and-2-6) · [pricing](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing) |
+| BytePlus ModelArk, Singapore (`ap-southeast-1`) | `dreamina-seedance-2-6-261215` | `dreamina-seedance-2-6-flash-261215` | [API and activation](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) · [capabilities](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) · [pricing](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing) |
 
-The standard 2.6 model supports 4–30 seconds of output at 720p, 1080p, or 4K, subject to task-specific input, editing, and resolution constraints. Seedance 2.6 Flash still says “coming soon” for trials and API access in both references. A model card or price example is not evidence that a route is ready. BytePlus still lists `dreamina-seedance-2-5-260628` and `dreamina-seedance-2-5-flash-261115` as available; use their own reference and resolution limits when keeping them as fallbacks.
+The standard 2.6 model supports 4–30 seconds of output at 720p, 1080p, or 4K, subject to task-specific input, editing, and resolution constraints. Flash supports 480p, 720p, and 1080p, not 4K. Check task-specific limits before using Flash as a fallback. BytePlus still lists `dreamina-seedance-2-5-260628` and `dreamina-seedance-2-5-flash-261115` as available; use their own reference and resolution limits when keeping them as fallbacks.
+
+Both channels list a 20% discount on Flash token rates across supported resolutions from December 22, 2026 at 21:00 (UTC+8) through the end of January 14, 2027 for individuals and January 31, 2027 for businesses. Use the regional price table for actual billing; advertised per-second examples are estimates.
 
 ### Alibaba Cloud Model Studio (Bailian)
 

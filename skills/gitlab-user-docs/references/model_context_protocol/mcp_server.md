@@ -152,6 +152,8 @@ The prefix is truncated to the first 32 characters if it exceeds this limit.
 
 ### Select tool groups (toolsets)
 
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/633056) in GitLab 19.8 to ignore an unrecognized toolset name when the header also includes a recognized toolset or `all`.
+
 To limit the tools returned by the GitLab MCP server to specific groups, configure the
 `X-Gitlab-Enabled-Mcp-Server-Toolsets` HTTP header with a comma-separated list of toolset names.
 For the full list of tools, see the [tools reference](mcp_server_tools.md).
@@ -234,7 +236,11 @@ default toolsets or `meta` tools.
 Toolset names in the `X-Gitlab-Enabled-Mcp-Server-Toolsets` header are matched without regard to
 case, so `ci`, `CI`, and `Ci` are all accepted.
 
-An unrecognized toolset name in the header returns a `400` error.
+GitLab ignores an unrecognized name when the header also includes a recognized toolset or `all`.
+GitLab records the unrecognized names in the `mcp.log` file.
+A header that contains only unrecognized names returns a `400` error that lists the valid toolsets.
+GitLab records those names in `mcp.log` as well.
+`tools/call` ignores this header.
 
 If you also set `X-Gitlab-Enabled-Mcp-Server-Tools`, the server returns the union of both lists,
 not the intersection. Setting both headers never returns fewer tools than either header alone.

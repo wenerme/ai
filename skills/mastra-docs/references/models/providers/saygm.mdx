@@ -5,7 +5,7 @@ description: "Browse SayGM model IDs, capabilities, context windows, and pricing
 
 # [SayGM logo]SayGM
 
-Access 69 SayGM models through Mastra's model router. Authentication is handled automatically using the `SAYGM_API_KEY` environment variable.
+Access 73 SayGM models through Mastra's model router. Authentication is handled automatically using the `SAYGM_API_KEY` environment variable.
 
 Learn more in the [SayGM documentation](https://saygm.com).
 
@@ -204,8 +204,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 384000,
-    "inputCost": 0.358028,
-    "outputCost": 1.074084
+    "inputCost": 0.40788,
+    "outputCost": 1.22364
   },
   {
     "model": "saygm/deepseek-v4-flash-0731-tee",
@@ -265,6 +265,18 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 1048576,
     "maxOutput": 393216,
     "inputCost": 0.35,
+    "outputCost": 1.4
+  },
+  {
+    "model": "saygm/deepseek-v4.1-flash-1214-uncensored-tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.55,
     "outputCost": 1.4
   },
   {
@@ -460,6 +472,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.117
   },
   {
+    "model": "saygm/gemma-4-31b-heretic-tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 65536,
+    "inputCost": 0.4,
+    "outputCost": 1.2
+  },
+  {
     "model": "saygm/gemma-4-31b-turbo-tee",
     "imageInput": true,
     "audioInput": false,
@@ -492,8 +516,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 131072,
-    "inputCost": 1.26896,
-    "outputCost": 3.98816
+    "inputCost": 1.13918,
+    "outputCost": 3.58028
   },
   {
     "model": "saygm/glm-5.2-tee",
@@ -544,6 +568,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.48925
   },
   {
+    "model": "saygm/glm-5.3-flash-uncensored-tee",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.165,
+    "outputCost": 0.55
+  },
+  {
     "model": "saygm/gpt-5.4",
     "imageInput": true,
     "audioInput": false,
@@ -552,8 +588,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 2.266,
-    "outputCost": 13.596
+    "inputCost": 2.06,
+    "outputCost": 12.36
   },
   {
     "model": "saygm/gpt-5.4-mini",
@@ -564,8 +600,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 400000,
     "maxOutput": 128000,
-    "inputCost": 0.6798,
-    "outputCost": 4.0788
+    "inputCost": 0.618,
+    "outputCost": 3.708
   },
   {
     "model": "saygm/gpt-5.4-nano",
@@ -576,8 +612,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 400000,
     "maxOutput": 128000,
-    "inputCost": 0.18128,
-    "outputCost": 1.133
+    "inputCost": 0.1648,
+    "outputCost": 1.03
   },
   {
     "model": "saygm/gpt-5.5",
@@ -588,8 +624,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 4.532,
-    "outputCost": 27.192
+    "inputCost": 4.12,
+    "outputCost": 24.72
   },
   {
     "model": "saygm/gpt-5.5-pro",
@@ -600,8 +636,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 27.192,
-    "outputCost": 163.152
+    "inputCost": 25.956,
+    "outputCost": 155.736
   },
   {
     "model": "saygm/gpt-5.6-luna",
@@ -612,8 +648,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 0.18128,
-    "outputCost": 1.08768
+    "inputCost": 0.1648,
+    "outputCost": 0.9888
   },
   {
     "model": "saygm/gpt-5.6-sol",
@@ -624,8 +660,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 4.532,
-    "outputCost": 27.192
+    "inputCost": 4.326,
+    "outputCost": 25.956
   },
   {
     "model": "saygm/gpt-5.6-terra",
@@ -636,8 +672,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 1.8128,
-    "outputCost": 10.8768
+    "inputCost": 1.7304,
+    "outputCost": 10.3824
   },
   {
     "model": "saygm/gpt-6-astra",
@@ -648,8 +684,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 9.064,
-    "outputCost": 45.32
+    "inputCost": 8.652,
+    "outputCost": 43.26
   },
   {
     "model": "saygm/gpt-6-luna",
@@ -660,8 +696,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 0.09064,
-    "outputCost": 0.4532
+    "inputCost": 0.08652,
+    "outputCost": 0.4326
   },
   {
     "model": "saygm/gpt-6-sol",
@@ -672,8 +708,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 1.8128,
-    "outputCost": 9.064
+    "inputCost": 1.7304,
+    "outputCost": 8.652
   },
   {
     "model": "saygm/gpt-6.1-sol",
@@ -684,8 +720,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 1.8128,
-    "outputCost": 9.064
+    "inputCost": 1.7304,
+    "outputCost": 8.652
   },
   {
     "model": "saygm/gpt-6.1-terra",
@@ -696,8 +732,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 0.9064,
-    "outputCost": 4.532
+    "inputCost": 0.824,
+    "outputCost": 4.12
   },
   {
     "model": "saygm/gpt-6.2-astra",
@@ -708,8 +744,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 7.2512,
-    "outputCost": 36.256
+    "inputCost": 6.592,
+    "outputCost": 32.96
   },
   {
     "model": "saygm/gpt-6.2-sol",
@@ -720,8 +756,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 1.8128,
-    "outputCost": 9.064
+    "inputCost": 1.648,
+    "outputCost": 8.24
   },
   {
     "model": "saygm/gpt-6.3-astra",
@@ -732,8 +768,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 7.2512,
-    "outputCost": 36.256
+    "inputCost": 6.592,
+    "outputCost": 32.96
   },
   {
     "model": "saygm/gpt-oss-20b",
@@ -866,6 +902,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 0.19469472,
     "outputCost": 1.4602104
+  },
+  {
+    "model": "saygm/qwen3.8-27b-uncensored-tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 65536,
+    "inputCost": 0.5,
+    "outputCost": 3
   }
 ]}
 />
@@ -906,7 +954,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "saygm/qwen3.8-27b-tee"
+      ? "saygm/qwen3.8-27b-uncensored-tee"
       : "saygm/claude-fable-5";
   }
 });

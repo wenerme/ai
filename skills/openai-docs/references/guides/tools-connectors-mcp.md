@@ -1957,11 +1957,17 @@ In other words, if you're an organization with Data Residency in Europe, OpenAI 
 
 
     [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create)
+    
+Supported
+
 
 
 
 
     [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+    
+Not supported
+
 
 
 

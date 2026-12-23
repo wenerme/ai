@@ -74,6 +74,10 @@ Considerations
 
 You can create API tokens via the API and use them to generate corresponding Access Key ID and Secret Access Key values. To get started, refer to [Create API tokens via the API](https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/). Below are the specifics for R2.
 
+The S3 Secret Access Key is a SHA-256 hash of the token value
+
+When you use an API-created token as S3 credentials, the **Secret Access Key is the SHA-256 hex digest of the API token `value`** — not the raw `value` itself. If you use the raw value, the Access Key ID is recognized, but the signature check fails with `The request signature we calculated does not match the signature you provided`. The error looks like a permissions problem, so it is easy to look for the cause in the wrong place. Refer to [Get S3 API credentials from an API token](#get-s3-api-credentials-from-an-api-token) for the exact derivation.
+
 ### Access Policy
 
 An Access Policy specifies what resources the token can access and the permissions it has.
@@ -145,8 +149,12 @@ Permission group | | | | | Resource | | | | | Description | | | |
 
 You can get the Access Key ID and Secret Access Key values from the response of the [Create Token](https://developers.cloudflare.com/api/resources/user/subresources/tokens/methods/create/) API:
 
-- Access Key ID: The `id` of the API token.
-- Secret Access Key: The SHA-256 hash of the API token `value`.
+- **Access Key ID**: The `id` of the API token.
+- **Secret Access Key**: The **SHA-256 hash of the API token `value`**. Using the raw `value` as the Secret Access Key results in `The request signature we calculated does not match the signature you provided` on every S3 request.
+
+The same derivation applies when you roll a token: `PUT /user/tokens/{token_id}/value` for a [user token](https://developers.cloudflare.com/api/resources/user/subresources/tokens/subresources/value/methods/update/), or `PUT /accounts/{account_id}/tokens/{token_id}/value` for an [account token](https://developers.cloudflare.com/api/resources/accounts/subresources/tokens/subresources/value/methods/update/). The response's `result` is the new token value, and the new Secret Access Key is its SHA-256 hash. The Access Key ID (the token `id`) does not change.
+
+Rolling a token immediately invalidates the previous Secret Access Key. Every S3 client still signing with the old secret fails with `SignatureDoesNotMatch` until you update it, and [temporary credentials](#temporary-credentials) derived from the old secret also stop working. To rotate credentials without downtime, create a second token, move your clients to it, then revoke the original token.
 
 Refer to [Authenticate against R2 API using auth tokens](https://developers.cloudflare.com/r2/examples/authenticate-r2-auth-tokens/) for a tutorial with JavaScript, Python, and Go examples.
 
@@ -163,5 +171,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/tokens/#page","headline":"Authentication","description":"Generate and manage R2 API tokens for use with S3-compatible SDKs and APIs.","url":"https://developers.cloudflare.com/r2/api/tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/tokens/og.png?v=f9b82e479240edce","dateModified":"2026-10-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/tokens/#page","headline":"Authentication","description":"Generate and manage R2 API tokens for use with S3-compatible SDKs and APIs.","url":"https://developers.cloudflare.com/r2/api/tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/tokens/og.png?v=f9b82e479240edce","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

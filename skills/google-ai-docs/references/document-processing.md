@@ -1804,7 +1804,7 @@ fields are optional.
 | --- | --- |
 | `start_page` | First page to include (1-indexed, inclusive). Defaults to 1 when you set `end_page`. Values of 0 or less return an invalid argument error; values past the end of the file return an empty slice. |
 | `end_page` | Last page to include (1-indexed, inclusive). Defaults to the last page when you set `start_page`, and clamps to the end of the file if higher. Must be at least `start_page`. |
-| `content_layers` | List of layers to extract: `page_image` for rendered page images, `page_text` for extracted text, or both. Defaults to `["page_image"]` when `processing` is set (and by default on newly released models even when `processing` is omitted). Pass `["page_image", "page_text"]` to include both layers; passing `["page_text"]` alone omits rendered page images. |
+| `content_layers` | List of layers to extract: `page_image` for rendered page images, `page_text` for extracted text, or both. Defaults to `["page_image"]` when `processing` is set, and on [Gemini Helium](/docs/models/gemini-helium) even when `processing` is omitted. Pass `["page_image", "page_text"]` to include both layers; passing `["page_text"]` alone omits rendered page images. See [Tokens and billing](/docs/document-processing#tokens-and-billing) for default PDF behavior and billing by model. |
 | `resolution` | Set on the outer document block to `low` (~280 tokens/page), `medium` (default, ~560 tokens/page), or `high` (~1,120 tokens/page). |
 
 > **Note:**
@@ -2429,12 +2429,18 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   1,120 at `high`. See [Media resolution](/docs/media-resolution) for details.
 * Gemini 2.5 models: Flat 258 tokens per page.
 * PDF embedded text and usage reporting: When you omit `processing` options,
-  other Gemini 4, Gemini 3, and Gemini 2.5 models extract embedded PDF text
-  alongside rendered page images at no extra token charge. [Gemini Helium](/docs/models/gemini-helium) sends
-  rendered page images (`page_image`) only by default—Gemini still reads text
-  visually from those 288 DPI rendered page images. To include extracted PDF
-  text alongside rendered page images, set `content_layers` to
-  `["page_image", "page_text"]` as shown in
+  only Gemini 3 and Gemini 2.5 models extract embedded PDF text alongside
+  rendered page images at no extra token charge. Earlier Gemini 4 models
+  ([Gemini Carbon](/docs/models/gemini-4-carbon),
+  [Gemini Neon](/docs/models/gemini-4-neon), and
+  [Gemini Hydrogen](/docs/models/gemini-4-hydrogen)) send and bill both rendered
+  page images and extracted embedded PDF text by default. On Carbon, Neon, and
+  Hydrogen, explicitly set `content_layers` to `["page_image"]` to send and bill
+  rendered page images only, or use [Gemini Helium](/docs/models/gemini-helium).
+  Gemini Helium already sends rendered page images (`page_image`) only by
+  default—Gemini still reads text visually from those 288 DPI rendered page
+  images. To include extracted PDF text alongside rendered page images, set
+  `content_layers` to `["page_image", "page_text"]` as shown in
   [Slice pages and select content layers](/docs/document-processing#page-options)
   (passing `["page_text"]` alone omits rendered page images). Explicitly
   requesting `page_text` bills the extracted text tokens. Page image tokens

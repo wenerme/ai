@@ -20,7 +20,7 @@ You can connect your coding agent to Gemini documentation, rules, and CLI tools 
 | **[Gemini Docs MCP Server](/docs/coding-agents#mcp-setup)** | Live search (`gemini_search_docs`) and full page reads (`gemini_get_doc`) across all documentation. | Supported in Claude Code, Cursor, OpenAI Codex, and VS Code. |
 | **[Gemini API Plugin](/docs/coding-agents#gemini-api-plugin)** | Bundled package with official Gemini skills and the Docs MCP server. | Antigravity. |
 | **[Machine-Readable Docs](/docs/coding-agents#machine-readable-docs)** | Clean Markdown pages, `llms.txt` indexes, and content negotiation headers. | All documentation pages on `aistudio.google.com/docs`. |
-| **[Gemini API CLI](/docs/cli)** | Stateless CLI (`gemini-api`) to generate media, analyze files, and run managed agents from the shell without writing SDK code. | Install on macOS, Linux, or Windows, and pair with the `gemini-api-cli` skill (`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`). |
+| **[Gemini API CLI](/docs/cli)** | Stateless CLI (`gemini-api`) to generate media, analyze files, and run managed agents from the shell without writing SDK code. | Install on macOS, Linux, or Windows, and pair with the `gemini-api-cli` skill (`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`, or `gemini-api install-skill` offline). |
 
 ## Install Gemini agent skills {#available-skills}
 
@@ -66,13 +66,16 @@ npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global
 
 Skill for running the stateless [Gemini API CLI](/docs/cli) (`gemini-api`) from local coding agents with shell access, shell scripts, and CI pipelines without adding SDK code to your project. This skill covers:
 
-- Generating text, images, speech (TTS), music, and video to files on disk
-- Analyzing PDFs, images, audio, video, and YouTube URLs, and writing formatted transcripts
+- Generating text, images, speech (TTS), music, and video to files on disk, and managing custom voices
+- Analyzing PDFs, images, audio, video, and YouTube URLs, running structured decisions (`decide`), and writing formatted transcripts
 - Launching and polling background [Gemini managed agents](/docs/agents) such as Deep Research
 - Offline flag and JSON Schema lookup (`--usage`, `--schema`, `--dry-run`) and multi-step workflow chaining
 
 ```bash
 npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global
+
+# Or install the bundled copy offline (no Node or npx required)
+gemini-api install-skill --agent antigravity --global
 ```
 
 #### `gemini-live-api-dev` {#gemini-live-api-dev}

@@ -38,6 +38,22 @@ Returns a list of projects.
 
     - `"organization.project"`
 
+  - `access_programs: optional object { cyber }`
+
+    The project's saved access settings. For the default project and projects where the organization manages Daybreak access, `cyber` is read-only and returns `organization_managed`.
+
+    - `cyber: "standard" or "daybreak_blue" or "daybreak_red" or "organization_managed"`
+
+      Saved project Cyber access, or organization_managed when the organization manages access.
+
+      - `"standard"`
+
+      - `"daybreak_blue"`
+
+      - `"daybreak_red"`
+
+      - `"organization_managed"`
+
   - `archived_at: optional integer or null`
 
     The Unix timestamp (in seconds) of when the project was archived or `null`.
@@ -103,7 +119,7 @@ Returns a list of projects.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects?after=proj_abc&limit=20&include_archived=false \
+curl "https://api.openai.com/v1/organization/projects?after=proj_abc&limit=20&include_archived=false" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```

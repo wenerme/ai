@@ -490,6 +490,23 @@ If AWS detects apparent CSAM in an image input, AWS may move the flagged input
   determine whether it is CSAM. AWS may also file a report with national
   authorities.
 
+### Request access to GPT-6.2 Cyber
+
+You need OpenAI [Daybreak Red](https://docs.aws.amazon.com/bedrock/latest/userguide/openai-daybreak.html#daybreak-red) approval and U.S. government approval for GPT-6.2 Cyber. Ask your AWS account team to enable access for each AWS account you plan to use.
+
+Use `GetFoundationModel` to look up `openai.gpt-6.2-cyber` in the Bedrock
+catalog. Pass the same ID to [`GetFoundationModelAvailability`](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModelAvailability.html) to check availability for your AWS account and Region.
+
+Check the [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html) for supported Regions and data retention requirements. GPT-6.2 Cyber doesn't support zero data retention on Bedrock.
+
+- On `bedrock-mantle`, set `model` to `openai.gpt-6.2-cyber` in `us-east-1`.
+- On `bedrock-runtime`, set `model` to a cross-Region inference profile ID.
+  Use `us.openai.gpt-6.2-cyber` or `global.openai.gpt-6.2-cyber`, depending
+  on your source Region.
+
+To verify inference access, send a short request with the ID you selected
+and your application's IAM role, Region, and endpoint.
+
 ## Authentication and operations
 
 Your AWS administrator controls account, model, and feature access. Use the AWS [API key documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html) for credential creation and lifecycle, and the [IAM documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html) for identities and permissions. The OpenAI SDK examples on this page show how to

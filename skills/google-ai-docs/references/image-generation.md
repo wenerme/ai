@@ -226,6 +226,7 @@ CLI
 
 ```bash
 gemini-api image "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme" \
+  --output-mime-type image/png \
   --out generated_image.png
 ```
 
@@ -494,6 +495,7 @@ CLI
 ```bash
 gemini-api image "Create a picture of my cat eating a nano-banana in a fancy restaurant under the Gemini constellation" \
   -i /path/to/cat_image.png \
+  --output-mime-type image/png \
   --out generated_image.png
 ```
 
@@ -678,7 +680,8 @@ CLI
 
 ```bash
 ID=$(gemini-api image "Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food. Show the \"ingredients\" (sunlight, water, CO2) and the \"finished dish\" (sugar/energy). The style should be like a page from a colorful kids' cookbook, suitable for a 4th grader." \
-  --body '{"tools":[{"type":"google_search"}]}' \
+  --search web \
+  --output-mime-type image/png \
   --out photosynthesis.png \
   --jq '.response_id')
 ```
@@ -3983,6 +3986,7 @@ gemini-api image "An office group photo of these people, they are making funny f
   -i person1.png -i person2.png -i person3.png -i person4.png -i person5.png \
   --aspect-ratio 5:4 \
   --image-size 2K \
+  --output-mime-type image/png \
   --out office.png
 ```
 
@@ -4224,9 +4228,9 @@ curl -s -X POST \
 CLI
 
 ```bash
-# --out saves only the image; pass --raw-response -o json instead to inspect grounding metadata (search_suggestions / url_citation).
+# Add -o json to include citations and text when returned. Pass --raw-response -o json instead of --out to inspect search_suggestions.
 gemini-api image "Visualize the current weather forecast for the next 5 days in San Francisco as a clean, modern weather chart. Add a visual on what I should wear each day" \
-  --body '{"tools":[{"type":"google_search"}]}' \
+  --search web \
   --output-mime-type image/jpeg \
   --aspect-ratio 16:9 \
   --out weather.jpg
@@ -4771,6 +4775,7 @@ CLI
 gemini-api image "Generate a poster image that captures the key themes of this video." \
   -i "https://www.youtube.com/watch?v=UTdfxFyOQTI" \
   --aspect-ratio 16:9 \
+  --output-mime-type image/png \
   --out video_poster.png
 ```
 
@@ -5635,7 +5640,8 @@ CLI
 
 ```bash
 gemini-api image "A futuristic city built inside a giant glass bottle floating in space" \
-  --body '{"generation_config":{"thinking_level":"high"}}' \
+  --thinking-level high \
+  --output-mime-type image/png \
   --out bottle_city.png
 ```
 
@@ -10171,6 +10177,7 @@ CLI
 gemini-api image "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme" \
   --aspect-ratio 16:9 \
   --image-size 2K \
+  --output-mime-type image/png \
   --out generated_image.png
 ```
 

@@ -21,9 +21,10 @@ To create a [confidential merge request](../merge_requests/confidential.md),
 use a personal fork of a public project.
 
 > [!note]
-> If the upstream project is archived, the fork relationship is automatically removed.
-> Merge requests that were closed due to a broken fork relationship are not reopened
-> if the fork relationship is later restored.
+> If the upstream project is archived, open merge requests between the upstream project and its forks are closed.
+> If the `keep_fork_relationship_on_archive` feature flag is enabled, the fork relationship is kept.
+> Otherwise, the fork relationship is automatically removed, and merge requests that were closed due to
+> a broken fork relationship are not reopened if the fork relationship is later restored.
 >
 > For more information, see [archive a project](../working_with_projects.md#archive-a-project).
 
