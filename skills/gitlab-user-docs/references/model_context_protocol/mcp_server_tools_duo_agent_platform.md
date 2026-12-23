@@ -63,12 +63,12 @@ organization on GitLab Self-Managed, rather than by the project.
 Each call returns a single page of results.
 If more pages exist, the response includes `pageInfo.endCursor` that you can pass as `after`.
 
-Items that are configured but disabled are dropped after the page is fetched, so a page can
-hold fewer entries than `first`, or none at all, while `pageInfo.hasNextPage` is still `true`.
-Keep paging until `hasNextPage` is `false` instead of stopping at an empty page.
+Unless `include_triggers` is `true`, GitLab excludes disabled entries before it paginates the results.
+Request pages until `pageInfo.hasNextPage` is `false`.
 
-When `include_triggers` is `true`, disabled entries are kept, because a disabled flow does not
-run when its triggers fire. Each entry then also includes:
+When `include_triggers` is `true`, disabled entries count toward `first`.
+You can use this mode to check whether a flow is disabled when a trigger fails to start it.
+Each entry then also includes:
 
 - `enabled`: whether the entry is enabled in the project.
 - `triggers`: the [triggers](../duo_agent_platform/automations/_index.md) that start the entry, each with:

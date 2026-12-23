@@ -433,6 +433,9 @@ If a service account triggered the pipeline:
 - If GitLab created the service account, a user with the Owner role for the top-level group,
   or the owner of the personal namespace, must complete identity verification.
 
+If a GitLab Duo flow triggered the pipeline, the pipeline can also run when the user
+who triggered the flow has completed identity verification.
+
 ### `A CI/CD pipeline must run and be successful before merge` message
 
 This message is shown if the [](../user/project/merge_requests/auto_merge.md#require-a-successful-pipeline-for-merge)

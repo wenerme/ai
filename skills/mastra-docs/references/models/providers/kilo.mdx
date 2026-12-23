@@ -5,7 +5,7 @@ description: "Browse Kilo Gateway model IDs, capabilities, context windows, and 
 
 # [Kilo Gateway logo]Kilo Gateway
 
-Access 474 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
+Access 473 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
 
 Learn more in the [Kilo Gateway documentation](https://kilo.ai).
 
@@ -1607,9 +1607,9 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": false,
     "contextWindow": 131072,
-    "maxOutput": 131072,
+    "maxOutput": 16384,
     "inputCost": 0.08,
-    "outputCost": 0.45
+    "outputCost": 0.16
   },
   {
     "model": "kilo/google/gemma-3-4b-it",
@@ -1750,8 +1750,8 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 32768,
+    "contextWindow": 256000,
+    "maxOutput": 32000,
     "inputCost": 0.021,
     "outputCost": 0.063
   },
@@ -4223,7 +4223,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": false,
     "contextWindow": 262144,
-    "maxOutput": 32768,
+    "maxOutput": 16384,
     "inputCost": 0.09,
     "outputCost": 1.1
   },
@@ -4307,9 +4307,9 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 131072,
-    "inputCost": 0.065,
-    "outputCost": 0.75
+    "maxOutput": 65536,
+    "inputCost": 0.15,
+    "outputCost": 1
   },
   {
     "model": "kilo/qwen/qwen3.5-397b-a17b",
@@ -4511,7 +4511,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 65536,
+    "maxOutput": 131072,
     "inputCost": 0.04,
     "outputCost": 1.25
   },
@@ -4852,18 +4852,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": null
   },
   {
-    "model": "kilo/scaledown/toolcall-fast:free",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 100000,
-    "maxOutput": 90000,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
     "model": "kilo/scaledown/toolcall:free",
     "imageInput": false,
     "audioInput": false,
@@ -5004,8 +4992,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 65536,
-    "inputCost": 0.417,
-    "outputCost": 1.2505
+    "inputCost": 0.834,
+    "outputCost": 2.501
   },
   {
     "model": "kilo/tencent/hy4-flash",
@@ -5518,8 +5506,8 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 202752,
-    "maxOutput": 65535,
+    "contextWindow": 200000,
+    "maxOutput": 128000,
     "inputCost": 1.4,
     "outputCost": 4.4
   },

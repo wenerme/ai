@@ -5,6 +5,7 @@ url: "https://vercel.com/docs/ai-gateway/pricing"
 docs_index: /llms.txt
 lastUpdated: 2026-12-16
 navTitle: "Pricing"
+type: reference
 related:
   - /docs/ai-gateway/rate-limits
   - /docs/ai-gateway/observability-and-spend/budgets
@@ -33,19 +34,19 @@ Every Vercel team account gets access to both a free tier and a paid tier for AI
 | Bring Your Own Key (BYOK) | Not available | Available |
 | Commitment | None | None, pay as you go via credits |
 
-The free tier includes a subset of models, not the full catalog. To see which models you can use with free credits, [browse the Free Tier models](https://vercel.com/ai-gateway/models?freeTier=true). To use any other model, purchase AI Gateway Credits.
+You can use free credits with [free-tier models](https://vercel.com/ai-gateway/models?freeTier=true). To use any other model, purchase AI Gateway Credits.
 
 Free tier requests are also rate limited per model, with lower limits than the paid tier. If you exceed a limit, AI Gateway returns a `429` error and you can retry after a short wait. Purchasing AI Gateway Credits moves your team to the paid tier, which raises your rate limits. See [Rate Limits](rate-limits.md) for the `429` response shape and retry guidance.
 
-Your free credits start when you make your first AI Gateway request. To run larger workloads, you can purchase AI Gateway Credits at any time with no obligation to renew. Once you purchase credits, your account transitions to the paid tier and the monthly free credit no longer applies.
+Your free credits start when you make your first AI Gateway request. To run larger workloads, you can purchase AI Gateway Credits at any time with no obligation to renew. Once you purchase credits, your team moves to the paid tier and the monthly free credit no longer applies.
 
-## AI Gateway Rates
+## AI Gateway rates
 
-Whether you use a free or paid account, you'll pay the AI Gateway rates listed in the Models section of the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) tab for each request. AI Gateway bases its rates on the provider's list price.
+Whether you use a free or paid account, you pay the AI Gateway rates listed in the Models section of the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) tab for each request. AI Gateway bases its rates on the provider's list price.
 
 The charge for each request depends on the AI provider and model you select, and the number of input and output tokens processed. **You're responsible for any payment processing fees that may apply.**
 
-To cap how much your team, a project, an API key, or a team member can spend, set [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets).
+Set [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) for your team, a project, an API key, or a team member. AI Gateway checks spend before each request, so the request that crosses a limit can still finish.
 
 [Enterprise](https://vercel.com/docs/plans/enterprise) teams can pay for AI Gateway by invoice instead, which has no payment processing fees. [Contact sales](https://vercel.com/contact/sales) to set up invoiced billing.
 
@@ -60,11 +61,11 @@ You can find the most up-to-date pricing for all models in two places:
 - [**AI Gateway Model List**](../../ai-gateway/models.md): Browse all available models with pricing information
 - [**AI Gateway Dashboard**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fmodels\&title=AI+Gateway+Models): View models directly in your Vercel dashboard
 
-When you click on a model, you can see the full pricing breakdown including variations across different providers that offer the same model.
+Select a model to compare rates across providers.
 
 ## Bring Your Own Key (BYOK)
 
-AI Gateway also supports [Bring Your Own Key (BYOK)](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) for any provider listed in our catalog. With BYOK, AI Gateway adds no markup to inference, and you pay the provider directly. Every [add-on surcharge](#add-on-surcharges) you have turned on still applies to BYOK requests and is charged to your AI Gateway Credits. That includes team-wide provider and model restrictions, team-wide region pinning, regional hosting, and ZDR or Audited ZDR. Fallback to Vercel's provider keys is on by default. If you turn on [No Fallback to Vercel Keys](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok#turn-off-fallback-to-vercel-keys), AI Gateway also charges a [BYOK without fallback](#byok-without-fallback) fee.
+AI Gateway also supports [Bring Your Own Key (BYOK)](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) for providers in the [AI Gateway catalog](../../ai-gateway/models.md). With BYOK, AI Gateway adds no markup to inference, and you pay the provider directly. Every [add-on surcharge](#add-on-surcharges) you have turned on still applies to BYOK requests and is charged to your AI Gateway Credits. That includes team-wide provider and model restrictions, [team-wide inference region pinning](https://vercel.com/docs/ai-gateway/security-and-compliance/regional-inference#team-wide-region-pinning), [regional hosting](#regional-hosting), and ZDR or Audited ZDR. Fallback to Vercel's provider keys is on by default. If you turn on [No Fallback to Vercel Keys](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok#turn-off-fallback-to-vercel-keys), AI Gateway also charges a [BYOK without fallback](#byok-without-fallback) fee.
 
 BYOK is available on the paid tier. When a request with your credentials fails, AI Gateway retries it with Vercel's provider keys for reliability, and that fallback usage is charged against your credits balance. With **No Fallback to Vercel Keys** on, failed requests don't fall back to Vercel's provider keys. To use your own provider keys, you'll need purchased AI Gateway Credits and a positive credit balance.
 
@@ -72,11 +73,11 @@ BYOK is available on the paid tier. When a request with your credentials fails, 
 
 API credits claimed through eligible [ChatGPT subscriptions](https://vercel.com/i/chatgpt-api-credits-ai-gateway) or [Claude subscriptions](https://vercel.com/i/claude-api-credits-ai-gateway) stay in the linked provider organization. Use that organization's key with BYOK for eligible provider-billed requests. These grants don't top up your AI Gateway Credits balance or replace the purchased-credit requirement for BYOK.
 
-Exhausting a grant doesn't necessarily stop requests. A provider's purchased balance or automatic recharge can fund further usage, and AI Gateway can charge its own balance after a fallback to Vercel's provider keys. [AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets#budgets-and-credits) exclude BYOK spend. The [BYOK without fallback](#byok-without-fallback) fee always counts. Configure spending controls with your provider as well.
+Exhausting a grant doesn't necessarily stop requests. Your provider can use a purchased balance or automatic recharge to fund further usage, and AI Gateway can charge its own balance after a fallback to Vercel's provider keys. By default, [AI Gateway budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets#budgets-and-credits) exclude usage billed to your provider. You can include that usage in an API key's quota. The [BYOK without fallback](#byok-without-fallback) fee always counts. Configure spending controls with your provider as well.
 
 ## Add-on surcharges
 
-Some AI Gateway restrictions are off by default. When you turn one on in the **Restrictions** card of [AI Gateway **Settings**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fsettings\&title=AI+Gateway+Settings) and save, it incurs additional charges beyond the per-token rates, deducted from your AI Gateway Credits balance. Toggle the restriction off in the **Restrictions** card and click **Save** to stop the charges.
+Some AI Gateway restrictions are off by default. When you turn one on in the **Restrictions** card of [AI Gateway **Settings**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fsettings\&title=AI+Gateway+Settings) and save, it incurs additional charges beyond the per-token rates, deducted from your AI Gateway Credits balance. Toggle the restriction off in the **Restrictions** card and select **Save** to stop the charges.
 
 Per-request surcharges apply to each request AI Gateway bills. That includes a request billed without completing normally, such as a response the provider blocks on safety grounds and still charges for. Requests that AI Gateway doesn't bill aren't charged a surcharge. Surcharges apply to [BYOK](#bring-your-own-key-byok) requests too.
 
@@ -151,7 +152,7 @@ AI Gateway charges the fee as follows:
 - Turning on **No Fallback to Vercel Keys** requires a paid Pro (not during a trial) or Enterprise plan, or [purchased AI Gateway credits](#top-up-your-ai-gateway-credits) on Hobby or Pro-trial plans (free credits don't count). The fee applies at list price; [Enterprise](https://vercel.com/docs/plans/enterprise) teams can [contact sales](https://vercel.com/contact/sales) for custom rates.
 - At list price, 1,000,000 requests that incur the fee cost $200. Your provider bills you directly for tokens.
 
-To stop the charges, toggle off **No Fallback to Vercel Keys** in the **Restrictions** card of [AI Gateway **Settings**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fsettings\&title=AI+Gateway+Settings) and click **Save**, and give private model requests a Vercel-provided fallback.
+To stop the charges, toggle off **No Fallback to Vercel Keys** in the **Restrictions** card of [AI Gateway **Settings**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fsettings\&title=AI+Gateway+Settings) and select **Save**, and give private model requests a Vercel-provided fallback.
 
 ## Trace Drains
 
@@ -164,39 +165,35 @@ To stop the charges, toggle off **No Fallback to Vercel Keys** in the **Restrict
 
 Vercel bills these two meters through Drains usage on your plan, not against your AI Gateway Credits balance. Track them on the [Usage dashboard](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fusage\&title=Usage) under **Drains → AI Gateway Traces**.
 
-Pro plans include no allowance for either meter, so charges begin with the first delivered trace and first byte of trace egress. A higher [sampling rate](https://vercel.com/docs/drains/reference/traces#sampling-rate) increases both. To stop future charges, [pause or delete the trace drain](https://vercel.com/docs/drains/using-drains#managing-your-active-drains).
+Pro plans include no allowance for either meter, so charges begin with the first delivered trace and first byte of trace egress. Increasing the [sampling rate](https://vercel.com/docs/drains/reference/traces#sampling-rate) can increase both charges. To stop future charges, [pause or delete the trace drain](https://vercel.com/docs/drains/using-drains#managing-your-active-drains).
 
 ## View your AI Gateway Credits balance
 
 To view your balance:
 
 1. Go to the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) section in your Vercel dashboard sidebar.
-2. On the upper right corner, you will see your AI Gateway Credits balance displayed.
+2. Check your AI Gateway Credits balance in the upper right corner.
 
 ## Top up your AI Gateway Credits
 
 To add AI Gateway Credits:
 
 1. Go to the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) section in your Vercel dashboard sidebar.
-2. In the upper right corner, click on the button that shows your AI Gateway Credits balance.
-3. In the dialog that appears, you can select the amount of AI Gateway Credits you want to add.
-4. Click on **Continue to Payment**.
-5. Choose your payment method and click on **Confirm and Pay** to complete your purchase.
+2. Select the button that shows your AI Gateway Credits balance in the upper right corner.
+3. Select the amount of AI Gateway Credits to add.
+4. Select **Continue to Payment**.
+5. Choose your payment method and select **Confirm and Pay** to complete your purchase.
 
 ## Configure auto top-up
 
-You can configure auto top-up to automatically add AI Gateway Credits when your balance falls below a threshold.
-
-To enable auto top-up:
+When you enable auto top-up, AI Gateway charges your payment method whenever your balance falls below the threshold you set. Each charge restores your balance to the target amount, subject to your monthly auto top-up limit.
 
 1. Go to the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) section in your Vercel dashboard sidebar.
-2. In the upper right corner, click on the button that shows your AI Gateway Credits balance.
-3. Click the **Change** button next to the **Auto-reload** status (disabled by default).
+2. Select the button that shows your AI Gateway Credits balance in the upper right corner.
+3. Select **Change** next to the **Auto-reload** status (disabled by default).
 4. Turn on auto-reload, then set **When Balance Falls Below** and **Reload to Target Balance**.
 5. Optionally, set **Maximum Monthly Auto Top-up Limit**.
-6. Click **Save** to apply your settings.
-
-When your balance drops below the threshold, AI Gateway automatically charges your payment method and restores your balance to the target balance that you set.
+6. Select **Save** to apply your settings.
 
 The **Maximum Monthly Auto Top-up Limit** sets how much auto top-up can charge your payment method each month. Once auto top-ups reach that amount, they pause until you raise the limit or the next month starts. Manual top-ups don't count toward the limit, and you can still add credits manually after auto top-ups pause. The limit doesn't stop requests, which keep drawing on your remaining AI Gateway Credits. To limit how much your team, a project, an API key, or a team member spends on requests, set a [budget](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets).
 

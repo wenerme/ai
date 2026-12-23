@@ -56,6 +56,7 @@ aliases:
 | Verified committer                     | ⁄                                                   | ?         | ✓         | ✓         | ✓         | ✘            | ✘            |
 | GPG-signed commits                     | ✓                                                   | ✓         | ✓         | ✓         | ✓         | ✓            | ✓            |
 | SSH-signed commits                     | ✓                                                   | ✓         | ✓         | ✓         | ?         | ✘            | ✘            |
+| X.509 (S/MIME)-signed commits          | ✓                                                   | ✓         | ✓         | ✓         | ✓         | ✘            | ✘            |
 | Reject unsigned commits                | ✓                                                   | ✓         | ✓         | ✓         | ✓         | ✓            | ✓            |
 | Import repositories from other hosts   | ✓                                                   | ✓         | ✓         | ✓         | ✓         | ✓            | ✓            |
 | Repository activity page               | ✓                                                   | ✓         | ✓         | ✓         | ✓         | ✓            | ✓            |

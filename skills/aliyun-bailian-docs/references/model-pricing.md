@@ -1653,7 +1653,7 @@
           </td>
 
           <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
 
@@ -9414,7 +9414,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
 
@@ -13511,7 +13511,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
 
@@ -14007,7 +14007,7 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
 
@@ -14819,7 +14819,7 @@
           </td>
 
           <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
       </tbody>
@@ -15512,7 +15512,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-mt-image-2.0</p></td><td style={{ verticalAlign: "top" }}><p>0.004元/张</p></td><td style={{ verticalAlign: "top" }}><p>100张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen-mt-image</p></td><td style={{ verticalAlign: "top" }}><p>0.003元/张</p></td><td style={{ verticalAlign: "top" }}><p>100张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-mt-image-2.0</p></td><td style={{ verticalAlign: "top" }}><p>0.004元/张</p></td><td style={{ verticalAlign: "top" }}><p>100张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen-mt-image</p></td><td style={{ verticalAlign: "top" }}><p>0.003元/张</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
@@ -15525,12 +15525,12 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 > 仅输出计费，计费规则请参见[图像生成](model-pricing.md#26310bc5cf4do)。
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.4%" }} /><col style={{ width: "33.4%" }} /><col style={{ width: "33.2%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>z-image-turbo</p></td><td style={{ verticalAlign: "top" }}><p>关闭提示词改写（<code>prompt\_extend=false</code>）：0.1元/张</p><p>开启提示词改写（<code>prompt\_extend=true</code>）：0.2元/张</p></td><td style={{ verticalAlign: "top" }}><p>100张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.4%" }} /><col style={{ width: "33.4%" }} /><col style={{ width: "33.2%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>z-image-turbo</p></td><td style={{ verticalAlign: "top" }}><p>关闭提示词改写（<code>prompt\_extend=false</code>）：0.1元/张</p><p>开启提示词改写（<code>prompt\_extend=true</code>）：0.2元/张</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
@@ -15618,7 +15618,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wanx-sketch-to-image-lite</p></td><td style={{ verticalAlign: "top" }}><p>0.06元/张</p></td><td style={{ verticalAlign: "top" }}><p>500张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wanx-sketch-to-image-lite</p></td><td style={{ verticalAlign: "top" }}><p>0.06元/张</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -15682,7 +15682,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wanx-style-repaint-v1</p></td><td style={{ verticalAlign: "top" }}><p>0.12元/张</p></td><td style={{ verticalAlign: "top" }}><p>500张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wanx-style-repaint-v1</p></td><td style={{ verticalAlign: "top" }}><p>0.12元/张</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -16200,7 +16200,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 ### 千问ASR <span id="dbf1305ef4a69" />
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
@@ -16255,7 +16255,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
+            <p>无</p>
           </td>
         </tr>
 
@@ -16273,7 +16273,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
+            <p>无</p>
           </td>
         </tr>
       </tbody>
@@ -16366,7 +16366,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 计费规则：按输入音频的秒数计费，输出不计费。
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
@@ -16409,7 +16409,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
+            <p>无</p>
           </td>
         </tr>
       </tbody>
@@ -16511,7 +16511,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
+            <p>无</p>
           </td>
         </tr>
 
@@ -16713,7 +16713,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00008元/秒</p></td><td style={{ verticalAlign: "top" }}><p>36,000秒（10小时）</p><p>每月1日0点自动发放</p><p>有效期1个月</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00008元/秒</p></td><td style={{ verticalAlign: "top" }}><p>36,000秒（10小时）</p><p>每月1日0点自动发放</p><p>有效期1个月</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00008元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00008元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -16723,7 +16723,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "37.72%" }} /><col style={{ width: "24.56%" }} /><col style={{ width: "37.72%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00024元/秒</p></td><td style={{ verticalAlign: "top" }}><p>36,000秒（10小时）</p><p>每月1日0点自动发放</p><p>有效期1个月</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00024元/秒</p></td><td style={{ verticalAlign: "top" }}><p>36,000秒（10小时）</p><p>每月1日0点自动发放</p><p>有效期1个月</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "37.72%" }} /><col style={{ width: "24.56%" }} /><col style={{ width: "37.72%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00024元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00024元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -17027,7 +17027,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
               </td>
 
               <td style={{ verticalAlign: "top" }}>
-                1万字符
+                <p>无</p>
               </td>
             </tr>
           </tbody>
@@ -17096,7 +17096,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 ### Qwen-TTS-Realtime <span id="1b45ef3328q1u" />
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
@@ -17105,7 +17105,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       <Tab title="千问3-TTS-Flash-Realtime">
         计费规则：按输入文本的字符数计费，输出不计费。
 
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash-realtime</p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>不计费</p></td><td style={{ verticalAlign: "top" }}><p>2025年11月13日0点后开通阿里云百炼：1万字符</p></td></tr></tbody></table>
+        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash-realtime</p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>不计费</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
       </Tab>
     </Tabs>
   </Tab>
@@ -17167,7 +17167,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>参见<a href="/zh/model-studio/sambert-java-sdk#57d33631f7doi">模型列表</a></p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>每主账号每模型每月3万字符。</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>参见<a href="/zh/model-studio/sambert-java-sdk#57d33631f7doi">模型列表</a></p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -17349,10 +17349,6 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 ### 千问-LiveTranslate-Flash-Realtime <span id="63707cc386etu" />
 
 计费规则：按输入Token和输出Token计费。不同模态的Token计算规则请参见[计费说明](https://help.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime#e02a82e668y2c)。
-
-<Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
-</Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
@@ -17635,12 +17631,12 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 计费规则：按输入Token和输出Token计费。不同模态的Token计算规则请参见[计费说明](https://help.aliyun.com/zh/model-studio/qwen3-livetranslate-flash#e02a82e668y2c)。
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.64%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>输入：音频</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入：图片</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：音频</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash-2025-12-01</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.64%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>输入：音频</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入：图片</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：音频</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash-2025-12-01</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
@@ -17736,12 +17732,12 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 不同输出视频分辨率（480P/720P/1080P）单价不同；请求失败不产生费用，也不消耗免费额度。
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyhorse-1.1-t2v</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>10秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-t2v</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyhorse-1.1-t2v</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-t2v</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
@@ -17768,12 +17764,12 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 不同输出视频分辨率（480P/720P/1080P）单价不同；请求失败不产生费用，也不消耗免费额度。
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyhorse-1.1-i2v</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>10秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-i2v</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyhorse-1.1-i2v</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-i2v</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
@@ -17800,12 +17796,12 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 不同输出视频分辨率（480P/720P/1080P）单价不同；请求失败不产生费用，也不消耗免费额度。
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyhorse-1.1-r2v</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>10秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-r2v</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>happyhorse-1.1-r2v</p></td><td style={{ verticalAlign: "top" }}><p>480P</p></td><td style={{ verticalAlign: "top" }}><p>0.45元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-r2v</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
@@ -17828,7 +17824,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 ### HappyHorse-视频编辑 <span id="hh0190" />
 
 <Note>
-  以下模型仅在华北2（北京）地域下有免费额度，其他地域均无免费额度。
+  以下模型所有地域均无免费额度。
 </Note>
 
 计费规则：输入视频和输出视频均按<strong>视频秒数</strong>计费。
@@ -17837,7 +17833,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入和输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-video-edit</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>10秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入和输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>happyhorse-1.0-video-edit</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.9元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>1.6元/秒</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
@@ -18108,7 +18104,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>videoretalk</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>1800秒（30分钟）</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>videoretalk</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18120,7 +18116,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>video-style-transform</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>600秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>video-style-transform</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18264,7 +18260,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>vidu/viduq4-preview\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.28125元/秒</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.59375元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.75元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.1875元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>2.4375元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq3-pro-fast\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.375元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.46875元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-pro\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.9375元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-turbo\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.375元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.4375元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2-pro\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.15625元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.34375元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71875元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2-turbo\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.0875元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.46875元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq2-pro-fast\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.1元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>vidu/viduq4-preview\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.28125元/秒</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq3-pro-fast\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.375元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.46875元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-pro\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.9375元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-turbo\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.375元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.4375元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2-pro\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.15625元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.34375元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71875元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2-turbo\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.0875元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.46875元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq2-pro-fast\_img2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.1元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.2元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18288,7 +18284,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>vidu/viduq4-preview\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.28125元/秒</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.59375元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.75元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1.1875元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>2.4375元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq3-ad\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.75元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.90625元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq3-drama\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.875元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.875元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-mix\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.46875元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.9375元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.625元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-turbo\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.15625元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.40625元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2-pro\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21875元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.28125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71875元/秒</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出视频分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56"><strong>（注）</strong></a></p></th></tr></thead><tbody><tr><td rowSpan={5} style={{ verticalAlign: "top" }}><p>vidu/viduq4-preview\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.28125元/秒</p></td><td rowSpan={5} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>1元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>4K</p></td><td style={{ verticalAlign: "top" }}><p>2元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq3-ad\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.75元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.90625元/秒</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>vidu/viduq3-drama\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.875元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.875元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-mix\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.46875元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.9375元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.625元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq3-turbo\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.15625元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.40625元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2-pro\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.3125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.78125元/秒</p></td></tr><tr><td rowSpan={3} style={{ verticalAlign: "top" }}><p>vidu/viduq2\_reference2video</p></td><td style={{ verticalAlign: "top" }}><p>540P</p></td><td style={{ verticalAlign: "top" }}><p>0.21875元/秒</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>720P</p></td><td style={{ verticalAlign: "top" }}><p>0.28125元/秒</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>1080P</p></td><td style={{ verticalAlign: "top" }}><p>0.71875元/秒</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18486,7 +18482,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
 
@@ -18550,7 +18546,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            2000万Token
+            <p>无</p>
           </td>
         </tr>
 
@@ -18602,7 +18598,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-rerank</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.5元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-vl-rerank</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.5元</p><p>图片输入：0.5元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-rerank</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.5元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>gte-rerank-v2</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.8元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-rerank</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.5元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-vl-rerank</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.5元</p><p>图片输入：0.5元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-rerank</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.5元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>gte-rerank-v2</p></td><td style={{ verticalAlign: "top" }}><p>文本输入：0.8元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
@@ -18618,7 +18614,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>tongyi-intent-detect-v3</p></td><td style={{ verticalAlign: "top" }}><p>0.4元</p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>tongyi-intent-detect-v3</p></td><td style={{ verticalAlign: "top" }}><p>0.4元</p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -18682,7 +18678,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            100万Token
+            <p>无</p>
           </td>
         </tr>
 

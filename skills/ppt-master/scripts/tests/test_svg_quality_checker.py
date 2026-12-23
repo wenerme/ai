@@ -46,6 +46,139 @@ def _empty_result() -> dict:
     return {'errors': [], 'warnings': []}
 
 
+class DecorativeBackdropTests(unittest.TestCase):
+    def test_contrast_uses_paint_and_holes_in_a_translated_ticket(self) -> None:
+        root = _parse_svg(
+            '<rect width="1000" height="1000" fill="#FFFFFF"/>'
+            '<g data-pptx-role="decoration" transform="translate(200 100)">'
+            '<path fill="#111A46" fill-rule="evenodd" '
+            'd="M0 0H400V200H0V0Z M100 70H200V140H100Z"/>'
+            '<text x="35" y="30" fill="#111A46">Decorative</text></g>'
+            '<text x="212" y="136" fill="#FFFFFF">Light on dark</text>'
+            '<text x="215" y="165" fill="#111A46">Dark on dark</text>'
+            '<text x="314" y="208" fill="#FFFFFF">In hole</text>'
+            '<text x="120" y="234" fill="#111A46">Outside</text>'
+        )
+        result = _empty_result()
+        SVGQualityChecker()._check_solid_background_contrast(root, result)
+        self.assertEqual(len(result['warnings']), 2, result)
+        self.assertIn('Dark on dark', result['warnings'][0])
+        self.assertIn('In hole', result['warnings'][1])
+
+    def test_uncertain_path_paint_does_not_assume_a_solid_fill(self) -> None:
+        for props in ('fill-opacity=".4"', 'clip-path="url(#cut)"', 'mask="url(#cut)"', 'filter="url(#fx)"'):
+            with self.subTest(props=props):
+                root = _parse_svg(
+                    '<rect width="1000" height="1000" fill="#FFFFFF"/>'
+                    f'<path {props} fill="#000000" d="M0 0H400V300H0Z"/>'
+                    '<text x="50" y="100" fill="#000000">Dark</text>'
+                    '<text x="50" y="200" fill="#FFFFFF">Light</text>'
+                )
+                result = _empty_result()
+                SVGQualityChecker()._check_solid_background_contrast(root, result)
+                self.assertEqual(result['warnings'], [])
+
+
+class ImageOcclusionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        from PIL import Image
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / 'images').mkdir()
+        (root / 'svg_output').mkdir()
+        self.page = root / 'svg_output' / '01.svg'
+        picture = Image.new('RGBA', (200, 100), (0, 0, 0, 0))
+        picture.paste((12, 45, 67, 255), (100, 0, 200, 100))
+        picture.save(root / 'images' / 'half.png')
+        self.picture = (
+            '<image id="shed" x="100" y="100" width="200" height="200" '
+            'href="../images/half.png" preserveAspectRatio="xMidYMid meet"/>'
+        )
+        self.label = '<g id="route"><text x="230" y="205" font-size="20">03</text></g>'
+
+    def _warnings(self, body: str) -> list[dict]:
+        self.page.write_text(f'<svg xmlns="{SVG_NS}" viewBox="0 0 1280 720">{body}</svg>', encoding='utf-8')
+        result = SVGQualityChecker().check_file(str(self.page))
+        self.assertFalse(any('Failed to read file' in e for e in result['errors']), result['errors'])
+        return [d for d in result.get('diagnostics', []) if d['rule'] == 'image_over_text']
+
+    def test_only_visible_foreground_pixels_obscure_text(self) -> None:
+        hit, = self._warnings(self.label + self.picture)
+        self.assertEqual((hit['group_id'], hit['element_id'], hit['severity']), ('route', 'shed', 'warning'))
+        self.assertEqual(hit['metrics']['text'], '03')
+        self.assertEqual(self._warnings(self.picture + self.label), [])
+        self.assertEqual(self._warnings(self.label.replace('230', '125') + self.picture), [])
+        self.assertEqual(self._warnings(self.label.replace('205', '140') + self.picture), [])
+        for props in ('opacity=".7"', 'style="display:none"', 'filter="url(#blur)"',
+                      'clip-path="url(#cut)"', 'data-pptx-morph-staging="true"'):
+            with self.subTest(props=props):
+                self.assertEqual(self._warnings(self.label + f'<g {props}>{self.picture}</g>'), [])
+
+    def test_foreground_crop_samples_the_visible_source_inside_its_viewport(self) -> None:
+        label = self.label.replace('230', '650').replace('205', '350')
+        view = (
+            '<svg id="detail" x="600" y="300" width="400" height="300" viewBox=".5 .1 .4 .6" '
+            'preserveAspectRatio="none" overflow="hidden"><image x="0" y="0" width="1" height="1" '
+            'href="../images/half.png" preserveAspectRatio="none"/></svg>'
+        )
+        hit, = self._warnings(label + view)
+        self.assertEqual((hit['group_id'], hit['element_id']), ('route', 'detail'))
+        self.assertEqual(self._warnings(view + label), [])
+        self.assertEqual(self._warnings(label + view.replace('.5 .1', '.1 .1')), [])
+        self.assertEqual(self._warnings(label + view.replace('.5 .1', '.5 -.3')), [])
+        shifted = f'<g transform="translate(200 0)">{view}</g>'
+        self.assertEqual(self._warnings(label + shifted), [])
+        self.assertEqual(len(self._warnings(label.replace('650', '850') + shifted)), 1)
+
+    def test_clipped_panorama_checks_the_painted_part_of_each_window(self) -> None:
+        from svg_slide import Slide
+
+        slide = Slide(project_path=self.page.parents[1])
+        labels = slide.group("labels")
+        labels.text(650, 340, 100, "Gap", size=16)
+        labels.text(800, 475, 100, "Inside", size=16)
+        slide.group("scene").photos(200, 300, 800, 400, "half.png", count=2, layout="slant", gap=50, bend=.4)
+        slide.save(self.page)
+        result = SVGQualityChecker().check_file(str(self.page))
+        self.assertFalse(result['errors'])
+        hits = [d["metrics"]["text"] for d in result["diagnostics"] if d["rule"] == "image_over_text"]
+        self.assertEqual(hits, ["Inside"])
+
+    def test_crop_stretch_compares_the_selected_region_after_scaling(self) -> None:
+        def warnings(markup: str, *, canonical: bool = True):
+            self.page.write_text(f'<svg xmlns="{SVG_NS}" viewBox="0 0 1280 720">{markup}</svg>', encoding="utf-8")
+            result = SVGQualityChecker(canonical_authoring=canonical).check_file(str(self.page))
+            return [d for d in result.get("diagnostics", []) if d["rule"] == "image_stretch"]
+
+        plain = self.picture.replace("xMidYMid meet", "none")
+        self.assertEqual(warnings(self.picture), [])
+        self.assertEqual(warnings(self.picture.replace("meet", "slice")), [])
+        self.assertEqual(warnings(plain, canonical=False), [])
+        self.assertEqual(warnings(f'<g opacity="0">{plain}</g>'), [])
+        hit, = warnings(plain)
+        self.assertAlmostEqual(hit["metrics"]["aspect_deviation"], .5)
+        view = ('<svg id="detail" x="100" y="100" width="100" height="100" viewBox=".2 0 .5 1" '
+                'preserveAspectRatio="none" overflow="hidden"><image x="0" y="0" width="1" height="1" '
+                'href="../images/half.png" preserveAspectRatio="none"/></svg>')
+        self.assertEqual(warnings(view), [])
+        self.assertEqual(warnings(view.replace('width="100"', 'width="102"')), [])
+        self.assertEqual(warnings(f'<g transform="rotate(20 150 150)">{view}</g>'), [])
+        hit, = warnings(view.replace('width="100"', 'width="130"'))
+        self.assertEqual(hit["element_id"], "detail")
+        self.assertEqual(hit["metrics"]["visible_width"], 100)
+        self.assertAlmostEqual(hit["metrics"]["aspect_deviation"], .3)
+
+    def test_inverse_transform_and_slice_use_the_displayed_region(self) -> None:
+        rotated = f'<g transform="rotate(180 200 200)">{self.picture}</g>'
+        self.assertEqual(self._warnings(self.label + rotated), [])
+        self.assertEqual(len(self._warnings(self.label.replace('230', '125') + rotated)), 1)
+        for anchor, expected in (('xMin', 0), ('xMax', 1)):
+            picture = self.picture.replace('xMidYMid meet', f'{anchor}YMid slice')
+            self.assertEqual(len(self._warnings(self.label + picture)), expected)
+
+
 class ReleaseQualityReceiptTests(unittest.TestCase):
     def _run_checker(self, project: Path | str, *flags: str, expected_exit: int = 0) -> str:
         argv = ['svg_quality_checker.py', str(project), *flags]
@@ -1758,6 +1891,50 @@ class AggregatedProjectErrorSummaryTests(unittest.TestCase):
                 any('Font stack' in w for w in good_res['warnings']),
                 good_res['warnings'],
             )
+
+    def test_short_cover_title_stranding_a_single_character(self) -> None:
+        for role, size, first, last, count in (
+            ('cover', 111, '风有四种笔', '迹', 1),
+            ('cover', 48, '山河入画', '来', 1),
+            ('cover', 111, '山河', '春', 0),
+            ('cover', 111, '风有四种', '笔迹', 0),
+            ('cover', 111, '风有四种。', '来', 0),
+            ('cover', 20, '风有四种笔', '迹', 0),
+            ('content', 111, '风有四种笔', '迹', 0),
+        ):
+            with self.subTest(role=role, size=size, first=first):
+                root = _parse_svg(
+                    f'<g font-size="{size}"><text x="73" y="126">{first}'
+                    f'<tspan x="73" dy="138.75">{last}</tspan></text></g>',
+                    f'data-pptx-page-role="{role}"', '0 0 1280 720',
+                )
+                result = _empty_result()
+                SVGQualityChecker()._check_cjk_orphan_wraps(root, result)
+                self.assertEqual(len(result['warnings']), count, result)
+
+    def test_production_copy_advisory_is_specific_and_ignores_invisible_text(self) -> None:
+        for content, count in (
+            ('<text>方案示意 · 路牌文字和箭头均可编辑</text>', 1),
+            ('<text>牌上文字<tspan>与箭头以后可改</tspan></text>', 1),
+            ('<text>顺序不限，横竖保持原样。</text>', 1),
+            ('<text>Leave the arrows and labels editable.</text>', 1),
+            ('<text>不要把云雾讲成湖面。</text>', 1),
+            ('<text>Do not describe this as a photograph.</text>', 1),
+            ('<text>Show in any order, do not crop.</text>', 1),
+            ('<text>先看三张图。创作示意，未经实地验证。</text>', 0),
+            ('<text>座位顺序不限</text><text>请保留原图比例</text>', 0),
+            ('<text>别急着说答案，先看十秒。</text>', 0),
+            ('<text>售出的纸质车票可改签。</text>', 0),
+            ('<defs><text>文字和箭头可编辑</text></defs>', 0),
+            ('<g opacity="0"><text>Keep text editable</text></g>', 0),
+            ('<text display="none">文字可修改</text>', 0),
+        ):
+            with self.subTest(content=content):
+                root = _parse_svg(content, 'data-pptx-page-role="content"', '0 0 1280 720')
+                result = _empty_result()
+                SVGQualityChecker()._check_production_copy(root, result)
+                self.assertEqual(len(result['warnings']), count, result)
+                self.assertEqual(result['errors'], [])
 
     def test_cjk_orphan_wrap_warning_and_exemptions(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

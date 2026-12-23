@@ -37,23 +37,22 @@ To turn on a custom issue tracker in a project:
 
 ## Reference issues in a custom issue tracker
 
-You can reference issues in a custom issue tracker using:
+In merge requests, commits, and comments, use `<PROJECT>-<ID>` to link to an issue
+in a custom issue tracker.
+This format works whether the GitLab issue tracker is on or off.
 
-- `#<ID>`, where `<ID>` is a number (for example, `#143`).
-- `<PROJECT>-<ID>` (for example, `API_32-143`) where:
-  - `<PROJECT>` is a prefix you choose, like the project key in your custom issue tracker.
-    Use a prefix to make it clear that the reference is to an issue in a custom issue tracker
-    and not a GitLab issue.
-    The prefix must start with a capital letter, followed by capital letters, numbers, or underscores.
-    You don't configure `<PROJECT>` in GitLab.
-  - `<ID>` is a number.
+For example, in `API_32-143`:
 
-GitLab ignores `<PROJECT>` when it creates the link.
-The link uses the , with `:id` replaced by `<ID>`.
-For example, `API_32-143` (`<PROJECT>` of `API_32`) and `WEB-143` (`<PROJECT>` of `WEB`)
-both link to `https://customissuetracker.test/project-name/143`.
+- `API_32` is `<PROJECT>`, a prefix you choose. It must start with an uppercase letter and can
+  contain uppercase letters, numbers, and underscores. You don't configure the prefix in GitLab.
+- `143` is `<ID>`, the issue number.
 
-Use the longer format (`<PROJECT>-<ID>`) if you have both internal and external issue
-trackers turned on.
-If you use the shorter format, and an issue with the same ID exists in the internal issue tracker,
-the internal issue is linked.
+GitLab ignores the prefix and replaces `:id` in the
+with the issue number. For example, `API_32-143` and `WEB-143` both link to
+`https://customissuetracker.test/project-name/143`.
+
+The short form `#143` can link to an issue in a custom issue tracker only if the
+[GitLab issue tracker is turned off](../../../integration/external-issue-tracker.md#disable-the-gitlab-issue-tracker).
+With the GitLab issue tracker off, `#143` stays plain text if GitLab issue 143 already exists.
+If both trackers are turned on, GitLab reserves `#143` for GitLab issues,
+even if no GitLab issue has that number.

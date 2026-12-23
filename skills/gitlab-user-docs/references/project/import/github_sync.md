@@ -52,6 +52,13 @@ GitLab replaces the assignees of issues and merge requests with the GitHub assig
 An assignee removed on GitHub is removed in GitLab.
 Issues and merge requests keep one assignee unless your license allows several.
 
+GitLab copies a release change when GitHub sends the release event.
+If the event doesn't reach GitLab, GitLab copies the change during the next check for missed changes.
+GitLab checks all releases again when you select ,
+when you reconnect GitHub, and when you stop updates.
+GitLab also checks all releases when it can't read the list of events GitHub failed to send,
+or when it hasn't read that list in more than three days.
+
 ## Skipped GitHub objects
 
 If GitLab can't save a GitHub object, updates skip that object and continue with the others.

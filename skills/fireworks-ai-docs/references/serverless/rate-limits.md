@@ -79,13 +79,13 @@ Base adaptive rate limit ceilings depend on the model's total parameter count. S
   </tbody>
 </table>
 
-Fast, Ultra-fast, Priority, and US-only variants of a model share the same tier and ceilings as the base model. The exception is Ultra-fast models in Preview, such as Kimi K3.1 Pro Ultra-fast (Preview) and DeepSeek V4.1 Flash 1214 Ultra-fast (Preview), which use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM. Spot has its own limit, which adjusts with available capacity and can be 0. Models without a known parameter count use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM.
+Fast, Ultra-fast, Priority, and US-only variants of a model share the same tier and ceilings as the base model. The exception is Ultra-fast models in Preview, such as Kimi K3.1 Pro Ultra-fast (Preview), DeepSeek V4.1 Flash 1214 Ultra-fast (Preview), and GLM 5.3 Flash Ultra-fast (Preview), which use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM. Spot has its own limit, which adjusts with available capacity and can be 0. Models without a known parameter count use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM.
 
 ### Models by tier
 
 | Tier | Models |
 | - | - |
-| **Small** | DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1214, GLM 5.3, GLM 5.3 Flash, HY4 Flash, Inkling 2 Mini, Inkling 2 Small, MiniMax M3, Muse Glimmer 30B (LoRA adapters through [Specialized Model Inference](https://docs.fireworks.ai/serverless/specialized-model-inference/overview.md) only), NVIDIA Nemotron 3 Ultra (Preview), NVIDIA Nemotron 3.5 Lightning 30B A3B, Rune 26B-A4B |
+| **Small** | DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash 1214, GLM 5.3, GLM 5.3 Flash, HY4 Flash, Inkling 2 Mini, Inkling 2 Small, MiniMax M3, Muse Glimmer 30B (LoRA adapters through [Specialized Model Inference](https://docs.fireworks.ai/serverless/specialized-model-inference/overview.md) only), NVIDIA Nemotron 3 Ultra (Preview), NVIDIA Nemotron 3.5 Lightning 30B A3B, Qwen 3.8 27B (LoRA adapters through [Specialized Model Inference](https://docs.fireworks.ai/serverless/specialized-model-inference/overview.md) only), Rune 26B-A4B |
 | **Medium** | Muse Spark Open |
 | **Large** | Ember-1, Kimi K3, Kimi K3.1 Pro, MiniMax M4, Qwen 3.8 Max, Qwen 4 Max |
 

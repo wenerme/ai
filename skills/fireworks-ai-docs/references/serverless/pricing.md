@@ -54,6 +54,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [DeepSeek V4.1 Flash 1214 (US)](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.1875 / \$0.00375 / \$0.75 | \$0.234375 / \$0.0046875 / \$0.9375 | \$0.09375 / \$0.001875 / \$0.375 |
 | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | \$0.075 / \$0.015 / \$0.25 |
 | [GLM 5.3 Flash Flex](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.075 / \$0.015 / \$0.25 | — | \$0.0375 / \$0.0075 / \$0.125 |
+| [GLM 5.3 Flash Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.375 / \$0.075 / \$1.25 | — | — |
 | [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.225 / \$0.045 / \$0.75 | \$0.28125 / \$0.05625 / \$0.9375 | \$0.1125 / \$0.0225 / \$0.375 |
 | [Ultramarine 1 Flash](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | — |
 | [GLM 5.3](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$1.40 / \$0.26 / \$4.40 | \$1.75 / \$0.325 / \$5.50 | \$0.70 / \$0.13 / \$2.20 |
@@ -81,9 +82,11 @@ LoRA adapters served with [Specialized Model Inference](https://docs.fireworks.a
 
 | Model | Standard | Priority |
 | - | - | - |
+| [DeepSeek V4.1 Flash 1017](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.30 / \$0.006 / \$1.20 | \$0.375 / \$0.0075 / \$1.50 |
 | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 |
 | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 |
 | [Muse Glimmer 30B](https://app.fireworks.ai/models/fireworks/muse-glimmer-30b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |
+| [Qwen 3.8 27B](https://app.fireworks.ai/models/fireworks/qwen3p8-27b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |
 
 ## Decision models
 

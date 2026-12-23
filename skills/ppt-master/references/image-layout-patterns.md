@@ -32,6 +32,9 @@ Start from the page's visual-evidence job and combine layers through §7.1 (`Ske
 | One visual should become the page canvas | `#P2-01`–`#P2-10` native overlays |
 | A photo's silhouette, diagonal edge, or opening should carry hierarchy instead of a plain box | `#M1-01` geometric crop, `#M1-02` custom-path crop, `#P1-08` diagonal split, `#M1-06`/`#M1-07` cutout opening, `#M1-10` multi-window reveal, `#M1-11` addressable crops, `#M1-12` glyph-shaped picture |
 | Several visuals should read as one system | `#P3-05` grid, `#P3-11` asymmetric collage, `#P3-14` mosaic with text cell, `#P3-20` tessellation, `#P3-21` split tiling, `#P3-22` curve array, `#P3-23` depth row, `#P3-24` curved photo wall |
+| Several photos should form one recognizable outline | Split a parent (`#P3-21`), distribute separate frames along a curve (`#P3-22`), or carry one scene through them (`#M1-11`). See §7.2 for fans, waves and irregular cells |
+| The boundary between images carries meaning | Share a seam for change (`#P3-03`), expose the overlap for common ground (`#P3-01`), or carve out space for a spanning title (`#P3-13`). See §7.2 |
+| Parts of a picture pass in front of and behind other elements | Interleave registered strips (`#M1-11`), stack apertures (`#M1-06`), or thread a frame around a cutout (`#A2-02`). See §7.2 |
 | A foreground needs an opening or reveal | `#M1-06` true hole, `#M1-07` cut scrim, `#M1-08` background-registered fill, `#M1-05` text subtraction |
 | Text or a focal subject needs contrast without discarding the scene | `#M2-01` directional scrim, `#M2-05` spotlight, `#M2-08` edge fade, `#A3-01` sharp subject over receded copy, `#A3-02` prepared frosted panel, `#M2-09` grid scrim |
 | A subject should cross or re-layer around native content | `#A2-02` frame breakout or `#A2-03` registered reconstruction group |
@@ -201,6 +204,12 @@ Motion implementation is owned by [`animations.md`](./animations.md); these entr
 
 ### 7.1 Combination Procedure
 
+**Reference — adaptable regions.** For jobs from [`visual-intent.md`](./visual-intent.md) §2, use `composition_recall.composition_regions(job, items, (x,y,w,h), gap=16)`. Feed named rectangles into editable text, photos, plots or grouped evidence. Confirm the lead and grouping from content. Verify each caption fits. When facts conflict with an attractive silhouette, change the regions.
+
+**Composition study** — With `study = s.study(catalog, page=N, frame=box)`, read `study.pictures` and `study.texts`
+in visual order. Move a slot’s `.box` or skip decoration before `study.photos(files, group="views")`.
+Clips follow the new frames. See `svg_slide.py describe photo` for separate entrances and optional treatments.
+
 | Pass | Decision |
 |---|---|
 | Skeleton | Select the page relationship (`P` or custom); compatible relationships may share one page |
@@ -211,16 +220,59 @@ Motion implementation is owned by [`animations.md`](./animations.md); these entr
 | Integrate | Reuse contours, baselines, gap rhythm, palette, and required registration |
 | Stop | Drop any optional layer that repeats a job, competes with the message, lacks an asset, or weakens legibility/editability |
 
+**Reference — read the supporting layers.** Follow [visual intent](./visual-intent.md) §2. Use `--technique` to narrow a job search when a treatment is relevant. Check where the effect ends relative to the subject, edge and label.
+
+| Visual question | What to inspect in the reference |
+|---|---|
+| Where can the viewer read? | Local contrast under the entire line, including the unit. Compare an atmospheric field behind the text with opacity on the glyphs themselves. |
+| Which objects belong together? | Shared support, gap rhythm and repeated marks across distant labels. Preserve an independent shape or wording cue when color carries a relationship. |
+| What establishes depth? | Occlusion, contact edge and perspective first. Distinguish a broad shadow under a surface from a short one at an inset. Protect documentary details. |
+| What leads the eye onward? | Check turns in the reading path. A recurring contour can link a sequence without encoding a numerical slope. |
+
 ### 7.2 High-Order Geometry Recipes
+
+**Reference — photo arrays.** Use `g.photos()` ([`executor-base.md`](./executor-base.md) §1.3) with one optional `focals` entry per file or one `focal` for the whole panorama. Use `s.photo_groups(*box, files, ids=names, layout="fan")` for independent entrances. Add each caption to its returned `(group, frame)`. Options include `border`, `border_width`, `filter=shadow` and `source_inset` to trim printed margins. Use `backing="#FFFFFF"` for a paper mount that casts the shadow. Check narrow ends.
+
+| Relationship | Layout options |
+|---|---|
+| Peers or a shared horizon | `strip`, `fan`, `bow`, `wave`, `slant`, `fold` |
+| Two states with a curved division | `seam` with exactly two windows |
+| One lead or a progression | `focus` with the lead first, `steps` for increasing height |
+| Irregular neighbors | `mosaic` with one normalized `centers=[(u,v),...]` site per picture |
+
+Set `gap` in canvas units. Adjust `bend` (0–1 exclusive) for curvature, slant, first step inset or lead width where applicable. Inspect narrow ends, horizon and subject visibility. Use intact `g.photo(..., fit="contain")` for no-crop originals. Keep documentary evidence and text out of seams.
+
+**Composition** — Choose which relationship to preserve across cuts. One silhouette can hold several independent photos. One scene can span several silhouettes. Vary the seams, spacing and stacking around the subject. Check where faces, horizons and key details fall inside the final openings.
+
+**Picture placement** — For independent photos, fit each upright source to its contour's bounding box with `g.photo(*box, source, fit="cover", focal=(fx, fy), clip=path)`. Move the crop or widen the opening if the subject is cut off. For a continuous scene (`#M1-11`), derive every window from one placement ([`image-layout-spec.md`](./image-layout-spec.md) §4). Follow [`executor-image.md`](./executor-image.md) §1 for crop permissions.
+
+**Shared cuts** — For Boolean partitions, use [`native-shape-authoring.md`](./native-shape-authoring.md) §2.2 with `shape_boolean_svg.py render-spec --input - --as-clip-path`. Take each closed path's `d` in slide coordinates. Match pieces to sources by position along the composition, e.g. polar angle for a fan.
+
+**Shared outlines and edges**
 
 | Page job | Construction recipe |
 |---|---|
 | Mixed-ratio photos in one visual rhythm | `#P3-06` + `#M1-01` + `#M2-01`: repeat equal-size parallelogram carriers on one horizontal `vector` with fixed positive advance and alternating transverse offsets, fill-crop each upright bitmap, overlay a same-contour directional scrim, keep labels native |
-| Ceremonial fan or arc of peer photos | `#P3-22` + `#M1-01`: repeat one equal-width slanted strip contour along an arc with fixed angular advance and constant gutters; clip one upright focal-safe photo per strip |
+| Ceremonial fan or arc of peer photos | `#P3-22` + `#M1-01` — `layout="fan"` shares two continuous arcs, keeping each picture upright. Match arc rise with `bend` and inner-to-outer span with `inner_ratio` |
+| Fan with continuous inner and outer arcs | `#P3-21` + `#M1-02` — Start with one `blockArc`. Center equal-width radial rectangles on the band, extending past both arcs. Use `partition` with `exclude_cutters=true` for constant-width gaps. Keep the inner opening for the title |
+| A sequence following a wave | `#P3-06` + `#M1-02` — Draw one Bézier curve. Trace a vertically translated copy backwards to close the ribbon, reversing the control points of each segment. Partition across both edges at pauses in the sequence. Use `#M1-11` for a continuous panorama |
+| Irregular mosaic around chosen centers | `#P3-20` — Start each Voronoi cell with the same convex field. For center `a` and every other center `b`, keep points `p` satisfying `(p − (a+b)/2) · unit(b−a) ≤ −gap/2`. Move centers apart if a cell collapses |
+| Two states meeting along a curved seam | `#P3-03` + `#M1-02` — Align corresponding landmarks first. Trace one S-curve from top to bottom for the left picture and reverse it for the right. Close each along its outside edges. Label both states |
+| Shared feature between two subjects | `#P3-01` + `#M1-02` — Overlap two disks whose boundaries cross twice. Use `subtract(A,B)` and `subtract(B,A)` for the photo crescents. Place the shared claim inside the native `intersect(A,B)` lens |
+| A headline spanning several photos | `#P3-13` + `#P3-14` — Measure and pad one native headline. Center its box on a tile junction. Subtract the same box from each corner so each photo keeps one connected contour. Keep the headline in one editable frame |
 | Immersive curved photo wall | `#P3-24` + `#M1-02` + optional `#M2-08`: derive every cell from one cylindrical mapping (curved top/bottom edges on shared row arcs, straight slanted sides, even gutters), keep bitmaps upright with zero shear/skew, and fade/omit central columns for a native title |
-| Folded or louvered photo surface | `#M1-11` + `#M2-03`: cut one source into equal-width registered strips and alternate subtly darker/lighter washes per strip so seams read as folds while each strip stays addressable |
 | Mixed evidence bento field | `#P3-12` + `#P3-14` + `#P2-05`: pack cells sharing one corner radius and gap rhythm, mixing image cells with native KPI/text cells anchored by one oversized cell |
+
+**Continuous scenes and depth**
+
+| Page job | Construction recipe |
+|---|---|
 | Detached windows over one scene | `#M1-10` (one full-frame image behind a Boolean cutout mask) or `#M1-11` (registered single-contour crops) + optional `#M3-05`; never disjoint `<clipPath>` subpaths on one `<image>` |
+| Folded or louvered photo surface | `#M1-11` + `#M2-03`: cut one source into equal-width registered strips and alternate subtly darker/lighter washes per strip so seams read as folds while each strip stays addressable |
+| Two scenes alternating across one field | `#P3-01` + `#M1-11` — Map each source once across the field. Alternate which source supplies each vertical strip. Preserve each scene's scale across the missing strips and keep the main subjects on visible strips |
+| Two interwoven stories | `#P3-05` + `#M1-11` — Lay horizontal picture bands under vertical ones. At crossings where `(row + column)` is even, bring back the exact horizontal crop over the vertical band. Leave gaps between parallel bands so the alternating depth reads |
+| A distant subject seen through receding frames | `#M1-03` + `#M1-06` — Place one picture behind native panels. Subtract nested openings that shrink toward the subject, with the widest opening nearest the viewer. Keep the subject inside their common visible area |
+| A frame passing around a subject | `#A2-02` + `#M3-05` — Split one contour at two crossings hidden by a prepared transparent subject. Paint the rear segment first, then the subject, then the front segment. Match the tangents where the stroke reappears |
 | Re-layering subject over its source | `#A2-03`: keep base and cutout registered; insert native middle layers only when they carry a distinct job |
 
 **Registration boundary**: preserve exact coordinate registration for `#M1-10`, `#A2-02`, `#A3-01`, `#M1-08`, `#A2-03`, `#A2-04`, `#A3-02`, `#A3-03`, and `#M1-11`; `#M1-09` is the intentional exception.

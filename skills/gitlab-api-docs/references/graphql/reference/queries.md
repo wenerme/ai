@@ -229,6 +229,7 @@ AI Catalog items configured for use. This field is a [connection](objects.md#con
 | `configurableForProjectId` | [`ProjectID`](scalars.md#projectid) | Project ID to filter AI Catalog item consumers. When provided with group_id, returns only consumers whose associated items are configurable within the project (i.e., group-enabled items that are public or owned by the project). Excludes consumers for items that are private to other projects. |  |
 | `foundationalFlowReference` | [`String`](scalars.md#string) | Filter by foundational flow reference. |  |
 | `groupId` | [`GroupID`](scalars.md#groupid) | Group ID to retrieve configured AI Catalog items for. |  |
+| `includeDisabled` | [`Boolean`](scalars.md#boolean) | Include disabled AI Catalog item consumers. | `true` |
 | `includeFoundationalConsumers` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.10.Include configured foundational AI Catalog items. | `false` |
 | `includeInherited` | [`Boolean`](scalars.md#boolean) | Include configured AI Catalog items inherited from the project's top-level group. Can only be used with `projectId`. |  |
 | `itemId` | [`AiCatalogItemID`](scalars.md#aicatalogitemid) | Item ID to retrieve configured AI Catalog items for. |  |

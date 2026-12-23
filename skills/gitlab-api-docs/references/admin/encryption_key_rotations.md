@@ -5,7 +5,8 @@ REST API to read the status of encryption key rotations.
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/647259) in GitLab 19.8.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281446) in GitLab 19.8.
+- `active_record_encryption` key family [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/285641) in GitLab 19.8.
 
 Use this API to see how far GitLab is in re-encrypting data with a new encryption key.
 
@@ -22,7 +23,14 @@ Prerequisites:
 
 ## List all encryption key rotations
 
-Lists the current encryption key rotation of each key family.
+Lists the current encryption key rotation of each key family, with one entry for each key family:
+
+- `db_key_base`: The keys in `db_key_base`, which encrypt most encrypted columns, and uploaded files.
+- `active_record_encryption`: The Active Record Encryption keys in `active_record_encryption_primary_key`.
+
+Each key family is rotated on its own, with its own rotation ID and status, so adding a key to one
+key family doesn't re-encrypt the data of the other. A table with data encrypted by both key families
+is listed under each of them.
 
 ```plaintext
 GET /api/v4/admin/encryption_key_rotations
@@ -36,7 +44,7 @@ response attributes:
 | `completed`            | boolean  | If `true`, every table has been re-encrypted. |
 | `completed_at`         | datetime | When the rotation completed. `null` before then. |
 | `first_seen_at`        | datetime | When GitLab first recorded the rotation. `null` before then. |
-| `key_family`           | string   | Key family the keys belong to. Only `db_key_base` is supported. |
+| `key_family`           | string   | Key family the keys belong to. Possible values: `db_key_base` or `active_record_encryption`. |
 | `rotation_id`          | string   | ID of the rotation, derived from the keys of the key family. Log entries about the rotation include it. `null` when `status` is `no_rotation`. |
 | `status`               | string   | Status of the rotation. Possible values: `no_rotation`, `not_started`, `in_progress`, or `completed`. |
 | `tables`               | array    | Tables with data encrypted by the key family, in the order they are re-encrypted. Empty when `status` is `no_rotation`. |
@@ -51,6 +59,12 @@ The `status` of a key family is:
 - `in_progress`: GitLab has recorded the rotation, and some tables are not re-encrypted yet.
   Re-encryption starts about 24 hours after GitLab records the rotation.
 - `completed`: Every table is `done`.
+
+After you remove a retired key from a key family and only the current key remains, the API returns
+`no_rotation` for that key family instead of the `completed` rotation. If more than one key remains,
+GitLab derives a new rotation ID from the remaining keys and reports a new rotation.
+GitLab keeps the records of the previous rotation in the `encryption_key_rotations` and
+`encryption_key_rotation_tables` database tables.
 
 The `status` of a table is:
 
@@ -99,6 +113,15 @@ Example response:
         "pass": 0
       }
     ]
+  },
+  {
+    "key_family": "active_record_encryption",
+    "status": "no_rotation",
+    "rotation_id": null,
+    "first_seen_at": null,
+    "completed": false,
+    "completed_at": null,
+    "tables": []
   }
 ]
 ```

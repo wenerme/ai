@@ -181,6 +181,7 @@ metrics: acceptanceRate, acceptedCount, shownCount
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/21212) in GitLab 19.1.
 - The `maxSeries` display option [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23470) in GitLab 19.5.
 - The `maxSeries` display option [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/647441) to apply only to counts and sums in GitLab 19.8.
+- The `xAxisTitle`, `yAxisTitle`, and `showAxisTitles` display options [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649710) in GitLab 19.8.
 
 A column chart visualizes aggregated data from [analytics mode](_index.md#analytics-mode).
 Use a column chart to compare metrics across the categories defined by your dimensions.
@@ -207,6 +208,17 @@ it combines. For other metrics, such as averages, quantiles, rates, and counts o
 like `usersCount`, GitLab ignores `maxSeries`.
 Without `maxSeries`, every value gets a segment.
 A `maxSeries` value that is not a whole number greater than zero is ignored.
+
+By default, the axis titles come from the field names. To change them, set these options
+under `displayConfig`:
+
+- `xAxisTitle` sets the title of the category axis, for example `Date`. The tooltip header
+  also shows this title.
+- `yAxisTitle` sets the title of the value axis, for example `Credits`. With two metrics on
+  separate axes, it sets the title of the left axis.
+- `showAxisTitles: false` hides all axis titles.
+
+A title that is blank or not text is ignored, and the axis keeps the title from the field names.
 
 ### Example
 
@@ -527,6 +539,7 @@ metrics: totalCount
 ## Line chart
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240016) in GitLab 19.1.
+- The `xAxisTitle`, `yAxisTitle`, and `showAxisTitles` display options [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649710) in GitLab 19.8.
 
 A line chart visualizes aggregated data from [analytics mode](_index.md#analytics-mode) as one or
 more lines. Use a line chart to show how metrics change across a dimension, such as over time.
@@ -536,6 +549,9 @@ A line chart requires:
 - Analytics mode, set with `mode: analytics`.
 - Exactly one `dimension` for the x-axis.
 - At least one `metric` to plot. Each metric renders as a separate line.
+
+To change or hide the axis titles, use the `xAxisTitle`, `yAxisTitle`, and `showAxisTitles`
+options under `displayConfig`, same as for a [column chart](#column-chart).
 
 ### Example
 
@@ -555,6 +571,7 @@ metrics: totalCount, acceptedCount
 ## Area chart
 
 - [Introduced](https://gitlab.com/gitlab-org/glql/-/work_items/103) in GitLab 19.3.
+- The `xAxisTitle`, `yAxisTitle`, and `showAxisTitles` display options [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/649710) in GitLab 19.8.
 
 An area chart visualizes aggregated data from [analytics mode](_index.md#analytics-mode) as one or
 more filled areas. Use an area chart to show how metrics change across a dimension, such as over
@@ -573,6 +590,9 @@ The number of dimensions and metrics determines how the chart renders:
   `displayConfig`. With a single metric, `stacked` has no visible effect.
 - Two dimensions with one metric plots a stacked area chart grouped by the second dimension.
   With two dimensions, you can use only one metric, and GitLab ignores `displayConfig.stacked`.
+
+To change or hide the axis titles, use the `xAxisTitle`, `yAxisTitle`, and `showAxisTitles`
+options under `displayConfig`, same as for a [column chart](#column-chart).
 
 ### Example
 

@@ -334,7 +334,7 @@ Supported attributes:
 | Attribute           | Type              | Required | Description |
 |---------------------|-------------------|----------|-------------|
 | `id`                | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the project. |
-| `exclude_paths`     | string            | No       | Comma-separated list of paths to exclude from the archive. |
+| `exclude_paths`     | string            | No       | Comma-separated list of paths to exclude from the archive. Paths are relative to the repository root and must exist at the given `sha`. Otherwise, the API returns `404 Not Found`. |
 | `include_lfs_blobs` | boolean           | No       | If `true`, LFS objects are included in the archive. When set to `false`, LFS objects are excluded. Default is `true`. |
 | `path`              | string            | No       | Subpath of the repository to download. If an empty string, defaults to the whole repository. |
 | `sha`               | string            | No       | Commit SHA to download. Accepts a tag, branch reference, or SHA. If not specified, defaults to the tip of the default branch. |
@@ -941,7 +941,7 @@ Changelogs support the following attributes:
 | `file`                 | string   | No       | File to commit the changes to. Defaults to `CHANGELOG.md`. |
 | `from`[^unspecified-automatically-finds]    | string   | No       | SHA of the commit that marks the beginning of the range of commits to include in the changelog. This commit isn't included in the changelog. |
 | `message`              | string   | No       | Commit message to use when committing the changes. Defaults to `Add changelog for version X`, where `X` is the value of the `version` argument. |
-| `to`                   | string   | No       | SHA of the commit that marks the end of the range of commits to include in the changelog. This commit is included in the changelog. Defaults to the branch specified in the `branch` attribute. Limited to 15000 commits. |
+| `to`                   | string   | No       | SHA of the commit that marks the end of the range of commits to include in the changelog. This commit is included in the changelog. Defaults to the branch specified in the `branch` attribute. Limited to 20000 commits. |
 | `trailer`              | string   | No       | Git trailer to use for including commits. Defaults to `Changelog`. Case-sensitive: `Example` does not match `example` or `eXaMpLE`. Maximum 255 characters. Limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272986) in GitLab 19.7. |
 {.sortable}
 

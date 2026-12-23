@@ -5,12 +5,13 @@ url: "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/c
 docs_index: /llms.txt
 lastUpdated: 2026-11-08
 navTitle: "Chat Completions"
+type: reference
 related:
+  - /docs/ai-gateway/sdks-and-apis/rest-api
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/streaming
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/images
   - /docs/ai-gateway/security-and-compliance/safety-identifiers
   - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/advanced
-  - /docs/ai-gateway/sdks-and-apis/openai-chat-completions/structured-outputs
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
 search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
@@ -22,11 +23,11 @@ Create chat completions using various AI models available through the AI Gateway
 
 Endpoint
 
-```text
-POST /chat/completions
+```http
+POST /v1/chat/completions
 ```
 
-### Basic chat completion
+## Basic chat completion
 
 Create a non-streaming chat completion.
 
@@ -105,11 +106,11 @@ curl -X POST "https://ai-gateway.vercel.sh/v1/chat/completions" \
   }'
 ```
 
-Response format
+The `id` in this example response is an AI Gateway [generation ID](../rest-api.md#look-up-a-generation):
 
 ```json
 {
-  "id": "chatcmpl-123",
+  "id": "gen_01ARZ3NDEKTSV4RRFFQ69G5FAV",
   "object": "chat.completion",
   "created": 1677652288,
   "model": "anthropic/claude-opus-5",
@@ -131,24 +132,24 @@ Response format
 }
 ```
 
-### Streaming chat completion
+## Streaming chat completion
 
 Set `stream: true` to receive tokens as they are generated. See [Streaming](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/streaming) for the full example and the server-sent event format.
 
-### File attachments
+## File attachments
 
 Send images and PDF documents by using an array of content parts in place of a plain string. See [File attachments](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/images) for the full examples and supported types.
 
-### Parameters
+## Parameters
 
 The chat completions endpoint supports the following parameters:
 
-#### Required parameters
+### Required parameters
 
 - `model` (string): The model to use for the completion (e.g., `anthropic/claude-opus-5`)
 - `messages` (array): Array of message objects with `role` and `content` fields
 
-#### Optional parameters
+### Optional parameters
 
 - `stream` (boolean): Whether to stream the response. Defaults to `false`
 - `temperature` (number): Controls randomness in the output. Range: 0-2
@@ -170,11 +171,11 @@ The chat completions endpoint supports the following parameters:
   - For JSON mode without a schema: `{ type: "json_object" }`
   - See [Structured outputs](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/structured-outputs) for detailed examples
 
-### Message format
+## Message format
 
 Messages support different content types:
 
-#### Text messages
+### Text messages
 
 ```json
 {
@@ -183,7 +184,7 @@ Messages support different content types:
 }
 ```
 
-#### Multimodal messages
+### Multimodal messages
 
 ```json
 {
@@ -200,7 +201,7 @@ Messages support different content types:
 }
 ```
 
-#### File messages
+### File messages
 
 ```json
 {
@@ -210,8 +211,7 @@ Messages support different content types:
     {
       "type": "file",
       "file": {
-        "data": "JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PAovVHlwZSAvUGFnZQo...",
-        "media_type": "application/pdf",
+        "file_data": "data:application/pdf;base64,JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PAovVHlwZSAvUGFnZQo...",
         "filename": "document.pdf"
       }
     }

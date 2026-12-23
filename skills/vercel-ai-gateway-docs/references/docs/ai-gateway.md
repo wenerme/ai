@@ -1,16 +1,17 @@
 ---
 title: "Vercel AI Gateway: Models, Routing, and Observability"
-description: A hosted AI gateway for any cloud or language. Centralize credentials, request logs, cost tracking, budgets, prompt caching, and provider failover.
+description: Route model requests through Vercel AI Gateway from any cloud. Use one API to switch providers, configure fallbacks, track costs, and set budgets.
 url: "https://vercel.com/docs/ai-gateway"
 docs_index: /llms.txt
 lastUpdated: 2026-12-16
 navTitle: "AI Gateway"
+type: overview
 related:
-  - /docs/plans
-  - /docs/ai-gateway/modalities
-  - /docs/ai-gateway/inputs-and-tools
+  - /docs/ai-gateway/getting-started
   - /docs/ai-gateway/sdks-and-apis/ai-sdk
-  - /docs/ai-gateway/sdks-and-apis/openai-chat-completions
+  - /docs/plans
+  - /docs/ai-gateway/examples
+  - /docs/ai-gateway/sdks-and-apis
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
 search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
@@ -18,7 +19,9 @@ search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 
 > For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
-Use one managed gateway from any infrastructure to centralize credentials, log requests, control spend, and fail over across providers.
+Vercel AI Gateway routes requests from your apps and coding agents to models from multiple providers. You can switch models, set up fallbacks, and track usage without running your own proxy.
+
+To try these examples locally, [create an API key](https://vercel.com/docs/ai-gateway/getting-started#create-an-api-key) and export it as `AI_GATEWAY_API_KEY`. For the TypeScript example, [install the AI SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk#installation) and save the code in `index.mts`. The cURL command sends the same prompt over HTTP.
 
 **AI SDK**
 
@@ -52,13 +55,29 @@ curl https://ai-gateway.vercel.sh/v1/chat/completions \
 
 > AI Gateway is available on [all plans](https://vercel.com/docs/plans). Your use of each AI provider is subject to their terms listed on each model's page and subject to Vercel's [AI Product Terms](https://vercel.com/legal/ai-product-terms).
 
+## Choose how to start
+
+Browse [AI Gateway examples](https://vercel.com/docs/ai-gateway/examples) to add semantic search to a Next.js app, compare ad copy with a landing page, or draft release notes from Linear issues.
+
+[Make your first request](https://vercel.com/docs/ai-gateway/getting-started): Start with a coding agent, cURL, TypeScript, or Python.
+
+[Build an AI agent with AI SDK](https://vercel.com/kb/guide/ai-gateway-and-ai-sdk): Follow a step-by-step guide to add streaming, tools, and model fallbacks.
+
+[Use an SDK or API](https://vercel.com/docs/ai-gateway/sdks-and-apis): Connect an existing AI SDK, OpenAI, Anthropic, or HTTP client.
+
+[Connect a coding agent](https://vercel.com/docs/ai-gateway/coding-agents): Route Claude Code, Claude Desktop, Codex, and other coding agents through AI Gateway.
+
+[Use Token Pass with a coding agent](https://vercel.com/docs/ai-gateway/token-pass): Cover featured open-weight models in your coding agent with a monthly subscription.
+
+[Migrate existing model calls](https://vercel.com/docs/ai-gateway/migrate): Keep your current request format while moving model execution to AI Gateway.
+
 ## Use AI Gateway across modalities and clients
 
-Vercel AI Gateway gives applications and coding agents shared access to models across providers. It supports [modalities](https://vercel.com/docs/ai-gateway/modalities) including text generation, image generation, video generation, speech, transcription, realtime, embeddings, reranking, and decisions. Add [files and tool calls](https://vercel.com/docs/ai-gateway/inputs-and-tools) where the selected model supports them.
+Choose a [model for your task](https://vercel.com/docs/ai-gateway/modalities), such as generating text, images, video, or speech, transcribing audio, or creating embeddings. AI Gateway also supports realtime sessions, reranking, and decisions. You can send [files and tool calls](https://vercel.com/docs/ai-gateway/inputs-and-tools) when the model supports them.
 
-Call AI Gateway from any environment with the [AI SDK](https://vercel.com/docs/ai-gateway/sdks-and-apis/ai-sdk), [OpenAI Chat Completions](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions), [OpenAI Responses API](https://vercel.com/docs/ai-gateway/sdks-and-apis/responses), [Anthropic Messages](https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api), coding agents and desktop apps like [Claude Code](https://vercel.com/docs/ai-gateway/coding-agents/claude-code), [Claude Desktop](https://vercel.com/docs/ai-gateway/coding-agents/claude-desktop), and [OpenAI Codex](https://vercel.com/docs/ai-gateway/coding-agents/openai-codex) (see all [coding agents](https://vercel.com/docs/ai-gateway/coding-agents)), or a [framework integration](https://vercel.com/docs/ai-gateway/ecosystem/framework-integrations).
+To connect a coding agent or desktop app, follow the setup instructions for [Claude Code](https://vercel.com/docs/ai-gateway/coding-agents/claude-code), [Claude Desktop](https://vercel.com/docs/ai-gateway/coding-agents/claude-desktop), [OpenAI Codex](https://vercel.com/docs/ai-gateway/coding-agents/openai-codex), or [another client](https://vercel.com/docs/ai-gateway/coding-agents). For application code, [choose an SDK or API](#use-ai-gateway-from-any-cloud-or-language).
 
-AI Gateway routes requests across providers and fallback models, then records status, provider, latency, token usage, cost, and every routing attempt. To prefer an inference provider and verify which provider served the request, [set a provider order and read the response metadata](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering#provider-ordering). Configure [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets), access policies, data handling, and [Bring Your Own Key (BYOK)](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) for your team. AI Gateway adds zero markup to provider token prices, including with BYOK.
+AI Gateway records the status, provider, latency, token usage, cost, and routing attempts for each request. To prefer an inference provider and verify which provider served the request, [set a provider order and read the response metadata](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering#provider-ordering). Configure [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets), access policies, data handling, and [Bring Your Own Key (BYOK)](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) for your team. AI Gateway adds zero markup to provider token prices, including with BYOK.
 
 ## Use AI Gateway from any cloud or language
 
@@ -86,7 +105,7 @@ Use AI Gateway when you want these controls without operating your own proxy, da
 
 Budgets count spend through Vercel's provider keys and the [BYOK without fallback fee](ai-gateway/pricing.md#byok-without-fallback). By default, budgets exclude token charges from your own provider. To count BYOK usage toward a specific key's quota, use [`vercel ai-gateway api-keys create --include-byok`](https://vercel.com/docs/cli/ai-gateway#api-keys).
 
-If a BYOK request fails, AI Gateway can fall back to Vercel's provider keys. Review the [BYOK behavior](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok) and [soft-cap budget semantics](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets#how-budgets-work) when strict provider-account use or zero-overshoot limits are requirements.
+If a BYOK request fails, AI Gateway can fall back to Vercel's provider keys. To use only your own credentials, [turn off fallback to Vercel keys](https://vercel.com/docs/ai-gateway/authentication-and-byok/byok#turn-off-fallback-to-vercel-keys). [Budgets are soft limits](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets#how-budgets-work). The request that takes you over a limit can still complete.
 
 ## Vercel AI Gateway vs other AI gateways
 
@@ -96,22 +115,6 @@ If you're evaluating AI gateways, each of these guides compares Vercel AI Gatewa
 - [Vercel AI Gateway vs Neon AI Gateway](https://vercel.com/kb/guide/vercel-ai-gateway-vs-neon-ai-gateway): One gateway host for every environment, next to an endpoint and credential scoped to each Neon database branch.
 - [Vercel AI Gateway vs Netlify AI Gateway](https://vercel.com/kb/guide/vercel-ai-gateway-vs-netlify-ai-gateway): Call models from any host with one credential, or use provider SDKs with the keys Netlify injects into the compute it runs.
 - [Vercel AI Gateway vs OpenRouter](https://vercel.com/kb/guide/vercel-ai-gateway-vs-openrouter): Team-wide routing rules and Vercel OIDC authentication, next to OpenRouter's router models, response caching, and prompt guardrails.
-
-## Choose how to start
-
-Browse [AI Gateway examples](https://vercel.com/docs/ai-gateway/examples) to add semantic search to a Next.js app, compare ad copy with a landing page, or draft release notes from Linear issues.
-
-[Make your first request](https://vercel.com/docs/ai-gateway/getting-started): Start with a coding agent, cURL, TypeScript, or Python.
-
-[Build an AI agent with AI SDK](https://vercel.com/kb/guide/ai-gateway-and-ai-sdk): Follow a step-by-step guide to add streaming, tools, and model fallbacks.
-
-[Use an SDK or API](https://vercel.com/docs/ai-gateway/sdks-and-apis): Connect an existing AI SDK, OpenAI, Anthropic, or HTTP client.
-
-[Connect a coding agent](https://vercel.com/docs/ai-gateway/coding-agents): Route Claude Code, Claude Desktop, Codex, and other coding agents through AI Gateway.
-
-[Use Token Pass with a coding agent](https://vercel.com/docs/ai-gateway/token-pass): Cover featured open-weight models in your coding agent with a monthly subscription.
-
-[Migrate existing model calls](https://vercel.com/docs/ai-gateway/migrate): Keep your current request format while moving model execution to AI Gateway.
 
 ## Configure and operate AI Gateway
 

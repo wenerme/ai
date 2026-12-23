@@ -184,6 +184,7 @@ These merge requests are not scanned:
 - Merge requests whose pipeline was run by a bot, like a project access token or a service
   account.
 - Merge train pipelines, and merge request pipelines that a newer commit has replaced.
+- Merge request pipelines of merge requests that change only documentation, text, or image files.
 
 A merge request scan that checks only the changed files is a partial scan, like GitLab
 Advanced SAST [diff-based scanning](../sast/gitlab_advanced_sast.md#diff-based-scanning).

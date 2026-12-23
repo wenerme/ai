@@ -4,6 +4,10 @@
 
 Lists the models available to your organization.
 
+When pagination is enabled, the response includes `first_id`, `last_id`,
+and `has_more`. When pagination is disabled, the full list is returned
+with only `object` and `data`, and valid paging parameters are ignored.
+
 ### Query Parameters
 
 - `after: optional string`
@@ -56,15 +60,15 @@ Lists the models available to your organization.
 
     `format: date`
 
-- `first_id: string or null`
+- `first_id: optional string or null`
 
-- `has_more: boolean`
-
-- `last_id: string or null`
+- `has_more: optional boolean`
 
 - `object: "list"`
 
   - `"list"`
+
+- `last_id: optional string or null`
 
 ### Example
 

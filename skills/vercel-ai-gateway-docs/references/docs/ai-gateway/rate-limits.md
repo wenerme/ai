@@ -1,14 +1,15 @@
 ---
 title: AI Gateway Rate Limits
-description: Learn how AI Gateway rate limits work on the free and paid tiers, what the 429 response looks like, and how to retry a rate-limited request.
+description: Handle HTTP 429 responses from AI Gateway and upstream providers. Compare free and paid tier limits and retry requests using Retry-After or exponential backoff.
 url: "https://vercel.com/docs/ai-gateway/rate-limits"
 docs_index: /llms.txt
 lastUpdated: 2026-12-13
 navTitle: "Rate Limits"
+type: reference
 related:
-  - /docs/ai-gateway/pricing
   - /docs/ai-gateway/observability-and-spend/budgets
   - /docs/ai-gateway/authentication-and-byok/byok
+  - /docs/ai-gateway/pricing
   - /docs/ai-gateway/faq
 install_vercel_plugin: npx plugins add vercel/vercel-plugin
 search_with_vercel_cli: "npx vercel@latest docs search \"<query>\""
@@ -17,15 +18,13 @@ search_kb_with_vercel_cli: "npx vercel@latest kb search \"<query>\""
 
 > For an index of all documentation, see [/llms.txt](https://vercel.com/llms.txt).
 
-The free tier applies lower per-model limits, and the paid tier removes them. A `429` on either tier may come from the upstream provider rather than from AI Gateway. If your workload needs a higher limit, [contact sales](https://vercel.com/contact/sales).
+AI Gateway returns HTTP `429` when a request exceeds a rate limit. The free tier has lower per-model limits. Purchasing AI Gateway Credits removes those limits, but your provider can still rate limit requests on either tier.
 
 ## How rate limits work
 
-On the free tier, AI Gateway enforces a lower limit per model, and exceeding it rejects further requests to that model until your request rate drops. The paid tier removes the free tier's limits. Upstream provider limits still apply, whether the request uses AI Gateway credentials or your own provider keys.
+If you exceed a free-tier limit, AI Gateway rejects further requests to that model until your request rate drops. Provider limits apply whether you use Vercel's credentials or your own provider keys. Limits can change over time.
 
-Whether a `429` comes from AI Gateway or the provider, the retry behavior below is the same. A provider's `429` can carry that provider's own error body instead of the AI Gateway error shape.
-
-Limits can change, so this page describes behavior rather than fixed numbers.
+Providers can return their own error body with a `429`. Use the HTTP status to decide when to [retry](#retry-a-rate-limited-request).
 
 ## Free tier and paid tier
 
@@ -36,11 +35,9 @@ Limits can change, so this page describes behavior rather than fixed numbers.
 | Higher limits | Not available                                                 | Available on request                                  |
 | Credit basis  | Monthly included credit                                       | Purchased AI Gateway Credits                          |
 
-Purchasing AI Gateway Credits moves your team to the paid tier, which raises your rate limits. See [AI Gateway Pricing](pricing.md) for tiers, credits, and model rates.
-
 ## When a request exceeds a limit
 
-A rate-limited request gets an HTTP `429` response. From AI Gateway, the body is a JSON error:
+When AI Gateway enforces a rate limit, the HTTP `429` response includes a JSON error:
 
 ```json title="Error response"
 {
@@ -51,13 +48,11 @@ A rate-limited request gets an HTTP `429` response. From AI Gateway, the body is
 }
 ```
 
-Some `429` responses include a `retry-after` header with the number of seconds to wait. Honor it when it is present.
-
-A `429` response is not a failure of your request. The same request can succeed later without changes, so retry it rather than editing it.
+You can retry the same request without changing its body. If the response includes a `Retry-After` header, wait for the specified number of seconds or until the specified HTTP date.
 
 ## Retry a rate-limited request
 
-The AI SDK retries failed requests automatically with exponential backoff, and its `maxRetries` option defaults to `2`. For a direct HTTP client, honor `retry-after` when it is present and parseable, and back off exponentially otherwise:
+The AI SDK retries rate-limited requests with exponential backoff. Its `maxRetries` option defaults to `2`. For a direct HTTP client, set `AI_GATEWAY_API_KEY` and use the following helper in `retry.ts`. It honors a valid `Retry-After` header and uses exponential backoff otherwise:
 
 ```typescript title="retry.ts"
 // `retry-after` is either a number of seconds or an HTTP date. Anything that
@@ -105,7 +100,7 @@ async function chatWithRetry(body: string, maxAttempts = 4): Promise<Response> {
 }
 ```
 
-Keep retries bounded. If a workload hits a limit regularly, raise the limit instead of lengthening the backoff.
+The helper returns the first response with a status other than `429`, including other errors. Check `response.ok` before using the result. If all attempts return `429`, the helper throws. Keep retries bounded and [request a higher limit](#raise-a-limit) if the problem persists.
 
 ## Rate limits versus budgets
 
@@ -113,12 +108,12 @@ Rate limits and budgets both reject requests, but for different reasons:
 
 |                   | Rate limit               | Budget                                         |
 | ----------------- | ------------------------ | ---------------------------------------------- |
-| What it caps      | Request rate for a model | Spend in dollars                               |
+| What it limits    | Request rate for a model | Spend in dollars                               |
 | Who sets it       | Vercel, per tier         | You, per team, project, API key, or user       |
 | Response when hit | `429`                    | `402` with `quota_for_entity_exceeded`         |
 | Recovery          | Retry after a short wait | Wait for the refresh period or raise the limit |
 
-To cap spend instead of request rate, set a [budget](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets).
+AI Gateway checks [budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) before each request. The request that crosses a spending limit can still finish.
 
 ## Rate limits with BYOK
 
@@ -131,7 +126,7 @@ Purchase [AI Gateway Credits](pricing.md#top-up-your-ai-gateway-credits) to move
 ## Next steps
 
 - [AI Gateway Pricing](pricing.md) for tiers, credits, and model rates
-- [Budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) to cap spend by team, project, API key, or team member
+- [Budgets](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets) to limit spend by team, project, API key, or team member
 - [Troubleshoot request errors](https://vercel.com/docs/ai-gateway/faq#why-did-my-ai-gateway-request-fail) by status code, type, and message
 
 ---

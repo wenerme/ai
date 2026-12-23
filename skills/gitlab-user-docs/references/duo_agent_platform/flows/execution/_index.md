@@ -462,8 +462,8 @@ To use the sandbox, you must use one of the following images:
 - [Hardened UBI 9 Minimal image](images.md#use-a-red-hat-universal-base-image-9-minimal)
 - A [custom image with SRT installed](../../environment_sandbox.md#install-anthropic-sandbox-runtime-srt-on-a-custom-image)
 
-To configure runners to use the sandbox, set `privileged = true` in your [runner configuration](https://docs.gitlab.com/runner/configuration/advanced-configuration/).
-
+For images that run as root, such as the default image, set `privileged = true` in your
+[runner configuration](https://docs.gitlab.com/runner/configuration/advanced-configuration/).
 For example:
 
 ```toml
@@ -472,6 +472,10 @@ For example:
   [runners.docker]
     privileged = true
 ```
+
+Images that run as a non-root user, such as the hardened UBI 9 Minimal image, do not need
+privileged mode. For more information, see
+[sandbox requirements without privileged mode](#sandbox-requirements-without-privileged-mode).
 
 You cannot use the sandbox with custom images that do not have SRT installed.
 

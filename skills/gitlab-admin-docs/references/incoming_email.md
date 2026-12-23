@@ -1061,3 +1061,77 @@ As a workaround, maintain a shorter path:
   [project](../user/project/working_with_projects.md#rename-a-repository) to shorter names.
 
 Track this feature in [issue 460206](https://gitlab.com/gitlab-org/gitlab/-/issues/460206).
+
+### Error: `Net::OpenTimeout` when MailRoom runs in Docker
+
+When GitLab runs in Docker, MailRoom might fail to connect to the IMAP server, even when
+another container on the same host can connect to it. The `/var/log/gitlab/mailroom/mail_room_json.log` file
+stops at `Logging into mailbox`, and `/var/log/gitlab/mailroom/current` shows an error like:
+
+```plaintext
+in `ssl_socket_connect': Net::OpenTimeout (Net::OpenTimeout)
+```
+
+This issue occurs when the maximum transmission unit (MTU) of the Docker network is larger
+than the MTU of the network the host is connected to. The network then drops large TLS handshake
+packets, and the connection times out.
+
+To resolve this issue:
+
+1. Check whether the TLS handshake completes from inside the GitLab container:
+
+   ```shell
+   sudo docker exec -it <container_name> /opt/gitlab/embedded/bin/openssl s_client -connect <imap_server>:<imap_port>
+   ```
+
+   If the command hangs before it prints the server certificate, continue with the next steps.
+   If your IMAP server uses StartTLS, add `-starttls imap` to the command.
+
+1. Find the `mtu` value of the host network interface that reaches the IMAP server:
+
+   ```shell
+   ip link show
+   ```
+
+1. Set the same MTU, or a lower one, for the Docker network that the GitLab container uses:
+
+   - If you start GitLab with `docker run` on the default bridge network, add the `mtu` setting
+     to your `/etc/docker/daemon.json` file. For example, for an MTU of `1450`:
+
+     ```json
+     {
+       "mtu": 1450
+     }
+     ```
+
+     This setting applies only to the default bridge network.
+
+   - If you use Docker Compose, set the MTU for the Compose network.
+     For example, in `docker-compose.yml`:
+
+     ```yaml
+     networks:
+       default:
+         driver_opts:
+           com.docker.network.driver.mtu: 1450
+     ```
+
+1. Apply the new MTU:
+
+   - For `docker run`, stop and remove the GitLab container, then restart Docker.
+     By default, restarting Docker also stops the other containers on the host:
+
+     ```shell
+     sudo docker stop <container_name>
+     sudo docker rm <container_name>
+     sudo systemctl restart docker
+     ```
+
+     Then start the container with the same `docker run` command you used before.
+
+   - For Docker Compose, remove and recreate the containers and the network:
+
+     ```shell
+     sudo docker compose down
+     sudo docker compose up -d
+     ```

@@ -14670,7 +14670,7 @@ Restores a soft-deleted Terraform state. The state is not restored when terrafor
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `noteId` | [`NoteID`](scalars.md#noteid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Global ID of a comment on the target to associate with the to-do item. Ignored when the `todo_for_comment` feature flag is disabled. |
+| `noteId` | [`NoteID`](scalars.md#noteid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Global ID of a comment on the target to associate with the to-do item. |
 | `targetId` | [`TodoableID!`](scalars.md#todoableid) | Global ID of the to-do item's parent. Issues, merge requests, designs, and epics are supported. |
 
 ### `todoCreate` fields {.no_toc}
@@ -16464,6 +16464,28 @@ Link a merge request to a vulnerability.
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `vulnerability` | [`Vulnerability`](objects.md#vulnerability) | Updated vulnerability. |
 
+## `vulnerabilityManagementBundleStartTrial`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Starts the Vulnerability Management Bundle trial of a top-level group on GitLab.com. Returns a resource-not-available error if the `vulnerability_management_bundle_trial` feature flag is disabled.
+
+**Input type:** `VulnerabilityManagementBundleStartTrialInput`
+
+### `vulnerabilityManagementBundleStartTrial` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `groupPath` | [`ID!`](scalars.md#id) | Full path of the top-level group. |
+
+### `vulnerabilityManagementBundleStartTrial` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
 ## `vulnerabilityResolve`
 
 **Input type:** `VulnerabilityResolveInput`
@@ -17177,7 +17199,7 @@ Remove items linked to the work item.
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Resolves every open question the workplan generation flow asked on a work item, without resuming the flow. Plain flow comments are converted to resolvable threads first. Available only when the `workplan` feature flag is enabled; returns an error otherwise.
+Resolves every open question the workplan generation flow asked on a work item. Resumes the flow shortly after when the `workplan_auto_resume` feature flag is enabled, otherwise does not resume it. Plain flow comments are converted to resolvable threads first. Available only when the `workplan` feature flag is enabled; returns an error otherwise.
 
 **Input type:** `WorkItemResolveWorkplanQuestionsInput`
 
