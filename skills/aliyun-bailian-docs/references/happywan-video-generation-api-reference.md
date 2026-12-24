@@ -100,7 +100,7 @@
 
         - `happywan`：标准版。
         - `happywan-prime`：优速版，任务完成速度更快，能力对齐标准版，并支持 4K 分辨率与 HDR 动态范围输出。
-        - `happywan-prime-us`：优速版，任务完成速度更快，能力对齐标准版。
+        - `happywan-prime-us`：优速版，任务完成速度更快，能力对齐标准版，并支持 4K 分辨率与 HDR 动态范围输出。
 
         <strong>input</strong> `object` <strong>（必选）</strong>
 
@@ -236,7 +236,7 @@
           - `4K`
 
           <Note>
-            `4K` 仅 `happywan-prime` 支持，标准版 `happywan` 传入 `4K` 会报错。4K 视频采用 10bit 位深与 H.265/HEVC 编码。
+            `4K` 仅 `happywan-prime` 和 `happywan-prime-us` 支持，标准版 `happywan` 传入 `4K` 会报错。4K 视频采用 10bit 位深与 H.265/HEVC 编码。
           </Note>
 
           <strong>dynamic\_range</strong> `string` （可选）
@@ -1088,7 +1088,7 @@
 </Table>
 
 <Note>
-  4K 分辨率仅 `happywan-prime` 支持。
+  4K 分辨率仅 `happywan-prime` 和 `happywan-prime-us` 支持。
 </Note>
 
 ## 错误码 <span id="hwerror-codes" />

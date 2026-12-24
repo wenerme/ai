@@ -121,9 +121,9 @@
   },
   "changelog.md": {
     "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-    "etag": "W/\"5656252aa8848d9db90332cb040e1efbdeccb033f7200b1096cad1e588d83eeb\"",
-    "size": 1731318,
-    "updatedAt": "2026-12-23T05:46:35.123Z"
+    "etag": "W/\"fb0c5e36420ae4b1365ce1864262ced87048e5ce8bb8f6ee7bb1d73dc81d606c\"",
+    "size": 1731482,
+    "updatedAt": "2026-12-24T05:50:24.604Z"
   },
   "channels.md": {
     "url": "https://code.claude.com/docs/en/channels",
@@ -355,9 +355,9 @@
   },
   "desktop-ios-simulator.md": {
     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
-    "lastModified": "Tue, 22 Dec 2026 06:10:50 GMT",
-    "size": 26679,
-    "updatedAt": "2026-12-22T06:26:05.230Z"
+    "lastModified": "Thu, 24 Dec 2026 05:45:13 GMT",
+    "size": 26830,
+    "updatedAt": "2026-12-24T05:49:33.952Z"
   },
   "desktop-linux.md": {
     "url": "https://code.claude.com/docs/en/desktop-linux",

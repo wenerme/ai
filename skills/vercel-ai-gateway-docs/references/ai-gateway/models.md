@@ -1,7 +1,7 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 538 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 575 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
 > [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
@@ -495,8 +495,9 @@
 | tencent/hy-mt2-pro | chat | 8K | $0.07/1M | $0.29/1M | tencent | structured-output, open-weights |
 | tencent/hy3 | chat | 262.1K | $0.13/1M | $0.53/1M | novita, tencent | reasoning, tool-use, implicit-caching, open-weights |
 | tencent/hy4 | chat | 1.0M | $0.42/1M | $1.25/1M | tencent, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| tencent/hy4-flash | chat | 1.0M | $0.07/1M | $0.28/1M | fireworks, tencent | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| tencent/hy4-flash | chat | 262.1K | $0.07/1M | $0.28/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
+| tencent/hy4.1-flash | chat | 1.0M | $0.07/1M | $0.28/1M | tencent | implicit-caching, reasoning, structured-output, tool-use, video-input, vision, open-weights |
 | thinkingmachines/inkling-2-mini | chat | 1.0M | $0.03/1M | $0.14/1M | deepinfra, fireworks, boundless | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-2-small | chat | 1.0M | $0.30/1M | $1.00/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-small | chat | 1M | $0.30/1M | $1.20/1M | deepinfra, thinkingmachines | reasoning, tool-use, vision, file-input, implicit-caching, structured-output, open-weights |
@@ -4612,6 +4613,14 @@ Tencent Hy4 preview is Tencent Hy’s open-source large language model, featurin
 - **Max output tokens:** 64K
 - **Cached input cost:** $0.04/1M
 - **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4-preview>
+
+### tencent/hy4.1-flash
+
+Tencent Hy4.1 Flash is the upgraded Hy4 Flash: scaled-up post-training brings major gains in knowledge work, frontend development and computer use. With roughly a quarter of the active parameters of the flagship Hy4, it runs faster and costs less while performing on par with flagship open-source models on everyday tasks, and suits high-volume workloads such as coding assistance, agent workflows, document and chart understanding, and daily office work. It supports deep reasoning, tool calling, structured outputs, prompt caching, and image and video input, with a 1M-token context window.
+
+- **Max output tokens:** 64K
+- **Cached input cost:** $0.003/1M
+- **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4.1-flash>
 
 ### thinkingmachines/inkling-2-mini
 

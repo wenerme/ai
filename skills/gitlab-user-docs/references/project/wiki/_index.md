@@ -114,6 +114,10 @@ Alternatively:
 After opening the new page form, complete the following steps:
 
 1. Add a  for your new page in the editor header.
+   If you leave the title empty, GitLab saves the page with the title .
+   If you never enter a title and don't set a path, the path is `untitled-<timestamp>`.
+   If you select **Create a new page under** () next to a page in the sidebar,
+   and never enter a title or set a path, the path is `<parent>/untitled-<timestamp>`.
 1. Optional. Select  () to:
    - Change the  of the page. By default, the path is generated from the title.
      Page paths use [special characters](#special-characters-in-page-paths) for subdirectories and formatting,

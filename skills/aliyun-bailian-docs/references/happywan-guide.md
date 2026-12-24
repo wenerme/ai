@@ -1,6 +1,6 @@
 # HappyWan-视频生成
 
-> HappyWan 是 All-in-One 视频生成模型，支持文生视频、首帧与首尾帧控制、图片/视频/音频参考，以及视频编辑与延长。单次生成最长 45 秒，支持 480P、720P、1080P 分辨率（happywan-prime 另支持 4K 与 HDR），输出帧率为 24 fps，并可生成对白、背景音乐和音效。
+> HappyWan 是 All-in-One 视频生成模型，支持文生视频、首帧与首尾帧控制、图片/视频/音频参考，以及视频编辑与延长。单次生成最长 45 秒，支持 480P、720P、1080P 分辨率（Prime 版另支持 4K 与 HDR），输出帧率为 24 fps，并可生成对白、背景音乐和音效。
 
 提示词编写方法请参见[HappyWan 视频生成Prompt指南](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide)。
 
@@ -35,7 +35,7 @@
 
 ## 模型能力 <span id="hwg_capabilities" />
 
-支持文生视频、首帧/尾帧/首尾帧生视频、图片/视频/音频参考，以及视频编辑与延长。各项能力的触发方式与使用说明如下。
+支持文生视频、首帧/尾帧/首尾帧生视频、图片/视频/音频参考，以及视频编辑与延长。Prime 版（`happywan-prime` 和 `happywan-prime-us`）支持 4K 输出。
 
 <Note>
   通过 `parameters.reference_task_type` 指定任务类型，通过 `input.media` 中的 `type` 指定素材用途。首帧、尾帧、首尾帧模式不能与 `reference_image`、`reference_video`、`reference_audio` 混用。详细组合规则请参见[素材组合](happywan-video-generation-api-reference.md#hwmedia-combinations)。
@@ -95,7 +95,7 @@ npx --yes skills@latest add \
 - **有声视频**：`audio=true` 时生成对白、背景音乐和音效；设为 `false` 时输出无音轨的视频。
 - **智能时长**：`duration=-1` 时，模型根据提示词决定视频时长。
 
-**参数配置**：`reference_task_type=auto`，不传 `media`；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 `happywan-prime` 支持）；`ratio` 为 `adaptive`（默认）/`21:9`/`16:9`/`4:3`/`1:1`/`3:4`/`9:16`；`duration` 为 2–45 秒的整数或 `-1`（默认，智能时长）。
+**参数配置**：`reference_task_type=auto`，不传 `media`；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 Prime 版支持）；`ratio` 为 `adaptive`（默认）/`21:9`/`16:9`/`4:3`/`1:1`/`3:4`/`9:16`；`duration` 为 2–45 秒的整数或 `-1`（默认，智能时长）。
 
 <Table style={{ tableLayout: "fixed" }}>
   <colgroup>
@@ -293,7 +293,7 @@ npx --yes skills@latest add \
 - **首尾帧生视频**：同时传入 `first_frame` 和 `last_frame`，控制起止画面。
 - **有声视频**：可通过提示词描述对白、环境音和背景音乐。
 
-**参数配置**：`reference_task_type=auto`；首帧、尾帧各最多 1 张，不能与参考图片、视频或音频混用；`ratio` 可设为 `adaptive`（默认），自动匹配输入图片宽高比；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 `happywan-prime` 支持）；`duration` 为 2–45 秒的整数或 `-1`（默认，智能时长）。
+**参数配置**：`reference_task_type=auto`；首帧、尾帧各最多 1 张，不能与参考图片、视频或音频混用；`ratio` 可设为 `adaptive`（默认），自动匹配输入图片宽高比；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 Prime 版支持）；`duration` 为 2–45 秒的整数或 `-1`（默认，智能时长）。
 
 <Table style={{ tableLayout: "fixed" }}>
   <colgroup>
@@ -460,7 +460,7 @@ npx --yes skills@latest add \
 - **声音参考**：参考音频中的声音风格。
 - **组合参考**：同时传入图片、视频、音频，并分别说明用途；视频与音频各自的总时长不得超过 45 秒。
 
-**参数配置**：`reference_task_type=reference`；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 `happywan-prime` 支持）；`ratio` 为 `adaptive`（默认）或指定宽高比；`duration` 为 2–45 秒的整数或 `-1`（默认，智能时长）。素材格式与大小限制见[输入素材](#hwg_inputs)。
+**参数配置**：`reference_task_type=reference`；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 Prime 版支持）；`ratio` 为 `adaptive`（默认）或指定宽高比；`duration` 为 2–45 秒的整数或 `-1`（默认，智能时长）。素材格式与大小限制见[输入素材](#hwg_inputs)。
 
 <Table style={{ tableLayout: "fixed" }}>
   <colgroup>
@@ -849,7 +849,7 @@ npx --yes skills@latest add \
 - **风格与声音编辑**：修改画风、光线或对白等内容。
 - **参考编辑**：结合参考图片或音频，描述期望的修改效果。
 
-**参数配置**：至少传入一个 `reference_video`；`reference_task_type=edit`，`ratio=adaptive`，`duration=-1`；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 `happywan-prime` 支持）。提示词需明确编辑对象和要保持的内容。
+**参数配置**：至少传入一个 `reference_video`；`reference_task_type=edit`，`ratio=adaptive`，`duration=-1`；`resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 Prime 版支持）。提示词需明确编辑对象和要保持的内容。
 
 <Table style={{ tableLayout: "fixed" }}>
   <colgroup>
@@ -1059,7 +1059,7 @@ npx --yes skills@latest add \
 **参数配置**：
 
 - 传入 `reference_video`，设置 `reference_task_type=extend`、`ratio=adaptive`；以下示例只传入一段视频，不混入其他类型的素材。
-- `resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 `happywan-prime` 支持）；显式设置 `duration` 时，取值为 2–45 秒的整数，默认 `-1` 为智能时长。
+- `resolution` 为 `480P`/`720P`/`1080P`（默认）或 `4K`（仅 Prime 版支持）；显式设置 `duration` 时，取值为 2–45 秒的整数，默认 `-1` 为智能时长。
 - **单向延长**：输出仅为新增片段，`duration` 指新增片段的时长，输出计费仅针对该片段。需要完整长视频时，需自行将原视频与新增片段拼接。
 - **双向延长**：输出为包含原视频的完整片段，`duration` 指“原视频与延长片段”的总时长，输出计费包含原视频片段。
 
@@ -1239,8 +1239,8 @@ npx --yes skills@latest add \
 
 ## 输出视频 <span id="hwg_result" />
 
-- **分辨率**：480P、720P、1080P（默认）；`happywan-prime` 另支持 4K，4K 视频采用 10bit 位深与 H.265/HEVC 编码。
-- **动态范围**：默认 SDR；`happywan-prime` 在 4K 分辨率下支持输出 HDR。
+- **分辨率**：480P、720P、1080P（默认）；`happywan-prime` 和 `happywan-prime-us` 另支持 4K，4K 视频采用 10bit 位深与 H.265/HEVC 编码。
+- **动态范围**：默认 SDR；Prime 版在 4K 分辨率下支持输出 HDR。
 - **宽高比**：21:9、16:9、4:3、1:1、3:4、9:16、adaptive（默认，自适应输入素材）。编辑与延长任务必须使用 `adaptive`。4K 分辨率下另支持 `UHD`（16:9）与 `DCI`（17:9）；图生视频任务不支持 UHD 4K 与 DCI 4K。
 - **时长**：2–45 秒的整数；`-1` 为智能时长（默认），由模型根据提示词和素材决定，实际输出时长也在 2–45 秒范围内。编辑与延长任务的特殊规则见对应章节。
 - **格式**：默认 MP4（H.264 编码），可通过 `output_format` 参数指定为 `mov`（4K 分辨率暂不支持），详见[API 参考](happywan-video-generation-api-reference.md#hwcreate-body)；输出帧率为 **24 fps**。
