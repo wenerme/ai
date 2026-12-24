@@ -826,18 +826,18 @@
   "openai-docs/guides/embeddings.md": {
     "url": "https://developers.openai.com/api/docs/guides/embeddings.md",
     "skill": "openai-docs",
-    "etag": "W/\"9757517ff0cabd8e4e92e2468ec597ba\"",
-    "lastModified": "Tue, 22 Dec 2026 17:40:09 GMT",
-    "size": 158782,
-    "updatedAt": "2026-12-22T17:40:11.967Z"
+    "etag": "W/\"6a6813924353b5e6be3da2a42e7dcedb\"",
+    "lastModified": "Thu, 24 Dec 2026 16:36:15 GMT",
+    "size": 158754,
+    "updatedAt": "2026-12-24T17:20:01.684Z"
   },
   "openai-docs/guides/error-codes.md": {
     "url": "https://developers.openai.com/api/docs/guides/error-codes.md",
     "skill": "openai-docs",
-    "etag": "W/\"9c6db6ce4a249750e47872ab010800d3\"",
-    "lastModified": "Wed, 23 Dec 2026 16:00:56 GMT",
-    "size": 41105,
-    "updatedAt": "2026-12-23T17:21:17.042Z"
+    "etag": "W/\"f5ba1a79354e2961941025e3a94fc37b\"",
+    "lastModified": "Thu, 24 Dec 2026 16:36:47 GMT",
+    "size": 41418,
+    "updatedAt": "2026-12-24T17:20:01.909Z"
   },
   "openai-docs/guides/evals.md": {
     "url": "https://developers.openai.com/api/docs/guides/evals.md",
@@ -850,10 +850,10 @@
   "openai-docs/guides/evaluation-best-practices.md": {
     "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices.md",
     "skill": "openai-docs",
-    "etag": "W/\"43c449142c340347b5add3228295991d\"",
-    "lastModified": "Tue, 15 Dec 2026 07:13:50 GMT",
-    "size": 23047,
-    "updatedAt": "2026-12-15T07:41:13.870Z"
+    "etag": "W/\"9969a16fc0f3d9ea2b6670f306878388\"",
+    "lastModified": "Thu, 24 Dec 2026 16:41:13 GMT",
+    "size": 23039,
+    "updatedAt": "2026-12-24T17:20:02.341Z"
   },
   "openai-docs/guides/evaluation-getting-started.md": {
     "url": "https://developers.openai.com/api/docs/guides/evaluation-getting-started.md",
@@ -914,10 +914,10 @@
   "openai-docs/guides/function-calling.md": {
     "url": "https://developers.openai.com/api/docs/guides/function-calling.md",
     "skill": "openai-docs",
-    "etag": "W/\"e6f6e144212a96257dc3155e19d24ac8\"",
-    "lastModified": "Mon, 21 Dec 2026 19:36:18 GMT",
-    "size": 86020,
-    "updatedAt": "2026-12-21T19:55:11.255Z"
+    "etag": "W/\"c844b52334984bffc3c7be0efe859455\"",
+    "lastModified": "Thu, 24 Dec 2026 16:34:57 GMT",
+    "size": 86121,
+    "updatedAt": "2026-12-24T17:20:04.088Z"
   },
   "openai-docs/guides/google-cloud.md": {
     "url": "https://developers.openai.com/api/docs/guides/google-cloud.md",
@@ -1202,10 +1202,10 @@
   "openai-docs/guides/prompt-engineering.md": {
     "url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
     "skill": "openai-docs",
-    "etag": "W/\"6fbbed8bbba47ca17670c1a96e2c0fc4\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:51 GMT",
-    "size": 37727,
-    "updatedAt": "2026-12-19T05:01:51.334Z"
+    "etag": "W/\"bc22d0d4858f79afecec12bf30628e43\"",
+    "lastModified": "Thu, 24 Dec 2026 16:39:32 GMT",
+    "size": 37753,
+    "updatedAt": "2026-12-24T17:20:12.331Z"
   },
   "openai-docs/guides/prompt-generation.md": {
     "url": "https://developers.openai.com/api/docs/guides/prompt-generation.md",

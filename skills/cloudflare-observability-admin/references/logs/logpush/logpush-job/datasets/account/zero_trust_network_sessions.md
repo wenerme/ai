@@ -211,6 +211,12 @@ Type: `string`
 
 TLS protocol version used in the connection between Cloudflare and the origin.
 
+## PrivateAppAUD
+
+Type: `string`
+
+The Access Private App audience tag (AUD) matched for this network session, if any.
+
 ## Protocol
 
 Type: `string`

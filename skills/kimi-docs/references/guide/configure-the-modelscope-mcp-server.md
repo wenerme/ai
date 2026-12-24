@@ -14,7 +14,7 @@ Kimi 开放平台与 ModelScope（魔搭）官方合作：在 Kimi Playground �
 
 ## 同步魔搭托管的 MCP 服务
 
-登录 Kimi Playground（[https://platform.kimi.com/playground），确保可以使用](https://platform.kimi.com/playground），确保可以使用) `kimi-k3.1-pro` 进行基本对话。
+登录 Kimi Playground（[https://platform.kimi.com/console/projects/playground），确保可以使用](https://platform.kimi.com/console/projects/playground），确保可以使用) `kimi-k3.1-pro` 进行基本对话。
 
 MCP 服务在「MCP 服务器设置」中添加，Playground 默认已选中 ModelScope 作为 MCP 服务提供商。如果之前未使用过 ModelScope MCP 广场，先参考 [ModelScope 官方文档](https://modelscope.cn/mcp/kimi-playground) 选择并托管 MCP 服务；也可以在 ModelScope 社区发现海量 MCP 服务器。
 

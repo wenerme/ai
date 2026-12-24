@@ -151,6 +151,12 @@ Type: `string`
 
 The name of the gateway policy applied to the request, if any.
 
+## PrivateAppAUD
+
+Type: `string`
+
+The Access Private App audience tag (AUD) matched for this network session, if any.
+
 ## ProxyEndpoint
 
 Type: `string`
@@ -162,6 +168,12 @@ The proxy endpoint used on this network session, if any.
 Type: `string`
 
 The UUID of the device registration from which the network session originated.
+
+## ResolvedFQDN
+
+Type: `string`
+
+The fully qualified domain name of the destination.
 
 ## SNI
 

@@ -1,8 +1,12 @@
 ---
 title: "Qwen-Image-Edit-2511 в ComfyUI: согласованное редактирование изображений"
 description: "Редактируйте изображения в ComfyUI с Qwen-Image-Edit-2511: устойчивость персонажей и групп, встроенные LoRA и замена материалов."
-translationSourceHash: b3df9785
+translationSourceHash: b69b50e1
 translationFrom: tutorials/image/qwen/qwen-image-edit-2511.mdx
+translationBlockHashes:
+  "_intro": 499cab9e
+  "Qwen-Image-Edit-2511 ComfyUI Native Workflow Example": 6455d5d9
+  "Qwen-Image-Edit-2511 Int8 image editing workflow": 48b3c627
 ---
 
 **Qwen-Image-Edit-2511** это улучшенная версия Qwen-Image-Edit-2509 с рядом доработок, среди которых заметно более высокая согласованность. Модель переносит уникальные возможности Qwen-Image по рендерингу текста на задачи редактирования, обеспечивая точную правку текста и одновременную работу со смыслом и внешним видом.
@@ -161,5 +165,73 @@ translationFrom: tutorials/image/qwen/qwen-image-edit-2511.mdx
 │   │   └── qwen_image_vae.safetensors
 │   └── 📂 loras/
 │       ├── qwen-image-edit-2511-multiple-angles-lora.safetensors
+│       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
+```
+
+## Рабочий процесс редактирования изображений Qwen-Image-Edit-2511 Int8
+
+### Qwen-Image-Edit-2511 Int8: редактирование изображений {#image_qwen_image_edit_2511_int8}
+
+Редактируйте одно изображение со сборкой Int8 Convrot модели Qwen-Image-Edit-2511. Это та же модель редактирования на 8-битном квантованном чекпойнте, который ComfyUI публикует рядом с файлом bf16: подходят те же инструкции и те же LoRA, а выборка на большинстве GPU идёт быстрее.
+
+[Превью рабочего процесса Qwen-Image-Edit-2511 Int8]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите &quot;Qwen Image Edit 2511 Int8: Image Edit&quot; в Библиотеке шаблонов
+  
+
+**Входной материал**
+
+Загрузите этот файл в узел `LoadImage`:
+
+  
+    Узел `LoadImage` 41 · `lily_girl_blue.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [lily_girl_blue.png]
+</div>
+
+**Пример результата**
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [Входное изображение]
+  [Пример результата Qwen-Image-Edit-2511 Int8]
+</div>
+
+Весь конвейер редактирования находится в подграфе **Image Edit (Qwen-Image 2511 Int8)**. Откройте шаблон, напишите нужное изменение в поле промпта подграфа, загрузите своё изображение и поставьте рабочий процесс в очередь. Он сэмплирует 40 шагов при CFG 3, то есть выполняет референсный проход Qwen, описанный в примечании к рабочему процессу. Если включить переключатель `Enable 4steps LoRA?` в подграфе, проход сокращается до 4 шагов при CFG 1 с LoRA Lightning. Отредактированное изображение записывается в `ComfyUI/output/` из узла `SaveImageAdvanced` с префиксом `Qwen_Edit_2511`.
+
+Текстовый энкодер и VAE это те же файлы, которые используют другие шаблоны Qwen-Image-Edit-2511. Меняется только диффузионная модель.
+
+**Загрузка моделей для этого рабочего процесса**
+
+  
+    Разместите в <code>ComfyUI/models/diffusion_models/</code>
+  
+  
+    Разместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Разместите в <code>ComfyUI/models/vae/</code>
+  
+  
+    Разместите в <code>ComfyUI/models/loras/</code>
+  
+
+**Расположение моделей**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── qwen_image_edit_2511_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
 │       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
 ```

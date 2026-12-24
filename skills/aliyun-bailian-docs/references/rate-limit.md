@@ -115,7 +115,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 未纳入同步动态限流的模型采用静态限流，规则如下：
 
-- <strong>固定限流值</strong>：每个模型有固定的 RPM 与 TPM 限流值，各模型相互独立。
+- <strong>固定限流值</strong>：各模型的限流值固定且相互独立。部分语音模型还限制同时处理的请求数（并发数）。
 - <strong>秒级执行</strong>：限流除按分钟级 RPM/TPM 外，还可能按秒级 RPS（RPM/60）与 TPS（TPM/60）执行，短时间内的请求爆发即使未超出分钟级上限也可能触发限流。
 - <strong>触发与恢复</strong>：超出限制时请求被拒绝并返回 429 错误，通常在一分钟内自动恢复，具体错误信息分类参见[为什么触发限流？](#08b8421697cff)与[错误码](error-code.md)。
 
@@ -9917,11 +9917,43 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "65%" }} /><col style={{ width: "35%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-asr-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-asr-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash</td><td>600</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash</td><td>600</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "45%" }} /><col style={{ width: "25%" }} /><col style={{ width: "30%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-asr-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-asr-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash</td><td>国际</td><td>600</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash</td><td>国际</td><td>600</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -9929,112 +9961,67 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "70%" }} />
+        <col style={{ width: "48%" }} />
 
-        <col style={{ width: "30%" }} />
+        <col style={{ width: "27%" }} />
+
+        <col style={{ width: "25%" }} />
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            **模型名称**
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            **每分钟调用次数（RPM）**
-          </th>
-        </tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-asr-flash-streaming
-          </td>
-
-          <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            1200
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-asr-flash-streaming
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-asr-flash-streaming</td><td rowSpan={2}>1200</td><td>200</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>200</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "50%" }} />
+        <col style={{ width: "40%" }} />
 
-        <col style={{ width: "25%" }} />
+        <col style={{ width: "17%" }} />
 
-        <col style={{ width: "25%" }} />
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "21%" }} />
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            **模型名称**
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            **服务部署范围**
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            **每分钟调用次数（RPM）**
-          </th>
-        </tr>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-asr-flash-streaming
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            1200
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-asr-flash-streaming
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-asr-flash-streaming</td><td>国际</td><td rowSpan={2}>1200</td><td>200</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>国际</td><td>200</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
     部署范围：欧盟
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "70%" }} />
+        <col style={{ width: "65%" }} />
 
-        <col style={{ width: "30%" }} />
+        <col style={{ width: "35%" }} />
       </colgroup>
 
-      <thead><tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr></thead>
-      <tbody><tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>1200</td></tr></tbody>
-    </table>
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>1200</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10042,11 +10029,43 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "65%" }} /><col style={{ width: "35%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-asr-flash-filetrans</span></p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-asr-flash-filetrans</span></p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-filetrans</td><td>600</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-filetrans</td><td>600</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "45%" }} /><col style={{ width: "25%" }} /><col style={{ width: "30%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-asr-flash-filetrans</span></p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-asr-flash-filetrans</span></p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-filetrans</td><td>国际</td><td>600</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-filetrans</td><td>国际</td><td>600</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10054,11 +10073,45 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "60%" }} /><col style={{ width: "40%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}>模型名称</th><th style={{ verticalAlign: "top" }}>每分钟调用次数（RPM）</th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}>qwen-audio-3.1-asr-flash-message</td><td style={{ verticalAlign: "top" }}>1200</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "48%" }} />
+
+        <col style={{ width: "27%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-message</td><td>1200</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "50%" }} /><col style={{ width: "20%" }} /><col style={{ width: "30%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}>模型名称</th><th style={{ verticalAlign: "top" }}>服务部署范围</th><th style={{ verticalAlign: "top" }}>每分钟调用次数（RPM）</th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}>qwen-audio-3.1-asr-flash-message</td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>1200</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "17%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "21%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-message</td><td>国际</td><td>1200</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10068,11 +10121,39 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   <Tab title="华北2（北京）">
     <Tabs>
       <Tab title="Qwen3-ASR-Flash-Filetrans">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40.075897%" }} /><col style={{ width: "59.924103%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash-filetrans</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>100</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "65%" }} />
+
+            <col style={{ width: "35%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-asr-flash-filetrans</td><td>100</td></tr>
+          </tbody>
+        </Table>
       </Tab>
 
       <Tab title="Qwen3-ASR-Flash">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40.052898%" }} /><col style={{ width: "59.947102%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>100</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "65%" }} />
+
+            <col style={{ width: "35%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-asr-flash</td><td>100</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -10080,17 +10161,65 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   <Tab title="新加坡">
     <Tabs>
       <Tab title="Qwen3-ASR-Flash-Filetrans">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.85%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.11%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash-filetrans</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>100</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "45%" }} />
+
+            <col style={{ width: "22%" }} />
+
+            <col style={{ width: "33%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-asr-flash-filetrans</td><td>国际</td><td>100</td></tr>
+          </tbody>
+        </Table>
       </Tab>
 
       <Tab title="Qwen3-ASR-Flash">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.83%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.13%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>100</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "45%" }} />
+
+            <col style={{ width: "22%" }} />
+
+            <col style={{ width: "33%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-asr-flash</td><td>国际</td><td>100</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.83%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.13%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>100</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3-asr-flash</td><td>美国</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10098,11 +10227,41 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40.052898%" }} /><col style={{ width: "59.947102%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash-realtime</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>20</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3-asr-flash-realtime</td><td>20</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.83%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.13%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash-realtime</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td rowSpan={3} style={{ verticalAlign: "top" }}><p>20</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3-asr-flash-realtime</td><td>国际</td><td>20</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10110,11 +10269,43 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "36.706532%" }} /><col style={{ width: "63.293468%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-asr</p></td><td rowSpan={6} style={{ verticalAlign: "top" }}><p>600</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-flash-2026-06-15</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-asr</td><td rowSpan={2}>600</td></tr>
+        <tr><td>fun-asr-flash-2026-06-15</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "31.98%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "54.98%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-asr</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-flash-2026-06-15</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>600</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-asr</td><td>国际</td><td>600</td></tr>
+        <tr><td>fun-asr-flash-2026-06-15</td><td>国际</td><td>600</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10122,11 +10313,48 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "57.072217%" }} /><col style={{ width: "42.927783%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-realtime</p></td><td rowSpan={6} style={{ verticalAlign: "top" }}><p>20</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-realtime-2026-02-28</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-flash-8k-realtime</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-flash-8k-realtime-2026-01-28</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "48%" }} />
+
+        <col style={{ width: "27%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-asr-realtime</td><td rowSpan={4}>20</td><td>200</td></tr>
+        <tr><td>fun-asr-realtime-2026-02-28</td><td>200</td></tr>
+        <tr><td>fun-asr-flash-8k-realtime</td><td>1500</td></tr>
+        <tr><td>fun-asr-flash-8k-realtime-2026-01-28</td><td>1500</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "49.63%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "37.33%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-realtime</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>20</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "17%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "21%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-asr-realtime</td><td>国际</td><td>20</td><td>200</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10134,11 +10362,58 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "49.9925%" }} /><col style={{ width: "50.0075%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-v2</p></td><td rowSpan={4} style={{ verticalAlign: "top" }}><p>20</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-8k-v2</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "48%" }} />
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "49.9925%" }} /><col style={{ width: "50.0075%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-v2</p></td><td style={{ verticalAlign: "top" }}><p>1,200</p></td></tr></tbody></table>
+        <col style={{ width: "27%" }} />
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>同时处理中任务数量（并发数）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>20</p></td><td style={{ verticalAlign: "top" }}><p>100</p></td></tr></tbody></table>
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>paraformer-realtime-v2</td><td rowSpan={2}>20</td><td>100</td></tr>
+        <tr><td>paraformer-realtime-8k-v2</td><td>1500</td></tr>
+      </tbody>
+    </Table>
+
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>paraformer-v2</td><td>1,200</td></tr>
+      </tbody>
+    </Table>
+
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "30%" }} />
+
+        <col style={{ width: "30%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>同时处理中任务数量（并发数）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>paraformer-8k-v2</td><td>20</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10148,93 +10423,51 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "39.972401%" }} /><col style={{ width: "60.027599%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-tts-plus</span></p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-tts-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-tts-plus</span></p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-tts-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
-  </Tab>
-
-  <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "34.76%" }} />
+        <col style={{ width: "48%" }} />
 
-        <col style={{ width: "13.04%" }} />
+        <col style={{ width: "27%" }} />
 
-        <col style={{ width: "52.2%" }} />
+        <col style={{ width: "25%" }} />
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
-        </tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-tts-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            180
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-tts-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            180
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-tts-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            180
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-tts-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            180
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-tts-plus</td><td>180</td><td>30</td></tr>
+        <tr><td>qwen-audio-3.1-tts-flash</td><td>180</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.0-tts-plus</td><td>180</td><td>30</td></tr>
+        <tr><td>qwen-audio-3.0-tts-flash</td><td>180</td><td>100</td></tr>
       </tbody>
-    </table>
+    </Table>
+  </Tab>
+
+  <Tab title="新加坡">
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "17%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "21%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-tts-plus</td><td>国际</td><td>180</td><td>30</td></tr>
+        <tr><td>qwen-audio-3.1-tts-flash</td><td>国际</td><td>180</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.0-tts-plus</td><td>国际</td><td>180</td><td>30</td></tr>
+        <tr><td>qwen-audio-3.0-tts-flash</td><td>国际</td><td>180</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
@@ -10272,11 +10505,50 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "39.972401%" }} /><col style={{ width: "60.027599%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3.5-plus</p></td><td rowSpan={6} style={{ verticalAlign: "top" }}><p>3</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3.5-flash</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-plus</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-flash</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v2</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "48%" }} />
+
+        <col style={{ width: "27%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>cosyvoice-v3.5-plus</td><td rowSpan={5}>3</td><td>50</td></tr>
+        <tr><td>cosyvoice-v3.5-flash</td><td>100</td></tr>
+        <tr><td>cosyvoice-v3-plus</td><td>50</td></tr>
+        <tr><td>cosyvoice-v3-flash</td><td>100</td></tr>
+        <tr><td>cosyvoice-v2</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.76%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.2%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>3</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "17%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "21%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>cosyvoice-v3-plus</td><td>国际</td><td rowSpan={2}>3</td><td>50</td></tr>
+        <tr><td>cosyvoice-v3-flash</td><td>国际</td><td>100</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10284,97 +10556,39 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "41.176471%" }} />
+        <col style={{ width: "40%" }} />
 
-        <col style={{ width: "29.411765%" }} />
+        <col style={{ width: "30%" }} />
 
-        <col style={{ width: "29.411765%" }} />
+        <col style={{ width: "30%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
-          </th>
-
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
-          </th>
+          <th rowSpan={2}>模型名称</th>
+          <th colSpan={2}>限流条件（超出任一数值时触发限流）</th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗字符数</strong>
+          <th>
+            每分钟消耗字符数
 
-            > <strong>仅含输入字符数</strong>
+            > 仅含输入字符数
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            MiniMax/speech-2.8-hd
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            MiniMax/speech-02-hd
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            MiniMax/speech-2.8-turbo
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            MiniMax/speech-02-turbo
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            20,000
-          </td>
-        </tr>
+        <tr><td>MiniMax/speech-2.8-hd</td><td>20</td><td>20,000</td></tr>
+        <tr><td>MiniMax/speech-02-hd</td><td>20</td><td>20,000</td></tr>
+        <tr><td>MiniMax/speech-2.8-turbo</td><td>20</td><td>20,000</td></tr>
+        <tr><td>MiniMax/speech-02-turbo</td><td>20</td><td>20,000</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10384,7 +10598,21 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   <Tab title="华北2（北京）">
     <Tabs>
       <Tab title="Qwen3-TTS-Flash">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "29.231831%" }} /><col style={{ width: "70.768169%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "65%" }} />
+
+            <col style={{ width: "35%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-tts-flash</td><td>180</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -10392,7 +10620,23 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   <Tab title="新加坡">
     <Tabs>
       <Tab title="Qwen3-TTS-Flash">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.42%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "61.54%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "45%" }} />
+
+            <col style={{ width: "22%" }} />
+
+            <col style={{ width: "33%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-tts-flash</td><td>国际</td><td>180</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -10404,7 +10648,21 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   <Tab title="华北2（北京）">
     <Tabs>
       <Tab title="Qwen3-TTS-Flash-Realtime">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "29.231831%" }} /><col style={{ width: "70.768169%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash-realtime</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "65%" }} />
+
+            <col style={{ width: "35%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-tts-flash-realtime</td><td>180</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -10412,7 +10670,23 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   <Tab title="新加坡">
     <Tabs>
       <Tab title="Qwen3-TTS-Flash-Realtime">
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25.42%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "61.54%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash-realtime</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "45%" }} />
+
+            <col style={{ width: "22%" }} />
+
+            <col style={{ width: "33%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-tts-flash-realtime</td><td>国际</td><td>180</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -10422,7 +10696,21 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "49.9925%" }} /><col style={{ width: "50.0075%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型服务</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>Sambert系列模型</p></td><td style={{ verticalAlign: "top" }}><p>20</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型服务</th><th>每秒钟调用次数（RPS）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>Sambert系列模型</td><td>20</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10432,7 +10720,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ tableLayout: "fixed" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "40%" }} />
 
@@ -10441,28 +10729,18 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
         <col style={{ width: "30%" }} />
       </colgroup>
 
-      <thead><tr><th>模型 ID</th><th>每分钟请求数（RPM）</th><th>每分钟 Token 数（TPM）</th></tr></thead>
+      <thead>
+        <tr><th>模型 ID</th><th>每分钟请求数（RPM）</th><th>每分钟 Token 数（TPM）</th></tr>
+      </thead>
 
       <tbody>
-        <tr>
-          <td>
-            qwen-audio-3.1-understanding
-          </td>
-
-          <td>
-            1200
-          </td>
-
-          <td>
-            1000000
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-understanding</td><td>1200</td><td>1000000</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ tableLayout: "fixed" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "40%" }} />
 
@@ -10471,24 +10749,14 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
         <col style={{ width: "30%" }} />
       </colgroup>
 
-      <thead><tr><th>模型 ID</th><th>每分钟请求数（RPM）</th><th>每分钟 Token 数（TPM）</th></tr></thead>
+      <thead>
+        <tr><th>模型 ID</th><th>每分钟请求数（RPM）</th><th>每分钟 Token 数（TPM）</th></tr>
+      </thead>
 
       <tbody>
-        <tr>
-          <td>
-            qwen-audio-3.1-understanding
-          </td>
-
-          <td>
-            1200
-          </td>
-
-          <td>
-            1000000
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-understanding</td><td>1200</td><td>1000000</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10498,7 +10766,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "65%" }} />
 
@@ -10506,24 +10774,13 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}><strong>模型名称</strong></th>
-          <th style={{ verticalAlign: "top" }}><strong>每分钟调用次数（RPM）</strong></th>
-        </tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-captioner
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            600
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-captioner</td><td>600</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10533,15 +10790,39 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 <Tabs>
   <Tab title="华北2（北京）">
-| 模型名称                    | 每分钟调用次数（RPM） |
-| ----------------------- | ------------ |
-| qwen-audio-3.1-tts-next | 180          |
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-tts-next</td><td>180</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-| 模型名称                    | 每分钟调用次数（RPM） |
-| ----------------------- | ------------ |
-| qwen-audio-3.1-tts-next | 180          |
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-tts-next</td><td>180</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10549,7 +10830,43 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 #### Qwen-Audio-Live <span id="qwen-audio-live-rate-limit" />
 
-WebSocket 最多同时保持 5 条连接。
+<Tabs>
+  <Tab title="华北2（北京）">
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "55%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>默认并发数（WebSocket 连接数）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-live</td><td>5</td></tr>
+      </tbody>
+    </Table>
+  </Tab>
+
+  <Tab title="新加坡">
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "55%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>默认并发数（WebSocket 连接数）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-live</td><td>5</td></tr>
+      </tbody>
+    </Table>
+  </Tab>
+</Tabs>
 
 #### Qwen-Audio-Realtime <span id="739e085c10fxx" /> <span id="实时语音对话" />
 
@@ -10557,217 +10874,96 @@ WebSocket 最多同时保持 5 条连接。
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "41.176471%" }} />
+        <col style={{ width: "37%" }} />
 
-        <col style={{ width: "29.411765%" }} />
+        <col style={{ width: "21%" }} />
 
-        <col style={{ width: "29.411765%" }} />
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "20%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
+          <th rowSpan={2}>模型名称</th>
+
+          <th colSpan={2}>
+            限流条件（超出任一数值时触发限流）
+
+            > 以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制
           </th>
 
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
-
-            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
-          </th>
+          <th rowSpan={2}>默认并发数</th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗Token数（TPM）</strong>
+          <th>
+            每分钟消耗Token数（TPM）
 
-            > <strong>含输入与输出Token</strong>
+            > 含输入与输出Token
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-realtime-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-realtime-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-realtime-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-realtime-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-realtime-plus</td><td>60</td><td>100,000</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.1-realtime-flash</td><td>60</td><td>100,000</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-plus</td><td>60</td><td>100,000</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-flash</td><td>60</td><td>100,000</td><td>100</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "29.16%" }} />
+        <col style={{ width: "30%" }} />
 
-        <col style={{ width: "29.16%" }} />
+        <col style={{ width: "16%" }} />
 
-        <col style={{ width: "20.8%" }} />
+        <col style={{ width: "17%" }} />
 
-        <col style={{ width: "20.88%" }} />
+        <col style={{ width: "19%" }} />
+
+        <col style={{ width: "18%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
+          <th rowSpan={2}>模型名称</th>
+          <th rowSpan={2}>服务部署范围</th>
+
+          <th colSpan={2}>
+            限流条件（超出任一数值时触发限流）
+
+            > 以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制
           </th>
 
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
-
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
-
-            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
-          </th>
+          <th rowSpan={2}>默认并发数</th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗Token数（TPM）</strong>
+          <th>
+            每分钟消耗Token数（TPM）
 
-            > <strong>含输入与输出Token</strong>
+            > 含输入与输出Token
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-realtime-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-realtime-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-realtime-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-realtime-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            60
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-realtime-plus</td><td>国际</td><td>60</td><td>100,000</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.1-realtime-flash</td><td>国际</td><td>60</td><td>100,000</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-plus</td><td>国际</td><td>60</td><td>100,000</td><td>100</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-flash</td><td>国际</td><td>60</td><td>100,000</td><td>100</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10777,137 +10973,84 @@ WebSocket 最多同时保持 5 条连接。
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "39.972401%" }} />
+        <col style={{ width: "40%" }} />
 
-        <col style={{ width: "29.967801%" }} />
+        <col style={{ width: "30%" }} />
 
-        <col style={{ width: "30.059798%" }} />
+        <col style={{ width: "30%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
-          </th>
+          <th rowSpan={2}>模型名称</th>
 
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
+          <th colSpan={2}>
+            限流条件（超出任一数值时触发限流）
 
-            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+            > 以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制
           </th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗Token数（TPM）</strong>
+          <th>
+            每分钟消耗Token数（TPM）
 
-            > <strong>含输入与输出Token</strong>
+            > 含输入与输出Token
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-livetranslate-flash
-          </td>
-
-          <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            100
-          </td>
-
-          <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-livetranslate-flash-2025-12-01
-          </td>
-        </tr>
+        <tr><td>qwen3-livetranslate-flash</td><td rowSpan={2}>100</td><td rowSpan={2}>100,000</td></tr>
+        <tr><td>qwen3-livetranslate-flash-2025-12-01</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "34.76%" }} />
+        <col style={{ width: "36%" }} />
 
-        <col style={{ width: "13.04%" }} />
+        <col style={{ width: "18%" }} />
 
-        <col style={{ width: "26.06%" }} />
+        <col style={{ width: "22%" }} />
 
-        <col style={{ width: "26.14%" }} />
+        <col style={{ width: "24%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
-          </th>
+          <th rowSpan={2}>模型名称</th>
+          <th rowSpan={2}>服务部署范围</th>
 
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
+          <th colSpan={2}>
+            限流条件（超出任一数值时触发限流）
 
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
-
-            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+            > 以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制
           </th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗Token数（TPM）</strong>
+          <th>
+            每分钟消耗Token数（TPM）
 
-            > <strong>含输入与输出Token</strong>
+            > 含输入与输出Token
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-livetranslate-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            100
-          </td>
-
-          <td rowSpan={2} style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-livetranslate-flash-2025-12-01
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-        </tr>
+        <tr><td>qwen3-livetranslate-flash</td><td>国际</td><td rowSpan={2}>100</td><td rowSpan={2}>100,000</td></tr>
+        <tr><td>qwen3-livetranslate-flash-2025-12-01</td><td>国际</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -10917,153 +11060,86 @@ WebSocket 最多同时保持 5 条连接。
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "39.972401%" }} />
+        <col style={{ width: "40%" }} />
 
-        <col style={{ width: "29.967801%" }} />
+        <col style={{ width: "30%" }} />
 
-        <col style={{ width: "30.059798%" }} />
+        <col style={{ width: "30%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
-          </th>
+          <th rowSpan={2}>模型名称</th>
 
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
+          <th colSpan={2}>
+            限流条件（超出任一数值时触发限流）
 
-            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+            > 以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制
           </th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗Token数（TPM）</strong>
+          <th>
+            每分钟消耗Token数（TPM）
 
-            > <strong>含输入与输出Token</strong>
+            > 含输入与输出Token
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.8-livetranslate-flash-realtime
-          </td>
-
-          <td rowSpan={5} style={{ verticalAlign: "top" }}>
-            10
-          </td>
-
-          <td rowSpan={5} style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime-2026-05-19
-          </td>
-        </tr>
+        <tr><td>qwen3.8-livetranslate-flash-realtime</td><td rowSpan={3}>10</td><td rowSpan={3}>100,000</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime-2026-05-19</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "34.76%" }} />
+        <col style={{ width: "36%" }} />
 
-        <col style={{ width: "13.04%" }} />
+        <col style={{ width: "18%" }} />
 
-        <col style={{ width: "26.06%" }} />
+        <col style={{ width: "22%" }} />
 
-        <col style={{ width: "26.14%" }} />
+        <col style={{ width: "24%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型名称</strong>
-          </th>
+          <th rowSpan={2}>模型名称</th>
+          <th rowSpan={2}>服务部署范围</th>
 
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
+          <th colSpan={2}>
+            限流条件（超出任一数值时触发限流）
 
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>限流条件（超出任一数值时触发限流）</strong>
-
-            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+            > 以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制
           </th>
         </tr>
 
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟调用次数（RPM）</strong>
-          </th>
+          <th>每分钟调用次数（RPM）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>每分钟消耗Token数（TPM）</strong>
+          <th>
+            每分钟消耗Token数（TPM）
 
-            > <strong>含输入与输出Token</strong>
+            > 含输入与输出Token
           </th>
         </tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.8-livetranslate-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td rowSpan={5} style={{ verticalAlign: "top" }}>
-            10
-          </td>
-
-          <td rowSpan={5} style={{ verticalAlign: "top" }}>
-            100,000
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime-2026-05-19
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-        </tr>
+        <tr><td>qwen3.8-livetranslate-flash-realtime</td><td>国际</td><td rowSpan={3}>10</td><td rowSpan={3}>100,000</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime</td><td>国际</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime-2026-05-19</td><td>国际</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -11075,11 +11151,41 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "39.880405%" }} /><col style={{ width: "60.119595%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>voice-enrollment</p></td><td style={{ verticalAlign: "top" }}><p>10</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>voice-enrollment</td><td>10</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.68%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.28%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每秒钟调用次数（RPS）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>voice-enrollment</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>10</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>voice-enrollment</td><td>国际</td><td>10</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -11087,11 +11193,41 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "39.880405%" }} /><col style={{ width: "60.119595%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-voice-enrollment</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-voice-enrollment</td><td>180</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "34.68%" }} /><col style={{ width: "13.04%" }} /><col style={{ width: "52.28%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-voice-enrollment</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
+
+        <col style={{ width: "22%" }} />
+
+        <col style={{ width: "33%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-voice-enrollment</td><td>国际</td><td>180</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -11105,7 +11241,22 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "50%" }} /><col style={{ width: "50%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>每分钟调用次数（RPM）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-music-preview</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-music-v1</p></td><td style={{ verticalAlign: "top" }}><p>180</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
+
+        <col style={{ width: "35%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-music-preview</td><td>180</td></tr>
+        <tr><td>fun-music-v1</td><td>180</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 

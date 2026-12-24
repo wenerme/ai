@@ -161,3 +161,71 @@ Turbo mode (`enable_turbo_mode`, a control on the subgraph node) is on by defaul
 │       ├── qwen-image-edit-2511-multiple-angles-lora.safetensors
 │       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
 ```
+
+## Qwen-Image-Edit-2511 Int8 image editing workflow
+
+### Qwen-Image-Edit-2511 Int8: Image Edit {#image_qwen_image_edit_2511_int8}
+
+Edit one image with the Int8 Convrot build of Qwen-Image-Edit-2511. It is the same edit model on an 8-bit quantised checkpoint, which ComfyUI publishes beside the bf16 file: the same instructions and the same LoRAs apply, and sampling is quicker on most GPUs.
+
+[Qwen-Image-Edit-2511 Int8 workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;Qwen Image Edit 2511 Int8: Image Edit&quot; in Template Library
+  
+
+**Input material**
+
+Upload this file to the `LoadImage` node:
+
+  
+    `LoadImage` node 41 · `lily_girl_blue.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [lily_girl_blue.png]
+</div>
+
+**Example output**
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [Input image]
+  [Qwen-Image-Edit-2511 Int8 example output]
+</div>
+
+The whole edit pipeline sits in the **Image Edit (Qwen-Image 2511 Int8)** subgraph. Open the template, write the change you want in the subgraph prompt box, load your picture, and queue the workflow. It samples 40 steps at CFG 3, which is the Qwen reference pass described in the workflow note. Turning on the subgraph's `Enable 4steps LoRA?` switch drops it to 4 steps and CFG 1 with the Lightning LoRA. The edited image is written to `ComfyUI/output/` from the `SaveImageAdvanced` node under the `Qwen_Edit_2511` prefix.
+
+The text encoder and VAE are the same files the other Qwen-Image-Edit-2511 templates use. Only the diffusion model changes.
+
+**Model downloads for this workflow**
+
+  
+    Place in <code>ComfyUI/models/diffusion_models/</code>
+  
+  
+    Place in <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Place in <code>ComfyUI/models/vae/</code>
+  
+  
+    Place in <code>ComfyUI/models/loras/</code>
+  
+
+**Model storage location**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── qwen_image_edit_2511_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
+│       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
+```

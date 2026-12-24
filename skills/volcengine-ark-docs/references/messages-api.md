@@ -547,6 +547,18 @@
 
 `tools.name`
 
+**defer_loading** `boolean` `默认值 false` | 延迟加载
+
+`tools.defer_loading`
+
+是否延迟加载该工具的完整参数定义。设为 `true` 时，模型初始仅接收工具名称和描述，待客户端在 `tool_result` 中返回 `tool_reference` 后加载完整参数 Schema。默认值为 `false`。
+
+使用时，`tools` 中至少需要保留一个未设置 `defer_loading` 的工具。
+
+> **说明**
+>
+> 当前仅 `DeepSeek-V4.1-Flash` 系列的 `261017`、`261214` 版本支持该字段。
+
 **description** `string` | 工具说明
 
 `tools.description`

@@ -1,12 +1,12 @@
 ---
 title: "Boogu-Image-0.1 en ComfyUI: generación y edición de imágenes de 10B"
 description: "Genera y edita imágenes con la familia Boogu-Image-0.1 de Apache-2.0 en ComfyUI: Turbo en 4 pasos, el modelo Base para ajuste fino y la variante Edit."
-translationSourceHash: 4647a45a
+translationSourceHash: 4907cf8d
 translationFrom: tutorials/image/boogu/boogu-image-0.1.mdx
 translationBlockHashes:
   "_intro": d66f5216
   "Boogu-Image-0.1-Turbo text-to-image workflow": 50be67a4
-  "Boogu-Image-0.1-Edit image editing workflow": 40ca64bc
+  "Boogu-Image-0.1-Edit image editing workflow": e658251a
 ---
 
 **Boogu-Image-0.1** es una familia de modelos unificados de código abierto con licencia Apache-2.0 para la generación y edición de imágenes. Utiliza un sistema que integra comprensión y generación para ofrecer un rendimiento competitivo en fotografía, renderizado de texto, estilización y tareas de edición de imágenes.
@@ -122,6 +122,64 @@ Sube este archivo al nodo `LoadImage` correspondiente:
 ├── 📂 models/
 │   ├── 📂 diffusion_models/
 │   │   └── boogu_image_edit_fp8_scaled.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_8b_fp8_scaled.safetensors
+│   └── 📂 vae/
+│       └── ae.safetensors
+```
+
+### Boogu image 0.1 Edit Int8 {#image_boogu_image_0_1_edit_int8}
+
+Edita una imagen con el formato Int8 Convrot de Boogu-Image-0.1-Edit. Es el mismo modelo de edición de 10B que el flujo de trabajo de arriba sobre el checkpoint cuantizado, que la descripción de la plantilla presenta con mejor calidad que FP8 y una ejecución más rápida.
+
+[Vista previa del flujo de trabajo de Boogu image 0.1 Edit Int8]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca &quot;Boogu image 0.1 Edit Int8&quot; en la Biblioteca de plantillas
+  
+
+**Materiales de entrada**
+
+Sube este archivo al nodo `LoadImage` correspondiente:
+
+  
+    Nodo `LoadImage` 32 · `giant_tulip_wanderer.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [giant_tulip_wanderer.png]
+</div>
+
+**Salida de ejemplo**
+
+![Salida de ejemplo de Boogu image 0.1 Edit Int8](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_boogu_image_0_1_edit_int8.png)
+
+Escribe el cambio que quieres en el prompt del subgrafo **Image Edit (Boogu Image Edit)**, por ejemplo reemplazar el fondo manteniendo el sujeto, y luego pon el flujo de trabajo en cola. Un paso de redimensionado escala primero la entrada a un recuento de píxeles objetivo: sube sus megapíxeles hacia 4 para obtener más resolución, o deja ese nodo en bypass para editar al tamaño original. El nodo **Image Compare** del flujo de trabajo muestra el antes y el después lado a lado, y el resultado se guarda en `ComfyUI/output/`.
+
+### Descargas de modelos de Boogu image 0.1 Edit Int8
+
+El codificador de texto y el VAE son los mismos archivos que usa el flujo de trabajo Edit de arriba. Solo cambia el modelo de difusión.
+
+  
+    Modelo de difusión Int8 para Boogu-Image-0.1-Edit.
+  
+  
+    Codificador de texto para Boogu-Image-0.1-Edit.
+  
+  
+    VAE para Boogu-Image-0.1-Edit.
+  
+
+**Ubicación de almacenamiento de los modelos**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── boogu_image_edit_int8_convrot.safetensors
 │   ├── 📂 text_encoders/
 │   │   └── qwen3vl_8b_fp8_scaled.safetensors
 │   └── 📂 vae/

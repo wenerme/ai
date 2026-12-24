@@ -1,7 +1,7 @@
 ---
 title: "Пример рабочего процесса Krea-2 в ComfyUI"
 description: "Krea 2: модель текст в изображение с высокой эстетикой и стилистическим разнообразием. Два варианта: RAW (базовый) и Turbo (дистиллированный)."
-translationSourceHash: a3326ab3
+translationSourceHash: 3adbb3e3
 translationFrom: tutorials/image/krea/krea-2.mdx
 translationBlockHashes:
   "_intro": 7dcc4be5
@@ -9,6 +9,7 @@ translationBlockHashes:
   "Available Model Weights": 39b56045
   "Krea-2 Turbo text-to-image workflow": 25ca509b
   "Krea-2 Turbo style reference workflow": f62774bc
+  "Krea-2 Int8 text-to-image workflow": f68f17f3
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/17GiSs-YOZw?si=sUXPPOargSSttMpe" title="krea.ai 2 is back and this time the weights are OPEN." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -230,4 +231,51 @@ Krea также выпустила набор LoRA стилей для Krea 2. �
 │   │   └── qwen_image_vae.safetensors
 │   └── 📂 loras/
 │       └── krea2_style_reference.safetensors
+```
+
+## Рабочий процесс Krea-2 Int8: текст в изображение
+
+### Krea-2 Int8: текст в изображение {#image_krea2_turbo_t2i_int8}
+
+Генерация изображения по тексту со сборкой Int8 Convrot модели Krea 2 Turbo. Это тот же дистиллированный конвейер на 8 шагов, что и в рабочем процессе «текст в изображение» выше, но на квантованном чекпойнте, который ComfyUI публикует ради более быстрой выборки при качестве выше FP8.
+
+[Превью рабочего процесса Krea-2 Int8: текст в изображение]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «Krea-2 Int8: Text to Image» в библиотеке шаблонов
+  
+
+Шаблон не принимает файлов на вход: введите промпт, выберите разрешение и поставьте его в очередь. Внутри подграфа **Text to Image (Krea-2 Turbo)** он выполняет 8 шагов при CFG 1 с включённым улучшением промпта, то есть с теми же значениями по умолчанию, что и в рабочем процессе выше. LoRA стилей по умолчанию выключены: включите `Enable LoRA?` в подграфе и выберите стиль в узле **CustomCombo**, который сам подставит триггерное слово. Изображение сохраняется в `ComfyUI/output/`.
+
+**Загрузка моделей для этого рабочего процесса**
+
+  
+    krea2_turbo_int8_convrot.safetensors
+  
+  
+    qwen3vl_4b_fp8_scaled.safetensors: текстовый энкодер Qwen3VL-4B
+  
+  
+    qwen_image_vae.safetensors
+  
+  
+    Все LoRA стилей на Hugging Face
+  
+
+Разместите файлы в следующих папках:
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── krea2_turbo_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_4b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
+│       └── krea2_darkbrush.safetensors (and any other style LoRAs)
 ```

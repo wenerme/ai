@@ -80,6 +80,46 @@ Upload these files to the matching `LoadImage` nodes:
 
 The workflow calls Nano Banana Pro four times, once per animation, and each call runs at 2K. Replace the loaded sprite with your own character, and edit the four prompts to change the art style or the actions.
 
+## 360 full-body turnaround workflow
+
+Turn one character photo into a reference sheet: four close-up headshots and four full-body views (front, half turn, side profile, back) on a white background, stitched side by side. Use it to brief a 3D reconstruction, a character LoRA, or any workflow that needs consistent views of the same subject.
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;360 Full-body Turnaround&quot; in Template Library
+  
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/templates-character_sheet.mp4"></video>
+
+**Input materials**
+
+  
+    `LoadImage` node 1 · the character photo to turn around
+  
+
+One run makes two Nano Banana Pro calls at 2K: a 9:16 pass for the headshots and a 16:9 pass for the full-body views. It saves the close-ups, the full-body strip, and both stitched into one sheet. Replace the loaded photo with your own character, and edit the two prompts to change the framing or the outfit.
+
+## Photo to blueprint to model workflow
+
+Turn a photo of a real building into an architectural blueprint, then into a miniature scale model. Nano Banana Pro draws the blueprint with plan, elevation and section views, then uses the photo and the blueprint together as references for the model shot. Replace the loaded photo with your own building, and edit the two prompts: the second prompt names a purple house, so it overrides the building in the photo until you change it.
+
+[Photo to blueprint to model workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;Photo to Blueprint to Model&quot; in Template Library
+  
+
+**Input materials**
+
+  
+    `LoadImage` node 11 · the building photo to turn into a model
+  
+
 ## Which model should you pick?
 
 | Model | Best for |

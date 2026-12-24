@@ -121,3 +121,61 @@ Upload this file to the matching `LoadImage` node:
 │   └── 📂 vae/
 │       └── ae.safetensors
 ```
+
+### Boogu image 0.1 Edit Int8 {#image_boogu_image_0_1_edit_int8}
+
+Edit one image with the Int8 Convrot build of Boogu-Image-0.1-Edit. It is the same 10B editing model as the workflow above on the quantised checkpoint, which the template description gives as better quality than FP8 while running faster.
+
+[Boogu image 0.1 Edit Int8 workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;Boogu image 0.1 Edit Int8&quot; in Template Library
+  
+
+**Input materials**
+
+Upload this file to the matching `LoadImage` node:
+
+  
+    `LoadImage` node 32 · `giant_tulip_wanderer.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [giant_tulip_wanderer.png]
+</div>
+
+**Example output**
+
+![Boogu image 0.1 Edit Int8 example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_boogu_image_0_1_edit_int8.png)
+
+Write the change you want in the prompt of the **Image Edit (Boogu Image Edit)** subgraph, for example replacing the background while keeping the subject, then queue the workflow. A resize step scales the input to a target pixel count first: raise its megapixels toward 4 for higher resolution, or bypass that node to edit at the original size. The **Image Compare** node in the workflow shows the before and after side by side, and the result is saved to `ComfyUI/output/`.
+
+### Boogu image 0.1 Edit Int8 model downloads
+
+The text encoder and VAE are the same files the Edit workflow above uses. Only the diffusion model changes.
+
+  
+    Int8 diffusion model for Boogu-Image-0.1-Edit.
+  
+  
+    Text encoder for Boogu-Image-0.1-Edit.
+  
+  
+    VAE for Boogu-Image-0.1-Edit.
+  
+
+**Model Storage Location**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── boogu_image_edit_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_8b_fp8_scaled.safetensors
+│   └── 📂 vae/
+│       └── ae.safetensors
+```

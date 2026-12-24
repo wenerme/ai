@@ -1,13 +1,13 @@
 ---
 title: "Seedance 2.5 - KI-Videogenerierung mit Audio"
 description: "Erstellen Sie 30-Sekunden-Videos mit synchronem Audio, multimodaler Referenzsteuerung und präziser Bearbeitung mit Seedance 2.5 in ComfyUI"
-translationSourceHash: 90083812
+translationSourceHash: b53d7ed0
 translationFrom: tutorials/partner-nodes/bytedance/seedance-2-5.mdx
 translationBlockHashes:
   "_intro": b6589680
   "What Seedance 2.5 is good at": 0ea4fcd9
   "Example outputs": 23304d99
-  "Available workflows": 6b78bf1f
+  "Available workflows": b6a9353c
   "Get started": 30f9b70a
 ---
 
@@ -38,26 +38,28 @@ Bild zu Video: animiert ein einzelnes Bild zu einem 1080p-Clip mit Ton, Musik un
 
 ## Verfügbare Workflows
 
+#
+
 ### Text zu Video (T2V)
 
-Generieren Sie aus einem Text-Prompt ein 30-sekündiges cineastisches Video mit synchronem Ton und Musik. Der Node unterstützt Ausgabeauflösungen von 480p, 720p, 1080p und 4K.
+Generieren Sie ein 30-sekündiges cineastisches Video aus einem Text-Prompt, mit synchronisiertem Ton und Musik. Der Node unterstützt Ausgabeauflösungen von 480p, 720p, 1080p und 4K.
 
 <video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_seedance2_5_t2v.mp4"></video>
 
   
-    Testen Sie den Text zu Video Workflow direkt auf Comfy Cloud.
+    Testen Sie den Text-zu-Video-Workflow sofort in Comfy Cloud.
   
   
-    Laden Sie die Workflow-JSON herunter.
+    Laden Sie das Workflow-JSON herunter.
   
 
-Eine eigene 1080p-Variante dieses Workflows ist ebenfalls verfügbar:
+Eine dedizierte 1080p-Variante dieses Workflows ist ebenfalls verfügbar:
 
   
-    Testen Sie den 1080p Text zu Video Workflow direkt auf Comfy Cloud.
+    Testen Sie den 1080p-Text-zu-Video-Workflow sofort in Comfy Cloud.
   
   
-    Laden Sie die Workflow-JSON herunter.
+    Laden Sie das Workflow-JSON herunter.
   
 
 ### Bild zu Video (I2V)
@@ -67,7 +69,7 @@ Animieren Sie ein einzelnes Bild zu einem 1080p-Videoclip mit synchronisiertem T
 <video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_seedance2_5_i2v_1080p.mp4"></video>
 
   
-    Testen Sie den Workflow für Bild zu Video direkt auf Comfy Cloud.
+    Testen Sie den Workflow Bild zu Video direkt auf Comfy Cloud.
   
   
     Laden Sie das Workflow-JSON herunter.
@@ -75,39 +77,39 @@ Animieren Sie ein einzelnes Bild zu einem 1080p-Videoclip mit synchronisiertem T
 
 Eingabematerialien
 
-Laden Sie dieses Beispielbild als Eingabe herunter, um den Workflow auszuprobieren:
+Laden Sie dieses Beispiel-Eingabebild herunter, um den Workflow auszuprobieren:
 
   
-    Beispielbild für die Eingabe herunterladen
+    Beispiel-Eingabebild herunterladen
   
 
-### Erstes und letztes Frame zu Video (FLF2V)
+### Vom ersten und letzten Bild zum Video (FLF2V)
 
-Geben Sie ein Startframe und ein Endframe an, und Seedance 2.5 erzeugt die Bewegung und die Übergänge dazwischen und fixiert dabei beide Endpunkte.
+Geben Sie ein Startbild und ein Endbild an, und Seedance 2.5 erzeugt die Bewegung und die Übergänge dazwischen und fixiert beide Endpunkte.
 
-[Vorschau des Seedance 2.5 FLF2V-Workflows]
+[Vorschau des FLF2V-Workflows für Seedance 2.5]
 
   
-    Testen Sie den First-Last-Frame-to-Video-Workflow direkt in Comfy Cloud.
+    Testen Sie den Workflow für erstes und letztes Bild zu Video sofort in Comfy Cloud.
   
   
-    Laden Sie das Workflow-JSON herunter.
+    Laden Sie die JSON-Datei des Workflows herunter.
   
 
 Eingabematerialien
 
-Laden Sie diese Beispiel-Eingabebilder herunter, um den Workflow auszuprobieren:
+Laden Sie diese Beispielbilder als Eingabe herunter, um den Workflow auszuprobieren:
 
   
-    Beispiel für das erste Frame herunterladen
+    Beispiel-Startbild herunterladen
   
   
-    Beispiel für das letzte Frame herunterladen
+    Beispiel-Endbild herunterladen
   
 
-### Referenz zu Video (R2V)
+### Referenz-zu-Video (R2V)
 
-Verwenden Sie Referenzbilder, Videoclips oder Audio, um die Konsistenz der Figuren, den visuellen Stil und den Bewegungsrhythmus in einer einzigen Ausgabe mit synchronisiertem Ton und lippensynchronisiertem Dialog zu steuern.
+Verwenden Sie Referenzbilder, Videoclips oder Audio, um Figurenkonsistenz, visuellen Stil und Bewegungsrhythmus in einer einzigen Ausgabe mit synchronisiertem Ton und lippensynchronem Dialog zu steuern.
 
 [Vorschau des Seedance 2.5 Referenz-zu-Video-Workflows]
 
@@ -128,34 +130,34 @@ Laden Sie dieses Beispiel-Eingabebild herunter, um den Workflow auszuprobieren:
 
 ### Blockout zu Video
 
-Geben Sie dem Modell ein Greybox-3D-Blockout, und es behält diese Kamerafahrt, das Staging und das Timing bei, während Referenzbilder Besetzung und Set bestimmen.
+Geben Sie dem Modell einen Greybox-3D-Blockout, und es behält diese Kamerabewegung, das Blocking und das Timing bei, während Referenzbilder die Besetzung und das Set definieren.
 
-Ein Blockout ist eine Low-Poly-Szene, die als schlichter, gleichmäßig beleuchteter Durchgang gerendert wird, meist aus Blender, Cinema 4D, Maya oder Unreal. Es legt fest, was ein Prompt nicht leisten kann: den Kamerapfad und die Objektivhöhe, wie Figuren ins Bild treten und es durchqueren, und wie lange jeder Beat dauert. Seedance 2.5 behandelt es als verbindlich für Kamera, Staging, Szenenfolge und Dauer und rendert dann das fertige Material darum herum.
+Ein Blockout ist eine Low-Poly-Szene, die als einfacher, gleichmäßig beleuchteter Pass gerendert wird, typischerweise aus Blender, Cinema 4D, Maya oder Unreal. Es legt fest, was ein Prompt nicht festhalten kann: den Kamerapfad und die Objektivhöhe, wie Figuren ins Bild eintreten und es durchqueren, und wie lange jeder Beat dauert. Seedance 2.5 behandelt es als maßgebliche Vorgabe für Kamera, Blocking, Einstellungsreihenfolge und Dauer und rendert anschließend fertiges Filmmaterial darum herum.
 
-Damit wird die 3D-Szene zum Ort, an dem Sie die Einstellung inszenieren. Verschieben Sie eine Figur oder einen Kamera-Key im Layout, folgt die nächste Generierung, ohne dass Sie die Einstellungsbeschreibung neu schreiben. Ein Blockout kann auch mehrere Einstellungen samt ihren Schnitten enthalten, sodass eine einzige Generierung als geschnittene Sequenz zurückkommt.
+Damit wird die 3D-Szene zu dem Ort, an dem Sie die Einstellung inszenieren. Verschieben Sie eine Figur oder einen Kamera-Key im Layout, folgt die nächste Generierung, ohne dass Sie die Einstellungsbeschreibung neu eingeben müssen. Ein Blockout kann auch mehrere Einstellungen und deren Schnitte enthalten, sodass eine einzelne Generierung als geschnittene Sequenz zurückkommen kann.
 
-Der Prompt muss weiterhin zum Layout passen. Wenn eine Änderung einer Zeile im Prompt widerspricht, etwa einer Figur, die nun dorthin geht, wo sie laut Prompt stehen bleibt, ändern Sie diese Zeile mit.
+Der Prompt muss weiterhin mit dem Layout übereinstimmen. Wenn eine Änderung einer Zeile im Prompt widerspricht, etwa einer Figur, die nun läuft, während der Prompt besagt, dass sie an Ort und Stelle bleibt, ändern Sie auch diese Zeile.
 
 Community-Workflows nutzen dieses Setup für:
 
-- **Previz bis Final**: ein grobes Layout blocken und dann die fertige Einstellung mit echter Besetzung und echtem Set aus Referenzstills generieren
-- **Kamera-Replikation**: eine abgenommene Kamerafahrt einmal aufbauen und neue Figuren und Orte hineinsetzen
-- **Action und Choreografie**: Kampf-Beats, Tanz, Stunts und Massenbewegung in 3D ausarbeiten, wo das Timing exakt ist
-- **Mehreinstellungs-Sequenzen**: zuerst den Schnitt blocken und die Einstellungen dann in einem Durchgang generieren, damit Tempo und Kontinuität erhalten bleiben
+- **Vom Previz zum Final:** ein grobes Layout blocken und dann die fertige Einstellung mit der echten Besetzung und dem echten Set anhand von Referenzstandbildern generieren
+- **Kamerareplikation:** eine freigegebene Kamerabewegung einmal inszenieren und dann neue Figuren und Schauplätze hineinsetzen
+- **Action und Choreografie:** Kampf-Beats, Tanz, Stunts und Massenbewegungen in 3D ausarbeiten, wo das Timing exakt ist
+- **Sequenzen mit mehreren Einstellungen:** zuerst den Schnitt blocken und dann die Einstellungen in einem Durchlauf generieren, damit Tempo und Kontinuität erhalten bleiben
 
-[Vorschau des Seedance 2.5 Blockout-zu-Video-Workflows]
+[Vorschau des Workflows „Blockout zu Video“ für Seedance 2.5]
 
   
-    Laden Sie die Workflow-JSON herunter.
+    Laden Sie die JSON-Datei des Workflows herunter.
   
 
-Verbinden Sie das Blockout mit `video_1` und je ein Bild pro Figur, Requisite oder Ort mit `image_1`, `image_2` und so weiter. Benennen Sie die Rolle jeder Referenz in den ersten Zeilen des Prompts und stellen Sie die Dauer dann auf die Länge des Blockouts ein, von 4 bis 30 Sekunden. Lassen Sie `auto_downscale` eingeschaltet, wenn ein Referenzvideo das Pixelbudget der gewählten Auflösung übersteigt.
+Verbinden Sie den Blockout mit `video_1` und je ein Bild pro Figur, Requisite oder Schauplatz mit `image_1`, `image_2` und so weiter. Benennen Sie die Rolle jeder Referenz in den ersten Zeilen des Prompts und stellen Sie dann die Dauer auf die Länge des Blockouts ein, von 4 bis 30 Sekunden. Lassen Sie `auto_downscale` aktiviert, wenn ein Referenzvideo das Pixelbudget der ausgewählten Auflösung überschreitet.
 
-Halten Sie den Durchgang untexturiert und gleichmäßig beleuchtet, damit das Modell ihn als Layout liest und nicht als den Look der Einstellung. Überlassen Sie das Timing dem Blockout: zusätzliche Einstellungsbeschreibungen oder erneut genannte Zeitstempel im Prompt konkurrieren damit.
+Lassen Sie den Pass untexturiert und gleichmäßig ausgeleuchtet, damit das Modell ihn als Layout und nicht als das Aussehen der Einstellung interpretiert. Überlassen Sie das Timing dem Blockout: zusätzliche Einstellungsbeschreibungen oder erneut genannte Zeitstempel im Prompt konkurrieren damit.
 
 Eingabematerialien
 
-Laden Sie das Beispiel-Blockout und ein Referenzbild herunter, um den Workflow auszuprobieren:
+Laden Sie den Beispiel-Blockout und ein Referenzbild herunter, um den Workflow auszuprobieren:
 
   
     Beispiel-3D-Blockout herunterladen
@@ -168,15 +170,13 @@ Laden Sie das Beispiel-Blockout und ein Referenzbild herunter, um den Workflow a
 
 Bearbeiten Sie vorhandene Videoclips, indem Sie Änderungen in natürlicher Sprache beschreiben. Ersetzen Sie Objekte, tauschen Sie Hintergründe aus, ändern Sie Szenen oder übertragen Sie Stile, während die ursprüngliche Komposition und Bewegung erhalten bleiben.
 
-Sie können einen vorhandenen Clip auch vorwärts oder rückwärts verlängern. Verbinden Sie den Clip als Referenzvideo, setzen Sie die Option **task_type** auf **extend** und beschreiben Sie die Fortsetzung im Prompt, zum Beispiel "extend forward", "extend backward" oder "continue". Die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, und ihr Seitenverhältnis folgt dem Quellclip.
-
-[Seedance 2.5 Video Editing Workflow-Vorschau]
+[Vorschau des Seedance 2.5 Video Editing Workflows]
 
   
-    Testen Sie den Video Editing-Workflow sofort auf Comfy Cloud.
+    Testen Sie den Video Editing Workflow sofort auf Comfy Cloud.
   
   
-    Laden Sie die Workflow-JSON herunter.
+    Laden Sie das Workflow-JSON herunter.
   
 
 Eingabematerialien
@@ -187,25 +187,50 @@ Laden Sie dieses Beispiel-Eingabevideo herunter, um den Workflow auszuprobieren:
     Beispiel-Eingabevideo herunterladen
   
 
+### Video verlängern
+
+Verlängern Sie einen vorhandenen Clip vorwärts oder rückwärts. Seedance 2.5 generiert nur das neue Segment, sodass Figuren, Ort und Look der Quelle in die Fortsetzung übernommen werden.
+
+[Vorschau des Seedance 2.5 Video Extend Workflows]
+
+  
+    Testen Sie den Video Extend Workflow sofort auf Comfy Cloud.
+  
+  
+    Laden Sie das Workflow-JSON herunter.
+  
+
+Eingabematerialien
+
+Laden Sie dieses Beispiel-Eingabevideo herunter, um den Workflow auszuprobieren:
+
+  
+    Beispiel-Eingabevideo herunterladen
+  
+
+Verbinden Sie den Clip mit `video_1` und behalten Sie `task_type` auf `extend`. Der Quellclip muss 1,9 bis 30 Sekunden lang sein, und das neue Segment ist 4 bis 30 Sekunden lang, entsprechend der von Ihnen festgelegten `duration`, standardmäßig 5 Sekunden. Sein Seitenverhältnis folgt dem Quellclip.
+
+Geben Sie die Richtung im Prompt an, zum Beispiel „extend forward“, „extend backward“ oder „continue“, und beschreiben Sie dann nur, was im neuen Segment passiert. Die Vorlage speichert zwei Dateien: die Erweiterung allein und den vollständigen Clip mit angehängter Erweiterung.
+
 ### Flash: schneller in 480p und 720p {#flash}
 
-Seedance 2.5 Flash ist die schnellere und günstigere Variante desselben Modells. Es rendert 480p- und 720p-Clips mit bis zu 30 Sekunden und akzeptiert bis zu 10 Referenzbilder, 5 Referenzvideos und 5 Referenzaudioclips. Setzen Sie **model** in einem beliebigen Seedance 2.5 Node auf `Seedance 2.5 Flash` oder starten Sie mit einer der drei Flash-Vorlagen.
+Seedance 2.5 Flash ist die schnellere, kostengünstigere Leistungsstufe desselben Modells. Es rendert 480p- und 720p-Clips von bis zu 30 Sekunden und akzeptiert bis zu 10 Referenzbilder, 5 Referenzvideos und 5 Referenzaudioclips. Setzen Sie **model** in einem beliebigen Seedance 2.5-Node auf `Seedance 2.5 Flash`, oder starten Sie mit einer der drei Flash-Vorlagen.
 
 <video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_bytedance_seedance2_5_flash_t2v.mp4"></video>
 
   
-    Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „Seedance 2.5 Flash: Text to Video“.
+    Laden Sie die JSON-Datei herunter oder suchen Sie in der Vorlagenbibliothek nach „Seedance 2.5 Flash: Text to Video“.
   
   
-    Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „Seedance 2.5 Flash: Image to Video“.
+    Laden Sie die JSON-Datei herunter oder suchen Sie in der Vorlagenbibliothek nach „Seedance 2.5 Flash: Image to Video“.
   
   
-    Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „Seedance 2.5 Flash: Reference to Video“.
+    Laden Sie die JSON-Datei herunter oder suchen Sie in der Vorlagenbibliothek nach „Seedance 2.5 Flash: Reference to Video“.
   
 
-### Draft-Modus (480p-Vorschau, dann 1080p oder 4K als finales Ergebnis)
+### Entwurfsmodus (480p-Vorschau, danach finales 1080p- oder 4K-Video)
 
-Der Draft-Modus rendert zuerst eine kostengünstige 480p-Vorschau und erzeugt daraus anschließend das finale Ergebnis in 1080p oder 4K. Er gilt für die Workflows Text to Video, First-Last-Frame to Video und Reference to Video. Vorlagen, Beispiel-Eingänge und Tipps zum Workflow finden Sie unter [Seedance 2.5 Draft-Modus](/de/tutorials/partner-nodes/bytedance/seedance-2-5-draft).
+Der Entwurfsmodus erzeugt zuerst eine kostengünstige 480p-Vorschau und anschließend aus diesem Entwurf das finale 1080p- oder 4K-Video. Er gilt für die Workflows Text to Video, First-Last-Frame to Video und Reference to Video. Unter [Seedance 2.5 Entwurfsmodus](/de/tutorials/partner-nodes/bytedance/seedance-2-5-draft) finden Sie die Vorlagen, Beispiel-Eingänge und Tipps für den Workflow.
 
 ## Loslegen
 

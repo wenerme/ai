@@ -1,8 +1,13 @@
 ---
 title: "Topaz Astra Video Creative Upscale - AIビデオアップスケーリング"
 description: "ComfyUIのTopaz Astraでビデオをアップスケールおよびエンハンス: オプションのapo-8フレーム補間付きのStarlight (Astra) Fastアップスケーリング"
-translationSourceHash: c5b6c1bd
+translationSourceHash: 99e06b76
 translationFrom: tutorials/partner-nodes/topaz/video-enhance-astra.mdx
+translationBlockHashes:
+  "_intro": b2223c32
+  "What Topaz Astra Video Creative Upscale is good at": 422c5126
+  "Topaz Astra: Video Creative Upscale": b14a780c
+  "Get started": 59e76e33
 ---
 
 Topaz Astra Video Creative Upscaleは、Topazパートナーノードを通じてComfyUIで利用できます。Starlight (Astra) Fastモデルを使用してビデオをアップスケールおよびエンハンスし、オプションでapo-8フレーム補間を組み合わせてフレームレートを向上させます。このワークフローはMP4入力を受け付け、エンハンスされたMP4出力を生成します。
@@ -17,6 +22,8 @@ Topaz Astra Video Creative Upscaleは、Topazパートナーノードを通じ�
 ## Topaz Astra: ビデオのクリエイティブアップスケール
 
 Starlight (Astra) Fastモデルを使用してビデオをアップスケールおよびエンハンスし、オプションのapo-8フレーム補間でモーションをスムーズにします。
+
+このテンプレートは非推奨の **Topaz Video Enhance (Legacy)** ノード（`TopazVideoEnhanceV2`）を使用しています。現在の **Topaz Video Enhance** ノードには、SDR ビデオ向けの **Starlight Fast 3** と、SDR または HDR ビデオ向けの **Starlight 2.7** が含まれます。
 
 [Topaz Astra Video Creative Upscaleワークフローのプレビュー]
 
@@ -40,13 +47,13 @@ Starlight (Astra) Fastモデルを使用してビデオをアップスケール�
 このワークフローは3つのノードを使用します:
 
 - **LoadVideo**: ソースビデオを提供します
-- **TopazVideoEnhanceV2**: コアノードで、`Starlight (Astra) Fast`アップスケーラーモデルが設定されています
+- **Topaz Video Enhance (Legacy)**（`TopazVideoEnhanceV2`）: コアノードで、`Starlight (Astra) Fast`アップスケーラーモデルが設定されています
 - **SaveVideo**: エンハンスされたビデオを保存します
 
 ### 実行手順
 
 1. **ビデオを読み込む**: MP4ビデオを**LoadVideo**ノードに接続します
-2. **アップスケーラーを選択**: **TopazVideoEnhanceV2**ノードで`Starlight (Astra) Fast`を選択したままにします
+2. **アップスケーラーを選択**: **Topaz Video Enhance (Legacy)**ノードで`Starlight (Astra) Fast`を選択したままにします
 3. **解像度を設定**: `FullHD (1080p)`または`4K (2160p)`
 4. **オプションのフレーム補間**: 補間モデルを`apo-8`に切り替えてフレームレートを向上させます
 5. **キューをクリック**: `Ctrl+Enter`を押して生成します

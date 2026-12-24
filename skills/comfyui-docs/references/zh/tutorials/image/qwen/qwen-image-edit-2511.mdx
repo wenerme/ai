@@ -1,8 +1,12 @@
 ---
 title: "Qwen-Image-Edit-2511：ComfyUI 高一致性图像编辑"
 description: "在 ComfyUI 中使用 Qwen-Image-Edit-2511 编辑图像：角色与多人一致性更强，内置社区 LoRA，支持材质替换与几何构造线生成。"
-translationSourceHash: b3df9785
+translationSourceHash: b69b50e1
 translationFrom: tutorials/image/qwen/qwen-image-edit-2511.mdx
+translationBlockHashes:
+  "_intro": 499cab9e
+  "Qwen-Image-Edit-2511 ComfyUI Native Workflow Example": 6455d5d9
+  "Qwen-Image-Edit-2511 Int8 image editing workflow": 48b3c627
 ---
 
 **Qwen-Image-Edit-2511** 是 Qwen-Image-Edit-2509 的增强版本，具有多项改进，包括显著提升的一致性。该模型将 Qwen-Image 独特的文本渲染能力扩展到编辑任务，实现精准的文字编辑，同时具备语义/外观双重编辑能力。
@@ -160,5 +164,73 @@ Turbo 模式（`enable_turbo_mode`，子图节点上的控件）默认开启：4
 │   │   └── qwen_image_vae.safetensors
 │   └── 📂 loras/
 │       ├── qwen-image-edit-2511-multiple-angles-lora.safetensors
+│       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
+```
+
+## Qwen-Image-Edit-2511 Int8 图像编辑工作流
+
+### Qwen-Image-Edit-2511 Int8：图像编辑 {#image_qwen_image_edit_2511_int8}
+
+使用 Qwen-Image-Edit-2511 的 Int8 Convrot 版本编辑单张图像。它是同一个编辑模型，只是换成了 8 位量化检查点，ComfyUI 将其与 bf16 文件一同发布：指令相同，LoRA 也相同，在大多数 GPU 上采样更快。
+
+[Qwen-Image-Edit-2511 Int8 工作流预览]
+
+  
+    在 Comfy Cloud 中打开
+  
+  
+    下载 JSON，或在模板库中搜索「Qwen Image Edit 2511 Int8: Image Edit」
+  
+
+**输入材料**
+
+上传以下文件到 `LoadImage` 节点：
+
+  
+    `LoadImage` 节点 41 · `lily_girl_blue.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [lily_girl_blue.png]
+</div>
+
+**示例输出**
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [输入图像]
+  [Qwen-Image-Edit-2511 Int8 示例输出]
+</div>
+
+整条编辑流水线都在 **Image Edit (Qwen-Image 2511 Int8)** 子图中。打开模板，在子图的提示词框中写下你想要的修改，载入你的图片，然后排队运行工作流。它以 40 步、CFG 3 采样，这正是工作流注释中描述的 Qwen 参考配置。打开子图的 `Enable 4steps LoRA?` 开关后会降到 4 步、CFG 1，并加载 Lightning LoRA。编辑后的图像由 `SaveImageAdvanced` 节点写出到 `ComfyUI/output/`，文件名前缀为 `Qwen_Edit_2511`。
+
+文本编码器和 VAE 与其他 Qwen-Image-Edit-2511 模板使用的是同一批文件，只有 diffusion 模型不同。
+
+**本工作流的模型下载**
+
+  
+    放到 <code>ComfyUI/models/diffusion_models/</code>
+  
+  
+    放到 <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    放到 <code>ComfyUI/models/vae/</code>
+  
+  
+    放到 <code>ComfyUI/models/loras/</code>
+  
+
+**模型存储位置**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── qwen_image_edit_2511_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
 │       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
 ```

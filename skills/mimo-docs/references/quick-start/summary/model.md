@@ -49,7 +49,7 @@ The platform sets a model concurrency limit for each account. When the server lo
 <tr>
 <td><span style="display: inline-block; width: 100%; text-align: left;">`mimo-v2.6-pro-ultraspeed`</span></td>
 <td><span style="display: inline-block; width: 100%; text-align: left;">Context Window: 1M</span><br /><span style="display: inline-block; width: 100%; text-align: left;">Maximum Output: 128K</span></td>
-<td><span style="display: inline-block; width: 100%; text-align: left;">Customized services available, please [contact us](https://mimo.mi.com/platform/contact?userId=2451887661)</span></td>
+<td><span style="display: inline-block; width: 100%; text-align: left;">Customized services available, please [contact us](https://mimo.mi.com/platform/console/support/tickets/create?userId=2451887661)</span></td>
 </tr>
 </tbody>
 </table>

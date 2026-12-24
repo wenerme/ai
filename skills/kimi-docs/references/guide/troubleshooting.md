@@ -101,7 +101,7 @@ agent:
 
 > [accordion] 可以先体验模型，再决定是否充值吗？
 >
-> 可以先在 [Playground](https://platform.kimi.com/playground) 做最小化测试，确认模型和提示词是否适合你的场景；也可以在编码调试阶段使用 [MoonPalace 调试工具](use-moonpalace.md) 捕获完整请求。可用模型与赠券适用范围以 Playground 和账户页面的实际显示为准。
+> 可以先在 [Playground](https://platform.kimi.com/console/projects/playground) 做最小化测试，确认模型和提示词是否适合你的场景；也可以在编码调试阶段使用 [MoonPalace 调试工具](use-moonpalace.md) 捕获完整请求。可用模型与赠券适用范围以 Playground 和账户页面的实际显示为准。
 
 > [accordion] 使用 `tool_calls` 时模型反复调用同一个工具，怎么办？
 >

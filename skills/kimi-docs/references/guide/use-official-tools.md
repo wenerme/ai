@@ -35,7 +35,7 @@ Kimi 开放平台提供一批官方工具，你可以将它们集成到自己的
 
 ## 完整示例：调用 `web_search` 官方工具
 
-以下 Python 示例以 `web-search` 官方工具为例，演示完整调用链路（仅依赖 `requests`）。你也可以前往 [Kimi 开发工作台](https://platform.kimi.com/playground) 交互式体验 Kimi 模型和工具的能力。
+以下 Python 示例以 `web-search` 官方工具为例，演示完整调用链路（仅依赖 `requests`）。你也可以前往 [Kimi 开发工作台](https://platform.kimi.com/console/projects/playground) 交互式体验 Kimi 模型和工具的能力。
 
 通过 Formula API 使用官方工具遵循 OpenAI 协议的标准 `function` tool 流程，共 4 步：
 

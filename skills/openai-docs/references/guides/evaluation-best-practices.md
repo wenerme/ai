@@ -8,7 +8,7 @@ This guide explains how to design evaluations for AI applications. To run your f
 
 ## What are evals?
 
-Evals are structured tests for measuring a model's performance. They help ensure accuracy, performance, and reliability, despite the nondeterministic nature of AI systems. They're also one of the only ways to _improve_ performance of an LLM-based application (through [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md)).
+Evals are structured tests for measuring a model's performance. They help ensure accuracy, performance, and reliability, despite the nondeterministic nature of AI systems. Run the same evals before and after you [change a prompt](https://developers.openai.com/api/docs/guides/model-optimization.md#model-optimization-workflow) to see whether the change improves your application's performance.
 
 ### Types of evals
 
@@ -476,8 +476,8 @@ When your evals reach a level of maturity that consistently measures performance
 
 ## Other resources
 
-For more inspiration, visit the [OpenAI Cookbook](https://developers.openai.com/cookbook), which contains example code and links to third-party resources, or learn more about our tools for evals:
+Visit the [OpenAI Cookbook](https://developers.openai.com/cookbook) for current examples.
 
 - [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md)
-- [How to evaluate a summarization task](https://developers.openai.com/cookbook/examples/evaluation/how_to_eval_abstractive_summarization)
-- [Fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md)
+- [Alternatives to fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md#alternatives-to-fine-tuning)
+- [Evaluate a summarization task (archived notebook)](https://developers.openai.com/cookbook/examples/evaluation/how_to_eval_abstractive_summarization)

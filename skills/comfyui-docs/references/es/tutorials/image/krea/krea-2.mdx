@@ -1,7 +1,7 @@
 ---
 title: "Krea 2 en ComfyUI: texto a imagen con RAW y Turbo"
 description: "Krea 2 es un modelo de texto a imagen con alta calidad estética y diversidad de estilos. Viene en dos variantes: RAW (base) y Turbo (destilada)."
-translationSourceHash: a3326ab3
+translationSourceHash: 3adbb3e3
 translationFrom: tutorials/image/krea/krea-2.mdx
 translationBlockHashes:
   "_intro": 7dcc4be5
@@ -9,6 +9,7 @@ translationBlockHashes:
   "Available Model Weights": 39b56045
   "Krea-2 Turbo text-to-image workflow": 25ca509b
   "Krea-2 Turbo style reference workflow": f62774bc
+  "Krea-2 Int8 text-to-image workflow": f68f17f3
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/17GiSs-YOZw?si=sUXPPOargSSttMpe" title="krea.ai 2 is back and this time the weights are OPEN." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -230,4 +231,51 @@ Coloca los archivos en los siguientes directorios:
 │   │   └── qwen_image_vae.safetensors
 │   └── 📂 loras/
 │       └── krea2_style_reference.safetensors
+```
+
+## Flujo de trabajo de texto a imagen Krea-2 Int8
+
+### Krea-2 Int8: Texto a imagen {#image_krea2_turbo_t2i_int8}
+
+Texto a imagen con el formato Int8 Convrot de Krea 2 Turbo. Es la misma pipeline destilada de 8 pasos que el flujo de trabajo de texto a imagen de arriba, ejecutándose sobre el checkpoint cuantizado que ComfyUI publica para un muestreo más rápido y con una calidad superior a FP8.
+
+[Vista previa del flujo de trabajo de texto a imagen Krea-2 Int8]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca &quot;Krea-2 Int8: Text to Image&quot; en la biblioteca de plantillas
+  
+
+La plantilla no toma archivos de entrada: escribe el prompt, elige una resolución y ponla en cola. Dentro del subgrafo **Text to Image (Krea-2 Turbo)** ejecuta 8 pasos con CFG 1 y la mejora del prompt activada, los mismos valores predeterminados que el flujo de trabajo de arriba. Las LoRA de estilo están desactivadas de forma predeterminada: activa `Enable LoRA?` en el subgrafo y elige un estilo en el nodo **CustomCombo**, que añade la palabra de activación por ti. La imagen se guarda en `ComfyUI/output/`.
+
+**Descargas de modelos para este flujo de trabajo**
+
+  
+    krea2_turbo_int8_convrot.safetensors
+  
+  
+    qwen3vl_4b_fp8_scaled.safetensors: codificador de texto Qwen3VL-4B
+  
+  
+    qwen_image_vae.safetensors
+  
+  
+    Ver todas las LoRA de estilo en Hugging Face
+  
+
+Coloca los archivos en los siguientes directorios:
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── krea2_turbo_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_4b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
+│       └── krea2_darkbrush.safetensors (and any other style LoRAs)
 ```

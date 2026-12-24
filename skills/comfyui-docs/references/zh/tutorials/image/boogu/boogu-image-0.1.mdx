@@ -1,12 +1,12 @@
 ---
 title: "Boogu-Image-0.1：ComfyUI 10B 图像生成与编辑"
 description: "在 ComfyUI 中使用 Apache-2.0 的 Boogu-Image-0.1 系列生成与编辑图像：4 步 Turbo 文生图、适合微调的 Base 模型，以及 Edit 变体。"
-translationSourceHash: 4647a45a
+translationSourceHash: 4907cf8d
 translationFrom: tutorials/image/boogu/boogu-image-0.1.mdx
 translationBlockHashes:
   "_intro": d66f5216
   "Boogu-Image-0.1-Turbo text-to-image workflow": 50be67a4
-  "Boogu-Image-0.1-Edit image editing workflow": 40ca64bc
+  "Boogu-Image-0.1-Edit image editing workflow": e658251a
 ---
 
 **Boogu-Image-0.1** 是一个采用 Apache-2.0 许可证的开源统一图像生成与编辑模型系列。它通过整合理解与生成能力的系统，在摄影、文字渲染、风格化和图像编辑任务中均能提供具有竞争力的表现。
@@ -116,6 +116,64 @@ Boogu-Image-0.1-Turbo 工作流使用一个子图封装了扩散、文本编码�
 ├── 📂 models/
 │   ├── 📂 diffusion_models/
 │   │   └── boogu_image_edit_fp8_scaled.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_8b_fp8_scaled.safetensors
+│   └── 📂 vae/
+│       └── ae.safetensors
+```
+
+### Boogu image 0.1 Edit Int8 {#image_boogu_image_0_1_edit_int8}
+
+使用 Boogu-Image-0.1-Edit 的 Int8 Convrot 版本编辑单张图像。它与上文的编辑工作流是同一个 10B 编辑模型，只是换成了量化检查点，模板描述称其质量优于 FP8，同时运行更快。
+
+[Boogu image 0.1 Edit Int8 工作流预览]
+
+  
+    在 Comfy Cloud 中打开
+  
+  
+    下载 JSON 或在模板库中搜索 "Boogu image 0.1 Edit Int8"
+  
+
+**输入素材**
+
+将此文件上传到对应的 `LoadImage` 节点：
+
+  
+    `LoadImage` 节点 32 · `giant_tulip_wanderer.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [giant_tulip_wanderer.png]
+</div>
+
+**示例输出**
+
+![Boogu image 0.1 Edit Int8 示例输出](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_boogu_image_0_1_edit_int8.png)
+
+在 **Image Edit (Boogu Image Edit)** 子图的提示词中写下你想要的修改，例如替换背景并保留主体，然后排队运行工作流。工作流会先执行一个缩放步骤，把输入调整到目标像素数：把它的百万像素值调高到接近 4 可以获得更高分辨率，或绕过该节点以原始尺寸编辑。工作流中的 **Image Compare** 节点会并排显示修改前后的结果，结果保存到 `ComfyUI/output/`。
+
+### Boogu image 0.1 Edit Int8 模型下载
+
+文本编码器和 VAE 与上文的 Edit 工作流使用的是同一批文件，只有 diffusion 模型不同。
+
+  
+    Boogu-Image-0.1-Edit 的 Int8 diffusion 模型。
+  
+  
+    Boogu-Image-0.1-Edit 的文本编码器。
+  
+  
+    Boogu-Image-0.1-Edit 的 VAE。
+  
+
+**模型存储位置**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── boogu_image_edit_int8_convrot.safetensors
 │   ├── 📂 text_encoders/
 │   │   └── qwen3vl_8b_fp8_scaled.safetensors
 │   └── 📂 vae/

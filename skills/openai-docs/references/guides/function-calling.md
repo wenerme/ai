@@ -628,13 +628,13 @@ If you need to give the model access to a large ecosystem of tools, you can defe
 
 1. **Leverage OpenAI resources.**
    - **Generate and iterate on function schemas** in the [Playground](https://platform.openai.com/playground).
-   - **Consider [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md) to increase function calling accuracy** for large numbers of functions or difficult tasks. ([cookbook](https://developers.openai.com/cookbook/examples/fine_tuning_for_function_calling))
+   - **[Test tool selection and arguments](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md#single-agent-architectures).** Check whether the model calls the expected functions with the right arguments. Include requests that need no function calls.
+
+The [archived function calling notebook](https://developers.openai.com/cookbook/examples/fine_tuning_for_function_calling) compares accuracy before and after fine-tuning. The [self-serve fine-tuning API and dashboard](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning) shut down on December 15, 2026.
 
 ### Token Usage
 
 Under the hood, functions are injected into the system message in a syntax the model has been trained on. This means callable function definitions count against the model's context limit and are billed as input tokens. If you run into token limits, we suggest limiting the number of functions loaded up front, shortening descriptions where possible, or using [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md) so deferred tools are loaded only when needed.
-
-It is also possible to use [fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#formatting-your-data) to reduce the number of tokens used if you have many functions defined in your tools specification.
 
 ## Handling function calls
 

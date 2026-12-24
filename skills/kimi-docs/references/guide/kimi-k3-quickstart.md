@@ -44,7 +44,7 @@ Kimi K3 推动了端到端知识工作的进展。除了公开基准外，Kimi K
 
 ## 立即开始
 
-* [Playground](https://platform.kimi.com/playground)
+* [Playground](https://platform.kimi.com/console/projects/playground)
 * [申请 API Key](https://platform.kimi.com/console/api-keys)
 
 以下示例需要 Python 3.9+ 和 OpenAI SDK。先安装 SDK，并初始化一次客户端；后续 Python 示例复用 `client`。

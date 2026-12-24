@@ -42,7 +42,7 @@ The platform sets a model concurrency limit for each account. When the server lo
 </tr>
 <tr>
 <td><span style="display: inline-block; width: 100%; text-align: left;">`mimo-v2.6-pro-ultraspeed`</span></td>
-<td colspan="2"><span style="display: inline-block; width: 100%; text-align: left;">Reserved quota ([contact us](https://mimo.mi.com/platform/contact?userId=2451887661) for more)</span></td>
+<td colspan="2"><span style="display: inline-block; width: 100%; text-align: left;">Reserved quota ([contact us](https://mimo.mi.com/platform/console/support/tickets/create?userId=2451887661) for more)</span></td>
 </tr>
 </tbody>
 </table>

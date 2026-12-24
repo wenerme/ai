@@ -5,7 +5,7 @@ description: "Browse Kilo Gateway model IDs, capabilities, context windows, and 
 
 # [Kilo Gateway logo]Kilo Gateway
 
-Access 474 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
+Access 475 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
 
 Learn more in the [Kilo Gateway documentation](https://kilo.ai).
 
@@ -108,8 +108,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 943718,
-    "inputCost": 0.55,
-    "outputCost": 1.4
+    "inputCost": 0.21,
+    "outputCost": 1.1
   },
   {
     "model": "kilo/~deepseek/deepseek-pro-latest",
@@ -1152,8 +1152,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 384000,
-    "inputCost": 0.3,
-    "outputCost": 1.2
+    "inputCost": 0.21,
+    "outputCost": 1.1
   },
   {
     "model": "kilo/deepseek/deepseek-v4.1-flash-1214",
@@ -1200,8 +1200,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 384000,
-    "inputCost": 0.55,
-    "outputCost": 1.4
+    "inputCost": 0.21,
+    "outputCost": 1.1
   },
   {
     "model": "kilo/deepseek/deepseek-v4.1-flash-fast",
@@ -4308,7 +4308,7 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.15,
+    "inputCost": 0.14,
     "outputCost": 1
   },
   {
@@ -5014,7 +5014,7 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1024000,
+    "contextWindow": 262144,
     "maxOutput": 64000,
     "inputCost": 0.07,
     "outputCost": 0.281
@@ -5030,6 +5030,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 64000,
     "inputCost": 0.834,
     "outputCost": 2.501
+  },
+  {
+    "model": "kilo/tencent/hy4.1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1024000,
+    "maxOutput": 64000,
+    "inputCost": 0.07,
+    "outputCost": 0.281
   },
   {
     "model": "kilo/thedrummer/cydonia-24b-v4.1",

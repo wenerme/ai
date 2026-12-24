@@ -275,7 +275,7 @@ The name of the gateway policy applied to the request, if any.
 
 Type: `string`
 
-The private app AUD, if any.
+The Access Private App audience tag (AUD) matched for the HTTP request, if any.
 
 ## ProxyEndpoint
 
