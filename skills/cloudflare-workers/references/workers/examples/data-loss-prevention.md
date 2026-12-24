@@ -168,58 +168,58 @@ export default {
 ```
 
 ```py
+import json
 import re
-from workers import WorkerEntrypoint
 from datetime import datetime
-from js import Response, fetch, JSON, Headers
+from workers import WorkerEntrypoint, Response, fetch
 
 # Alert a data breach by posting to a webhook server
 async def post_data_breach(request):
     some_hook_server = "https://webhook.flow-wolf.io/hook"
-    headers = Headers.new({"content-type": "application/json"}.items())
-    body = JSON.stringify({
+    headers = {"content-type": "application/json"}
+    body = json.dumps({
       "ip": request.headers["cf-connecting-ip"],
-      "time": datetime.now(),
-      "request": request,
+      "time": datetime.now().isoformat(),
+      "request": request.url,
     })
     return await fetch(some_hook_server, method="POST", headers=headers, body=body)
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
-		debug = True
+        debug = True
 
-		# Define personal data with regular expressions.
-		# Respond with block if credit card data, and strip
-		# emails and phone numbers from the response.
-		# Execution will be limited to MIME type "text/*".
-		response = await fetch(request)
+        # Define personal data with regular expressions.
+        # Respond with block if credit card data, and strip
+        # emails and phone numbers from the response.
+        # Execution will be limited to MIME type "text/*".
+        response = await fetch(request)
 
-		# Return origin response, if response wasn’t text
-		content_type = response.headers["content-type"] or ""
-		if "text" not in content_type:
-			return response
+        # Return origin response, if response wasn’t text
+        content_type = response.headers["content-type"] or ""
+        if "text" not in content_type:
+            return response
 
-		text = await response.text()
-		# When debugging replace the response from the origin with an email
-		text = text.replace("You may use this", "me@example.com may use this") if debug else text
+        text = await response.text()
+        # When debugging replace the response from the origin with an email
+        text = text.replace("You may use this", "me@example.com may use this") if debug else text
 
-		sensitive_regex = [
-		("credit_card",
-		r'\b(?:4[0-9]{12}(?:[0-9]{3})?|(?:5[1-5][0-9]{2}|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11})\b'),
-		("email", r'\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b'),
-		("phone", r'\b07\d{9}\b'),
-		]
-		for (kind, regex) in sensitive_regex:
-			match = re.search(regex, text, flags=re.IGNORECASE)
-			if match:
-				# Alert a data breach
-				await post_data_breach(request)
-				# Respond with a block if credit card, otherwise replace sensitive text with `*`s
-				card_resp = Response.new(kind + " found\nForbidden\n", status=403,statusText="Forbidden")
-				sensitive_resp = Response.new(re.sub(regex, "*"*10, text, flags=re.IGNORECASE), response)
-				return card_resp if kind == "credit_card" else  sensitive_resp
+        sensitive_regex = [
+            ("credit_card",
+            r'\b(?:4[0-9]{12}(?:[0-9]{3})?|(?:5[1-5][0-9]{2}|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11})\b'),
+            ("email", r'\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b'),
+            ("phone", r'\b07\d{9}\b'),
+        ]
+        for (kind, regex) in sensitive_regex:
+            match = re.search(regex, text, flags=re.IGNORECASE)
+            if match:
+                # Alert a data breach
+                await post_data_breach(request)
+                # Respond with a block if credit card, otherwise replace sensitive text with `*`s
+                if kind == "credit_card":
+                    return Response(kind + " found\nForbidden\n", status=403, status_text="Forbidden")
+                return response.replace_body(re.sub(regex, "*"*10, text, flags=re.IGNORECASE))
 
-		return Response.new(text, response)
+        return response.replace_body(text)
 ```
 
 ```ts
@@ -316,5 +316,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/examples/data-loss-prevention/#page","headline":"Data loss prevention","description":"Protect sensitive data to prevent data loss, and send alerts to a webhooks server in the event of a data breach.","url":"https://developers.cloudflare.com/workers/examples/data-loss-prevention/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/examples/data-loss-prevention/og.png?v=7c8e7c60f802c9b3","dateModified":"2026-04-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Security","JavaScript","TypeScript","Python"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/examples/data-loss-prevention/#page","headline":"Data loss prevention","description":"Protect sensitive data to prevent data loss, and send alerts to a webhooks server in the event of a data breach.","url":"https://developers.cloudflare.com/workers/examples/data-loss-prevention/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/examples/data-loss-prevention/og.png?v=7c8e7c60f802c9b3","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Security","JavaScript","TypeScript","Python"]}
 ```

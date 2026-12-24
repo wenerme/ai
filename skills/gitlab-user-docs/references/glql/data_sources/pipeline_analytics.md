@@ -79,7 +79,8 @@ Use these fields in the `query` parameter to filter your results.
 - `Enum`, one of `push`, `web`, `trigger`, `schedule`, `api`, `external`, `pipeline`, `chat`, `webide`,
   `merge_request_event`, `external_pull_request_event`, `parent_pipeline`, `ondemand_dast_scan`,
   `ondemand_dast_validation`, `security_orchestration_policy`, `container_registry_push`, `duo_workflow`,
-  `pipeline_execution_policy_schedule`, or `dependency_management_security_update`
+  `pipeline_execution_policy_schedule`, `dependency_management_security_update`,
+  or `environment_service`
 - `List` (use `in` or `not in` operator for multiple values)
 
 **Additional details**:

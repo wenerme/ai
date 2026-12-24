@@ -4,18 +4,23 @@ Gitaly supports TLS encryption. To communicate with a Gitaly instance that liste
 connections, use the `tls://` URL scheme in the `gitaly_address` of the corresponding
 storage entry in the GitLab configuration.
 
-Gitaly provides the same server certificates as client certificates in TLS
-connections to GitLab. This can be used as part of a mutual TLS authentication strategy
+In TLS connections to GitLab, Gitaly provides its server certificate as the client certificate.
+You can use this as part of a mutual TLS authentication strategy
 when combined with reverse proxies (for example, NGINX) that validate client certificates
 to grant access to GitLab.
 
-> [!note]
-> When a client connects to Gitaly over TLS, only the server is authenticated. Gitaly does not
-> request or verify a client certificate, so a client certificate has no effect on access. The
-> [Gitaly token](configure_gitaly.md#about-the-gitaly-token) is the only client authentication.
-> If no Gitaly token is configured, or
-> [auth transitioning mode](configure_gitaly.md#enable-auth-transitioning-mode) is enabled,
-> Gitaly accepts requests without a valid token.
+By default, when a client connects to Gitaly over TLS, only the server is authenticated.
+Gitaly does not request or verify a client certificate unless you configure its TLS listener to do so.
+If the listener verifies client certificates, you can
+[configure GitLab to present one](#present-a-client-certificate-from-gitlab).
+To make the listener verify them, see
+[Verify client certificates on the Gitaly listener](#verify-client-certificates-on-the-gitaly-listener).
+
+The [Gitaly token](configure_gitaly.md#about-the-gitaly-token) is the only client authentication,
+unless the listener requires client certificates.
+If no Gitaly token is configured, or
+[auth transitioning mode](configure_gitaly.md#enable-auth-transitioning-mode) is enabled,
+Gitaly accepts requests without a valid token.
 
 You must supply your own certificates as these aren't provided automatically. The certificate
 corresponding to each Gitaly server must be installed on that Gitaly server.
@@ -225,6 +230,146 @@ If you change or update the certificates in `/usr/local/share/ca-certificates`, 
 
 1. Run `sudo update-ca-certificates` to update the system's trusted store.
 1. [Restart GitLab](../restart_gitlab.md#self-compiled-installations) for the certificates to be loaded by the Gitaly process.
+
+### Verify client certificates on the Gitaly listener
+
+- [Introduced](https://gitlab.com/gitlab-org/gitaly/-/merge_requests/9554) in GitLab 19.7.
+
+By default, Gitaly does not request a client certificate.
+To make the Gitaly TLS listener verify client certificates, set these options in the `[tls]` section
+of the Gitaly configuration:
+
+- `client_ca_path`: the path to a PEM file with the certificate authorities that are trusted
+  to sign client certificates.
+  Required when `client_auth_mode` is `verify_if_given` or `require`.
+- `client_auth_mode`: whether clients must present a certificate signed by one of those certificate authorities.
+  The options are:
+  - `none` (default): Gitaly does not request a client certificate.
+  - `verify_if_given`: Gitaly verifies a certificate that a client presents, but does not
+    require one.
+  - `require`: Gitaly rejects clients that do not present a valid certificate.
+
+Consider the following when you set these options:
+
+- The options apply to `tls_listen_addr` only, so `tls_listen_addr` must be set.
+- You cannot combine `require` with `listen_addr`, because `listen_addr` accepts connections
+  without a client certificate. To use `require`, remove `listen_addr`.
+- If a setting is invalid or the CA file cannot be read, Gitaly fails at startup.
+- Gitaly does not fail on an unknown key. A misspelled key, such as `client_auth_modes`,
+  leaves `client_auth_mode` at `none`. Gitaly logs a warning that names the key, and
+  `gitaly configuration validate` prints the same warning.
+  To confirm the mode, run
+  `openssl s_client -connect <tls_listen_addr> -cert <cert> -key <key>`
+  with a certificate that a different certificate authority signed. Leave its input open,
+  because `s_client` can exit with success before it reads the alert. With `verify_if_given` or
+  `require`, Gitaly sends a certificate alert, such as `unknown ca`. With `none`, the session stays open.
+  To tell `verify_if_given` from `require`, run it again without `-cert` and `-key`:
+  only `require` sends an alert.
+- The Gitaly token still applies.
+
+> [!warning]
+>
+> `require` refuses every client that presents no certificate.
+> Set it only after every client of that Gitaly presents one.
+
+To verify client certificates on the Gitaly listener:
+
+### Linux package (Omnibus)
+
+1. Copy the PEM file with your client certificate authorities to the Gitaly server, for example to
+   `/etc/gitlab/ssl/client-ca.pem`.
+1. Edit `/etc/gitlab/gitlab.rb` and add the options to the `tls` setting:
+
+   ```ruby
+   gitaly['configuration'] = {
+      # ...
+      tls_listen_addr: '0.0.0.0:9999',
+      tls: {
+        certificate_path: '/etc/gitlab/ssl/cert.pem',
+        key_path: '/etc/gitlab/ssl/key.pem',
+        client_ca_path: '/etc/gitlab/ssl/client-ca.pem',
+        client_auth_mode: 'verify_if_given',
+      },
+   }
+   ```
+
+1. Save the file and [reconfigure GitLab](../restart_gitlab.md#reconfigure-a-linux-package-installation).
+
+### Self-compiled (source)
+
+1. Copy the PEM file with your client certificate authorities to the Gitaly server, for example to
+   `/home/git/client-ca.pem`.
+1. Edit `/home/git/gitaly/config.toml` and add the options to the `[tls]` section:
+
+   ```toml
+   tls_listen_addr = '0.0.0.0:9999'
+
+   [tls]
+   certificate_path = '/etc/gitlab/ssl/cert.pem'
+   key_path = '/etc/gitlab/ssl/key.pem'
+   client_ca_path = '/home/git/client-ca.pem'
+   client_auth_mode = 'verify_if_given'
+   ```
+
+1. Save the file and [restart GitLab](../restart_gitlab.md#self-compiled-installations).
+
+## Present a client certificate from GitLab
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270763) in GitLab 19.8.
+
+Configure GitLab to present a client certificate to Gitaly.
+
+Consider the following when you configure a client certificate:
+
+- Set both settings or neither.
+  If only one is set, or a file cannot be read, GitLab fails at startup with an error that names
+  the setting.
+  Relative paths are resolved against the GitLab installation directory.
+- Both files must be PEM-encoded.
+  The private key must be unencrypted and must match the certificate.
+  If either is not PEM, or the key does not match, GitLab fails at startup.
+- The certificate must chain to a certificate authority that Gitaly trusts for client
+  certificates.
+  If an intermediate authority issued the certificate, the certificate file must also contain the
+  intermediate certificates, with the certificate that matches the private key first.
+  If Gitaly verifies client certificates, it rejects a certificate from any other authority, even
+  when it does not require one.
+  GitLab cannot check this at startup.
+- GitLab Rails (Puma, Sidekiq, and Rake tasks) presents the certificate on every TLS connection it
+  makes to Gitaly, for all storages.
+  This includes a TLS `gitway_address`.
+  You cannot set a different certificate for each storage.
+- Other components that connect to Gitaly, for example Workhorse and GitLab Shell, do not present
+  this certificate.
+  If Gitaly requires client certificates, their connections fail.
+- GitLab does not present the certificate on connections that do not use TLS, such as `tcp://`
+  and `unix:`.
+- `gitaly-backup`, which `gitlab-backup` runs on the GitLab host, presents the same certificate
+  and key.
+
+Prerequisites:
+
+- A self-compiled installation. The Linux package and the Helm chart have
+  no settings for a client certificate.
+- A Gitaly TLS listener that
+  [verifies client certificates](#verify-client-certificates-on-the-gitaly-listener).
+
+To configure GitLab to present a client certificate to Gitaly:
+
+1. Edit `/home/git/gitlab/config/gitlab.yml` and add the paths to the PEM-encoded certificate and
+   private key under `gitaly`:
+
+   ```yaml
+   production: &base
+     gitaly:
+       client_certificate_file: /home/git/gitlab/config/gitaly-client.crt
+       client_private_key_file: /home/git/gitlab/config/gitaly-client.key
+   ```
+
+1. Make both files readable by the user that runs GitLab, on every node that boots GitLab:
+   Puma, Sidekiq, Rake tasks, and the Rails console.
+1. Save the file and [restart GitLab](../restart_gitlab.md#self-compiled-installations).
+   GitLab reads the files only at startup, so restart again after you replace either file.
 
 ## Observe type of Gitaly connections
 

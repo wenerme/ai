@@ -530,6 +530,17 @@ The original Workers runtime implementation propagated the first listener except
 
 When this flag is enabled, all of these event dispatch surfaces use the spec's report-and-continue semantics. A throwing listener's exception is reported on the global `error` event and logged to the console, but the dispatch continues through the remaining listeners. Top-level event delivery for legacy Service Worker syntax entry points (such as `addEventListener("fetch", ...)`) is not affected and always propagates exceptions.
 
+### Convert outbound gRPC-Web requests to gRPC
+
+| **Flag to enable** | `auto_grpc_convert` |
+| --- | --- |
+
+Enables conversion of outbound gRPC-Web requests to native gRPC by default. Cloudflare converts the responses back to gRPC-Web for the Worker.
+
+To override this default for an individual request, set [`cf.grpcWeb`](https://developers.cloudflare.com/workers/runtime-apis/request/#the-cfgrpcweb-property) to `"passthrough"`. To opt in for only specific requests, omit the flag and set `cf.grpcWeb` to `"convert"` on those requests.
+
+This flag is not required to [serve incoming gRPC requests](https://developers.cloudflare.com/workers/runtime-apis/grpc/#serve-grpc-requests). When a Worker handles a native gRPC request, Cloudflare automatically converts its outgoing gRPC-Web subrequests regardless of this flag or the `cf.grpcWeb` setting.
+
 ### Python 314 for Python Workers
 
 | **Default as of** | 2026-09-08 |

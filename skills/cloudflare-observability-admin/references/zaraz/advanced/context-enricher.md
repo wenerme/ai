@@ -67,13 +67,13 @@ Your Context Enricher will now run on all Zaraz requests in that given zone.
 You can use the Context Enricher to add information to your context. For example, you could use an API to get the current weather for the user's location and add it to the context.
 
 ```js
-function getWeatherForLocation({ client, system }) {
+async function getWeatherForLocation({ client, system }) {
   // Get the location from the context.
   const { city } = system.device.location;
 
   // Get the weather from an API.
-  const response = await fetch(
-    `https://wttr.in/${encodeURIComponents(city)}?format=j1`
+  const weather = await fetch(
+    `https://wttr.in/${encodeURIComponent(city)}?format=j1`
   ).then((response) => response.json());
 
   // Add the weather to the context.
@@ -87,7 +87,7 @@ export default {
     const { system, client } = await request.json();
 
     // Add the weather to the context.
-    const newContext = getWeatherForLocation({ system, client });
+    const newContext = await getWeatherForLocation({ system, client });
 
     // Return as JSON
     return new Response(JSON.stringify(newContext));
@@ -145,5 +145,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/zaraz/advanced/context-enricher/#page","headline":"Context Enricher","description":"Enrich event context with server-side data using Workers.","url":"https://developers.cloudflare.com/zaraz/advanced/context-enricher/","inLanguage":"en","image":"https://developers.cloudflare.com/zaraz/advanced/context-enricher/og.png?v=5a6409827ec145b1","dateModified":"2026-04-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/zaraz/advanced/context-enricher/#page","headline":"Context Enricher","description":"Enrich event context with server-side data using Workers.","url":"https://developers.cloudflare.com/zaraz/advanced/context-enricher/","inLanguage":"en","image":"https://developers.cloudflare.com/zaraz/advanced/context-enricher/og.png?v=5a6409827ec145b1","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

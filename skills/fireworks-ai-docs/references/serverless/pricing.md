@@ -83,7 +83,9 @@ LoRA adapters served with [Specialized Model Inference](https://docs.fireworks.a
 | Model | Standard | Priority |
 | - | - | - |
 | [DeepSeek V4.1 Flash 1017](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017) | \$0.30 / \$0.006 / \$1.20 | \$0.375 / \$0.0075 / \$1.50 |
+| [DeepSeek V4.1 Flash 1214](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) | \$0.15 / \$0.003 / \$0.60 | \$0.1875 / \$0.00375 / \$0.75 |
 | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 |
+| [Inkling 2 Small](https://app.fireworks.ai/models/fireworks/inkling-2-small) | \$0.30 / \$0.03 / \$1.00 | \$0.375 / \$0.0375 / \$1.25 |
 | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 |
 | [Muse Glimmer 30B](https://app.fireworks.ai/models/fireworks/muse-glimmer-30b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |
 | [Qwen 3.8 27B](https://app.fireworks.ai/models/fireworks/qwen3p8-27b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |

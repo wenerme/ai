@@ -14,4 +14,4 @@ jobs:
   update:
     permissions:
       contents: write
-    uses: wenerme/ai/.github/workflows/update-skills.yaml@develop
+    uses: wenerme/skills/.github/workflows/update-skills.yaml@develop

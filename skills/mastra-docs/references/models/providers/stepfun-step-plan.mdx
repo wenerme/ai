@@ -5,7 +5,7 @@ description: "Browse StepFun Step Plan (China) model IDs, capabilities, and cont
 
 # [StepFun Step Plan (China) logo]StepFun Step Plan (China)
 
-Access 5 StepFun Step Plan (China) models through Mastra's model router. Authentication is handled automatically using the `STEPFUN_API_KEY` environment variable.
+Access 6 StepFun Step Plan (China) models through Mastra's model router. Authentication is handled automatically using the `STEPFUN_API_KEY` environment variable.
 
 Learn more in the [StepFun Step Plan (China) documentation](https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "stepfun-step-plan/step-3.5-flash"
+  model: "stepfun-step-plan/deepseek-v4.1-flash"
 });
 
 // Generate a response
@@ -39,6 +39,18 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "stepfun-step-plan/deepseek-v4.1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": null,
+    "outputCost": null
+  },
   {
     "model": "stepfun-step-plan/step-3.5-flash",
     "imageInput": false,
@@ -117,7 +129,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://api.stepfun.com/step_plan/v1",
-    id: "stepfun-step-plan/step-3.5-flash",
+    id: "stepfun-step-plan/deepseek-v4.1-flash",
     apiKey: process.env.STEPFUN_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -139,7 +151,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "stepfun-step-plan/stepaudio-2.5-chat"
-      : "stepfun-step-plan/step-3.5-flash";
+      : "stepfun-step-plan/deepseek-v4.1-flash";
   }
 });
 ```

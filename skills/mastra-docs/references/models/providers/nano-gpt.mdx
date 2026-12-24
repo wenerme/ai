@@ -100,6 +100,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 5
   },
   {
+    "model": "nano-gpt/abliteration-ai/arlen-1",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 3,
+    "outputCost": 10
+  },
+  {
     "model": "nano-gpt/aion-labs/aion-2.0",
     "imageInput": false,
     "audioInput": false,
@@ -2376,8 +2388,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
-    "inputCost": 0.06375,
-    "outputCost": 0.19125
+    "inputCost": 0.075,
+    "outputCost": 0.225
   },
   {
     "model": "nano-gpt/google/gemma-4-31b-it",
@@ -2615,7 +2627,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 260000,
-    "maxOutput": 65536,
+    "maxOutput": 50000,
     "inputCost": 0.04,
     "outputCost": 0.15
   },
@@ -2638,18 +2650,6 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": false,
-    "contextWindow": 262144,
-    "maxOutput": 32768,
-    "inputCost": 0.075,
-    "outputCost": 0.22
-  },
-  {
-    "model": "nano-gpt/inclusionai/ling-3.0-flash-sante",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 32768,
     "inputCost": 0.075,

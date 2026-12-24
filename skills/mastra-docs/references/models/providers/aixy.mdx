@@ -5,7 +5,7 @@ description: "Browse Aixy model IDs, capabilities, context windows, and pricing.
 
 # [Aixy logo]Aixy
 
-Access 23 Aixy models through Mastra's model router. Authentication is handled automatically using the `AIXY_API_KEY` environment variable.
+Access 24 Aixy models through Mastra's model router. Authentication is handled automatically using the `AIXY_API_KEY` environment variable.
 
 Learn more in the [Aixy documentation](https://docs.aixy-gateway.com/integrations/overview).
 
@@ -98,6 +98,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 10,
     "outputCost": 50
+  },
+  {
+    "model": "aixy/anthropic/claude-fable-5-2",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 8,
+    "outputCost": 40
   },
   {
     "model": "aixy/anthropic/claude-haiku-5-5",

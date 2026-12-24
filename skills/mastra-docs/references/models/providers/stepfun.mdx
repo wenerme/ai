@@ -5,7 +5,7 @@ description: "Browse StepFun (China) model IDs, capabilities, context windows, a
 
 # [StepFun (China) logo]StepFun (China)
 
-Access 11 StepFun (China) models through Mastra's model router. Authentication is handled automatically using the `STEPFUN_API_KEY` environment variable.
+Access 12 StepFun (China) models through Mastra's model router. Authentication is handled automatically using the `STEPFUN_API_KEY` environment variable.
 
 Learn more in the [StepFun (China) documentation](https://platform.stepfun.com/docs/zh/overview/concept).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "stepfun/step-1o-turbo-vision"
+  model: "stepfun/deepseek-v4.1-flash"
 });
 
 // Generate a response
@@ -39,6 +39,18 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "stepfun/deepseek-v4.1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": 0.14898,
+    "outputCost": 0.59591
+  },
   {
     "model": "stepfun/step-1o-turbo-vision",
     "imageInput": true,
@@ -177,7 +189,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://api.stepfun.com/v1",
-    id: "stepfun/step-1o-turbo-vision",
+    id: "stepfun/deepseek-v4.1-flash",
     apiKey: process.env.STEPFUN_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -199,7 +211,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "stepfun/stepaudio-3-chat"
-      : "stepfun/step-1o-turbo-vision";
+      : "stepfun/deepseek-v4.1-flash";
   }
 });
 ```

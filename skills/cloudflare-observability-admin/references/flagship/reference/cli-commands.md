@@ -80,7 +80,7 @@ export default defineConfig({
 worker: {
 	name: "my-worker",
 	// Set this to today's date
-	compatibilityDate: "2026-12-15",
+	compatibilityDate: "2026-12-23",
 	entrypoint,
 	env: {
 		FLAGS: bindings.flagship(),
@@ -1016,10 +1016,15 @@ wrangler flagship flags split <APP_ID> checkout-flow \
 
 Caution
 
-`rollout` and `split` replace the flag's entire rule set with the rollout or split rules they generate. If the flag has other targeting rules built with `--rule`, `--rule-json`, `--add-rule`, or `rules update` (rules with real conditions, not just a previous rollout or split), Wrangler asks for confirmation before overwriting them. Pass `--force` (`-y`) to skip the prompt, or use `--json` with `--force` in scripts. Rules with no conditions, such as ones created by an earlier `rollout` or `split` call, are replaced without a prompt.
+`rollout` and `split` keep the flag's targeting rules that have conditions, and do not ask for confirmation:
+
+- `rollout` updates the flag's existing rollout rule in place, or adds one after the existing rules. When it updates a rule, it keeps the bucketing attribute unless you pass `--by`. If the flag has several percentage rules, such as those created by `split`, `rollout` returns an error.
+- `split` replaces any existing rollout or split rules, and adds the new ones after the rules that have conditions.
+
+Both commands return an error instead of adding rules after a rule that already serves all traffic.
 
 ```sh
-wrangler flagship flags rollout <APP_ID> new-checkout --to on --percentage 100 --force
+wrangler flagship flags rollout <APP_ID> new-checkout --to on --percentage 100
 ```
 
 ## Evaluate flags
@@ -1202,7 +1207,7 @@ Wrangler
 
 Every `wrangler flagship` command accepts `--json`. JSON output suppresses the Wrangler banner and is intended for scripts.
 
-Delete commands require `--force` with `--json` to keep stdout valid JSON. `rollout` and `split` also require `--force` with `--json` if they would replace existing targeting rules that have conditions.
+Delete commands require `--force` with `--json` to keep stdout valid JSON. `rollout` and `split` do not prompt, so they do not accept `--force`.
 
 Bulk commands, such as `flags delete`, `flags enable`, and `flags disable`, continue processing remaining flags if one flag fails. In JSON mode, partial failures return a JSON error object containing successful `results` and per-flag `failures`.
 
@@ -2864,5 +2869,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/flagship/reference/cli-commands/#page","headline":"CLI commands","description":"Use the Cloudflare CLI (cf) or Wrangler to create Flagship apps, manage feature flags, configure targeting rules, evaluate flags, and inspect changelog history.","url":"https://developers.cloudflare.com/flagship/reference/cli-commands/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/reference/cli-commands/og.png?v=fc7f8539df189ee2","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/flagship/reference/cli-commands/#page","headline":"CLI commands","description":"Use the Cloudflare CLI (cf) or Wrangler to create Flagship apps, manage feature flags, configure targeting rules, evaluate flags, and inspect changelog history.","url":"https://developers.cloudflare.com/flagship/reference/cli-commands/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/reference/cli-commands/og.png?v=fc7f8539df189ee2","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

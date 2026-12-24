@@ -27,8 +27,8 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
 ## Workers
 
 ```typescript
-interface Environment {
-	R2: R2Bucket
+interface Env {
+	BUCKET: R2Bucket
 	/**
 	 * In this example, your SSE-C is stored as a hexadecimal string (preferably a secret).
 	 * The R2 API also supports providing an ArrayBuffer directly, if you want to generate/
@@ -38,7 +38,7 @@ interface Environment {
 }
 export default {
 	async fetch(req: Request, env: Env) {
-		const { SSEC_KEY, R2 } = env;
+		const { SSEC_KEY } = env;
 		const { pathname: filename } = new URL(req.url);
 		switch(req.method) {
 			case "GET": {
@@ -53,8 +53,9 @@ export default {
 				}
 				const headers = new Headers();
 				maybeObj.writeHttpMetadata(headers);
-				return new Response(body, {
-					headers
+				return new Response("body" in maybeObj ? maybeObj.body : undefined, {
+					headers,
+					status: "body" in maybeObj ? 200 : 412
 				});
 			}
 			case 'POST': {
@@ -67,7 +68,9 @@ export default {
 				 * For multiple parts, the process is the same(the key must be provided)
 				 * for every part.
 				*/
-				const partOne = await multipartUpload.uploadPart(1, req.body, ssecKey);
+				const partOne = await multipartUpload.uploadPart(1, req.body, {
+					ssecKey: SSEC_KEY,
+				});
 				const obj = await multipartUpload.complete([partOne]);
 				const headers = new Headers();
 				obj.writeHttpMetadata(headers);
@@ -82,7 +85,7 @@ export default {
 					ssecKey: SSEC_KEY,
 				});
 				const headers = new Headers();
-				maybeObj.writeHttpMetadata(headers);
+				obj.writeHttpMetadata(headers);
 				return new Response(null, {
 					headers,
 					status: 201
@@ -106,7 +109,7 @@ export default {
 */
 export default {
 	async fetch(req, env) {
-		const { SSEC_KEY, R2 } = env;
+		const { SSEC_KEY } = env;
 		const { pathname: filename } = new URL(req.url);
 		switch(req.method) {
 			case "GET": {
@@ -121,8 +124,9 @@ export default {
 				}
 				const headers = new Headers();
 				maybeObj.writeHttpMetadata(headers);
-				return new Response(body, {
-					headers
+				return new Response("body" in maybeObj ? maybeObj.body : undefined, {
+					headers,
+					status: "body" in maybeObj ? 200 : 412
 				});
 			}
 			case 'POST': {
@@ -135,7 +139,9 @@ export default {
 				 * For multiple parts, the process is the same(the key must be provided)
 				 * for every part.
 				*/
-				const partOne = await multipartUpload.uploadPart(1, req.body, ssecKey);
+				const partOne = await multipartUpload.uploadPart(1, req.body, {
+					ssecKey: SSEC_KEY,
+				});
 				const obj = await multipartUpload.complete([partOne]);
 				const headers = new Headers();
 				obj.writeHttpMetadata(headers);
@@ -150,7 +156,7 @@ export default {
 					ssecKey: SSEC_KEY,
 				});
 				const headers = new Headers();
-				maybeObj.writeHttpMetadata(headers);
+				obj.writeHttpMetadata(headers);
 				return new Response(null, {
 					headers,
 					status: 201
@@ -292,5 +298,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/examples/ssec/#page","headline":"Use SSE-C","description":"The following tutorial shows some snippets for how to use Server-Side Encryption with Customer-Provided Keys (SSE-C) on Cloudflare R2.","url":"https://developers.cloudflare.com/r2/examples/ssec/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/examples/ssec/og.png?v=83c74e2f518a7808","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/examples/ssec/#page","headline":"Use SSE-C","description":"The following tutorial shows some snippets for how to use Server-Side Encryption with Customer-Provided Keys (SSE-C) on Cloudflare R2.","url":"https://developers.cloudflare.com/r2/examples/ssec/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/examples/ssec/og.png?v=83c74e2f518a7808","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -119,6 +119,8 @@ Explore the following examples for Workers.
 
 [**Bidirectional gRPC with Workers and Containers** Build a bidirectional gRPC service that receives TCP connections in a Worker and forwards them to a Cloudflare Container.](https://developers.cloudflare.com/workers/examples/bidirectional-grpc/)
 
+[**gRPC on Workers** Serve gRPC requests and call a gRPC service from a Worker using Connect-ES and Protocol Buffers.](https://developers.cloudflare.com/workers/examples/grpc/)
+
 Was this helpful?
 
 YesNo

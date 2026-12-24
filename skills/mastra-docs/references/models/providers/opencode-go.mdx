@@ -5,7 +5,7 @@ description: "Browse OpenCode Go model IDs, capabilities, context windows, and p
 
 # [OpenCode Go logo]OpenCode Go
 
-Access 54 OpenCode Go models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
+Access 56 OpenCode Go models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
 
 Learn more in the [OpenCode Go documentation](https://opencode.ai/v2/docs/console/go/).
 
@@ -424,7 +424,7 @@ for await (const chunk of stream.textStream) {
     "outputCost": 2.7
   },
   {
-    "model": "opencode-go/subq-savant-1.4-free",
+    "model": "opencode-go/subq-savant-1.4",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -432,8 +432,20 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 4194304,
     "maxOutput": 4194304,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.1,
+    "outputCost": 0.5
+  },
+  {
+    "model": "opencode-go/subq-savant-1.5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 4194304,
+    "maxOutput": 4194304,
+    "inputCost": 0.1,
+    "outputCost": 0.5
   }
 ]}
 />
@@ -480,7 +492,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "opencode-go/subq-savant-1.4-free"
+      ? "opencode-go/subq-savant-1.5"
       : "opencode-go/beam-contributor";
   }
 });

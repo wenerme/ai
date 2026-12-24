@@ -365,9 +365,10 @@ export default app;
 ```
 
 ```py
+import base64
 from workers import WorkerEntrypoint
 from pyodide.ffi import to_js as _to_js
-from js import Response, URL, TextEncoder, Buffer, fetch, Object, crypto
+from js import Response, URL, TextEncoder, Date, fetch, Object, crypto
 
 def to_js(x):
     return _to_js(x, dict_converter=Object.fromEntries)
@@ -388,7 +389,7 @@ class Default(WorkerEntrypoint):
             secret_key_data,
             to_js({"name": "HMAC", "hash": "SHA-256"}),
             False,
-            ["sign", "verify"]
+            to_js(["sign", "verify"])
         )
 
         url = URL.new(request.url)
@@ -409,7 +410,7 @@ class Default(WorkerEntrypoint):
             )
 
             # Convert to base64
-            base64_mac = Buffer.from(mac).toString("base64")
+            base64_mac = base64.b64encode(mac.to_bytes()).decode()
 
             # Set the verification parameter
             url.searchParams.set("verify", f"{timestamp}-{base64_mac}")
@@ -427,7 +428,7 @@ class Default(WorkerEntrypoint):
 
             data_to_authenticate = f"{url.pathname}{asserted_timestamp}"
 
-            received_mac = Buffer.from(hmac, "base64")
+            received_mac = to_js(base64.b64decode(hmac))
 
             # Verify the signature
             verified = await crypto.subtle.verify(
@@ -446,7 +447,7 @@ class Default(WorkerEntrypoint):
                 return Response.new(f"URL expired at {expiry_date}", status=403)
 
         # Proxy to example.com if verification passes
-        return fetch(URL.new(f"https://example.com{url.pathname}"), request)
+        return await fetch(URL.new(f"https://example.com{url.pathname}"), request.js_object)
 ```
 
 ## Validate signed requests using the WAF
@@ -462,5 +463,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/examples/signing-requests/#page","headline":"Sign requests","description":"Verify a signed request using the HMAC and SHA-256 algorithms or return a 403.","url":"https://developers.cloudflare.com/workers/examples/signing-requests/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/examples/signing-requests/og.png?v=0d3ca3dbd068b10b","dateModified":"2026-10-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Security","WebCrypto","JavaScript","TypeScript","Python"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/examples/signing-requests/#page","headline":"Sign requests","description":"Verify a signed request using the HMAC and SHA-256 algorithms or return a 403.","url":"https://developers.cloudflare.com/workers/examples/signing-requests/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/examples/signing-requests/og.png?v=0d3ca3dbd068b10b","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Security","WebCrypto","JavaScript","TypeScript","Python"]}
 ```
