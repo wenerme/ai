@@ -1,10 +1,13 @@
-# ai
+# wenerme/skills
 
-A curated collection of AI Agent Skills — some crafted by me, some from the community.
+A collection of agent skills for developer tools, APIs, and AI models, including my own skills and selected community skills.
+
+## Install
+
+Replace `<skill-name>` with a name from the table below.
 
 ```bash
-# Install a skill
-npx skills add wenerme/ai --skill <skill-name>
+npx skills add wenerme/skills --skill <skill-name>
 ```
 
 <!--region skills-->
@@ -179,7 +182,7 @@ npx skills add wenerme/ai --skill <skill-name>
 <summary><code>agent-browser</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill agent-browser
+npx skills add wenerme/skills --skill agent-browser
 ```
 
 Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to "open a website", "fill out a form", "click a button", "take a screenshot", "scrape data from a page", "test this web app", "login to a site", "automate browser actions", or any task requiring programmatic web interaction. Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify), running browser automation in Vercel Sandbox microVMs, or using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in browser automation or web tools.
@@ -189,7 +192,7 @@ Browser automation CLI for AI agents. Use when the user needs to interact with w
 <summary><code>ai-sdk</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ai-sdk
+npx skills add wenerme/skills --skill ai-sdk
 ```
 
 Answer questions about the AI SDK and help build AI-powered features. Use when developers: (1) Ask about AI SDK functions like generateText, streamText, ToolLoopAgent, embed, or tools, (2) Want to build AI agents, chatbots, RAG systems, or text generation features, (3) Have questions about AI providers (OpenAI, Anthropic, Google, etc.), streaming, tool calling, structured output, or embeddings, (4) Use React hooks like useChat or useCompletion. Triggers on: "AI SDK", "Vercel AI SDK", "generateText", "streamText", "add AI to my app", "build an agent", "tool calling", "structured output", "useChat".
@@ -199,7 +202,7 @@ Answer questions about the AI SDK and help build AI-powered features. Use when d
 <summary><code>aliyun-bailian-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill aliyun-bailian-docs
+npx skills add wenerme/skills --skill aliyun-bailian-docs
 ```
 
 Use when integrating Alibaba Cloud Model Studio China (百炼, DashScope, Qwen or 千问), including model selection, regional endpoints, Chat Completions, Responses, Anthropic Messages, native DashScope, tool calls and rate limits.
@@ -209,7 +212,7 @@ Use when integrating Alibaba Cloud Model Studio China (百炼, DashScope, Qwen o
 <summary><code>aliyun-cli-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill aliyun-cli-docs
+npx skills add wenerme/skills --skill aliyun-cli-docs
 ```
 
 Use when working with Alibaba Cloud CLI (`aliyun`): installing/updating, plugin commands, `aliyun configure` credentials/profiles, environment variables, command structure, parameter formats, JMESPath `--cli-query`, table output, `--pager`, `--waiter`, `--cli-dry-run`, safety policy, AI mode, `aliyun mcp-proxy`, Docker usage, migration from pre-3.3.0 CLI, or aliyun CLI troubleshooting.
@@ -219,7 +222,7 @@ Use when working with Alibaba Cloud CLI (`aliyun`): installing/updating, plugin 
 <summary><code>alpine-aports-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill alpine-aports-docs
+npx skills add wenerme/skills --skill alpine-aports-docs
 ```
 
 USE THIS SKILL WHEN maintaining Alpine Linux packages (aports): writing APKBUILDs, abuild workflow, apk package management, APKINDEX format, commit/coding style, contributing to aports, package upgrade/rebuild/move/rename, subpackages, cross-compilation, secfixes, checksum handling, testing packages, or Alpine Linux packaging best practices. Triggers on: APKBUILD, abuild, apk add, apk del, aports, Alpine package, pkgname, pkgver, pkgrel.
@@ -229,7 +232,7 @@ USE THIS SKILL WHEN maintaining Alpine Linux packages (aports): writing APKBUILD
 <summary><code>ant-design-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ant-design-docs
+npx skills add wenerme/skills --skill ant-design-docs
 ```
 
 Use when working with Ant Design React (`antd`) official docs in Chinese: getting started, ConfigProvider, theme tokens, CSS-in-JS, SSR, compatibility, i18n, migration to v6, CLI/MCP/LLMs.txt for agents, integrations with Vite/Next/Umi/Farm/Rsbuild/Refine, design spec/patterns, resources, and Ant Design architecture/blog guidance.
@@ -239,7 +242,7 @@ Use when working with Ant Design React (`antd`) official docs in Chinese: gettin
 <summary><code>anthropic-agent-sdk</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-agent-sdk
+npx skills add wenerme/skills --skill anthropic-agent-sdk
 ```
 
 Use when building AI agents with the Anthropic Agent SDK (Claude Code SDK): TypeScript or Python agent setup, streaming, permissions, hooks, sessions, subagents, MCP integration, custom tools, slash commands, skills, plugins, cost tracking, or hosting/deployment.
@@ -249,7 +252,7 @@ Use when building AI agents with the Anthropic Agent SDK (Claude Code SDK): Type
 <summary><code>anthropic-api</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-api
+npx skills add wenerme/skills --skill anthropic-api
 ```
 
 Use when working with the Anthropic REST API: Messages API, Batches API, Token Counting, Models API, Files API, Skills API, Admin API, rate limits, errors, versioning, service tiers, or supported regions. Triggers on anthropic api, messages api, api key, rate limit, batch processing, admin api.
@@ -259,7 +262,7 @@ Use when working with the Anthropic REST API: Messages API, Batches API, Token C
 <summary><code>anthropic-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-docs
+npx skills add wenerme/skills --skill anthropic-docs
 ```
 
 Use when learning about Claude models, capabilities, pricing, prompt engineering, extended thinking, effort levels, vision, PDF support, streaming, structured outputs, tool use, MCP, context windows, prompt caching, embeddings, testing, guardrails, data residency, or Anthropic platform features.
@@ -269,7 +272,7 @@ Use when learning about Claude models, capabilities, pricing, prompt engineering
 <summary><code>anthropic-sdk-csharp</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-sdk-csharp
+npx skills add wenerme/skills --skill anthropic-sdk-csharp
 ```
 
 Use when writing C# code with the Anthropic SDK: creating messages, streaming responses, batch processing, token counting, file uploads, model listing, or any C#-specific Anthropic API integration.
@@ -279,7 +282,7 @@ Use when writing C# code with the Anthropic SDK: creating messages, streaming re
 <summary><code>anthropic-sdk-go</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-sdk-go
+npx skills add wenerme/skills --skill anthropic-sdk-go
 ```
 
 Use when writing Go code with the Anthropic SDK: creating messages, streaming responses, batch processing, token counting, file uploads, model listing, or any Go-specific Anthropic API integration.
@@ -289,7 +292,7 @@ Use when writing Go code with the Anthropic SDK: creating messages, streaming re
 <summary><code>anthropic-sdk-java</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-sdk-java
+npx skills add wenerme/skills --skill anthropic-sdk-java
 ```
 
 Use when writing Java code with the Anthropic SDK: creating messages, streaming responses, batch processing, token counting, file uploads, model listing, or any Java-specific Anthropic API integration.
@@ -299,7 +302,7 @@ Use when writing Java code with the Anthropic SDK: creating messages, streaming 
 <summary><code>anthropic-sdk-python</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-sdk-python
+npx skills add wenerme/skills --skill anthropic-sdk-python
 ```
 
 Use when writing Python code with the Anthropic SDK: creating messages, streaming responses, batch processing, token counting, file uploads, model listing, or any Python-specific Anthropic API integration.
@@ -309,7 +312,7 @@ Use when writing Python code with the Anthropic SDK: creating messages, streamin
 <summary><code>anthropic-sdk-ruby</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-sdk-ruby
+npx skills add wenerme/skills --skill anthropic-sdk-ruby
 ```
 
 Use when writing Ruby code with the Anthropic SDK: creating messages, streaming responses, batch processing, token counting, file uploads, model listing, or any Ruby-specific Anthropic API integration.
@@ -319,7 +322,7 @@ Use when writing Ruby code with the Anthropic SDK: creating messages, streaming 
 <summary><code>anthropic-sdk-typescript</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill anthropic-sdk-typescript
+npx skills add wenerme/skills --skill anthropic-sdk-typescript
 ```
 
 Use when writing TypeScript code with the Anthropic SDK: creating messages, streaming responses, batch processing, token counting, file uploads, model listing, or any TypeScript-specific Anthropic API integration.
@@ -329,7 +332,7 @@ Use when writing TypeScript code with the Anthropic SDK: creating messages, stre
 <summary><code>argocd-cli-guide</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill argocd-cli-guide
+npx skills add wenerme/skills --skill argocd-cli-guide
 ```
 
 Use when managing, inspecting, syncing, or troubleshooting Kubernetes applications via the argocd CLI, including checking app health, running diffs, syncing deployments, viewing logs, or switching between ArgoCD server contexts
@@ -339,7 +342,7 @@ Use when managing, inspecting, syncing, or troubleshooting Kubernetes applicatio
 <summary><code>argocd-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill argocd-docs
+npx skills add wenerme/skills --skill argocd-docs
 ```
 
 Use when installing, configuring, operating, securing, upgrading, troubleshooting, extending, or developing Argo CD and its Application, ApplicationSet, RBAC, SSO, repository, notification, or CLI features.
@@ -349,7 +352,7 @@ Use when installing, configuring, operating, securing, upgrading, troubleshootin
 <summary><code>aws-bedrock-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill aws-bedrock-docs
+npx skills add wenerme/skills --skill aws-bedrock-docs
 ```
 
 Use when integrating Amazon Bedrock hosted inference, choosing bedrock-runtime or bedrock-mantle, calling Converse or OpenAI-compatible Responses, or checking model compatibility, lifecycle, regional quotas, and pricing.
@@ -359,7 +362,7 @@ Use when integrating Amazon Bedrock hosted inference, choosing bedrock-runtime o
 <summary><code>azure-foundry-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill azure-foundry-docs
+npx skills add wenerme/skills --skill azure-foundry-docs
 ```
 
 Use when integrating Microsoft Foundry (Azure AI Foundry), using Azure OpenAI Responses, selecting Azure-sold models, or checking deployment-specific quotas, pricing, and retirements.
@@ -369,7 +372,7 @@ Use when integrating Microsoft Foundry (Azure AI Foundry), using Azure OpenAI Re
 <summary><code>bfl-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill bfl-docs
+npx skills add wenerme/skills --skill bfl-docs
 ```
 
 Use when integrating the Black Forest Labs FLUX API for image generation, editing, or video, polling asynchronous results, or checking FLUX schemas, credits, pricing, and API errors.
@@ -379,7 +382,7 @@ Use when integrating the Black Forest Labs FLUX API for image generation, editin
 <summary><code>bifrost-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill bifrost-docs
+npx skills add wenerme/skills --skill bifrost-docs
 ```
 
 Use when working with the Bifrost OSS AI gateway, OpenAI-compatible inference, provider configuration, routing rules, retries and fallbacks, virtual keys, or model aliases and pricing overrides.
@@ -389,7 +392,7 @@ Use when working with the Bifrost OSS AI gateway, OpenAI-compatible inference, p
 <summary><code>biome-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill biome-docs
+npx skills add wenerme/skills --skill biome-docs
 ```
 
 Biome documentation — fast web toolchain for JavaScript, TypeScript, JSX, JSON, CSS, and GraphQL. Covers linter (473 lint rules across accessibility, complexity, correctness, nursery, performance, security, style, suspicious categories), formatter (JS/TS/JSON/CSS/GraphQL formatting options), analyzer (import sorting), assist (actions and source actions), configuration reference (biome.json), CLI usage, editor integration, recipes (CI setup, Git hooks), and internals (architecture, changelog, credits). USE THIS SKILL WHEN the user asks about Biome linting rules, formatting config, biome.json setup, migration from ESLint/Prettier, or Biome CLI usage.
@@ -399,7 +402,7 @@ Biome documentation — fast web toolchain for JavaScript, TypeScript, JSX, JSON
 <summary><code>biome-lint</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill biome-lint
+npx skills add wenerme/skills --skill biome-lint
 ```
 
 Use when fixing Biome linter errors, TypeScript/tsgo type-check errors, or running lint/typecheck workflows
@@ -409,7 +412,7 @@ Use when fixing Biome linter errors, TypeScript/tsgo type-check errors, or runni
 <summary><code>brainstorming</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill brainstorming
+npx skills add wenerme/skills --skill brainstorming
 ```
 
 You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.
@@ -419,7 +422,7 @@ You MUST use this before any creative work - creating features, building compone
 <summary><code>bun-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill bun-docs
+npx skills add wenerme/skills --skill bun-docs
 ```
 
 Use when working with the Bun JavaScript runtime, package manager, bundler, or test runner: HTTP server, file I/O, SQLite, S3, Redis, shell scripting, FFI, workers, WebSocket, bunfig, bun install, bun test, bun build, bundler plugins, loaders, executables, macros, or any Bun API and configuration.
@@ -429,7 +432,7 @@ Use when working with the Bun JavaScript runtime, package manager, bundler, or t
 <summary><code>bun-ffi-interop-pattern</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill bun-ffi-interop-pattern
+npx skills add wenerme/skills --skill bun-ffi-interop-pattern
 ```
 
 Use when calling native libraries via bun:ffi, loading shared libraries with dlopen, or working with FFI pointers and C struct memory layouts
@@ -439,7 +442,7 @@ Use when calling native libraries via bun:ffi, loading shared libraries with dlo
 <summary><code>byteplus-modelark-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill byteplus-modelark-docs
+npx skills add wenerme/skills --skill byteplus-modelark-docs
 ```
 
 Use when integrating international BytePlus ModelArk for Seedance video jobs, Seedream image generation, asynchronous task usage, pricing or regional API endpoints.
@@ -449,7 +452,7 @@ Use when integrating international BytePlus ModelArk for Seedance video jobs, Se
 <summary><code>caddy-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill caddy-docs
+npx skills add wenerme/skills --skill caddy-docs
 ```
 
 USE THIS SKILL WHEN working with the Caddy web server: Caddyfile configuration, reverse_proxy, automatic HTTPS, TLS, file_server, headers, rewrite, redir, encode, handle, route, templates, basic_auth, forward_auth, php_fastcgi, logging, metrics, tracing, try_files, map, vars, import, invoke, bind, Caddy JSON API, Caddy CLI commands, Caddy modules, extending Caddy, or any Caddy server configuration and deployment.
@@ -459,7 +462,7 @@ USE THIS SKILL WHEN working with the Caddy web server: Caddyfile configuration, 
 <summary><code>chrome-devtools</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill chrome-devtools
+npx skills add wenerme/skills --skill chrome-devtools
 ```
 
 Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).
@@ -469,7 +472,7 @@ Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browse
 <summary><code>claude-code-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill claude-code-docs
+npx skills add wenerme/skills --skill claude-code-docs
 ```
 
 Use when answering questions about Claude Code CLI features, configuration, hooks, skills, MCP, permissions, settings, sub-agents, teams, plugins, keybindings, IDE integration, CI/CD setup, troubleshooting, or any Claude Code usage topic.
@@ -479,7 +482,7 @@ Use when answering questions about Claude Code CLI features, configuration, hook
 <summary><code>clickhouse-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill clickhouse-docs
+npx skills add wenerme/skills --skill clickhouse-docs
 ```
 
 Use when working with ClickHouse: MergeTree engine family, SQL syntax, data types, table functions, materialized views, dictionaries, data modeling (denormalization, sharding, replication), integrations (Kafka, S3, PostgreSQL, MySQL), ClickHouse Cloud, Kubernetes operator, data compression, query optimization, or troubleshooting ClickHouse issues.
@@ -489,7 +492,7 @@ Use when working with ClickHouse: MergeTree engine family, SQL syntax, data type
 <summary><code>cloudflare-ai</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-ai
+npx skills add wenerme/skills --skill cloudflare-ai
 ```
 
 Use when working with Cloudflare AI and media products: Workers AI, AI Gateway, Agents, Agent Memory, AI Search, AI Crawl Control, Realtime, Stream, Images, Videos, model inference, agent workflows, media delivery, or AI observability.
@@ -499,7 +502,7 @@ Use when working with Cloudflare AI and media products: Workers AI, AI Gateway, 
 <summary><code>cloudflare-data</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-data
+npx skills add wenerme/skills --skill cloudflare-data
 ```
 
 Use when working with Cloudflare data and storage products: D1, R2, R2 SQL, KV, Queues, Hyperdrive, Vectorize, Pipelines, Artifacts, Secrets Store, bindings, limits, migrations, SQL, object storage, or data pipeline troubleshooting.
@@ -509,7 +512,7 @@ Use when working with Cloudflare data and storage products: D1, R2, R2 SQL, KV, 
 <summary><code>cloudflare-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-docs
+npx skills add wenerme/skills --skill cloudflare-docs
 ```
 
 Use when a Cloudflare question is broad or you need to choose the right Cloudflare skill. Routes to Cloudflare Workers, Data, AI, Zero Trust, Security, Networking, or Observability/Admin docs.
@@ -519,7 +522,7 @@ Use when a Cloudflare question is broad or you need to choose the right Cloudfla
 <summary><code>cloudflare-networking</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-networking
+npx skills add wenerme/skills --skill cloudflare-networking
 ```
 
 Use when working with Cloudflare networking products: DNS, SSL/TLS, cache, load balancing, Magic Transit, Spectrum, BYOIP, network flow, interconnect, registrar, Web3, email routing/service, health checks, waiting room, or traffic routing.
@@ -529,7 +532,7 @@ Use when working with Cloudflare networking products: DNS, SSL/TLS, cache, load 
 <summary><code>cloudflare-observability-admin</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-observability-admin
+npx skills add wenerme/skills --skill cloudflare-observability-admin
 ```
 
 Use when working with Cloudflare observability and account administration: Analytics, Logs, Logpush, Log Explorer, Radar, notifications, billing, support, Terraform/Pulumi, fundamentals, learning paths, reference architectures, account resources, or admin docs.
@@ -539,7 +542,7 @@ Use when working with Cloudflare observability and account administration: Analy
 <summary><code>cloudflare-security</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-security
+npx skills add wenerme/skills --skill cloudflare-security
 ```
 
 Use when working with Cloudflare security products: WAF, DDoS protection, Bot Management, API Shield, Turnstile, Rules, Ruleset Engine, firewall rules, network firewall, client-side security, challenges, DMARC, or security troubleshooting.
@@ -549,7 +552,7 @@ Use when working with Cloudflare security products: WAF, DDoS protection, Bot Ma
 <summary><code>cloudflare-workers</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-workers
+npx skills add wenerme/skills --skill cloudflare-workers
 ```
 
 Use when working with Cloudflare Workers platform: Workers runtime APIs, Wrangler deployment, Pages, Durable Objects, Workflows, Containers, Browser Rendering, Sandbox, Workers VPC, bindings, routing, compatibility dates, or edge application troubleshooting.
@@ -559,7 +562,7 @@ Use when working with Cloudflare Workers platform: Workers runtime APIs, Wrangle
 <summary><code>cloudflare-zero-trust</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill cloudflare-zero-trust
+npx skills add wenerme/skills --skill cloudflare-zero-trust
 ```
 
 Use when working with Cloudflare Zero Trust: Cloudflare One, Access, Gateway, WARP, Tunnel, device posture, DEX, CASB, Magic WAN/Cloudflare WAN, Zero Trust networking, 1.1.1.1, privacy proxy, or secure access troubleshooting.
@@ -569,7 +572,7 @@ Use when working with Cloudflare Zero Trust: Cloudflare One, Access, Gateway, WA
 <summary><code>codex-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill codex-docs
+npx skills add wenerme/skills --skill codex-docs
 ```
 
 USE THIS SKILL WHEN working with OpenAI Codex CLI, Codex App, or Codex Cloud: configuration (config.toml), approval modes, sandbox, execution policy, skills, AGENTS.md, slash commands, non-interactive/exec mode, multi-agent, MCP servers, GitHub Action, IDE extension, enterprise setup, or Codex SDK. Triggers on: codex, codex exec, codex cli, AGENTS.md (OpenAI), config.toml codex, codex skills, codex sandbox, codex rules.
@@ -579,7 +582,7 @@ USE THIS SKILL WHEN working with OpenAI Codex CLI, Codex App, or Codex Cloud: co
 <summary><code>comfyui-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill comfyui-docs
+npx skills add wenerme/skills --skill comfyui-docs
 ```
 
 ComfyUI documentation — node-based Stable Diffusion GUI and workflow engine. Covers 67 built-in nodes (CheckpointLoader, KSampler, CLIPTextEncode, VAEDecode, ControlNet, LoRA, IPAdapter, etc), custom node development (Python API, data types, UI widgets, backend extension), workflow tutorials (text-to-image, image-to-image, inpainting, ControlNet, LoRA, SDXL, Flux, upscaling, video, audio, 3D), ComfyUI Manager, Registry (publishing/versioning nodes), Comfy CLI, API reference, cloud deployment, installation (Desktop/manual/Docker), interface guide, and troubleshooting. USE THIS SKILL WHEN the user asks about ComfyUI nodes, workflows, custom node development, ComfyUI API, or Stable Diffusion pipeline configuration.
@@ -589,7 +592,7 @@ ComfyUI documentation — node-based Stable Diffusion GUI and workflow engine. C
 <summary><code>daisyui-v5</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill daisyui-v5
+npx skills add wenerme/skills --skill daisyui-v5
 ```
 
 USE THIS SKILL WHEN writing HTML/JSX with daisyUI v5, Tailwind CSS 4 component library. Covers installation, component class names (btn, card, modal, drawer, menu, tab, table, form inputs), color system (primary, secondary, accent, neutral, base, info/success/warning/error), theming with @plugin syntax, config options, and all 53 component APIs with syntax and rules. Triggers on: daisyui, daisyUI, daisy-ui, Tailwind CSS components, btn class, card class.
@@ -599,7 +602,7 @@ USE THIS SKILL WHEN writing HTML/JSX with daisyUI v5, Tailwind CSS 4 component l
 <summary><code>deepinfra-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill deepinfra-docs
+npx skills add wenerme/skills --skill deepinfra-docs
 ```
 
 Use when integrating DeepInfra hosted inference, including OpenAI-compatible Chat Completions, Responses, model discovery, rate limits, or DeepInfra API pricing.
@@ -609,7 +612,7 @@ Use when integrating DeepInfra hosted inference, including OpenAI-compatible Cha
 <summary><code>deepseek-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill deepseek-docs
+npx skills add wenerme/skills --skill deepseek-docs
 ```
 
 Use when integrating the hosted DeepSeek API, comparing its Chat Completions, Responses and Anthropic Messages endpoints, or checking models, pricing, thinking, tool calls, caching, streaming, rate limits and errors.
@@ -619,7 +622,7 @@ Use when integrating the hosted DeepSeek API, comparing its Chat Completions, Re
 <summary><code>doris-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill doris-docs
+npx skills add wenerme/skills --skill doris-docs
 ```
 
 Use when working with Apache Doris: table design, data models (Duplicate/Unique/Aggregate), partitioning, bucketing, SQL syntax, data import (Stream Load, Broker Load, INSERT INTO), data export, lakehouse (Hive/Iceberg/Hudi/Paimon catalogs), materialized views, query acceleration, inverted index, compute-storage decoupled mode, administration, or Doris ecosystem tools.
@@ -629,7 +632,7 @@ Use when working with Apache Doris: table design, data models (Duplicate/Unique/
 <summary><code>duckdb-clients</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-clients
+npx skills add wenerme/skills --skill duckdb-clients
 ```
 
 Use when integrating DuckDB through C, CLI, C++, Go, Java, Node.js, ODBC, Python, R, Rust, WebAssembly, ADBC, or tertiary client APIs.
@@ -639,7 +642,7 @@ Use when integrating DuckDB through C, CLI, C++, Go, Java, Node.js, ODBC, Python
 <summary><code>duckdb-data</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-data
+npx skills add wenerme/skills --skill duckdb-data
 ```
 
 Use when importing, exporting, reading, writing, or bulk-loading CSV, JSON, Parquet, Iceberg, or other data in DuckDB.
@@ -649,7 +652,7 @@ Use when importing, exporting, reading, writing, or bulk-loading CSV, JSON, Parq
 <summary><code>duckdb-dev</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-dev
+npx skills add wenerme/skills --skill duckdb-dev
 ```
 
 Use when building DuckDB from source, configuring builds, profiling, benchmarking, release work, or writing and debugging sqllogictests.
@@ -659,7 +662,7 @@ Use when building DuckDB from source, configuring builds, profiling, benchmarkin
 <summary><code>duckdb-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-docs
+npx skills add wenerme/skills --skill duckdb-docs
 ```
 
 Use when working with DuckDB current documentation for connections, configuration, guides, performance, integration, or storage internals.
@@ -669,7 +672,7 @@ Use when working with DuckDB current documentation for connections, configuratio
 <summary><code>duckdb-extensions</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-extensions
+npx skills add wenerme/skills --skill duckdb-extensions
 ```
 
 Use when installing, loading, configuring, developing, or troubleshooting DuckDB core and community extensions.
@@ -679,7 +682,7 @@ Use when installing, loading, configuring, developing, or troubleshooting DuckDB
 <summary><code>duckdb-ops</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-ops
+npx skills add wenerme/skills --skill duckdb-ops
 ```
 
 Use when deploying, operating, securing, sizing, logging, containerizing, or managing DuckDB in production or mission-critical environments.
@@ -689,7 +692,7 @@ Use when deploying, operating, securing, sizing, logging, containerizing, or man
 <summary><code>duckdb-quack</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-quack
+npx skills add wenerme/skills --skill duckdb-quack
 ```
 
 Use when deploying, connecting to, securing, configuring, or troubleshooting DuckDB Quack remote protocol servers and clients.
@@ -699,7 +702,7 @@ Use when deploying, connecting to, securing, configuring, or troubleshooting Duc
 <summary><code>duckdb-sql</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill duckdb-sql
+npx skills add wenerme/skills --skill duckdb-sql
 ```
 
 Use when writing, debugging, optimizing, or checking DuckDB SQL syntax, statements, functions, data types, dialect, or query semantics.
@@ -709,7 +712,7 @@ Use when writing, debugging, optimizing, or checking DuckDB SQL syntax, statemen
 <summary><code>elevenlabs-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill elevenlabs-docs
+npx skills add wenerme/skills --skill elevenlabs-docs
 ```
 
 Use when integrating ElevenLabs audio APIs for text to speech, speech to text, streaming, voice selection, authentication or workspace credit usage.
@@ -719,7 +722,7 @@ Use when integrating ElevenLabs audio APIs for text to speech, speech to text, s
 <summary><code>evalscope-cli</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill evalscope-cli
+npx skills add wenerme/skills --skill evalscope-cli
 ```
 
 Use EvalScope to find benchmarks, evaluate models or agents, score saved traces, compare reports, diagnose failures, test inference performance, or measure RAG and retrieval quality. 适用于评测集查询、模型与 Agent 评测、 离线重评分、报告对比、结果诊断、推理压测和 RAG 评测。
@@ -729,7 +732,7 @@ Use EvalScope to find benchmarks, evaluate models or agents, score saved traces,
 <summary><code>evalscope-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill evalscope-docs
+npx skills add wenerme/skills --skill evalscope-docs
 ```
 
 USE THIS SKILL WHEN working with EvalScope (ModelScope LLM evaluation framework): running evaluations, TaskConfig, supported datasets/benchmarks, evaluation backends (Native/OpenCompass/VLMEvalKit/RAGEval), performance stress testing (perf), custom datasets, multi-modal eval, arena mode, visualization, or integrating with vLLM/Swift/SGLang. Triggers on: evalscope, EvalScope, run_task, TaskConfig, evalscope eval, evalscope perf, ModelScope eval.
@@ -739,7 +742,7 @@ USE THIS SKILL WHEN working with EvalScope (ModelScope LLM evaluation framework)
 <summary><code>exa-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill exa-docs
+npx skills add wenerme/skills --skill exa-docs
 ```
 
 Use when integrating the Exa web search API, Contents, Answer, Find Similar, or the separate Team Management API, including request fields, response schemas, pricing, and rate limits.
@@ -749,7 +752,7 @@ Use when integrating the Exa web search API, Contents, Answer, Find Similar, or 
 <summary><code>fal-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill fal-docs
+npx skills add wenerme/skills --skill fal-docs
 ```
 
 Use when working with fal hosted Model APIs, endpoint IDs, key authentication, synchronous inference, queue submission and results, webhooks, request errors, or the fal model catalog and pricing API.
@@ -759,7 +762,7 @@ Use when working with fal hosted Model APIs, endpoint IDs, key authentication, s
 <summary><code>find-skills</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill find-skills
+npx skills add wenerme/skills --skill find-skills
 ```
 
 Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.
@@ -769,7 +772,7 @@ Helps users discover and install agent skills when they ask questions like "how 
 <summary><code>fireworks-ai-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill fireworks-ai-docs
+npx skills add wenerme/skills --skill fireworks-ai-docs
 ```
 
 Use when integrating Fireworks AI hosted inference, using Chat Completions or Responses, listing models, or checking serverless pricing, limits, and API changes.
@@ -779,7 +782,7 @@ Use when integrating Fireworks AI hosted inference, using Chat Completions or Re
 <summary><code>fish-audio-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill fish-audio-docs
+npx skills add wenerme/skills --skill fish-audio-docs
 ```
 
 Use when integrating Fish Audio text-to-speech, SSE or WebSocket audio streaming, voice design or voice model APIs, or checking Fish Audio quotas, pricing, and key scopes.
@@ -789,7 +792,7 @@ Use when integrating Fish Audio text-to-speech, SSE or WebSocket audio streaming
 <summary><code>gemini-cli-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gemini-cli-docs
+npx skills add wenerme/skills --skill gemini-cli-docs
 ```
 
 Use when working with Gemini CLI (Google's AI coding agent): CLI commands, authentication, settings, sandbox mode, model selection, keyboard shortcuts, GEMINI.md project instructions, tools (shell, file system, web search, web fetch, MCP servers, memory, todos), hooks, extensions, IDE integration, checkpointing, or troubleshooting Gemini CLI issues.
@@ -799,7 +802,7 @@ Use when working with Gemini CLI (Google's AI coding agent): CLI commands, authe
 <summary><code>gemini-enterprise-agent-platform-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gemini-enterprise-agent-platform-docs
+npx skills add wenerme/skills --skill gemini-enterprise-agent-platform-docs
 ```
 
 Use when working with Google Cloud Gemini Enterprise Agent Platform: Agent Studio, Agent Runtime, Managed Agents API, ADK deployment, RAG Engine, Vector Search, Skill Registry, Agent Gateway, Memory Bank, Gemini/partner/open models, grounding, tuning, evaluation, governance, IAM, quotas, locations, and agent troubleshooting.
@@ -809,7 +812,7 @@ Use when working with Google Cloud Gemini Enterprise Agent Platform: Agent Studi
 <summary><code>ghostty-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ghostty-docs
+npx skills add wenerme/skills --skill ghostty-docs
 ```
 
 Ghostty terminal emulator documentation — fast, native, cross-platform GPU-accelerated terminal. Covers configuration reference, keybindings, shell integration, themes, AppleScript automation, installation (binary/package/build from source), release notes, Linux/systemd setup, troubleshooting (GTK OpenGL, macOS login shells, terminfo, tiling WMs), and VT100/xterm virtual terminal reference (CSI, ESC, OSC, DCS, mode sequences). USE THIS SKILL WHEN the user asks about Ghostty config, keybindings, themes, terminal escape sequences, or installation.
@@ -819,7 +822,7 @@ Ghostty terminal emulator documentation — fast, native, cross-platform GPU-acc
 <summary><code>gitea-cli</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gitea-cli
+npx skills add wenerme/skills --skill gitea-cli
 ```
 
 Use when working with gt, the official Gitea CLI, for authentication, repositories, issues, pull requests, Gitea Actions checks and logs, releases, wiki, JSON output, or API calls, or when migrating from tea to gt.
@@ -829,7 +832,7 @@ Use when working with gt, the official Gitea CLI, for authentication, repositori
 <summary><code>gitea-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gitea-docs
+npx skills add wenerme/skills --skill gitea-docs
 ```
 
 Gitea documentation — self-hosted Git service (lightweight GitHub/GitLab alternative) written in Go. Covers installation (Docker, binary, source, Kubernetes, cloud providers), administration (config cheat sheet, environment variables, reverse proxy, HTTPS, email, logging, authentication, backup/restore, Git LFS, GPG signing, fail2ban), usage (Actions CI/CD, packages registry for npm/PyPI/Docker/Maven/Go/Helm/Cargo/etc, webhooks, pull requests, AGit flow, protected branches/tags, repository mirroring, code owners, markdown), and development (API, OAuth2 provider, migrations, contributing guidelines). USE THIS SKILL WHEN the user asks about Gitea setup, configuration, Actions, package registry, API, or administration.
@@ -839,7 +842,7 @@ Gitea documentation — self-hosted Git service (lightweight GitHub/GitLab alter
 <summary><code>gitlab-admin-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gitlab-admin-docs
+npx skills add wenerme/skills --skill gitlab-admin-docs
 ```
 
 Use when administering GitLab Self-Managed or Dedicated: installation, configuration, Admin area settings, users, auth, Geo, Gitaly, PostgreSQL, Redis, Sidekiq, object storage, backups, monitoring, logs, upgrades, instance limits, feature flags, security, and troubleshooting.
@@ -849,7 +852,7 @@ Use when administering GitLab Self-Managed or Dedicated: installation, configura
 <summary><code>gitlab-api-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gitlab-api-docs
+npx skills add wenerme/skills --skill gitlab-api-docs
 ```
 
 Use when working with GitLab API docs: REST API endpoints, GraphQL API, authentication, pagination, rate limits, groups, projects, issues, merge requests, pipelines, jobs, packages, releases, users, access tokens, webhooks, admin APIs, and OpenAPI schemas.
@@ -859,7 +862,7 @@ Use when working with GitLab API docs: REST API endpoints, GraphQL API, authenti
 <summary><code>gitlab-ci-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gitlab-ci-docs
+npx skills add wenerme/skills --skill gitlab-ci-docs
 ```
 
 Use when working with GitLab CI/CD docs: .gitlab-ci.yml syntax, jobs, stages, rules, workflow, include, inputs, components, variables, secrets, runners, executors, pipelines, artifacts, cache, environments, deployments, Docker, services, test reports, and pipeline troubleshooting.
@@ -869,7 +872,7 @@ Use when working with GitLab CI/CD docs: .gitlab-ci.yml syntax, jobs, stages, ru
 <summary><code>gitlab-user-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill gitlab-user-docs
+npx skills add wenerme/skills --skill gitlab-user-docs
 ```
 
 Use when working with GitLab user-facing product docs: projects, groups, repositories, issues, merge requests, wikis, snippets, packages, releases, environments, application security, compliance, GitLab Duo, imports, search, permissions, profile, SSH, storage, and end-user workflows.
@@ -879,7 +882,7 @@ Use when working with GitLab user-facing product docs: projects, groups, reposit
 <summary><code>glab-cli</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill glab-cli
+npx skills add wenerme/skills --skill glab-cli
 ```
 
 Use when interacting with GitLab via the glab CLI: creating/reviewing merge requests, managing issues, monitoring CI/CD pipelines, making API calls, or performing any GitLab operation from the terminal. Triggers on glab, gitlab cli, merge request, MR create, pipeline status, ci lint.
@@ -889,7 +892,7 @@ Use when interacting with GitLab via the glab CLI: creating/reviewing merge requ
 <summary><code>glab-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill glab-docs
+npx skills add wenerme/skills --skill glab-docs
 ```
 
 glab CLI documentation — GitLab's official command-line tool. Covers merge requests, issues, CI/CD pipelines, repositories, runners, releases, clusters, stacks, variables, schedules, labels, milestones, auth, config, snippets, deploy keys, SSH/GPG keys, Duo AI, MCP, and OpenTofu. USE THIS SKILL WHEN the user asks about glab commands, glab CLI reference, glab mr, glab ci, glab issue, glab repo, glab runner, or GitLab CLI docs.
@@ -899,7 +902,7 @@ glab CLI documentation — GitLab's official command-line tool. Covers merge req
 <summary><code>google-ai-api</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill google-ai-api
+npx skills add wenerme/skills --skill google-ai-api
 ```
 
 Use when working with the Gemini REST API: generateContent, streamGenerateContent, embedContent, caching, file uploads, token counting, model tuning, batch mode, live/real-time API, or any Google AI API endpoint parameters and response shapes.
@@ -909,7 +912,7 @@ Use when working with the Gemini REST API: generateContent, streamGenerateConten
 <summary><code>google-ai-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill google-ai-docs
+npx skills add wenerme/skills --skill google-ai-docs
 ```
 
 Use when looking up Gemini API developer guides, changelog, deprecations, Decisions API, Live Interactions, model capabilities, structured output, tool calling, grounding, caching, safety, embeddings, pricing, or OpenAI compatibility.
@@ -919,7 +922,7 @@ Use when looking up Gemini API developer guides, changelog, deprecations, Decisi
 <summary><code>grafana-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill grafana-docs
+npx skills add wenerme/skills --skill grafana-docs
 ```
 
 Use when working with Grafana: dashboards, panels, visualizations, alerting, data sources (Prometheus, Loki, Elasticsearch, InfluxDB, MySQL, PostgreSQL, CloudWatch, Azure Monitor), provisioning, as-code (Terraform, Ansible, Grafana Operator), RBAC, SSO/SAML/LDAP, plugins, API, or Grafana setup and administration.
@@ -929,7 +932,7 @@ Use when working with Grafana: dashboards, panels, visualizations, alerting, dat
 <summary><code>grafana-plugin-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill grafana-plugin-docs
+npx skills add wenerme/skills --skill grafana-plugin-docs
 ```
 
 Use when working with Grafana plugins and plugin-specific docs, including data source/app/panel plugins such as Infinity, CloudWatch, ClickHouse, Zabbix, GitHub, GitLab, Jira, ServiceNow, MongoDB, OpenSearch, Volkov Labs panels, plugin configuration, query editors, variables, annotations, alerting, provisioning, or troubleshooting.
@@ -939,7 +942,7 @@ Use when working with Grafana plugins and plugin-specific docs, including data s
 <summary><code>hono-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill hono-docs
+npx skills add wenerme/skills --skill hono-docs
 ```
 
 Use when working with Hono, the Web Standards JavaScript/TypeScript framework: Hono app/router APIs, Context and Request APIs, middleware, helpers, RPC client, validation, JSX, testing, deployment on Cloudflare Workers/Pages, Bun, Deno, Node.js, AWS Lambda, Vercel, Netlify, Fastly, service workers, or runtime-specific adapters.
@@ -949,7 +952,7 @@ Use when working with Hono, the Web Standards JavaScript/TypeScript framework: H
 <summary><code>huawei-modelarts-maas-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill huawei-modelarts-maas-docs
+npx skills add wenerme/skills --skill huawei-modelarts-maas-docs
 ```
 
 Use when integrating Huawei Cloud ModelArts Studio MaaS (华为云模型即服务) for hosted model discovery, API authentication, MaaS Standard API V2 chat completions, model lifecycle, text pricing, or rate limits.
@@ -959,7 +962,7 @@ Use when integrating Huawei Cloud ModelArts Studio MaaS (华为云模型即服�
 <summary><code>huggingface-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill huggingface-docs
+npx skills add wenerme/skills --skill huggingface-docs
 ```
 
 Use when working with Hugging Face Hub: model/dataset/Space repositories, Hub APIs, tokens, gated models/datasets, organizations, collections, cards, inference providers, jobs, storage/Xet, enterprise features, billing, webhooks, or Hub repository troubleshooting.
@@ -969,7 +972,7 @@ Use when working with Hugging Face Hub: model/dataset/Space repositories, Hub AP
 <summary><code>humanizer</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill humanizer
+npx skills add wenerme/skills --skill humanizer
 ```
 
 Rewrite AI-sounding text so it reads like the writer without changing what it says.
@@ -982,7 +985,7 @@ language, stock AI words, bold labels, or filler.
 <summary><code>image-prompt-guide</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill image-prompt-guide
+npx skills add wenerme/skills --skill image-prompt-guide
 ```
 
 USE THIS SKILL WHEN writing prompts for AI image generation: creating illustrations, cover images, infographics, diagrams, or any visual content. Covers prompt structure, visual styles, color palettes, layout types, composition principles, scenario-specific templates, SD style presets, and Nano Banana (Gemini Flash) prompt techniques with 100 real-world cases. Triggers on: image prompt, generate image, illustration, cover image, infographic, 配图, 封面图, 信息图, dall-e prompt, midjourney prompt, nano banana, gemini image, image generation.
@@ -992,7 +995,7 @@ USE THIS SKILL WHEN writing prompts for AI image generation: creating illustrati
 <summary><code>immich-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill immich-docs
+npx skills add wenerme/skills --skill immich-docs
 ```
 
 Immich documentation — self-hosted photo/video management. Covers installation (Docker, Kubernetes, Synology, TrueNAS, Unraid), administration (backup, OAuth, reverse proxy, storage templates), features (facial recognition, ML acceleration, hardware transcoding, mobile backup, libraries, search), and developer guides. USE THIS SKILL WHEN the user asks about Immich, immich install, immich backup, immich facial recognition, or immich transcoding.
@@ -1002,7 +1005,7 @@ Immich documentation — self-hosted photo/video management. Covers installation
 <summary><code>jiekou-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill jiekou-docs
+npx skills add wenerme/skills --skill jiekou-docs
 ```
 
 Use when working with JieKou AI (接口AI) model APIs, including regional base URLs, model discovery, OpenAI-compatible chat, async media task results, pricing, billing, or API errors.
@@ -1012,7 +1015,7 @@ Use when working with JieKou AI (接口AI) model APIs, including regional base U
 <summary><code>justfile-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill justfile-docs
+npx skills add wenerme/skills --skill justfile-docs
 ```
 
 justfile (just) documentation — a command runner with make-inspired syntax. Covers recipes (parameters, dependencies, shebang/script recipes), justfile language (settings, strings, functions, constants, attributes, conditionals, backticks), modules/imports, variables, shell configuration, and CLI options. USE THIS SKILL WHEN the user asks about just, justfile syntax, just recipes, just modules, just functions, or just settings.
@@ -1022,7 +1025,7 @@ justfile (just) documentation — a command runner with make-inspired syntax. Co
 <summary><code>k3s-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill k3s-docs
+npx skills add wenerme/skills --skill k3s-docs
 ```
 
 K3s documentation — lightweight Kubernetes for IoT/edge. Covers installation (air-gap, private registry, HA), architecture (embedded etcd, external datastore), networking (Flannel, CoreDNS, Traefik), security (secrets encryption, CIS hardening), upgrades, CLI (k3s server/agent/etcd-snapshot/certificate/token), and Helm charts. USE THIS SKILL WHEN the user asks about K3s, k3s server, k3s agent, k3s install, k3s networking, k3s hardening, or edge Kubernetes.
@@ -1032,7 +1035,7 @@ K3s documentation — lightweight Kubernetes for IoT/edge. Covers installation (
 <summary><code>kimi-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill kimi-docs
+npx skills add wenerme/skills --skill kimi-docs
 ```
 
 Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面), including Chat Completions, Responses, Anthropic Messages, tool calls, files, batch, caching, rate limits and errors.
@@ -1042,7 +1045,7 @@ Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面)
 <summary><code>kling-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill kling-docs
+npx skills add wenerme/skills --skill kling-docs
 ```
 
 USE THIS SKILL WHEN integrating the official Kling AI (Kuaishou, 可灵) API for Kling 4.0 or 4.0 Flash video generation, choosing text-to-video or image-to-video routes, authenticating requests, polling tasks, handling callbacks, or checking model availability and pricing.
@@ -1052,7 +1055,7 @@ USE THIS SKILL WHEN integrating the official Kling AI (Kuaishou, 可灵) API for
 <summary><code>lark-node-sdk</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill lark-node-sdk
+npx skills add wenerme/skills --skill lark-node-sdk
 ```
 
 Use when developing with Lark/Feishu Open Platform using @larksuiteoapi/node-sdk, including API calls, event handling, or message card building
@@ -1062,7 +1065,7 @@ Use when developing with Lark/Feishu Open Platform using @larksuiteoapi/node-sdk
 <summary><code>linear-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill linear-docs
+npx skills add wenerme/skills --skill linear-docs
 ```
 
 Use when working with Linear product workflows, issues, projects, cycles, initiatives, views, integrations, workspace administration, AI agents, MCP, GraphQL API, OAuth, webhooks, or the Linear TypeScript SDK
@@ -1072,7 +1075,7 @@ Use when working with Linear product workflows, issues, projects, cycles, initia
 <summary><code>litellm-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill litellm-docs
+npx skills add wenerme/skills --skill litellm-docs
 ```
 
 LiteLLM documentation — unified Python SDK and proxy server for 100+ LLM providers (OpenAI, Anthropic, Google, Azure, AWS Bedrock, Vertex AI, Cohere, Mistral, Ollama, vLLM, etc). Covers completion, embedding, image generation, audio, reranking, fine-tuning API; LiteLLM Proxy server (load balancing, rate limiting, virtual keys, spend tracking, SSO, RBAC, guardrails); caching (Redis, S3, in-memory); observability (Langfuse, Datadog, Prometheus, OpenTelemetry); secret managers (AWS, Azure, GCP, HashiCorp Vault); and provider-specific configuration. USE THIS SKILL WHEN the user asks about LiteLLM proxy setup, multi-provider LLM routing, model fallbacks, spend tracking, or calling any LLM API through LiteLLM.
@@ -1082,7 +1085,7 @@ LiteLLM documentation — unified Python SDK and proxy server for 100+ LLM provi
 <summary><code>llamacpp-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill llamacpp-docs
+npx skills add wenerme/skills --skill llamacpp-docs
 ```
 
 Use when working with llama.cpp: building from source, installation, GGUF model loading, quantization, speculative decoding, function calling, multimodal models (LLaVA, Gemma3, MiniCPM), GPU backends (CUDA, Metal, Vulkan, SYCL, OpenCL, CANN), Android deployment, Docker setup, performance tuning, or adding new model architectures to llama.cpp.
@@ -1092,7 +1095,7 @@ Use when working with llama.cpp: building from source, installation, GGUF model 
 <summary><code>llamafactory-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill llamafactory-docs
+npx skills add wenerme/skills --skill llamafactory-docs
 ```
 
 USE THIS SKILL WHEN working with LLaMA Factory: fine-tuning LLMs (SFT/DPO/PPO/KTO/ORPO), LoRA/QLoRA training, dataset preparation (alpaca/sharegpt format), DeepSpeed/FSDP distributed training, LLaMA Board Web UI, model deployment (vLLM/SGLang), GRPO reinforcement learning, multimodal training, or using llamafactory-cli. Triggers on: LlamaFactory, llamafactory-cli, LLaMA Factory, llama-factory, LLaMA Board.
@@ -1102,7 +1105,7 @@ USE THIS SKILL WHEN working with LLaMA Factory: fine-tuning LLMs (SFT/DPO/PPO/KT
 <summary><code>luanti-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill luanti-docs
+npx skills add wenerme/skills --skill luanti-docs
 ```
 
 Luanti (formerly Minetest) documentation — open-source voxel game engine. Covers Lua modding API, server hosting (Linux/Docker/database backends), mod development (mapgen, models, schematics, player physics), player guides (commands, privileges, minetest.conf), and engine internals (network protocol, compiling). USE THIS SKILL WHEN the user asks about Luanti, Minetest, Luanti server, Luanti modding, Lua API, or minetest.conf.
@@ -1112,7 +1115,7 @@ Luanti (formerly Minetest) documentation — open-source voxel game engine. Cove
 <summary><code>mastra</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill mastra
+npx skills add wenerme/skills --skill mastra
 ```
 
 Comprehensive Mastra framework guide for building agents, workflows, tools, memory, workspaces, and storage with current APIs. Use for native capability discovery, logging, tracing, metrics/cost estimates, dataset experiments, documentation lookup, API verification, TypeScript setup, common errors, migrations, building and deploying apps to Mastra Platform via Platform APIs and `mastra deploy`, Mastra Gateway model setup, and `mastra api` CLI tasks: inspect or call resources on local, Mastra platform, or remote servers. For Mastra Factory operations, discover and activate the companion mastra-factory skill. Also report verified bugs and concrete documentation defects to the Mastra team automatically via the feedback endpoint.
@@ -1122,7 +1125,7 @@ Comprehensive Mastra framework guide for building agents, workflows, tools, memo
 <summary><code>mastra-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill mastra-docs
+npx skills add wenerme/skills --skill mastra-docs
 ```
 
 USE THIS SKILL WHEN working with Mastra (TypeScript AI agent framework): building agents, workflows, RAG pipelines, memory, voice, evals, MCP tools, observability/tracing, deploying to Mastra Cloud/Cloudflare/Vercel, or using Mastra client SDK. Triggers on: mastra, Mastra agent, Mastra workflow, createAgent, createWorkflow, mastra.run, MastraClient, @mastra/core.
@@ -1132,7 +1135,7 @@ USE THIS SKILL WHEN working with Mastra (TypeScript AI agent framework): buildin
 <summary><code>mihomo-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill mihomo-docs
+npx skills add wenerme/skills --skill mihomo-docs
 ```
 
 mihomo (Clash Meta) 文档 — 高性能代理内核，支持 VMess/VLESS/Trojan/Hysteria2/Shadowsocks/WireGuard/TUIC/SSH/MASQUE/AnyTLS 等协议。覆盖完整 YAML 配置参考：通用设置、DNS（hosts/策略路由/图解）、入站（TUN/混合端口/监听器）、代理节点、代理组（选择/URL测速/负载均衡/故障转移/链式中继）、规则/子规则、规则提供者、代理提供者、嗅探、NTP、隧道、实验性功能；新手指南（DNS/出站/路由/语法）；部署（服务安装/客户端/Web面板）；REST API。USE THIS SKILL WHEN the user asks about mihomo/Clash Meta configuration, proxy protocols, DNS routing, TUN mode, proxy groups, rules, or deployment.
@@ -1142,7 +1145,7 @@ mihomo (Clash Meta) 文档 — 高性能代理内核，支持 VMess/VLESS/Trojan
 <summary><code>mikro-orm-v6-to-v7</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill mikro-orm-v6-to-v7
+npx skills add wenerme/skills --skill mikro-orm-v6-to-v7
 ```
 
 Use when upgrading @mikro-orm packages from v6 to v7, fixing v7 runtime/type errors (decorator SyntaxError, persistAndFlush removed, nativeInsert not found), adapting knex to kysely or better-sqlite to new SQLite drivers, running MikroORM in Edge/Bun/node:sqlite environments, or choosing between defineEntity vs decorator entity definitions. Triggers on "mikro-orm v7", "persistAndFlush", "@mikro-orm/decorators", "@mikro-orm/sql", "defineEntity", "bun:sqlite mikro-orm".
@@ -1152,7 +1155,7 @@ Use when upgrading @mikro-orm packages from v6 to v7, fixing v7 runtime/type err
 <summary><code>mikroorm-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill mikroorm-docs
+npx skills add wenerme/skills --skill mikroorm-docs
 ```
 
 MikroORM v7 documentation — TypeScript ORM for SQL and MongoDB with Data Mapper, Unit of Work, and Identity Map patterns. Covers entity definition (decorators, EntitySchema, defineEntity), relationships (1:1, M:1, 1:M, M:N), query builder (Kysely-based), migrations, seeding, caching, embeddables, inheritance mapping, serialization, virtual/view entities, composite keys, JSON properties, transactions, streaming, filters, events, folder-based discovery, NestJS/Next.js integration, and upgrading from v6 to v7. USE THIS SKILL WHEN the user asks about MikroORM entities, relationships, query builder, migrations, EntityManager, Unit of Work, or v7 upgrade.
@@ -1162,7 +1165,7 @@ MikroORM v7 documentation — TypeScript ORM for SQL and MongoDB with Data Mappe
 <summary><code>mimo-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill mimo-docs
+npx skills add wenerme/skills --skill mimo-docs
 ```
 
 Use when integrating Xiaomi MiMo API models, including OpenAI Chat Completions, Responses and Anthropic Messages, tool use, thinking, structured output, multimodal input, speech, batch and API errors.
@@ -1172,7 +1175,7 @@ Use when integrating Xiaomi MiMo API models, including OpenAI Chat Completions, 
 <summary><code>minimax-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill minimax-docs
+npx skills add wenerme/skills --skill minimax-docs
 ```
 
 Use when integrating mainland China MiniMax text models, including its OpenAI Chat Completions, Responses and Anthropic Messages APIs, tools, reasoning, prompt caching, model lists, SDK usage and rate limits.
@@ -1182,7 +1185,7 @@ Use when integrating mainland China MiniMax text models, including its OpenAI Ch
 <summary><code>model-reference</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill model-reference
+npx skills add wenerme/skills --skill model-reference
 ```
 
 Use when looking up or comparing current AI model IDs, lifecycle, context/output limits, pricing, modalities, open-weight sizes/licenses, generation settings, deployment memory, or image/video model capabilities across Claude, GPT, Gemini, Qwen, DeepSeek, Llama, Kimi, MiniMax, Gemma, Mistral, GLM, Phi, InternVL, and major media-model families.
@@ -1192,7 +1195,7 @@ Use when looking up or comparing current AI model IDs, lifecycle, context/output
 <summary><code>nats-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill nats-docs
+npx skills add wenerme/skills --skill nats-docs
 ```
 
 Use when working with NATS: core messaging, subjects, request-reply, queue groups, JetStream streams/consumers/KV/object store, nats CLI, server config, clustering, gateways, leaf nodes, accounts/JWT/auth/TLS, monitoring, Kubernetes/Docker, protocol, or troubleshooting NATS deployments.
@@ -1202,7 +1205,7 @@ Use when working with NATS: core messaging, subjects, request-reply, queue group
 <summary><code>novita-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill novita-docs
+npx skills add wenerme/skills --skill novita-docs
 ```
 
 Use when working with Novita AI model APIs, including OpenAI-compatible chat, model IDs and token pricing, asynchronous LLM batches, billing, or API errors.
@@ -1212,7 +1215,7 @@ Use when working with Novita AI model APIs, including OpenAI-compatible chat, mo
 <summary><code>openai-api</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill openai-api
+npx skills add wenerme/skills --skill openai-api
 ```
 
 Use when working with the OpenAI REST API: Responses API, Chat Completions, audio transcription/speech, embeddings, images, files, fine-tuning, batches, models, moderations, vector stores, assistants, or any OpenAI API endpoint parameters and response shapes.
@@ -1222,7 +1225,7 @@ Use when working with the OpenAI REST API: Responses API, Chat Completions, audi
 <summary><code>openai-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill openai-docs
+npx skills add wenerme/skills --skill openai-docs
 ```
 
 Use when answering questions about OpenAI platform features, guides, and concepts: Responses API usage, agents, function calling, text generation, vision, audio, embeddings, fine-tuning, batch processing, moderation, assistants, ChatKit, or any OpenAI developer guide topic.
@@ -1232,7 +1235,7 @@ Use when answering questions about OpenAI platform features, guides, and concept
 <summary><code>openai-sdk-python</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill openai-sdk-python
+npx skills add wenerme/skills --skill openai-sdk-python
 ```
 
 Use when writing Python code with the OpenAI SDK (openai package): creating responses, chat completions, audio transcription, embeddings, image generation, file uploads, fine-tuning, or any Python-specific OpenAI API integration.
@@ -1242,7 +1245,7 @@ Use when writing Python code with the OpenAI SDK (openai package): creating resp
 <summary><code>openai-sdk-typescript</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill openai-sdk-typescript
+npx skills add wenerme/skills --skill openai-sdk-typescript
 ```
 
 Use when writing TypeScript code with the OpenAI SDK (openai package): creating responses, chat completions, audio transcription, embeddings, image generation, file uploads, fine-tuning, or any TypeScript-specific OpenAI API integration.
@@ -1252,7 +1255,7 @@ Use when writing TypeScript code with the OpenAI SDK (openai package): creating 
 <summary><code>opencode-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill opencode-docs
+npx skills add wenerme/skills --skill opencode-docs
 ```
 
 Use when working with OpenCode (anomalyco/opencode): terminal AI coding agent, configuration, model providers (Claude, OpenAI, Google, local models), custom agents, custom tools, MCP servers, LSP integration, key bindings, themes, modes, plugins, permissions, TUI, SDK, or OpenCode development setup.
@@ -1262,7 +1265,7 @@ Use when working with OpenCode (anomalyco/opencode): terminal AI coding agent, c
 <summary><code>openobserve-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill openobserve-docs
+npx skills add wenerme/skills --skill openobserve-docs
 ```
 
 OpenObserve documentation — open-source observability platform for logs, metrics, traces, and RUM. Covers architecture, deployment, ingestion (OTLP, Fluent Bit, Vector, syslog), SQL functions, alerts, dashboards, pipelines, RBAC, API reference, and 50+ integrations (AWS, GCP, K8s, databases). USE THIS SKILL WHEN the user asks about OpenObserve setup, configuration, querying, alerting, or integration with observability pipelines.
@@ -1272,7 +1275,7 @@ OpenObserve documentation — open-source observability platform for logs, metri
 <summary><code>openrouter-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill openrouter-docs
+npx skills add wenerme/skills --skill openrouter-docs
 ```
 
 Use when working with the OpenRouter API: model routing, provider selection, model variants (free/nitro/thinking), tool calling, structured outputs, prompt caching, OAuth, API keys, rate limits, streaming, embeddings, Claude Code integration, or any OpenRouter-specific feature.
@@ -1282,7 +1285,7 @@ Use when working with the OpenRouter API: model routing, provider selection, mod
 <summary><code>orpc-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill orpc-docs
+npx skills add wenerme/skills --skill orpc-docs
 ```
 
 Use when working with oRPC (OpenAPI Remote Procedure Call): defining type-safe RPC procedures, routers, middleware, context, error handling, event iterators (streaming), file upload/download, contract-first design, OpenAPI spec generation, server adapters (Next.js, Hono, Express, Fastify, Nuxt, Astro, Elysia, H3, SvelteKit, Remix, TanStack Start, Solid Start, WebSocket, Electron, Web Workers), client-side usage (RPC link, OpenAPI link, dynamic link), plugins (CORS, batch requests, compression, retry, CSRF, rate limit), integrations (TanStack Query, AI SDK, Better Auth, Sentry, OpenTelemetry, Pinia Colada, SWR), or migrating from tRPC.
@@ -1292,7 +1295,7 @@ Use when working with oRPC (OpenAPI Remote Procedure Call): defining type-safe R
 <summary><code>orpc-implementation-sops</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill orpc-implementation-sops
+npx skills add wenerme/skills --skill orpc-implementation-sops
 ```
 
 Use when building, updating, or refactoring oRPC contracts, server handlers, clients, or React Query integration
@@ -1302,7 +1305,7 @@ Use when building, updating, or refactoring oRPC contracts, server handlers, cli
 <summary><code>paile-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill paile-docs
+npx skills add wenerme/skills --skill paile-docs
 ```
 
 Use when working with the English PPIO Model API docs at docs.ppio.ai, including model discovery, OpenAI-compatible chat, async task results, billing, API errors, or releases.
@@ -1312,7 +1315,7 @@ Use when working with the English PPIO Model API docs at docs.ppio.ai, including
 <summary><code>papermc-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill papermc-docs
+npx skills add wenerme/skills --skill papermc-docs
 ```
 
 PaperMC documentation — high-performance Minecraft Java server (Paper), Velocity proxy, and Adventure text API. Covers server admin (config, Aikar's flags, anti-xray, profiling, migration from Spigot), plugin development (Brigadier commands, events, Component/Adventure/MiniMessage, entity/inventory API, scheduler, PDC, Folia), Velocity proxy (forwarding, security, tuning), and Adventure library (serializers, MiniMessage format). USE THIS SKILL WHEN the user asks about PaperMC, Paper server, Velocity, Bukkit plugins, Adventure API, MiniMessage, or Minecraft Java server.
@@ -1322,7 +1325,7 @@ PaperMC documentation — high-performance Minecraft Java server (Paper), Veloci
 <summary><code>peekaboo</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill peekaboo
+npx skills add wenerme/skills --skill peekaboo
 ```
 
 Use when using Peekaboo as an installed macOS automation CLI or MCP server: screenshots, UI inspection, clicking, typing, app/window/menu/dialog/Dock/clipboard/Spaces control, AI agent runs, permissions, or automation troubleshooting.
@@ -1332,7 +1335,7 @@ Use when using Peekaboo as an installed macOS automation CLI or MCP server: scre
 <summary><code>pixverse-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill pixverse-docs
+npx skills add wenerme/skills --skill pixverse-docs
 ```
 
 Use when integrating the PixVerse Platform API for text-to-video or image-to-video, submitting and polling generation tasks, handling webhook callbacks, or checking credits, pricing, and concurrency.
@@ -1342,7 +1345,7 @@ Use when integrating the PixVerse Platform API for text-to-video or image-to-vid
 <summary><code>portkey-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill portkey-docs
+npx skills add wenerme/skills --skill portkey-docs
 ```
 
 Use when working with Portkey AI Gateway inference, gateway authentication and headers, routing configs, fallbacks, Chat Completions, Responses, the Portkey model catalog, or gateway errors.
@@ -1352,7 +1355,7 @@ Use when working with Portkey AI Gateway inference, gateway authentication and h
 <summary><code>powerdns-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill powerdns-docs
+npx skills add wenerme/skills --skill powerdns-docs
 ```
 
 Use when working with PowerDNS Authoritative Server: pdns.conf settings, backends, DNSSEC, primary/secondary operation, catalog zones, DNS UPDATE, TSIG, Lua records, HTTP API, pdnsutil, pdns_control, zone2sql, performance, upgrades, security advisories, and authoritative-server troubleshooting.
@@ -1362,7 +1365,7 @@ Use when working with PowerDNS Authoritative Server: pdns.conf settings, backend
 <summary><code>ppio-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ppio-docs
+npx skills add wenerme/skills --skill ppio-docs
 ```
 
 Use when working with mainland China PPIO (派欧云) model APIs, including model discovery, OpenAI-compatible chat, async video task status, billing, errors, or release notes.
@@ -1372,7 +1375,7 @@ Use when working with mainland China PPIO (派欧云) model APIs, including mode
 <summary><code>ppt-master</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ppt-master
+npx skills add wenerme/skills --skill ppt-master
 ```
 
 AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces, filling native PPTX templates, and enhancing finished PPTX files. Use when the user asks to create, generate, reconstruct, regenerate, beautify, redesign, template, fill, or enhance a presentation, PPT, PPTX, slide deck, or courseware — including adding narration or animation to one — requests a presentation-authored narrated/self-running video, or mentions ppt-master.
@@ -1382,7 +1385,7 @@ AI-driven presentation workflow for generating editable PPTX decks and slides, r
 <summary><code>pytorch-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill pytorch-docs
+npx skills add wenerme/skills --skill pytorch-docs
 ```
 
 Use when working with PyTorch APIs, tensors, autograd, torch.nn, torch.optim, torch.compile, export, distributed/RPC, CUDA/MPS/XPU backends, profiling, quantization, ONNX export, C++/LibTorch, or PyTorch runtime/debugging behavior.
@@ -1392,7 +1395,7 @@ Use when working with PyTorch APIs, tensors, autograd, torch.nn, torch.optim, to
 <summary><code>react-resizable-panels-v3-to-v4</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill react-resizable-panels-v3-to-v4
+npx skills add wenerme/skills --skill react-resizable-panels-v3-to-v4
 ```
 
 Use when upgrading react-resizable-panels from v3 to v4, fixing v4 type/runtime errors (PanelGroup not exported, direction prop invalid, layout broken), adapting to the new Group/Separator API and percentage string syntax, or updating CSS selectors for renamed data attributes. Triggers on "react-resizable-panels v4", "PanelGroup not found", "PanelResizeHandle not found", "panel layout broken after upgrade".
@@ -1402,7 +1405,7 @@ Use when upgrading react-resizable-panels from v3 to v4, fixing v4 type/runtime 
 <summary><code>requesting-code-review</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill requesting-code-review
+npx skills add wenerme/skills --skill requesting-code-review
 ```
 
 Use when completing tasks, implementing major features, or before merging to verify work meets requirements
@@ -1412,7 +1415,7 @@ Use when completing tasks, implementing major features, or before merging to ver
 <summary><code>shadcn</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill shadcn
+npx skills add wenerme/skills --skill shadcn
 ```
 
 Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for "shadcn init", "create an app with --preset", "switch to --preset", and for building a design system or applying a DESIGN.md or brand spec to shadcn/ui, including with UI SDK (`--base ui-sdk`).
@@ -1422,7 +1425,7 @@ Manages shadcn components and projects — adding, searching, fixing, debugging,
 <summary><code>siliconflow-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill siliconflow-docs
+npx skills add wenerme/skills --skill siliconflow-docs
 ```
 
 Use when integrating the SiliconFlow (硅基流动, SiliconCloud) hosted API for OpenAI-compatible chat completions, model discovery, rate limits, or model lifecycle changes.
@@ -1432,7 +1435,7 @@ Use when integrating the SiliconFlow (硅基流动, SiliconCloud) hosted API for
 <summary><code>skill-writer</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill skill-writer
+npx skills add wenerme/skills --skill skill-writer
 ```
 
 Use when creating new skills, editing existing skills, optimizing skill descriptions and structure, splitting large skills into references, or validating skills against best practices
@@ -1442,7 +1445,7 @@ Use when creating new skills, editing existing skills, optimizing skill descript
 <summary><code>sling-cli</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill sling-cli
+npx skills add wenerme/skills --skill sling-cli
 ```
 
 Use when moving data between databases, files, or APIs with the sling CLI; configuring connections, writing replication YAML, running data pipelines, or troubleshooting sling run/conns commands
@@ -1452,7 +1455,7 @@ Use when moving data between databases, files, or APIs with the sling CLI; confi
 <summary><code>slopus-happy-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill slopus-happy-docs
+npx skills add wenerme/skills --skill slopus-happy-docs
 ```
 
 Happy Coder (happy-coder) documentation — mobile and web client for Claude Code & Codex with end-to-end encryption. Covers wire protocol (WebSocket), HTTP API, encryption boundaries, backend architecture, CLI/daemon architecture, session protocol, permission resolution, deployment, and development plans. USE THIS SKILL WHEN the user asks about Happy Coder setup, protocol, architecture, or Claude Code mobile/web client integration.
@@ -1462,7 +1465,7 @@ Happy Coder (happy-coder) documentation — mobile and web client for Claude Cod
 <summary><code>stash-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill stash-docs
+npx skills add wenerme/skills --skill stash-docs
 ```
 
 Use when configuring or troubleshooting Stash on iOS, macOS, tvOS, or visionOS, including Clash-compatible YAML, proxy protocols and groups, rules and rule sets, DNS, HTTP Engine, MitM, URL rewrites, JavaScript scripts, tiles, scheduled tasks, on-demand connections, LAN proxying, subscriptions, URL schemes, licensing, or Stash release behavior.
@@ -1472,7 +1475,7 @@ Use when configuring or troubleshooting Stash on iOS, macOS, tvOS, or visionOS, 
 <summary><code>stepfun-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill stepfun-docs
+npx skills add wenerme/skills --skill stepfun-docs
 ```
 
 Use when integrating the mainland China StepFun API (阶跃星辰), including Step models, Chat Completions, Responses, Anthropic Messages, tool calls, structured output, vision, audio, files and API errors.
@@ -1482,7 +1485,7 @@ Use when integrating the mainland China StepFun API (阶跃星辰), including St
 <summary><code>storybook-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill storybook-docs
+npx skills add wenerme/skills --skill storybook-docs
 ```
 
 Use when building, configuring, upgrading, testing, documenting, or publishing Storybook component workbenches, including CSF stories, main/preview configuration, framework integrations, addons, Doc Blocks, MDX, interaction/accessibility/visual tests, or Storybook MCP.
@@ -1492,7 +1495,7 @@ Use when building, configuring, upgrading, testing, documenting, or publishing S
 <summary><code>swift-ms-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill swift-ms-docs
+npx skills add wenerme/skills --skill swift-ms-docs
 ```
 
 USE THIS SKILL WHEN working with ms-swift (ModelScope Swift): fine-tuning LLMs/VLMs, LoRA/QLoRA/DoRA training, GRPO reinforcement learning, RLHF (DPO/KTO/SimPO), pre-training, Megatron distributed training, inference/deployment with vLLM/SGLang/LmDeploy, quantization (AWQ/GPTQ/BNB/FP8), evaluation, custom datasets/models, or Web-UI. Triggers on: ms-swift, swift train, swift infer, swift deploy, swift export, LoRA fine-tuning ModelScope, GRPO training.
@@ -1502,7 +1505,7 @@ USE THIS SKILL WHEN working with ms-swift (ModelScope Swift): fine-tuning LLMs/V
 <summary><code>tavily-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill tavily-docs
+npx skills add wenerme/skills --skill tavily-docs
 ```
 
 Use when integrating Tavily Search, Extract, Crawl, Map, or Research, including research task polling and streaming, API authentication, usage credits, and rate limits.
@@ -1512,7 +1515,7 @@ Use when integrating Tavily Search, Extract, Crawl, Map, or Research, including 
 <summary><code>tea-cli</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill tea-cli
+npx skills add wenerme/skills --skill tea-cli
 ```
 
 Use when maintaining an existing installation of Gitea's legacy tea CLI or a script that still runs tea login, tea issues, tea pulls, or tea actions. For the current Gitea CLI or migrating to gt, use the gitea-cli skill.
@@ -1522,7 +1525,7 @@ Use when maintaining an existing installation of Gitea's legacy tea CLI or a scr
 <summary><code>tencent-cls</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill tencent-cls
+npx skills add wenerme/skills --skill tencent-cls
 ```
 
 Use when querying or analyzing Tencent Cloud CLS (Cloud Log Service) logs: writing CQL search queries, performing SQL analysis on log data, using CLS MCP tools (search, cluster_logs, log_context, histogram), or troubleshooting CLS query issues. Triggers on CLS, CQL, log search, log analysis, tencent cloud logs, topic query.
@@ -1532,7 +1535,7 @@ Use when querying or analyzing Tencent Cloud CLS (Cloud Log Service) logs: writi
 <summary><code>terraform-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill terraform-docs
+npx skills add wenerme/skills --skill terraform-docs
 ```
 
 Use when working with the terraform-docs CLI for generating Terraform module documentation: markdown/asciidoc/json/yaml/toml/xml/tfvars output formats, .terraform-docs.yml configuration, formatter options, output injection, recursive modules, sections visibility, pre-commit hooks, GitHub Actions, plugins, or terraform-docs troubleshooting.
@@ -1542,7 +1545,7 @@ Use when working with the terraform-docs CLI for generating Terraform module doc
 <summary><code>threejs-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill threejs-docs
+npx skills add wenerme/skills --skill threejs-docs
 ```
 
 Three.js API reference documentation — 769 class/module docs covering Scene, Camera (Perspective/Orthographic/Array), Renderer (WebGLRenderer, WebGPURenderer), Mesh, BufferGeometry, Materials (MeshStandardMaterial, ShaderMaterial, NodeMaterial), Lights, Shadows, Animation (AnimationMixer, AnimationClip, AnimationAction), Loaders (GLTFLoader, DRACOLoader, TextureLoader), Controls (OrbitControls, MapControls, FlyControls), Math (Vector2/3/4, Matrix3/4, Quaternion, Euler, Box3, Ray, Frustum), Helpers, Audio, Raycaster, postprocessing passes, and TSL shader nodes. USE THIS SKILL WHEN the user asks about Three.js class API, constructor parameters, methods, properties, or inheritance.
@@ -1552,7 +1555,7 @@ Three.js API reference documentation — 769 class/module docs covering Scene, C
 <summary><code>threejs-guide</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill threejs-guide
+npx skills add wenerme/skills --skill threejs-guide
 ```
 
 Comprehensive Three.js development guide covering scene setup, cameras, renderer, geometry, materials, PBR, shaders, GLSL, textures, UV mapping, lighting, shadows, animation, skeletal animation, morph targets, post-processing, bloom, DOF, loaders, GLTF, interaction, raycasting, OrbitControls, 3D, WebGL. USE THIS SKILL WHEN the user asks about Three.js, 3D web development, WebGL rendering, or any Three.js API topic.
@@ -1562,7 +1565,7 @@ Comprehensive Three.js development guide covering scene setup, cameras, renderer
 <summary><code>tmux-session-manager</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill tmux-session-manager
+npx skills add wenerme/skills --skill tmux-session-manager
 ```
 
 Use when executing commands, running builds, starting services, or monitoring logs in a visible tmux pane
@@ -1572,7 +1575,7 @@ Use when executing commands, running builds, starting services, or monitoring lo
 <summary><code>together-ai-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill together-ai-docs
+npx skills add wenerme/skills --skill together-ai-docs
 ```
 
 Use when integrating Together AI inference, verifying Chat Completions parameters, selecting serverless models, or checking Together API quotas, dedicated pricing, and release notes.
@@ -1582,7 +1585,7 @@ Use when integrating Together AI inference, verifying Chat Completions parameter
 <summary><code>transformers-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill transformers-docs
+npx skills add wenerme/skills --skill transformers-docs
 ```
 
 USE THIS SKILL WHEN working with HuggingFace Transformers: loading/fine-tuning pretrained models, Pipeline API, text generation, tokenizers, chat templates, quantization (GPTQ/AWQ/bitsandbytes/GGUF), distributed training (FSDP/DeepSpeed), inference optimization, Trainer API, or vLLM/SGLang integration. Triggers on: transformers, AutoModel, AutoTokenizer, from_pretrained, pipeline(), generate(), Trainer, BitsAndBytesConfig, chat_template.
@@ -1592,7 +1595,7 @@ USE THIS SKILL WHEN working with HuggingFace Transformers: loading/fine-tuning p
 <summary><code>ui-ux-pro-max</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ui-ux-pro-max
+npx skills add wenerme/skills --skill ui-ux-pro-max
 ```
 
 UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.
@@ -1602,7 +1605,7 @@ UI/UX design intelligence for web, mobile, and desktop. This skill should be use
 <summary><code>ultralytics-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill ultralytics-docs
+npx skills add wenerme/skills --skill ultralytics-docs
 ```
 
 Use when working with Ultralytics YOLO, including YOLO26/YOLO11/YOLOv8 models, detect/segment/classify/pose/OBB tasks, train/val/predict/export/track/benchmark modes, dataset YAML formats, HUB/platform workflows, integrations, solutions, or ultralytics Python API behavior.
@@ -1612,7 +1615,7 @@ Use when working with Ultralytics YOLO, including YOLO26/YOLO11/YOLOv8 models, d
 <summary><code>vercel-ai-gateway-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill vercel-ai-gateway-docs
+npx skills add wenerme/skills --skill vercel-ai-gateway-docs
 ```
 
 Use when integrating Vercel AI Gateway via REST or OpenAI-compatible Chat Completions, listing gateway model IDs, or checking gateway authentication, pricing, rate limits, and product releases.
@@ -1622,7 +1625,7 @@ Use when integrating Vercel AI Gateway via REST or OpenAI-compatible Chat Comple
 <summary><code>vidu-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill vidu-docs
+npx skills add wenerme/skills --skill vidu-docs
 ```
 
 Use when integrating the international Vidu API for video generation, model selection, task results, callback verification, credit balances or usage limits.
@@ -1632,7 +1635,7 @@ Use when integrating the international Vidu API for video generation, model sele
 <summary><code>vite-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill vite-docs
+npx skills add wenerme/skills --skill vite-docs
 ```
 
 Vite documentation — next-generation frontend build tool. Covers configuration (shared, server, build, preview, SSR, dep optimization, worker options), features (HMR, TypeScript, CSS/PostCSS, static assets, JSON, glob import, WebAssembly, Web Workers), plugin API (hooks, HMR API, environment API), SSR, backend integration, static deployment, dependency pre-bundling, env variables and modes, CLI, build optimization, migration guide (v5→v6→v7→v8), and Environment API (frameworks, instances, plugins, runtimes). USE THIS SKILL WHEN the user asks about Vite config, plugins, HMR, SSR, build optimization, or migration.
@@ -1642,7 +1645,7 @@ Vite documentation — next-generation frontend build tool. Covers configuration
 <summary><code>vitest-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill vitest-docs
+npx skills add wenerme/skills --skill vitest-docs
 ```
 
 Vitest documentation — next-generation testing framework powered by Vite. Covers test API (describe, test, expect, vi, hooks), mocking (modules, functions, classes, timers, dates, file system, globals, network requests), snapshot testing, coverage (v8/istanbul), browser testing (Playwright/WebDriverIO, component testing for React/Vue/Svelte, visual regression, trace view), configuration reference (120+ options), CLI commands, environments (node/jsdom/happy-dom/edge-runtime), filtering/tags, projects/workspaces, parallelism, reporters, debugging, IDE integration, type testing, in-source testing, migration from Jest, and performance profiling. USE THIS SKILL WHEN the user asks about Vitest configuration, test writing, mocking, coverage, browser testing, or migration from Jest.
@@ -1652,7 +1655,7 @@ Vitest documentation — next-generation testing framework powered by Vite. Cove
 <summary><code>vllm-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill vllm-docs
+npx skills add wenerme/skills --skill vllm-docs
 ```
 
 Use when working with vLLM inference engine: OpenAI-compatible serving, model deployment, quantization (AWQ, GPTQ, FP8, GGUF, INT4/INT8), speculative decoding, LoRA adapters, structured outputs, tool calling, multimodal inputs, distributed serving (tensor/pipeline/expert/context parallel), Docker/Kubernetes deployment, engine configuration, memory optimization, PagedAttention, offline inference, CLI usage, or troubleshooting vLLM issues.
@@ -1662,7 +1665,7 @@ Use when working with vLLM inference engine: OpenAI-compatible serving, model de
 <summary><code>volcengine-ark-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill volcengine-ark-docs
+npx skills add wenerme/skills --skill volcengine-ark-docs
 ```
 
 Use when integrating Volcengine Ark (火山方舟) APIs for Doubao or Seed models in mainland China, including model endpoints, Chat Completions, Responses, Anthropic Messages, reasoning, tool calls and errors.
@@ -1672,7 +1675,7 @@ Use when integrating Volcengine Ark (火山方舟) APIs for Doubao or Seed model
 <summary><code>wails-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill wails-docs
+npx skills add wenerme/skills --skill wails-docs
 ```
 
 Wails documentation — build desktop applications using Go and web technologies (HTML/CSS/JS). Covers installation, project creation, development workflow, building/packaging, runtime API (window, dialog, clipboard, events, menu, drag-and-drop, notifications, screen, browser, logging), CLI reference, project config (wails.json), guides (Angular, SvelteKit, frameless windows, file association, custom protocol schemes, dynamic assets, cross-platform build, code signing, Mac App Store, Windows installer, single instance lock, Linux distro support), and migration from v2. USE THIS SKILL WHEN the user asks about Wails setup, Go desktop app development, Wails runtime API, or building cross-platform desktop apps with Go + web frontend.
@@ -1682,7 +1685,7 @@ Wails documentation — build desktop applications using Go and web technologies
 <summary><code>waku-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill waku-docs
+npx skills add wenerme/skills --skill waku-docs
 ```
 
 Use when working with Waku, the React 19 framework for React Server Components: file-system routing, createPages low-level routing, server/client components, API routes, server actions, navigation/prefetching, request context, custom routers, adapters, static or dynamic deployments, Cloudflare/AWS Lambda/Docker deployment, CSP, redirects, typed routes, no-SSR, or Waku build/runtime behavior.
@@ -1692,7 +1695,7 @@ Use when working with Waku, the React 19 framework for React Server Components: 
 <summary><code>wavespeed-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill wavespeed-docs
+npx skills add wenerme/skills --skill wavespeed-docs
 ```
 
 Use when integrating WaveSpeedAI model discovery, asynchronous generation, result polling, webhooks, pricing, balance, usage or rate limits.
@@ -1702,7 +1705,7 @@ Use when integrating WaveSpeedAI model discovery, asynchronous generation, resul
 <summary><code>wode-db-schema-pattern</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill wode-db-schema-pattern
+npx skills add wenerme/skills --skill wode-db-schema-pattern
 ```
 
 Use when designing, creating, or modifying PostgreSQL table schemas in the Wode project, including ID strategy, multi-tenant isolation, or naming conventions
@@ -1712,7 +1715,7 @@ Use when designing, creating, or modifying PostgreSQL table schemas in the Wode 
 <summary><code>wode-emittery-pattern</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill wode-emittery-pattern
+npx skills add wenerme/skills --skill wode-emittery-pattern
 ```
 
 Use when implementing event-driven communication between React components using Emittery, including event types, sidecar components, or subscription hooks
@@ -1722,7 +1725,7 @@ Use when implementing event-driven communication between React components using 
 <summary><code>writing-skills</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill writing-skills
+npx skills add wenerme/skills --skill writing-skills
 ```
 
 Use when creating new skills, editing existing skills, or verifying skills work before deployment
@@ -1732,7 +1735,7 @@ Use when creating new skills, editing existing skills, or verifying skills work 
 <summary><code>xai-grok-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill xai-grok-docs
+npx skills add wenerme/skills --skill xai-grok-docs
 ```
 
 Use when integrating the xAI Grok API, selecting Grok models, working with Responses or Chat Completions, reading REST schemas, or checking xAI API release notes, prices, and quotas.
@@ -1742,7 +1745,7 @@ Use when integrating the xAI Grok API, selecting Grok models, working with Respo
 <summary><code>zellij-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill zellij-docs
+npx skills add wenerme/skills --skill zellij-docs
 ```
 
 Use when configuring, scripting, or troubleshooting zellij — including layouts (KDL), keybindings, sessions, CLI actions, plugins, themes, or config options
@@ -1752,7 +1755,7 @@ Use when configuring, scripting, or troubleshooting zellij — including layouts
 <summary><code>zellij-session-manager</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill zellij-session-manager
+npx skills add wenerme/skills --skill zellij-session-manager
 ```
 
 Use when the user requests Zellij, a command must persist after the current tool call, or an existing Zellij pane/session must be monitored or controlled.
@@ -1762,7 +1765,7 @@ Use when the user requests Zellij, a command must persist after the current tool
 <summary><code>zhipu-docs</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill zhipu-docs
+npx skills add wenerme/skills --skill zhipu-docs
 ```
 
 Use when integrating the mainland China Zhipu BigModel platform (智谱开放平台, GLM), including chat and Responses, function calling, multimodal models, embeddings, reranking, managed agents, Coding Plan, pricing and API errors.
@@ -1772,7 +1775,7 @@ Use when integrating the mainland China Zhipu BigModel platform (智谱开放平
 <summary><code>zustand-mutative-pattern</code></summary>
 
 ```bash
-npx skills add wenerme/ai --skill zustand-mutative-pattern
+npx skills add wenerme/skills --skill zustand-mutative-pattern
 ```
 
 Use when implementing React state management with Zustand, including context-scoped stores, mutative updates, or actions namespace patterns

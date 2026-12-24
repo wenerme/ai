@@ -158,7 +158,7 @@ const lines = [
       `<summary><code>${s.name}</code></summary>`,
       "",
       "```bash",
-      `npx skills add wenerme/ai --skill ${s.name}`,
+      `npx skills add wenerme/skills --skill ${s.name}`,
       "```",
       "",
       s.description,
