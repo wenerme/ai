@@ -1,8 +1,12 @@
 ---
 title: "Qwen-Image-Edit-2511: ComfyUI 一貫性の高い画像編集"
 description: "ComfyUI で Qwen-Image-Edit-2511 による画像編集: キャラクターと複数人物の一貫性が向上し、コミュニティ LoRA を内蔵、素材の置き換えや補助線の生成にも対応します。"
-translationSourceHash: b3df9785
+translationSourceHash: b69b50e1
 translationFrom: tutorials/image/qwen/qwen-image-edit-2511.mdx
+translationBlockHashes:
+  "_intro": 499cab9e
+  "Qwen-Image-Edit-2511 ComfyUI Native Workflow Example": 6455d5d9
+  "Qwen-Image-Edit-2511 Int8 image editing workflow": 48b3c627
 ---
 
 **Qwen-Image-Edit-2511** は、Qwen-Image-Edit-2509 の強化版であり、一貫性の大幅な向上を含む複数の改良が施されています。このモデルは、Qwen-Image 固有のテキストレンダリング機能を編集タスクへと拡張し、意味的および外観的な両面から精密なテキスト編集を可能にします。
@@ -160,5 +164,73 @@ Turbo モード（`enable_turbo_mode`、サブグラフノード上のウィジ�
 │   │   └── qwen_image_vae.safetensors
 │   └── 📂 loras/
 │       ├── qwen-image-edit-2511-multiple-angles-lora.safetensors
+│       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
+```
+
+## Qwen-Image-Edit-2511 Int8 画像編集ワークフロー
+
+### Qwen-Image-Edit-2511 Int8：画像編集 {#image_qwen_image_edit_2511_int8}
+
+Qwen-Image-Edit-2511 の Int8 Convrot ビルドで画像を 1 枚編集します。同じ編集モデルを 8 ビットの量子化チェックポイントで動かすもので、ComfyUI が bf16 ファイルと並べて公開しています。同じ指示も同じ LoRA もそのまま使え、ほとんどの GPU でサンプリングが速くなります。
+
+[Qwen-Image-Edit-2511 Int8 ワークフロープレビュー]
+
+  
+    Comfy Cloud で開く
+  
+  
+    JSON をダウンロード、またはテンプレートライブラリで「Qwen Image Edit 2511 Int8: Image Edit」を検索
+  
+
+**入力素材**
+
+ファイルを `LoadImage` ノードに読み込みます：
+
+  
+    `LoadImage` ノード 41 · `lily_girl_blue.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [lily_girl_blue.png]
+</div>
+
+**出力例**
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [入力画像]
+  [Qwen-Image-Edit-2511 Int8 出力例]
+</div>
+
+編集パイプライン全体が **Image Edit (Qwen-Image 2511 Int8)** サブグラフに入っています。テンプレートを開き、サブグラフのプロンプト欄に加えたい変更を書き、画像を読み込んでから、ワークフローをキューに入れます。40 ステップ、CFG 3 でサンプリングします。これがワークフロー内の注記で説明されている Qwen のリファレンス設定です。サブグラフの `Enable 4steps LoRA?` スイッチをオンにすると、Lightning LoRA を使う 4 ステップ、CFG 1 に切り替わります。編集後の画像は `SaveImageAdvanced` ノードから `Qwen_Edit_2511` のプレフィックスで `ComfyUI/output/` に書き出されます。
+
+テキストエンコーダーと VAE は、他の Qwen-Image-Edit-2511 テンプレートが使うものと同じファイルです。変わるのは拡散モデルだけです。
+
+**このワークフローのモデルダウンロード**
+
+  
+    <code>ComfyUI/models/diffusion_models/</code> に配置
+  
+  
+    <code>ComfyUI/models/text_encoders/</code> に配置
+  
+  
+    <code>ComfyUI/models/vae/</code> に配置
+  
+  
+    <code>ComfyUI/models/loras/</code> に配置
+  
+
+**モデルの保存場所**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── qwen_image_edit_2511_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
 │       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
 ```

@@ -284,7 +284,7 @@ The partner model's native JSON input. Without `model_provider` this body is the
 <ResponseField name="200" type="RouterModelOutput">
   OK - without `model_provider`, or with `model_provider` and `strict_mode=false` (the default, translated back into this model's native contract when possible, falling back to the alternate provider's own raw response on a translation failure - logged, never silent), the shape is this model's own native output; with `strict_mode=true` it is the alternate provider's response returned unchanged. For a model whose partner answers a generation directly as bytes, the body is those bytes under the partner's own `Content-Type` rather than `application/json`; branch on the response `Content-Type` and do not assume a JSON document.
 
-  Body: [`RouterModelOutput`](#routermodeloutput) or raw bytes (`*/*`) -- Headers: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Router-Fallback-Provider`, `X-Comfy-Router-Provider`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Asset-Save-Status`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`
+  Body: [`RouterModelOutput`](#routermodeloutput) or raw bytes (`*/*`) -- Headers: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Router-Fallback-Provider`, `X-Comfy-Router-Provider`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Asset-Save-Status`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`
 </ResponseField>
 
 <ResponseField name="202" type="RouterQueueSubmitResponse">
@@ -296,7 +296,7 @@ The partner model's native JSON input. Without `model_provider` this body is the
 <ResponseField name="400" type="RouterErrorResponse">
   Invalid request. Check the error type and request body.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `X-Comfy-Upstream-Detail`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `X-Comfy-Upstream-Detail`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`, `X-Comfy-Credits-Used`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`, `Idempotent-Replayed`
 </ResponseField>
 
 <ResponseField name="401" type="RouterErrorResponse">
@@ -306,27 +306,27 @@ The partner model's native JSON input. Without `model_provider` this body is the
 </ResponseField>
 
 <ResponseField name="402" type="RouterErrorResponse">
-  A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.
+  A Router request-level refusal of a synchronous run.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="403" type="RouterErrorResponse">
   The request is not allowed for this caller or model.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="404" type="RouterErrorResponse">
   The model ID was not found.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="409" type="RouterErrorResponse">
   Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means the original call is still running, so wait for `Retry-After` and reuse the same key; `invalid_input` requires a new key. Two `invalid_input` conflicts on this route are not about the key at all and no new key clears either: `model_provider` naming an alternate provider is refused when the request body selects a multipart operation (an edit) that provider's translator for this model cannot serve, whose `detail` begins "this request's `image` selects the edit operation"; and, checked after that, when the request has already resolved a bring-your-own-key credential for the provider in the path, whose `detail` begins `this request resolved a BYOK credential`. Drop `model_provider`, or send the request without the BYOK credential and (for the multipart case) without the edit.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (when `concurrency_limit_exceeded`)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (when `concurrency_limit_exceeded`), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="413" type="RouterErrorResponse">
@@ -338,31 +338,31 @@ The partner model's native JSON input. Without `model_provider` this body is the
 <ResponseField name="422" type="RouterValidationErrorResponse">
   The request's contents were rejected against the model's schema.
 
-  Body: [`RouterValidationErrorResponse`](#routervalidationerrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
+  Body: [`RouterValidationErrorResponse`](#routervalidationerrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="429" type="RouterErrorResponse">
   Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means reduce in-flight calls; `rate_limited` means wait for `Retry-After`, which on a provider's limit (`X-Comfy-Upstream-Status` is `429`) is the provider's own wait and is sent only when the provider sent one.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`, `X-Model-Concurrency-Limit`, `X-Model-Concurrency-Current`, `X-Model-Concurrency-Remaining`, `Retry-After` (when `rate_limited`)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`, `X-Model-Concurrency-Limit`, `X-Model-Concurrency-Current`, `X-Model-Concurrency-Remaining`, `Retry-After` (when `rate_limited`), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="502" type="RouterErrorResponse">
   For `no_output` (the image model returned no image), use a new `Idempotency-Key` unless `detail` says retrying with the same key runs it again, and for `provider_error` with `Retry-After` reuse the original key to collect the running generation.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (when the poll leg left the generation unresolved)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (when the poll leg left the generation unresolved), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="503" type="RouterErrorResponse">
   Router is temporarily unavailable. Retry with backoff.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (capacity refusals only)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (capacity refusals only), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="504" type="RouterErrorResponse">
   The request exceeded a deadline. Check the error type before retrying.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After`
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 ### `POST /v2/models/{provider}/{model}/estimate`
@@ -448,7 +448,7 @@ The partner model's native JSON input, identical to the body the synchronous rou
 <ResponseField name="503" type="RouterErrorResponse">
   Router is temporarily unavailable. Retry with backoff.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (capacity refusals only)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (capacity refusals only), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="504" type="RouterErrorResponse">
@@ -632,13 +632,13 @@ The partner model's native JSON input, identical to the body the synchronous rou
 <ResponseField name="409" type="RouterErrorResponse">
   Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means the original call is still running, so wait for `Retry-After` and reuse the same key; `invalid_input` requires a new key. Two `invalid_input` conflicts on this route are not about the key at all and no new key clears either: `model_provider` naming an alternate provider is refused when the request body selects a multipart operation (an edit) that provider's translator for this model cannot serve, whose `detail` begins "this request's `image` selects the edit operation"; and, checked after that, when the request has already resolved a bring-your-own-key credential for the provider in the path, whose `detail` begins `this request resolved a BYOK credential`. Drop `model_provider`, or send the request without the BYOK credential and (for the multipart case) without the edit.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (when `concurrency_limit_exceeded`)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (when `concurrency_limit_exceeded`), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="422" type="RouterValidationErrorResponse">
   The request's contents were rejected against the model's schema.
 
-  Body: [`RouterValidationErrorResponse`](#routervalidationerrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
+  Body: [`RouterValidationErrorResponse`](#routervalidationerrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="429" type="RouterErrorResponse">
@@ -650,7 +650,7 @@ The partner model's native JSON input, identical to the body the synchronous rou
 <ResponseField name="503" type="RouterErrorResponse">
   Router is temporarily unavailable. Retry with backoff.
 
-  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (capacity refusals only)
+  Body: [`RouterErrorResponse`](#routererrorresponse) -- Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (capacity refusals only), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 </ResponseField>
 
 <ResponseField name="504" type="RouterErrorResponse">
@@ -1693,6 +1693,18 @@ Raised by Router itself, before or around the call to the model.
   Whether a synchronous run's background output save was started.
 </ResponseField>
 
+<ResponseField name="X-Comfy-Router-Charge-State" type="RouterGenerationChargeState">
+  Whether the run was charged, as far as billing had answered when this response was written.
+
+  Type: [`RouterGenerationChargeState`](#routergenerationchargestate)
+</ResponseField>
+
+<ResponseField name="X-Comfy-Router-Completion-Outcome" type="RouterGenerationCompletionOutcome">
+  How this synchronous run ended: `succeeded` or `failed`.
+
+  Type: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
+</ResponseField>
+
 <ResponseField name="X-Comfy-Router-Dropped-Params" type="string">
   One JSON-encoded string holding an array of strings - decode it with a JSON parser rather than splitting it on commas, because it is a single string on the wire, not a comma-separated OpenAPI array, and each entry is a sentence carrying commas of its own - present whenever a translation produced this call's request body and could not express one or more native fields exactly on the provider that served it, naming each dropped field and why, when the caller asked for that translation with `model_provider` (`strict_mode=false`, the default); an automatic `fallback_provider` retry is made only onto a provider whose translation drops nothing, so it never adds an entry.
 </ResponseField>
@@ -1706,7 +1718,21 @@ Raised by Router itself, before or around the call to the model.
 </ResponseField>
 
 <ResponseField name="X-Comfy-Router-Request-Id" type="string">
-  The id a synchronous run's background output save is tracked under.
+  The id a synchronous run is recorded under.
+</ResponseField>
+
+<ResponseField name="X-Comfy-Router-Retry-New-Key-Billable" type="boolean">
+  Whether sending this request again with a different `Idempotency-Key` starts a new generation that is billed like any other.
+</ResponseField>
+
+<ResponseField name="X-Comfy-Router-Retry-Same-Key-Billable" type="boolean">
+  Whether sending this request again with the same `Idempotency-Key`, or again with none when none was sent, starts a new generation that is billed like any other.
+</ResponseField>
+
+<ResponseField name="X-Comfy-Router-Retry-Submit" type="RouterGenerationRetrySubmit">
+  What sending this request again does.
+
+  Type: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
 </ResponseField>
 
 <ResponseField name="X-Comfy-Upstream-Detail" type="string">
@@ -2254,6 +2280,12 @@ A pre-flight estimate of what this call will cost, in US dollars, priced before 
   Present only when `source` is `unknown`: `not_quotable` (Router cannot price this call before it runs - its price depends on what the provider reports back, or the body does not bound a billed quantity), `unpriced_model` (the rate card does not price this request), `byok` (queued submit only: the run uses your own provider key, so Comfy bills nothing for it), or `pricing_unavailable` (queued submit only: the rate card could not be read when the request was admitted; this is transient, and the run is still charged as usual). Read any other value as `not_quotable`.
 </ResponseField>
 
+<ResponseField name="warnings" type="array of RouterWarning">
+  Non-blocking notes about how the inputs of this request combine. Omitted when there are none, or when the check is off. Set on the estimate route's own response only; a queued submit returns them beside its `estimate`.
+
+  Type: array of [`RouterWarning`](#routerwarning)
+</ResponseField>
+
 ### RouterErrorResponse
 
 Error body for authentication, access, model lookup, quota, and provider transport failures.
@@ -2311,6 +2343,130 @@ Error body for authentication, access, model lookup, quota, and provider transpo
 ### RouterErrorType
 
 Machine-readable Router error category, also sent in the `X-Comfy-Error-Type` header.
+
+Type: `string`
+
+### RouterGenerationAnswers
+
+The questions a caller asks about one generation, answered as of this read.
+
+**Fields**
+
+<ResponseField name="still_running" type="boolean" required>
+  Answers "is it still going?". True until `status` is `COMPLETED`. False after a cancel, even if the provider had already started and still charges.
+</ResponseField>
+
+<ResponseField name="retrievable" type="boolean" required>
+  Answers "can I fetch the result now?". True when the result is stored and `response_url` would return it. False while the request runs, after a failure that left no result, once the result has expired or been erased (`response_url` then answers `410`), and on a synchronous run, whose result was its own response. It is read from the request's record, so in the rare case that a stored file has been lost, `response_url` can still answer `410` when this is true. `false` is not always final, even when `still_running` is false. In some cases a request that timed out, was cancelled or failed after the provider had charged for it receives its result late, within 24 hours of ending, and `false` can also be temporary while Comfy checks whether the result may be returned. This then turns true. Starting a new generation in the meantime can be charged a second time; `retry_submit` says whether submitting again would start one.
+</ResponseField>
+
+<ResponseField name="retry_submit" type="RouterGenerationRetrySubmit" required>
+  Answers "what happens if I submit again?". `same_key_replays` - sending the same request again with its original `Idempotency-Key` returns this generation; a different key, or none, starts a new one. `always_new_generation` - Comfy holds no key for this request, because none was sent or it has been released after the retention window, so any submission starts a new one. `not_recorded` - a synchronous run, whose record does not say whether it was sent with a key.
+
+  Type: [`RouterGenerationRetrySubmit`](#routergenerationretrysubmit)
+</ResponseField>
+
+<ResponseField name="retry_creates_billable_generation" type="RouterGenerationRetryBilling" required>
+  Answers "would submitting again cost me another generation?", for each way to do it. True means a new generation starts and is billed like any other.
+
+  Type: [`RouterGenerationRetryBilling`](#routergenerationretrybilling)
+</ResponseField>
+
+<ResponseField name="charge" type="RouterGenerationChargeState" required>
+  Answers "was I charged?". Always present. `pending` on any request that is still running and not already `charged` or `unknown`; `unknown` on a finished one with no billing record.
+
+  Type: [`RouterGenerationChargeState`](#routergenerationchargestate)
+</ResponseField>
+
+### RouterGenerationChargeState
+
+Whether the generation was charged. `charged` - billing accepted the charge; it is final. `not_charged` - Comfy charged nothing, which includes a run on the caller's own provider key. `pending` - not settled yet; read again later. `unknown` - the charge could not be confirmed; it may still become `charged`, so do not read it as free.
+
+Type: `string`
+
+### RouterGenerationCompletionOutcome
+
+Answers "how did it end?". `timed_out` means the request waited in the queue past its limit; every other failure, including a provider that took too long, is `failed`. The specific reason is `error_type`.
+
+Type: `string`
+
+### RouterGenerationLifecycle
+
+One independent record per step of a generation. Each field is written when that step happens and is never worked out from another, so a field that is absent means "not recorded", not "did not happen": requests made before these records existed lack some of them even though they finished.
+
+**Fields**
+
+<ResponseField name="accepted_at" type="string">
+  Answers "did Comfy take my request, and when?" - when the request was accepted.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="dispatched_at" type="string">
+  Answers "was it sent to the model provider?" - when Comfy last committed to calling the provider. Absent while the request waits in the queue, and on one that ended before any provider was called.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="completed_at" type="string">
+  Answers "when did it finish?" - when the request ended, whether it succeeded or not.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="completion_outcome" type="RouterGenerationCompletionOutcome">
+  Answers "how did it end?". `timed_out` means the request waited in the queue past its limit; every other failure, including a provider that took too long, is `failed`. The specific reason is `error_type`.
+
+  Type: [`RouterGenerationCompletionOutcome`](#routergenerationcompletionoutcome)
+</ResponseField>
+
+<ResponseField name="stored_at" type="string">
+  Answers "did Comfy save the result?" - when the result was first stored. It does not say the result is still held; `answers.retrievable` does.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="delivered_at" type="string">
+  Answers "was the result sent to me?" - when Comfy first finished writing the result to a caller without an error. It cannot show that the caller received it.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="collected_at" type="string">
+  Answers "has anyone picked up the result?" - when the result was first collected from this request's `response_url`. Always absent on a synchronous run.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="charged_at" type="string">
+  Answers "when was I charged?" - when billing accepted the charge. Present only when `charge_state` is `charged`.
+
+  date-time
+</ResponseField>
+
+<ResponseField name="charge_state" type="RouterGenerationChargeState">
+  What billing has recorded so far. Absent when nothing has been recorded yet; `answers.charge` turns it into an answer that is always present.
+
+  Type: [`RouterGenerationChargeState`](#routergenerationchargestate)
+</ResponseField>
+
+### RouterGenerationRetryBilling
+
+Answers "would submitting again cost me another generation?", for each way to do it. True means a new generation starts and is billed like any other.
+
+**Fields**
+
+<ResponseField name="same_idempotency_key" type="boolean">
+  For the same request sent again with its original `Idempotency-Key`. Absent when `retry_submit` is `not_recorded`.
+</ResponseField>
+
+<ResponseField name="new_idempotency_key" type="boolean" required>
+  For a submission with a different `Idempotency-Key`, or with none. Always true.
+</ResponseField>
+
+### RouterGenerationRetrySubmit
+
+Answers "what happens if I submit again?". `same_key_replays` - sending the same request again with its original `Idempotency-Key` returns this generation; a different key, or none, starts a new one. `always_new_generation` - Comfy holds no key for this request, because none was sent or it has been released after the retention window, so any submission starts a new one. `not_recorded` - a synchronous run, whose record does not say whether it was sent with a key.
 
 Type: `string`
 
@@ -2640,7 +2796,7 @@ What can be recovered for one submitted request now, and where.
 </ResponseField>
 
 <ResponseField name="recovery" type="RouterQueueRecoveryState" required>
-  What can be recovered for the request now. `in_progress` - it has not finished; keep polling its status. `available` - fetch it from `result`, `assets` or both. `awaiting_late_result` - the request ran out of time less than 24 hours ago, no late result has arrived yet and the provider may still deliver, so check again later; submitting the request again can be charged a second time. `failed` - it ended without a result to fetch, and `error_type` says why; a late result that arrived but can no longer be fetched also reads `failed`. `expired` - it succeeded, but its result is no longer held and no output was saved.
+  What can be recovered for the request now. `in_progress` - it has not finished; keep polling its status. `available` - fetch it from `result`, `assets` or both. `awaiting_late_result` - the request ran out of time less than 24 hours ago, no late result has arrived yet and the provider may still deliver, so check again later; submitting the request again can be charged a second time. `failed` - it ended without a result to fetch, and `error_type` says why; a late result that arrived but can no longer be fetched also reads `failed`. In rare cases a request that was charged receives its result shortly after it ended, and then reads `available`. If the request may have been charged, check again before submitting it again: a new submission can be charged a second time. `expired` - it succeeded, but its result is no longer held and no output was saved.
 
   Type: [`RouterQueueRecoveryState`](#routerqueuerecoverystate)
 </ResponseField>
@@ -2681,7 +2837,7 @@ Where the stored result can be collected. Present only while the collect can ser
 
 ### RouterQueueRecoveryState
 
-What can be recovered for the request now. `in_progress` - it has not finished; keep polling its status. `available` - fetch it from `result`, `assets` or both. `awaiting_late_result` - the request ran out of time less than 24 hours ago, no late result has arrived yet and the provider may still deliver, so check again later; submitting the request again can be charged a second time. `failed` - it ended without a result to fetch, and `error_type` says why; a late result that arrived but can no longer be fetched also reads `failed`. `expired` - it succeeded, but its result is no longer held and no output was saved.
+What can be recovered for the request now. `in_progress` - it has not finished; keep polling its status. `available` - fetch it from `result`, `assets` or both. `awaiting_late_result` - the request ran out of time less than 24 hours ago, no late result has arrived yet and the provider may still deliver, so check again later; submitting the request again can be charged a second time. `failed` - it ended without a result to fetch, and `error_type` says why; a late result that arrived but can no longer be fetched also reads `failed`. In rare cases a request that was charged receives its result shortly after it ended, and then reads `available`. If the request may have been charged, check again before submitting it again: a new submission can be charged a second time. `expired` - it succeeded, but its result is no longer held and no output was saved.
 
 Type: `string`
 
@@ -2889,6 +3045,18 @@ The half of `RouterQueueStatusResponse` that is not the URL block: one queued re
   Type: array of [`RouterAsset`](#routerasset)
 </ResponseField>
 
+<ResponseField name="lifecycle" type="RouterGenerationLifecycle">
+  When each step of this generation was recorded. Present only on the status read, and only where it is enabled for the caller's workspace; absent, not null, everywhere else.
+
+  Type: [`RouterGenerationLifecycle`](#routergenerationlifecycle)
+</ResponseField>
+
+<ResponseField name="answers" type="RouterGenerationAnswers">
+  Direct answers to what a caller asks about a generation: is it still running, can the result be fetched, is it safe to submit again, and was it charged. Present exactly when `lifecycle` is.
+
+  Type: [`RouterGenerationAnswers`](#routergenerationanswers)
+</ResponseField>
+
 ### RouterQueueStatusResponse
 
 One queued request's current state, composed with the same three URLs the submission returned.
@@ -2925,6 +3093,12 @@ The half of `RouterQueueSubmitResponse` that is not the URL block: the new reque
   The pre-flight cost estimate for this request, present on a fresh admission when the cost estimate is enabled for the caller. It quotes the provider leg this request was pinned to (the queue has no fallback loop, so `fallback_provider` never changes the leg that runs). When no figure can be given it is still present, with `source: unknown`; the submission never fails because of the estimate. Omitted on an idempotent replay (`Idempotent-Replayed: true`), because the original quote is not stored. It is an estimate, not the final charge, and not a price lock: the run is charged at the rates in force when it is rated, and the settled charge in your workspace's usage and billing records is final.
 
   Type: [`RouterCostEstimate`](#routercostestimate)
+</ResponseField>
+
+<ResponseField name="warnings" type="array of RouterWarning">
+  Non-blocking notes about how the inputs of this request combine. Omitted when there are none, or when the check is off. The request is queued either way.
+
+  Type: array of [`RouterWarning`](#routerwarning)
 </ResponseField>
 
 ### RouterQueueSubmitResponse
@@ -3050,4 +3224,22 @@ The `422` validation error body. Read `X-Comfy-Error-Type` for its category.
   Every validation failure found on the request, one entry per offending field.
 
   Type: array of [`RouterValidationErrorDetail`](#routervalidationerrordetail)
+</ResponseField>
+
+### RouterWarning
+
+A non-blocking note about a request that was accepted. It never changes the response status, and it never repeats a value the request sent.
+
+**Fields**
+
+<ResponseField name="code" type="string" required>
+  A stable reason code, such as `setting_conflict`, `inputs_conflict` or `too_few_items`. New codes can be added, so treat an unknown one as a generic warning.
+</ResponseField>
+
+<ResponseField name="field" type="string" required>
+  The request field the note is about, as a path such as `body.duration`.
+</ResponseField>
+
+<ResponseField name="message" type="string" required>
+  A human-readable explanation. Do not parse it.
 </ResponseField>

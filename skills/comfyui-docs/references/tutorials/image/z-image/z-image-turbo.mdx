@@ -120,3 +120,51 @@ Upload this file to the matching `LoadImage` node:
 │   └── 📂 model_patches/
 │          └── Z-Image-Turbo-Fun-Controlnet-Union.safetensors
 ```
+
+## Z-Image-Turbo Int8 text-to-image workflow
+
+### Z-Image-Turbo Int8: Text to Image {#image_z_image_turbo_int8}
+
+8-step text to image with the Int8 Convrot build of Z-Image-Turbo: the same distilled 6B model on a smaller quantised checkpoint, taking a text prompt and returning one image.
+
+[Z-Image-Turbo Int8 text-to-image workflow preview]
+
+  
+    Run this workflow directly on Comfy Cloud
+  
+  
+    Download the Z-Image-Turbo Int8 text-to-image workflow JSON file
+  
+
+**Example output**
+
+![Z-Image-Turbo Int8 example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_z_image_turbo_int8.png)
+
+The template takes no file inputs and has no resolution selector: adjust width and height on the latent node inside the **Text to Image (Z-Image-Turbo)** subgraph. It runs 8 steps at CFG 1 with res_multistep and simple, and the negative conditioning is zeroed, so there is no negative prompt to fill in. The image is saved to `ComfyUI/output/`.
+
+### Z-Image-Turbo Int8 model downloads
+
+This template loads the fp8 text encoder, `qwen_3_4b_fp8_mixed.safetensors`, in place of the bf16 `qwen_3_4b.safetensors` listed in the section above. The VAE is the same file.
+
+  
+    Int8 diffusion model for Z-Image-Turbo.
+  
+  
+    Text encoder for Z-Image-Turbo (fp8 mixed).
+  
+  
+    VAE for Z-Image-Turbo.
+  
+
+**Z-Image-Turbo Int8 Model Storage Location**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │      └── qwen_3_4b_fp8_mixed.safetensors
+│   ├── 📂 diffusion_models/
+│   │      └── z_image_turbo_int8_convrot.safetensors
+│   └── 📂 vae/
+│          └── ae.safetensors
+```

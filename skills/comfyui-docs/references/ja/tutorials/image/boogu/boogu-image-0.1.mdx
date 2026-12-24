@@ -1,12 +1,12 @@
 ---
 title: "Boogu-Image-0.1: ComfyUI 10B パラメータの画像生成と編集"
 description: "ComfyUI で Apache-2.0 の Boogu-Image-0.1 ファミリーによる画像生成と編集: 4 ステップの Turbo テキストからの画像生成、微調整向け Base、Edit バリアントを提供します。"
-translationSourceHash: 4647a45a
+translationSourceHash: 4907cf8d
 translationFrom: tutorials/image/boogu/boogu-image-0.1.mdx
 translationBlockHashes:
   "_intro": d66f5216
   "Boogu-Image-0.1-Turbo text-to-image workflow": 50be67a4
-  "Boogu-Image-0.1-Edit image editing workflow": 40ca64bc
+  "Boogu-Image-0.1-Edit image editing workflow": e658251a
 ---
 
 **Boogu-Image-0.1** は Apache-2.0 オープンソースの統合画像生成・編集モデルファミリーです。理解と生成を統合するシステムにより、写真、テキストレンダリング、スタイライゼーション、画像編集タスクで競争力のあるパフォーマンスを発揮します。
@@ -116,6 +116,64 @@ Boogu の指示駆動モデルで画像を編集します。入力画像を 1 �
 ├── 📂 models/
 │   ├── 📂 diffusion_models/
 │   │   └── boogu_image_edit_fp8_scaled.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_8b_fp8_scaled.safetensors
+│   └── 📂 vae/
+│       └── ae.safetensors
+```
+
+### Boogu image 0.1 Edit Int8 {#image_boogu_image_0_1_edit_int8}
+
+Boogu-Image-0.1-Edit の Int8 Convrot ビルドで画像を 1 枚編集します。上のワークフローと同じ 10B の編集モデルを量子化チェックポイントで動かすもので、テンプレートの説明では FP8 より高品質で、しかも実行が速いとされています。
+
+[Boogu image 0.1 Edit Int8 ワークフロープレビュー]
+
+  
+    Comfy Cloud で開く
+  
+  
+    JSON をダウンロードするか、テンプレートライブラリで「Boogu image 0.1 Edit Int8」を検索してください
+  
+
+**入力素材**
+
+このファイルを対応する`LoadImage`ノードにアップロードしてください：
+
+  
+    `LoadImage`ノード 32 · `giant_tulip_wanderer.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [giant_tulip_wanderer.png]
+</div>
+
+**出力例**
+
+![Boogu image 0.1 Edit Int8 出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_boogu_image_0_1_edit_int8.png)
+
+**Image Edit (Boogu Image Edit)** サブグラフのプロンプトに、行いたい変更を書きます。たとえば被写体を保ったまま背景を置き換える、といった内容です。書いたらワークフローをキューに入れます。リサイズのステップが先に入力を目標のピクセル数へスケーリングします。より高い解像度にしたいときはメガピクセルを 4 に近づけ、元のサイズのまま編集したいときはそのノードをバイパスします。ワークフロー内の **Image Compare** ノードが変更前と変更後を並べて表示します。結果は `ComfyUI/output/` に保存されます。
+
+### Boogu image 0.1 Edit Int8 モデルのダウンロード
+
+テキストエンコーダーと VAE は、上の Edit ワークフローが使うものと同じファイルです。変わるのは拡散モデルだけです。
+
+  
+    Boogu-Image-0.1-Edit 用の Int8 拡散モデル。
+  
+  
+    Boogu-Image-0.1-Edit 用のテキストエンコーダー。
+  
+  
+    Boogu-Image-0.1-Edit 用の VAE。
+  
+
+**モデルの保存場所**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── boogu_image_edit_int8_convrot.safetensors
 │   ├── 📂 text_encoders/
 │   │   └── qwen3vl_8b_fp8_scaled.safetensors
 │   └── 📂 vae/

@@ -1,15 +1,15 @@
 ---
 title: "SCAIL-2 en ComfyUI: Animación y reemplazo de personajes"
 description: "Anima una imagen de personaje de referencia con un video guía o reemplaza al personaje del video usando SCAIL-2."
-translationSourceHash: 3d614e7c
+translationSourceHash: 5a667c67
 translationFrom: tutorials/video/zai/scail2.mdx
 translationBlockHashes:
   "_intro": a41dfa9a
-  "SCAIL-2 Character Replacement Workflow": b5871f53
-  "How the Workflow Works": fad0cdce
-  "Two Modes": 639623de
+  "SCAIL-2 Character Replacement Workflow": 406e6e93
+  "How the Workflow Works {#how-the-workflow-works}": ea4e9256
+  "Two Modes {#two-modes}": 570dc67e
   "Inputs and Parameters": 5762889f
-  "Model Installation": afc8e5d3
+  "Model Installation": 3bf30be1
 ---
 
 **SCAIL-2** es un modelo de animación de personajes de extremo a extremo construido sobre Wan2.1. Impulsa una imagen de referencia de un personaje con un video guía, lo que permite tanto la animación de personajes (hacer que un personaje ejecute el movimiento) como el reemplazo de personajes dentro del video (sustituir a una persona rastreada en un video por el personaje de referencia).
@@ -48,7 +48,33 @@ Reemplaza a un personaje en un video conservando el movimiento y el contexto de 
     Descarga el video guía predeterminado o usa el tuyo.
   
 
-## Cómo funciona el flujo de trabajo
+### Reemplazo de personaje con SCAIL-2 Int8 {#video_wan21_scail2_character_replacement_int8}
+
+El mismo flujo de trabajo de reemplazo de personaje ejecutándose sobre el modelo de difusión Int8 convrot, que es más rápido y de mayor calidad que fp8. Carga una imagen de referencia del personaje y un video guía; la persona rastreada en el video se sustituye por tu personaje.
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_wan21_scail2_character_replacement_int8.mp4"></video>
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca &quot;SCAIL-2 Int8: Character Replacement&quot; en la Biblioteca de plantillas
+  
+
+**Materiales de entrada**
+
+  
+    Descarga la imagen de referencia del personaje predeterminada o usa la tuya.
+  
+  
+    Descarga el video guía predeterminado o usa el tuyo.
+  
+
+Al abrir la plantilla desde la Biblioteca de plantillas se cargan ambos archivos por ti. Importar el JSON descargado no lo hace, así que carga tus propias copias en `LoadImage` y `LoadVideo`.
+
+Esta plantilla usa los mismos subgrafos Base y Extend y los mismos parámetros que el flujo de trabajo fp16 de arriba, así que [Cómo funciona el flujo de trabajo](#how-the-workflow-works) y [Dos modos](#two-modes) se aplican sin cambios. Establece `replace_mode` en ambos subgrafos y ejecuta manualmente cada segmento de un video largo como se describe arriba.
+
+## Cómo funciona el flujo de trabajo {#how-the-workflow-works}
 
 Este flujo de trabajo usa dos nodos de subgrafo: un subgrafo **Base** (primer segmento) y un subgrafo **Extend** (segmentos posteriores). Esto permite animar personajes tanto en videos cortos como largos.
 
@@ -65,7 +91,7 @@ Para videos más largos, calcula el número de segmentos: `ceil(total_frames / 7
 
 > **Nota:** `WanSCAILToVideo` no puede poner en cola todos los segmentos automáticamente. Ejecuta cada segmento manualmente.
 
-## Dos modos
+## Dos modos {#two-modes}
 
 | Modo | `replace_mode` | Fondo de la máscara del video de conducción | Resumen |
 |------|:--------------:|:-------------------------------------------:|---------|
@@ -109,8 +135,9 @@ Primero actualiza ComfyUI a la última versión para usar los nodos integrados W
 
 ### Modelos requeridos
 
-**diffusion_models**
-- [wan2.1_14B_SCAIL_2_fp16.safetensors](https://huggingface.co/Comfy-Org/SCAIL-2/blob/main/diffusion_models/wan2.1_14B_SCAIL_2_fp16.safetensors)
+**diffusion_models** (elige uno)
+- [wan2.1_14B_SCAIL_2_fp16.safetensors](https://huggingface.co/Comfy-Org/SCAIL-2/blob/main/diffusion_models/wan2.1_14B_SCAIL_2_fp16.safetensors) para el flujo de trabajo de reemplazo de personaje fp16
+- [wan2.1_14B_SCAIL_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SCAIL-2/blob/main/diffusion_models/wan2.1_14B_SCAIL_2_int8_convrot.safetensors) para el flujo de trabajo de reemplazo de personaje Int8
 
 **text_encoders** (elige uno)
 - [umt5_xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/blob/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors)
@@ -134,7 +161,8 @@ Primero actualiza ComfyUI a la última versión para usar los nodos integrados W
 ComfyUI/
 ├── models/
 │   ├── diffusion_models/
-│   │   └── wan2.1_14B_SCAIL_2_fp16.safetensors
+│   │   ├── wan2.1_14B_SCAIL_2_fp16.safetensors
+│   │   └── wan2.1_14B_SCAIL_2_int8_convrot.safetensors
 │   ├── text_encoders/
 │   │   └── umt5_xxl_fp8_e4m3fn_scaled.safetensors
 │   ├── clip_vision/

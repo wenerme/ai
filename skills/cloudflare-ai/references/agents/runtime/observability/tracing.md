@@ -48,7 +48,7 @@ export default defineConfig({
   	name: "my-agent",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-18",
+  	compatibilityDate: "2026-12-24",
   	env: {
   		OTLP: bindings.otlp(),
   	},
@@ -64,7 +64,7 @@ Wrangler
   "name": "my-agent",
   "main": "src/index.ts",
   // Set this to today's date
-  "compatibility_date": "2026-12-18",
+  "compatibility_date": "2026-12-24",
   "otlp": {
     "binding": "OTLP"
   }
@@ -75,7 +75,7 @@ Wrangler
 name = "my-agent"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-18"
+compatibility_date = "2026-12-24"
 
 [otlp]
 binding = "OTLP"
@@ -686,6 +686,32 @@ export default {
 
 `ingest()` rejects the call if any span is not an agent span or if agent tracing is not turned on for your account. For span names, attributes, and implementation examples, refer to the [OpenTelemetry GenAI reference implementations ↗︎](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/reference/README.md).
 
+### MCP tool calls
+
+Agent traces can show a product logo or the MCP icon on a tool call, along with the MCP server's host and why the call failed.
+
+With `agents` 0.38.1 or later, tools that call a server through [`MCPClientManager`](https://developers.cloudflare.com/agents/runtime/capabilities/mcp-client-manager/) record this automatically when you use the AI SDK, Think, or Pi.
+
+For a custom harness, add these [OpenTelemetry MCP attributes ↗︎](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md) to the `execute_tool` span. Do not create a separate span for the MCP request, because it appears as a second tool call.
+
+| Attribute | Value |
+| --- | --- |
+| `mcp.method.name` | `tools/call` |
+| `server.address` | The MCP server's host, such as `mcp.linear.app` |
+
+Set both. Without an MCP attribute such as `mcp.method.name`, the dashboard ignores `server.address`. Hosts it does not recognize show the MCP icon.
+
+If the call fails, set the span status to error and add `error.type`:
+
+| Failure | Attributes |
+| --- | --- |
+| The tool returned `isError: true` | `error.type` set to `tool_error` |
+| The server returned a JSON-RPC error | `error.type` and `rpc.status_code` set to the code, such as `-32602` |
+| The call was cancelled | `error.type` set to `cancelled` |
+| Authentication failed | `error.type`, and `cloudflare.mcp.outcome` set to `auth_failed` |
+
+If your harness renames tools before giving them to the model, keep the renamed tool in `gen_ai.tool.name` and set `cloudflare.mcp.tool.name` to the server's own name for it. The dashboard shows the server's name.
+
 ## View agent activity
 
 Open the [Agents tab ↗︎](https://dash.cloudflare.com/?to=/:account/agents) in the Cloudflare dashboard to see traced agents and subagents. The overview shows each agent's model, session count, runs, and total token usage.
@@ -858,5 +884,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/observability/tracing/#page","headline":"Tracing","description":"Trace agent runs, model calls, and tool calls across invocations, and inspect them in the Agents dashboard.","url":"https://developers.cloudflare.com/agents/runtime/observability/tracing/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/observability/tracing/og.png?v=227a76068403c203","dateModified":"2026-12-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/observability/tracing/#page","headline":"Tracing","description":"Trace agent runs, model calls, and tool calls across invocations, and inspect them in the Agents dashboard.","url":"https://developers.cloudflare.com/agents/runtime/observability/tracing/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/observability/tracing/og.png?v=227a76068403c203","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

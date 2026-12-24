@@ -1,13 +1,14 @@
 ---
 title: "MiniMax H3: ComfyUI ネイティブ T2V・I2V・R2V ワークフロー"
 description: "ComfyUI で MiniMax H3 のネイティブ動画ワークフローを実行：T2V・I2V・R2V テンプレート、ガイドアンカーと潜在ノイズマスク。"
-translationSourceHash: c3880c03
+translationSourceHash: 79fd2621
 translationFrom: tutorials/video/minimax/minimax-h3-native.mdx
 translationBlockHashes:
   "_intro": dde651e5
   "MiniMax H3 Text to Video (T2V)": 78f47079
   "MiniMax H3 Image to Video (I2V)": 1f81423d
   "MiniMax H3 Reference to Video (R2V)": 45caa77a
+  "MiniMax H3 Character Swap": 4381f0b2
   "Advanced workflows with the native nodes": b1299fd7
 ---
 
@@ -211,6 +212,37 @@ ComfyUI/
 13. **スタイル LoRA**: 参照と競合; 基線 schedule で強度約 **0.5**
 
 公式 ref ガイド: [プロンプトガイド](/ja/tutorials/video/minimax/minimax-h3-prompt-guide)。
+
+## MiniMax H3 キャラクタースワップ
+
+ソースの動き、タイミング、ジェスチャーを保ちながら、クリップ内の演者をポートレートのキャラクターに置き換えます。テンプレートはネイティブの **Reference to Video** ノードを Character Swap V1.5 LoRA で実行し、各テイクで新しいステレオオーディオをレンダリングします。
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_minimax_h3_character_swap.mp4"></video>
+
+  JSON をダウンロードするか、テンプレートライブラリで "MiniMax H3: Video Character Swap" を検索
+
+  
+    動きとタイミングを提供する連続ショット。
+  
+  
+    置き換えるキャラクターの鮮明なポートレート。
+  
+
+1. 連続ショットを **Video 1** に `<Video 1>` として接続し、ポートレートを **Picture 1** に `<Picture 1>` として接続します
+2. プロンプトで置き換える人物を指定し、ノードで衣類のソースを **Video 1** または **Picture 1** から選択します
+3. `size` と `duration` を 24 fps のソースに合わせます。クリップは 4～15 秒で、新しいステレオオーディオを生成します
+4. **Character Swap** は 1.0 のままにします。より速いプレビューには **Turbo mode** をオンにします（20 ステップではなく 4 ステップ）。コンテキストウィンドウと 1.5× 潜在アップスケーリングの機能フラグをオンにします
+
+### 追加のモデルファイル
+
+このテンプレートは上記の Reference to Video 用ファイルに加えて、さらに 2 つのファイルを使用します。潜在アップスケーラーは、アップスケーリングがオフの場合でも必須です。
+
+  
+    <code>ComfyUI/models/loras/</code> に配置します
+  
+  
+    <code>ComfyUI/models/latent_upscale_models/</code> に配置します
+  
 
 ## ネイティブノードによる高度なワークフロー
 

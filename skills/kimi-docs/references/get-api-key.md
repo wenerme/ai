@@ -64,7 +64,7 @@ Kimi API 兼容 OpenAI 与 Anthropic API 格式，你可以根据项目技术栈
 >
 > Anthropic 兼容格式，适合 Anthropic SDK、Claude Code 等工具接入。
 
-> [card] [开发工作台](https://platform.kimi.com/playground)
+> [card] [开发工作台](https://platform.kimi.com/console/projects/playground)
 >
 > 无需写代码，快速测试提示词、模型效果和业务样例。
 

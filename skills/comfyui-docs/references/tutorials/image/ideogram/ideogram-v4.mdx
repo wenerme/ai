@@ -111,3 +111,55 @@ A special live conversation with Mohammad Norouzi (CEO, Ideogram) and Yoland Yan
   allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
 ></iframe>
+
+## Ideogram v4 Int8 text-to-image workflow
+
+### Ideogram v4 Int8: Text to Image {#image_ideogram4_t2i_int8}
+
+Text to image with the Int8 Convrot builds of Ideogram 4.0 and the unconditional model that guides it. Prompting works the same way as the workflow above, in natural language or structured JSON, on the quantised checkpoints.
+
+[Ideogram v4 Int8 text-to-image workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;Ideogram v4 Int8: Text to Image&quot; in Template Library
+  
+
+**Example output**
+
+![Ideogram v4 Int8 example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_ideogram4_t2i_int8.png)
+
+The template takes no file inputs. Write your prompt in the **Text to Image (Ideogram v4)** subgraph, in plain text or in the structured JSON the default prompt uses, and pick a preset: **Default** samples 20 steps, **Quality** 48 and **Turbo** 12. The unconditional int8 model runs the guidance pass described in the note above, so there is no negative prompt string to write. The caption subgraph from the workflow above is included to build JSON prompts if you start from a plain-language idea. The result is saved to `ComfyUI/output/`.
+
+### Ideogram v4 Int8 model downloads
+
+The text encoder and VAE are the same files listed above. Both diffusion models change in this template.
+
+  
+    Int8 diffusion model for Ideogram 4.0. Place in <code>models/diffusion_models/</code>
+  
+  
+    Int8 unconditional diffusion model for Ideogram 4.0. Place in <code>models/diffusion_models/</code>
+  
+  
+    Text encoder for Ideogram 4.0. Place in <code>models/text_encoders/</code>
+  
+  
+    VAE for Ideogram 4.0. Place in <code>models/vae/</code>
+  
+
+**Model storage location**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   ├── ideogram4_int8_convrot.safetensors
+│   │   └── ideogram4_unconditional_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_8b_fp8_scaled.safetensors
+│   └── 📂 vae/
+│       └── flux2-vae.safetensors
+```

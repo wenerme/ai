@@ -5,7 +5,7 @@ description: "Browse Hugging Face model IDs, capabilities, context windows, and 
 
 # [Hugging Face logo]Hugging Face
 
-Access 113 Hugging Face models through Mastra's model router. Authentication is handled automatically using the `HF_TOKEN` environment variable.
+Access 114 Hugging Face models through Mastra's model router. Authentication is handled automatically using the `HF_TOKEN` environment variable.
 
 Learn more in the [Hugging Face documentation](https://huggingface.co).
 
@@ -228,8 +228,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.79613,
-    "outputCost": 1.5652
+    "inputCost": 0.89,
+    "outputCost": 1.5016
   },
   {
     "model": "huggingface/deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -252,8 +252,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 384000,
-    "inputCost": 0.15,
-    "outputCost": 0.2
+    "inputCost": 0.05,
+    "outputCost": 0.24
   },
   {
     "model": "huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -348,8 +348,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 32768,
-    "inputCost": 0.0455,
-    "outputCost": 0.221
+    "inputCost": 0.06375,
+    "outputCost": 0.19125
   },
   {
     "model": "huggingface/google/gemma-4-31B-it",
@@ -696,8 +696,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 0.89,
-    "outputCost": 4.87
+    "inputCost": 0.95,
+    "outputCost": 4.96
   },
   {
     "model": "huggingface/Motif-Technologies/Motif-3",
@@ -756,8 +756,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 128000,
-    "inputCost": 0.3,
-    "outputCost": 1.2
+    "inputCost": 0.25,
+    "outputCost": 2
   },
   {
     "model": "huggingface/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
@@ -876,8 +876,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 40960,
     "maxOutput": 32768,
-    "inputCost": 0.17,
-    "outputCost": 0.34
+    "inputCost": 0.12,
+    "outputCost": 0.24
   },
   {
     "model": "huggingface/Qwen/Qwen3-235B-A22B-Instruct-2507",
@@ -1105,7 +1105,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 262144,
     "maxOutput": 65536,
     "inputCost": 0.1,
-    "outputCost": 0.88
+    "outputCost": 0.89
   },
   {
     "model": "huggingface/Qwen/Qwen3.8-2.4T-A95B",
@@ -1394,6 +1394,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.042,
     "outputCost": 0.184
+  },
+  {
+    "model": "huggingface/zai-org/GLM-5.4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.2,
+    "outputCost": 4
   }
 ]}
 />
@@ -1434,7 +1446,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "huggingface/zai-org/GLM-5.3-Flash"
+      ? "huggingface/zai-org/GLM-5.4"
       : "huggingface/Amazon-FMR/Ergo";
   }
 });

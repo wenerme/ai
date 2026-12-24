@@ -223,3 +223,50 @@ Place the files in the following directories:
 │   └── 📂 loras/
 │       └── krea2_style_reference.safetensors
 ```
+
+## Krea-2 Int8 text-to-image workflow
+
+### Krea-2 Int8: Text to Image {#image_krea2_turbo_t2i_int8}
+
+Text to image with the Int8 Convrot build of Krea 2 Turbo. It is the same 8-step distilled pipeline as the text-to-image workflow above, running on the quantised checkpoint that ComfyUI publishes for faster sampling with quality above FP8.
+
+[Krea-2 Int8 text-to-image workflow preview]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;Krea-2 Int8: Text to Image&quot; in Template Library
+  
+
+The template takes no file inputs: type the prompt, pick a resolution, and queue it. Inside the **Text to Image (Krea-2 Turbo)** subgraph it runs 8 steps at CFG 1 with prompt enhancement on, the same defaults as the workflow above. Style LoRAs are off by default: turn on `Enable LoRA?` in the subgraph and choose a style in the **CustomCombo** node, which appends the trigger word for you. The image is saved to `ComfyUI/output/`.
+
+**Model downloads for this workflow**
+
+  
+    krea2_turbo_int8_convrot.safetensors
+  
+  
+    qwen3vl_4b_fp8_scaled.safetensors: Qwen3VL-4B text encoder
+  
+  
+    qwen_image_vae.safetensors
+  
+  
+    View all style LoRAs on Hugging Face
+  
+
+Place the files in the following directories:
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── krea2_turbo_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen3vl_4b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
+│       └── krea2_darkbrush.safetensors (and any other style LoRAs)
+```

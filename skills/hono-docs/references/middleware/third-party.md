@@ -75,11 +75,6 @@ Most of this middleware leverages external libraries.
 - [chanx-js (Typed WebSockets with AsyncAPI docs)](https://js.chanx.dev/server/integrations/hono)
 - [InertiaJS](https://github.com/dogbyte-labs/hono-inertiajs)
 
-### Transpiler
-
-- [Bun Transpiler](https://github.com/honojs/middleware/tree/main/packages/bun-transpiler)
-- [esbuild Transpiler](https://github.com/honojs/middleware/tree/main/packages/esbuild-transpiler)
-
 ### UI / Renderer
 
 - [Asyntai AI Chatbot](https://asyntai.com/documentation/integrations/hono/)
@@ -96,7 +91,6 @@ Most of this middleware leverages external libraries.
 
 ### Utilities
 
-- [Bun Compress](https://github.com/honojs/middleware/tree/main/packages/bun-compress)
 - [Event Emitter](https://github.com/honojs/middleware/tree/main/packages/event-emitter)
 - [Geo](https://github.com/ktkongtong/hono-geo-middleware/tree/main/packages/middleware)
 - [Guard Core (IP filtering, rate limiting, attack detection)](https://github.com/Guard-Core/guard-core-ts/tree/master/packages/hono)
@@ -114,4 +108,5 @@ Most of this middleware leverages external libraries.
 - [Session](https://github.com/honojs/middleware/tree/main/packages/session)
 - [StitchAPI (Typed, resilient API calls + SSE)](https://github.com/rejifald/StitchAPI/tree/main/packages/hono)
 - [tsyringe](https://github.com/honojs/middleware/tree/main/packages/tsyringe)
+- [UniRate (Currency exchange rates & conversion)](https://unirateapi.com) ([GitHub](https://github.com/UniRate-API/hono-unirate))
 - [User Agent based Blocker](https://github.com/honojs/middleware/tree/main/packages/ua-blocker)

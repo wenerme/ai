@@ -10,7 +10,7 @@ agent:
 
 > 在 Kimi Playground 中比较模型、调整参数、测试工具调用，并将调试结果转换为 API 请求。
 
-[Playground 开发工作台](https://platform.kimi.com/playground)是一个强大的模型调试和测试平台，提供了直观的界面来与 AI 模型进行交互和测试。通过这个工作台，您可以：
+[Playground 开发工作台](https://platform.kimi.com/console/projects/playground)是一个强大的模型调试和测试平台，提供了直观的界面来与 AI 模型进行交互和测试。通过这个工作台，您可以：
 
 1. 调整观察模型在不同参数下的表现和输出效果
 2. 通过使用 Kimi 开放平台内置的工具，体验模型的 tool calling 能力

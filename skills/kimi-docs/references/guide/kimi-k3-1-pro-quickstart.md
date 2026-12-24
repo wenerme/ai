@@ -130,7 +130,7 @@ Kimi K3.1 Pro 在 Blender 中构建了一个基于浏览器的交互式 3D 网�
 
 ## 立即开始
 
-* [Playground](https://platform.kimi.com/playground)
+* [Playground](https://platform.kimi.com/console/projects/playground)
 * [申请 API Key](https://platform.kimi.com/console/api-keys)
 
 以下示例需要 Python 3.9+ 和 OpenAI SDK。先安装 SDK，并初始化一次客户端；后续 Python 示例复用 `client`。

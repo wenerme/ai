@@ -28,7 +28,10 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from svg_to_pptx.drawingml.context import ConvertContext  # noqa: E402
 from svg_to_pptx.drawingml.converter import convert_svg_to_slide_shapes  # noqa: E402
+from svg_to_pptx.drawingml.elements import convert_text  # noqa: E402
+from text_measure import measure_text  # noqa: E402
 
 
 NS = {
@@ -201,6 +204,110 @@ class TextBaselineTests(unittest.TestCase):
                     break_properties.find('a:ea', NS).get('typeface'), 'Microsoft YaHei',
                 )
 
+    def test_reflow_width_only_changes_horizontal_geometry_of_ordinary_paragraphs(self) -> None:
+        body = (
+            '<text x="100" y="200" font-size="40" font-family="Microsoft YaHei" {attrs}>'
+            'First<tspan x="100" dy="48">second</tspan></text>'
+        )
+        for flow in ('reflow', 'preserve', 'split'):
+            for attrs in ('', 'data-pptx-frame="80 100 500 200"', 'data-pptx-carrier="true"'):
+                with self.subTest(flow=flow, attrs=attrs):
+                    base = self._export(body.format(attrs=attrs), text_flow=flow)
+                    marked = self._export(
+                        body.format(attrs=attrs + ' data-pptx-reflow-width="400"'), text_flow=flow,
+                    )
+                    if flow != 'reflow' or attrs:
+                        self.assertEqual(ET.tostring(marked), ET.tostring(base))
+                        continue
+                    shape = self._single_shape(marked)
+                    self._assert_top(shape, 161.3333333333)
+                    self.assertEqual(shape.findtext('.//a:t', namespaces=NS), 'First second')
+                    self.assertIsNotNone(shape.find('.//a:bodyPr[@wrap="square"]/a:noAutofit', NS))
+                    frame = self._single_shape(base).find('p:spPr/a:xfrm', NS)
+                    frame.find('a:off', NS).set('x', str(100 * EMU_PER_PX))
+                    frame.find('a:ext', NS).set('cx', str(400 * EMU_PER_PX))
+                    self.assertEqual(ET.tostring(marked), ET.tostring(base))
+
+    def test_explicit_reflow_paragraphs_use_headroom_only_without_a_usable_width(self) -> None:
+        family = 'Calibri, Microsoft YaHei'
+        last = '2025-09 大连厂切换后继续服务'
+        safe = measure_text(last, size=16, family=family)
+        raw = measure_text(last, size=16, family=family, include_headroom=False)
+        limit = (raw + safe) / 2
+        for anchor, offset in (('start', 0), ('middle', 0.5), ('end', 1)):
+            for hint, width in (('', safe), ('1', safe), ('inf', safe), (str(limit), limit), ('400', 400)):
+                with self.subTest(anchor=anchor, hint=hint):
+                    attrs = f'data-pptx-reflow-width="{hint}"' if hint else ''
+                    body = (
+                        f'<text x="600" y="100" font-size="16" font-family="{family}" '
+                        f'text-anchor="{anchor}" {attrs}>首行<tspan x="600" dy="22.4" '
+                        f'data-paragraph-soft-break="0" data-paragraph-line-break="1">{last}</tspan></text>'
+                    )
+                    shape = self._single_shape(self._export(body, text_flow='reflow'))
+                    frame = shape.find('p:spPr/a:xfrm', NS)
+                    self.assertAlmostEqual(int(frame.find('a:ext', NS).get('cx')), width * EMU_PER_PX, delta=1)
+                    self.assertAlmostEqual(int(frame.find('a:off', NS).get('x')),
+                                           (600 - width * offset) * EMU_PER_PX, delta=1)
+                    self.assertEqual([p.findtext('.//a:t', namespaces=NS) for p in shape.findall('.//a:p', NS)],
+                                     ['首行', last])
+                    self.assertIsNotNone(shape.find('.//a:bodyPr[@wrap="square"]/a:noAutofit', NS))
+
+    def test_invalid_or_undersized_reflow_width_cannot_shrink_a_frame(self) -> None:
+        body = '<text x="100" y="100" {attrs}>One<tspan x="100" dy="24">two</tspan></text>'
+        base = self._single_shape(self._export(body.format(attrs=''), text_flow='reflow'))
+        for value in ('0', '-10', 'NaN', 'inf', 'invalid', '1'):
+            with self.subTest(value=value):
+                xml = body.format(attrs=f'data-pptx-reflow-width="{value}"')
+                shape = self._single_shape(self._export(xml, text_flow='reflow'))
+                self.assertEqual(shape.find('.//a:ext', NS).attrib, base.find('.//a:ext', NS).attrib)
+                self.assertEqual(ET.tostring(shape), ET.tostring(base))
+        single = '<text x="100" y="100" {attrs}>One</text>'
+        self.assertEqual(
+            ET.tostring(self._export(single.format(attrs='data-pptx-reflow-width="400"'), text_flow='reflow')),
+            ET.tostring(self._export(single.format(attrs=''), text_flow='reflow')),
+        )
+
+    def test_reflow_width_scales_once_before_local_translation_or_rotation(self) -> None:
+        # Text-bearing group scale is restricted at authoring time. Exercise
+        # the converter context directly, including an X-reflected axis matrix.
+        for attrs, transform, expected_x, align in (
+            (dict(scale_x=2, translate_x=30), 'translate(5 0)', 240, 'l'),
+            (dict(use_transform_matrix=True, transform_matrix=(-2, 0, 0, 1, 800, 0)),
+             'translate(5 0)', 190, 'r'),
+            (dict(scale_x=2, translate_x=30), 'rotate(180 100 100)', -170, 'l'),
+        ):
+            with self.subTest(transform=transform, attrs=attrs):
+                elem = ET.fromstring(
+                    '<text xmlns="http://www.w3.org/2000/svg" x="100" y="100" '
+                    f'transform="{transform}" data-pptx-reflow-width="200" data-paragraph-line-height="24">'
+                    '<tspan>One</tspan><tspan data-paragraph-soft-break="1">two</tspan></text>'
+                )
+                result = convert_text(elem, ConvertContext(text_flow='reflow', **attrs))
+                shape = ET.fromstring(f'<root xmlns:p="{NS["p"]}" xmlns:a="{NS["a"]}">{result.xml}</root>')
+                frame = shape.find('.//a:xfrm', NS)
+                self.assertAlmostEqual(int(frame.find('a:off', NS).get('x')), expected_x * EMU_PER_PX, delta=1)
+                self.assertEqual(int(frame.find('a:ext', NS).get('cx')), 400 * EMU_PER_PX)
+                self.assertEqual(shape.find('.//a:pPr', NS).get('algn'), align)
+
+    def test_positioned_break_markers_keep_legacy_precedence(self) -> None:
+        for markers, preserve, reflow in (
+            ('', 'line', 'Alpha Beta'),
+            ('data-paragraph-line-break="1"', 'line', 'Alpha Beta'),
+            ('data-paragraph-soft-break="1"', 'Alpha Beta', 'Alpha Beta'),
+            ('data-paragraph-join-space="0"', 'line', 'AlphaBeta'),
+            ('data-paragraph-soft-break="0"', 'paragraph', 'paragraph'),
+            ('data-paragraph-soft-break="0" data-paragraph-line-break="1"', 'line', 'paragraph'),
+        ):
+            for flow, expected in (('preserve', preserve), ('reflow', reflow)):
+                with self.subTest(markers=markers, flow=flow):
+                    body = (f'<text x="100" y="150" font-size="20">Alpha'
+                            f'<tspan x="100" dy="24" {markers}>Beta</tspan></text>')
+                    shape = self._single_shape(self._export(body, text_flow=flow))
+                    self.assertEqual(len(shape.findall('.//a:br', NS)), int(expected == 'line'))
+                    self.assertEqual(len(shape.findall('.//a:p', NS)), 2 if expected == 'paragraph' else 1)
+                    text = ''.join(t.text for t in shape.findall('.//a:t', NS))
+                    self.assertEqual(text, 'AlphaBeta' if expected in ('line', 'paragraph') else expected)
+
     def test_split_lines_each_use_their_own_default_spacing_baseline(self) -> None:
         slide = self._export(
             '<text x="100" y="200" font-size="40" font-family="Microsoft YaHei">'
@@ -212,6 +319,36 @@ class TextBaselineTests(unittest.TestCase):
         for shape, expected_top in zip(shapes, (161.3333333333, 209.3333333333)):
             self._assert_top(shape, expected_top)
             self.assertIsNone(shape.find('.//a:lnSpc', NS))
+
+    def test_split_retains_unpositioned_imported_rows_in_one_frame(self) -> None:
+        for model, boundary in (
+            ('lines', 'data-paragraph-line-break="1"'),
+            ('paragraphs', 'data-paragraph-space-before="6"'),
+        ):
+            for attrs in ('', 'data-pptx-carrier="true"', 'data-pptx-frame="80 100 500 200"'):
+                with self.subTest(model=model, attrs=attrs):
+                    body = (
+                        f'<text x="100" y="150" font-size="20" data-pptx-text-model="{model}" '
+                        f'data-paragraph-line-height="24" {attrs}><tspan>ABC</tspan>'
+                        f'<tspan {boundary}>DEF</tspan></text>'
+                    )
+                    shape = self._single_shape(self._export(body, text_flow='split'))
+                    self.assertEqual([t.text for t in shape.findall('.//a:t', NS)], ['ABC', 'DEF'])
+                    self.assertEqual(len(shape.findall('.//a:br', NS)), int(model == 'lines'))
+                    self.assertEqual(len(shape.findall('.//a:p', NS)), 1 if model == 'lines' else 2)
+                    if model == 'paragraphs':
+                        self.assertEqual(shape.find('.//a:spcBef/a:spcPts', NS).get('val'), '450')
+                    if attrs:
+                        self.assertIsNotNone(shape.find('.//a:bodyPr/a:noAutofit', NS))
+
+    def test_split_does_not_treat_mixed_inline_content_as_imported_rows(self) -> None:
+        body = (
+            '<text x="100" y="150" font-size="20" data-paragraph-line-height="24">'
+            'Alpha<tspan font-weight="bold">Beta</tspan>Gamma<tspan>Delta</tspan></text>'
+        )
+        shape = self._single_shape(self._export(body, text_flow='split'))
+        self.assertEqual(''.join(t.text for t in shape.findall('.//a:t', NS)), 'AlphaBetaGammaDelta')
+        self.assertEqual(len(shape.findall('.//a:p', NS)), 1)
 
     def test_larger_later_line_does_not_move_first_visual_line(self) -> None:
         slide = self._export(
@@ -360,6 +497,20 @@ class TextBaselineTests(unittest.TestCase):
             {'cx': '4762500', 'cy': '1905000'},
         )
         self.assertEqual(shape.find('p:txBody/a:bodyPr', NS).get('tIns'), '628650')
+
+    def test_second_line_fraction_does_not_raise_or_enlarge_first_line(self) -> None:
+        start = '<text x="100" y="100" font-size="24">'
+        fraction = r'<tspan data-pptx-inline-formula="\frac{1}{2}">½</tspan>'
+        body = f'{start}alpha<tspan x="100" dy="30">{fraction}</tspan></text>'
+        single = self._export(f'{start}{fraction}</text>').find('.//mc:Choice/p:sp', NS)
+        expected_height = int(single.find('.//a:ext', NS).get('cy')) + 30 * EMU_PER_PX
+        for flow in ('preserve', 'reflow'):
+            with self.subTest(flow=flow):
+                shape = self._export(body, text_flow=flow).find('.//mc:Choice/p:sp', NS)
+                self.assertEqual(len(shape.findall('.//m:oMath/m:f', NS)), 1)
+                self.assertEqual(len(shape.findall('.//a:br', NS)), int(flow == 'preserve'))
+                self._assert_top(shape, 100 - 24 * 0.85)
+                self.assertAlmostEqual(int(shape.find('.//a:ext', NS).get('cy')), expected_height, delta=1)
 
     def test_inline_formula_retains_native_math_positioning(self) -> None:
         slide = self._export(

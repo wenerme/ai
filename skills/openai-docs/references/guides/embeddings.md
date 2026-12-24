@@ -191,9 +191,14 @@ The dataset contains a total of 568,454 food reviews left by Amazon users up to 
 
 Below, we combine the review summary and review text into a single combined text. The model encodes this combined text and outputs a single vector embedding.
 
+[
+Get embeddings from a dataset (archived notebook)
+](https://developers.openai.com/cookbook/examples/get_embeddings_from_dataset)
 
-Get_embeddings_from_dataset.ipynb
- For Ruby, save the review CSV as `data/fine_food_reviews_1k.csv` or set `REVIEWS_CSV` to its path. Keep the `Summary`, `Text`, `Score`, `UserId`, and `ProductId` columns; the saved embeddings retain them for the analysis steps.
+
+
+
+For Ruby, save the review CSV as `data/fine_food_reviews_1k.csv` or set `REVIEWS_CSV` to its path. Keep the `Summary`, `Text`, `Score`, `UserId`, and `ProductId` columns; the saved embeddings retain them for the analysis steps.
 
 
 
@@ -937,8 +942,8 @@ Dynamically changing the dimensions enables flexible usage. For example, when us
 
 
   [
-Question_answering_using_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/question_answering_using_embeddings)
+Question answering (archived)
+](https://developers.openai.com/cookbook/examples/question_answering_using_embeddings)
 
 
 
@@ -1113,8 +1118,8 @@ puts(response.choices.fetch(0).message.content)
 
 
   [
-Semantic_text_search_using_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/semantic_text_search_using_embeddings)
+Text search (archived)
+](https://developers.openai.com/cookbook/examples/semantic_text_search_using_embeddings)
 
 
 
@@ -1375,8 +1380,8 @@ puts(results)
 
 
   [
-Code_search.ipynb
- ](https://developers.openai.com/cookbook/examples/code_search_using_embeddings)
+Code search (archived)
+](https://developers.openai.com/cookbook/examples/code_search_using_embeddings)
 
 
 
@@ -1640,8 +1645,8 @@ puts(results)
 
 
   [
-Recommendation_using_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/recommendation_using_embeddings)
+Recommendations (archived)
+](https://developers.openai.com/cookbook/examples/recommendation_using_embeddings)
 
 
 
@@ -1917,8 +1922,8 @@ puts(recommendations)
 
 
   [
-Visualizing_embeddings_in_2D.ipynb
- ](https://developers.openai.com/cookbook/examples/visualizing_embeddings_in_2d)
+2D visualization (archived)
+](https://developers.openai.com/cookbook/examples/visualizing_embeddings_in_2d)
 
 
 
@@ -2613,8 +2618,8 @@ plot.save("local-plot.png")
 
 
   [
-Regression_using_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/regression_using_embeddings)
+Regression (archived)
+](https://developers.openai.com/cookbook/examples/regression_using_embeddings)
 
 
 
@@ -3409,8 +3414,8 @@ predictions = forest.predict(holdout_vectors)
 
 
   [
-Classification_using_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/classification_using_embeddings)
+Classification (archived)
+](https://developers.openai.com/cookbook/examples/classification_using_embeddings)
 
 
 
@@ -3894,8 +3899,8 @@ predictions = forest.predict(holdout_vectors)
 
 
   [
-Zero-shot_classification_with_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/zero-shot_classification_with_embeddings)
+Zero-shot classification (archived)
+](https://developers.openai.com/cookbook/examples/zero-shot_classification_with_embeddings)
 
 
 
@@ -4105,8 +4110,8 @@ puts((positive > negative) ? "positive" : "negative")
 
 
   [
-User_and_product_embeddings.ipynb
- ](https://developers.openai.com/cookbook/examples/user_and_product_embeddings)
+User and product embeddings (archived)
+](https://developers.openai.com/cookbook/examples/user_and_product_embeddings)
 
 
 
@@ -4494,8 +4499,8 @@ product_embeddings = average_embeddings(product_ids, vectors)
 
 
   [
-Clustering.ipynb
- ](https://developers.openai.com/cookbook/examples/clustering)
+Clustering (archived)
+](https://developers.openai.com/cookbook/examples/clustering)
 
 
 
@@ -5068,11 +5073,11 @@ The Go example uses the third-party `github.com/tiktoken-go/tokenizer` package. 
 
 For third-generation embedding models like `text-embedding-3-small`, use the `cl100k_base` encoding.
 
-More details and example code are in the OpenAI Cookbook guide [how to count tokens with tiktoken](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
+For more `tiktoken` examples, see the [archived token-counting notebook](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
 
 ### How can I retrieve K nearest embedding vectors quickly?
 
-For searching over many vectors quickly, we recommend using a vector database. You can find examples of working with vector databases and the OpenAI API [in our Cookbook](https://developers.openai.com/cookbook/examples/vector_databases/readme) on GitHub.
+For searching over many vectors quickly, we recommend using a vector database. For integrations with the OpenAI API, see the [archived vector database examples](https://developers.openai.com/cookbook/examples/vector_databases/readme).
 
 ### Which distance function should I use?
 

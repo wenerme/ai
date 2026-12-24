@@ -2731,11 +2731,11 @@ curl https://ark.cn-beijing.volces.com/api/v3/chat/completions \
   -d $'{
     "messages": [
         {
-            "content": "你是一个计算器，请计算： 1 + 1",
+            "content": "Please write bubble sort code without any additional content.",
             "role": "user"
         },
         {
-            "content": "=",
+            "content": "```def bubble_sort(arr):",
             "role": "assistant"
         }
     ],
@@ -2795,7 +2795,7 @@ client = Ark(
 if __name__ == "__main__":
     resp = client.chat.completions.create(
         model="doubao-seed-2-2-turbo-261215",
-        messages=[{"content":"你是一个计算器，请计算： 1 + 1","role":"user"},{"content":"=","role":"assistant"}],
+        messages=[{"content":"Please write bubble sort code without any additional content.","role":"user"},{"content":"```def bubble_sort(arr):","role":"assistant"}],
     )
     print(resp.choices[0].message.content)
 ```
@@ -2859,8 +2859,8 @@ func main() {
     req := &chat.ChatCompletionRequest{
         Model: "doubao-seed-2-2-turbo-261215",
         Messages: []chat.ChatCompletionRequestMessage{
-            userMessage("你是一个计算器，请计算：1 + 1"),
-            assistantMessage("="),
+            userMessage("Please write bubble sort code without any additional content."),
+            assistantMessage("```def bubble_sort(arr):"),
         },
     }
     fmt.Println("----- standard request -----")
@@ -2976,11 +2976,11 @@ public class Sample {
         ChatCompletionRequestMessage elementForMessagesForReqList0 =
                 ChatCompletionRequestUserMessage.builder()
                         .role(ChatCompletionRequestMessageType.USER)
-                        .content(ChatCompletionMessageContent.ofString("你是一个计算器，请计算： 1 + 1"))
+                        .content(ChatCompletionMessageContent.ofString("Please write bubble sort code without any additional content."))
                         .build();
 
         ChatCompletionRequestMessage elementForMessagesForReqList1 =
-                ChatCompletionRequestAssistantMessage.builder().role(ChatCompletionRequestMessageType.ASSISTANT).content(ChatCompletionMessageContent.ofString("=")).build();
+                ChatCompletionRequestAssistantMessage.builder().role(ChatCompletionRequestMessageType.ASSISTANT).content(ChatCompletionMessageContent.ofString("```def bubble_sort(arr):")).build();
 
         messagesForReqList.add(elementForMessagesForReqList0);
         messagesForReqList.add(elementForMessagesForReqList1);

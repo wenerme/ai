@@ -1035,9 +1035,9 @@ Check out all the options for text generation in the API reference.
 
 ## Other resources
 
-For more inspiration, visit the [OpenAI Cookbook](https://developers.openai.com/cookbook), which contains example code and also links to third-party resources such as:
+Visit the [OpenAI Cookbook](https://developers.openai.com/cookbook) for current examples. The following links go to sections of its archived list of third-party resources.
 
-- [Prompting libraries & tools](https://developers.openai.com/cookbook/articles/related_resources#prompting-libraries--tools)
+- [Prompting libraries & tools](https://developers.openai.com/cookbook/articles/related_resources#prompting-libraries--tools-in-alphabetical-order)
 - [Prompting guides](https://developers.openai.com/cookbook/articles/related_resources#prompting-guides)
 - [Video courses](https://developers.openai.com/cookbook/articles/related_resources#video-courses)
 - [Papers on advanced prompting to improve reasoning](https://developers.openai.com/cookbook/articles/related_resources#papers-on-advanced-prompting-to-improve-reasoning)
