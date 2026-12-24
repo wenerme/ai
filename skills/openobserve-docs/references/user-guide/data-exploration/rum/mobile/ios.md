@@ -10,7 +10,7 @@ This guide walks through adding [OpenObserve](https://openobserve.ai) Real User 
 New to mobile RUM in general? Start with the [Mobile RUM Overview](./index.md) for the concepts — sessions, views, actions, resources, errors — that this guide assumes.
 
 :::note[Version (Beta)]
-The iOS SDK is published as `0.1.0` on both Swift Package Manager and CocoaPods. Pin the exact version and test upgrades deliberately, since configuration details can still change across early `0.1.x` releases.
+The iOS SDK is published as `0.2.1` on Swift Package Manager and as a CocoaPods git tag (it is not on CocoaPods Trunk). Pin the exact version and test upgrades deliberately, since configuration details can still change across `0.x` releases.
 
 ## What you get
 
@@ -50,7 +50,7 @@ In Xcode, choose **File → Add Package Dependencies…** and enter the reposito
 https://github.com/openobserve/openobserve-sdk-ios.git
 ```
 
-Pin the version to **0.1.0** (Exact Version) and add the products you need. `OpenObserveCore` and `OpenObserveRUM` are required; add the rest for the features you want:
+Pin the version to **0.2.1** (Exact Version) and add the products you need. `OpenObserveCore` and `OpenObserveRUM` are required; add the rest for the features you want:
 
 | Product | Purpose |
 |---------|---------|
@@ -65,18 +65,21 @@ Pin the version to **0.1.0** (Exact Version) and add the products you need. `Ope
 If you manage dependencies in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/openobserve/openobserve-sdk-ios.git", exact: "0.1.0"),
+.package(url: "https://github.com/openobserve/openobserve-sdk-ios.git", exact: "0.2.1"),
 ```
 
 ### CocoaPods
 
-Alternatively, add one pod per module to your `Podfile`, then run `pod install`:
+Alternatively, install from the git tag with CocoaPods. CocoaPods Trunk is read-only, so the `0.2.x` pods exist only as the `0.2.1` git tag (the Trunk pods stay at `0.1.0`). Every pod pins `OpenObserveInternal` to its own version, so list `OpenObserveInternal`, `OpenObserveCore`, and each module you use with the same tag, then run `pod install`:
 
-```bash
-pod 'OpenObserveCore', '0.1.0'
-pod 'OpenObserveRUM', '0.1.0'
-pod 'OpenObserveCrashReporting', '0.1.0'
-pod 'OpenObserveSessionReplay', '0.1.0'
+```ruby
+openobserve = { :git => 'https://github.com/openobserve/openobserve-sdk-ios.git', :tag => '0.2.1' }
+
+pod 'OpenObserveInternal', openobserve
+pod 'OpenObserveCore', openobserve
+pod 'OpenObserveRUM', openobserve
+pod 'OpenObserveCrashReporting', openobserve
+pod 'OpenObserveSessionReplay', openobserve
 ```
 
 ## Step 2 — Initialize OpenObserve RUM
@@ -118,7 +121,7 @@ RUM.enable(
 Those two calls initialize the SDK, enable RUM, and start the automatic instrumentation you configured. Data now flows to your OpenObserve instance, which appends the RUM intake path to your custom endpoint automatically.
 
 :::note[No organization field]
-There is no separate "organization" setting on mobile — your organization is part of the ingestion endpoint URL and token. The built-in managed-cloud `site` presets (`.us1`, `.eu1`, and so on) are still being wired up for OpenObserve Cloud as of `0.1.0`; for self-hosted and today's setups, use `customEndpoint` as shown above.
+There is no separate "organization" setting on mobile — your organization is part of the ingestion endpoint URL and token. The built-in managed-cloud `site` presets (`.us1`, `.eu1`, and so on) are still being wired up for OpenObserve Cloud; for self-hosted and today's setups, use `customEndpoint` as shown above.
 
 :::note[Consent gating]
 Nothing is collected until tracking consent is `.granted`. If you show a consent dialog, initialize with `.pending` and call `OpenObserve.set(trackingConsent: .granted)` once the user agrees. See [Security & Privacy](./security-privacy.md).
@@ -135,7 +138,7 @@ Set `OpenObserve.verbosityLevel = .debug` during development to see the SDK's in
 | `env` | `String` | — (required) | Environment tag, e.g. `production`, `staging`. |
 | `service` | `String?` | bundle id | Service/app identifier used to group data. |
 | `version` | `String?` | `CFBundleShortVersionString` | Release version — used for release health. |
-| `site` | `OpenObserveSite` | `.us1` | Managed-cloud preset; use `customEndpoint` instead as of `0.1.0`. |
+| `site` | `OpenObserveSite` | `.us1` | Managed-cloud preset; use `customEndpoint` instead. |
 | `batchSize` | `BatchSize` | `.medium` | `.small` / `.medium` / `.large` — how much to buffer per upload. |
 | `uploadFrequency` | `UploadFrequency` | `.average` | `.frequent` / `.average` / `.rare` — how often to upload. |
 | `batchProcessingLevel` | `BatchProcessingLevel` | `.medium` | How aggressively batches are processed. |
@@ -174,7 +177,7 @@ Set `OpenObserve.verbosityLevel = .debug` during development to see the SDK's in
 
 Passing `uiKitViewsPredicate` to `RUM.Configuration` (as in Step 2) is all you need for UIKit apps — the SDK starts a RUM view when a `UIViewController` appears and stops it when the next one takes over. `DefaultUIKitRUMViewsPredicate` names views after the view-controller class; provide your own `UIKitRUMViewsPredicate` implementation to customize names or skip controllers you do not want tracked.
 
-SwiftUI view tracking is available via `swiftUIViewsPredicate` but is still **experimental** as of `0.1.0` — for SwiftUI screens today, prefer manual view calls.
+SwiftUI view tracking is available via `swiftUIViewsPredicate` but is still **experimental** — for SwiftUI screens today, prefer manual view calls.
 
 ### Manually
 
@@ -273,7 +276,7 @@ import OpenObserveCrashReporting
 CrashReporting.enable()
 ```
 
-Crashes are captured on the next launch and attached to the session that crashed, so you see the sequence of views, actions, and errors that led up to them. To turn addresses into readable, symbolicated stack traces, upload your app's **dSYM** files for each release build. Automated dSYM upload tooling is still being finalized as of `0.1.0` — until then, keep your dSYMs archived per release; see [Error & Crash Tracking](./error-tracking.md) for the symbolication workflow.
+Crashes are captured on the next launch and attached to the session that crashed, so you see the sequence of views, actions, and errors that led up to them. To turn addresses into readable, symbolicated stack traces, upload your app's **dSYM** files for each release build. Automated dSYM upload tooling is still being finalized — until then, keep your dSYMs archived per release; see [Error & Crash Tracking](./error-tracking.md) for the symbolication workflow.
 
 ## Step 10 — Session Replay (optional)
 
@@ -368,7 +371,7 @@ If nothing appears, set `OpenObserve.verbosityLevel = .debug` and watch the Xcod
 
 ### How do I add the OpenObserve iOS SDK to my project?
 
-Use Swift Package Manager. In Xcode go to File > Add Package Dependencies and enter https://github.com/openobserve/openobserve-sdk-ios.git, then pick the products you need — OpenObserveCore and OpenObserveRUM at minimum, plus OpenObserveCrashReporting and OpenObserveSessionReplay if you want crash reporting and replay. CocoaPods is also supported with one pod per module.
+Use Swift Package Manager. In Xcode go to File > Add Package Dependencies and enter https://github.com/openobserve/openobserve-sdk-ios.git, then pick the products you need — OpenObserveCore and OpenObserveRUM at minimum, plus OpenObserveCrashReporting and OpenObserveSessionReplay if you want crash reporting and replay. CocoaPods is also supported from the git tag, since the 0.2.x pods are not on CocoaPods Trunk.
 
 ### Where do I get the client token and application id?
 
@@ -376,7 +379,7 @@ Both come from **Data → Data sources → Real User Monitoring** in your OpenOb
 
 ### Does the SDK support tvOS, macOS, and watchOS?
 
-Yes. The Swift package targets iOS 12+, tvOS 12+, macOS 12.6+, and watchOS 7+. The RUM API is the same across platforms, though UIKit-based automatic view and action tracking applies to UIKit targets. SwiftUI view and action tracking is available but still experimental as of `0.1.0`.
+Yes. The Swift package targets iOS 12+, tvOS 12+, macOS 12.6+, and watchOS 7+. The RUM API is the same across platforms, though UIKit-based automatic view and action tracking applies to UIKit targets. SwiftUI view and action tracking is available but still experimental.
 
 ### How are screens tracked automatically?
 
@@ -392,4 +395,4 @@ Configure urlSessionTracking on RUM.Configuration with firstPartyHostsTracing se
 
 ### Is the iOS SDK production-ready?
 
-It is in Beta, published as 0.1.0. The API produces the same RUM data model as OpenObserve's other SDKs, but you should pin the exact version, test upgrades, and expect some details — managed-cloud endpoint presets and build-time dSYM upload tooling — to be finalized in a later 0.1.x release.
+It is in Beta, published as 0.2.1. The API produces the same RUM data model as OpenObserve's other SDKs, but you should pin the exact version, test upgrades, and expect some details — managed-cloud endpoint presets and build-time dSYM upload tooling — to be finalized in a later release.

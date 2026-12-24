@@ -19,6 +19,34 @@ image: https://developers.cloudflare.com/cache/changelog/og.png?v=940a05bcf760e7
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cache.xml)
 
+## 2026-12-22
+
+
+**Cache files up to 200 GB with Origin Range Requests on Enterprise plans**
+
+On Enterprise plans, [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests) now let you cache files up to **200 GB** without asking for a limit increase. Other requests keep the **5 GB** default.
+
+Cloudflare checks the size of the entire file, even when a client requests only part of it. If [your origin supports range requests](https://developers.cloudflare.com/cache/reference/range-requests/#test-origin-range-support), Cloudflare can fetch and cache just the ranges it needs, such as when a viewer skips ahead in a 20 GB video. [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/#limits) does not support Origin Range Requests, so Cloudflare still fetches files that are eligible for it in full.
+
+This [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/create-api/) makes files under `/public/videos/` eligible for caching and turns on Origin Range Requests:
+
+```json
+{
+	"expression": "starts_with(http.request.uri.path, \"/public/videos/\")",
+	"action": "set_cache_settings",
+	"action_parameters": {
+		"cache": true,
+		"origin_range_requests": {
+			"mode": "on"
+		}
+	}
+}
+```
+
+In a Worker, you can also set [`cf.originRangeRequests`](https://developers.cloudflare.com/workers/runtime-apis/request/#the-cf-property-requestinitcfproperties) to `"on"` for an eligible `fetch()`. Cloudflare ignores it when you fetch a hostname on another Cloudflare zone.
+
+**A custom limit on your zone overrides both defaults.** To switch to the [default limits](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits), first turn on Origin Range Requests for every file larger than 5 GB that you want to cache. Then ask your account team or [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to remove the custom limit.
+
 ## 2026-12-16
 
 
