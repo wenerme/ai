@@ -55,6 +55,11 @@ specific actions or avoid specific features within each of these areas:
   explicitly set the `store` parameter to `false` in your API requests to opt
   out of the default state retention.
 
+-   **Managed Agents**: Managed Agents do not support zero data retention. The
+    API rejects requests that set `store` to `false`. Default tools and logging
+    also retain data, so avoid Managed Agents for workloads requiring zero data
+    retention.
+
 - **Live API**: This stateful API allows real-time reconnection by storing
   conversation state. To achieve zero data retention, **do not configure
   SessionResumptionConfig**. If a session handle is generated, conversation

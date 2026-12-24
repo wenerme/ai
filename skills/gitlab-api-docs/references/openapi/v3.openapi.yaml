@@ -89262,6 +89262,7 @@ paths:
           - duo_workflow
           - pipeline_execution_policy_schedule
           - dependency_management_security_update
+          - environment_service
           nullable: true
         in: query
         example: push
@@ -90181,6 +90182,7 @@ paths:
           - duo_workflow
           - pipeline_execution_policy_schedule
           - dependency_management_security_update
+          - environment_service
           nullable: true
         in: query
         example: push
@@ -145503,19 +145505,19 @@ components:
           nullable: true
         work_item_type_name:
           type: string
-          enum:
-          - issue
-          - incident
-          - test_case
-          - requirement
-          - task
-          - objective
-          - key_result
-          - epic
-          - ticket
-          description: Name of the work item type (for example, "task", "issue", "epic").
-            At least one of `work_item_type_name`, `work_item_type_id` must be provided.
-          nullable: true
+          description: 'Name of the work item type, such as `Issue`, `Task`, or a
+            custom type name. Custom types are Premium and Ultimate only. If no type
+            has that name, GitLab looks up the base type identifier: `issue`, `incident`,
+            `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`,
+            `requirement`, or `test_case` (the last four are Ultimate only). The identifier
+            works even when the name differs, such as `test_case` for `Test Case`,
+            or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive.
+            Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither
+            lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331)
+            in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id`
+            must be provided.'
+          minLength: 1
+          maxLength: 255
         work_item_type_id:
           type: integer
           description: Numeric ID of the work item type. At least one of `work_item_type_name`,
@@ -145774,19 +145776,19 @@ components:
           nullable: true
         work_item_type_name:
           type: string
-          enum:
-          - issue
-          - incident
-          - test_case
-          - requirement
-          - task
-          - objective
-          - key_result
-          - epic
-          - ticket
-          description: Name of the work item type (for example, "task", "issue", "epic").
-            At least one of `work_item_type_name`, `work_item_type_id` must be provided.
-          nullable: true
+          description: 'Name of the work item type, such as `Issue`, `Task`, or a
+            custom type name. Custom types are Premium and Ultimate only. If no type
+            has that name, GitLab looks up the base type identifier: `issue`, `incident`,
+            `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`,
+            `requirement`, or `test_case` (the last four are Ultimate only). The identifier
+            works even when the name differs, such as `test_case` for `Test Case`,
+            or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive.
+            Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither
+            lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331)
+            in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id`
+            must be provided.'
+          minLength: 1
+          maxLength: 255
         work_item_type_id:
           type: integer
           description: Numeric ID of the work item type. At least one of `work_item_type_name`,
@@ -146045,19 +146047,19 @@ components:
           nullable: true
         work_item_type_name:
           type: string
-          enum:
-          - issue
-          - incident
-          - test_case
-          - requirement
-          - task
-          - objective
-          - key_result
-          - epic
-          - ticket
-          description: Name of the work item type (for example, "task", "issue", "epic").
-            At least one of `work_item_type_name`, `work_item_type_id` must be provided.
-          nullable: true
+          description: 'Name of the work item type, such as `Issue`, `Task`, or a
+            custom type name. Custom types are Premium and Ultimate only. If no type
+            has that name, GitLab looks up the base type identifier: `issue`, `incident`,
+            `task`, `ticket`, `epic` (Premium and Ultimate only), `objective`, `key_result`,
+            `requirement`, or `test_case` (the last four are Ultimate only). The identifier
+            works even when the name differs, such as `test_case` for `Test Case`,
+            or `issue` after `Issue` is renamed to `Story`. Both lookups are case-insensitive.
+            Ignored if `work_item_type_id` is set. Returns `404 Not Found` if neither
+            lookup finds a type. Matching by type name [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646331)
+            in GitLab 19.8. At least one of `work_item_type_name`, `work_item_type_id`
+            must be provided.'
+          minLength: 1
+          maxLength: 255
         work_item_type_id:
           type: integer
           description: Numeric ID of the work item type. At least one of `work_item_type_name`,

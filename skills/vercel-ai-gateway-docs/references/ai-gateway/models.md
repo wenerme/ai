@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 535 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 571 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `amazon/ergo-1.0`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
+> List of all 538 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -16,7 +16,7 @@
 | alibaba/qwen3-coder-next | chat | 256K | $0.50/1M | $1.20/1M | bedrock | tool-use, structured-output, open-weights |
 | alibaba/qwen3-embedding-0.6b | embedding | 32.8K | $0.01/1M | $0.00/1M | deepinfra | open-weights |
 | alibaba/qwen3-embedding-4b | embedding | 32.8K | $0.02/1M | $0.00/1M | deepinfra | open-weights |
-| alibaba/qwen3-embedding-8b | embedding | 41K | $0.01/1M | $0.00/1M | deepinfra, nebius | open-weights |
+| alibaba/qwen3-embedding-8b | embedding | 41K | $0.01/1M | $0.00/1M | deepinfra, nebius, fireworks | open-weights |
 | alibaba/qwen3-next-80b-a3b-instruct | chat | 262.1K | $0.09/1M | $1.10/1M | deepinfra | tool-use, structured-output, open-weights |
 | alibaba/qwen3-vl-235b-a22b-instruct | chat | 262.1K | $0.20/1M | $0.88/1M | deepinfra | tool-use, vision, structured-output, open-weights |
 | alibaba/qwen3-vl-instruct | chat | 262.1K | $0.20/1M | $0.88/1M | deepinfra | implicit-caching, tool-use, vision, open-weights |
@@ -75,9 +75,12 @@
 | anthropic/claude-sonnet-5.5 | chat | 1M | $2.00/1M | $10.00/1M | anthropic, vertexAnthropic, bedrock, claudeaws | explicit-caching, file-input, reasoning, tool-use, vision, structured-output, web-search |
 | anthropic/claude-sonnet-5.6 | chat | 1M | $2.00/1M | $10.00/1M | anthropic, vertexAnthropic, claudeaws, bedrock | explicit-caching, file-input, reasoning, structured-output, tool-use, vision, web-search |
 | assemblyai/stt-3.7 | transcription | 0 | $0.21/hr | — | assemblyai | transcription |
+| assemblyai/stt-3.7-realtime | transcription | 0 | $0.30/hr | — | assemblyai | websockets |
+| assemblyai/stt-3.7-realtime-agent | transcription | 0 | $0.45/hr | — | assemblyai | websockets |
 | assemblyai/tts-1 | speech | 0 | $15.00/1M | $0.00/1M | assemblyai | speech |
 | assemblyai/tts-1.1 | speech | 0 | $15.00/1M | $0.00/1M | assemblyai | speech |
 | assemblyai/universal-2 | transcription | 0 | $0.15/hr | — | assemblyai | transcription |
+| assemblyai/universal-3.6-pro-realtime | transcription | 0 | $0.45/hr | — | assemblyai | websockets |
 | baseten/bison-1 | decision | 131.1K | $0.10/1M | $0.00/1M | baseten | decision, vision, open-weights |
 | baseten/elephant-1 | decision | 16.4K | $0.04/1M | $0.00/1M | baseten | decision, open-weights |
 | baseten/groundhog-1 | decision | 131.1K | $0.04/1M | $0.00/1M | baseten | decision, vision, open-weights |
@@ -163,7 +166,7 @@
 | elevenlabs/music-v2 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | music |
 | elevenlabs/music-v2.5 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | music |
 | elevenlabs/scribe-v2 | transcription | 0 | $0.20/hr | — | elevenlabs | transcription |
-| elevenlabs/scribe-v2-realtime | transcription | 0 | $0.39/hr | — | elevenlabs | websockets |
+| elevenlabs/scribe-v2-realtime | transcription | 0 | $0.22/hr | — | elevenlabs | websockets |
 | elevenlabs/sound-effects-v2 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | sound-effects |
 | elorian/glimpse | chat | 220K | $0.60/1M | $3.00/1M | elorian | implicit-caching, reasoning, video-input, vision |
 | exa/search | tool | 0 | $0.00/1M | $0.00/1M | exa | tool, web-search |
@@ -238,7 +241,7 @@
 | interfaze/interfaze-beta | chat | 1M | $1.50/1M | $3.50/1M | interfaze | file-input, reasoning, tool-use, vision, structured-output |
 | inworld/inworld-stt-1 | transcription | 0 | $0.10/hr | — | inworld | transcription |
 | inworld/inworld-stt-1.5 | transcription | 0 | $0.10/hr | — | inworld | transcription |
-| inworld/inworld-tts-2 | speech | 0 | $25.00/1M | $0.00/1M | inworld | speech |
+| inworld/inworld-tts-2 | speech | 0 | $20.00/1M | $0.00/1M | inworld | speech |
 | inworld/inworld-tts-2-flash | speech | 0 | $15.00/1M | $0.00/1M | inworld | speech |
 | juice/juice-1 | chat | 32K | $4.00/1M | $22.00/1M | juice | reasoning, vision |
 | klingai/kling-4.0 | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, text-to-video, image-to-video, reference-to-video, audio-generation |
@@ -1151,6 +1154,20 @@ AssemblyAI's flagship pre-recorded speech-to-text model. Transcribes audio in 32
 - **Transcription duration cost:** $0.21/hr
 - **Details:** <https://vercel.com/ai-gateway/models/assemblyai/stt-3.7>
 
+### assemblyai/stt-3.7-realtime
+
+AssemblyAI's streaming speech-to-text model for live captions, meeting notetakers, and agent assist. Streams partial and final transcripts over WebSocket with word-level timestamps, and is billed per second of session time.
+
+- **Transcription WebSocket cost:** $0.30/hr
+- **Details:** <https://vercel.com/ai-gateway/models/assemblyai/stt-3.7-realtime>
+
+### assemblyai/stt-3.7-realtime-agent
+
+AssemblyAI's most accurate streaming speech-to-text model for voice agents, with fast turn detection and context carried over from the agent's replies. Streams partial and final transcripts over WebSocket, and is billed per second of session time.
+
+- **Transcription WebSocket cost:** $0.45/hr
+- **Details:** <https://vercel.com/ai-gateway/models/assemblyai/stt-3.7-realtime-agent>
+
 ### assemblyai/tts-1
 
 AssemblyAI's text-to-speech model. Generates speech in English, Spanish, German, Italian, Portuguese, and French from a library of more than 4,000 voices.
@@ -1169,6 +1186,13 @@ AssemblyAI's broad-coverage pre-recorded speech-to-text model for 99 languages, 
 
 - **Transcription duration cost:** $0.15/hr
 - **Details:** <https://vercel.com/ai-gateway/models/assemblyai/universal-2>
+
+### assemblyai/universal-3.6-pro-realtime
+
+AssemblyAI's previous flagship streaming speech-to-text model, with native code-switching across 32 languages. Streams partial and final transcripts over WebSocket, and is billed per second of session time.
+
+- **Transcription WebSocket cost:** $0.45/hr
+- **Details:** <https://vercel.com/ai-gateway/models/assemblyai/universal-3.6-pro-realtime>
 
 ### baseten/bison-1
 
@@ -1819,7 +1843,7 @@ Multilingual speech-to-text with speaker diarization, word-level timestamps, and
 
 Real-time speech-to-text over WebSocket with manual or voice-activity-based commits, optional word timestamps, and language detection. Supports PCM and mu-law audio and is billed per second of streamed audio.
 
-- **Transcription WebSocket cost:** $0.39/hr
+- **Transcription WebSocket cost:** $0.22/hr
 - **Details:** <https://vercel.com/ai-gateway/models/elevenlabs/scribe-v2-realtime>
 
 ### elevenlabs/sound-effects-v2

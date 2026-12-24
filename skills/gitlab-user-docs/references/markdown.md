@@ -959,13 +959,14 @@ In this example:
 - The cell in the second body row spans the first two columns and contains two paragraphs.
 - The last row is a footer.
 
-The [rich text editor](rich_text_editor.md) rewrites grid tables when you save a description
-or comment, even if you didn't change the table:
+When you edit a description or comment in the [rich text editor](rich_text_editor.md),
+grid tables stay grid tables when you save:
 
-- Tables with cells that span rows or columns, or cells with block content, become HTML tables.
-- Other tables become Markdown tables if they have a header row, and HTML tables otherwise.
+- Each column keeps its width, and gets wider if its content no longer fits.
+- If you add or remove a column, each column becomes as wide as its content.
 
-Column widths aren't kept, and the footer row becomes a regular row.
+Some changes can't be expressed in the grid table syntax, like making a cell in the body
+a header cell. If you make one, the rich text editor saves the table as a Markdown or HTML table instead.
 
 ### Task lists in tables
 

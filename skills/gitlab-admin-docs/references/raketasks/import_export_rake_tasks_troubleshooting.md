@@ -74,11 +74,11 @@ are likely hitting the issue with rebalancing of `relative_position` field of th
 
 ```ruby
 # Check the current maximum value of relative_position
-Issue.where(project_id: Project.find(ID).root_namespace.all_projects).maximum(:relative_position)
+WorkItems::Position.where(relative_positioning_namespace_id: Project.find(ID).project_namespace.work_item_positioning_root.id).maximum(:relative_position)
 
 # Run the rebalancing process and check if the maximum value of relative_position has changed
 Issues::RelativePositionRebalancingService.new(Project.find(ID).root_namespace.all_projects).execute
-Issue.where(project_id: Project.find(ID).root_namespace.all_projects).maximum(:relative_position)
+WorkItems::Position.where(relative_positioning_namespace_id: Project.find(ID).project_namespace.work_item_positioning_root.id).maximum(:relative_position)
 ```
 
 Repeat the import attempt and check if the issues are imported successfully.

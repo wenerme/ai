@@ -37,6 +37,25 @@ That email must be an activated email of a Gitea account, which then counts as t
 
 CRLs in the PEM file revoke the certificates they list. Gitea does not fetch CRLs itself.
 
+## Trust models
+
+A repository's trust model decides which verified signatures are trusted.
+Change it in the repository settings, or set the default with `DEFAULT_TRUST_MODEL`.
+
+| Model | Trusted signer |
+| --- | --- |
+| Collaborator | A collaborator, including the owner and members of teams with code access |
+| Committer | The committer |
+| Collaborator+Committer | A collaborator who is also the committer |
+
+Other verified signatures are marked untrusted if the signer is the committer, otherwise unmatched.
+
+With Committer and Collaborator+Committer, Gitea sets itself as the committer of commits it signs.
+
+Collaborator trusts the [instance key](#signing_key) if no user has added it to their account.
+The other models trust it if its signing email belongs to no user, or to a user who added and verified the key.
+Collaborator+Committer also requires that user to be a collaborator.
+
 ## Automatic Signing
 
 Install a server key to sign commits Gitea creates.

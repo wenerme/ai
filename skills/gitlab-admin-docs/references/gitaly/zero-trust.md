@@ -14,7 +14,9 @@ When Gitaly clients connect to a Gitaly:
 
 - Gitaly authenticates callers with a shared token.
 - Gitaly uses TLS to encrypt the connection and let GitLab verify the Gitaly server.
-- Gitaly does not request or verify a client certificate.
+- By default, Gitaly does not request or verify a client certificate.
+  You can configure the Gitaly TLS listener to do so.
+  For more information, see [Gitaly TLS support](tls_support.md).
 
 ```mermaid
 flowchart LR
@@ -51,7 +53,9 @@ With Gitaly TLS support enabled:
 
 - GitLab verifies the Gitaly certificate against its trusted certificate authorities.
 - Gitaly accepts TLS 1.2 or later by default.
-- GitLab does not present a client certificate to Gitaly.
+- By default, GitLab does not present a client certificate to Gitaly.
+  In a self-compiled installation, you can
+  [configure GitLab to present one](tls_support.md#present-a-client-certificate-from-gitlab).
 
 ### Restrict network access to Gitaly
 
@@ -71,6 +75,10 @@ Each of these gaps has a control that covers it.
 - Gitaly accepts any client that holds the token and can reach the listener.
   To authenticate clients by certificate, use a service mesh or another network-layer control
   that enforces mutual TLS.
+  The Gitaly TLS listener can also verify client certificates, but only a self-compiled GitLab
+  presents one, and Workhorse and GitLab Shell do not.
+  For more information, see
+  [Present a client certificate from GitLab](tls_support.md#present-a-client-certificate-from-gitlab).
 - Several components connect to Gitaly on their own: Puma, Sidekiq, Workhorse, GitLab Shell, and
   other Gitaly servers.
   Each of them holds the Gitaly address and token.

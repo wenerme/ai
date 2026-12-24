@@ -110,6 +110,8 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
   - Turns [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests) on or off for a single `fetch()` request. The possible values are `on` and `off`. If both `cf.originRangeRequests` and a Cache Rule set Origin Range Requests, `cf.originRangeRequests` takes precedence for this subrequest. On Enterprise plans, requests that use Origin Range Requests have a default [cacheable size limit](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits) of 200 GB. Cloudflare ignores `originRangeRequests` when you fetch a hostname on another Cloudflare zone.
 - `vary` `RequestInitCfPropertiesVary` optional
   - Controls how Cloudflare caches origin responses with a `Vary` header for a single `fetch()` request. If both `cf.vary` and [Cache Rules Vary](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#vary) apply, `cf.vary` takes precedence for this subrequest.
+- `grpcWeb` `string` optional
+  - Controls whether Cloudflare converts an outbound gRPC-Web request to native gRPC. Refer to [The `cf.grpcWeb` property](#the-cfgrpcweb-property).
 - `image` Object | null optional
   - Enables [Image Resizing](https://developers.cloudflare.com/images/optimization/transformations/url/) for this request. The possible values are described in [Transform images via Workers](https://developers.cloudflare.com/images/optimization/transformations/transform-via-workers/) documentation.
 - `polish` `string` optional
@@ -120,6 +122,23 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
   - Whether [ScrapeShield ↗︎](https://blog.cloudflare.com/introducing-scrapeshield-discover-defend-dete/) should be enabled for this request, if otherwise configured for this zone. Defaults to `true`.
 - `webp` `boolean` optional
   - Enables or disables [WebP ↗︎](https://blog.cloudflare.com/a-very-webp-new-year-from-cloudflare/) image format in [Polish](https://developers.cloudflare.com/images/polish/).
+
+#### The `cf.grpcWeb` property
+
+Use `cf.grpcWeb` to control whether Cloudflare converts an outbound gRPC-Web request to native gRPC:
+
+| Value | Behavior |
+| --- | --- |
+| `"passthrough"` | Send the request as gRPC-Web, unless the Worker is handling an incoming native gRPC request. |
+| `"convert"` | Convert the gRPC-Web request to native gRPC over HTTP/2 and convert the response back to gRPC-Web for the Worker. |
+
+For a Worker handling an ordinary HTTP request, the default is `"passthrough"`. The [`auto_grpc_convert` compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#convert-outbound-grpc-web-requests-to-grpc) changes the default to `"convert"`. An explicit `cf.grpcWeb` value takes precedence over the flag.
+
+Note
+
+When a Worker handles an incoming native gRPC request, Cloudflare automatically converts its outgoing gRPC-Web subrequests to native gRPC, even if you set `cf.grpcWeb` to `"passthrough"`. This does not affect subrequests with other content types, such as `application/json`.
+
+This option does not encode JSON or Protocol Buffers messages. Use a gRPC-Web client to construct the request, as shown in [Call a gRPC service](https://developers.cloudflare.com/workers/runtime-apis/grpc/#call-a-grpc-service).
 
 #### The `cf.vary` property
 
@@ -544,5 +563,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/request/#page","headline":"Request","description":"Interface that represents an HTTP request.","url":"https://developers.cloudflare.com/workers/runtime-apis/request/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/request/og.png?v=d9715d666d09fc6d","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/runtime-apis/request/#page","headline":"Request","description":"Interface that represents an HTTP request.","url":"https://developers.cloudflare.com/workers/runtime-apis/request/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/runtime-apis/request/og.png?v=d9715d666d09fc6d","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

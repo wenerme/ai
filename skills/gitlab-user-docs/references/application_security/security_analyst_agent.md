@@ -6,6 +6,7 @@
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/epics/19659) in GitLab 18.6.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/585273) in GitLab 18.8.
 - Checking scan coverage and applying security configuration profiles [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278139) in GitLab 19.7.
+- Checking whether existing findings combine into a larger attack [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/285874) in GitLab 19.8.
 
 The Security Analyst Agent is a specialized AI assistant that helps with vulnerability management
 and security analysis workflows in GitLab. It combines security expertise with deep knowledge of GitLab
@@ -16,6 +17,7 @@ Use the Security Analyst Agent when you need assistance with:
 
 - Vulnerability triage: Analyze and prioritize security findings across different scan types.
 - Risk assessment: Evaluate the severity, exploitability, and business impact of vulnerabilities.
+- Vulnerability chaining: Check whether existing findings combine into a larger attack.
 - False positive identification: Distinguish genuine threats from benign findings.
 - Compliance management: Understand regulatory requirements and remediation timelines.
 - Security reporting: Generate summaries of security posture and remediation progress.

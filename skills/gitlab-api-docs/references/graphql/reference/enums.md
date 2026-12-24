@@ -1894,6 +1894,7 @@ Values for sorting CI/CD job analytics.
 | `CONTAINER_REGISTRY_PUSH` | A job initiated by container registry push. |
 | `DEPENDENCY_MANAGEMENT_SECURITY_UPDATE` | A job initiated by dependency management security update. |
 | `DUO_WORKFLOW` | A job initiated by duo workflow. |
+| `ENVIRONMENT_SERVICE` | A job initiated by environment service. |
 | `EXTERNAL` | A job initiated by external. |
 | `EXTERNAL_PULL_REQUEST_EVENT` | A job initiated by external pull request event. |
 | `MERGE_REQUEST_EVENT` | A job initiated by merge request event. |
@@ -1990,6 +1991,7 @@ Ci Pipeline sources enum.
 | `CONTAINER_REGISTRY_PUSH` | Pipeline created by a container registry push event. |
 | `DEPENDENCY_MANAGEMENT_SECURITY_UPDATE` | Pipeline created by a dependency management security update event. |
 | `DUO_WORKFLOW` | Pipeline created by a duo workflow event. |
+| `ENVIRONMENT_SERVICE` | Pipeline created by an environment service event. |
 | `EXTERNAL` | Pipeline created by an external event. |
 | `EXTERNAL_PULL_REQUEST_EVENT` | Pipeline created by an external pull request event. |
 | `MERGE_REQUEST_EVENT` | Pipeline created by a merge request event. |
@@ -6508,7 +6510,6 @@ Name of the feature that the callout is for.
 | ----- | ----------- |
 | `ACTIVE_USER_COUNT_THRESHOLD` | Callout feature name for active_user_count_threshold. |
 | `ANALYTICS_DASHBOARDS_EXPLORE_INTRO_BANNER` | Callout feature name for analytics_dashboards_explore_intro_banner. |
-| `BRANCH_RULES_TIP_CALLOUT` | Callout feature name for branch_rules_tip_callout. |
 | `BUY_PIPELINE_MINUTES_NOTIFICATION_DOT` | Callout feature name for buy_pipeline_minutes_notification_dot. |
 | `CANARY_DEPLOYMENT` | Callout feature name for canary_deployment. |
 | `CI_CATALOG_RELEASE_ALERT` | Callout feature name for ci_catalog_release_alert. |

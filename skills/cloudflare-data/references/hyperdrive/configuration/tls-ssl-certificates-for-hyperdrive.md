@@ -92,7 +92,7 @@ The response includes a `binding_status` of `pending_deployment` while the certi
 
 If you authenticate with an API token, the token requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. To call the API directly, refer to [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
 
-To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first.
+To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first. You must disable a certificate before you can delete it, even after you delete the Hyperdrive configurations that used it. Refer to [Delete a certificate](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#delete-a-certificate).
 
 ### Step 3: Create your Hyperdrive configuration using the CA certificate and the SSL mode
 
@@ -211,7 +211,7 @@ The response includes a `binding_status` of `pending_deployment` while the certi
 
 If you authenticate with an API token, the token requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. To call the API directly, refer to [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
 
-To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first.
+To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first. You must disable a certificate before you can delete it, even after you delete the Hyperdrive configurations that used it. Refer to [Delete a certificate](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#delete-a-certificate).
 
 ### Step 3: Create a Hyperdrive configuration
 
@@ -272,6 +272,31 @@ Note
 
 Hyperdrive will attempt to connect to your database with the provided credentials to verify they are correct before creating a configuration. If you encounter an error when attempting to connect, refer to Hyperdrive's [troubleshooting documentation](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/) to debug possible causes.
 
+## Delete a certificate
+
+To delete a CA certificate or client certificate, first disable it for Hyperdrive. If you try to delete a certificate that is still enabled for Hyperdrive, the request fails with error `1476` (`Certificate cannot be deleted while in use`). Deleting the Hyperdrive configuration that used the certificate does not disable it.
+
+1. Remove the certificate from every Hyperdrive configuration that references it, or delete those configurations.
+2. Disable the certificate for Hyperdrive. Use `cf`:
+
+   ```sh
+   cf hyperdrive mtls bind \
+     --mtls-certificate-id <CERTIFICATE_ID> \
+     --enabled=false
+   ```
+
+   Or call the [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/) API endpoint with `enabled` set to `false`:
+
+   ```sh
+   curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/hyperdrive/mtls/bind" \
+     --request POST \
+     --header "Authorization: Bearer <API_TOKEN>" \
+     --header "Content-Type: application/json" \
+     --data '{"mtls_certificate_id": "<CERTIFICATE_ID>", "enabled": false}'
+   ```
+
+3. Delete the certificate with `cf ssl mtls-certificates delete <CERTIFICATE_ID>`, `npx wrangler cert delete --id <CERTIFICATE_ID>`, or the [Delete mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/delete/).
+
 Was this helpful?
 
 YesNo
@@ -281,5 +306,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#page","headline":"SSL/TLS certificates","description":"Configure SSL/TLS server and client certificates for secure Hyperdrive database connections.","url":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/og.png?v=2dd59bd7c8ee13a1","dateModified":"2026-12-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#page","headline":"SSL/TLS certificates","description":"Configure SSL/TLS server and client certificates for secure Hyperdrive database connections.","url":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/og.png?v=2dd59bd7c8ee13a1","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

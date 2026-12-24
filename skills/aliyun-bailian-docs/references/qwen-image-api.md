@@ -10,7 +10,7 @@
 
 <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "50%" }} /><col style={{ width: "50%" }} /></colgroup><thead><tr><th><p><strong>输入提示词</strong></p></th><th><p><strong>输出图像</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>冬日北京的都市街景，青灰瓦顶、朱红色外墙的两间相邻中式商铺比肩而立，檐下悬挂印有剪纸马的暖光灯笼，在阴天漫射光中投下柔和光晕，映照湿润鹅卵石路面泛起细腻反光。左侧为书法店：靛蓝色老旧的牌匾上以遒劲行书刻着“文字渲染”。店门口的玻璃上挂着一幅字，自上而下，用田英章硬笔写着“专业幻灯片 中英文海报 高级信息图”，落款印章为“1k token”朱砂印。店内的墙上，可以模糊的辨认有三幅竖排的书法作品，第一幅写着“阿里巴巴”，第二幅写着“通义千问”，第三幅写着“图像生成”。一位白发苍苍的老人背对着镜头观赏。右侧为花店，牌匾上以鲜花做成文字“真实质感”；店内多层花架陈列红玫瑰、粉洋牡丹和绿植，门上贴了一个圆形花边标识，标识上写着“2k resolution”，门口摆放了一个彩色霓虹灯，上面写着“细腻刻画 人物 自然 建筑”。两家店中间堆放了一个雪人，举了一老式小黑板，上面用粉笔字写着“Qwen-Image-2.0 正式发布”。街道左侧，年轻情侣依偎在一起，女孩是瘦脸，身穿米白色羊绒大衣，肉色光腿神器。女孩举着心形透明气球，气球印有白色的字：“生图编辑二合一”。里面有一个毛茸茸的卡皮巴拉玩偶。男孩身着剪裁合体的深灰色呢子外套，内搭浅色高领毛衣。街道右侧，一个后背上写着“更小模型，更快速度”的骑手疾驰而过。整条街光影交织、动静相宜。</p></td><td style={{ verticalAlign: "top" }}><p><Image src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9373463771/p1058343.png" alt="image (10)" width={524.995} height={300} /></p></td></tr></tbody></table>
 
-## 模型概览 <span id="4a3e46b825d2k" />
+## 模型概览 <span id="4a3e46b825d2k" /> <span id="8c22963d65qr5" />
 
 <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
@@ -119,11 +119,11 @@
   其中 `{WorkspaceId}` 为您的业务空间 ID，可在阿里云百炼控制台的<strong>业务空间详情</strong>页面查看。现有域名仍可正常使用。
 </Tip>
 
-## 同步接口 <span id="39337f0fd0wzt" />
+## 同步接口 <span id="39337f0fd0wzt" /> <span id="2000000003510" />
 
 ### HTTP调用 <span id="90575c8228nmq" />
 
-千问图像模型支持同步接口，一次请求即可获得结果，调用流程简单，推荐用于多数场景。
+qwen-image-2.0、qwen-image-2.0-2026-03-03、qwen-image-2.0-pro 和 qwen-image-2.0-pro-2026-04-22 仅支持同步调用，一次请求即可获得结果。
 
 <strong>北京地域</strong>：`POST https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation`
 
@@ -220,12 +220,12 @@
 
           对于qwen-image-2.0系列模型，可选择输出1-6张图片。
 
-          <strong>prompt\_extend</strong> `bool` （可选）
+          <span id="2000000000135" /> <strong>prompt\_extend</strong> `bool` （可选）
 
           是否开启 Prompt（提示词）智能改写功能。开启后模型将对正向提示词进行优化与润色。此功能不会修改反向提示词。
 
           - `true`：<strong>默认值</strong>，开启智能改写。如果希望图像内容更多样化，由模型补充细节，建议开启此选项。
-          - `false`：关闭智能改写。如果图像细节更可控，建议关闭此选项，并参考[文生图Prompt指南](/zh/model-studio/text-to-image-prompt)进行优化，
+          - `false`：关闭智能改写。需要精确控制图像细节时，建议关闭此选项，并参考[文生图 Prompt 指南](/zh/model-studio/text-to-image-prompt)优化提示词。
 
           <Accordion title="点击查看改写示例">
             <strong>原始提示词（orig\_prompt）</strong>：一只坐着的橘黄色的猫，表情愉悦，活泼可爱，逼真准确。
@@ -324,6 +324,8 @@
                 <strong>image</strong> `string`
 
                 生成图像的 URL，图像格式为PNG。<strong>链接有效期为24小时</strong>，请及时下载并保存图像。
+
+                <span id="5fb153423ct8z" /> 此接口仅返回图像 URL，不支持 Base64 输出。[配置图像下载域名白名单](/zh/model-studio/text-to-image#image-download-domains)
               </Accordion>
             </Accordion>
           </Accordion>
@@ -694,22 +696,3 @@ if __name__ == "__main__":
 ## 错误码 <span id="OajFO" />
 
 如果模型调用失败并返回报错信息，请参见[错误码](error-code.md)进行解决。
-
-## 常见问题 <span id="2000000003510" />
-
-#### Q：prompt\_extend参数应该开启还是关闭？ <span id="2000000000135" />
-
-A：如果希望图像内容更多样化，由模型补充细节，建议开启此选项（默认）。如果图像细节更可控，建议关闭此选项，并参考[文生图Prompt指南](https://help.aliyun.com/zh/model-studio/text-to-image-prompt)进行优化，
-
-#### Q：qwen-image-2.0系列模型有什么区别？ <span id="8c22963d65qr5" />
-
-A：
-
-- <strong>图像生成与编辑融合模型：</strong>同时支持文生图和图像编辑。
-
-  - `qwen-image-2.0-pro`、`qwen-image-2.0-pro-2026-04-22`：当前两者能力相同，Pro系列具备更专业的文字渲染能力、更细腻的真实质感，细腻刻画写实场景，以及更强的语义遵循能力。仅支持同步接口。
-  - `qwen-image-2.0`、`qwen-image-2.0-2026-03-03`：当前两者能力相同，加速版有效实现了模型效果和性能的最佳平衡。仅支持同步接口。
-
-### Q：如何获取图像存储的访问域名白名单？ <span id="5fb153423ct8z" />
-
-A： 模型生成的图像存储于阿里云OSS，API将返回一个临时的公网URL（链接有效期为 24 小时，请及时下载保存）。图片URL的域名格式为`dashscope-{标识}.oss-accelerate.aliyuncs.com`或`dashscope-{标识}.oss-cn-{地域}.aliyuncs.com`。<strong>若需要对该下载地址进行防火墙白名单配置</strong>，请注意：由于底层存储会动态变更，以下bucket名称仅供参考，可能随时更新：dashscope-a717、dashscope-66f3、dashscope-7c2c、dashscope-2522、dashscope-c72b、dashscope-0484、dashscope-7e0f、dashscope-5859、dashscope-5496、dashscope-35f9、dashscope-31d9、dashscope-7f1f、dashscope-cc75、dashscope-64e9。为避免过期信息影响访问，文档不提供固定的OSS域名白名单。如有安全管控需求，请联系客户经理获取最新OSS域名列表。API当前仅支持返回URL格式，不支持base64格式输出。

@@ -37,6 +37,10 @@ To use exact code search:
 
 You can also use exact code search in a project or group.
 
+If a banner says exact code search is not available right now, the group or project is not ready
+for exact code search. Search results come from a different search type until exact code search is ready.
+To hide the banner, select **Dismiss**. The banner appears again on your next code search.
+
 ## Available scopes
 
 Scopes describe the type of data you're searching.

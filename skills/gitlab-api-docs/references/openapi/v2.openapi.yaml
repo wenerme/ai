@@ -12621,6 +12621,7 @@ paths:
         - duo_workflow
         - pipeline_execution_policy_schedule
         - dependency_management_security_update
+        - environment_service
         required: false
         example: push
       - in: query
