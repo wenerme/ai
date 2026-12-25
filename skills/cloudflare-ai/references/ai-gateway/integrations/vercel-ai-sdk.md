@@ -71,7 +71,7 @@ export default {
 		const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 		const result = streamText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			messages: [{ role: "user", content: "Write a short story" }],
 		});
 
@@ -89,7 +89,7 @@ export default {
 		const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 		const result = streamText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			messages: [{ role: "user", content: "Write a short story" }],
 		});
 
@@ -98,7 +98,7 @@ export default {
 };
 ```
 
-Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.5` or `openai/gpt-5.5`. `id` sets the gateway and defaults to `default`. A [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
+Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.6` or `openai/gpt-6.3-astra`. `id` sets the gateway and defaults to `default`. A [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
 
 ## Call a vendor's model object
 
@@ -111,18 +111,18 @@ import { createAI } from "agents/models/ai-sdk";
 const ai = createAI({ binding: env.AI, id: "my-gateway" });
 const anthropic = createAnthropic({ apiKey: "cloudflare" });
 
-const model = ai(anthropic("claude-opus-5-5"));
+const model = ai(anthropic("claude-opus-5-6"));
 ```
 
-Use the vendor's own model id here, such as `claude-opus-5-5`. To send a key you hold instead, refer to [Unified billing and BYOK](https://developers.cloudflare.com/agents/models/ai-sdk/#unified-billing-and-byok).
+Use the vendor's own model id here, such as `claude-opus-5-6`. To send a key you hold instead, refer to [Unified billing and BYOK](https://developers.cloudflare.com/agents/models/ai-sdk/#unified-billing-and-byok).
 
 ## Fall back to another model
 
 `fallback` lists models to try in order if the primary model fails before it produces any output. Mix catalog ids, dynamic routes, Workers AI ids, and model objects:
 
 ```ts
-const model = ai(anthropic("claude-opus-5-5"), {
-	fallback: ["openai/gpt-5.5", "@cf/zai-org/glm-4.7-flash"],
+const model = ai(anthropic("claude-opus-5-6"), {
+	fallback: ["openai/gpt-6.3-astra", "@cf/zai-org/glm-4.7-flash"],
 });
 ```
 
@@ -139,7 +139,7 @@ const ai = createAI({
 });
 
 await generateText({
-	model: ai("openai/gpt-5.5"),
+	model: ai("openai/gpt-6.3-astra"),
 	prompt: "Summarize this ticket",
 	providerOptions: {
 		cloudflare: { skipCache: true, metadata: { userId: "u_123" } },
@@ -179,5 +179,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/#page","headline":"Vercel AI SDK","description":"Call AI Gateway from the AI SDK with createAI from agents/models/ai-sdk.","url":"https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/og.png?v=e856be29d04805cb","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/#page","headline":"Vercel AI SDK","description":"Call AI Gateway from the AI SDK with createAI from agents/models/ai-sdk.","url":"https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/og.png?v=e856be29d04805cb","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

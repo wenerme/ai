@@ -50,6 +50,7 @@ agent:
 | - | - | - |
 | `permission_denied_error` | The API you are accessing is not open | 该 API 暂未对当前账号开放。 |
 | `permission_denied_error` | You are not allowed to get other user info | 不允许访问其他用户信息。请检查接口权限范围。 |
+| `permission_denied_error` | model "xxx" is not allowed by the model access policy bound to this API key | 请求的模型不在当前 API Key 绑定的[模型访问策略](../guide/org-best-practice.md#%E9%85%8D%E7%BD%AE%E6%A8%A1%E5%9E%8B%E8%AE%BF%E9%97%AE%E7%AD%96%E7%95%A5)中。核对请求中的模型 ID，或联系组织管理员将该模型加入策略。 |
 | `permission_denied_error` | Your IP is not allowed to access this organization | 调用 IP 不在组织白名单内（国际站常见）。联系管理员添加 IP。 |
 
 ## 404 — 资源不存在

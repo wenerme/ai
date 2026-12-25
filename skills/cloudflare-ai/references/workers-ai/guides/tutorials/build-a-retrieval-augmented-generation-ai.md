@@ -177,7 +177,7 @@ If you have not used Wrangler before, it will try to open your web browser to lo
 
 If you have issues with this step or you do not have access to a browser interface, refer to the [`wrangler login`](https://developers.cloudflare.com/workers/wrangler/commands/general/#login) documentation for more information.
 
-This example features the [`@cf/meta/llama-3-8b-instruct` model](https://developers.cloudflare.com/workers-ai/models/llama-3-8b-instruct/), which generates text.
+This example features the [`@cf/google/gemma-4-26b-a4b-it` model](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), which generates text.
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -194,7 +194,7 @@ export default defineConfig({
   	name: "rag-ai-tutorial",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-24",
   	env: {
   		AI: bindings.ai({ dev: { remote: true } }),
   	},
@@ -224,7 +224,7 @@ Now, find the `src/index.js` file. Inside the `fetch` handler, you can query the
 ```js
 export default {
 	async fetch(request, env, ctx) {
-		const answer = await env.AI.run("@cf/meta/llama-3-8b-instruct", {
+		const answer = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
 			messages: [{ role: "user", content: `What is the square root of 9?` }],
 		});
 
@@ -233,7 +233,7 @@ export default {
 };
 ```
 
-By querying the LLM through the `AI` binding, we can interact directly with Cloudflare AI's large language models directly in our code. In this example, we are using the [`@cf/meta/llama-3-8b-instruct` model](https://developers.cloudflare.com/workers-ai/models/llama-3-8b-instruct/), which generates text.
+By querying the LLM through the `AI` binding, we can interact directly with Cloudflare AI's large language models directly in our code. In this example, we are using the [`@cf/google/gemma-4-26b-a4b-it` model](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), which generates text.
 
 Deploy your Worker:
 
@@ -267,8 +267,25 @@ Making a request to your Worker will now generate a text response from the LLM, 
 curl https://example.username.workers.dev
 ```
 
-```sh
-{"response":"Answer: The square root of 9 is 3."}
+```json
+{
+	"id": "<generated id>",
+	"object": "chat.completion",
+	"created": 0,
+	"model": "@cf/google/gemma-4-26b-a4b-it",
+	"choices": [
+		{
+			"index": 0,
+			"message": {
+				"role": "assistant",
+				"content": "The square root of 9 is 3.",
+				"refusal": null
+			},
+			"finish_reason": "stop",
+			"logprobs": null
+		}
+	]
+}
 ```
 
 ## 4. Adding embeddings using Cloudflare D1 and Vectorize
@@ -318,7 +335,7 @@ export default defineConfig({
   	name: "rag-ai-tutorial",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-24",
   	env: {
   		AI: bindings.ai({ dev: { remote: true } }),
   		VECTOR_INDEX: bindings.vectorize({ name: "vector-index" }),
@@ -394,7 +411,7 @@ export default defineConfig({
   	name: "rag-ai-tutorial",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-24",
   	env: {
   		AI: bindings.ai({ dev: { remote: true } }),
   		VECTOR_INDEX: bindings.vectorize({ name: "vector-index" }),
@@ -477,7 +494,7 @@ export default defineConfig({
   	name: "rag-ai-tutorial",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-24",
   	exports: {
   		RAGWorkflow: exports.workflow({ name: "rag" }),
   	},
@@ -568,7 +585,7 @@ import { Hono } from "hono";
 const app = new Hono();
 
 app.get("/", async (c) => {
-	const answer = await c.env.AI.run("@cf/meta/llama-3-8b-instruct", {
+	const answer = await c.env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
 		messages: [{ role: "user", content: `What is the square root of 9?` }],
 	});
 
@@ -695,8 +712,8 @@ app.get("/", async (c) => {
 
 	const systemPrompt = `When answering the question or responding, use the context provided, if it is provided and relevant.`;
 
-	const { response: answer } = await c.env.AI.run(
-		"@cf/meta/llama-3-8b-instruct",
+	const result = await c.env.AI.run(
+		"@cf/google/gemma-4-26b-a4b-it",
 		{
 			messages: [
 				...(notes.length ? [{ role: "system", content: contextMessage }] : []),
@@ -706,7 +723,7 @@ app.get("/", async (c) => {
 		},
 	);
 
-	return c.text(answer);
+	return c.text(result.choices[0].message.content ?? "");
 });
 
 app.onError((err, c) => {
@@ -757,7 +774,7 @@ app.get('/', async (c) => {
 			apiKey: c.env.ANTHROPIC_API_KEY
 		})
 
-		const model = "claude-3-5-sonnet-latest"
+		const model = "claude-sonnet-5-6"
 		modelUsed = model
 
 		const message = await anthropic.messages.create({
@@ -770,13 +787,16 @@ app.get('/', async (c) => {
 		})
 
 		response = {
-			response: message.content.map(content => content.text).join("\n")
+			response: message.content
+				.filter(content => content.type === "text")
+				.map(content => content.text)
+				.join("\n")
 		}
 	} else {
-		const model = "@cf/meta/llama-3.1-8b-instruct"
+		const model = "@cf/google/gemma-4-26b-a4b-it"
 		modelUsed = model
 
-		response = await c.env.AI.run(
+		const result = await c.env.AI.run(
 			model,
 			{
 				messages: [
@@ -786,6 +806,10 @@ app.get('/', async (c) => {
 				]
 			}
 		)
+
+		response = {
+			response: result.choices[0].message.content ?? ""
+		}
 	}
 
 	if (response) {
@@ -994,5 +1018,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/#page","headline":"Build a Retrieval Augmented Generation (RAG) AI","description":"Build your first AI app with Cloudflare AI. This guide uses Workers AI, Vectorize, D1, and Cloudflare Workers.","url":"https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/og.png?v=d22edb3120c35b56","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","Hono","JavaScript"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/#page","headline":"Build a Retrieval Augmented Generation (RAG) AI","description":"Build your first AI app with Cloudflare AI. This guide uses Workers AI, Vectorize, D1, and Cloudflare Workers.","url":"https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/og.png?v=d22edb3120c35b56","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","Hono","JavaScript"]}
 ```

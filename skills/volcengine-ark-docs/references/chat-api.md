@@ -205,19 +205,7 @@
 
 `messages.content.input_audio.format`
 
-音频格式。当使用 **data** 时，该参数必填。支持的音频格式 `MIME` 类型如下： 纯音频格式：
-* mp3：`audio/mpeg`
-* wav：`audio/wav`
-* aac：`audio/aac`
-* m4a：`audio/mp4`
-视频内嵌音频格式：
-* mp3：`audio/mpeg`
-* wav：`audio/wav`
-* aac：`audio/aac`
-* m4a：`audio/mp4`
-* pcm：`audio/L16`
-* ac3：`audio/ac3`
-* alac：`audio/mp4`
+音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#f1499f0b)。
 
 **url** `string` | 资源 URL
 
@@ -481,19 +469,7 @@
 
 `messages.content.input_audio.format`
 
-音频格式。当使用 **data** 时，该参数必填。支持的音频格式 `MIME` 类型如下： 纯音频格式：
-* mp3：`audio/mpeg`
-* wav：`audio/wav`
-* aac：`audio/aac`
-* m4a：`audio/mp4`
-视频内嵌音频格式：
-* mp3：`audio/mpeg`
-* wav：`audio/wav`
-* aac：`audio/aac`
-* m4a：`audio/mp4`
-* pcm：`audio/L16`
-* ac3：`audio/ac3`
-* alac：`audio/mp4`
+音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#f1499f0b)。
 
 **url** `string` | 资源 URL
 
@@ -850,19 +826,7 @@
 
 `messages.content.input_audio.format`
 
-音频格式。当使用 **data** 时，该参数必填。支持的音频格式 `MIME` 类型如下： 纯音频格式：
-* mp3：`audio/mpeg`
-* wav：`audio/wav`
-* aac：`audio/aac`
-* m4a：`audio/mp4`
-视频内嵌音频格式：
-* mp3：`audio/mpeg`
-* wav：`audio/wav`
-* aac：`audio/aac`
-* m4a：`audio/mp4`
-* pcm：`audio/L16`
-* ac3：`audio/ac3`
-* alac：`audio/mp4`
+音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#f1499f0b)。
 
 **url** `string` | 资源 URL
 

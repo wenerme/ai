@@ -91,7 +91,7 @@ export default defineConfig({
   	name: "openai-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-16",
+  	compatibilityDate: "2026-12-24",
   	env: {
   		OPENAI: bindings.federatedCredential({
   			provider: "openai",
@@ -111,7 +111,7 @@ Wrangler
   "name": "openai-worker",
   "main": "src/index.ts",
   // Set this to today's date
-  "compatibility_date": "2026-12-16",
+  "compatibility_date": "2026-12-24",
   "federated_credentials": [
     {
       "binding": "OPENAI",
@@ -127,7 +127,7 @@ Wrangler
 name = "openai-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-24"
 
 [[federated_credentials]]
 binding = "OPENAI"
@@ -236,7 +236,7 @@ export default {
 		});
 
 		const response = await client.responses.create({
-			model: "gpt-4.1-mini",
+			model: "gpt-6-luna",
 			input: "Summarize Cloudflare Workers in one sentence.",
 		});
 
@@ -259,7 +259,7 @@ export default {
 		});
 
 		const response = await client.responses.create({
-			model: "gpt-4.1-mini",
+			model: "gpt-6-luna",
 			input: "Summarize Cloudflare Workers in one sentence.",
 		});
 
@@ -287,7 +287,7 @@ export default {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
-				model: "gpt-4.1-mini",
+				model: "gpt-6-luna",
 				input: "Summarize Cloudflare Workers in one sentence.",
 			}),
 		});
@@ -304,7 +304,7 @@ export default {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
-				model: "gpt-4.1-mini",
+				model: "gpt-6-luna",
 				input: "Summarize Cloudflare Workers in one sentence.",
 			}),
 		});
@@ -347,5 +347,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/#page","headline":"OpenAI","description":"Call the OpenAI API from Workers using a federated credential binding and the official SDK without storing long-lived API keys.","url":"https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/og.png?v=a2214bdc3aeb8805","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/#page","headline":"OpenAI","description":"Call the OpenAI API from Workers using a federated credential binding and the official SDK without storing long-lived API keys.","url":"https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/og.png?v=a2214bdc3aeb8805","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

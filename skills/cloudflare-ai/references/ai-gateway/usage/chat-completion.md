@@ -41,9 +41,9 @@ Switch providers by changing the `model` and `apiKey` parameters.
 
 Specify the model using `{provider}/{model}` format. For example:
 
-- `openai/gpt-5-mini`
+- `openai/gpt-6-luna`
 - `google-ai-studio/gemini-2.5-flash`
-- `anthropic/claude-sonnet-4-5`
+- `anthropic/claude-sonnet-5-6`
 
 ## Examples
 
@@ -84,7 +84,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-	model: "anthropic/claude-opus-5-5",
+	model: "anthropic/claude-opus-5-6",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -144,7 +144,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-	model: "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	model: "workers-ai/@cf/google/gemma-4-26b-a4b-it",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -182,7 +182,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-	model: "anthropic/claude-opus-5-5",
+	model: "anthropic/claude-opus-5-6",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -258,7 +258,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-	model: "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	model: "workers-ai/@cf/google/gemma-4-26b-a4b-it",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -290,7 +290,7 @@ const ai = createAI({
 });
 
 const { text } = await generateText({
-  model: ai("anthropic/claude-opus-5.5"),
+  model: ai("anthropic/claude-opus-5.6"),
   prompt: "What is Cloudflare?",
 });
 ```
@@ -354,7 +354,7 @@ const ai = createAI({
 });
 
 const { text } = await generateText({
-  model: ai("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+  model: ai("@cf/google/gemma-4-26b-a4b-it"),
   prompt: "What is Cloudflare?",
 });
 ```
@@ -411,7 +411,7 @@ const ai = createAI({
 const anthropic = createAnthropic({ apiKey: "{API_KEY}" });
 
 const { text } = await generateText({
-  model: ai(anthropic("claude-opus-5-5"), { vendorKey: "request" }),
+  model: ai(anthropic("claude-opus-5-6"), { vendorKey: "request" }),
   prompt: "What is Cloudflare?",
 });
 ```
@@ -430,7 +430,7 @@ const ai = createAI({
 const anthropic = createAnthropic({ apiKey: "{API_KEY}" });
 
 const { text } = await generateText({
-  model: ai(anthropic("claude-opus-5-5"), { vendorKey: "request" }),
+  model: ai(anthropic("claude-opus-5-6"), { vendorKey: "request" }),
   prompt: "What is Cloudflare?",
 });
 ```
@@ -544,7 +544,7 @@ const ai = createAI({
 const anthropic = createAnthropic({ apiKey: "cloudflare" });
 
 const { text } = await generateText({
-  model: ai(anthropic("claude-opus-5-5")),
+  model: ai(anthropic("claude-opus-5-6")),
   prompt: "What is Cloudflare?",
 });
 ```
@@ -607,7 +607,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/comp
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "anthropic/claude-opus-5-5",
+    "model": "anthropic/claude-opus-5-6",
     "messages": [
       {
         "role": "user",
@@ -667,7 +667,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/comp
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
     "messages": [
       {
         "role": "user",
@@ -699,7 +699,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/comp
   --header 'Authorization: Bearer {anthropic_api_token}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "anthropic/claude-opus-5-5",
+    "model": "anthropic/claude-opus-5-6",
     "messages": [
       {
         "role": "user",
@@ -763,7 +763,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/comp
   --header 'Authorization: Bearer {workers-ai_api_token}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
     "messages": [
       {
         "role": "user",
@@ -801,5 +801,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/chat-completion/#page","headline":"Unified API (OpenAI compat)","description":"Send requests to multiple AI providers through a single OpenAI-compatible endpoint on AI Gateway.","url":"https://developers.cloudflare.com/ai-gateway/usage/chat-completion/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/chat-completion/og.png?v=2235868629d7554b","dateModified":"2026-11-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/chat-completion/#page","headline":"Unified API (OpenAI compat)","description":"Send requests to multiple AI providers through a single OpenAI-compatible endpoint on AI Gateway.","url":"https://developers.cloudflare.com/ai-gateway/usage/chat-completion/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/chat-completion/og.png?v=2235868629d7554b","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

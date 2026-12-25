@@ -174,15 +174,19 @@ To view your balance:
 1. Go to the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) section in your Vercel dashboard sidebar.
 2. Check your AI Gateway Credits balance in the upper right corner.
 
+You can also view your balance under **AI Gateway Credit** in [**Team Settings → Billing**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fbilling%23ai-credits\&title=Go+to+Billing), including before your team makes its first AI Gateway request.
+
 ## Top up your AI Gateway Credits
 
 To add AI Gateway Credits:
 
 1. Go to the [**AI Gateway**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway\&title=Go+to+AI+Gateway) section in your Vercel dashboard sidebar.
-2. Select the button that shows your AI Gateway Credits balance in the upper right corner.
+2. Select the button that shows your AI Gateway Credits balance in the upper right corner, or select **Buy Credit** in the setup checklist before your team's first request.
 3. Select the amount of AI Gateway Credits to add.
 4. Select **Continue to Payment**.
 5. Choose your payment method and select **Confirm and Pay** to complete your purchase.
+
+You can also purchase AI Gateway Credits from [**Team Settings → Billing**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fbilling%23ai-credits\&title=Go+to+Billing) under **AI Gateway Credit**.
 
 ## Configure auto top-up
 
@@ -194,6 +198,8 @@ When you enable auto top-up, AI Gateway charges your payment method whenever you
 4. Turn on auto-reload, then set **When Balance Falls Below** and **Reload to Target Balance**.
 5. Optionally, set **Maximum Monthly Auto Top-up Limit**.
 6. Select **Save** to apply your settings.
+
+You can also manage **Auto-reload** from [**Team Settings → Billing**](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fsettings%2Fbilling%23ai-credits\&title=Go+to+Billing) under **AI Gateway Credit**.
 
 The **Maximum Monthly Auto Top-up Limit** sets how much auto top-up can charge your payment method each month. Once auto top-ups reach that amount, they pause until you raise the limit or the next month starts. Manual top-ups don't count toward the limit, and you can still add credits manually after auto top-ups pause. The limit doesn't stop requests, which keep drawing on your remaining AI Gateway Credits. To limit how much your team, a project, an API key, or a team member spends on requests, set a [budget](https://vercel.com/docs/ai-gateway/observability-and-spend/budgets).
 

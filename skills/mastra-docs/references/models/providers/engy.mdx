@@ -5,7 +5,7 @@ description: "Browse engy model IDs, capabilities, context windows, and pricing.
 
 # [engy logo]engy
 
-Access 13 engy models through Mastra's model router. Authentication is handled automatically using the `ENGY_API_KEY` environment variable.
+Access 14 engy models through Mastra's model router. Authentication is handled automatically using the `ENGY_API_KEY` environment variable.
 
 Learn more in the [engy documentation](https://engy.ai/pricing).
 
@@ -134,6 +134,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 32768,
     "inputCost": 0.135,
     "outputCost": 0.45
+  },
+  {
+    "model": "engy/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 943718,
+    "inputCost": 0.7,
+    "outputCost": 2.2
   },
   {
     "model": "engy/kimi-k3",

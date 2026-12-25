@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 575 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
+> List of all 538 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 573 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `zai/glm-5.4`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -326,9 +326,7 @@
 | mixedbread/toast-1 | chat | 131K | $0.30/1M | $0.72/1M | mixedbread | implicit-caching, tool-use, structured-output |
 | modaic/mo | decision | 262.1K | $0.04/1M | $0.00/1M | modaic | decision, vision |
 | moonshotai/kimi-k2.5 | chat | 256K | $0.60/1M | $3.00/1M | bedrock | reasoning, vision, tool-use, structured-output, open-weights |
-| moonshotai/kimi-k2.6 | chat | 262.1K | $0.75/1M | $3.40/1M | moonshotai, novita, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, video-input, open-weights |
-| moonshotai/kimi-k2.7-code | chat | 256K | $0.95/1M | $4.00/1M | moonshotai | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, open-weights |
-| moonshotai/kimi-k2.7-code-highspeed | chat | 262.1K | $1.90/1M | $8.00/1M | moonshotai | reasoning, tool-use, vision, file-input, implicit-caching, video-input, structured-output, open-weights |
+| moonshotai/kimi-k2.6 | chat | 262.1K | $0.75/1M | $3.40/1M | novita, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | moonshotai/kimi-k3 | chat | 1.0M | $1.18/1M | $9.00/1M | moonshotai, fireworks, baseten, morph, nebius, togetherai, digitalocean, modal, wafer, alibaba, deepinfra, parasail, inference-net, bedrock | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, open-weights |
 | moonshotai/kimi-k3-fast | chat | 1M | $4.50/1M | $22.50/1M | fireworks, morph | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, open-weights |
 | moonshotai/kimi-k3.1-pro | chat | 1.0M | $0.70/1M | $3.94/1M | moonshotai, togetherai, inference-net, nebius, morph, alibaba, baseten, modal, fireworks, parasail, runware, wafer, deepinfra, boundless, relace, digitalocean, pareto, particle | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
@@ -510,6 +508,7 @@
 | typesafe-ai/jev-1.16.0 | decision | 32K | $0.02/1M | $0.00/1M | typesafe-ai | decision, vision |
 | upstage/solar-mini-4.5 | chat | 524.3K | $0.03/1M | $0.12/1M | upstage | implicit-caching, reasoning, structured-output, tool-use |
 | upstage/solar-pro-4 | chat | 524.3K | $0.15/1M | $0.60/1M | upstage | implicit-caching, reasoning, tool-use |
+| vercel/auto | router | 872K | Varies | Varies | Varies | vision, implicit-caching, web-search, tool-use, file-input, reasoning, structured-output |
 | voyage/rerank-2.5 | reranking | 32K | $0.05/1M | $0.00/1M | voyage | reranking |
 | voyage/rerank-2.5-lite | reranking | 32K | $0.02/1M | $0.00/1M | voyage | reranking |
 | voyage/rerank-3 | reranking | 32K | $0.05/1M | $0.00/1M | voyage | reranking |
@@ -544,7 +543,7 @@
 | zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx | chat | 1M | $0.37/1M | $1.25/1M | zai | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx-legal | chat | 1M | $0.37/1M | $1.25/1M | zai | implicit-caching, reasoning, structured-output, tool-use, vision |
-| zai/glm-5.4 | chat | 1.0M | $1.40/1M | $4.40/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius | implicit-caching, reasoning, structured-output, tool-use, vision |
+| zai/glm-5.4 | chat | 1.0M | $1.40/1M | $4.40/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius, wafer | implicit-caching, reasoning, structured-output, tool-use, vision |
 | zai/glm-5v-turbo | chat | 200K | $1.20/1M | $4.00/1M | zai | reasoning, tool-use, implicit-caching, vision, file-input, structured-output |
 
 ---
@@ -3151,30 +3150,12 @@ kimi-k2.5 is Kimi's most versatile model to date, featuring a native multimodal 
 
 ### moonshotai/kimi-k2.6
 
-Kimi K2.6 demonstrates particularly strong performance in long-horizon coding tasks and produces professional-grade design with code and vision.
+
 
 - **Max output tokens:** 262.1K
 - **Cached input cost:** $0.16/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k2.6>
-
-### moonshotai/kimi-k2.7-code
-
-Kimi-K2.7-Code is a coding model from Moonshot AI. It has  improved coding & agent performance over K2.6, more reasoning efficiency with less overthinking, and improved instruction following for long-horizon coding.
-
-- **Max output tokens:** 32.8K
-- **Cached input cost:** $0.19/1M
-- **Zero data retention:** available
-- **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k2.7-code>
-
-### moonshotai/kimi-k2.7-code-highspeed
-
-Kimi K2.7 Code HighSpeed is the high-speed version of Kimi K2.7 Code, the same model as Kimi K2.7 Code, but with an output speed of approximately 180 Tokens/s and up to 260 Tokens/s in short context scenarios, delivering a more extreme coding experience.
-
-- **Max output tokens:** 32.8K
-- **Cached input cost:** $0.38/1M
-- **Zero data retention:** available
-- **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k2.7-code-highspeed>
 
 ### moonshotai/kimi-k3
 
@@ -4714,6 +4695,13 @@ Solar Pro 4 is Upstage's flagship model for agentic work. It reads up to 524,288
 - **Cached input cost:** $0.03/1M
 - **Details:** <https://vercel.com/ai-gateway/models/upstage/solar-pro-4>
 
+### vercel/auto
+
+Vercel's auto router. A decision model rates each request, and the router picks the member that fits it best.
+
+- **Max output tokens:** 128K
+- **Details:** <https://vercel.com/ai-gateway/models/vercel/auto>
+
 ### voyage/rerank-2.5
 
 A generalist reranker optimized for quality with instruction-following and multilingual support.
@@ -4991,6 +4979,7 @@ GLM-5.4 is Z.ai's flagship model and the first built on its Loop Transformer arc
 - **Cached input cost:** $0.14/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
+- **Token Pass:** included
 - **Details:** <https://vercel.com/ai-gateway/models/zai/glm-5.4>
 
 ### zai/glm-5v-turbo

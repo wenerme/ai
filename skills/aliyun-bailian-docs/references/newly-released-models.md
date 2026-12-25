@@ -9,6 +9,66 @@
     ## 2026 年 <span id="region-0-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-0-2026-12-25-happyshrimp-2-0">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-25
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### happyshrimp-2.0
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">音乐生成</span>
+          </div>
+
+          <p>HappyShrimp 2.0 音乐生成模型，支持文生音乐、参考生音乐和音乐编辑，参考生音乐和音乐编辑最多可输入 3 条参考素材。通过提示词描述曲风、情绪、乐器、演唱方式及歌曲结构生成音乐，可选自定义歌词；也可引入参考音频指定需要参考的曲风、旋律、和声或音色，用于参考创作、改编或对作品做精细化编辑。生成音频时长为 10 秒至 10 分钟，输出采样率 44.1 kHz 的 MP3 与 WAV 音频。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/happyshrimp-2.0)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-0-2026-12-25-kling-v4-flash">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-25
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### kling/kling-v4.5-preview-video-generation
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">视频生成</span>
+          </div>
+
+          支持文生视频、首帧生视频和首尾帧生视频，可直接生成 1080P 正片，也可先生成 480P 样片。视频时长为 3～45 秒，固定有声。
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/kling%2Fkling-v4.5-preview-video-generation)
+
+          #### kling/kling-v4-flash-video-generation
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">视频生成</span>
+          </div>
+
+          支持文生视频和首帧生视频，生成 3～20 秒的 720P 有声视频。
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/kling%2Fkling-v4-flash-video-generation)
+
+          #### kling/kling-v4-flash-omni-reference-video-generation
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">视频生成</span>
+          </div>
+
+          支持文生视频、首帧或尾帧生视频、参考生视频和视频编辑。输出 3～20 秒的 720P 视频，支持保留输入视频原声。
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/kling%2Fkling-v4-flash-omni-reference-video-generation)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-0-2026-12-22-happyoyster-1-5-adventure">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">

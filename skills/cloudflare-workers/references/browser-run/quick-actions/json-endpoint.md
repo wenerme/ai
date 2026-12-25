@@ -125,6 +125,33 @@ curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-
 }
 ```
 
+Run the same extraction from your terminal with [`cf browser-run quick-action json`](https://developers.cloudflare.com/browser-run/reference/cli-commands/#browser-run-quick-action). Sign in with `cf auth login` first.
+
+```sh
+cf browser-run quick-action json \
+  --url https://developers.cloudflare.com/ \
+  --prompt "Get me the list of AI products" \
+  --response-format-type json_schema \
+  --response-format-json-schema '{
+    "type": "object",
+    "properties": {
+      "products": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "link": { "type": "string" }
+          },
+          "required": ["name"]
+        }
+      }
+    }
+  }'
+```
+
+`cf` prints the extracted object without the `success` and `result` wrapper.
+
 Below is an example using the TypeScript SDK:
 
 ```typescript
@@ -213,6 +240,14 @@ curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-
   }'
 ```
 
+With the Cloudflare CLI (`cf`), which prints only the contents of `result`:
+
+```sh
+cf browser-run quick-action json \
+  --url https://developers.cloudflare.com/ \
+  --prompt "get me the list of AI products"
+```
+
 ```json
 {
 	"success": true,
@@ -264,6 +299,15 @@ curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-
 		}
     }
   }'
+```
+
+With `cf`, omit `--prompt` and pass only the schema. `cf` prints only the contents of `result`:
+
+```sh
+cf browser-run quick-action json \
+  --url https://developers.cloudflare.com/ \
+  --response-format-type json_schema \
+  --response-format-json-schema '{"type": "object", "properties": {"products": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "link": {"type": "string"}}, "required": ["name"]}}}}'
 ```
 
 ```json
@@ -349,7 +393,7 @@ Browser Run can use a custom model for which you supply credentials. List the mo
 - `model` should be formed as `<provider>/<model_name>` and the provider must be one of these [supported providers](https://developers.cloudflare.com/ai-gateway/usage/chat-completion/#supported-providers).
 - `authorization` is the bearer token or API key that allows Browser Run to call the provider on your behalf.
 
-This example uses the `custom_ai` parameter to instruct Browser Run to use a Anthropic's Claude Sonnet 4 model. The prompt asks the model to extract the main `<h1>` and `<h2>` headings from the target URL and return them in a structured JSON object.
+This example uses the `custom_ai` parameter to instruct Browser Run to use a Anthropic's Claude Sonnet 5.6 model. The prompt asks the model to extract the main `<h1>` and `<h2>` headings from the target URL and return them in a structured JSON object.
 
 ```bash
 curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/json' \
@@ -377,7 +421,7 @@ curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-
   },
   "custom_ai": [
     {
-      "model": "anthropic/claude-sonnet-4-20250514",
+      "model": "anthropic/claude-sonnet-5-6",
       "authorization": "Bearer <ANTHROPIC_API_KEY>"
     }
   ]
@@ -398,20 +442,20 @@ curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-
 
 You may specify multiple models to provide automatic failover. Browser Run will attempt the models in order until one succeeds. To add failover, list additional models in the `custom_ai` array.
 
-In this example, Browser Run first calls Anthropic's Claude Sonnet 4 model. If that request returns an error, it automatically retries with Meta Llama 3.3 70B from [Workers AI](https://developers.cloudflare.com/workers-ai/), then OpenAI's GPT-4o.
+In this example, Browser Run first calls Anthropic's Claude Sonnet 5.6 model. If that request returns an error, it automatically retries with Gemma 4 26B from [Workers AI](https://developers.cloudflare.com/workers-ai/), then OpenAI's GPT-6.2 Sol.
 
 ```plaintext
 "custom_ai": [
   {
-    "model": "anthropic/claude-sonnet-4-20250514",
+    "model": "anthropic/claude-sonnet-5-6",
     "authorization": "Bearer <ANTHROPIC_API_KEY>"
   },
   {
-    "model": "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
     "authorization": "Bearer <CLOUDFLARE_AUTH_TOKEN>"
   },
 {
-    "model": "openai/gpt-4o",
+    "model": "openai/gpt-6.2-sol",
     "authorization": "Bearer <OPENAI_API_KEY>"
   }
 ]
@@ -466,5 +510,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/#page","headline":"/json - Capture structured data using AI","description":"Extract structured JSON data from webpages using AI with the Browser Run /json endpoint.","url":"https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/og.png?v=b63f4f4b3045a308","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/#page","headline":"/json - Capture structured data using AI","description":"Extract structured JSON data from webpages using AI with the Browser Run /json endpoint.","url":"https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/og.png?v=b63f4f4b3045a308","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON"]}
 ```

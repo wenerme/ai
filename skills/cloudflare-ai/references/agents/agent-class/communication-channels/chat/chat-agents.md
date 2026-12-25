@@ -1133,7 +1133,7 @@ Use `this.stash()` inside `onChatMessage` to persist provider-specific data for 
 export class ChatAgent extends AIChatAgent {
 	async onChatMessage(_onFinish, options) {
 		const result = streamText({
-			model: openai("gpt-5.4"),
+			model: openai("gpt-6.2-sol"),
 			messages: await convertToModelMessages(this.messages),
 			providerOptions: { openai: { store: true } },
 			includeRawChunks: true,
@@ -1156,7 +1156,7 @@ export class ChatAgent extends AIChatAgent {
 export class ChatAgent extends AIChatAgent {
 	async onChatMessage(_onFinish, options) {
 		const result = streamText({
-			model: openai("gpt-5.4"),
+			model: openai("gpt-6.2-sol"),
 			messages: await convertToModelMessages(this.messages),
 			providerOptions: { openai: { store: true } },
 			includeRawChunks: true,
@@ -2151,7 +2151,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 
 const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
 const result = streamText({
-	model: openai.chat("gpt-4o"),
+	model: openai.chat("gpt-6.2-sol"),
 	messages: await convertToModelMessages(this.messages),
 });
 ```
@@ -2161,7 +2161,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 
 const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
 const result = streamText({
-	model: openai.chat("gpt-4o"),
+	model: openai.chat("gpt-6.2-sol"),
 	messages: await convertToModelMessages(this.messages),
 });
 ```
@@ -2173,7 +2173,7 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 
 const anthropic = createAnthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
 const result = streamText({
-	model: anthropic("claude-sonnet-4-20250514"),
+	model: anthropic("claude-sonnet-5-6"),
 	messages: await convertToModelMessages(this.messages),
 });
 ```
@@ -2183,7 +2183,7 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 
 const anthropic = createAnthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
 const result = streamText({
-	model: anthropic("claude-sonnet-4-20250514"),
+	model: anthropic("claude-sonnet-5-6"),
 	messages: await convertToModelMessages(this.messages),
 });
 ```
@@ -2738,5 +2738,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/#page","headline":"Chat agents","description":"Build AI chat interfaces with AIChatAgent and useAgentChat, including message persistence, streaming, and tool support.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/og.png?v=7e7ad14729f7160e","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/#page","headline":"Chat agents","description":"Build AI chat interfaces with AIChatAgent and useAgentChat, including message persistence, streaming, and tool support.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/og.png?v=7e7ad14729f7160e","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

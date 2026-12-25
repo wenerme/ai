@@ -1784,9 +1784,9 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 160 skills, 63520 files, 691 MiB total
+> 160 skills, 63555 files, 691 MiB total
 >
-> Updated: 2026-12-24 17:35 UTC
+> Updated: 2026-12-25 06:02 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1830,11 +1830,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 926 | 11 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 986 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15632 | 105 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15660 | 105 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 452 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 73 | 663 KiB |
-| [doris-docs](./skills/doris-docs/SKILL.md) | 1718 | 11 MiB |
+| [doris-docs](./skills/doris-docs/SKILL.md) | 1722 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
 | [duckdb-dev](./skills/duckdb-dev/SKILL.md) | 29 | 136 KiB |
@@ -1855,7 +1855,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 428 | 5.9 MiB |
 | [ghostty-docs](./skills/ghostty-docs/SKILL.md) | 104 | 637 KiB |
 | [gitea-cli](./skills/gitea-cli/SKILL.md) | 9 | 42 KiB |
-| [gitea-docs](./skills/gitea-docs/SKILL.md) | 106 | 435 KiB |
+| [gitea-docs](./skills/gitea-docs/SKILL.md) | 107 | 436 KiB |
 | [gitlab-admin-docs](./skills/gitlab-admin-docs/SKILL.md) | 377 | 5.1 MiB |
 | [gitlab-api-docs](./skills/gitlab-api-docs/SKILL.md) | 263 | 17 MiB |
 | [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 178 | 2.1 MiB |
@@ -1880,11 +1880,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 626 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 57 | 628 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
-| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1174 | 12 MiB |
+| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1175 | 12 MiB |
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | 215 | 865 KiB |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
@@ -1935,12 +1935,12 @@ Use when implementing React state management with Zustand, including context-sco
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 549 | 5.8 MiB |
 | [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 395 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
-| [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 565 KiB |
+| [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 568 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 261 | 1.7 MiB |
-| [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.4 MiB |
+| [vllm-docs](./skills/vllm-docs/SKILL.md) | 201 | 2.4 MiB |
 | [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.7 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
-| [waku-docs](./skills/waku-docs/SKILL.md) | 44 | 357 KiB |
+| [waku-docs](./skills/waku-docs/SKILL.md) | 44 | 358 KiB |
 | [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |

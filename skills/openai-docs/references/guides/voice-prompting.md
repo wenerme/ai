@@ -1260,7 +1260,7 @@ These are the responses **after** applying the instruction using `gpt-realtime-1
 
 This section covers prompt guidance for instructing your model to solve your task, apply best practices, and fix possible problems.
 
-Perhaps unsurprisingly, we recommend prompting patterns that are similar to [GPT-4.1 for best results](https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide).
+For earlier examples of how to write specific instructions, see the [archived GPT-4.1 prompting guide](https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide).
 
 ### Instruction Following
 
@@ -2778,7 +2778,7 @@ For GPT-Live:
 
 For Realtime:
 
-- Review the earlier [Realtime prompting guide](https://developers.openai.com/cookbook/examples/realtime_prompting_guide) for more `gpt-realtime-1.5` examples.
+- See the [archived Realtime prompting guide](https://developers.openai.com/cookbook/examples/realtime_prompting_guide) for examples of pronunciation and tool instructions.
 - Review the [Realtime eval guide](https://developers.openai.com/cookbook/examples/realtime_eval_guide) to test representative voice-agent behavior.
 - Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime), [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), or [SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=realtime).
 - Learn the [Realtime conversation lifecycle](https://developers.openai.com/api/docs/guides/realtime-conversations.md) and review [Realtime costs](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=realtime).

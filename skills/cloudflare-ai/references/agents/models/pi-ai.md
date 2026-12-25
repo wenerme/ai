@@ -80,7 +80,7 @@ export default {
 		const ai = createAI({ binding: env.AI });
 
 		const reply = await ai.complete(
-			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
 			{
 				messages: [{ role: "user", content: "Hello", timestamp: Date.now() }],
 			},
@@ -105,7 +105,7 @@ export default {
 		const ai = createAI({ binding: env.AI });
 
 		const reply = await ai.complete(
-			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
 			{
 				messages: [{ role: "user", content: "Hello", timestamp: Date.now() }],
 			},
@@ -150,18 +150,18 @@ import { getBuiltinModel } from "@earendil-works/pi-ai/providers/all";
 const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 // 1. A Workers AI model, by its @cf/ id.
-ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017");
+ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214");
 
 // 2. An AI Gateway dynamic route, by dynamic/<route>.
 ai("dynamic/support");
 
 // 3. A model from the AI Gateway catalog, by <provider>/<id>.
 ai("anthropic/claude-opus-5.5");
-ai("openai/gpt-5.4");
+ai("openai/gpt-6.3-astra");
 ai("google/gemini-4-neon"); // From Agents SDK v0.35.1.
 
 // 4. Any Pi AI model object, from any Pi AI registry.
-ai(getBuiltinModel("anthropic", "claude-opus-5-5"));
+ai(getBuiltinModel("anthropic", "claude-opus-5-6"));
 ```
 
 Any other string throws a `TypeError`. The provider does not guess what a prefix means.
@@ -206,7 +206,7 @@ const models = createModels();
 models.setProvider(ai.provider);
 
 // In PiHarness options:
-// defaults: { model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") }
+// defaults: { model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") }
 
 // For one session:
 await session.setModel(ai("anthropic/claude-opus-5.5"));
@@ -253,8 +253,8 @@ A Pi AI model is plain data. Per-model options are stored on it under symbol key
 ## Fall back to another model
 
 ```ts
-ai(getBuiltinModel("anthropic", "claude-opus-5-5"), {
-	fallback: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
+ai(getBuiltinModel("anthropic", "claude-opus-5-6"), {
+	fallback: ["@cf/deepseek-ai/deepseek-v4.1-flash-1214"],
 });
 ```
 
@@ -361,5 +361,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/pi-ai/#page","headline":"Pi AI","description":"Use createAI from agents/models/pi-ai to run Workers AI models, AI Gateway catalog models, dynamic routes, and Pi AI model objects through the AI binding or an account id and API token with Pi AI, Pi Durable, and the Pi harness.","url":"https://developers.cloudflare.com/agents/models/pi-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/pi-ai/og.png?v=0a20561ab61bea68","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/pi-ai/#page","headline":"Pi AI","description":"Use createAI from agents/models/pi-ai to run Workers AI models, AI Gateway catalog models, dynamic routes, and Pi AI model objects through the AI binding or an account id and API token with Pi AI, Pi Durable, and the Pi harness.","url":"https://developers.cloudflare.com/agents/models/pi-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/pi-ai/og.png?v=0a20561ab61bea68","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

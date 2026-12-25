@@ -3267,6 +3267,16 @@ Sandbox API 中，表示文件类型不支持，或请求体不是 `multipart/fo
 
 <strong>解决方案：</strong> 通常等待一小时后即可恢复。建议将大型任务拆分为多个小任务，分时段提交。
 
+### HappyShrimp 音乐生成 <span id="happyshrimp-errors" />
+
+创建任务失败时，查看响应中的 `code` 和 `message`。查询任务时，即使 HTTP 状态码为 `200`，也需检查 `output.task_status`。若为 `FAILED`，请查看 `output.code` 和 `output.message`。
+
+| 错误码                    | 可能原因                                                                 | 解决方案                                                              |
+| ---------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `InvalidParameter`     | 请求参数或输入素材不符合要求，例如参考音频格式、大小、时长不符合限制，音频地址无法访问，或要求生成的时长超出 10 秒～10 分钟范围。 | 核对参数和素材后重新提交；若指定了超出范围的时长，请将期望时长调整到支持范围内。                          |
+| `DataInspectionFailed` | 输入内容（提示词、歌词、参考音频）未通过安全审核，包括内容安全或版权风险检测。                              | 根据错误信息调整提示词、歌词或更换参考音频后重新提交。若认为判定有误，请提供请求 ID（如有任务 ID，请一并提供）联系服务支持。 |
+| `InternalError`        | 服务处理或音乐生成过程中发生异常。                                                    | 稍后重试；若持续失败，请提供任务 ID 和请求 ID 联系服务支持。                                |
+
 ## Agent API 响应与重试 <span id="agent-error-reference" />
 
 - **Managed Agents API：** 业务错误返回 `type`、`error.code`、`error.message`、`request_id`，`request_id` 与响应头 `x-request-id` 一致；鉴权与工作空间路由错误由网关返回扁平的 `request_id`、`code`、`message`。使用 `request_id` 定位请求。

@@ -24,11 +24,11 @@ The provider takes two kinds of model. Both go through the `AI` binding, or over
 ```ts
 // A string runs on env.AI.run.
 ai("@cf/zai-org/glm-4.7-flash"); // Workers AI
-ai("anthropic/claude-opus-5.5"); // AI Gateway catalog
+ai("anthropic/claude-opus-5.6"); // AI Gateway catalog
 ai("dynamic/support"); // AI Gateway dynamic route
 
 // A vendor's own model object goes to AI Gateway's provider-native endpoint.
-ai(anthropic("claude-opus-5-5"));
+ai(anthropic("claude-opus-5-6"));
 ```
 
 A string needs no vendor package and no vendor key. A model object keeps the vendor's own request builder and parser.
@@ -145,7 +145,7 @@ export default {
 		const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 		const { text } = await generateText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			prompt: "Say hello in three words",
 		});
 
@@ -163,7 +163,7 @@ export default {
 		const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 		const { text } = await generateText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			prompt: "Say hello in three words",
 		});
 
@@ -172,7 +172,7 @@ export default {
 };
 ```
 
-Use the catalog's spelling of the id, not the vendor's. AI Gateway looks the model up by its exact catalog name, so `anthropic/claude-opus-5.5` works and `anthropic/claude-opus-5-5` does not. Other examples are `openai/gpt-5.5` and `cloudflare/auto`.
+Use the catalog's spelling of the id, not the vendor's. AI Gateway looks the model up by its exact catalog name, so `anthropic/claude-opus-5.6` works and `anthropic/claude-opus-5-6` does not. Other examples are `openai/gpt-6.3-astra` and `cloudflare/auto`.
 
 The request goes through `env.AI.run()` to AI Gateway. The provider sends it in the OpenAI chat completions format, and AI Gateway converts it to and from the format of the provider that serves the model. The gateway also handles:
 
@@ -213,12 +213,12 @@ export default {
 		const openai = createOpenAI({ apiKey: "cloudflare" });
 
 		const claude = await generateText({
-			model: ai(anthropic("claude-opus-5-5")),
+			model: ai(anthropic("claude-opus-5-6")),
 			prompt: "Say hello in three words",
 		});
 
 		const gpt = await generateText({
-			model: ai(openai.responses("gpt-5-mini")),
+			model: ai(openai.responses("gpt-6-luna")),
 			prompt: "Say hello in three words",
 		});
 
@@ -240,12 +240,12 @@ export default {
 		const openai = createOpenAI({ apiKey: "cloudflare" });
 
 		const claude = await generateText({
-			model: ai(anthropic("claude-opus-5-5")),
+			model: ai(anthropic("claude-opus-5-6")),
 			prompt: "Say hello in three words",
 		});
 
 		const gpt = await generateText({
-			model: ai(openai.responses("gpt-5-mini")),
+			model: ai(openai.responses("gpt-6-luna")),
 			prompt: "Say hello in three words",
 		});
 
@@ -262,14 +262,14 @@ https://workers-binding.ai/ai-gateway/gateways/{gateway}/{provider}/{endpoint}
 
 The provider takes the gateway provider from the request host. For example, `api.anthropic.com` is `anthropic` and `api.openai.com` is `openai`. A host that AI Gateway has no provider for throws a `TypeError`. Gateway options travel as `cf-aig-*` headers. Multipart bodies, such as file uploads for transcription, work.
 
-Use the vendor's own model id, such as `claude-opus-5-5`. The vendor's package reads model capabilities from it.
+Use the vendor's own model id, such as `claude-opus-5-6`. The vendor's package reads model capabilities from it.
 
 Providers on [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) answer with no key of yours. For any other provider, [store a key on the gateway](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/). Until you do, the vendor's own error comes back unchanged.
 
 `ai()` clones the model for each call and never changes the object you passed. If you add middleware, wrap the model with `ai()` first:
 
 ```ts
-wrapLanguageModel({ model: ai(anthropic("claude-opus-5-5")), middleware });
+wrapLanguageModel({ model: ai(anthropic("claude-opus-5-6")), middleware });
 ```
 
 A model that is already wrapped in middleware hides the settings the provider needs, so `ai()` rejects it.
@@ -280,7 +280,7 @@ By default, the provider removes the vendor's credential header (`authorization`
 
 ```ts
 const anthropic = createAnthropic({ apiKey: env.ANTHROPIC_API_KEY });
-const model = ai(anthropic("claude-opus-5-5"), { vendorKey: "request" });
+const model = ai(anthropic("claude-opus-5-6"), { vendorKey: "request" });
 ```
 
 `vendorKey` belongs to the model you set it on. A fallback model does not inherit it, so one chain can mix a model on your key with a model on Unified Billing.
@@ -396,7 +396,7 @@ Through the binding, a stream from a catalog model or a dynamic route resumes af
 
 ```ts
 const result = streamText({
-	model: ai("anthropic/claude-opus-5.5"),
+	model: ai("anthropic/claude-opus-5.6"),
 	prompt: "Write a haiku about Durable Objects",
 });
 // If the connection drops, result.textStream keeps going.
@@ -419,7 +419,7 @@ import { createAI } from "agents/models/ai-sdk";
 export class Assistant extends Think {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 }
@@ -432,7 +432,7 @@ import { createAI } from "agents/models/ai-sdk";
 export class Assistant extends Think<Env> {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 }
@@ -467,7 +467,7 @@ Attach `metadata` to the gateway log entry. Set it once on the provider and add 
 const ai = createAI({ binding: env.AI, metadata: { app: "support-bot" } });
 
 await generateText({
-	model: ai(anthropic("claude-opus-5-5")),
+	model: ai(anthropic("claude-opus-5-6")),
 	prompt: "Summarize this ticket",
 	providerOptions: {
 		cloudflare: { metadata: { userId: "u_123" }, eventId: "ticket-42" },
@@ -482,8 +482,8 @@ await generateText({
 `fallback` lists models to try in order if the primary model fails before it produces any output. A fallback model can be a Workers AI id, a catalog id, a dynamic route, or a model object:
 
 ```ts
-const model = ai(anthropic("claude-opus-5-5"), {
-	fallback: ["openai/gpt-5.5", "dynamic/support", "@cf/zai-org/glm-4.7-flash"],
+const model = ai(anthropic("claude-opus-5-6"), {
+	fallback: ["openai/gpt-6.3-astra", "dynamic/support", "@cf/zai-org/glm-4.7-flash"],
 });
 ```
 
@@ -504,7 +504,7 @@ Set gateway options on the provider, on a model, or per call under `providerOpti
 const ai = createAI({ binding: env.AI, id: "prod", metadata: { app: "demo" } });
 
 // Model
-const model = ai("anthropic/claude-opus-5.5", { cacheTtl: 3600 });
+const model = ai("anthropic/claude-opus-5.6", { cacheTtl: 3600 });
 
 // Call
 await generateText({
@@ -552,13 +552,13 @@ Every result, and every stream's `finish` part, carries `providerMetadata.cloudf
 
 ```ts
 const { providerMetadata } = await generateText({
-	model: ai(anthropic("claude-opus-5-5")),
+	model: ai(anthropic("claude-opus-5-6")),
 	prompt: "hi",
 });
 
 providerMetadata?.cloudflare;
 // {
-//   model: "claude-opus-5-5",
+//   model: "claude-opus-5-6",
 //   provider: "anthropic",
 //   gateway: "default",
 //   logId: "019a7b3e-5f2c-7c41-9d3e-2b8f6a1c4e07",
@@ -715,7 +715,7 @@ import { createProviderRegistry, generateText } from "ai";
 
 const registry = createProviderRegistry({ cloudflare: ai });
 await generateText({
-	model: registry.languageModel("cloudflare:anthropic/claude-opus-5.5"),
+	model: registry.languageModel("cloudflare:anthropic/claude-opus-5.6"),
 	prompt: "Hi",
 });
 
@@ -751,5 +751,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/ai-sdk/#page","headline":"AI SDK","description":"Use createAI from agents/models/ai-sdk to call Workers AI models, AI Gateway catalog models, dynamic routes, and vendor AI SDK models through the AI binding or an account id and API token.","url":"https://developers.cloudflare.com/agents/models/ai-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/ai-sdk/og.png?v=43ec00ce16b33b7e","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/ai-sdk/#page","headline":"AI SDK","description":"Use createAI from agents/models/ai-sdk to call Workers AI models, AI Gateway catalog models, dynamic routes, and vendor AI SDK models through the AI binding or an account id and API token.","url":"https://developers.cloudflare.com/agents/models/ai-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/ai-sdk/og.png?v=43ec00ce16b33b7e","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

@@ -114,10 +114,10 @@
   "openai-docs/guides/advanced-usage.md": {
     "url": "https://developers.openai.com/api/docs/guides/advanced-usage.md",
     "skill": "openai-docs",
-    "etag": "W/\"f305f3ab024af22d28df57397bcf73ac\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:19 GMT",
-    "size": 26042,
-    "updatedAt": "2026-12-19T05:01:19.277Z"
+    "etag": "W/\"5b44867673a38b37478a3b9230557e63\"",
+    "lastModified": "Fri, 25 Dec 2026 02:51:17 GMT",
+    "size": 26022,
+    "updatedAt": "2026-12-25T05:46:10.980Z"
   },
   "openai-docs/guides/agent-builder-safety.md": {
     "url": "https://developers.openai.com/api/docs/guides/agent-builder-safety.md",
@@ -890,10 +890,10 @@
   "openai-docs/guides/fine-tuning-best-practices.md": {
     "url": "https://developers.openai.com/api/docs/guides/fine-tuning-best-practices.md",
     "skill": "openai-docs",
-    "etag": "W/\"9be6be42d48864c956865f0a5f5f73af\"",
-    "lastModified": "Thu, 17 Dec 2026 02:43:02 GMT",
-    "size": 12636,
-    "updatedAt": "2026-12-17T05:40:45.118Z"
+    "etag": "W/\"a9bd536697856c0c1abf102409a5ba0c\"",
+    "lastModified": "Fri, 25 Dec 2026 02:33:47 GMT",
+    "size": 12663,
+    "updatedAt": "2026-12-25T05:46:32.772Z"
   },
   "openai-docs/guides/flex-processing.md": {
     "url": "https://developers.openai.com/api/docs/guides/flex-processing.md",
@@ -1378,18 +1378,18 @@
   "openai-docs/guides/reasoning-best-practices.md": {
     "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices.md",
     "skill": "openai-docs",
-    "etag": "W/\"b26b2d1a949c571db827cfe952e612a7\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:00 GMT",
-    "size": 17185,
-    "updatedAt": "2026-12-19T05:01:55.679Z"
+    "etag": "W/\"a3d11d25caf71a5ce3ce039c2f9dfad2\"",
+    "lastModified": "Fri, 25 Dec 2026 02:36:48 GMT",
+    "size": 17094,
+    "updatedAt": "2026-12-25T05:46:46.421Z"
   },
   "openai-docs/guides/reasoning.md": {
     "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
     "skill": "openai-docs",
-    "etag": "W/\"6178045f5ad634a5cc0828785acf8d76\"",
-    "lastModified": "Mon, 21 Dec 2026 04:57:32 GMT",
-    "size": 77264,
-    "updatedAt": "2026-12-21T05:16:20.226Z"
+    "etag": "W/\"1570ce533073df374917560628d4eed1\"",
+    "lastModified": "Fri, 25 Dec 2026 02:33:06 GMT",
+    "size": 77322,
+    "updatedAt": "2026-12-25T05:46:46.644Z"
   },
   "openai-docs/guides/red-teaming.md": {
     "url": "https://developers.openai.com/api/docs/guides/red-teaming.md",
@@ -1522,10 +1522,10 @@
   "openai-docs/guides/structured-outputs.md": {
     "url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
     "skill": "openai-docs",
-    "etag": "W/\"0af3345c3689dfc0688a57fcaf58552a\"",
-    "lastModified": "Mon, 21 Dec 2026 05:01:17 GMT",
-    "size": 156344,
-    "updatedAt": "2026-12-21T05:16:24.235Z"
+    "etag": "W/\"0305b498f1481c53228990411d3be133\"",
+    "lastModified": "Fri, 25 Dec 2026 02:33:30 GMT",
+    "size": 156375,
+    "updatedAt": "2026-12-25T05:46:50.620Z"
   },
   "openai-docs/guides/supervised-fine-tuning.md": {
     "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md",
@@ -1794,10 +1794,10 @@
   "openai-docs/guides/voice-prompting.md": {
     "url": "https://developers.openai.com/api/docs/guides/voice-prompting.md",
     "skill": "openai-docs",
-    "etag": "W/\"e0c07a528be84456be0e5af57188401f\"",
-    "lastModified": "Tue, 22 Dec 2026 17:40:11 GMT",
-    "size": 114794,
-    "updatedAt": "2026-12-22T17:40:40.508Z"
+    "etag": "W/\"413492e5c3ff74928ee8494a25ce6c2c\"",
+    "lastModified": "Fri, 25 Dec 2026 02:33:58 GMT",
+    "size": 114807,
+    "updatedAt": "2026-12-25T05:46:58.250Z"
   },
   "openai-docs/guides/voice-server-controls.md": {
     "url": "https://developers.openai.com/api/docs/guides/voice-server-controls.md",
