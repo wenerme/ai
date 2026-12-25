@@ -368,7 +368,7 @@ The [Durable Objects Storage API](https://developers.cloudflare.com/durable-obje
 
 Storage billing on SQLite-backed Durable Objects
 
-Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of January 7, 2026 (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to [Billing for SQLite Storage](https://developers.cloudflare.com/changelog/post/2025-12-12-durable-objects-sqlite-storage-billing/).
+On Workers Paid, SQLite rows read, rows written, and stored data are billed after included usage. Workers Free has separate storage limits. For current allowances and rates, refer to [SQLite storage pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/#sqlite-storage-backend).
 
 |  | Workers Free plan | Workers Paid plan |
 | --- | --- | --- |
@@ -445,7 +445,7 @@ Vectorize is available on both the Workers Free and Workers Paid plans.
 
 To calculate your potential usage, calculate the queried vector dimensions and the stored vector dimensions, and multiply by the unit price. The formula is defined as `((queried vectors + stored vectors) * dimensions * ($0.01 / 1,000,000)) + (stored vectors * dimensions * ($0.05 / 100,000,000))`
 
-- For example, inserting 10,000 vectors of 768 dimensions each, and querying those 1,000 times per day (30,000 times per month) would be calculated as `((30,000 + 10,000) * 768) = 30,720,000` queried dimensions and `(10,000 * 768) = 7,680,000` stored dimensions (within the included monthly allocation)
+- For example, an index with 10,000 vectors of 768 dimensions each and 30,000 queries in a month uses `(30,000 + 10,000) * 768 = 30,720,000` queried dimensions and `10,000 * 768 = 7,680,000` stored dimensions. Both totals fit within the Workers Paid allowances and exceed the Workers Free limits.
 - Separately, and excluding the included monthly allocation, this would be calculated as `(30,000 + 10,000) * 768 * ($0.01 / 1,000,000) + (10,000 * 768 * ($0.05 / 100,000,000))` and sum to $0.31 per month.
 
 ## R2
