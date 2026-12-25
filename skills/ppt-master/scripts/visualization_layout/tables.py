@@ -22,7 +22,7 @@ from itertools import accumulate, groupby
 from xml.etree import ElementTree as ET
 
 from compact_svg_coordinates import format_coordinate as fmt
-from diagram_layout.colors import readable, tint_toward
+from diagram_layout.colors import contrast_text, readable, tint_toward
 from semantic_table import compact_semantic_table_payload
 from svg_to_pptx.native_objects.table import _resolve_table_merge_layout
 from text_measure import (
@@ -109,10 +109,15 @@ def _grid(v, header_rows):
 def _style(v, grid, indents, header_rows, pad):
     data = v.data
     owners = _merge_owners(grid, data.get("merges", []))
-    numeric = [any(_NUMBER_RE.fullmatch(row[c]["text"].strip()) for row in grid[header_rows:])
-               for c in range(len(grid[0]))]
+    # Empty cells (including merge continuations) do not vote on the column type.
+    alignment = []
+    for column in zip(*grid[header_rows:]):
+        values = [value for cell in column if (value := cell["text"].strip())]
+        alignment.append("r" if values and all(_NUMBER_RE.fullmatch(value) for value in values) else "l")
     bg, ink, accent = (v.theme[k] for k in ("surface", "text", "accent"))
     indented = any(indents)
+    if indented:
+        alignment[0] = "l"
     for r, row in enumerate(grid):
         header = r < header_rows
         level = 0 if header else indents[r - header_rows]
@@ -133,14 +138,13 @@ def _style(v, grid, indents, header_rows, pad):
                     fill = tint_toward(accent, bg, 0.87 if highlight else 0.94)
                 if header and highlight:
                     fill = accent
-                right = numeric[c] if header else bool(_NUMBER_RE.fullmatch(cell["text"].strip()))
-                align = "r" if right else "l"
-                if c == 0 and indented:
-                    align = "l"
-                if header and cell.get("col_span", 1) > 1:
-                    align = "ctr"
-                color = accent if highlight and not header else ink
-                cell.update(fill=fill, color=readable(color, fill), align=align,
+                align = "ctr" if header and cell.get("col_span", 1) > 1 else alignment[c]
+                color = (
+                    contrast_text(fill)
+                    if header and highlight
+                    else readable(accent if highlight and not header else ink, fill)
+                )
+                cell.update(fill=fill, color=color, align=align,
                             bold=header or highlight or parent or criterion)
                 if c == 0 and level:
                     cell["padding_left"] = pad + v.size * level

@@ -35,6 +35,12 @@ curl https://api.deepseek.com/v1/tools/asr \
 
 ## 响应
 
+| 字段            | 说明         |
+| ------------- | ---------- |
+| `request_id`  | 请求 ID      |
+| `text`        | 转写文本       |
+| `duration_ms` | 音频时长，单位为毫秒 |
+
 ```json
 {
   "request_id": "...",
@@ -42,12 +48,6 @@ curl https://api.deepseek.com/v1/tools/asr \
   "duration_ms": 3200
 }
 ```
-
-| 字段            | 说明         |
-| ------------- | ---------- |
-| `request_id`  | 请求 ID      |
-| `text`        | 转写文本       |
-| `duration_ms` | 音频时长，单位为毫秒 |
 
 ***
 

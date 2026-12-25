@@ -236,7 +236,7 @@
           - `4K`
 
           <Note>
-            `4K` 仅 `happywan-prime` 和 `happywan-prime-us` 支持，标准版 `happywan` 传入 `4K` 会报错。4K 视频采用 10bit 位深与 H.265/HEVC 编码。
+            `4K` 仅 `happywan-prime` 和 `happywan-prime-us` 支持，标准版 `happywan` 传入 `4K` 会报错。4K 视频采用 12 bit 位深，编码为 H.265 或 ProRes 4444。
           </Note>
 
           <strong>dynamic\_range</strong> `string` （可选）
@@ -269,7 +269,7 @@
           <Note>
             - 视频编辑和视频延长任务的 `ratio` 必须为 `adaptive`。
             - 仅在 `resolution` 设为 `4K` 时，`ratio` 支持选择 `UHD` 或 `DCI`。4K 分辨率下，`ratio` 传 `UHD` 或 `16:9` 均生成 16:9 画幅视频。
-            - 图生视频任务不支持输出 UHD 4K 与 DCI 4K。
+            - 图生视频时，若将 `ratio` 设为 `UHD` 或 `DCI`，输出视频使用指定画幅，不再沿用原图的宽高比。
           </Note>
 
           <strong>duration</strong> `integer` （可选）
@@ -308,7 +308,7 @@
           - `mov`
 
           <Note>
-            `resolution` 设为 `4K` 时，`output_format` 需设为 `mp4`，暂不支持选择 `mov`。
+            当 `resolution` 为 `4K` 且 `output_format` 为 `mov` 时，默认不加水印（`watermark=false`），输出视频采用 12 bit 位深和 ProRes 4444 编码。设置 `watermark=true` 后，系统会添加水印并将视频重新编码为 H.265。
           </Note>
 
           <strong>watermark</strong> `boolean` （可选）
@@ -317,6 +317,10 @@
 
           - `true`：添加水印。
           - `false`：不添加水印。
+
+          <Note>
+            设置 `watermark=true` 后，系统会在添加水印时重新编码视频。4K MOV 视频由 ProRes 4444 转为 H.265，其他视频采用 H.264 或 H.265 编码。
+          </Note>
         </Accordion>
       </td>
 
@@ -758,7 +762,7 @@
 
           <strong>video\_url</strong> `string`
 
-          生成视频的 URL，任务成功时返回。默认输出 MP4（H.264 编码）格式，设置 `output_format=mov` 时输出 MOV 格式。
+          生成视频的 URL，任务成功时返回。默认输出 MP4，设置 `output_format=mov` 时输出 MOV。非 4K 分辨率下，默认的 MP4 视频采用 H.264 编码。
 
           <strong>last\_frame\_url</strong> `string`
 

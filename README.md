@@ -1784,9 +1784,9 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 160 skills, 63555 files, 691 MiB total
+> 160 skills, 63557 files, 692 MiB total
 >
-> Updated: 2026-12-25 06:02 UTC
+> Updated: 2026-12-25 17:41 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1833,7 +1833,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15660 | 105 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 452 KiB |
-| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 73 | 663 KiB |
+| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 74 | 683 KiB |
 | [doris-docs](./skills/doris-docs/SKILL.md) | 1722 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
@@ -1845,7 +1845,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | 128 | 943 KiB |
 | [elevenlabs-docs](./skills/elevenlabs-docs/SKILL.md) | 8 | 100 KiB |
 | [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 25 KiB |
-| [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 421 | 2.6 MiB |
+| [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 422 | 2.6 MiB |
 | [exa-docs](./skills/exa-docs/SKILL.md) | 11 | 698 KiB |
 | [fal-docs](./skills/fal-docs/SKILL.md) | 16 | 203 KiB |
 | [find-skills](./skills/find-skills/SKILL.md) | 1 | 4.5 KiB |
@@ -1909,7 +1909,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13243 | 42 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13243 | 43 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 328 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1933,7 +1933,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 93 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 549 | 5.8 MiB |
-| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 395 KiB |
+| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 396 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 568 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 261 | 1.7 MiB |

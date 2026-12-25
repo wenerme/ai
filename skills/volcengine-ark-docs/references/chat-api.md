@@ -1917,7 +1917,7 @@ message 列表中每个 content 元素中的 token 对数概率信息
 
 默认行为：
 
-* 部分模型默认在输出结束前返回本次请求的 token 用量信息。适用模型：`doubao-seed-2-1-lite-260915`、`glm-5-4-261123`、`glm-5-3-flash-260828`、`glm-5-2-260617`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。其中，`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 默认在带有 `finish_reason` 的 chunk 中返回本次请求的 token 用量信息。
+* 部分模型默认在输出结束前返回本次请求的 token 用量信息。适用模型：`doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-1-lite-260915`、`glm-5-4-261123`、`glm-5-3-flash-260828`、`glm-5-2-260617`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。其中，`doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 默认在带有 `finish_reason` 的 chunk 中返回本次请求的 token 用量信息。
 * 其他模型：默认不统计 token 用量信息，返回值为 `null`。如需统计，需设置 `stream_options.include_usage` 为 `true`。
 
 **completion_tokens** `integer` | 输出 Token 数

@@ -14,14 +14,6 @@ keywords: Ultralytics, ultralytics.trackers.ultralytics_tracker, API reference, 
 
 <hr>
 
-## ::: ultralytics.trackers.ultralytics_tracker._lap_solver
-
-<hr>
-
-## ::: ultralytics.trackers.ultralytics_tracker._lap_assignment
-
-<hr>
-
 ## ::: ultralytics.trackers.ultralytics_tracker._transition
 
 <hr>

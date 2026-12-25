@@ -490,8 +490,10 @@ class PageTests(unittest.TestCase):
             lines.extend(wrap_text(paragraph, size=20, max_width=214, family=self.slide.font)[0])
         self.assertGreater(len(lines), 2)
         self.assertEqual(bottom, 72 + 24 + (len(lines) - 1) * 30)
-        self.assertEqual(self.slide.group("next").text(80, bottom, 400, "Heading\n标题", size=32),
-                         bottom + 40 + 38.4)
+        # Reserve a gutter between the two independent playback groups.
+        next_y = bottom + 16
+        self.assertEqual(self.slide.group("next").text(80, next_y, 400, "Heading\n标题", size=32),
+                         next_y + 40 + 38.4)
         root = self.check_page()
         text = root[1][0]
         self.assertEqual(text.get("y"), "89")
@@ -506,7 +508,7 @@ class PageTests(unittest.TestCase):
         expected = max(measure_text(line, size=20, family=self.slide.font) for line in lines)
         self.assertGreaterEqual(width, expected - 1e-8)
         self.assertAlmostEqual(width, expected, delta=0.01)
-        self.assertAlmostEqual(float(root[2][0].get("y")), bottom + 0.85 * 32)
+        self.assertAlmostEqual(float(root[2][0].get("y")), next_y + 0.85 * 32)
         self.assertEqual(root[2][0][0].get("dy"), "40")
         self.assertIn("—", self.slide.render())
 
@@ -656,6 +658,47 @@ class PageTests(unittest.TestCase):
         self.assertEqual(metrics["dy"], metrics["ascent"] + metrics["descent"])
         bottom = self.slide.group("formula").text(50, 31.7, 240, leading=1.0, spans=spans)
         self.assertEqual(31.7 + metrics["height"], bottom)
+
+    def test_accent_bar_fits_only_enclosed_text_including_wrapped_lines(self) -> None:
+        g = self.slide.group("copy")
+        g.text(64, 40, 460, "Outside the bar", size=25)
+        for index, copy in enumerate(("Short", "Two lines\nincluding the final row")):
+            top = 120 + index * 180
+            with g.accent_bar(64, width=3, fill="#225588"):
+                bottom = g.text(88, top, 360, "Title", size=24, weight="bold")
+                g.text(88, bottom + 14, 360, copy, size=18, leading=1.5)
+        page = self.check_page()
+        bars = page.findall(".//{*}g/{*}rect")
+        self.assertEqual(len(bars), 2)
+        for index, bar in enumerate(bars):
+            self.assertEqual(float(bar.get("y")), 120 + index * 180)
+            self.assertAlmostEqual(float(bar.get("height")), 24 * 1.2 + 14 + 18 * 0.95 + index * 27)
+
+    def test_accent_bar_uses_placed_ink_and_recovers_from_empty_scope(self) -> None:
+        g = self.slide.group("copy")
+        with self.assertRaisesRegex(ValueError, "text"):
+            with g.accent_bar(64, fill="#225588"):
+                pass
+        with g.accent_bar(64, fill="#225588"):
+            g.text_box((88, 160, 400, 100), "Measured", size=20)
+        bar = self.check_page().find(".//{*}g/{*}rect")
+        self.assertAlmostEqual(float(bar.get("y")), 200.5)
+        self.assertAlmostEqual(float(bar.get("height")), 19)
+
+    def test_accent_bar_remeasures_automatic_wrap_and_rejects_ambiguous_scopes(self) -> None:
+        g = self.slide.group("summary")
+        copy = "Measured lines can wrap when the column narrows."
+        with g.accent_bar(64, fill="#225588"):
+            with self.assertRaisesRegex(ValueError, "current accent bar"):
+                with g.accent_bar(80, fill="#225588"):
+                    pass
+            with self.assertRaisesRegex(ValueError, "unrotated"):
+                g.text(90, 140, 190, copy, size=20, rotate=10)
+            bottom = g.text(90, 140, 190, copy, size=20)
+        page = self.check_page()
+        self.assertGreater(len(page.findall(".//{*}tspan")), 0)
+        bar = page.find(".//{*}g/{*}rect")
+        self.assertAlmostEqual(float(bar.get("height")), bottom - 140 - 5)
 
     def test_valign_centers_ink_and_returns_the_full_placed_bottom(self) -> None:
         cases = [
@@ -1075,7 +1118,20 @@ class PageTests(unittest.TestCase):
         self.assertIs(g.ring(200, 200, 90, 70, sweep_deg=420, stroke="#123456", stroke_width=1), g)
         g.ring(200, 200, 90, 70, sweep_deg=240)
         g.arc(200, 200, 100, start_deg=0, sweep_deg=90, marker_end="open_arrow")
-        whole, segment, arc = self.check_page().findall("./{*}g/{*}path")
+        g.arc(200, 200, 100, start_deg=0, sweep_deg=-90, stroke_width=6)
+        g.rule(20, 320, 120, 320, stroke_width=3)
+        self.slide.rule(20, 340, 120, 340, stroke_width=2.5)
+        root = self.check_page()
+        whole, segment, arc, ccw_arc = root.findall("./{*}g/{*}path")
+        self.assertEqual(arc.get("stroke-width"), "4")
+        self.assertEqual(ccw_arc.get("stroke-width"), "6")
+        self.assertEqual(root.find("./{*}g/{*}line").get("stroke-width"), "3")
+        self.assertEqual(root.find("./{*}line").get("stroke-width"), "2.5")
+        with self.assertRaises(ValueError):
+            g.arc(200, 200, 90, width=2, stroke_width=4)
+        for obj in (self.slide, g):
+            with self.assertRaises(ValueError):
+                obj.rule(20, 360, 120, 360, width=1, stroke_width=2)
         self.assertNotIn("fill-rule", whole.attrib)
         self.assertEqual(whole.get("d").count("A"), 4)
         self.assertEqual(whole.get("d").count("Z"), 2)
@@ -1084,12 +1140,27 @@ class PageTests(unittest.TestCase):
         self.assertTrue(segment.get("d").endswith(" A 70 70 0 1 0 200 130 Z"))
         self.assertEqual(segment.get("d").count("M"), 1)
         self.assertEqual(arc.get("d"), "M 300 200 A 100 100 0 0 1 200 300")
+        self.assertEqual(ccw_arc.get("d"), "M 300 200 A 100 100 0 0 0 200 100")
         self.assertEqual((arc.get("fill"), arc.get("stroke-linecap")), ("none", "round"))
         for r in (0, 90, 100):
             with self.assertRaises(ValueError):
                 g.ring(200, 200, 90, r)
         with self.assertRaises(ValueError):
             g.arc(200, 200, 90, cap="flat")
+        for bad_angle in (True, False):
+            with self.subTest(bad_angle=bad_angle), self.assertRaises(ValueError):
+                g.arc(200, 200, 90, start_deg=0, sweep_deg=bad_angle)
+        g.preset("roundRect", 20, 40, 120, 40, fill="#1E293B", fill_opacity=0.84, stroke="#7CFF4F", stroke_opacity=0.5)
+        rendered = self.check_page()
+        preset_node = rendered.find(".//{*}g[@data-pptx-prst='roundRect']")
+        self.assertEqual(preset_node.get("fill-opacity"), "0.84")
+        self.assertEqual(preset_node.get("stroke-opacity"), "0.5")
+        for bad_key in ("subsea_capex", "UpperCase", "bad--key", "-leading"):
+            with self.subTest(bad_key=bad_key):
+                with self.assertRaisesRegex(ValueError, "kebab-case"):
+                    self.slide.chart(bad_key, {"type": "column_chart"})
+                with self.assertRaisesRegex(ValueError, "kebab-case"):
+                    self.slide.table(bad_key, {"type": "record_table"})
 
     def test_zero_value_in_its_own_group_can_be_drawn_later(self) -> None:
         self.slide.group("track").ring(200, 200, 90, 70, fill="#DDDDDD")
@@ -1635,6 +1706,13 @@ class PageTests(unittest.TestCase):
             p.relative_to(self.project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
         })
 
+    def test_describe_text_lists_live_placement_api(self) -> None:
+        text = _run_cli("svg_slide.py", "describe", "text")
+        for term in ("Slide.measure_text(", "Group.text(", "Group.accent_bar(", "Group.text_box(", "box_h"):
+            self.assertIn(term, text)
+        with self.assertRaisesRegex(AssertionError, "data_visual_svg.py describe TYPE"):
+            _run_cli("svg_slide.py", "describe", "table")
+
     def test_describe_cli(self) -> None:
         card = _run_cli("svg_slide.py", "describe")
         self.assertLess(len(card), 5000)
@@ -1647,7 +1725,7 @@ class PageTests(unittest.TestCase):
         self.assertIn("scripts/{build_slides,deck_common,slide_NN}.py", card.splitlines()[0])
         for word in ('role="footer"', "g.subgroup(", '"font":', '"fill":grad', "g.path(", "Rect", "Grid", "Slide",
                      "Group", "top-of-box", 'valign="middle"', "box_h=", "bottom_y", "text(", "spans=",
-                     "bg_photo(", "g.photo(", "rule(",
+                     "bg_photo(", "g.photo(", "rule(", "g.accent_bar(",
                      "linear_gradient(", "radial_gradient(", "drop_shadow(", "glow(", "pattern(", 'bg="none"',
                      "ring(", "arc(", "g.line(", "marker_end=", "dash=", "rotate=", "filter=shadow", "rx=",
                      "connector(", "native_object(", "diagram(", "word_cloud",
@@ -1761,3 +1839,89 @@ class SlideHashSyncTests(unittest.TestCase):
         self.assertEqual(self.manifest.read_bytes(), before)
         self.assertEqual(self.page.read_bytes(), original)
         self.assertEqual(second.read_bytes(), original)
+
+    def test_slide_bg_none_omits_flat_rect_and_supports_visuals_and_background(self) -> None:
+        slide = Slide(1280, 720, bg=None, project_path=self.project)
+        with slide.group("body") as g:
+            g.text(72, 100, 400, "Structured content", size=20)
+        slide.chart("sales", {
+            "type": "column_chart",
+            "frame": [72, 160, 480, 260],
+            "categories": ["A", "B"],
+            "series": [{"name": "N", "values": [3, 7]}],
+        })
+        slide.diagram("steps", {
+            "kind": "sequence",
+            "item_style": "underline",
+            "frame": [600, 160, 520, 140],
+            "nodes": [{"id": "a", "title": "A"}, {"id": "b", "title": "B"}],
+            "theme": {
+                "border": "#22778A", "text": "#123456", "secondary_text": "#445566",
+                "accent": "#22778A", "title_size": 24, "body_size": 18,
+            },
+        })
+        root = ET.parse(slide.save(self.page)).getroot()
+        direct_rects = [el for el in root if el.tag.endswith("}rect")]
+        self.assertEqual(direct_rects, [])
+
+        slide.background("#F5F2EB")
+        root_after = ET.parse(slide.save(self.page.with_name("02.svg"))).getroot()
+        first_direct = [el for el in root_after if not el.tag.endswith("}defs")][0]
+        self.assertTrue(first_direct.tag.endswith("}rect"))
+        self.assertEqual(first_direct.get("fill"), "#F5F2EB")
+
+    def test_preset_accepts_adjust_alias_on_slide_and_group(self) -> None:
+        slide = Slide(1280, 720, project_path=self.project)
+        slide.preset("roundRect", 72, 72, 200, 80, fill="#1F3A6B", adjust={"adj": 25000})
+        with slide.group("card") as g:
+            g.preset("roundRect", 72, 180, 200, 80, fill="#C94A29", adjust={"adj": 30000})
+            with self.assertRaisesRegex(ValueError, "adjust or adjustments"):
+                g.preset("roundRect", 300, 180, 200, 80, fill="#1F3A6B", adjust={"adj": 20000}, adjustments={"adj": 25000})
+        root = ET.parse(slide.save(self.page)).getroot()
+        presets = [el for el in root.iter() if el.get("data-pptx-prst") == "roundRect"]
+        self.assertEqual(len(presets), 2)
+
+    def test_boolean_accepts_filter_argument(self) -> None:
+        slide = Slide(1280, 720, project_path=self.project)
+        shadow = slide.drop_shadow("cut-shadow", dx=2, dy=4, blur=6, opacity=0.35)
+        with slide.group("aperture") as g:
+            g.boolean(
+                "subtract",
+                [
+                    {"type": "rect", "x": 100, "y": 100, "width": 300, "height": 300},
+                    {"type": "circle", "cx": 250, "cy": 250, "r": 80},
+                ],
+                fill="#1E2748",
+                filter=shadow,
+            )
+        root = ET.parse(slide.save(self.page)).getroot()
+        paths = [el for el in root.iter() if el.tag.endswith("}path")]
+        self.assertEqual(len(paths), 1)
+        self.assertEqual(paths[0].get("filter"), "url(#cut-shadow)")
+
+    def test_text_accepts_italic_boolean_shorthand(self) -> None:
+        slide = Slide(1280, 720, project_path=self.project)
+        with slide.group("note") as g:
+            g.text(72, 72, 400, "Illustrative cohort", size=18, italic=True)
+            with self.assertRaisesRegex(ValueError, "italic"):
+                g.text(72, 120, 400, "Conflict", size=18, italic=True, style="oblique")
+            for value in ("false", 0, 1, None):
+                with self.subTest(italic=value), self.assertRaisesRegex(ValueError, "italic must be a boolean"):
+                    g.text(72, 120, 400, "Invalid", italic=value)
+        root = ET.parse(slide.save(self.page)).getroot()
+        texts = [el for el in root.iter() if el.tag.endswith("}text")]
+        self.assertEqual(len(texts), 1)
+        self.assertEqual(texts[0].get("font-style"), "italic")
+
+    def test_preset_non_mapping_adjust_raises_clear_value_error(self) -> None:
+        from pptx_to_svg.preset_authoring import render_preset_clip_path_fragment
+
+        slide = Slide(1280, 720, project_path=self.project)
+        group = slide.group("card")
+        frame = (72, 72, 200, 80)
+        for value in ([9000], [], 0, False, ""):
+            for draw in (slide.preset, group.preset, slide.preset_layout):
+                with self.subTest(adjust=value, draw=draw), self.assertRaisesRegex(ValueError, "mapping"):
+                    draw("snip1Rect", *frame, adjust=value)
+            with self.subTest(clip=value), self.assertRaisesRegex(ValueError, "mapping"):
+                render_preset_clip_path_fragment("snip1Rect", frame, adjustments=value, element_id="clip")

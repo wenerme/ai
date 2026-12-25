@@ -14,15 +14,7 @@ keywords: Ultralytics, SAM3, SAM, transformer, layers, utilities, deep learning,
 
 <hr>
 
-## ::: ultralytics.models.sam.sam3.model_misc.LayerScale
-
-<hr>
-
 ## ::: ultralytics.models.sam.sam3.model_misc.TransformerWrapper
-
-<hr>
-
-## ::: ultralytics.models.sam.sam3.model_misc.get_valid_ratio
 
 <hr>
 

@@ -48,8 +48,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 128000,
-    "inputCost": 0.045,
-    "outputCost": 0.09
+    "inputCost": 0.09,
+    "outputCost": 0.18
   },
   {
     "model": "engy/deepseek-v4.1-flash",
@@ -163,7 +163,7 @@ for await (const chunk of stream.textStream) {
     "model": "engy/kimi-k3.1-pro",
     "imageInput": true,
     "audioInput": false,
-    "videoInput": true,
+    "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,

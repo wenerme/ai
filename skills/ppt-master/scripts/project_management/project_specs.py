@@ -917,6 +917,23 @@ def _unrestricted_conflicts(fields: dict[str, str], text: str) -> list[str]:
     return conflicts
 
 
+_ABBREV_DOT_RE = re.compile(
+    # References need a following identifier, e.g. Fig. S1, Eq. (2), Tab. IV.
+    r"\b(?i:figs?|tabs?|eqs?|secs?|chs?|nos?|vols?|pp?)\."
+    r"(?=\s+[(\[]?(?:[A-Z]?\d|[IVXLCDM]+\b|[A-Z](?=[.,;:)\]\-]|$)))"
+    r"|\b(?i:vs|e\.g|i\.e|dr|prof|mr|mrs)\.(?=\s+\S)"
+    r"|\bMs\.(?=\s+[A-Z])"
+    # Units and suffixes can end sentences. Require evidence of continuation.
+    r"|\b(?i:et\s+al|etc|inc|ltd|corp|approx|est|ms|min|max)\.(?=\s+[a-z0-9])"
+)
+
+
+def _count_sentences(text: str) -> int:
+    """Count sentences while ignoring standard English abbreviations like Fig. or vs."""
+    cleaned = _ABBREV_DOT_RE.sub(lambda match: match.group(0)[:-1], text)
+    return len(re.findall(r"[。！？!?]+|\.(?=\s|$)|[^。！？!?.\s]$", cleaned))
+
+
 def _validate_slides(
     *,
     markdown_name: str,
@@ -937,7 +954,7 @@ def _validate_slides(
         except ValueError as exc:
             errors.append(f"{prefix}§I {exc}")
     coverage = info.get("Required Coverage", "")
-    if len(re.findall(r"[。！？!?]+|\.(?=\s|$)|[^。！？!?.\s]$", coverage)) > 3:
+    if _count_sentences(coverage) > 3:
         errors.append(f"{prefix}Required Coverage must contain at most three sentences")
 
     outline = matched.get(str(slide_contract["section"]))

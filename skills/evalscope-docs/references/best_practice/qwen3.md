@@ -72,9 +72,9 @@ evalscope perf \
 
 Example output:
 
-[image.png]
+![Performance summary for the hosted Qwen3 API](https://sail-moe.oss-cn-hangzhou.aliyuncs.com/yunlin/images/evalscope/doc/guides/20261225-578f5df9/qwen3/api-performance-summary.webp)
 
-[image.png]
+![Latency and throughput percentiles for the hosted Qwen3 API](https://sail-moe.oss-cn-hangzhou.aliyuncs.com/yunlin/images/evalscope/doc/guides/20261225-578f5df9/qwen3/api-performance-percentiles.webp)
 
 ### Local Model Service Performance Evaluation
 
@@ -101,9 +101,9 @@ For detailed parameter explanations, refer to [Performance Evaluation](https://e
 
 Example output:
 
-[image.png]
+![Performance summary for the local Qwen3 service](https://sail-moe.oss-cn-hangzhou.aliyuncs.com/yunlin/images/evalscope/doc/guides/20261225-578f5df9/qwen3/local-performance-summary.webp)
 
-[image.png]
+![Latency and throughput percentiles for the local Qwen3 service](https://sail-moe.oss-cn-hangzhou.aliyuncs.com/yunlin/images/evalscope/doc/guides/20261225-578f5df9/qwen3/local-performance-percentiles.webp)
 
 ## Model Capability Evaluation
 
@@ -274,7 +274,7 @@ evalscope service
 
 Select the evaluation report and click load to view the model's output for each question and overall accuracy:
 
-[image.png]
+![Qwen3 evaluation report across benchmarks](https://sail-moe.oss-cn-hangzhou.aliyuncs.com/yunlin/images/evalscope/doc/guides/20261225-578f5df9/qwen3/evaluation-report.webp)
 
 ## Model Thinking Efficiency Evaluation
 
@@ -289,7 +289,7 @@ Next, we will measure the thinking efficiency of the Qwen-32B model using the [M
 
 Test results:
 
-[image.png]
+![Reasoning efficiency of Qwen3 and other models on MATH-500](https://sail-moe.oss-cn-hangzhou.aliyuncs.com/yunlin/images/evalscope/doc/guides/20261225-578f5df9/qwen3/math-500-model-comparison.webp)
 
 From the graph, we can conclude the following:
 

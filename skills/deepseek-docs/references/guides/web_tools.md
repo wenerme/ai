@@ -2,7 +2,7 @@
 
 DeepSeek 提供两个服务端工具，在对话中提供与 DeepSeek 网页端相同的联网搜索、深度思考搜索与阅读链接。是否联网由模型判断，搜索和抓取都在服务端完成，客户端不需要执行任何工具。
 
-这两个工具为对话场景设计，用于[构建 Chatbot](build_a_chatbot.md)。如果要在 Agent 或自己的程序里搜索和抓取网页，请使用 [网页搜索与抓取](search.md) 接口。
+这两个工具为对话场景设计，用于[构建 Chatbot](build_a_chatbot.md)。如果要在 Agent 或自己的程序里搜索和抓取网页，请使用 [网页搜索](search.md) 与 [网页抓取](fetch.md) 接口。
 
 | 能力                               | 开启方式                          | 说明                              |
 | -------------------------------- | ----------------------------- | ------------------------------- |
@@ -183,6 +183,8 @@ curl https://api.deepseek.com/chat/completions \
 - 每条结果多一个 `image_url` 字段，是图片在原网站上的地址，仅供展示。它可能不存在，也不保证能访问。
 
 计费见 [用量与计费](#billing)。
+
+如需在对话之外通过图片搜索，请使用 [Search API](search.md#image-search)。
 
 ***
 
@@ -626,7 +628,7 @@ curl https://api.deepseek.com/beta/chat/completions \
 | `server_tool_use.web_search_requests`、`web_fetch_requests`     | 响应中搜索结果块、抓取结果块的数量（含错误块）  |
 | `server_tool_use.tool_search`、`tool_fetch`、`tool_image_search` | 搜索次数（不含图片搜索）、抓取次数、图片搜索次数 |
 
-这些服务端工具不计费（文字搜索、图片搜索与网页抓取），只有模型 Token 用量计费。
+这些服务端工具不计费（文本搜索、图片搜索与网页抓取），只有模型 Token 用量计费。
 
 ***
 

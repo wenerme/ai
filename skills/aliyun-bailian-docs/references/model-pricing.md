@@ -16112,11 +16112,49 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th><th style={{ verticalAlign: "top" }}><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash</span></td><td style={{ verticalAlign: "top" }}>0.8元/百万 Token</td><td style={{ verticalAlign: "top" }}>2.7元/百万 Token</td><td style={{ verticalAlign: "top" }}>100万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash</span></td><td style={{ verticalAlign: "top" }}>0.00022元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th><th><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash</td><td>0.8元/百万 Token</td><td>2.7元/百万 Token</td><td>100万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash</td><td>0.00022元/秒</td><td>不计费</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40%" }} /><col style={{ width: "15%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>服务部署范围</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>1.094元/百万 Token</td><td style={{ verticalAlign: "top" }}>3.427元/百万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>0.00026元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "15%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th><th>输出单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash</td><td>国际</td><td>1.094元/百万 Token</td><td>3.427元/百万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash</td><td>国际</td><td>0.00026元/秒</td><td>不计费</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16133,17 +16171,55 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th><th style={{ verticalAlign: "top" }}><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash-streaming</span></td><td style={{ verticalAlign: "top" }}>6元/百万 Token</td><td style={{ verticalAlign: "top" }}>4.5元/百万 Token</td><td style={{ verticalAlign: "top" }}>100万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash-streaming</span></td><td style={{ verticalAlign: "top" }}>0.00033元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th><th><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-streaming</td><td>6元/百万 Token</td><td>4.5元/百万 Token</td><td>100万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>0.00033元/秒</td><td>不计费</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40%" }} /><col style={{ width: "15%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>服务部署范围</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash-streaming</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>6.781元/百万 Token</td><td style={{ verticalAlign: "top" }}>5.104元/百万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash-streaming</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>0.00066元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "15%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th><th>输出单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-streaming</td><td>国际</td><td>6.781元/百万 Token</td><td>5.104元/百万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>国际</td><td>0.00066元/秒</td><td>不计费</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
     部署范围：欧盟
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "50%" }} />
 
@@ -16152,9 +16228,14 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
         <col style={{ width: "25%" }} />
       </colgroup>
 
-      <thead><tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th></tr></thead>
-      <tbody><tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>0.00066 元/秒</td><td>不计费</td></tr></tbody>
-    </table>
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>0.00066 元/秒</td><td>不计费</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16171,11 +16252,49 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th><th style={{ verticalAlign: "top" }}><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash-filetrans</span></td><td style={{ verticalAlign: "top" }}>0.8元/百万 Token</td><td style={{ verticalAlign: "top" }}>2.7元/百万 Token</td><td style={{ verticalAlign: "top" }}>100万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash-filetrans</span></td><td style={{ verticalAlign: "top" }}>0.00022元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th><th><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-filetrans</td><td>0.8元/百万 Token</td><td>2.7元/百万 Token</td><td>100万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-filetrans</td><td>0.00022元/秒</td><td>不计费</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40%" }} /><col style={{ width: "15%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>服务部署范围</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-asr-flash-filetrans</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>1.094元/百万 Token</td><td style={{ verticalAlign: "top" }}>3.427元/百万 Token</td></tr><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.0-asr-flash-filetrans</span></td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>0.00026元/秒</td><td style={{ verticalAlign: "top" }}>不计费</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
+
+        <col style={{ width: "15%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th><th>输出单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-filetrans</td><td>国际</td><td>1.094元/百万 Token</td><td>3.427元/百万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-asr-flash-filetrans</td><td>国际</td><td>0.00026元/秒</td><td>不计费</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16189,11 +16308,47 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}>模型 ID（Model ID）</th><th style={{ verticalAlign: "top" }}>输入单价（每百万Token）</th><th style={{ verticalAlign: "top" }}>输出单价（每百万Token）</th><th style={{ verticalAlign: "top" }}><p>免费额度<a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}>qwen-audio-3.1-asr-flash-message</td><td style={{ verticalAlign: "top" }}>6元</td><td style={{ verticalAlign: "top" }}>4.5元</td><td style={{ verticalAlign: "top" }}>100万Token</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万Token）</th><th>输出单价（每百万Token）</th><th><p>免费额度<a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-message</td><td>6元</td><td>4.5元</td><td>100万Token</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "38%" }} /><col style={{ width: "16%" }} /><col style={{ width: "23%" }} /><col style={{ width: "23%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}>模型 ID（Model ID）</th><th style={{ verticalAlign: "top" }}>服务部署范围</th><th style={{ verticalAlign: "top" }}>输入单价（每百万Token）</th><th style={{ verticalAlign: "top" }}>输出单价（每百万Token）</th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}>qwen-audio-3.1-asr-flash-message</td><td style={{ verticalAlign: "top" }}>国际</td><td style={{ verticalAlign: "top" }}>6.781元</td><td style={{ verticalAlign: "top" }}>5.104元</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "38%" }} />
+
+        <col style={{ width: "16%" }} />
+
+        <col style={{ width: "23%" }} />
+
+        <col style={{ width: "23%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价（每百万Token）</th><th>输出单价（每百万Token）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-asr-flash-message</td><td>国际</td><td>6.781元</td><td>5.104元</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16207,7 +16362,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
   <Tab title="华北2（北京）">
     计费规则：按输入音频的秒数计费，输出不计费。
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "25%" }} />
 
@@ -16220,19 +16375,11 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
       <thead>
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
+          <th>模型 ID（Model ID）</th>
+          <th>输入单价</th>
+          <th>输出单价</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输出单价</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
+          <th>
             <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
 
             <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
@@ -16241,55 +16388,16 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-asr-flash-filetrans
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00022元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            不计费
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-asr-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00022元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            不计费
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
+        <tr><td>qwen3-asr-flash-filetrans</td><td>0.00022元/秒</td><td>不计费</td><td>无</td></tr>
+        <tr><td>qwen3-asr-flash</td><td>0.00022元/秒</td><td>不计费</td><td>无</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
     计费规则：按输入音频的秒数计费，输出不计费。
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-asr-flash</p></td><td style={{ verticalAlign: "top" }}><p>美国</p></td><td style={{ verticalAlign: "top" }}><p>0.000035元/秒</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>不计费</p></td></tr></tbody></table>
-  </Tab>
-
-  <Tab title="新加坡">
-    计费规则：按输入音频的秒数计费，输出不计费。
-
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "25%" }} />
 
@@ -16301,63 +16409,38 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输出单价</strong>
-          </th>
-        </tr>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th><th>输出单价</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-asr-flash-filetrans
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00026元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            不计费
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-asr-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00026元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            不计费
-          </td>
-        </tr>
+        <tr><td>qwen3-asr-flash</td><td>美国</td><td>0.000035元/秒</td><td>不计费</td></tr>
       </tbody>
-    </table>
+    </Table>
+  </Tab>
+
+  <Tab title="新加坡">
+    计费规则：按输入音频的秒数计费，输出不计费。
+
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th><th>输出单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3-asr-flash-filetrans</td><td>国际</td><td>0.00026元/秒</td><td>不计费</td></tr>
+        <tr><td>qwen3-asr-flash</td><td>国际</td><td>0.00026元/秒</td><td>不计费</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16371,7 +16454,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.42%" }} />
 
@@ -16382,15 +16465,10 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
       <thead>
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
+          <th>模型 ID（Model ID）</th>
+          <th>输入单价</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
+          <th>
             <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
 
             <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
@@ -16399,25 +16477,13 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-asr-flash-realtime
-          </td>
-
-          <td rowSpan={3} style={{ verticalAlign: "top" }}>
-            0.00033元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
+        <tr><td>qwen3-asr-flash-realtime</td><td>0.00033元/秒</td><td>无</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.33%" }} />
 
@@ -16427,37 +16493,13 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-        </tr>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3-asr-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td rowSpan={3} style={{ verticalAlign: "top" }}>
-            0.00066元/秒
-          </td>
-        </tr>
+        <tr><td>qwen3-asr-flash-realtime</td><td>国际</td><td>0.00066元/秒</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16473,7 +16515,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.42%" }} />
 
@@ -16484,15 +16526,10 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
       <thead>
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
+          <th>模型 ID（Model ID）</th>
+          <th>输入单价</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
+          <th>
             <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
 
             <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
@@ -16501,39 +16538,14 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00022元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr-flash-2026-06-15
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00022元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
-          </td>
-        </tr>
+        <tr><td>fun-asr</td><td>0.00022元/秒</td><td>无</td></tr>
+        <tr><td>fun-asr-flash-2026-06-15</td><td>0.00022元/秒</td><td>36,000秒（10小时）</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.33%" }} />
 
@@ -16543,51 +16555,14 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-        </tr>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00026元/秒
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr-flash-2026-06-15
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00026元/秒
-          </td>
-        </tr>
+        <tr><td>fun-asr</td><td>国际</td><td>0.00026元/秒</td></tr>
+        <tr><td>fun-asr-flash-2026-06-15</td><td>国际</td><td>0.00026元/秒</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16597,7 +16572,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.42%" }} />
 
@@ -16608,15 +16583,10 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
       <thead>
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
+          <th>模型 ID（Model ID）</th>
+          <th>输入单价</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
+          <th>
             <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
 
             <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
@@ -16625,83 +16595,44 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00033元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
-          </td>
-        </tr>
+        <tr><td>fun-asr-realtime</td><td>0.00033元/秒</td><td>36,000秒（10小时）</td></tr>
+        <tr><td>fun-asr-realtime-2026-02-28</td><td>0.00033元/秒</td><td>无</td></tr>
+        <tr><td>fun-asr-mtl-realtime-2025-12-10</td><td>0.00033元/秒</td><td>无</td></tr>
 
         <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr-realtime-2026-02-28
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00033元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr-mtl-realtime-2025-12-10
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00033元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
+          <td>
             fun-asr-flash-8k-realtime
 
             > 当前能力等同于fun-asr-flash-8k-realtime-2026-01-28
           </td>
 
-          <td style={{ verticalAlign: "top" }}>
-            0.00022元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            36,000秒（10小时）
-          </td>
+          <td>0.00022元/秒</td>
+          <td>36,000秒（10小时）</td>
         </tr>
 
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            fun-asr-flash-8k-realtime-2026-01-28
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            0.00022元/秒
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
+        <tr><td>fun-asr-flash-8k-realtime-2026-01-28</td><td>0.00022元/秒</td><td>无</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-asr-realtime</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.00066元/秒</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-asr-realtime</td><td>国际</td><td>0.00066元/秒</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16713,7 +16644,24 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00008元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00008元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>paraformer-v2</td><td>0.00008元/秒</td><td>无</td></tr>
+        <tr><td>paraformer-8k-v2</td><td>0.00008元/秒</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16723,7 +16671,24 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "37.72%" }} /><col style={{ width: "24.56%" }} /><col style={{ width: "37.72%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00024元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>paraformer-realtime-8k-v2</p></td><td style={{ verticalAlign: "top" }}><p>0.00024元/秒</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "37.72%" }} />
+
+        <col style={{ width: "24.56%" }} />
+
+        <col style={{ width: "37.72%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>paraformer-realtime-v2</td><td>0.00024元/秒</td><td>无</td></tr>
+        <tr><td>paraformer-realtime-8k-v2</td><td>0.00024元/秒</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16747,28 +16712,41 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "30%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "30%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价（每百万 Token）</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价（每百万 Token）</strong></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼或模型发布之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}>qwen-audio-3.1-tts-flash</td><td style={{ verticalAlign: "top" }}>1.5元</td><td style={{ verticalAlign: "top" }}>12元</td><td style={{ verticalAlign: "top" }}>100万 Token</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "30%" }} />
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "30%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万 Token）</th><th>输出单价（每百万 Token）</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼或模型发布之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-tts-flash</td><td>1.5元</td><td>12元</td><td>100万 Token</td></tr>
+      </tbody>
+    </Table>
+
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.333333%" }} />
 
         <col style={{ width: "33.333333%" }} />
 
-        <col style={{ width: "33.333333%" }} />
+        <col style={{ width: "33.333334%" }} />
       </colgroup>
 
       <thead>
         <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
+          <th>模型 ID（Model ID）</th>
+          <th>输入单价（每万字符）</th>
 
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价（每万字符）</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
+          <th>
             <strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a>
 
             <sup>有效期：自开通百炼或模型发布之日起90天内（以较晚者为准）</sup>
@@ -16777,123 +16755,51 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-tts-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1.4元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1万字符
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-tts-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1.4元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-tts-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-tts-plus</td><td>1.4元</td><td>1万字符</td></tr>
+        <tr><td>qwen-audio-3.0-tts-plus</td><td>1.4元</td><td>无</td></tr>
+        <tr><td>qwen-audio-3.0-tts-flash</td><td>1元</td><td>无</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40%" }} /><col style={{ width: "30%" }} /><col style={{ width: "30%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价（每百万 Token）</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价（每百万 Token）</strong></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}>qwen-audio-3.1-tts-flash</td><td style={{ verticalAlign: "top" }}>1.677元</td><td style={{ verticalAlign: "top" }}>13.636元</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "40%" }} />
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+        <col style={{ width: "30%" }} />
+
+        <col style={{ width: "30%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万 Token）</th><th>输出单价（每百万 Token）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-tts-flash</td><td>1.677元</td><td>13.636元</td></tr>
+      </tbody>
+    </Table>
+
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "33.333333%" }} />
 
         <col style={{ width: "33.333333%" }} />
 
-        <col style={{ width: "33.333333%" }} />
+        <col style={{ width: "33.333334%" }} />
       </colgroup>
 
       <thead>
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入单价（每万字符）</strong>
-          </th>
-        </tr>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价（每万字符）</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.1-tts-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            2.19元
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-tts-plus
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1.49884元
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen-audio-3.0-tts-flash
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            1.12413元
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-tts-plus</td><td>国际</td><td>2.19元</td></tr>
+        <tr><td>qwen-audio-3.0-tts-plus</td><td>国际</td><td>1.49884元</td></tr>
+        <tr><td>qwen-audio-3.0-tts-flash</td><td>国际</td><td>1.12413元</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
@@ -16943,13 +16849,50 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
   <Tab title="华北2（北京）">
     计费规则：按输入文本的字符数计费，输出不计费。
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3.5-plus</p></td><td style={{ verticalAlign: "top" }}><p>1.5元</p></td><td style={{ verticalAlign: "top" }}><p>1万字符</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3.5-flash</p></td><td style={{ verticalAlign: "top" }}><p>0.8元</p></td><td style={{ verticalAlign: "top" }}><p>1万字符</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-plus</p></td><td style={{ verticalAlign: "top" }}><p>2元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-flash</p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v2</p></td><td style={{ verticalAlign: "top" }}><p>2元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价（每万字符）</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>cosyvoice-v3.5-plus</td><td>1.5元</td><td>1万字符</td></tr>
+        <tr><td>cosyvoice-v3.5-flash</td><td>0.8元</td><td>1万字符</td></tr>
+        <tr><td>cosyvoice-v3-plus</td><td>2元</td><td>无</td></tr>
+        <tr><td>cosyvoice-v3-flash</td><td>1元</td><td>无</td></tr>
+        <tr><td>cosyvoice-v2</td><td>2元</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
     计费规则：按输入文本的字符数计费，输出不计费。
 
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-plus</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p><span>1.9082元</span></p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>cosyvoice-v3-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p><span>0.9541元</span></p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价（每万字符）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>cosyvoice-v3-plus</td><td>国际</td><td>1.9082元</td></tr>
+        <tr><td>cosyvoice-v3-flash</td><td>国际</td><td>0.9541元</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16963,7 +16906,28 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "24.98%" }} /><col style={{ width: "24.98%" }} /><col style={{ width: "24.98%" }} /><col style={{ width: "25.05%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型名称</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>语音合成单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><a href="/zh/model-studio/mini-clone-api">复刻一个音色</a></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>MiniMax/speech-2.8-hd</p></td><td style={{ verticalAlign: "top" }}><p>3.5元</p></td><td style={{ verticalAlign: "top" }}><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>MiniMax/speech-02-hd</p></td><td style={{ verticalAlign: "top" }}><p>3.5元</p></td><td style={{ verticalAlign: "top" }}><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>MiniMax/speech-2.8-turbo</p></td><td style={{ verticalAlign: "top" }}><p>2元</p></td><td style={{ verticalAlign: "top" }}><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>MiniMax/speech-02-turbo</p></td><td style={{ verticalAlign: "top" }}><p>2元</p></td><td style={{ verticalAlign: "top" }}><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "24.98%" }} />
+
+        <col style={{ width: "24.98%" }} />
+
+        <col style={{ width: "24.98%" }} />
+
+        <col style={{ width: "25.06%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型名称</th><th>语音合成单价（每万字符）</th><th><a href="/zh/model-studio/mini-clone-api">复刻一个音色</a></th><th><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>MiniMax/speech-2.8-hd</td><td>3.5元</td><td><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td>无</td></tr>
+        <tr><td>MiniMax/speech-02-hd</td><td>3.5元</td><td><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td>无</td></tr>
+        <tr><td>MiniMax/speech-2.8-turbo</td><td>2元</td><td><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td>无</td></tr>
+        <tr><td>MiniMax/speech-02-turbo</td><td>2元</td><td><p>9.9元</p><p>（在首次使用复刻出来的音色进行语音合成的时候收取）</p></td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -16979,7 +16943,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       <Tab title="千问3-TTS-Flash">
         计费规则：按输入文本的字符数计费，输出不计费。
 
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+        <Table style={{ tableLayout: "fixed" }}>
           <colgroup>
             <col style={{ width: "25%" }} />
 
@@ -16992,19 +16956,11 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
           <thead>
             <tr>
-              <th style={{ verticalAlign: "top" }}>
-                <strong>模型 ID（Model ID）</strong>
-              </th>
+              <th>模型 ID（Model ID）</th>
+              <th>输入单价（每万字符）</th>
+              <th>输出单价</th>
 
-              <th style={{ verticalAlign: "top" }}>
-                <strong>输入单价（每万字符）</strong>
-              </th>
-
-              <th style={{ verticalAlign: "top" }}>
-                <strong>输出单价</strong>
-              </th>
-
-              <th style={{ verticalAlign: "top" }}>
+              <th>
                 <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
 
                 <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
@@ -17013,31 +16969,33 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </thead>
 
           <tbody>
-            <tr>
-              <td style={{ verticalAlign: "top" }}>
-                qwen3-tts-flash
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                0.8元
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                不计费
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                <p>无</p>
-              </td>
-            </tr>
+            <tr><td>qwen3-tts-flash</td><td>0.8元</td><td>不计费</td><td>无</td></tr>
           </tbody>
-        </table>
+        </Table>
       </Tab>
 
       <Tab title="千问-TTS">
         计费规则：按输入Token和输出Token计费。
 
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-tts-flash</p></td><td style={{ verticalAlign: "top" }}><p>1.6元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "25%" }} />
+
+            <col style={{ width: "25%" }} />
+
+            <col style={{ width: "25%" }} />
+
+            <col style={{ width: "25%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万Token）</th><th>输出单价（每百万Token）</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen-tts-flash</td><td>1.6元</td><td>10元</td><td>100万Token</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -17047,7 +17005,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       <Tab title="千问3-TTS-Flash">
         计费规则：按输入文本的字符数计费，输出不计费。
 
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+        <Table style={{ tableLayout: "fixed" }}>
           <colgroup>
             <col style={{ width: "33.33%" }} />
 
@@ -17057,37 +17015,13 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </colgroup>
 
           <thead>
-            <tr>
-              <th style={{ verticalAlign: "top" }}>
-                <strong>模型 ID（Model ID）</strong>
-              </th>
-
-              <th style={{ verticalAlign: "top" }}>
-                <strong>服务部署范围</strong>
-              </th>
-
-              <th style={{ verticalAlign: "top" }}>
-                <strong>输入单价（每万字符）</strong>
-              </th>
-            </tr>
+            <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价（每万字符）</th></tr>
           </thead>
 
           <tbody>
-            <tr>
-              <td style={{ verticalAlign: "top" }}>
-                qwen3-tts-flash
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                国际
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                0.733924元
-              </td>
-            </tr>
+            <tr><td>qwen3-tts-flash</td><td>国际</td><td>0.733924元</td></tr>
           </tbody>
-        </table>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -17105,7 +17039,25 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       <Tab title="千问3-TTS-Flash-Realtime">
         计费规则：按输入文本的字符数计费，输出不计费。
 
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-tts-flash-realtime</p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>不计费</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+        <Table style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "25%" }} />
+
+            <col style={{ width: "25%" }} />
+
+            <col style={{ width: "25%" }} />
+
+            <col style={{ width: "25%" }} />
+          </colgroup>
+
+          <thead>
+            <tr><th>模型 ID（Model ID）</th><th>输入单价（每万字符）</th><th>输出单价</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+          </thead>
+
+          <tbody>
+            <tr><td>qwen3-tts-flash-realtime</td><td>1元</td><td>不计费</td><td>无</td></tr>
+          </tbody>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -17115,7 +17067,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       <Tab title="千问3-TTS-Flash-Realtime">
         计费规则：按输入文本的字符数计费，输出不计费。
 
-        <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+        <Table style={{ tableLayout: "fixed" }}>
           <colgroup>
             <col style={{ width: "33.33%" }} />
 
@@ -17125,37 +17077,13 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
           </colgroup>
 
           <thead>
-            <tr>
-              <th style={{ verticalAlign: "top" }}>
-                <strong>模型 ID（Model ID）</strong>
-              </th>
-
-              <th style={{ verticalAlign: "top" }}>
-                <strong>服务部署范围</strong>
-              </th>
-
-              <th style={{ verticalAlign: "top" }}>
-                <strong>输入单价（每万字符）</strong>
-              </th>
-            </tr>
+            <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价（每万字符）</th></tr>
           </thead>
 
           <tbody>
-            <tr>
-              <td style={{ verticalAlign: "top" }}>
-                qwen3-tts-flash-realtime
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                国际
-              </td>
-
-              <td style={{ verticalAlign: "top" }}>
-                0.954101元
-              </td>
-            </tr>
+            <tr><td>qwen3-tts-flash-realtime</td><td>国际</td><td>0.954101元</td></tr>
           </tbody>
-        </table>
+        </Table>
       </Tab>
     </Tabs>
   </Tab>
@@ -17167,7 +17095,23 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每万字符）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>参见<a href="/zh/model-studio/sambert-java-sdk#57d33631f7doi">模型列表</a></p></td><td style={{ verticalAlign: "top" }}><p>1元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价（每万字符）</th><th><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>参见<a href="/zh/model-studio/sambert-java-sdk#57d33631f7doi">模型列表</a></td><td>1元</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17179,7 +17123,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ tableLayout: "fixed" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "40%" }} />
 
@@ -17205,29 +17149,13 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
-        <tr>
-          <td>
-            qwen-audio-3.1-understanding
-          </td>
-
-          <td>
-            6
-          </td>
-
-          <td>
-            2.7
-          </td>
-
-          <td>
-            100万 Token
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-understanding</td><td>6</td><td>2.7</td><td>100万 Token</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ tableLayout: "fixed" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "40%" }} />
 
@@ -17237,29 +17165,13 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </colgroup>
 
       <thead>
-        <tr>
-          <th>模型 ID</th>
-          <th>输入 (元/每百万 Token)</th>
-          <th>输出 (元/每百万 Token)</th>
-        </tr>
+        <tr><th>模型 ID</th><th>输入 (元/每百万 Token)</th><th>输出 (元/每百万 Token)</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td>
-            qwen-audio-3.1-understanding
-          </td>
-
-          <td>
-            6.563
-          </td>
-
-          <td>
-            2.99
-          </td>
-        </tr>
+        <tr><td>qwen-audio-3.1-understanding</td><td>6.563</td><td>2.99</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17269,7 +17181,25 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "25%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><strong>模型 ID（Model ID）</strong></th><th style={{ verticalAlign: "top" }}><strong>输入单价</strong></th><th style={{ verticalAlign: "top" }}><strong>输出单价</strong></th><th style={{ verticalAlign: "top" }}><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><span>qwen-audio-3.1-captioner</span></td><td style={{ verticalAlign: "top" }}>0.8元/百万 Token</td><td style={{ verticalAlign: "top" }}>2.7元/百万 Token</td><td style={{ verticalAlign: "top" }}>100万 Token</td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th><th><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-captioner</td><td>0.8元/百万 Token</td><td>2.7元/百万 Token</td><td>100万 Token</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17316,11 +17246,63 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>音频</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>音频</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-realtime-plus</span></p></td><td style={{ verticalAlign: "top" }}><p>5元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>150元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-realtime-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>1.5元</p></td><td style={{ verticalAlign: "top" }}><p>6元</p></td><td style={{ verticalAlign: "top" }}><p>4.5元</p></td><td style={{ verticalAlign: "top" }}><p>12元</p></td><td style={{ verticalAlign: "top" }}><p>100万Token</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-realtime-plus</span></p></td><td style={{ verticalAlign: "top" }}><p>5元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>150元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-realtime-flash</span></p></td><td style={{ verticalAlign: "top" }}><p>1.5元</p></td><td style={{ verticalAlign: "top" }}><p>6元</p></td><td style={{ verticalAlign: "top" }}><p>4.5元</p></td><td style={{ verticalAlign: "top" }}><p>12元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666665%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th rowSpan={2}>模型 ID（Model ID）</th><th colSpan={2}>输入单价（每百万Token）</th><th colSpan={2}>输出单价（每百万Token）</th><th rowSpan={2}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+        <tr><th>文本</th><th>音频</th><th>文本</th><th>音频</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-realtime-plus</td><td>5元</td><td>40元</td><td>40元</td><td>150元</td><td>100万Token</td></tr>
+        <tr><td>qwen-audio-3.1-realtime-flash</td><td>1.5元</td><td>6元</td><td>4.5元</td><td>12元</td><td>100万Token</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-plus</td><td>5元</td><td>40元</td><td>40元</td><td>150元</td><td>无</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-flash</td><td>1.5元</td><td>6元</td><td>4.5元</td><td>12元</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /><col style={{ width: "16.666667%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>音频</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>音频</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-realtime-plus</span></p></td><td style={{ verticalAlign: "top" }}><p><span>国际</span></p></td><td style={{ verticalAlign: "top" }}><p>5.833元</p></td><td style={{ verticalAlign: "top" }}><p>46.667元</p></td><td style={{ verticalAlign: "top" }}><p>46.667元</p></td><td style={{ verticalAlign: "top" }}><p>175.002元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.1-realtime-flash</span></p></td><td style={{ verticalAlign: "top" }}><p><span>国际</span></p></td><td style={{ verticalAlign: "top" }}><p>1.677元</p></td><td style={{ verticalAlign: "top" }}><p>6.781元</p></td><td style={{ verticalAlign: "top" }}><p>5.104元</p></td><td style={{ verticalAlign: "top" }}><p>13.636元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-realtime-plus</span></p></td><td style={{ verticalAlign: "top" }}><p><span>国际</span></p></td><td style={{ verticalAlign: "top" }}><p>5.995元</p></td><td style={{ verticalAlign: "top" }}><p>47.963元</p></td><td style={{ verticalAlign: "top" }}><p>47.963元</p></td><td style={{ verticalAlign: "top" }}><p>179.861元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><span>qwen-audio-3.0-realtime-flash</span></p></td><td style={{ verticalAlign: "top" }}><p><span>国际</span></p></td><td style={{ verticalAlign: "top" }}><p>1.677元</p></td><td style={{ verticalAlign: "top" }}><p>6.781元</p></td><td style={{ verticalAlign: "top" }}><p>5.104元</p></td><td style={{ verticalAlign: "top" }}><p>13.636元</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666667%" }} />
+
+        <col style={{ width: "16.666665%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th rowSpan={2}>模型 ID（Model ID）</th><th rowSpan={2}>服务部署范围</th><th colSpan={2}>输入单价（每百万Token）</th><th colSpan={2}>输出单价（每百万Token）</th></tr>
+        <tr><th>文本</th><th>音频</th><th>文本</th><th>音频</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-3.1-realtime-plus</td><td>国际</td><td>5.833元</td><td>46.667元</td><td>46.667元</td><td>175.002元</td></tr>
+        <tr><td>qwen-audio-3.1-realtime-flash</td><td>国际</td><td>1.677元</td><td>6.781元</td><td>5.104元</td><td>13.636元</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-plus</td><td>国际</td><td>5.995元</td><td>47.963元</td><td>47.963元</td><td>179.861元</td></tr>
+        <tr><td>qwen-audio-3.0-realtime-flash</td><td>国际</td><td>1.677元</td><td>6.781元</td><td>5.104元</td><td>13.636元</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17352,145 +17334,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
-      <colgroup>
-        <col style={{ width: "16.67%" }} />
-
-        <col style={{ width: "16.67%" }} />
-
-        <col style={{ width: "16.67%" }} />
-
-        <col style={{ width: "16.67%" }} />
-
-        <col style={{ width: "16.67%" }} />
-
-        <col style={{ width: "16.64%" }} />
-      </colgroup>
-
-      <thead>
-        <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
-
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>输入单价（每百万Token）</strong>
-          </th>
-
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>输出单价（每百万Token）</strong>
-          </th>
-
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
-
-            <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
-          </th>
-        </tr>
-
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入：音频</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入：图片</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输出：文本</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输出：音频</strong>
-          </th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.8-livetranslate-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            40元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            3.3元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            160元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100万Token
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            40元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            3.3元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            160元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime-2026-05-19
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            40元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            3.3元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            100元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            160元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            <p>无</p>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </Tab>
-
-  <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "16.67%" }} />
 
@@ -17507,122 +17351,55 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
       <thead>
         <tr>
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>模型 ID（Model ID）</strong>
-          </th>
+          <th rowSpan={2}>模型 ID（Model ID）</th>
+          <th colSpan={2}>输入单价（每百万Token）</th>
+          <th colSpan={2}>输出单价（每百万Token）</th>
 
-          <th rowSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>服务部署范围</strong>
-          </th>
+          <th rowSpan={2}>
+            <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
 
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>输入单价 (每百万 Token)</strong>
-          </th>
-
-          <th colSpan={2} style={{ verticalAlign: "top" }}>
-            <strong>输出单价 (每百万 Token)</strong>
+            <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
           </th>
         </tr>
 
-        <tr>
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入：音频</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输入：图片</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输出：文本</strong>
-          </th>
-
-          <th style={{ verticalAlign: "top" }}>
-            <strong>输出：音频</strong>
-          </th>
-        </tr>
+        <tr><th>输入：音频</th><th>输入：图片</th><th>输出：文本</th><th>输出：音频</th></tr>
       </thead>
 
       <tbody>
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.8-livetranslate-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            54.688元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            4.01元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            145.835元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            218.752元
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            56.207元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            4.122元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            149.884元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            224.826元
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            qwen3.5-livetranslate-flash-realtime-2026-05-19
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            国际
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            56.207元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            4.122元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            149.884元
-          </td>
-
-          <td style={{ verticalAlign: "top" }}>
-            224.826元
-          </td>
-        </tr>
+        <tr><td>qwen3.8-livetranslate-flash-realtime</td><td>40元</td><td>3.3元</td><td>100元</td><td>160元</td><td>100万Token</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime</td><td>40元</td><td>3.3元</td><td>100元</td><td>160元</td><td>无</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime-2026-05-19</td><td>40元</td><td>3.3元</td><td>100元</td><td>160元</td><td>无</td></tr>
       </tbody>
-    </table>
+    </Table>
+  </Tab>
+
+  <Tab title="新加坡">
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.65%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th rowSpan={2}>模型 ID（Model ID）</th><th rowSpan={2}>服务部署范围</th><th colSpan={2}>输入单价 (每百万 Token)</th><th colSpan={2}>输出单价 (每百万 Token)</th></tr>
+        <tr><th>输入：音频</th><th>输入：图片</th><th>输出：文本</th><th>输出：音频</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3.8-livetranslate-flash-realtime</td><td>国际</td><td>54.688元</td><td>4.01元</td><td>145.835元</td><td>218.752元</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime</td><td>国际</td><td>56.207元</td><td>4.122元</td><td>149.884元</td><td>224.826元</td></tr>
+        <tr><td>qwen3.5-livetranslate-flash-realtime-2026-05-19</td><td>国际</td><td>56.207元</td><td>4.122元</td><td>149.884元</td><td>224.826元</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17636,11 +17413,59 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.64%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输出单价（每百万Token）</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>输入：音频</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入：图片</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：音频</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash-2025-12-01</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>4元</p></td><td style={{ verticalAlign: "top" }}><p>10元</p></td><td style={{ verticalAlign: "top" }}><p>40元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.65%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th rowSpan={2}>模型 ID（Model ID）</th><th colSpan={2}>输入单价（每百万Token）</th><th colSpan={2}>输出单价（每百万Token）</th><th rowSpan={2}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+        <tr><th>输入：音频</th><th>输入：图片</th><th>输出：文本</th><th>输出：音频</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3-livetranslate-flash</td><td>10元</td><td>4元</td><td>10元</td><td>40元</td><td>无</td></tr>
+        <tr><td>qwen3-livetranslate-flash-2025-12-01</td><td>10元</td><td>4元</td><td>10元</td><td>40元</td><td>无</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.67%" }} /><col style={{ width: "16.65%" }} /></colgroup><thead><tr><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th rowSpan={2} style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输入单价 (每百万 Token)</strong></p></th><th colSpan={2} style={{ verticalAlign: "top" }}><p><strong>输出单价 (每百万 Token)</strong></p></th></tr><tr><th style={{ verticalAlign: "top" }}><p><strong>输入：音频</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入：图片</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：文本</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出：音频</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>11.573元</p></td><td style={{ verticalAlign: "top" }}><p>4.629元</p></td><td style={{ verticalAlign: "top" }}><p>11.573元</p></td><td style={{ verticalAlign: "top" }}><p>46.292元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3-livetranslate-flash-2025-12-01</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>11.573元</p></td><td style={{ verticalAlign: "top" }}><p>4.629元</p></td><td style={{ verticalAlign: "top" }}><p>11.573元</p></td><td style={{ verticalAlign: "top" }}><p>46.292元</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.67%" }} />
+
+        <col style={{ width: "16.65%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th rowSpan={2}>模型 ID（Model ID）</th><th rowSpan={2}>服务部署范围</th><th colSpan={2}>输入单价 (每百万 Token)</th><th colSpan={2}>输出单价 (每百万 Token)</th></tr>
+        <tr><th>输入：音频</th><th>输入：图片</th><th>输出：文本</th><th>输出：音频</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen3-livetranslate-flash</td><td>国际</td><td>11.573元</td><td>4.629元</td><td>11.573元</td><td>46.292元</td></tr>
+        <tr><td>qwen3-livetranslate-flash-2025-12-01</td><td>国际</td><td>11.573元</td><td>4.629元</td><td>11.573元</td><td>46.292元</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17658,11 +17483,43 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价（每个音色）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-voice-enrollment</p></td><td style={{ verticalAlign: "top" }}><p>0.01元</p></td><td style={{ verticalAlign: "top" }}><p>1000个音色/账号</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>单价（每个音色）</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-voice-enrollment</td><td>0.01元</td><td>1000个音色/账号</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /><col style={{ width: "33.333333%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>单价（每个音色）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen-voice-enrollment</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.01元</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333333%" }} />
+
+        <col style={{ width: "33.333334%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>单价（每个音色）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-voice-enrollment</td><td>国际</td><td>0.01元</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17678,7 +17535,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+    <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
         <col style={{ width: "30%" }} />
 
@@ -17687,13 +17544,15 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
         <col style={{ width: "28%" }} />
       </colgroup>
 
-      <thead><tr><th>模型 ID</th><th>参考音频输入</th><th>输出单价（元/首）</th></tr></thead>
+      <thead>
+        <tr><th>模型 ID</th><th>参考音频输入</th><th>输出单价（元/首）</th></tr>
+      </thead>
 
       <tbody>
         <tr><td rowSpan={2}>happyshrimp-2.0</td><td>未传入参考音频</td><td>0.2</td></tr>
         <tr><td>传入参考音频</td><td>0.4</td></tr>
       </tbody>
-    </table>
+    </Table>
   </Tab>
 </Tabs>
 
@@ -17707,7 +17566,24 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35.63%" }} /><col style={{ width: "18.34%" }} /><col style={{ width: "46.03%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价（每秒）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>fun-music-preview</p></td><td style={{ verticalAlign: "top" }}><p>0.005元</p></td><td style={{ verticalAlign: "top" }}><p>无</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>fun-music-v1</p></td><td style={{ verticalAlign: "top" }}><p>0.002元</p></td><td style={{ verticalAlign: "top" }}><p>1,000秒</p></td></tr></tbody></table>
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "35.63%" }} />
+
+        <col style={{ width: "18.34%" }} />
+
+        <col style={{ width: "46.03%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输出单价（每秒）</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>fun-music-preview</td><td>0.005元</td><td>无</td></tr>
+        <tr><td>fun-music-v1</td><td>0.002元</td><td>1,000秒</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 

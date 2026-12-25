@@ -30,9 +30,17 @@ from svg_position_calculator import ChartArea, CoordinateSystem
 from svg_to_pptx.drawingml.paths import parse_svg_path, parse_svg_points, svg_path_to_absolute
 from svg_to_pptx.drawingml.utils import accumulated_transform_matrix, svg_hidden_reason, transform_point
 from svg_to_pptx.native_objects.chart_data import _category_axis_reversed, _chart_data
+from svg_to_pptx.native_objects.chart_style import _series_palette
 from svg_to_pptx.native_objects.chart_xml import _chart_data_with_fallback_geometry
 from svg_to_pptx.native_objects.marker_attributes import native_json_is_authoritative, native_replacement_kind
-from svg_to_pptx.native_objects.marker_common import _load_payload
+from svg_to_pptx.native_objects.marker_common import (
+    _load_payload,
+    radar_color_mismatches,
+    radar_contour_layer_signature,
+    radar_layers_color_compatible,
+    radar_ring_alignment,
+    radar_series_vertices,
+)
 from svg_xml import is_svg_element
 
 from .expand import STUB, load_spec
@@ -43,7 +51,10 @@ def _payload(marker):
     # Native readers consume comment-free XML. Only missing SVG-first slot settings
     # (gap, overlap, tick crossing) follow the exporter. Recompute every data mark.
     source = ET.fromstring(ET.tostring(marker, encoding="utf-8"))
-    data = _chart_data(_load_payload(source, "chart"))
+    payload = _load_payload(source, "chart")
+    data = _chart_data(payload)
+    if data["type"] == "radar":
+        data["series_colors"] = _series_palette(payload, len(data["series"]))
     if not native_json_is_authoritative(marker):
         data = _chart_data_with_fallback_geometry(source, data)
     return data
@@ -175,8 +186,7 @@ class _Comparison:
                 self.compare(name, index, actual, target)
         return corners
 
-    def path(self, name, points, closed):
-        node, matrix = self.take("path", name)
+    def _check_path_node(self, node, matrix, name, points, closed, *, allow_filled_polyline=False):
         if is_svg_element(node, "path"):
             commands = svg_path_to_absolute(parse_svg_path(node.get("d", "")))
             pattern = "".join(c.cmd for c in commands)
@@ -185,10 +195,144 @@ class _Comparison:
             vertices = [c.args for c in commands if c.cmd != "Z"]
         else:
             vertices = parse_svg_points(node.get("points", ""))
-            if len(vertices) != len(points) or is_svg_element(node, "polygon") != closed:
+            node_closed = is_svg_element(node, "polygon") or (
+                allow_filled_polyline and is_svg_element(node, "polyline")
+            )
+            if len(vertices) != len(points) or node_closed != closed:
                 raise ValueError(f"{name}: wrong vertex count or closure")
         for (index, expected), actual in zip(points, vertices):
             self.compare(name, index, transform_point(matrix, *actual), expected)
+
+    def path(self, name, points, closed):
+        node, matrix = self.take("path", name)
+        self._check_path_node(node, matrix, name, points, closed)
+        return node
+
+    def _extract_radar_ring(self, node, matrix, name, expected_count, *, allow_filled_polyline):
+        """Extract transformed closed-ring vertices and optional explicit closing endpoint."""
+        if is_svg_element(node, "path"):
+            commands = svg_path_to_absolute(parse_svg_path(node.get("d", "")))
+            pattern = "".join(c.cmd for c in commands)
+            if pattern == "M" + "L" * (expected_count - 1) + "Z":
+                vertices = [c.args for c in commands[:-1]]
+                closing = None
+            elif pattern in (
+                "M" + "L" * expected_count + "Z",
+                "M" + "L" * expected_count,
+            ):
+                coords = [c.args for c in commands if c.cmd != "Z"]
+                vertices, closing = coords[:-1], coords[-1]
+            else:
+                raise ValueError(
+                    f"{name}: expected {expected_count} connected vertices, check gaps and closure"
+                )
+        else:
+            coords = parse_svg_points(node.get("points", ""))
+            if is_svg_element(node, "polygon"):
+                if len(coords) == expected_count:
+                    vertices, closing = coords, None
+                elif len(coords) == expected_count + 1:
+                    vertices, closing = coords[:-1], coords[-1]
+                else:
+                    raise ValueError(f"{name}: wrong vertex count or closure")
+            elif is_svg_element(node, "polyline"):
+                if len(coords) == expected_count and allow_filled_polyline:
+                    vertices, closing = coords, None
+                elif len(coords) == expected_count + 1:
+                    vertices, closing = coords[:-1], coords[-1]
+                else:
+                    raise ValueError(f"{name}: wrong vertex count or closure")
+            else:
+                raise ValueError(f"{name}: wrong vertex count or closure")
+        ring = [transform_point(matrix, *pt) for pt in vertices]
+        closing_pt = transform_point(matrix, *closing) if closing is not None else None
+        return ring, closing_pt
+
+    def _check_radar_ring(self, node, matrix, name, points, *, allow_filled_polyline, measure_only=False):
+        """Verify closed radar vertices invariant to cyclic start vertex and winding."""
+        ring, closing_pt = self._extract_radar_ring(
+            node, matrix, name, len(points), allow_filled_polyline=allow_filled_polyline
+        )
+        drift, shift, step = radar_ring_alignment(ring, [point for _, point in points], closing_pt)
+        if measure_only:
+            return drift
+        for offset, (index, expected) in enumerate(points):
+            self.compare(name, index, ring[(shift + step * offset) % len(ring)], expected)
+        if closing_pt is not None:
+            index, expected = points[(-shift * step) % len(ring)]
+            self.compare(name, index, closing_pt, expected)
+
+    def _validated_matrix(self, node, name, tag="path"):
+        matrix = accumulated_transform_matrix(node, self.parents)
+        a, b, c, d = matrix[:4]
+        if a * d == b * c:
+            raise ValueError(f"{name}: collapsed {tag} transform")
+        return matrix
+
+    def radar_contour(self, name, points, color, remaining_series=0):
+        if not self.pending["path"]:
+            raise ValueError(f"{name}: missing path mark")
+        signatures = [radar_contour_layer_signature(node, self.parents) for node in self.pending["path"]]
+
+        def priority(index):
+            _, fills, strokes, has_fill, has_stroke = signatures[index]
+            candidate = self.pending["path"][index]
+            drift = self._check_radar_ring(
+                candidate, self._validated_matrix(candidate, name), name, points,
+                allow_filled_polyline=has_fill, measure_only=True,
+            )
+            return drift, not (has_fill or has_stroke), len(radar_color_mismatches(color, fills, strokes))
+
+        selected = min(range(len(signatures)), key=priority)
+        node = self.pending["path"][selected]
+        del self.pending["path"][selected]
+        geom, fill_colors, stroke_colors, has_fill, has_stroke = signatures[selected]
+        hidden = svg_hidden_reason(node, self.parents)
+        if hidden:
+            raise ValueError(f"{name}: hidden path mark ({hidden})")
+        matrix = self._validated_matrix(node, name)
+        self._check_radar_ring(
+            node, matrix, name, points, allow_filled_polyline=has_fill
+        )
+        # Consume matching hidden duplicates and at most one color-compatible
+        # complementary fill/stroke companion when surplus paths exist.
+        while geom is not None and len(self.pending["path"]) > remaining_series:
+            consumed = False
+            for idx, candidate in enumerate(self.pending["path"]):
+                c_geom, c_fill_colors, c_stroke_colors, c_has_fill, c_has_stroke = (
+                    radar_contour_layer_signature(candidate, self.parents)
+                )
+                if c_geom != geom:
+                    continue
+                if not c_has_fill and not c_has_stroke:
+                    del self.pending["path"][idx]
+                    consumed = True
+                    break
+                if has_fill == has_stroke or c_has_fill == c_has_stroke or c_has_fill == has_fill:
+                    continue
+                compatible = (
+                    (has_fill and c_has_stroke and radar_layers_color_compatible(fill_colors, c_stroke_colors))
+                    or (has_stroke and c_has_fill and radar_layers_color_compatible(c_fill_colors, stroke_colors))
+                )
+                if not compatible:
+                    continue
+                companion = self.pending["path"][idx]
+                del self.pending["path"][idx]
+                c_matrix = self._validated_matrix(companion, name)
+                self._check_radar_ring(
+                    companion, c_matrix, name, points, allow_filled_polyline=c_has_fill
+                )
+                has_fill = has_fill or c_has_fill
+                has_stroke = has_stroke or c_has_stroke
+                fill_colors = fill_colors | c_fill_colors
+                stroke_colors = stroke_colors | c_stroke_colors
+                consumed = True
+                break
+            if not consumed:
+                break
+        mismatches = radar_color_mismatches(color, fill_colors, stroke_colors)
+        if mismatches:
+            raise ValueError(f"{name}: {', '.join(mismatches)}")
 
     def finish(self, result, tolerance):
         extras = [f"{len(queue)} extra {tag}" for tag, queue in self.pending.items() if queue]
@@ -353,18 +497,16 @@ def _sectors(check, data):
 
 def _radar(check, data):
     box = check.coord.chart_area
-    cx, cy = box.center
-    lo, hi = _domain(data["axes"], "value")
-    for row in data["series"]:
-        points = []
-        for i, value in enumerate(row["values"]):
-            angle = math.tau * i / len(row["values"])
-            r = min(box.width, box.height) / 2 * ((value - lo) / (hi - lo))
-            point = cx + r * math.sin(angle), cy - r * math.cos(angle)
-            points.append((i, point))
-            if data["radar_marker_style"] == "circle":
+    limits = _domain(data["axes"], "value")
+    radius = min(box.width, box.height) / 2
+    total = len(data["series"])
+    for series_idx, row in enumerate(data["series"]):
+        points = list(enumerate(radar_series_vertices(row["values"], box.center, radius, limits)))
+        if data["radar_marker_style"] == "circle":
+            for i, point in points:
                 check.dot(row["name"], i, point)
-        check.path(row["name"], points, True)
+        check.radar_contour(row["name"], points, data["series_colors"][series_idx],
+                            remaining_series=total - series_idx - 1)
 
 
 def _waterfall(check, data):

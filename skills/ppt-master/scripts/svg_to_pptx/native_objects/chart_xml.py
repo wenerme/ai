@@ -500,7 +500,7 @@ def _series_xml(
         ) + offset
         column_index = offset + start_column
         fill_opacity = item.get("fill_opacity") if chart_type == "area" else None
-        line_width = item.get("line_width") if chart_type in {"area", "line"} else None
+        line_width = item.get("line_width") if chart_type in {"area", "line", "radar"} else None
         series_color = _chart_color(colors, color_index)
         # An area is a filled region: it draws an outline only when the payload
         # asks for one with line_width, otherwise the fill edge is the shape.
@@ -548,8 +548,10 @@ def _series_xml(
         if chart_type == "radar":
             if radar_style == "filled":
                 color_xml = _series_color_xml(
-                    _chart_color(colors, color_index),
-                    line=False,
+                    series_color,
+                    line=line_width is not None,
+                    fill_opacity=item.get("fill_opacity"),
+                    line_width=line_width,
                 )
             marker_xml = _marker_xml(radar_marker_style)
         invert_xml = '<c:invertIfNegative val="0"/>' if chart_type in {"bar", "column"} else ""
@@ -750,7 +752,7 @@ def _xy_series_xml(
         first_row = 2
         last_row = len(item["x"]) + 1
         color = _chart_color(colors, index)
-        color_xml = _series_color_xml(color)
+        color_xml = _series_color_xml(color, fill_opacity=item.get("fill_opacity"))
         marker_xml = ""
         smooth_xml = ""
         if chart_type == "scatter":

@@ -10,15 +10,7 @@ keywords: Ultralytics, SAM3, MaskFormer, segmentation head, mask prediction, dee
 
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/sam/sam3/maskformer_segmentation.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/sam/sam3/maskformer_segmentation.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
-## ::: ultralytics.models.sam.sam3.maskformer_segmentation.LinearPresenceHead
-
-<hr>
-
 ## ::: ultralytics.models.sam.sam3.maskformer_segmentation.MaskPredictor
-
-<hr>
-
-## ::: ultralytics.models.sam.sam3.maskformer_segmentation.SegmentationHead
 
 <hr>
 

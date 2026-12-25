@@ -1570,7 +1570,10 @@ def _effect_identity(
     if transition is None:
         return None, None, {}
     for child in list(transition):
-        if child.tag == _qn(PML_NS, "sndAc"):
+        if not isinstance(child.tag, str) or child.tag in {
+            _qn(PML_NS, "sndAc"),
+            _qn(PML_NS, "extLst"),
+        }:
             continue
         return (
             _local_name(child.tag),
@@ -2181,7 +2184,7 @@ def _mce_prefixes(element: Any) -> list[str]:
 
 
 def parse_xml_with_mce_bindings(
-    path: Path,
+    path: Path | io.BytesIO,
 ) -> tuple[ET.Element, dict[ET.Element, dict[str, str | None]]]:
     """Parse generated XML and retain each MCE reference's in-scope binding."""
     scopes: list[dict[str, str]] = [{}]
@@ -3077,6 +3080,85 @@ def validate_slide_transition_structure(slide_root: Any) -> list[str]:
                         f"found {count}"
                     )
     return errors
+
+
+def _single_valid_transition_effect(transition: Any) -> Any | None:
+    """Recognize a single gallery effect, followed only by sound and extensions."""
+    if transition.tag != _qn(PML_NS, "transition"):
+        return None
+    if (transition.get("spd") not in {None, "slow", "med", "fast"}
+            or transition.get("advClick") not in {None, "0", "1", "false", "true"}):
+        return None
+    children = [node for node in transition if isinstance(node.tag, str)]
+    if not children:
+        return None
+    effect, *tail = children
+    sound, extensions = _qn(PML_NS, "sndAc"), _qn(PML_NS, "extLst")
+    if [node.tag for node in tail] not in ([], [sound], [extensions], [sound, extensions]):
+        return None
+    if len(effect) or (effect.text or "").strip():
+        return None
+
+    attrs = dict(effect.attrib)
+    # The registry omits explicit false and emits true as 1 for thruBlk.
+    if effect.tag in {_qn(PML_NS, "cut"), _qn(PML_NS, "fade"), _qn(P14_NS, "reveal")}:
+        if attrs.get("thruBlk") in {"0", "false"}:
+            del attrs["thruBlk"]
+        elif attrs.get("thruBlk") == "true":
+            attrs["thruBlk"] = "1"
+    key, _ = _identify_native_transition(_local_name(effect.tag), _namespace_name(effect.tag), attrs)
+    return effect if key is not None else None
+
+
+def is_instant_cut_transition(slide_root: Any) -> bool:
+    """Allow ODP to omit only one direct, non-black presentation cut."""
+    carriers = transition_carriers(slide_root)
+    if len(carriers) != 1:
+        return False
+    effect = _single_valid_transition_effect(carriers[0])
+    return (
+        effect is not None
+        and effect.tag == _qn(PML_NS, "cut")
+        and effect.get("thruBlk") in {None, "0", "false"}
+    )
+
+
+def is_valid_extension_transition_xml(slide_xml: str | bytes) -> bool:
+    """Require recognized extension choices followed by a standard fallback."""
+    data = slide_xml.encode("utf-8") if isinstance(slide_xml, str) else slide_xml
+    try:
+        root, bindings = parse_xml_with_mce_bindings(io.BytesIO(data))
+    except (ET.ParseError, LookupError, ValueError):
+        return False
+    if validate_slide_transition_structure(root) or any(None in scope.values() for scope in bindings.values()):
+        return False
+    carriers = transition_carriers(root)
+    if len(carriers) != 1 or carriers[0].tag != _qn(MC_NS, "AlternateContent"):
+        return False
+    branches = list(carriers[0])
+    if len(branches) < 2:
+        return False
+    *choices, fallback = branches
+    if fallback.tag != _qn(MC_NS, "Fallback") or len(fallback) != 1 or fallback.attrib:
+        return False
+    effect = _single_valid_transition_effect(fallback[0])
+    if effect is None or _namespace_name(effect.tag) != PML_NS:
+        return False
+
+    seen = set()
+    for choice in choices:
+        if choice.tag != _qn(MC_NS, "Choice") or len(choice) != 1 or set(choice.attrib) != {"Requires"}:
+            return False
+        effect = _single_valid_transition_effect(choice[0])
+        if effect is None:
+            return False
+        namespace = _namespace_name(effect.tag)
+        requires = choice.get("Requires").split()
+        if (namespace == PML_NS or namespace in seen or len(requires) != 1
+                or bindings.get(choice, {}).get(requires[0]) != namespace):
+            return False
+        seen.add(namespace)
+    return True
 
 
 def validate_slide_transition_xml(slide_xml: str | bytes) -> list[str]:

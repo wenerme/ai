@@ -753,6 +753,24 @@ class TextMeasureTests(unittest.TestCase):
         self.assertLessEqual(measure.call_count, 28)
         self.assertEqual(widths, [measure_text(line, **style) for line in lines])
 
+    def test_automatic_wrap_keeps_han_endings_with_their_context(self) -> None:
+        for text in ('自然通风，摆脱对传统空调的依赖。', '文化交流、教育与艺术展演服务社区。',
+                     '让整座城市都可以参与的艺术交流活动。'):
+            with self.subTest(text=text):
+                lines, widths, oversized, joins = wrap_text_with_joins(text, size=18, max_width=296)
+                self.assertEqual(''.join(lines), text)
+                self.assertEqual(joins, [False])
+                self.assertGreaterEqual(len(lines[-1].rstrip('。')), 3)
+                self.assertEqual(widths, [measure_text(s, size=18) for s in lines])
+                self.assertEqual(oversized, [])
+
+    def test_han_ending_does_not_move_a_sentence_or_protected_unit(self) -> None:
+        for line, tail in [('一二三四五六七八九。', '好。'), ('一二三四五六七八', 'YES'),
+                           ('一二三四五六七八九\u00a0十', '好。')]:
+            with self.subTest(line=line):
+                lines, _, _ = wrap_text(line + tail, size=18, max_width=measure_text(line, size=18))
+                self.assertEqual(lines, [line, tail])
+
     def test_cjk_wrap_keeps_closing_punctuation_with_previous_cluster(self) -> None:
         lines, widths, oversized = wrap_text('甲乙，丙丁', size=20, max_width=45)
 
@@ -1136,6 +1154,39 @@ class CjkMixedWrapRegressionTests(unittest.TestCase):
             self.assertEqual(rows['body'], 'Microsoft YaHei, Arial')
             self.assertEqual(rows['display'], 'Microsoft YaHei, Arial')
             self.assertEqual(rows['annotation'], 'Microsoft YaHei, Arial')
+
+    def test_cyrillic_uppercase_and_wide_glyphs_do_not_underestimate_width(self):
+        from svg_to_pptx.drawingml.utils import estimate_text_width
+
+        # Real Arial/Liberation Sans at 18px: "США" ≈ 42.0px, "Женщины" ≈ 83.5px.
+        usa_w = estimate_text_width('США', 18.0)
+        women_w = estimate_text_width('Женщины', 18.0)
+        self.assertGreaterEqual(usa_w, 41.5)
+        self.assertLessEqual(usa_w, 46.0)
+        self.assertGreaterEqual(women_w, 82.0)
+        self.assertLessEqual(women_w, 92.0)
+        self.assertGreater(
+            estimate_text_width('Ш', 18.0),
+            estimate_text_width('І', 18.0),
+        )
+
+    def test_unicode_roman_numerals_do_not_underestimate_multi_glyph_width(self):
+        from svg_to_pptx.drawingml.utils import estimate_text_width
+
+        # Real Times/Georgia at 34px: "Ⅶ" ≈ 46.2px (1.36em), "Ⅷ" ≈ 56.8px (1.67em).
+        vii = estimate_text_width('Ⅶ', 34.0)
+        viii = estimate_text_width('Ⅷ', 34.0)
+        code = estimate_text_width('Ⅶ-47', 34.0)
+        self.assertGreaterEqual(vii, 46.0)
+        self.assertGreater(viii, vii)
+        self.assertGreaterEqual(code, 95.0)
+
+    def test_letterlike_math_symbols_do_not_underestimate_width(self):
+        from svg_to_pptx.drawingml.utils import estimate_text_width
+
+        # ℱ (U+2131) and ℝ (U+211D) render up to 1.0em in sans/CJK fallback fonts.
+        self.assertGreaterEqual(estimate_text_width('ℱ', 24.0), 23.5)
+        self.assertGreaterEqual(estimate_text_width('ℝ', 24.0), 23.5)
 
 
 if __name__ == '__main__':
