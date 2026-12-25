@@ -10,6 +10,10 @@ keywords: platform callbacks, training callbacks, console logging, YOLO11 traini
 
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/callbacks/platform.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/callbacks/platform.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
+## ::: ultralytics.utils.callbacks.platform._platform_client
+
+<hr>
+
 ## ::: ultralytics.utils.callbacks.platform.slugify
 
 <hr>

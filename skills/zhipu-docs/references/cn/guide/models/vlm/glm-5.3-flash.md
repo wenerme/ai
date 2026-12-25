@@ -56,7 +56,7 @@ agent:
 
 #### **GLM Coding Plan**
 
-已全面放开，您可以在常用工具中使用 GLM-5.3-Flash（套餐当前暂未开放 GLM-5.3-FlashX），相较于 GLM-5.3，可用额度增加至 3 倍。11 月 24 日至 12 月 24 日限时活动期间，调用 GLM-5.3-Flash 按原抵扣系数的 50% 结算，可用额度为原来的 2 倍。\
+已全面放开，您可以在常用工具中使用 GLM-5.3-Flash（套餐当前暂未开放 GLM-5.3-FlashX），相较于 GLM-5.3，可用额度增加至 3 倍。2026 年 11 月 24 日至 2027 年 1 月 31 日活动期间，调用 GLM-5.3-Flash 按原抵扣系数的 50% 结算，可用额度为原来的 2 倍。\
 新版 GLM Coding Plan 采用基于积分的配额系统，额度公开透明。在包括周末全天在内的非高峰时段进行的模型调用仅消耗标准积分的 50%。\
 立即订阅：[个人版订阅](https://www.bigmodel.cn/glm-coding)、[团队版订阅](https://bigmodel.cn/glm-coding?plantype=team)。
 

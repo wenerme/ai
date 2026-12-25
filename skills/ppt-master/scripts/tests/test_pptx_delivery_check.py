@@ -26,7 +26,7 @@ import unittest
 import zipfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(_SCRIPTS_DIR) not in sys.path:
@@ -717,6 +717,87 @@ class DeliveryTests(unittest.TestCase):
         for item in summary["issues"]:
             self.assertEqual(item["slides"], [1])
 
+    def test_odp_extension_transition_dropped_is_advisory_not_blocking(self) -> None:
+        from pptx_transitions import create_transition_xml
+
+        original = self.parts[_SLIDE]
+        reveal_xml = create_transition_xml("reveal")
+        slide = (
+            original.partition("<p:timing>")[0]
+            + reveal_xml
+            + "<p:timing>"
+            + original.partition("<p:timing>")[2]
+        )
+        self.deck.write_bytes(_archive({**self.parts, _SLIDE: slide}))
+        # LibreOffice claims Requires="p14" and may drop p14:reveal in ODP while keeping animations.
+        self.odp.write_bytes(_odp(f"<draw:page>{_PRESET}</draw:page>"))
+        report = self._cli("--odp", str(self.odp))
+        self.assertEqual(report["status"], "passed-with-advisories")
+        self.assertEqual(report["errors"], [])
+        self.assertEqual([item["code"] for item in report["advisories"]], ["odp_extension_transition_unpreviewed"])
+        self.assertEqual(report["advisories"][0]["slides"], [1])
+        self.assertEqual(report["motion"]["transitions"]["extension_effect_slides"], [1])
+
+        start = reveal_xml.index("<mc:Choice")
+        end = reveal_xml.index("</mc:Choice>") + len("</mc:Choice>")
+        choice = reveal_xml[start:end]
+        fallback_start = reveal_xml.index("<mc:Fallback>")
+        fallback_end = reveal_xml.index("</mc:Fallback>") + len("</mc:Fallback>")
+        fallback = reveal_xml[fallback_start:fallback_end]
+        # A malformed branch must not gain an advisory from another valid one.
+        for label, bad_xml in (
+            ("bogus-fallback", reveal_xml.replace("<p:fade/>", "<p:bogus/>")),
+            ("double-fallback", reveal_xml.replace("<p:fade/>", "<p:fade/><p:wipe/>")),
+            ("bogus-primary", reveal_xml.replace("<p14:reveal", "<p14:bogus")),
+            ("invalid-direction", reveal_xml.replace('dir="r"', 'dir="bogus"')),
+            ("invalid-speed", reveal_xml.replace("<p:transition ", '<p:transition spd="bogus" ')),
+            ("invalid-fallback", reveal_xml.replace("<p:fade/>", '<p:fade thruBlk="bogus"/>')),
+            ("conditional-fallback", reveal_xml.replace("<mc:Fallback>", '<mc:Fallback Requires="p">')),
+            ("invalid-second-choice", reveal_xml.replace(choice, choice + choice.replace("reveal", "bogus"))),
+            ("duplicate-choice", reveal_xml.replace(choice, choice * 2)),
+            ("fallback-first", reveal_xml.replace(choice, "").replace(fallback, fallback + choice)),
+            ("wrong-requires", reveal_xml.replace('Requires="p14"', 'Requires="p"')),
+            ("empty-primary", reveal_xml.replace('<p14:reveal dir="r"/>', "")),
+            ("extlst-only-fallback", reveal_xml.replace("<p:fade/>", "<p:extLst/>")),
+            ("empty-fallback", reveal_xml.replace("<p:fade/>", "")),
+        ):
+            with self.subTest(label=label):
+                bad_slide = (
+                    original.partition("<p:timing>")[0]
+                    + bad_xml
+                    + "<p:timing>"
+                    + original.partition("<p:timing>")[2]
+                )
+                self.deck.write_bytes(_archive({**self.parts, _SLIDE: bad_slide}))
+                bad_report = audit_pptx_delivery(self.deck, odp=str(self.odp))
+                self.assertEqual(bad_report["status"], "failed")
+                self.assertIn("odp_transition_dropped", {item["code"] for item in bad_report["errors"]})
+                self.assertEqual(bad_report["motion"]["transitions"]["extension_effect_slides"], [])
+
+    def test_odp_transition_exemptions_cover_the_entire_gallery(self) -> None:
+        from xml.etree import ElementTree as ET
+        from pptx_transitions import (
+            NATIVE_TRANSITION_KEYS,
+            _transition_option_combinations,
+            create_transition_xml,
+            is_instant_cut_transition,
+            is_valid_extension_transition_xml,
+        )
+
+        count = 0
+        for effect in NATIVE_TRANSITION_KEYS:
+            for options in _transition_option_combinations(effect):
+                with self.subTest(effect=effect, options=options):
+                    fragment = create_transition_xml(effect, effect_options=options)
+                    slide = f'<p:sld {_XMLNS}><p:cSld/>{fragment}</p:sld>'
+                    self.assertEqual(is_valid_extension_transition_xml(slide), "<mc:Choice" in fragment)
+                    self.assertEqual(
+                        is_instant_cut_transition(ET.fromstring(slide)),
+                        effect == "cut" and not options["through_black"],
+                    )
+                    count += 1
+        self.assertEqual((len(NATIVE_TRANSITION_KEYS), count), (48, 136))
+
     def test_odp_page_and_shape_filters_are_distinct(self) -> None:
         self._motion_deck()
         for child, code in (
@@ -957,6 +1038,20 @@ class DeliveryTests(unittest.TestCase):
         self._render("Revenue")
         self._blocked(self._cli("--pdf", str(self.pdf), status=1), "pdf_missing_text", "Revenue")
 
+    def test_missing_translucent_tracked_run_still_blocks_and_names_clip_risk(self) -> None:
+        self._render("Reven")
+        for spc, alpha, value, hint in ((165, "alpha", 92000, True), (165, "alphaMod", 92000, True),
+                                        (0, "alpha", 92000, False), (165, "alpha", 100000, False)):
+            with self.subTest(spc=spc, alpha=alpha, value=value):
+                self._change(_SLIDE, '<a:r><a:t>Revenue', f'<a:r><a:rPr spc="{spc}"><a:solidFill>'
+                             f'<a:srgbClr val="FFFFEE"><a:{alpha} val="{value}"/></a:srgbClr>'
+                             '</a:solidFill></a:rPr><a:t>Revenue')
+                report = self._cli("--pdf", str(self.pdf), "--json", status=1)
+                error, = report["issues"]
+                self.assertEqual(error["code"], "pdf_missing_text")
+                self.assertEqual(error["missing"], ["Revenue"])
+                self.assertEqual("letter spacing" in error["message"], hint)
+
     def test_pdf_missing_and_overflowing_text(self) -> None:
         self._render("Different", x=196)
         report = self._cli("--pdf", str(self.pdf), "--json", status=1)
@@ -1134,3 +1229,177 @@ class DeliveryTests(unittest.TestCase):
                 failed = self._cli("--pdf", str(self.pdf), "--json", status=1)
                 self.assertEqual([i["code"] for i in failed["issues"]], ["pdf_missing_text"])
                 self.assertEqual(failed["issues"][0]["missing"], ["ARC"])
+
+    def test_arabic_rtl_pdf_extraction_quirks_pass_and_missing_box_still_fails(self) -> None:
+        from xml.etree import ElementTree as ET
+        from pptx_delivery.pdf import _missing_text
+
+        slide_xml = (
+            '<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"'
+            ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+            '<p:cSld><p:spTree>'
+            '<p:sp><p:nvSpPr><p:cNvPr id="2" name="s1"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
+            '<p:spPr><a:xfrm><a:off x="914400" y="914400"/><a:ext cx="3657600" cy="457200"/></a:xfrm></p:spPr>'
+            '<p:txBody><a:bodyPr/><a:p><a:r><a:t>عرض ثقافي موثّق والدلال الثلاث</a:t></a:r></a:p></p:txBody></p:sp>'
+            '<p:sp><p:nvSpPr><p:cNvPr id="3" name="s2"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
+            '<p:spPr><a:xfrm><a:off x="914400" y="1828800"/><a:ext cx="1828800" cy="457200"/></a:xfrm></p:spPr>'
+            '<p:txBody><a:bodyPr/><a:p><a:r><a:t>870 طناً سنوياً</a:t></a:r></a:p></p:txBody></p:sp>'
+            '</p:spTree></p:cSld></p:sld>'
+        )
+        slide = ET.fromstring(slide_xml)
+        # Simulated LibreOffice Cairo PDF words: duplicated consonant around shadda,
+        # reversed lam-alef (الدالل الثالث), and tanwin-reordered alef inside s2's bbox.
+        words_ok = [
+            (80, 75, 110, 95, "عرض", 0, 0, 0),
+            (115, 75, 155, 95, "ثقافي", 0, 0, 1),
+            (160, 75, 200, 95, "موّثّثق", 0, 0, 2),
+            (205, 75, 250, 95, "والدالل", 0, 0, 3),
+            (255, 75, 300, 95, "الثالث", 0, 0, 4),
+            (80, 150, 110, 170, "870", 1, 0, 0),
+            (115, 150, 145, 170, "اطنً", 1, 0, 1),
+            (150, 150, 190, 170, "اسنويً", 1, 0, 2),
+        ]
+        self.assertEqual(_missing_text(slide, words_ok), [])
+        self.assertEqual(_missing_text(slide, words_ok[:5] + words_ok[:4:-1]), [])
+        # An inline style may divide a single PDF word between source runs.
+        split = slide_xml.replace("عرض", "ع</a:t></a:r><a:r><a:t>رض")
+        joined = [(80, 75, 300, 95, "عرض ثقافي موثّق والدلال الثلاث", 0, 0, 0)]
+        self.assertEqual(_missing_text(ET.fromstring(split), joined + words_ok[5:]), [])
+
+        # Dropping s2's rendered words must still fail pdf_missing_text.
+        words_dropped = words_ok[:5]
+        self.assertEqual(_missing_text(slide, words_dropped), ["870 طناً سنوياً"])
+
+    def test_rtl_pdf_requires_complete_ordered_numbers_and_doubled_letters(self) -> None:
+        from xml.etree import ElementTree as ET
+        from pptx_delivery.pdf import _missing_text
+
+        for expected, observed in (
+            ("100 طن", "10 طن"),
+            ("10 طن", "110 طن"),
+            ("سعر الوحدة 870 دولاراً", "سعر الوحدة 871 دولاراً"),
+            ("سعر الوحدة 870 دولاراً", "سعر الوحدة 780 دولاراً"),
+            ("سعر الوحدة ٨٧٠ دولاراً", "سعر الوحدة ٧٨٠ دولاراً"),
+            ("١٠٠ طن", "١٠ طن"),
+            ("١٠٠ إلى ٢٠٠ طن", "٢٠٠ إلى ١٠٠ طن"),
+            ("١٢ ٣ طن", "١ ٢٣ طن"),
+            ("١٢ ٣ طن", "١٢٣ طن"),
+            ("التقرير BOOK", "التقرير BOK"),
+            ("السعر للطن", "السعر لطن"),
+        ):
+            with self.subTest(expected=expected, observed=observed):
+                slide = ET.fromstring(
+                    f'<p:sld {_XMLNS}><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r>'
+                    f'<a:t>{expected}</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>'
+                )
+                for rendered, missing in ((expected, []), (observed, [expected])):
+                    words = [(10, 10, 40, 22, word, 0, 0, i) for i, word in enumerate(rendered.split())]
+                    self.assertEqual(_missing_text(slide, words), missing)
+
+    def test_rtl_pdf_consumes_each_adjacent_label_at_its_own_position(self) -> None:
+        from xml.etree import ElementTree as ET
+        from pptx_delivery.pdf import _missing_text
+
+        # Consecutive 72 x 18 pt boxes with only a small baseline gap.
+        shapes = "".join(
+            f'<p:sp><p:spPr><a:xfrm><a:off x="0" y="{y}"/><a:ext cx="914400" cy="228600"/>'
+            '</a:xfrm></p:spPr><p:txBody><a:p><a:r><a:t>المجموع</a:t></a:r></a:p></p:txBody></p:sp>'
+            for y in (0, 228600)
+        )
+        slide = ET.fromstring(f'<p:sld {_XMLNS}><p:cSld><p:spTree>{shapes}</p:spTree></p:cSld></p:sld>')
+        first = (8, 2, 60, 16, "المجموع", 0, 0, 0)
+        second = (8, 20, 60, 34, "المجموع", 1, 0, 0)
+        boundary = (8, 12, 60, 24, "المجموع", 1, 0, 0)
+        self.assertEqual(_missing_text(slide, [second, first]), [])
+        self.assertEqual(_missing_text(slide, [boundary, first]), [])
+        for words in ([first], [second], [boundary], [first, first]):
+            with self.subTest(words=words):
+                self.assertEqual(_missing_text(slide, words), ["المجموع"])
+
+    def test_rtl_pdf_number_checks_span_styled_runs(self) -> None:
+        from xml.etree import ElementTree as ET
+        from pptx_delivery.pdf import _missing_text
+
+        for fragments, incorrect in (
+            (["10", " طن"], "110 طن"),
+            (["١٠٠", " إلى ", "٢٠٠", " طن"], "٢٠٠ إلى ١٠٠ طن"),
+            (["سعر ", "8", "70", " دولاراً"], "سعر 780 دولاراً"),
+        ):
+            with self.subTest(fragments=fragments):
+                runs = "".join(f"<a:r><a:t>{value}</a:t></a:r>" for value in fragments)
+                slide = ET.fromstring(
+                    f'<p:sld {_XMLNS}><p:cSld><p:spTree><p:sp><p:txBody><a:p>{runs}'
+                    '</a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>'
+                )
+                expected = "".join(fragments)
+                for rendered, missing in ((expected, []), (incorrect, [expected])):
+                    words = [(10, 10, 40, 22, word, 0, 0, i) for i, word in enumerate(rendered.split())]
+                    self.assertEqual(_missing_text(slide, words), missing)
+
+    def test_arabic_pdf_corrects_only_position_confirmed_glyph_order(self) -> None:
+        from xml.etree import ElementTree as ET
+        from pptx_delivery.pdf import _missing_text
+
+        label = "٨٧٠ طناً"
+        slide = ET.fromstring(
+            f'<p:sld {_XMLNS}><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r>'
+            f'<a:t>{label}</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>'
+        )
+        # Cairo placed the alef on the tanwin at x=30, before the space in extraction order.
+        for digits, xs, alef_x, valid in (
+            ("٠٧٨", (90, 80, 70), 30, True),
+            ("٨٧٠", (70, 80, 90), 30, True),
+            ("٠٧٨", (70, 80, 90), 30, False),
+            ("٨٧٠", (90, 80, 70), 30, False),
+            ("٠٧٨", (90, 80, 70), 45, False),
+        ):
+            with self.subTest(digits=digits, xs=xs, alef_x=alef_x):
+                words = [(70, 10, 100, 20, digits + "ا", 0, 0, 0), (30, 10, 60, 20, "طن", 0, 0, 1)]
+                chars = [{"c": c, "origin": (x, 15)}
+                         for c, x in zip(digits + "ا طنً", (*xs, alef_x, 60, 50, 40, 30))]
+                line = {"dir": (1, 0), "spans": [{"chars": chars}]}
+                page = Mock()
+                page.get_text.return_value = {"blocks": [{"number": 0, "lines": [line]}]}
+                self.assertEqual(_missing_text(slide, words, pdf_page=page), [] if valid else [label])
+
+    def test_load_pymupdf_disables_stderr_noise_without_swallowing_errors(self) -> None:
+        from pptx_delivery.pdf import load_pymupdf
+
+        engine = load_pymupdf()
+        if engine is None:
+            self.skipTest("PyMuPDF not installed")
+        tools = getattr(engine, "TOOLS", None)
+        if tools is not None and hasattr(tools, "mupdf_display_errors"):
+            self.assertFalse(tools.mupdf_display_errors())
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_pdf = Path(tmp) / "corrupt.pdf"
+            bad_pdf.write_bytes(b"not a pdf")
+            with self.assertRaises(Exception):
+                engine.open(str(bad_pdf))
+
+    def test_odp_allows_instant_cut_transition_while_blocking_cut_through_black(self) -> None:
+        self._motion_deck(effects=1)
+        with zipfile.ZipFile(self.deck) as archive:
+            parts = {name: archive.read(name) for name in archive.namelist()}
+        original = parts[_SLIDE].decode("utf-8")
+        self.odp.write_bytes(_odp(f"<draw:page>{_PRESET}</draw:page>"))
+        for effect, instant in (
+            ("<p:cut/>", True),
+            ('<p:cut thruBlk="0"/>', True),
+            ('<p:cut thruBlk="false"/>', True),
+            ('<p:cut thruBlk="1"/>', False),
+            ('<p:cut thruBlk="true"/>', False),
+            ('<p:cut thruBlk="garbage"/>', False),
+            ("<p:cut/><p:fade/>", False),
+            ("<p:cut/><p:cut/>", False),
+            ("<a:cut/>", False),
+        ):
+            with self.subTest(effect=effect):
+                transition = f'<p:transition spd="fast">{effect}</p:transition>'
+                slide = original.replace("<p:transition><p:fade/></p:transition>", transition)
+                self.assertIn(transition, slide)
+                self.deck.write_bytes(_archive({**parts, _SLIDE: slide}))
+                report = audit_pptx_delivery(self.deck, odp=str(self.odp))
+                self.assertEqual(report["status"], "passed" if instant else "failed")
+                self.assertEqual([i["code"] for i in report["errors"]], [] if instant else ["odp_transition_dropped"])
+                self.assertEqual(report["motion"]["transitions"]["instant_cut_slides"], [1] if instant else [])

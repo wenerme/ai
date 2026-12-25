@@ -5,7 +5,7 @@ description: "Browse Wafer model IDs, capabilities, context windows, and pricing
 
 # [Wafer logo]Wafer
 
-Access 14 Wafer models through Mastra's model router. Authentication is handled automatically using the `WAFER_API_KEY` environment variable.
+Access 16 Wafer models through Mastra's model router. Authentication is handled automatically using the `WAFER_API_KEY` environment variable.
 
 Learn more in the [Wafer documentation](https://docs.wafer.ai/serverless/models).
 
@@ -160,6 +160,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.2
   },
   {
+    "model": "wafer.ai/GLM-5.4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 131072,
+    "inputCost": 1.2,
+    "outputCost": 4
+  },
+  {
     "model": "wafer.ai/Kimi-K3",
     "imageInput": true,
     "audioInput": false,
@@ -206,6 +218,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 120000,
     "inputCost": 0.06,
     "outputCost": 1.96
+  },
+  {
+    "model": "wafer.ai/Qwen4-35B-A3B",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 131072,
+    "inputCost": 0.03,
+    "outputCost": 0.18
   }
 ]}
 />
@@ -246,7 +270,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "wafer.ai/Qwen3.8-27B"
+      ? "wafer.ai/Qwen4-35B-A3B"
       : "wafer.ai/DeepSeek-V4-Flash-0423";
   }
 });

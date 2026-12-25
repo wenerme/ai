@@ -235,6 +235,7 @@ class FormulaFallbackTests(unittest.TestCase):
             (r'\binom{n}{k}', 'C(n, k)'), (r'\dbinom{n}{k}', 'C(n, k)'),
             (r'\tbinom{n}{k}', 'C(n, k)'), (r'\left(\frac{n}{k}\right)', '((n)/(k))'),
             (r'a\phantom{X}b', 'ab'), (r'a\hphantom{X}b', 'ab'), (r'a\vphantom{X}b', 'ab'),
+            (r'f \xleftrightarrow{\mathcal{F}} F', 'f↔(F)F'),
         ):
             with self.subTest(latex=latex):
                 page = Slide().formula('eq', latex, 50, 50, 400, 80)
@@ -247,6 +248,21 @@ class FormulaFallbackTests(unittest.TestCase):
                 self.assertEqual(import_formula(zone, display=True).preview, expected)
                 if 'phantom' in latex:
                     self.assertEqual(opaque_formula_preview(zone), expected)
+
+    def test_extended_arrows_round_trip_empty_labels(self) -> None:
+        for source, expected in (
+            (r'\xleftrightarrow{}', r'\xleftrightarrow{}'),
+            (r'\xleftrightarrow[x]{}', r'\xleftrightarrow[x]{}'),
+            (r'\xleftrightarrow[]{A}', r'\xleftrightarrow{A}'),
+            (r'\xleftarrow[]{}', r'\xleftarrow{}'),
+            (r'\xrightarrow[x]{A}', r'\xrightarrow[x]{A}'),
+        ):
+            with self.subTest(source=source):
+                zone = ET.Element(f"{{{NS['a14']}}}m")
+                zone.append(ET.fromstring(compile_latex_to_omml(source)))
+                imported = import_formula(zone, display=True)
+                self.assertEqual(imported.latex, expected)
+                self.assertEqual(compile_latex_to_omml(imported.latex), compile_latex_to_omml(expected))
 
     def test_missing_formula_style_uses_visible_preview_per_property(self) -> None:
         preview = (

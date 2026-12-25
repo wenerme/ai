@@ -86,6 +86,89 @@ def _project_linear_stops(
     return visible
 
 
+def parse_gradient_stop_paint(
+    stop: ET.Element,
+    opacity: float | None = None,
+) -> tuple[str, float]:
+    """Resolve one SVG gradient <stop>'s RGB hex and effective opacity."""
+    style = stop.get('style', '')
+    style_values = parse_inline_style(style)
+    color, stop_opacity = parse_stop_style(style)
+    if not color:
+        color, color_alpha = parse_svg_color(stop.get('stop-color', '#000000'))
+        stop_opacity *= color_alpha
+    if color is None:
+        color = '000000'
+
+    direct_stop_op = stop.get('stop-opacity')
+    if direct_stop_op is not None and 'stop-opacity' not in style_values:
+        stop_opacity *= parse_opacity(
+            direct_stop_op,
+            allow_percentage=True,
+        )
+
+    alpha = combine_opacity(stop_opacity, opacity)
+    return color, (1.0 if alpha is None else alpha)
+
+
+def _projected_gradient_stops(
+    grad_elem: ET.Element,
+    opacity: float | None,
+) -> tuple[list[_GradientStop], tuple[float, float] | None]:
+    """Resolve the stops visible in DrawingML and the optional linear axis."""
+    stops = []
+    for child in grad_elem:
+        if not isinstance(child.tag, str) or child.tag.replace(f'{{{SVG_NS}}}', '') != 'stop':
+            continue
+        offset_str = child.get('offset')
+        if offset_str is None:
+            raise ValueError('Gradient stop requires an explicit offset')
+        offset = parse_project_gradient_ratio(offset_str)
+        color, alpha = parse_gradient_stop_paint(child, opacity)
+        stops.append((offset, color, alpha))
+    if not stops or grad_elem.tag.replace(f'{{{SVG_NS}}}', '') != 'linearGradient':
+        return stops, None
+    x1, y1, x2, y2 = (
+        parse_project_linear_gradient_coordinate(grad_elem.get(key, default))
+        for key, default in (('x1', '0'), ('y1', '0'), ('x2', '1'), ('y2', '0'))
+    )
+    dx, dy = x2 - x1, y2 - y1
+    return _project_linear_stops(stops, x1, y1, dx, dy), (dx, dy)
+
+
+def extract_gradient_stop_paints(
+    grad_elem: ET.Element,
+    opacity: float | None = None,
+) -> list[tuple[str | None, int]]:
+    """Return ``(hex_or_none, ooxml_alpha)`` pairs matching ``build_gradient_fill``."""
+    native = preserved_native_gradient_xml(grad_elem)
+    if native is not None:
+        try:
+            gradient = ET.fromstring(native)
+        except ET.ParseError:
+            return []
+        namespace = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+        scale = 1.0 if opacity is None else opacity
+        result: list[tuple[str | None, int]] = []
+        for stop in gradient.findall(f'{namespace}gsLst/{namespace}gs'):
+            for color_node in stop:
+                if not isinstance(color_node.tag, str):
+                    continue
+                srgb = color_node.get('val') if color_node.tag == f'{namespace}srgbClr' else None
+                alpha_node = color_node.find(f'{namespace}alpha')
+                existing = 1.0 if alpha_node is None else int(alpha_node.get('val')) / 100000
+                result.append((srgb.upper() if srgb else None, quantize_ooxml_alpha(existing * scale)))
+                break
+        return result
+
+    try:
+        stops, _ = _projected_gradient_stops(grad_elem, opacity)
+    except ValueError:
+        # Invalid gradient syntax is reported by the SVG validator.
+        return []
+    return [(color, quantize_ooxml_alpha(alpha)) for _, color, alpha in stops]
+
+
 def build_gradient_fill(
     grad_elem: ET.Element,
     opacity: float | None = None,
@@ -110,48 +193,9 @@ def build_gradient_fill(
                     alpha = ET.SubElement(color, f'{namespace}alpha')
                 alpha.set('val', str(quantize_ooxml_alpha(existing * opacity)))
         return ET.tostring(gradient, encoding='unicode')
-    tag = grad_elem.tag.replace(f'{{{SVG_NS}}}', '')
-
-    stops = []
-    for child in grad_elem:
-        child_tag = child.tag.replace(f'{{{SVG_NS}}}', '')
-        if child_tag != 'stop':
-            continue
-
-        offset_str = child.get('offset')
-        if offset_str is None:
-            raise ValueError('Gradient stop requires an explicit offset')
-        offset = parse_project_gradient_ratio(offset_str)
-
-        # Parse color from style attribute or direct attributes
-        style = child.get('style', '')
-        style_values = parse_inline_style(style)
-        color, stop_opacity = parse_stop_style(style)
-        if not color:
-            color, color_alpha = parse_svg_color(child.get('stop-color', '#000000'))
-            stop_opacity *= color_alpha
-        if color is None:
-            color = '000000'
-
-        direct_stop_op = child.get('stop-opacity')
-        if direct_stop_op is not None and 'stop-opacity' not in style_values:
-            stop_opacity *= parse_opacity(
-                direct_stop_op,
-                allow_percentage=True,
-            )
-
-        alpha = combine_opacity(stop_opacity, opacity)
-        stops.append((offset, color, 1.0 if alpha is None else alpha))
-
+    stops, axis = _projected_gradient_stops(grad_elem, opacity)
     if not stops:
         return ''
-    if tag == 'linearGradient':
-        x1, y1, x2, y2 = (
-            parse_project_linear_gradient_coordinate(grad_elem.get(key, default))
-            for key, default in (('x1', '0'), ('y1', '0'), ('x2', '1'), ('y2', '0'))
-        )
-        dx, dy = x2 - x1, y2 - y1
-        stops = _project_linear_stops(stops, x1, y1, dx, dy)
 
     stops_xml = []
     for offset, color, alpha in stops:
@@ -165,7 +209,8 @@ def build_gradient_fill(
         )
     gs_list = '\n'.join(stops_xml)
 
-    if tag == 'linearGradient':
+    if axis is not None:
+        dx, dy = axis
         scaled = 1
         if dx and dy and gradient_size is not None:
             width, height = gradient_size
@@ -182,7 +227,7 @@ def build_gradient_fill(
 <a:lin ang="{dml_angle}" scaled="{scaled}"/>
 </a:gradFill>'''
 
-    elif tag == 'radialGradient':
+    elif grad_elem.tag.replace(f'{{{SVG_NS}}}', '') == 'radialGradient':
         focus_x = parse_project_gradient_ratio(
             grad_elem.get('fx', grad_elem.get('cx', '0.5'))
         )
@@ -457,21 +502,25 @@ def _emit_line_end(
     return f'<a:{dml_tag} type="{typ}" w="{w_bucket}" len="{len_bucket}"/>'
 
 
+def effective_stroke_scale_from_matrix(
+    matrix: tuple[float, float, float, float, float, float],
+    vector_effect: str | None = None,
+) -> float:
+    """Resolve DrawingML's single line-width scale from an SVG matrix and vector-effect."""
+    if vector_effect:
+        resolved = parse_project_stroke_enum('vector-effect', vector_effect)
+        if resolved == 'non-scaling-stroke':
+            return 1.0
+
+    # DrawingML has one line width. sqrt(|det|) equals the uniform scale for a
+    # similarity transform and the principal-scale geometric mean otherwise.
+    a, b, c, d, _e, _f = matrix
+    return math.sqrt(abs(a * d - b * c))
+
+
 def _effective_stroke_scale(elem: ET.Element, ctx: ConvertContext) -> float:
     """Approximate the effective SVG geometry transform as one line-width scale."""
     vector_effect = _get_attr(elem, 'vector-effect', ctx)
-    if vector_effect:
-        vector_effect = parse_project_stroke_enum(
-            'vector-effect',
-            vector_effect,
-        )
-        if vector_effect == 'non-scaling-stroke':
-            return 1.0
-
-    return _geometry_scale(elem, ctx)
-
-
-def _geometry_scale(elem: ET.Element, ctx: ConvertContext) -> float:
     if ctx.use_transform_matrix:
         matrix = ctx.transform_matrix
     else:
@@ -487,10 +536,24 @@ def _geometry_scale(elem: ET.Element, ctx: ConvertContext) -> float:
     if transform:
         matrix = matrix_multiply(matrix, parse_transform_matrix(transform))
 
-    # DrawingML has one line width. sqrt(|det|) equals the uniform scale for a
-    # similarity transform and the principal-scale geometric mean otherwise.
-    a, b, c, d, _e, _f = matrix
-    return math.sqrt(abs(a * d - b * c))
+    return effective_stroke_scale_from_matrix(matrix, vector_effect)
+
+
+def _geometry_scale(elem: ET.Element, ctx: ConvertContext) -> float:
+    if ctx.use_transform_matrix:
+        matrix = ctx.transform_matrix
+    else:
+        matrix = (
+            ctx.scale_x, 0.0,
+            0.0, ctx.scale_y,
+            ctx.translate_x, ctx.translate_y,
+        )
+
+    transform = elem.get('transform')
+    if transform:
+        matrix = matrix_multiply(matrix, parse_transform_matrix(transform))
+
+    return effective_stroke_scale_from_matrix(matrix)
 
 
 def build_stroke_xml(

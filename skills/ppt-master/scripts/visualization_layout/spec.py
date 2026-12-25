@@ -42,6 +42,7 @@ THEME = {
     "palette": ["#006F75", "#DD683B", "#35669B", "#E6AC46", "#7559A5", "#69AEA0"],
 }
 _COLOR = {"type": "string", "pattern": "^#[0-9A-F]{6}$"}
+VISUAL_KEY_PATTERN = r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
 _STRING = {"type": "string", "pattern": r"^\S(?:.*\S)?$"}
 _NUMBER = {"type": "number"}
 _POSITIVE = {**_NUMBER, "exclusiveMinimum": 0}
@@ -107,7 +108,7 @@ def _common():
     theme = dict.fromkeys(THEME, _COLOR)
     theme.update(palette=_array(_COLOR), font_family=_STRING, grid=_COLOR, border=_COLOR)
     return {
-        "key": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+        "key": {"type": "string", "pattern": VISUAL_KEY_PATTERN},
         "frame": _object(frame, frame),
         "native": {**_BOOL, "default": True}, "theme": _object(theme),
         "font_size": {"type": "number", "minimum": 8, "default": 16},
@@ -172,7 +173,8 @@ def _chart_fields(kind):
     if kind == "waterfall_chart":
         fields["subtotals"] = {
             **_array(_INDEX, 0), "uniqueItems": True, "default": [0],
-            "description": "Zero-based total bars. After the first bar, supply the running balance at each total.",
+            "description": "Zero-based total bars. After the first bar, supply the running balance at each total. "
+                           "theme.palette[0..2] maps to [positive, negative, total].",
         }
     if kind == "treemap_chart":
         fields["categories"]["description"] = "Leaf names in series order."
@@ -318,6 +320,10 @@ def _validate(value, rule, path):
         if path in ("input.unit", "input.x_unit", "input.secondary_unit") and isinstance(value, str):
             if value != value.strip():
                 raise ValueError(f'{path}: omit leading/trailing spaces. Use a literal suffix like "km", "t" or "%".')
+        if isinstance(value, str) and rule.get("pattern") == _STRING["pattern"] and "\n" in value:
+            raise ValueError(
+                f"{path} must be a single-line string (newlines are not allowed; long labels wrap automatically)"
+            )
         if not isinstance(value, str) or ("pattern" in rule and not re.fullmatch(rule["pattern"], value)):
             raise ValueError(f"{path} must be a string matching {rule.get('pattern', 'text')}")
         if value and rule.get("pattern") in (None, _STRING["pattern"]):

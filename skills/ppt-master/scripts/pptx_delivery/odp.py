@@ -119,16 +119,35 @@ def check_odp(
         ))
         return summary
 
-    for kind, expected, actual in (
-        ("transition", transitions["visual_effect_slides"], transition_slides),
-        ("animation", animations["object_animation_slides"], animation_slides),
-    ):
-        missing = sorted(set(expected) - set(actual))
-        if missing:
-            errors.append(issue(
-                f"odp_{kind}_dropped", f"No {kind} survived the ODP round trip on slides {missing}.",
-                slides=missing,
-            ))
+    # Exempt only effects confirmed by the source XML checks, never a name alone.
+    missing_transitions = set(transitions["visual_effect_slides"]) - set(transition_slides)
+    missing_transitions.difference_update(transitions.get("instant_cut_slides", ()))
+    extension_slides = set(transitions.get("extension_effect_slides", ()))
+    hard_missing_transitions = sorted(missing_transitions - extension_slides)
+    extension_missing_transitions = sorted(missing_transitions & extension_slides)
+    if hard_missing_transitions:
+        errors.append(issue(
+            "odp_transition_dropped",
+            f"No transition survived the ODP round trip on slides {hard_missing_transitions}.",
+            slides=hard_missing_transitions,
+        ))
+    if extension_missing_transitions:
+        advisories.append(issue(
+            "odp_extension_transition_unpreviewed",
+            (
+                "LibreOffice ODP round trip dropped PowerPoint extension transition(s) "
+                f"on slides {extension_missing_transitions}. The PPTX effects and fallbacks are recognized."
+            ),
+            slides=extension_missing_transitions,
+        ))
+
+    missing_animations = sorted(set(animations["object_animation_slides"]) - set(animation_slides))
+    if missing_animations:
+        errors.append(issue(
+            "odp_animation_dropped",
+            f"No animation survived the ODP round trip on slides {missing_animations}.",
+            slides=missing_animations,
+        ))
     reduced = [
         row["slide"] for row in animations["per_slide"]
         if 0 < 2 * pages[row["slide"] - 1][1] < row["effects"]

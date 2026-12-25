@@ -14,12 +14,4 @@ keywords: Ultralytics, SAM3, SAM, transformer encoder, fusion, attention, deep l
 
 <hr>
 
-## ::: ultralytics.models.sam.sam3.encoder.TransformerEncoder
-
-<hr>
-
 ## ::: ultralytics.models.sam.sam3.encoder.TransformerEncoderFusion
-
-<hr>
-
-## ::: ultralytics.models.sam.sam3.encoder.pool_text_feat

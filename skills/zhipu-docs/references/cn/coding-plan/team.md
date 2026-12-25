@@ -132,7 +132,7 @@ agent:
 
 > [!TIP]
 >
-> **限时活动**：11 月 24 日至 12 月 24 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算，即可用额度为原来的 2 倍。[查看 Flash 模型搭配使用指南](learning-resources/flash-and-glm-5-4.md)。
+> **限时活动**：2026 年 11 月 24 日至 2027 年 1 月 31 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算，即可用额度为原来的 2 倍。[查看 Flash 模型搭配使用指南](learning-resources/flash-and-glm-5-4.md)。
 
 ### 可用额度参考
 

@@ -5453,7 +5453,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/responses" \
   "tool_choice": null,
   "tools": null,
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -5547,7 +5547,7 @@ print(response)
   "tool_choice": null,
   "tools": null,
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -5641,7 +5641,7 @@ print(response)
   "tool_choice": null,
   "tools": null,
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -5743,7 +5743,7 @@ func main() {
   "tool_choice": null,
   "tools": null,
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -5841,7 +5841,7 @@ public class demo {
   "tool_choice": null,
   "tools": null,
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -5933,7 +5933,7 @@ print(second_response)
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": null,
     "thinking": {
       "type": "disabled"
@@ -5986,7 +5986,7 @@ print(second_response)
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": "resp_0217****87fa",
     "thinking": {
       "type": "disabled"
@@ -6085,7 +6085,7 @@ print(second_response)
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": null,
     "thinking": {
       "type": "disabled"
@@ -6138,7 +6138,7 @@ print(second_response)
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": "resp_0217****87fa",
     "thinking": {
       "type": "disabled"
@@ -6245,7 +6245,7 @@ func main() {
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": null,
     "thinking": {
       "type": "disabled"
@@ -6298,7 +6298,7 @@ func main() {
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": "resp_0217****87fa",
     "thinking": {
       "type": "disabled"
@@ -6402,7 +6402,7 @@ public class demo {
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": null,
     "thinking": {
       "type": "disabled"
@@ -6455,7 +6455,7 @@ public class demo {
     "tool_choice": null,
     "tools": null,
     "top_p": null,
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "previous_response_id": "resp_0217****87fa",
     "thinking": {
       "type": "disabled"
@@ -6550,7 +6550,7 @@ print(third_response)
 [{
     "created_at": 1760168118,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6592,7 +6592,7 @@ print(third_response)
 {
     "created_at": 1760168211,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6635,7 +6635,7 @@ print(third_response)
 {
     "created_at": 1760168277,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6736,7 +6736,7 @@ print(third_response)
 [{
     "created_at": 1760168118,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6778,7 +6778,7 @@ print(third_response)
 {
     "created_at": 1760168211,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6821,7 +6821,7 @@ print(third_response)
 {
     "created_at": 1760168277,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6953,7 +6953,7 @@ func easyMessage(role responses.MessageRole, content string) responses.InputItem
 [{
     "created_at": 1760168118,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -6995,7 +6995,7 @@ func easyMessage(role responses.MessageRole, content string) responses.InputItem
 {
     "created_at": 1760168211,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -7038,7 +7038,7 @@ func easyMessage(role responses.MessageRole, content string) responses.InputItem
 {
     "created_at": 1760168277,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -7145,7 +7145,7 @@ public class demo {
 [{
     "created_at": 1760168118,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -7187,7 +7187,7 @@ public class demo {
 {
     "created_at": 1760168211,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -7230,7 +7230,7 @@ public class demo {
 {
     "created_at": 1760168277,
     "id": "resp_0217*****",
-    "max_output_tokens": 32768,
+    "max_output_tokens": 262144,
     "model": "doubao-seed-2-2-turbo-261215",
     "object": "response",
     "output": [
@@ -7361,7 +7361,7 @@ curl 'https://ark.cn-beijing.volces.com/api/v3/responses' \
     }
   ],
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -7484,7 +7484,7 @@ print(response)
     }
   ],
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -7607,7 +7607,7 @@ print(response)
     }
   ],
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -7743,7 +7743,7 @@ func functionTool() responses.Tool {
     }
   ],
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",
@@ -7874,7 +7874,7 @@ public class demo {
     }
   ],
   "top_p": null,
-  "max_output_tokens": 32768,
+  "max_output_tokens": 262144,
   "previous_response_id": null,
   "thinking": null,
   "service_tier": "default",

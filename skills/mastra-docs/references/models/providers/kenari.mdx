@@ -628,6 +628,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.17
   },
   {
+    "model": "kenari/hy4-1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 0.0694,
+    "outputCost": 0.2778
+  },
+  {
     "model": "kenari/hy4-flash",
     "imageInput": true,
     "audioInput": false,
@@ -950,18 +962,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 0.6667,
     "outputCost": 4.17
-  },
-  {
-    "model": "kenari/nemotron-3-ultra-550b-a55b:free",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 128000,
-    "inputCost": null,
-    "outputCost": null
   },
   {
     "model": "kenari/qwen3-7-plus",

@@ -23,6 +23,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import quote
 
 
@@ -265,3 +266,46 @@ class MarkdownAssetReferenceTests(unittest.TestCase):
     def test_unchanged_directory_is_a_no_op(self):
         source = '[x](report_files/a.png)\n'
         self.assertEqual(self._rewrite(source, imported="report_files"), source)
+
+    def test_import_sources_deduplicates_explicit_conversion_profile_sidecar(self):
+        for order in (('md_first',), ('profile_first',)):
+            with self.subTest(order=order[0]), tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
+                root = Path(tmp)
+                manager = ProjectManager(base_dir=root / 'projects')
+                project = Path(manager.init_project('import-profile', quick_generate=True))
+                incoming = root / 'incoming'
+                incoming.mkdir()
+                md = incoming / 'standard.md'
+                profile = incoming / 'standard.conversion_profile.json'
+                md.write_text('# Standard\n', encoding='utf-8')
+                profile.write_text('{"source_url": "https://example.com/a.pdf"}\n', encoding='utf-8')
+                items = [str(md), str(profile)] if order[0] == 'md_first' else [str(profile), str(md)]
+                result = manager.import_sources(str(project), items, copy=True)
+                self.assertEqual(result['skipped'], [])
+                sources_files = sorted(p.name for p in (project / 'sources').iterdir())
+                self.assertEqual(sources_files, ['standard.conversion_profile.json', 'standard.md'])
+                self.assertFalse(any('_2' in note for note in result['notes']), result['notes'])
+
+    def test_moved_profile_is_not_reported_missing_after_its_markdown(self):
+        for directory in (False, True):
+            with (self.subTest(directory=directory), tempfile.TemporaryDirectory() as tmp,
+                  redirect_stdout(io.StringIO())):
+                projects = Path(tmp) / 'projects'
+                manager = ProjectManager(base_dir=projects)
+                project = Path(manager.init_project('import-profile', quick_generate=True))
+                incoming = projects / 'incoming'
+                incoming.mkdir()
+                md = incoming / 'new.md'
+                profile = incoming / 'new.conversion_profile.json'
+                md.write_text('# New\n', encoding='utf-8')
+                profile.write_text('{"pages": 2}', encoding='utf-8')
+                items = [str(incoming)] if directory else [str(profile), str(md)]
+                with patch('project_management.cli.PROJECTS_ROOT', projects):
+                    result = manager.import_sources(str(project), items, move=True)
+                self.assertEqual(result['skipped'], [])
+                self.assertFalse(md.exists() or profile.exists())
+                sources = project / 'sources'
+                self.assertEqual(sorted(p.name for p in sources.iterdir()), [profile.name, md.name])
+                self.assertEqual((sources / profile.name).read_text(encoding='utf-8'), '{"pages": 2}')
+                if directory:
+                    self.assertTrue(any('expanded directory' in note for note in result['notes']))

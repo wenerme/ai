@@ -10115,91 +10115,49 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
   </Tab>
 </Tabs>
 
-#### Qwen3-ASR <span id="7d2f0509a3n03" />
+#### Qwen3-ASR <span id="7d2f0509a3n03" /> <span id="9f21be56e82vj" />
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <Tabs>
-      <Tab title="Qwen3-ASR-Flash-Filetrans">
-        <Table style={{ tableLayout: "fixed" }}>
-          <colgroup>
-            <col style={{ width: "65%" }} />
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "65%" }} />
 
-            <col style={{ width: "35%" }} />
-          </colgroup>
+        <col style={{ width: "35%" }} />
+      </colgroup>
 
-          <thead>
-            <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
-          </thead>
+      <thead>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
 
-          <tbody>
-            <tr><td>qwen3-asr-flash-filetrans</td><td>100</td></tr>
-          </tbody>
-        </Table>
-      </Tab>
-
-      <Tab title="Qwen3-ASR-Flash">
-        <Table style={{ tableLayout: "fixed" }}>
-          <colgroup>
-            <col style={{ width: "65%" }} />
-
-            <col style={{ width: "35%" }} />
-          </colgroup>
-
-          <thead>
-            <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
-          </thead>
-
-          <tbody>
-            <tr><td>qwen3-asr-flash</td><td>100</td></tr>
-          </tbody>
-        </Table>
-      </Tab>
-    </Tabs>
+      <tbody>
+        <tr><td>qwen3-asr-flash-filetrans</td><td>100</td></tr>
+        <tr><td>qwen3-asr-flash</td><td>100</td></tr>
+        <tr><td>qwen3-asr-flash-realtime</td><td>1200</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-    <Tabs>
-      <Tab title="Qwen3-ASR-Flash-Filetrans">
-        <Table style={{ tableLayout: "fixed" }}>
-          <colgroup>
-            <col style={{ width: "45%" }} />
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "45%" }} />
 
-            <col style={{ width: "22%" }} />
+        <col style={{ width: "22%" }} />
 
-            <col style={{ width: "33%" }} />
-          </colgroup>
+        <col style={{ width: "33%" }} />
+      </colgroup>
 
-          <thead>
-            <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
-          </thead>
+      <thead>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
+      </thead>
 
-          <tbody>
-            <tr><td>qwen3-asr-flash-filetrans</td><td>国际</td><td>100</td></tr>
-          </tbody>
-        </Table>
-      </Tab>
-
-      <Tab title="Qwen3-ASR-Flash">
-        <Table style={{ tableLayout: "fixed" }}>
-          <colgroup>
-            <col style={{ width: "45%" }} />
-
-            <col style={{ width: "22%" }} />
-
-            <col style={{ width: "33%" }} />
-          </colgroup>
-
-          <thead>
-            <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
-          </thead>
-
-          <tbody>
-            <tr><td>qwen3-asr-flash</td><td>国际</td><td>100</td></tr>
-          </tbody>
-        </Table>
-      </Tab>
-    </Tabs>
+      <tbody>
+        <tr><td>qwen3-asr-flash-filetrans</td><td>国际</td><td>100</td></tr>
+        <tr><td>qwen3-asr-flash</td><td>国际</td><td>100</td></tr>
+        <tr><td>qwen3-asr-flash-realtime</td><td>国际</td><td>1200</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
@@ -10218,48 +10176,6 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
       <tbody>
         <tr><td>qwen3-asr-flash</td><td>美国</td><td>100</td></tr>
-      </tbody>
-    </Table>
-  </Tab>
-</Tabs>
-
-#### Qwen3-ASR-Realtime <span id="9f21be56e82vj" />
-
-<Tabs>
-  <Tab title="华北2（北京）">
-    <Table style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: "65%" }} />
-
-        <col style={{ width: "35%" }} />
-      </colgroup>
-
-      <thead>
-        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th></tr>
-      </thead>
-
-      <tbody>
-        <tr><td>qwen3-asr-flash-realtime</td><td>20</td></tr>
-      </tbody>
-    </Table>
-  </Tab>
-
-  <Tab title="新加坡">
-    <Table style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: "45%" }} />
-
-        <col style={{ width: "22%" }} />
-
-        <col style={{ width: "33%" }} />
-      </colgroup>
-
-      <thead>
-        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th></tr>
-      </thead>
-
-      <tbody>
-        <tr><td>qwen3-asr-flash-realtime</td><td>国际</td><td>20</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -10323,11 +10239,11 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>fun-asr-realtime</td><td rowSpan={4}>20</td><td>200</td></tr>
+        <tr><td>fun-asr-realtime</td><td rowSpan={4}>1200</td><td>200</td></tr>
         <tr><td>fun-asr-realtime-2026-02-28</td><td>200</td></tr>
         <tr><td>fun-asr-flash-8k-realtime</td><td>1500</td></tr>
         <tr><td>fun-asr-flash-8k-realtime-2026-01-28</td><td>1500</td></tr>
@@ -10348,11 +10264,11 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>fun-asr-realtime</td><td>国际</td><td>20</td><td>200</td></tr>
+        <tr><td>fun-asr-realtime</td><td>国际</td><td>1200</td><td>200</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -10372,46 +10288,14 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>paraformer-realtime-v2</td><td rowSpan={2}>20</td><td>100</td></tr>
+        <tr><td>paraformer-realtime-v2</td><td rowSpan={4}>1200</td><td>100</td></tr>
         <tr><td>paraformer-realtime-8k-v2</td><td>1500</td></tr>
-      </tbody>
-    </Table>
-
-    <Table style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: "65%" }} />
-
-        <col style={{ width: "35%" }} />
-      </colgroup>
-
-      <thead>
-        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
-      </thead>
-
-      <tbody>
-        <tr><td>paraformer-v2</td><td>1,200</td></tr>
-      </tbody>
-    </Table>
-
-    <Table style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: "40%" }} />
-
-        <col style={{ width: "30%" }} />
-
-        <col style={{ width: "30%" }} />
-      </colgroup>
-
-      <thead>
-        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>同时处理中任务数量（并发数）</th></tr>
-      </thead>
-
-      <tbody>
-        <tr><td>paraformer-8k-v2</td><td>20</td><td>100</td></tr>
+        <tr><td>paraformer-v2</td><td>—</td></tr>
+        <tr><td>paraformer-8k-v2</td><td>100</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -10515,11 +10399,11 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>cosyvoice-v3.5-plus</td><td rowSpan={5}>3</td><td>50</td></tr>
+        <tr><td>cosyvoice-v3.5-plus</td><td rowSpan={5}>180</td><td>50</td></tr>
         <tr><td>cosyvoice-v3.5-flash</td><td>100</td></tr>
         <tr><td>cosyvoice-v3-plus</td><td>50</td></tr>
         <tr><td>cosyvoice-v3-flash</td><td>100</td></tr>
@@ -10541,11 +10425,11 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th><th>默认并发数</th></tr>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th><th>默认并发数</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>cosyvoice-v3-plus</td><td>国际</td><td rowSpan={2}>3</td><td>50</td></tr>
+        <tr><td>cosyvoice-v3-plus</td><td>国际</td><td rowSpan={2}>180</td><td>50</td></tr>
         <tr><td>cosyvoice-v3-flash</td><td>国际</td><td>100</td></tr>
       </tbody>
     </Table>
@@ -11159,11 +11043,11 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>每秒钟调用次数（RPS）</th></tr>
+        <tr><th>模型名称</th><th>每分钟调用次数（RPM）</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>voice-enrollment</td><td>10</td></tr>
+        <tr><td>voice-enrollment</td><td>600</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -11179,11 +11063,11 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       </colgroup>
 
       <thead>
-        <tr><th>模型名称</th><th>服务部署范围</th><th>每秒钟调用次数（RPS）</th></tr>
+        <tr><th>模型名称</th><th>服务部署范围</th><th>每分钟调用次数（RPM）</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>voice-enrollment</td><td>国际</td><td>10</td></tr>
+        <tr><td>voice-enrollment</td><td>国际</td><td>600</td></tr>
       </tbody>
     </Table>
   </Tab>

@@ -51,7 +51,3 @@ keywords: Ultralytics, SAM, SAM 2, API Reference, models, window partition, data
 <hr>
 
 ## ::: ultralytics.models.sam.modules.utils.get_abs_pos
-
-<hr>
-
-## ::: ultralytics.models.sam.modules.utils.concat_rel_pos

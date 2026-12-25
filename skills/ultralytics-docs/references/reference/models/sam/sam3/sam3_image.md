@@ -11,7 +11,3 @@ keywords: Ultralytics, SAM3, SAM, image segmentation, semantic segmentation, mod
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/sam/sam3/sam3_image.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/sam/sam3/sam3_image.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
 ## ::: ultralytics.models.sam.sam3.sam3_image.SAM3SemanticModel
-
-<hr>
-
-## ::: ultralytics.models.sam.sam3.sam3_image._update_out

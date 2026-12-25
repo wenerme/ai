@@ -330,6 +330,27 @@ class CompilationTests(unittest.TestCase):
                             compile_lock(self.project)
                         self.assertIn(name, " ".join(validate_project_artifacts(self.project)[0]))
 
+    def test_coverage_abbreviations_need_continuation_or_a_reference(self) -> None:
+        for coverage in (
+            "Cover Fig. 2, Figs. 3-4, Tab. 1 vs. baselines (e.g. GPT-5.5, et al.). Note limits.",
+            "Compare Fig. S1 to Tab. IV. Explain Eq. (2). Cite Ms. Lee.",
+            "Allow 200 ms. per request. Wait 2 min. before testing. Compare results.",
+        ):
+            with self.subTest(coverage=coverage):
+                self.design.write_text(MINIMAL.replace("Report the survey results.", coverage), encoding="utf-8")
+                compile_lock(self.project)
+        for coverage in (
+            "First sentence. Second sentence. Third sentence. Fourth sentence.",
+            "Review the tables. Compare the tabs. List the changes. Explain the metrics.",
+            "Review the tables. A new analysis follows. List the changes. Explain the metrics.",
+            "Latency was 200 ms. Compare variants. Define limits. Conclude.",
+            "Wait 5 min. Compare variants. Define limits. Conclude.",
+            "Check Fig. Compare Tab. Revise Eq. Summarize.",
+        ):
+            with self.subTest(coverage=coverage), self.assertRaisesRegex(ValueError, "at most three sentences"):
+                self.design.write_text(MINIMAL.replace("Report the survey results.", coverage), encoding="utf-8")
+                compile_lock(self.project)
+
     def test_forbidden_rejects_every_malformed_nonblank_row(self) -> None:
         compile_lock(self.project)
         previous = self.lock.read_bytes()
@@ -776,7 +797,11 @@ class UnrestrictedConsumerTests(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, "AI Image Acquisition Path"):
                             compile_lock(self.project)
                         continue
-                    compile_lock(self.project)
+                    receipt = compile_lock(self.project)
+                    if usage == "none":
+                        self.assertNotIn("images", receipt["unrestricted"])
+                    else:
+                        self.assertIn("images", receipt["unrestricted"])
                     self.spec.write_text(text + pool, encoding="utf-8")
                     if allows_ai:
                         compile_lock(self.project)

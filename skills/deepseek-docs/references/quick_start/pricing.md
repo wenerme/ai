@@ -43,14 +43,14 @@
 
 ## Search 与 Fetch API 价格
 
-[Search 与 Fetch API](../guides/search.md) 按次计费。
+[Search](../guides/search.md) 与 [Fetch](../guides/fetch.md) API 按次计费。
 
-| 项目             | 计费单位          | 价格 |
-| -------------- | ------------- | -- |
-| Search API（文字） | 每 1,000 次成功请求 | 5元 |
-| Fetch API      | 每 1,000 次成功请求 | 5元 |
+| 项目                  | 计费单位          | 价格 |
+| ------------------- | ------------- | -- |
+| Search API（文本与图片搜索） | 每 1,000 次成功请求 | 5元 |
+| Fetch API           | 每 1,000 次成功请求 | 5元 |
 
-计费规则见 [网页搜索与抓取](../guides/search.md)。
+计费规则见 [网页搜索](../guides/search.md#billing) 与 [网页抓取](../guides/fetch.md#billing)。
 
 自北京时间 2026 年 11 月 18 日 12:00 起，调用模型时触发的服务端搜索、网页抓取，其工具调用本身不再计费；工具返回的结果会拼接到模型上下文中参与推理，按模型 Token 用量计费。使用以下接口时会触发服务端搜索：[联网工具](../guides/web_tools.md)、[Anthropic API 的 `web_search` 工具](../guides/anthropic_api.md#server-tool-usage)、[Responses API 的 `web_search` 工具](../guides/responses_api.md#tools)。
 

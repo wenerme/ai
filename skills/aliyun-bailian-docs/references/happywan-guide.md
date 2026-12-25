@@ -1239,11 +1239,12 @@ npx --yes skills@latest add \
 
 ## 输出视频 <span id="hwg_result" />
 
-- **分辨率**：480P、720P、1080P（默认）；`happywan-prime` 和 `happywan-prime-us` 另支持 4K，4K 视频采用 10bit 位深与 H.265/HEVC 编码。
+- **分辨率**：480P、720P、1080P（默认）；`happywan-prime` 和 `happywan-prime-us` 另支持 4K。4K 视频采用 12 bit 位深，编码为 H.265 或 ProRes 4444。
 - **动态范围**：默认 SDR；Prime 版在 4K 分辨率下支持输出 HDR。
-- **宽高比**：21:9、16:9、4:3、1:1、3:4、9:16、adaptive（默认，自适应输入素材）。编辑与延长任务必须使用 `adaptive`。4K 分辨率下另支持 `UHD`（16:9）与 `DCI`（17:9）；图生视频任务不支持 UHD 4K 与 DCI 4K。
+- **宽高比**：21:9、16:9、4:3、1:1、3:4、9:16、adaptive（默认，自适应输入素材）。编辑与延长任务必须使用 `adaptive`。4K 分辨率下另支持 `UHD`（16:9）与 `DCI`（17:9）。图生视频时，若将 `ratio` 设为 `UHD` 或 `DCI`，输出视频使用指定画幅，不再沿用原图的宽高比。
 - **时长**：2–45 秒的整数；`-1` 为智能时长（默认），由模型根据提示词和素材决定，实际输出时长也在 2–45 秒范围内。编辑与延长任务的特殊规则见对应章节。
-- **格式**：默认 MP4（H.264 编码），可通过 `output_format` 参数指定为 `mov`（4K 分辨率暂不支持），详见[API 参考](happywan-video-generation-api-reference.md#hwcreate-body)；输出帧率为 **24 fps**。
+- **格式**：默认输出 MP4。将 `output_format` 设为 `mov` 可输出 MOV。当 `resolution` 为 `4K` 且 `output_format` 为 `mov` 时，默认不加水印（`watermark=false`），输出视频采用 12 bit 位深和 ProRes 4444 编码。详见[API 参考](happywan-video-generation-api-reference.md#hwcreate-body)；输出帧率为 **24 fps**。
+- **水印**：设置 `watermark=true` 后，系统会在添加水印时重新编码视频。4K MOV 视频由 ProRes 4444 转为 H.265，其他视频采用 H.264 或 H.265 编码。
 - **有声视频**：默认开启，可通过 `audio=false` 关闭，关闭后输出不包含音轨。开关声音价格相同。
 - 视频 URL 有效期为 **24 小时**，请及时下载并保存。
 
