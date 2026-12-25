@@ -335,7 +335,7 @@ const response = await fetch("https://api.anthropic.com/v1/messages", {
 		"anthropic-version": "2023-06-01",
 	},
 	body: JSON.stringify({
-		model: "claude-3-5-sonnet-20241022",
+		model: "claude-sonnet-5-6",
 		max_tokens: 1024,
 		messages: [
 			{
@@ -347,7 +347,7 @@ const response = await fetch("https://api.anthropic.com/v1/messages", {
 });
 
 const { content } = await response.json();
-const code = content[0].text;
+const code = content.find((block) => block.type === "text")?.text ?? "";
 
 // 2. Execute in sandbox
 const context = await sandbox.createCodeContext({ language: "python" });
@@ -368,7 +368,7 @@ const response = await fetch('https://api.anthropic.com/v1/messages', {
     'anthropic-version': '2023-06-01'
   },
   body: JSON.stringify({
-    model: 'claude-3-5-sonnet-20241022',
+    model: 'claude-sonnet-5-6',
     max_tokens: 1024,
     messages: [{
       role: 'user',
@@ -378,7 +378,7 @@ const response = await fetch('https://api.anthropic.com/v1/messages', {
 });
 
 const { content } = await response.json();
-const code = content[0].text;
+const code = content.find((block) => block.type === 'text')?.text ?? '';
 
 // 2. Execute in sandbox
 const context = await sandbox.createCodeContext({ language: 'python' });
@@ -463,5 +463,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/code-execution/#page","headline":"Use code interpreter","description":"Execute Python and JavaScript code with rich outputs using the Sandbox SDK 0.x code interpreter.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/code-execution/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/code-execution/og.png?v=6058ad73ebe4ce63","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/code-execution/#page","headline":"Use code interpreter","description":"Execute Python and JavaScript code with rich outputs using the Sandbox SDK 0.x code interpreter.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/code-execution/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/code-execution/og.png?v=6058ad73ebe4ce63","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

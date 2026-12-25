@@ -12,6 +12,16 @@ agent:
 
 All
 
+**2026-12-24**
+
+Platform
+
+# Nexus Max and Ultra plans, and model choice on every plan
+
+Nexus has two new [plans](https://docs.fireworks.ai/nexus/plans.md) for individuals: **Max** (\$24 per month) with 3× the usage of Pro, and **Ultra** (\$80 per month) with 10×.
+
+You can now also choose a specific [open model](https://docs.fireworks.ai/nexus/open-models.md) on every plan. Nexus Auto is still the default.
+
 **2026-12-22**
 
 Inference

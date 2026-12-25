@@ -452,13 +452,13 @@ Now that you have converted the response from the BigQuery API into an array of 
 
 ```javascript
 const generateTags = (data, env) => {
-	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
     	prompt: `Create three one-word tags for the following text. return only these three tags separated by a comma. don't return text that is not a category.Lowercase only. ${JSON.stringify(data)}`,
 	});
 }
 
 const generateSentimentScore = (data, env) => {
-	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
     	prompt: `return a float number between 0 and 1 measuring the sentiment of the following text. 0 being negative and 1 positive. return only the number, no text. ${JSON.stringify(data)}`,
 	});
 }
@@ -484,11 +484,13 @@ let summaries, sentimentScores;
 },
 
 formattedResults = formattedResults?.map((formattedResult, i) => {
-        	if (sentimentScores[i].response && summaries[i].response) {
+        	const sentiment = sentimentScores[i].choices?.[0]?.message?.content;
+        	const tags = summaries[i].choices?.[0]?.message?.content;
+        	if (sentiment && tags) {
             	return {
                 	...formattedResult,
-                	'sentiment': parseFloat(sentimentScores[i].response).toFixed(2),
-                	'tags': summaries[i].response.split(',').map((result) => result.trim())
+                	'sentiment': parseFloat(sentiment).toFixed(2),
+                	'tags': tags.split(',').map((result) => result.trim())
             	}
         	}
     	}
@@ -512,7 +514,7 @@ export default defineConfig({
   	name: "bigquery-workers-ai",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-24",
   	env: {
   		AI: bindings.ai({ dev: { remote: true } }),
   		BQ_CLIENT_EMAIL: bindings.secret(),
@@ -664,13 +666,13 @@ const formatRows = (rowsWithoutFieldNames, fields) => {
 };
 
 const generateTags = (data, env) => {
-	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
 		prompt: `Create three one-word tags for the following text. return only these three tags separated by a comma. don't return text that is not a category.Lowercase only. ${JSON.stringify(data)}`,
 	});
 };
 
 const generateSentimentScore = (data, env) => {
-	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
 		prompt: `return a float number between 0 and 1 measuring the sentiment of the following text. 0 being negative and 1 positive. return only the number, no text. ${JSON.stringify(data)}`,
 	});
 };
@@ -738,11 +740,13 @@ export default {
 
 		// Add AI summaries and sentiment scores to previous results
 		formattedResults = formattedResults?.map((formattedResult, i) => {
-			if (sentimentScores[i].response && summaries[i].response) {
+			const sentiment = sentimentScores[i].choices?.[0]?.message?.content;
+			const tags = summaries[i].choices?.[0]?.message?.content;
+			if (sentiment && tags) {
 				return {
 					...formattedResult,
-					sentiment: parseFloat(sentimentScores[i].response).toFixed(2),
-					tags: summaries[i].response.split(",").map((result) => result.trim()),
+					sentiment: parseFloat(sentiment).toFixed(2),
+					tags: tags.split(",").map((result) => result.trim()),
 				};
 			}
 		});
@@ -803,5 +807,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/#page","headline":"Using BigQuery with Workers AI","description":"Learn how to ingest data stored outside of Cloudflare as an input to Workers AI models.","url":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/og.png?v=3ee0e03210117266","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","JavaScript"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/#page","headline":"Using BigQuery with Workers AI","description":"Learn how to ingest data stored outside of Cloudflare as an input to Workers AI models.","url":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/og.png?v=3ee0e03210117266","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","JavaScript"]}
 ```

@@ -62,7 +62,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-	model: "gpt-4o-mini",
+	model: "gpt-6-luna",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -77,7 +77,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-	model: "gpt-4o-mini",
+	model: "gpt-6-luna",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -104,7 +104,7 @@ const client = new OpenAI({
 // Ensure your OpenAI API key is stored with BYOK
 // or Unified Billing has credits
 const response = await client.chat.completions.create({
-	model: "gpt-4o-mini",
+	model: "gpt-6-luna",
 	messages: [{ role: "user", content: "Hello, world!" }],
 });
 ```
@@ -127,7 +127,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-  	"model": "gpt-5.1",
+  	"model": "gpt-6.2-sol",
   	"input": [
     	{
       	"role": "user",
@@ -142,7 +142,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'Authorization: Bearer {OPENAI_API_KEY}' \
   --header 'Content-Type: application/json' \
   --data '{
-  	"model": "gpt-5.1",
+  	"model": "gpt-6.2-sol",
   	"input": [
     	{
       	"role": "user",
@@ -168,7 +168,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "gpt-4o-mini",
+    "model": "gpt-6-luna",
     "messages": [
       {
         "role": "user",
@@ -183,7 +183,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'Authorization: Bearer {OPENAI_API_KEY}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "gpt-4o-mini",
+    "model": "gpt-6-luna",
     "messages": [
       {
         "role": "user",
@@ -208,7 +208,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-  	"model": "gpt-5.1",
+  	"model": "gpt-6.2-sol",
   	"input": [
     	{
       	"role": "user",
@@ -233,7 +233,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "gpt-4o-mini",
+    "model": "gpt-6-luna",
     "messages": [
       {
         "role": "user",
@@ -254,5 +254,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/providers/openai/#page","headline":"OpenAI","description":"Route OpenAI API requests through AI Gateway for observability and control.","url":"https://developers.cloudflare.com/ai-gateway/usage/providers/openai/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/providers/openai/og.png?v=95bdf250d8970561","dateModified":"2026-04-20","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/providers/openai/#page","headline":"OpenAI","description":"Route OpenAI API requests through AI Gateway for observability and control.","url":"https://developers.cloudflare.com/ai-gateway/usage/providers/openai/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/providers/openai/og.png?v=95bdf250d8970561","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

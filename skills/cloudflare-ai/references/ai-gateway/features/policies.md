@@ -84,11 +84,11 @@ If AI Gateway cannot resolve a field in the actor for a request, the policy does
 The **Resources** setting limits a policy to specific models or providers:
 
 - **All models and providers**
-- **Model** — one or more model IDs, such as `openai/gpt-5.5`
+- **Model** — one or more model IDs, such as `openai/gpt-6.3-astra`
 - **Provider** — one or more providers, such as `anthropic`
 - **Model and provider** — specific models from a specific provider
 
-Model IDs support the `*` wildcard. For example, `openai/gpt-*` matches `openai/gpt-5.5` and `openai/gpt-5.5-mini`. A wildcard does not match across a `/` character. Provider names do not support wildcards.
+Model IDs support the `*` wildcard. For example, `openai/gpt-*` matches `openai/gpt-6.3-astra` and `openai/gpt-6-luna`. A wildcard does not match across a `/` character. Provider names do not support wildcards.
 
 ### Action
 
@@ -244,7 +244,7 @@ curl https://gateway.ai.cloudflare.com/v1/$ACCOUNT_ID/$GATEWAY_ID/openai/chat/co
   --header "Content-Type: application/json" \
   --header 'cf-aig-metadata: {"user_id": "user-1234", "team": "research"}' \
   --data '{
-    "model": "gpt-5.5",
+    "model": "gpt-6.3-astra",
     "messages": [{"role": "user", "content": "What is Cloudflare?"}]
   }'
 ```
@@ -317,7 +317,7 @@ The following resource objects are supported:
 {}
 
 // Specific models
-{ "models": ["openai/gpt-5.5", "anthropic/claude-opus-*"] }
+{ "models": ["openai/gpt-6.3-astra", "anthropic/claude-opus-*"] }
 
 // Specific providers
 { "providers": ["openai", "anthropic"] }
@@ -646,7 +646,7 @@ This policy blocks interns from every model except those listed. Interns still n
 {
 	"name": "Interns allowlist",
 	"actor": "company:all",
-	"resource": { "models": ["openai/gpt-5.5-mini", "anthropic/claude-haiku-*"] },
+	"resource": { "models": ["openai/gpt-6-luna", "anthropic/claude-haiku-*"] },
 	"condition": "\"interns\" in cf.user.groups",
 	"action": { "type": "block", "except": true }
 }
@@ -699,5 +699,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/policies/#page","headline":"Policies","description":"Use identity-based policies to control which users can call which models and providers on your AI Gateway, and how much each user or team can spend.","url":"https://developers.cloudflare.com/ai-gateway/features/policies/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/policies/og.png?v=c6cc278193ab8b2a","dateModified":"2026-12-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/policies/#page","headline":"Policies","description":"Use identity-based policies to control which users can call which models and providers on your AI Gateway, and how much each user or team can spend.","url":"https://developers.cloudflare.com/ai-gateway/features/policies/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/policies/og.png?v=c6cc278193ab8b2a","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -12,6 +12,8 @@ agent:
 
 列出当前可用的所有模型，包含模型 ID、上下文长度及能力标识等信息。建议在调用对话补全前查询本接口，以确认目标模型是否可用及具备对应能力。
 
+请使用发起模型调用的同一把 API Key 查询列表。如果 v2 Key 绑定了[模型访问策略](../guide/org-best-practice.md#%E9%85%8D%E7%BD%AE%E6%A8%A1%E5%9E%8B%E8%AE%BF%E9%97%AE%E7%AD%96%E7%95%A5)，列表只包含该 Key 原本有权访问且策略允许的模型。
+
 > [accordion] 调用示例
 >
 > ```python python expandable theme={null}

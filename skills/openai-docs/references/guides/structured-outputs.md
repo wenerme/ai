@@ -5040,7 +5040,7 @@ end
 
 ## Resources
 
-To learn more about Structured Outputs, we recommend browsing the following resources:
+For current code, start with the [examples in this guide](#examples). The two archived notebooks use a model snapshot from 2024.
 
-- Check out our [introductory cookbook](https://developers.openai.com/cookbook/examples/structured_outputs_intro) on Structured Outputs
-- Learn [how to build multi-agent systems](https://developers.openai.com/cookbook/examples/structured_outputs_multi_agent) with Structured Outputs
+- [Introduction to Structured Outputs (archived notebook)](https://developers.openai.com/cookbook/examples/structured_outputs_intro)
+- [Analyze data with a team of agents (archived notebook)](https://developers.openai.com/cookbook/examples/structured_outputs_multi_agent)

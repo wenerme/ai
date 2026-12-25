@@ -35,7 +35,7 @@ Build and deploy serverless functions and full-stack apps on Cloudflare's global
 
 Run AI inference globally with one API call, build agents, and search across your data — no GPUs to manage, no capacity planning.
 
-`npx cf ai run @cf/meta/llama-4-scout-17b-16e-instruct --prompt "Write a haiku about lava lamps"`
+`npx cf ai run @cf/google/gemma-4-26b-a4b-it --prompt "Write a haiku about lava lamps"`
 
 [Browse available models](https://developers.cloudflare.com/workers-ai/models/)
 

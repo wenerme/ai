@@ -47,7 +47,7 @@ export default {
 	async fetch(request, env, ctx) {
 		const response = await runWithTools(
 			env.AI,
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/ibm-granite/granite-4.0-h-micro",
 			{
 				messages: [{ role: "user", content: "Who is Cloudflare on GitHub?" }],
 				tools: [
@@ -88,35 +88,41 @@ export default {
 export default {
 	async fetch(request, env, ctx) {
 		const response = await env.AI.run(
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{
 				messages: [{ role: "user", content: "Who is Cloudflare on GitHub?" }],
 				tools: [
 					{
-						name: "getGithubUser",
-						description:
-							"Provides publicly available information about someone with a GitHub account.",
-						parameters: {
-							type: "object",
-							properties: {
-								username: {
-									type: "string",
-									description: "The handle for the GitHub user account.",
+						type: "function",
+						function: {
+							name: "getGithubUser",
+							description:
+								"Provides publicly available information about someone with a GitHub account.",
+							parameters: {
+								type: "object",
+								properties: {
+									username: {
+										type: "string",
+										description: "The handle for the GitHub user account.",
+									},
 								},
+								required: ["username"],
 							},
-							required: ["username"],
 						},
 					},
 				],
 			},
 		);
 
-		const selected_tool = response.tool_calls[0];
+		const selected_tool = response.choices[0].message.tool_calls?.[0];
+		if (!selected_tool) {
+			return Response.json(response);
+		}
 		let res;
 
-		if (selected_tool.name == "getGithubUser") {
+		if (selected_tool.function.name === "getGithubUser") {
 			try {
-				const username = selected_tool.arguments.username;
+				const { username } = JSON.parse(selected_tool.function.arguments);
 				const url = `https://api.github.com/users/${username}`;
 				res = await fetch(url, {
 					headers: {
@@ -131,7 +137,7 @@ export default {
 		}
 
 		const finalResponse = await env.AI.run(
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{
 				messages: [
 					{
@@ -140,27 +146,31 @@ export default {
 					},
 					{
 						role: "assistant",
-						content: JSON.stringify(selected_tool),
+						tool_calls: [selected_tool],
 					},
 					{
 						role: "tool",
+						tool_call_id: selected_tool.id,
 						content: JSON.stringify(res),
 					},
 				],
 				tools: [
 					{
-						name: "getGithubUser",
-						description:
-							"Provides publicly available information about someone with a GitHub account.",
-						parameters: {
-							type: "object",
-							properties: {
-								username: {
-									type: "string",
-									description: "The handle for the GitHub user account.",
+						type: "function",
+						function: {
+							name: "getGithubUser",
+							description:
+								"Provides publicly available information about someone with a GitHub account.",
+							parameters: {
+								type: "object",
+								properties: {
+									username: {
+										type: "string",
+										description: "The handle for the GitHub user account.",
+									},
 								},
+								required: ["username"],
 							},
-							required: ["username"],
 						},
 					},
 				],
@@ -173,7 +183,7 @@ export default {
 
 ## What models support function calling?
 
-There are open-source models which have been fine-tuned to do function calling. When browsing our [model catalog](https://developers.cloudflare.com/workers-ai/models/), look for models with the function calling property beside it. For example, [@hf/nousresearch/hermes-2-pro-mistral-7b](https://developers.cloudflare.com/workers-ai/models/hermes-2-pro-mistral-7b/) is a fine-tuned variant of Mistral 7B that you can use for function calling.
+There are open-source models which have been fine-tuned to do function calling. When browsing our [model catalog](https://developers.cloudflare.com/workers-ai/models/), look for models with the function calling property beside it. For example, [@cf/google/gemma-4-26b-a4b-it](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/) supports function calling. For embedded function calling with `@cloudflare/ai-utils`, use a model that returns the top-level `tool_calls` output shape, such as [@cf/ibm-granite/granite-4.0-h-micro](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/).
 
 Was this helpful?
 
@@ -184,5 +194,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers-ai/features/function-calling/#page","headline":"Function calling","description":"Enable Workers AI models to execute functions and interact with external APIs.","url":"https://developers.cloudflare.com/workers-ai/features/function-calling/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/features/function-calling/og.png?v=2747bbb068ab45ae","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["LLM"]}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers-ai/features/function-calling/#page","headline":"Function calling","description":"Enable Workers AI models to execute functions and interact with external APIs.","url":"https://developers.cloudflare.com/workers-ai/features/function-calling/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/features/function-calling/og.png?v=2747bbb068ab45ae","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["LLM"]}
 ```

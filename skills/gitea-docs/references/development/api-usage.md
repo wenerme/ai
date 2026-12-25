@@ -51,7 +51,10 @@ $ curl -H "X-Gitea-OTP: 123456" --url https://yourusername:yourpassword@gitea.yo
 1. Open **Settings → Applications** at `https://gitea.your.host/user/settings/applications`.
 2. Select **Manage Access Tokens → Generate New Token**.
 3. Name the token and select permissions. You can limit access to public repositories and organizations.
-4. Select **Generate Token** and copy the token. Gitea shows it only once.
+4. Optionally select an **Expiration**. The token is valid until the end of that day in your time zone, or forever by default.
+5. Select **Generate Token** and copy the token. Gitea shows it only once.
+
+Expired tokens are rejected but stay in the list. **Regenerate** replaces the token value and can change the expiration. The old value stops working immediately.
 
 ### Token API
 
@@ -79,6 +82,8 @@ $ curl -H "Content-Type: application/json" -d '{"name":"test", "scopes":["write:
 ```
 
 Use `"scopes":["all"]` for full access. Add `public-only` to limit access to public repositories and organizations.
+
+Add `"expires_at":"2099-12-31T00:00:00Z"` to make the token expire. A token created with an expiring access token can't outlive it and inherits its expiration by default.
 
 ## OAuth2 Provider
 

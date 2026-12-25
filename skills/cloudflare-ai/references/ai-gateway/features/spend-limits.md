@@ -58,14 +58,14 @@ If a dimension is not configured on a rule, all values share one budget bucket. 
 
 ### Dimension examples
 
-Given a request with model `openai/gpt-5.5` and an `agent_id` metadata value of `agent_42`:
+Given a request with model `openai/gpt-6.3-astra` and an `agent_id` metadata value of `agent_42`:
 
 | Scenario | Dimensions | Budget bucket |
 | --- | --- | --- |
 | Global budget for everyone | None | One shared bucket |
 | Per-agent budget | `agent_id` metadata: split by value | Separate bucket per agent |
 | Per-provider, per-agent | `agent_id` metadata: split by value, `provider`: split by value | Separate bucket per agent+provider combination |
-| Specific model only | `model`: filter by value `openai/gpt-5.5` | Only applies to `openai/gpt-5.5` requests |
+| Specific model only | `model`: filter by value `openai/gpt-6.3-astra` | Only applies to `openai/gpt-6.3-astra` requests |
 | Per-agent, per-model | `agent_id` metadata: split by value, `model`: split by value | Separate bucket per agent+model combination |
 
 ## Configure spend limits
@@ -111,7 +111,7 @@ If you use the [AI binding](https://developers.cloudflare.com/ai-gateway/usage/w
 Choose how AI Gateway handles requests when a spend limit is reached:
 
 - **Block requests** (default) - Requests remain blocked until spending falls within the budget.
-- **Fall back to a cheaper model** - Create a [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) with a primary model and a fallback (for example, `anthropic/claude-opus-4.7` with a fallback to `@cf/moonshotai/kimi-k2.6`). Then set a spend limit on the primary model using this feature. When the primary model's budget is exceeded, AI Gateway automatically routes requests to the fallback model instead of blocking them.
+- **Fall back to a cheaper model** - Create a [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) with a primary model and a fallback (for example, `anthropic/claude-opus-5.6` with a fallback to `@cf/deepseek-ai/deepseek-v4.1-flash-1214`). Then set a spend limit on the primary model using this feature. When the primary model's budget is exceeded, AI Gateway automatically routes requests to the fallback model instead of blocking them.
 
 ## Monitoring spend
 
@@ -131,5 +131,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/spend-limits/#page","headline":"Spend limits","description":"Set cost-based budgets on your AI Gateway to control spending by model, provider, or custom metadata dimensions like user or team.","url":"https://developers.cloudflare.com/ai-gateway/features/spend-limits/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/spend-limits/og.png?v=25eca101a2e75de2","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/spend-limits/#page","headline":"Spend limits","description":"Set cost-based budgets on your AI Gateway to control spending by model, provider, or custom metadata dimensions like user or team.","url":"https://developers.cloudflare.com/ai-gateway/features/spend-limits/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/spend-limits/og.png?v=25eca101a2e75de2","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

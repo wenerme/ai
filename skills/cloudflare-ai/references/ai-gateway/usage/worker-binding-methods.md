@@ -50,7 +50,7 @@ Runs an inference request through AI Gateway. Accepts Workers AI models (`@cf/` 
 
 ```js
 const resp = await env.AI.run(
-	"@cf/moonshotai/kimi-k2.5",
+	"@cf/google/gemma-4-26b-a4b-it",
 	{
 		prompt: "tell me a joke",
 	},
@@ -64,7 +64,7 @@ const resp = await env.AI.run(
 
 ```ts
 const resp = await env.AI.run(
-	"@cf/moonshotai/kimi-k2.5",
+	"@cf/google/gemma-4-26b-a4b-it",
 	{
 		prompt: "tell me a joke",
 	},
@@ -82,7 +82,7 @@ To use prepaid [AI Gateway credits](https://developers.cloudflare.com/ai-gateway
 
 ```js
 const resp = await env.AI.run(
-	"openai/gpt-4.1-mini",
+	"openai/gpt-6-luna",
 	{
 		messages: [{ role: "user", content: "tell me a joke" }],
 	},
@@ -96,7 +96,7 @@ const resp = await env.AI.run(
 
 ```ts
 const resp = await env.AI.run(
-	"openai/gpt-4.1-mini",
+	"openai/gpt-6-luna",
 	{
 		messages: [{ role: "user", content: "tell me a joke" }],
 	},
@@ -269,5 +269,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/#page","headline":"Workers Bindings","description":"Reference for the AI binding with AI Gateway. Call Workers AI and third-party models with env.AI.run(), access log IDs, and use gateway methods for feedback, logging, and URLs.","url":"https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/og.png?v=499287cc0a68f316","dateModified":"2026-11-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","Bindings"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/#page","headline":"Workers Bindings","description":"Reference for the AI binding with AI Gateway. Call Workers AI and third-party models with env.AI.run(), access log IDs, and use gateway methods for feedback, logging, and URLs.","url":"https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/og.png?v=499287cc0a68f316","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","Bindings"]}
 ```

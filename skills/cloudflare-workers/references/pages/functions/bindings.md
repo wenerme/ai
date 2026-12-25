@@ -424,7 +424,7 @@ export async function onRequest(context) {
 	const input = { prompt: "What is the origin of the phrase Hello, World" };
 
 	const answer = await context.env.AI.run(
-		"@cf/meta/llama-3.1-8b-instruct",
+		"@cf/google/gemma-4-26b-a4b-it",
 		input,
 	);
 
@@ -441,7 +441,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 	const input = { prompt: "What is the origin of the phrase Hello, World" };
 
 	const answer = await context.env.AI.run(
-		"@cf/meta/llama-3.1-8b-instruct",
+		"@cf/google/gemma-4-26b-a4b-it",
 		input,
 	);
 
@@ -589,14 +589,14 @@ PostgreSQL drivers like [`Postgres.js` ↗︎](https://github.com/porsager/postg
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-11-30"
+	"compatibility_date": "2026-12-24"
 }
 ```
 
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-24"
 ```
 
 [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) is a service for connecting to your existing databases from Cloudflare Workers and Pages Functions.
@@ -626,7 +626,7 @@ export async function onRequest(context) {
 
 		return Response.json({result: result})
 	} catch (e) {
-		return Response.json({error: e.message, {status: 500}});
+		return Response.json({error: e.message}, {status: 500});
 	}
 }
 ```
@@ -653,7 +653,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
 		return Response.json({result: result})
 	} catch (e) {
-		return Response.json({error: e.message, {status: 500}});
+		return Response.json({error: e.message}, {status: 500});
 	}
 };
 ```
@@ -868,5 +868,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/bindings/#page","headline":"Bindings","description":"Connect Pages Functions to Cloudflare resources like KV, R2, D1, and Durable Objects.","url":"https://developers.cloudflare.com/pages/functions/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/bindings/og.png?v=3a2a66ac42cf54e8","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Bindings"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/bindings/#page","headline":"Bindings","description":"Connect Pages Functions to Cloudflare resources like KV, R2, D1, and Durable Objects.","url":"https://developers.cloudflare.com/pages/functions/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/bindings/og.png?v=3a2a66ac42cf54e8","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Bindings"]}
 ```

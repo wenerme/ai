@@ -30,7 +30,7 @@ https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}
 The payload expects an array of messages. Each message is an object with the following parameters:
 
 - `provider`: the name of the provider you would like to direct this message to. Can be OpenAI, workers-ai, or any of our supported providers.
-- `endpoint`: the pathname of the provider API you are trying to reach. For example, on OpenAI it can be `chat/completions`, and for Workers AI this might be [`@cf/meta/llama-3.1-8b-instruct`](https://developers.cloudflare.com/workers-ai/models/llama-3.1-8b-instruct/). Refer to the sections that are specific to [each provider](https://developers.cloudflare.com/ai-gateway/usage/providers/).
+- `endpoint`: the pathname of the provider API you are trying to reach. For example, on OpenAI it can be `chat/completions`, and for Workers AI this might be [`@cf/google/gemma-4-26b-a4b-it`](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/). Refer to the sections that are specific to [each provider](https://developers.cloudflare.com/ai-gateway/usage/providers/).
 - `authorization`: the content of the Authorization HTTP Header that should be used when contacting this provider. This usually starts with `Token` or `Bearer`.
 - `query`: the payload as the provider expects it in their official API.
 
@@ -44,7 +44,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
   --data '[
   {
     "provider": "workers-ai",
-    "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+    "endpoint": "@cf/google/gemma-4-26b-a4b-it",
     "headers": {
       "Authorization": "Bearer {cloudflare_token}",
       "Content-Type": "application/json"
@@ -70,7 +70,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
       "Content-Type": "application/json"
     },
     "query": {
-      "model": "gpt-4o-mini",
+      "model": "gpt-6-luna",
       "stream": true,
       "messages": [
         {
@@ -116,7 +116,7 @@ curl 'https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}' \
 	--data '[
     {
         "provider": "workers-ai",
-        "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+        "endpoint": "@cf/google/gemma-4-26b-a4b-it",
         "headers": {
             "Authorization": "Bearer {cloudflare_token}",
             "Content-Type": "application/json"
@@ -139,7 +139,7 @@ curl 'https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}' \
     },
     {
         "provider": "workers-ai",
-        "endpoint": "@cf/meta/llama-3.1-8b-instruct-fast",
+        "endpoint": "@cf/zai-org/glm-4.7-flash",
         "headers": {
             "Authorization": "Bearer {cloudflare_token}",
             "Content-Type": "application/json"
@@ -191,7 +191,7 @@ curl 'https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}' \
 	--data '[
     {
         "provider": "workers-ai",
-        "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+        "endpoint": "@cf/google/gemma-4-26b-a4b-it",
         "headers": {
             "Authorization": "Bearer {cloudflare_token}",
             "Content-Type": "application/json"
@@ -216,7 +216,7 @@ curl 'https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}' \
     },
     {
         "provider": "workers-ai",
-        "endpoint": "@cf/meta/llama-3.1-8b-instruct-fast",
+        "endpoint": "@cf/zai-org/glm-4.7-flash",
         "headers": {
             "Authorization": "Bearer {cloudflare_token}",
             "Content-Type": "application/json"
@@ -265,7 +265,7 @@ ws.send(
 		request: {
 			eventId: "my-request",
 			provider: "workers-ai",
-			endpoint: "@cf/meta/llama-3.1-8b-instruct",
+			endpoint: "@cf/google/gemma-4-26b-a4b-it",
 			headers: {
 				Authorization: "Bearer WORKERS_AI_TOKEN",
 				"Content-Type": "application/json",
@@ -308,7 +308,7 @@ export default {
 	async fetch(request: Request, env: Env) {
 		return env.AI.gateway("my-gateway").run({
 			provider: "workers-ai",
-			endpoint: "@cf/meta/llama-3.1-8b-instruct",
+			endpoint: "@cf/google/gemma-4-26b-a4b-it",
 			headers: {
 				authorization: "Bearer my-api-token",
 			},
@@ -352,7 +352,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
   --data '[
     {
       "provider": "workers-ai",
-      "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+      "endpoint": "@cf/google/gemma-4-26b-a4b-it",
       "headers": {
         "Authorization": "Bearer {cloudflare_token}",
         "Content-Type": "application/json"
@@ -379,7 +379,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
         "cf-aig-cache-ttl": "0"
       },
       "query": {
-        "model": "gpt-4o-mini",
+        "model": "gpt-6-luna",
         "stream": true,
         "messages": [
           {
@@ -401,5 +401,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/universal/#page","headline":"Universal Endpoint (Deprecated)","description":"Route requests to any AI provider through a single AI Gateway endpoint with support for fallbacks and retries.","url":"https://developers.cloudflare.com/ai-gateway/usage/universal/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/universal/og.png?v=75ddb4ecf424b803","dateModified":"2026-11-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/universal/#page","headline":"Universal Endpoint (Deprecated)","description":"Route requests to any AI provider through a single AI Gateway endpoint with support for fallbacks and retries.","url":"https://developers.cloudflare.com/ai-gateway/usage/universal/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/universal/og.png?v=75ddb4ecf424b803","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

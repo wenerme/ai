@@ -153,10 +153,10 @@ If you’re using the Chat Completions API, reasoning items are never included i
 
 ## Other resources
 
-For more inspiration, visit the [OpenAI Cookbook](https://developers.openai.com/cookbook), which contains example code and links to third-party resources, or learn more about our models and reasoning capabilities:
+Find current examples in the [OpenAI Cookbook](https://developers.openai.com/cookbook).
 
 - [Meet the models](https://developers.openai.com/api/docs/models)
 - [Reasoning guide](https://developers.openai.com/api/docs/guides/reasoning.md)
-- [How to use reasoning for validation](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_data_validation)
+- [Check data with a reasoning model (archived notebook)](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_data_validation)
 - [Video course: Reasoning with o1](https://www.deeplearning.ai/short-courses/reasoning-with-o1/)
-- [Papers on advanced prompting to improve reasoning](https://developers.openai.com/cookbook/articles/related_resources#papers-on-advanced-prompting-to-improve-reasoning)
+- [Papers on advanced prompting for reasoning (archived reading list)](https://developers.openai.com/cookbook/articles/related_resources#papers-on-advanced-prompting-to-improve-reasoning)

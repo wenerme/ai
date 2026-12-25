@@ -15,9 +15,9 @@ To receive (mostly) deterministic outputs across API calls, you can:
 
 Sometimes, determinism may be impacted due to necessary changes OpenAI makes to model configurations on our end. To help you keep track of these changes, we expose the [`system_fingerprint`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28model%29%20chat_completion%20%3E%20%28schema%29%20%3E%20%28property%29%20system_fingerprint) field. If this value is different, you may see different outputs due to changes we've made on our systems.
 
-[Deterministic outputs](https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter)
+[Compare outputs with a fixed seed (archived)](https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter)
 
-Explore the new seed parameter in the OpenAI cookbook
+See how the notebook compared responses across repeated requests.
 
 
 
@@ -648,7 +648,7 @@ puts "#{usage.prompt_tokens} prompt tokens used."
 ```
 
 
-To see how many tokens are in a text string without making an API call, use OpenAI’s [tiktoken](https://github.com/openai/tiktoken) Python library. Example code can be found in the OpenAI Cookbook’s guide on [how to count tokens with tiktoken](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
+To count tokens in a string without making an API call, use OpenAI’s [tiktoken](https://github.com/openai/tiktoken) Python library. For examples, see the [archived token-counting notebook](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
 
 Each message passed to the API consumes the number of tokens in the content, role, and other fields, plus a few extra for behind-the-scenes formatting. This may change slightly in the future.
 

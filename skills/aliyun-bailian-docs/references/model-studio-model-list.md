@@ -12,6 +12,7 @@
 - [音频理解](https://help.aliyun.com/zh/model-studio/model-list-audio-understanding)
 - [音频打标](https://help.aliyun.com/zh/model-studio/model-list-audio-tagging)
 - [音频生成](https://help.aliyun.com/zh/model-studio/model-list-audio-generation)
+- [音乐生成](https://help.aliyun.com/zh/model-studio/model-list-music-generation)
 - [语音转语音](https://help.aliyun.com/zh/model-studio/model-list-speech-to-speech)
 - [世界模型](https://help.aliyun.com/zh/model-studio/model-list-world-model)
 - [3D模型生成](https://help.aliyun.com/zh/model-studio/model-list-3d-generation)

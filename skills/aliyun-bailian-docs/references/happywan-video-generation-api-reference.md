@@ -62,7 +62,7 @@
   - 创建成功后，使用返回的 `task_id` 查询结果，查询有效期为 24 小时。不要重复创建任务，轮询获取即可。
 </Note>
 
-<Table className="happywan-api-layout" bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+<Table bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
     <col style={{ width: "50%" }} />
 
@@ -320,7 +320,7 @@
         </Accordion>
       </td>
 
-      <td id="hwcreate-examples">
+      <td>
         <Tabs>
           <Tab title="文生视频">
             仅通过 `prompt` 生成视频，不传入媒体文件，`reference_task_type` 设为 `auto`。
@@ -551,7 +551,7 @@
   </tbody>
 </Table>
 
-<Table className="happywan-api-layout" bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+<Table bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
     <col style={{ width: "50%" }} />
 
@@ -597,7 +597,7 @@
         请求失败的详细信息，成功时不返回。详情请参见[错误码](/zh/model-studio/error-code)。
       </td>
 
-      <td id="hwcreate-response-examples">
+      <td>
         <Tabs>
           <Tab title="成功响应">
             创建成功后，保存 `task_id` 用于查询。
@@ -667,7 +667,7 @@
   - **更多操作**：批量查询、取消任务等请参见[管理异步任务](manage-asynchronous-tasks.md)。
 </Note>
 
-<Table className="happywan-api-layout" bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+<Table bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
     <col style={{ width: "50%" }} />
 
@@ -692,7 +692,7 @@
         任务 ID。
       </td>
 
-      <td id="hwquery-example">
+      <td>
         <Tabs>
           <Tab title="查询任务结果">
             将 `{task_id}` 替换为创建任务时返回的 `task_id`，将 `{WorkspaceId}` 替换为真实的[业务空间 ID](https://bailian.console.aliyun.com/cn-beijing/settings/workspace)。
@@ -708,7 +708,7 @@
   </tbody>
 </Table>
 
-<Table className="happywan-api-layout" bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+<Table bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
     <col style={{ width: "50%" }} />
 
@@ -824,7 +824,7 @@
         请求唯一标识，用于请求明细溯源和问题排查。
       </td>
 
-      <td id="hwquery-response-examples">
+      <td>
         <Tabs>
           <Tab title="任务执行成功">
             视频 URL 有效期为 24 小时，请及时保存。

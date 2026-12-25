@@ -53,7 +53,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
   --data '[
   {
     "provider": "workers-ai",
-    "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+    "endpoint": "@cf/google/gemma-4-26b-a4b-it",
     "headers": {
       "Authorization": "Bearer {cloudflare_token}",
       "Content-Type": "application/json"
@@ -79,7 +79,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
       "Content-Type": "application/json"
     },
     "query": {
-      "model": "gpt-4o-mini",
+      "model": "gpt-6-luna",
       "stream": true,
       "messages": [
         {

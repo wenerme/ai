@@ -47,3 +47,7 @@ keywords: Ultralytics, DVC, DVCLive, machine learning, logging, training, callba
 <hr>
 
 ## ::: ultralytics.utils.callbacks.dvc.on_train_end
+
+<hr>
+
+## ::: ultralytics.utils.callbacks.dvc._teardown

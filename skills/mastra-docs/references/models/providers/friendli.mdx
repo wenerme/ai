@@ -5,7 +5,7 @@ description: "Browse Friendli model IDs, capabilities, context windows, and pric
 
 # [Friendli logo]Friendli
 
-Access 6 Friendli models through Mastra's model router. Authentication is handled automatically using the `FRIENDLI_TOKEN` environment variable.
+Access 5 Friendli models through Mastra's model router. Authentication is handled automatically using the `FRIENDLI_TOKEN` environment variable.
 
 Learn more in the [Friendli documentation](https://friendli.ai/docs/guides/serverless_endpoints/introduction).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "friendli/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  model: "friendli/google/gemma-4-31B-it"
 });
 
 // Generate a response
@@ -39,18 +39,6 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
-  {
-    "model": "friendli/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 1048576,
-    "maxOutput": 384000,
-    "inputCost": 0.25,
-    "outputCost": 1
-  },
   {
     "model": "friendli/google/gemma-4-31B-it",
     "imageInput": true,
@@ -129,7 +117,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://api.friendli.ai/serverless/v1",
-    id: "friendli/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    id: "friendli/google/gemma-4-31B-it",
     apiKey: process.env.FRIENDLI_TOKEN,
     headers: {
       "X-Custom-Header": "value"
@@ -151,7 +139,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "friendli/zai-org/GLM-5.4"
-      : "friendli/deepseek-ai/DeepSeek-V4.1-Flash-1214";
+      : "friendli/google/gemma-4-31B-it";
   }
 });
 ```

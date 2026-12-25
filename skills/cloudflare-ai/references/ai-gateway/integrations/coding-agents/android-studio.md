@@ -65,7 +65,7 @@ Use a custom endpoint provider in GitHub Copilot Chat. Select **Chat Completions
    - **Provider Name**: `Cloudflare AI Gateway`.
    - **API Key**: your Cloudflare API token.
    - **API Type**: **Chat Completions**.
-4. Select **Save**. In the **Add Model** dialog, enter a model ID in `provider/model` format. For example, enter `openai/gpt-4.1-mini`.
+4. Select **Save**. In the **Add Model** dialog, enter a model ID in `provider/model` format. For example, enter `openai/gpt-6-luna`.
 
    Choose a model supported by your Unified Billing credits or stored provider keys.
 5. For **Deployment URL**, enter the following value. Replace `<ACCOUNT_ID>` and `<GATEWAY_ID>` with your Cloudflare account ID and gateway slug:
@@ -75,7 +75,7 @@ Use a custom endpoint provider in GitHub Copilot Chat. Select **Chat Completions
    ```
 
    Include `/chat/completions`. Unlike the built-in assistant, this field takes the full endpoint URL.
-6. For **Model Friendly Display Name**, enter a name such as `GPT-4.1 mini via AI Gateway`. Set the token limits and capabilities to match your model. For `openai/gpt-4.1-mini`, you can use the following settings:
+6. For **Model Friendly Display Name**, enter a name such as `GPT-6 Luna via AI Gateway`. Set the token limits and capabilities to match your model. For `openai/gpt-6-luna`, you can use the following settings:
    - **Max Input Tokens**: `128000`.
    - **Max Output Tokens**: `16000`.
    - **Support Tool Calling**: selected.
@@ -95,5 +95,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/#page","headline":"Android Studio","description":"Route Android Studio's built-in AI assistant or GitHub Copilot Chat through AI Gateway using a custom model provider.","url":"https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/og.png?v=23f814068714b6fe","dateModified":"2026-10-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/#page","headline":"Android Studio","description":"Route Android Studio's built-in AI assistant or GitHub Copilot Chat through AI Gateway using a custom model provider.","url":"https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/og.png?v=23f814068714b6fe","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

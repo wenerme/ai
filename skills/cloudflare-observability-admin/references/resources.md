@@ -213,7 +213,7 @@ Products
 
 [**Create your first AI Gateway using Workers AI** This tutorial guides you through creating your first AI Gateway using Workers AI on the Cloudflare dashboard.](https://developers.cloudflare.com/ai-gateway/tutorials/create-first-aig-workers/)
 
-[**Explore Workers AI Models Using a Jupyter Notebook** This Jupyter notebook explores various models (including Whisper, Distilled BERT, LLaVA, and Meta Llama 3) using Python and the requests library.](https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/)
+[**Explore Workers AI Models Using a Jupyter Notebook** This Jupyter notebook explores various models (including Whisper, Distilled BERT, LLaVA, and Google Gemma 4) using Python and the requests library.](https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/)
 
 [**Protect ISP and telecommunications networks from DDoS attacks** Learn how Internet service providers (ISPs) and telecommunications companies (such as T-Mobile or British Telecom) can protect themselves from DDoS attacks.](https://developers.cloudflare.com/reference-architecture/diagrams/network/protecting-sp-networks-from-ddos/)
 

@@ -242,6 +242,6 @@ Training and inference limits depended on the base model:
 
 Examples longer than the default are truncated to the maximum context length, which removes tokens from the end of the training example. To make sure your entire training example fits in context, keep the total token counts in the message contents under the limit.
 
-Compute token counts with [the tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md) or by using code, as in this [cookbook example](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
+Count tokens with the [tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md). For a Python example, see the [archived guide to counting tokens with `tiktoken`](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
 
 For tool-call examples, follow [Formatting your data](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#formatting-your-data). Keep `tool_calls` and encode `function.arguments` as a JSON string.

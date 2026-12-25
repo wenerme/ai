@@ -128,7 +128,7 @@ export default {
 			// Use Claude to generate Python code
 			const anthropic = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 			const codeGeneration = await anthropic.messages.create({
-				model: 'claude-sonnet-4-5',
+				model: 'claude-sonnet-5-6',
 				max_tokens: 1024,
 				messages: [{
 					role: 'user',
@@ -143,9 +143,8 @@ Return ONLY the code, no explanations.`
 				}],
 			});
 
-			const generatedCode = codeGeneration.content[0]?.type === 'text'
-				? codeGeneration.content[0].text
-				: '';
+			const textBlock = codeGeneration.content.find((block) => block.type === 'text');
+			const generatedCode = textBlock?.type === 'text' ? textBlock.text : '';
 
 			if (!generatedCode) {
 				return Response.json({ error: 'Failed to generate code' }, { status: 500 });
@@ -341,5 +340,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/ai-code-executor/#page","headline":"Build an AI code executor","description":"Use Claude to generate Python code from natural language and run it in Sandbox SDK 0.x sandboxes.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/ai-code-executor/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/ai-code-executor/og.png?v=2376b752f8ce3735","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/ai-code-executor/#page","headline":"Build an AI code executor","description":"Use Claude to generate Python code from natural language and run it in Sandbox SDK 0.x sandboxes.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/ai-code-executor/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/ai-code-executor/og.png?v=2376b752f8ce3735","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

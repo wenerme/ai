@@ -59,12 +59,12 @@ Ensure your Cloudflare account has [sufficient credits loaded](https://developer
 
 Third-party models use the `author/model` format:
 
-- `openai/gpt-4.1` — OpenAI
-- `anthropic/claude-sonnet-4` — Anthropic
+- `openai/gpt-6.2-sol` — OpenAI
+- `anthropic/claude-sonnet-5.6` — Anthropic
 - `google/gemini-3-flash` — Google
 - `xai/grok-3` — xAI
 
-Workers AI models use the `@cf/author/model` format (for example, `@cf/moonshotai/kimi-k2.6`). Workers AI requests also require the `cf-aig-gateway-id` header — refer to [Call a Workers AI model](#call-a-workers-ai-model) for details.
+Workers AI models use the `@cf/author/model` format (for example, `@cf/deepseek-ai/deepseek-v4.1-flash-1214`). Workers AI requests also require the `cf-aig-gateway-id` header — refer to [Call a Workers AI model](#call-a-workers-ai-model) for details.
 
 Browse available models in the [model catalog](https://developers.cloudflare.com/ai/models/).
 
@@ -79,7 +79,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "openai/gpt-4.1",
+    "model": "openai/gpt-6.2-sol",
     "input": {
       "messages": [
         {
@@ -91,6 +91,17 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
     }
   }'
 ```
+
+You can also call `/ai/run` from your terminal with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/). After you sign in with `cf auth login`, pass the model as an argument and the model's `input` object as the request body:
+
+```sh
+cf ai run openai/gpt-6.2-sol --body '{
+  "messages": [{ "role": "user", "content": "What is Cloudflare?" }],
+  "max_tokens": 512
+}'
+```
+
+`cf ai run` sends only `model` and `input`. To select a gateway with the `cf-aig-gateway-id` header, or to set `options` such as background requests, use cURL.
 
 ### Call a Workers AI model
 
@@ -104,7 +115,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "cf-aig-gateway-id: default" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "@cf/moonshotai/kimi-k2.6",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "input": {
       "messages": [
         {
@@ -121,7 +132,7 @@ The existing Workers AI endpoint with the model ID in the URL path also continue
 ```bash
 # Run `wrangler whoami` to get your account ID to replace $CLOUDFLARE_ACCOUNT_ID,
 # and `wrangler auth token` to get an auth token to replace $CLOUDFLARE_API_TOKEN.
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/@cf/moonshotai/kimi-k2.6" \
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/@cf/deepseek-ai/deepseek-v4.1-flash-1214" \
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "cf-aig-gateway-id: default" \
   --header "Content-Type: application/json" \
@@ -204,7 +215,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "openai/gpt-4.1",
+    "model": "openai/gpt-6.2-sol",
     "messages": [
       {
         "role": "system",
@@ -216,7 +227,6 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
       }
     ],
     "max_tokens": 512,
-    "temperature": 0.7,
     "stream": true
   }'
 ```
@@ -234,7 +244,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.chat.completions.create({
-	model: "openai/gpt-4.1",
+	model: "openai/gpt-6.2-sol",
 	messages: [{ role: "user", content: "What is Cloudflare?" }],
 });
 ```
@@ -252,7 +262,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-	model: "openai/gpt-4.1",
+	model: "openai/gpt-6.2-sol",
 	input: "What is Cloudflare?",
 });
 ```
@@ -312,7 +322,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "cf-aig-gateway-id: default" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "anthropic/claude-sonnet-4",
+    "model": "anthropic/claude-sonnet-5.6",
     "messages": [
       {
         "role": "user",
@@ -370,5 +380,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/rest-api/#page","headline":"REST API","description":"Call third-party and Workers AI models through the Cloudflare API with AI Gateway features like logging, caching, and rate limiting.","url":"https://developers.cloudflare.com/ai-gateway/usage/rest-api/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/rest-api/og.png?v=e050eec91759e20e","dateModified":"2026-12-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/usage/rest-api/#page","headline":"REST API","description":"Call third-party and Workers AI models through the Cloudflare API with AI Gateway features like logging, caching, and rate limiting.","url":"https://developers.cloudflare.com/ai-gateway/usage/rest-api/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/usage/rest-api/og.png?v=e050eec91759e20e","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

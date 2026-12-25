@@ -9781,7 +9781,7 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
           <td rowSpan={4} style={{ verticalAlign: "top" }}>
             10
 
-            > 同一阿里云百炼 API Key 下，可灵系列的 9 个模型（[图像](/zh/model-studio/rate-limit#fdd6e348d2md4)及[视频](/zh/model-studio/rate-limit#kling-third-party-title)）共享 10 个并发数。这 9 个模型处于运行状态的任务总数不能超过 10 个，不按模型或图像、视频类别分别计算。
+            > 同一百炼 API Key 下，表中列出的可灵[图像模型](/zh/model-studio/rate-limit#fdd6e348d2md4)和[视频模型](/zh/model-studio/rate-limit#kling-third-party-title)合计最多可同时运行 10 个任务。并发数不按模型或类别单独计算。
           </td>
         </tr>
 
@@ -11233,6 +11233,27 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
 ### 音乐生成 <span id="music-generation-rate-limit" />
 
+#### HappyShrimp <span id="happyshrimp-rate-limit" />
+
+`happyshrimp-2.0` 采用静态限流，不支持动态限流。
+
+<Tabs>
+  <Tab title="华北2（北京）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+      <colgroup>
+        <col style={{ width: "34%" }} />
+
+        <col style={{ width: "36%" }} />
+
+        <col style={{ width: "30%" }} />
+      </colgroup>
+
+      <thead><tr><th><p><strong>模型名称</strong></p></th><th><p><strong>每分钟调用次数（RPM）</strong></p></th><th><p><strong>最大并发任务数</strong></p></th></tr></thead>
+      <tbody><tr><td><p>happyshrimp-2.0</p></td><td><p>200</p></td><td><p>5</p></td></tr></tbody>
+    </table>
+  </Tab>
+</Tabs>
+
 #### Fun-Music <span id="fun-music-rate-limit" />
 
 <Note>
@@ -11628,17 +11649,41 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       <tbody>
         <tr>
           <td style={{ verticalAlign: "top" }}>
-            kling/kling-v3-omni-video-generation
+            kling/kling-v4.5-preview-video-generation
           </td>
 
-          <td rowSpan={5} style={{ verticalAlign: "top" }}>
+          <td rowSpan={8} style={{ verticalAlign: "top" }}>
             5
           </td>
 
-          <td rowSpan={5} style={{ verticalAlign: "top" }}>
+          <td rowSpan={8} style={{ verticalAlign: "top" }}>
             10
 
-            > 同一阿里云百炼 API Key 下，可灵系列的 9 个模型（[图像](/zh/model-studio/rate-limit#fdd6e348d2md4)及[视频](/zh/model-studio/rate-limit#kling-third-party-title)）共享 10 个并发数。这 9 个模型处于运行状态的任务总数不能超过 10 个，不按模型或图像、视频类别分别计算。
+            > 同一百炼 API Key 下，表中列出的可灵[图像模型](/zh/model-studio/rate-limit#fdd6e348d2md4)和[视频模型](/zh/model-studio/rate-limit#kling-third-party-title)合计最多可同时运行 10 个任务。并发数不按模型或类别单独计算。
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            kling/kling-v4-flash-video-generation
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            kling/kling-v4-flash-omni-reference-video-generation
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            kling/kling-v4-video-generation
+          </td>
+        </tr>
+
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            kling/kling-v4-omni-reference-video-generation
           </td>
         </tr>
 
@@ -11656,13 +11701,7 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
 
         <tr>
           <td style={{ verticalAlign: "top" }}>
-            kling/kling-v4-video-generation
-          </td>
-        </tr>
-
-        <tr>
-          <td style={{ verticalAlign: "top" }}>
-            kling/kling-v4-omni-reference-video-generation
+            kling/kling-v3-omni-video-generation
           </td>
         </tr>
       </tbody>

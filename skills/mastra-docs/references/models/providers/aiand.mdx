@@ -5,7 +5,7 @@ description: "Browse ai& model IDs, capabilities, context windows, and pricing. 
 
 # [ai& logo]ai&
 
-Access 12 ai& models through Mastra's model router. Authentication is handled automatically using the `AIAND_API_KEY` environment variable.
+Access 13 ai& models through Mastra's model router. Authentication is handled automatically using the `AIAND_API_KEY` environment variable.
 
 Learn more in the [ai& documentation](https://docs.aiand.com/).
 
@@ -182,6 +182,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.15,
     "outputCost": 0.5
+  },
+  {
+    "model": "aiand/zai-org/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.84,
+    "outputCost": 2.8
   }
 ]}
 />
@@ -222,7 +234,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "aiand/zai-org/glm-5.3-flash"
+      ? "aiand/zai-org/glm-5.4"
       : "aiand/amazon-fmr/ergo";
   }
 });

@@ -2199,14 +2199,14 @@ puts(response.output_text)
 
 ## Use case examples
 
-Some examples of using reasoning models for real-world use cases can be found in [the cookbook](https://developers.openai.com/cookbook).
+Find current examples in the [OpenAI Cookbook](https://developers.openai.com/cookbook). These archived notebooks show how `o1-preview` handled two tasks.
 
-[Using reasoning for data validation](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_data_validation)
+[Check data with a reasoning model (archived)](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_data_validation)
 
-Evaluate a synthetic medical data set for discrepancies.
+See how the model found inconsistencies in synthetic medical records.
 
 
 
-[Using reasoning for routine generation](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_routine_generation)
+[Generate agent routines from help center articles (archived)](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_routine_generation)
 
-Use help center articles to generate actions that an agent could perform.
+See how the model turned support instructions into steps for an agent.

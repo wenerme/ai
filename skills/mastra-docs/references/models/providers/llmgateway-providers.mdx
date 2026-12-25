@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 574 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 577 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -3136,6 +3136,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.2425
   },
   {
+    "model": "llmgateway-providers/flexai/glm-5.4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.3095,
+    "outputCost": 4.074
+  },
+  {
     "model": "llmgateway-providers/flexai/gpt-oss-120b",
     "imageInput": false,
     "audioInput": false,
@@ -3170,6 +3182,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 0.13095,
     "outputCost": 0.5238
+  },
+  {
+    "model": "llmgateway-providers/flexai/muse-glimmer-1.5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1000000,
+    "inputCost": 0.291,
+    "outputCost": 1.164
   },
   {
     "model": "llmgateway-providers/flexai/qwen3.5-9b",
@@ -3710,6 +3734,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 0.09,
     "outputCost": 0.28
+  },
+  {
+    "model": "llmgateway-providers/inference.net/glm-5.4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.35,
+    "outputCost": 4.2
   },
   {
     "model": "llmgateway-providers/inference.net/inkling-2-mini",
