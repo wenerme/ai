@@ -33,7 +33,6 @@
     "cloudflare-zero-trust": { "url": "https://developers.cloudflare.com" },
     "codex-docs": { "repo": "openai/codex" },
     "comfyui-docs": { "repo": "Comfy-Org/docs" },
-    "daisyui-v5": { "url": "https://daisyui.com" },
     "deepinfra-docs": { "url": "https://docs.deepinfra.com/llms.txt" },
     "deepseek-docs": { "url": "https://api-docs.deepseek.com/zh-cn/sitemap.xml" },
     "duckdb-clients": { "repo": "duckdb/duckdb-web", "path": "docs/current/clients" },
