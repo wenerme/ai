@@ -652,6 +652,22 @@ class UnrestrictedConsumerTests(unittest.TestCase):
             else:
                 self.assertEqual(issues, [])
 
+    def test_planned_binding_ignores_fenced_registered_and_unknown_images(self) -> None:
+        from svg_quality.checker import SVGQualityChecker
+
+        spec = PLANNED + """
+```md
+- Images (binding): example.jpg, fake.jpg
+```
+- **Images (binding)**: proof.png
+"""
+        missing = {}
+        bindings = SVGQualityChecker._extract_binding_outline_images(
+            spec, [{"Filename": "example.jpg"}, {"Filename": "proof.png"}], unregistered=missing,
+        )
+        self.assertEqual(bindings, {2: {"proof.png"}})
+        self.assertEqual(missing, {})
+
     def test_binding_uses_longest_registered_filename_with_exact_boundaries(self) -> None:
         from PIL import Image
         from svg_quality.checker import SVGQualityChecker
@@ -1130,3 +1146,350 @@ Wide margins.
                 with self.assertRaises(ValueError):
                     compile_lock(self.project)
                 self.assertEqual(self.target.read_bytes(), b"prior lock")
+
+
+class ReferenceSectionLockTests(unittest.TestCase):
+    """Full 10-section Reference planning never leaks fake locks into spec_lock.md."""
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.project = Path(temp.name) / "reference_plan_ppt169_20261226"
+        (self.project / "svg_output").mkdir(parents=True)
+        (self.project / "svg_output" / "01_cover.svg").write_text(PAGE, encoding="utf-8")
+        self.design = self.project / "design_spec.md"
+        self.lock = self.project / "spec_lock.md"
+
+    def test_full_reference_spec_compiles_without_fake_locks(self) -> None:
+        from svg_to_pptx.native_objects.marker_status import (
+            design_spec_missing_native_ready_warnings,
+            reconcile_design_spec_native_ready,
+        )
+
+        full_ref = MINIMAL + """
+## III. Visual Theme (Reference)
+### Theme Style
+- **Mode**: briefing
+- **Visual style**: editorial
+### Color Scheme
+| Role | HEX | Purpose |
+| --- | --- | --- |
+| Background | #F4F6EE | Canvas |
+| Accent | #A64620 | Highlight |
+### AI Image Strategy
+- **Image Rendering**: flat
+
+## IV. Typography System (Reference)
+- **Title stack**: Georgia, serif
+- **Body stack**: Arial, sans-serif
+| Purpose | Anchor Size (px) |
+| --- | ---: |
+| Page title | 40 |
+| Body | 22 |
+
+## V. Layout Principles (Reference)
+Open two-column editorial spreads with crisp horizontal rules and generous whitespace.
+
+## VI. Icon Usage Specification (Reference)
+- **Primary bundled library**: tabler-outline
+- **Stroke Width**: 2
+| Icon Path | Meaning |
+| --- | --- |
+| tabler-outline/chart-bar | Metrics |
+
+## VII. Visualization Reference List (Reference)
+| Page | Family | Template | Usage |
+| --- | --- | --- | --- |
+| P02 | chart | line_chart | Trend |
+
+## IX. Content Outline (Reference)
+### Part 1: Opening
+#### Slide 01 - Cover
+- **Audience move**: Notice the central finding immediately.
+- **Relationships**: none
+- **Rhythm**: anchor
+- **Composition**: Asymmetric editorial cover with open ground.
+
+#### Slide 02 - Evidence
+- **Audience move**: Compare key drivers across groups.
+- **Relationships**: contrast
+- **Rhythm**: dense
+- **Visualization**: Line chart comparing baseline and 2026 cohorts.
+
+## X. Speaker Notes Plan (Reference)
+Keep spoken transitions concise and move supporting footnotes into speaker notes.
+"""
+        self.design.write_text(full_ref, encoding="utf-8")
+        receipt = compile_lock(self.project)
+        self.assertEqual(receipt["outline_mode"], "unrestricted")
+        self.assertEqual(
+            set(receipt["locked"]),
+            {"canvas", "communication", "project", "pptx_structure", "forbidden"},
+        )
+        for optional in ("mode", "visual_style", "colors", "typography", "icons", "page_rhythm", "page_visualizations"):
+            self.assertIn(optional, receipt["unrestricted"])
+        lock = parse_spec_lock(self.lock)
+        self.assertNotIn("colors", lock)
+        self.assertNotIn("typography", lock)
+        self.assertNotIn("icons", lock)
+        self.assertNotIn("page_rhythm", lock)
+        self.assertNotIn("page_visualizations", lock)
+        self.assertEqual(validate_project_artifacts(self.project), ([], []))
+        self.assertEqual(design_spec_missing_native_ready_warnings(full_ref), [])
+        self.assertEqual(
+            reconcile_design_spec_native_ready(full_ref, [self.project / "svg_output" / "01_cover.svg"]),
+            [],
+        )
+        _cli("svg_quality_checker.py", self.project, "--canonical-authoring", "--stage", "final", "--receipt", "json")
+        _cli("svg_to_pptx.py", self.project)
+        self.assertEqual(len(list((self.project / "exports").glob("*.pptx"))), 1)
+
+    def test_mixed_locked_and_reference_subsections_compile_only_locked(self) -> None:
+        mixed = MINIMAL + """
+## III. Visual Theme
+### Theme Style (Reference)
+- **Mode**: briefing
+- **Visual style**: editorial
+#### Working notes
+Keep surfaces light and unboxed.
+
+### Color Scheme
+| Role | HEX | Purpose |
+| --- | --- | --- |
+| Background | #F4F6EE | Primary canvas |
+| Accent | #A64620 | Brand accent |
+
+### AI Image Strategy (Reference)
+- **Image Rendering**: watercolor
+
+## IV. Typography System
+- **Title stack**: Georgia, serif
+
+### Font Size Hierarchy (Reference)
+| Purpose | Anchor Size (px) |
+| --- | ---: |
+| Page title | 44 |
+| Body | 22 |
+"""
+        self.design.write_text(mixed, encoding="utf-8")
+        receipt = compile_lock(self.project)
+        lock = parse_spec_lock(self.lock)
+        self.assertEqual(lock["colors"], {"bg": "#F4F6EE", "accent": "#A64620"})
+        self.assertEqual(lock["typography"], {"title_family": "Georgia, serif"})
+        self.assertNotIn("mode", lock)
+        self.assertNotIn("visual_style", lock)
+        self.assertIn("mode", receipt["unrestricted"])
+        self.assertIn("visual_style", receipt["unrestricted"])
+        self.assertEqual(validate_project_artifacts(self.project), ([], []))
+
+    def test_planned_outline_rejects_reference_heading_and_unrestricted_rejects_bare_outline(self) -> None:
+        planned_ref = PLANNED.replace("## IX. Content Outline", "## IX. Content Outline (Reference)")
+        errors = validate_markdown_text(planned_ref, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design)
+        self.assertTrue(any("(Reference)" in err for err in errors), errors)
+        self.design.write_text(planned_ref, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, r"\(Reference\)"):
+            compile_lock(self.project)
+
+        bare_unrestricted = MINIMAL + OUTLINE
+        errors = validate_markdown_text(bare_unrestricted, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design)
+        self.assertTrue(errors)
+
+    def test_reserved_sections_reject_reference_subheadings_before_projection(self) -> None:
+        images = """
+## VIII. Image Resource List
+  ### Suggested assets (Reference) ###
+| Filename | Content | Crop Policy | Acquire Via | Status |
+| --- | --- | --- | --- | --- |
+| a.png | X | no-crop | user | Existing |
+"""
+        for spec in (
+            MINIMAL + images,
+            MINIMAL + images.replace("VIII. Image Resource List", "VIII"),
+            MINIMAL.replace("## I. Project Information", "## I. Project Information\n#### Details (reference)"),
+            MINIMAL + "###### Canvas ideas (Reference)\n",
+            MINIMAL + "## XI. Prohibitions\n##### Draft (Reference)\n",
+            MINIMAL + "## Forbidden\n### Draft (Reference)\n",
+            MINIMAL + "## pptx_structure\n### Draft (Reference)\n- mode: flat\n",
+            MINIMAL + "## page_rhythm\n### Draft (Reference)\n- P01: dense\n",
+        ):
+            with self.subTest(section=spec.splitlines()[-1]):
+                self.design.write_text(spec, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, r"subheading .*\(Reference\)"):
+                    compile_lock(self.project)
+                self.assertFalse(self.lock.exists())
+
+    def test_planned_outline_rejects_reference_parts_slides_and_descendants(self) -> None:
+        spec = PLANNED.replace(
+            "#### Slide 01 - Heading",
+            "#### Slide 01 - Heading\n- **Rhythm**: dense\n- **Native-ready**: trend=yes",
+        )
+        for old, new in (
+            ("### Part 1 - Results", "### Part 1 - Results (Reference)"),
+            ("#### Slide 01 - Heading", "  #### Slide 01 - Heading (Reference) ####"),
+            ("#### Slide 02 - Result", "#### Slide 02 - Result\n###### Notes (reference)"),
+        ):
+            with self.subTest(heading=new):
+                self.design.write_text(spec.replace(old, new), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, r"subheading .*\(Reference\)"):
+                    compile_lock(self.project)
+                self.assertFalse(self.lock.exists())
+
+    def test_atx_indentation_and_hashes_preserve_lock_fields(self) -> None:
+        spec = MINIMAL.replace("## I. Project Information", "   ## I. Project Information ##") + """
+  ## III. Visual Theme ##
+   ### Color Scheme ###
+- **Accent**: #112233
+  ### Theme Style (Reference) ###
+- **Mode**: briefing
+  ## Forbidden ##
+~~~md
+- No icons (user)
+~~~
+- No logos (user)
+"""
+        self.design.write_text(spec, encoding="utf-8")
+        compile_lock(self.project)
+        lock = parse_spec_lock(self.lock)
+        self.assertEqual(lock["colors"], {"accent": "#112233"})
+        self.assertNotIn("mode", lock)
+        self.assertIn("- No logos (user)", self.lock.read_text(encoding="utf-8"))
+        self.assertNotIn("- No icons (user)", self.lock.read_text(encoding="utf-8"))
+        self.assertEqual(validate_project_artifacts(self.project), ([], []))
+
+    def test_reference_outline_respects_indentation_and_ignores_fenced_bindings(self) -> None:
+        for prefix, example in (
+            ("  ", ""),
+            ("", "  ~~~md\n  - **Images (binding)**: example.png\n  ~~~\n"),
+            ("", "```md\n## Forbidden (user)\n```\n"),
+        ):
+            with self.subTest(prefix=prefix, example=example):
+                spec = MINIMAL + f"{prefix}## IX. Content Outline (Reference) ##\n" + example
+                self.design.write_text(spec + "#### Slide 01 - Draft\n- **Rhythm**: dense\n", encoding="utf-8")
+                compile_lock(self.project)
+                self.assertNotIn("page_rhythm", parse_spec_lock(self.lock))
+                self.assertEqual(validate_project_artifacts(self.project), ([], []))
+
+    def test_indented_forbidden_variant_cannot_hide_user_prohibition(self) -> None:
+        self.design.write_text(MINIMAL + "  ## Forbidden (user)\n- No logos (user)\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "use '## Forbidden'"):
+            compile_lock(self.project)
+        self.assertFalse(self.lock.exists())
+
+    def test_fenced_examples_neither_supply_required_fields_nor_restrict_the_outline(self) -> None:
+        spec = PLANNED.replace(
+            "- **Relationships**: none",
+            "```md\n##### Example (Reference)\n- **Relationships**: none\n```",
+        )
+        self.design.write_text(spec, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "missing non-empty field 'Relationships'"):
+            compile_lock(self.project)
+        self.design.write_text(spec.replace("```md", "- **Relationships**: none\n```md"), encoding="utf-8")
+        compile_lock(self.project)
+
+    def test_reference_security_and_downstream_consumers_hardening(self) -> None:
+        from project_management.reconstruct_spec import _outline_titles
+        from project_utils import validate_outline_hyperlinks
+        from svg_quality.checker import SVGQualityChecker
+        from text_measure import _outline_candidates
+
+        # 1. Prefix lowercase (reference) heading cannot bypass a planned outline.
+        prefix_bypass = PLANNED.replace(
+            "## IX. Content Outline",
+            "## IX. Content Outline (reference)\n\n## IX. Content Outline",
+        )
+        self.assertTrue(validate_markdown_text(prefix_bypass, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design))
+        self.design.write_text(prefix_bypass, encoding="utf-8")
+        with self.assertRaises(ValueError):
+            compile_lock(self.project)
+
+        # 2. Illegal (Reference) on reserved §VIII / §XI / ## Forbidden (user) are rejected.
+        for bad_section in (
+            "\n## VIII. Image Resource List (Reference)\n| Filename | Content | Crop Policy | Acquire Via | Status |\n| --- | --- | --- | --- | --- |\n| a.png | X | no-crop | user | Existing |\n",
+            "\n## XI. Prohibitions (Reference)\n- No logos (user)\n",
+            "\n## Forbidden (user)\n- No logos (user)\n",
+        ):
+            with self.subTest(bad_section=bad_section.splitlines()[1]):
+                cand = MINIMAL + bad_section
+                self.assertTrue(validate_markdown_text(cand, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design))
+                self.design.write_text(cand, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    compile_lock(self.project)
+
+        # 3. Planned Slide block cannot contain a nested (Reference) subheading.
+        nested_ref = PLANNED.replace(
+            "#### Slide 01 - Heading",
+            "#### Slide 01 - Heading\n##### Scratch (Reference)",
+        )
+        self.assertTrue(validate_markdown_text(nested_ref, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design))
+
+        # 4. Unrestricted Reference §IX: Slide blocks outside §IX still conflict; fenced YAML does not;
+        #    Images (binding) inside Reference §IX is rejected; hyperlinks/reconstruct/text_measure ignore Reference §IX.
+        outside_slide = MINIMAL + "\n## V. Layout Principles\n#### Slide 03 - Stray\n\n## IX. Content Outline (Reference)\n"
+        self.assertTrue(validate_markdown_text(outside_slide, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design))
+
+        fenced_yaml = (
+            MINIMAL
+            + "\n## IX. Content Outline (Reference)\n```yaml\n- mode: structured\n```\n"
+            + "#### Slide 01 - Working Title\n- **Audience move**: Notice scope.\n- **Relationships**: none\n"
+            + "- **Content**: Hello world example\n"
+        )
+        self.design.write_text(fenced_yaml, encoding="utf-8")
+        compile_lock(self.project)
+        self.assertEqual(validate_project_artifacts(self.project), ([], []))
+        self.assertEqual(_outline_titles(fenced_yaml), {})
+        self.assertEqual(_outline_candidates(self.design, {"body"}), {"body": []})
+        # Adding a legitimate hyperlink on SVG passes validate_outline_hyperlinks under Reference §IX.
+        linked_svg = PAGE.replace("</svg>", '<a href="https://example.org"><text x="80" y="380">Ref</text></a></svg>')
+        (self.project / "svg_output" / "01_cover.svg").write_text(linked_svg, encoding="utf-8")
+        self.assertEqual(validate_outline_hyperlinks(self.project), [])
+        self.assertEqual(SVGQualityChecker._extract_binding_outline_images(fenced_yaml), {})
+
+        binding_in_ref = fenced_yaml + "- **Images (binding)**: x.png\n"
+        self.assertTrue(validate_markdown_text(binding_in_ref, SCHEMA_DIR / "design_spec.schema.json", markdown_path=self.design))
+
+        # 5. CommonMark closing ATX hashes on (Reference) headings stay non-binding.
+        closing_hashes = MINIMAL + """
+## III. Visual Theme (Reference) ##
+### Color Scheme (Reference) ###
+| Role | HEX | Purpose |
+| --- | --- | --- |
+| Background | #F4F6EE | Canvas |
+| Accent | #A64620 | Highlight |
+"""
+        self.design.write_text(closing_hashes, encoding="utf-8")
+        compile_lock(self.project)
+        self.assertNotIn("colors", parse_spec_lock(self.lock))
+        self.assertEqual(validate_project_artifacts(self.project), ([], []))
+
+        # 6. update_spec.py never mutates tables or stacks inside (Reference) subsections.
+        mixed = MINIMAL + """
+## III. Visual Theme
+### Color Scheme
+| Role | HEX | Purpose |
+| --- | --- | --- |
+| Background | #F4F6EE | Canvas |
+| Accent | #A64620 | Locked accent |
+
+### Alternate (Reference)
+| Role | HEX | Purpose |
+| --- | --- | --- |
+| Accent | #A64620 | Reference accent |
+
+## IV. Typography System
+- **Title stack**: Georgia, serif
+- **Body stack**: Arial, sans-serif
+### Reference Scale (Reference)
+| Purpose | Font Family | Anchor Size (px) |
+| --- | --- | ---: |
+| Caption | Arial, sans-serif | 16 |
+"""
+        (self.project / "svg_output" / "01_cover.svg").write_text(PAGE, encoding="utf-8")
+        self.design.write_text(mixed, encoding="utf-8")
+        compile_lock(self.project)
+        _cli("update_spec.py", self.project, "accent=#223344")
+        _cli("update_spec.py", self.project, "typography.font_family=Verdana")
+        updated = self.design.read_text(encoding="utf-8")
+        self.assertIn("| Accent | #223344 | Locked accent |", updated)
+        self.assertIn("| Accent | #A64620 | Reference accent |", updated)
+        self.assertIn("- **Body stack**: Verdana", updated)
+        self.assertIn("| Caption | Arial, sans-serif | 16 |", updated)

@@ -23,4 +23,4 @@ Each side contains a visual anchor (figure, icon, scene) with no text labels; SV
 
 ### `text_policy: embedded`
 
-Each side may contain short hand-lettered headers ("BEFORE" / "AFTER") plus 2–3 short keywords per side (e.g., "slow / manual / fragile" vs "fast / automated / reliable"). Name exact strings per [`image-generator.md`](../image-generator.md) §5.
+Each side may contain short hand-lettered headers ("BEFORE" / "AFTER") plus short keywords per side (e.g., "slow / manual / fragile" vs "fast / automated / reliable"). Name exact strings per [`image-generator.md`](../image-generator.md) §5.

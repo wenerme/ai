@@ -16,18 +16,14 @@ Risograph zine / DIY poster — misregistered color layers, halftone dots, a tig
 - Punk-DIY contrast: a heavy poster display face for headlines, a plain readable sans for body, monospace for annotation (typewriter / photocopier feel).
 - Big headline tension against quiet body; slight intentional looseness reads as hand-set rather than mechanical.
 
-> Families are chosen at confirmation `g`; this style asks for a display-poster × plain-sans × monospace-annotation *character*. This governs editable native text; decorative-lettering eligibility remains a separate carrier decision.
-
 ## 3. Using the deck's colors
 
 - A tightly limited spot palette (riso logic) sits on a warm paper field; a dominant ink pairing does most of the work and any additional spot color appears selectively.
-- Flat spot ink fills lead the printed shapes — overlap and offset of the same small ink set create depth and extra-color illusions, reserving subtle gradients strictly for photographic legibility or purposeful overlays. Scarcity and overlap, not variety.
-
-> HEX values come from confirmation `e`; this style governs the flat-spot, misregistered-overlay discipline — it names no colors.
+- Overlap and offset flat spot inks to create depth and the illusion of extra colors. Soft gradients can protect a photographic overlay.
 
 ## 4. Texture / elevation
 
-- Print-flat texture — depth reads primarily from layer offset, faint warm-paper grain, and low-opacity halftone dot patterns; keep digital elevation or gradients minimal and strictly purposeful.
+- Layer offset, faint warm-paper grain and low-opacity halftone dots give the flat print surface depth.
 
 ## 5. Paired image-rendering
 
@@ -35,4 +31,4 @@ Risograph zine / DIY poster — misregistered color layers, halftone dots, a tig
 
 ## 6. Illustration propensity
 
-**core** — when illustration is selected, riso / halftone elements and cutout imagery may lead the zine's print grit. Role, scale, reuse, and placement stay Strategist judgment; an explicit user request wins either way, and `image_usage: none` writes no illustration rows.
+**core** — when illustration is selected, riso / halftone elements and cutout imagery may lead the zine's print grit.

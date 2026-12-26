@@ -202,7 +202,7 @@
       "max_tokens": 14000
     },
     "route.generate.planning": {
-      "description": "Guided Mode planning loads the confirmation core and three catalog indexes for Stage 2 suggestions. Catalog leaves and outline modules load on demand.",
+      "description": "Guided Mode planning loads the confirmation and planning core (including plan-core.md) plus the three catalog indexes for Stage 2 suggestions and full 10-section design_spec.md authoring. Catalog leaves and upfront image/vocabulary modules load on demand.",
       "scope": "cumulative",
       "include": [
         "bootstrap.routing"
@@ -211,6 +211,7 @@
         "skills/ppt-master/workflows/generate-pptx.md",
         "skills/ppt-master/references/visual-intent.md",
         "skills/ppt-master/references/strategist.md",
+        "skills/ppt-master/references/plan-core.md",
         "skills/ppt-master/references/confirm-surface.md",
         "skills/ppt-master/references/canvas-formats.md",
         "skills/ppt-master/references/modes/_index.md",
@@ -221,10 +222,9 @@
       "max_tokens": 115000
     },
     "stage.generate.planning.planned-outline": {
-      "description": "Conditional Strategist craft modules loaded on demand only when Outline Mode is planned or explicit upfront image/icon/chart planning is requested.",
+      "description": "Conditional Strategist upfront-asset and vocabulary modules loaded on demand when explicit upfront image/icon/chart planning is requested.",
       "scope": "incremental",
       "files": [
-        "skills/ppt-master/references/plan-core.md",
         "skills/ppt-master/references/strategist-image.md",
         "skills/ppt-master/templates/icons/README.md",
         "skills/ppt-master/templates/charts/chart-vocabulary.md",
@@ -267,7 +267,7 @@
       "max_tokens": 55000
     },
     "route.generate.quick-generate": {
-      "description": "Quick Mode loads routing, quick-generate.md and the shared Executor bundle before P01. Style catalogs and specialist manuals load on demand.",
+      "description": "Quick Mode loads routing, quick-generate.md, plan-core.md, visual-intent.md and the shared Executor bundle before P01 for full 10-dimension mental planning. Style catalogs and specialist manuals load on demand.",
       "scope": "cumulative",
       "include": [
         "bootstrap.routing",
@@ -275,6 +275,7 @@
       ],
       "files": [
         "skills/ppt-master/workflows/profiles/quick-generate.md",
+        "skills/ppt-master/references/plan-core.md",
         "skills/ppt-master/references/visual-intent.md"
       ],
       "max_tokens": 70000
@@ -291,7 +292,7 @@
       "max_tokens": 115000
     },
     "route.generate.quick-generate.style-reference": {
-      "description": "Quick Mode free design with on-demand visual-style and mode indexes, up to three selected visual styles and one mode.",
+      "description": "Quick Mode free design with indexes, three representative style leaves and one mode. Exploration has no fixed upper cap. BUDGET_LOAD_SET measured 45733 tokens against 45000 after loading the native SVG bundle.",
       "scope": "cumulative",
       "include": [
         "route.generate.quick-generate"
@@ -318,17 +319,17 @@
           "registry": "modes"
         }
       ],
-      "max_tokens": 45000
+      "max_tokens": 51000
     },
     "route.generate.quick-generate.style-reference.default-motion": {
-      "description": "Quick Mode with selective style references, speaker notes and default custom animations. Ceiling raised after BUDGET_LOAD_SET reported 50034 tokens.",
+      "description": "Quick Mode with open style exploration (representative 3-leaf bound), speaker notes and default custom animations. Ceiling raised after BUDGET_LOAD_SET reported 57118 tokens following plan-core.md inclusion.",
       "scope": "cumulative",
       "include": [
         "route.generate.quick-generate.style-reference",
         "route.generate.quick-generate.default-motion"
       ],
       "files": [],
-      "max_tokens": 56000
+      "max_tokens": 64000
     },
     "route.generate.quick-generate.beautify": {
       "description": "Quick Mode with the shared strict 1:1 Beautify profile. Ceiling raised after BUDGET_LOAD_SET reported 136685 tokens.",
@@ -345,7 +346,6 @@
       "scope": "cumulative",
       "include": [
         "route.generate.quick-generate.in-hand-image",
-        "stage.generate.executor.raw-svg",
         "profile.generate.image-to-pptx"
       ],
       "files": [
@@ -368,11 +368,10 @@
       "max_tokens": 180000
     },
     "route.generate.quick-generate.template-fusion": {
-      "description": "Quick Mode with the maximum Brand, Style, Layout, and Deck exact-root fusion; installed Layout/Deck ownership loads raw-SVG foundation plus executor-structured.md and pptx-structure-interface.md unless visual-only keeps pages flat. Ceiling raised after BUDGET_LOAD_SET reported 150785 tokens.",
+      "description": "Quick Mode with maximum Brand, Style, Layout and Deck fusion. Installed Layout/Deck ownership adds the structured references to the resident SVG bundle unless visual-only keeps pages flat. Ceiling raised after BUDGET_LOAD_SET reported 150785 tokens.",
       "scope": "cumulative",
       "include": [
         "route.generate.quick-generate",
-        "stage.generate.executor.raw-svg",
         "stage.generate.template.fusion-brand-style-layout-deck"
       ],
       "files": [
@@ -468,12 +467,14 @@
       "max_tokens": 150000
     },
     "route.generate.planning-image": {
-      "description": "Generate-PPTX planning context after a non-none image source is proposed or confirmed; the image decision authority and shared image-layout vocabulary are already in the fixed planning context (geometry math remains Executor's).",
+      "description": "Generate-PPTX planning context after a non-none image source is proposed or confirmed; loads strategist-image.md alongside the fixed planning context (geometry math remains Executor's).",
       "scope": "cumulative",
       "include": [
         "route.generate.planning"
       ],
-      "files": [],
+      "files": [
+        "skills/ppt-master/references/strategist-image.md"
+      ],
       "max_tokens": 130000
     },
     "route.generate.planning-formula": {
@@ -639,7 +640,7 @@
       "max_tokens": 195000
     },
     "route.generate.flat-no-image.style-reference": {
-      "description": "Guided Mode free design reuses the planning indexes and reads up to two visual styles and one mode before authoring.",
+      "description": "Guided Mode free design reuses planning indexes with three representative style leaves and one mode. Exploration has no fixed upper cap. BUDGET_LOAD_SET measured 59146 tokens against 58000 after loading the native SVG bundle.",
       "scope": "cumulative",
       "include": [
         "route.generate.flat-no-image"
@@ -650,7 +651,7 @@
           "exclude": [
             "*/_index.md"
           ],
-          "select": 2,
+          "select": 3,
           "load_event": "guided-selected-visual-style-bases",
           "registry": "visual-styles"
         },
@@ -664,7 +665,7 @@
           "registry": "modes"
         }
       ],
-      "max_tokens": 45000
+      "max_tokens": 66000
     },
     "route.generate.flat-formula": {
       "description": "Guided Mode flat Generate-PPTX context with direct PowerPoint-native formula marker authoring and no image branch. Ceiling raised after BUDGET_LOAD_SET reported 179089 tokens.",
@@ -914,20 +915,31 @@
       "max_tokens": 200000
     },
     "stage.generate.executor.flat": {
-      "description": "Quick and Guided Mode load executor-base.md, the preset, chart, table and icon menus, and svg_slide.py describe before P01. Catalog leaves and raw-SVG manuals load on demand.",
+      "description": "Resident direct SVG authoring bundle for both Generate modes. Includes core SVG and semantics, image patterns and the four capability menus. Selected leaves are modeled separately.",
       "scope": "incremental",
+      "include": [
+        "stage.generate.executor.raw-svg"
+      ],
       "files": [
         "skills/ppt-master/references/executor-base.md",
+        "skills/ppt-master/references/image-layout-patterns.md",
         "skills/ppt-master/references/preset-shape-vocabulary.md",
         "skills/ppt-master/templates/charts/chart-vocabulary.md",
         "skills/ppt-master/templates/tables/table-vocabulary.md",
-        "skills/ppt-master/templates/icons/README.md",
-        "command:svg_slide.py describe"
+        "skills/ppt-master/templates/icons/README.md"
       ],
       "max_tokens": 25000
     },
+    "stage.generate.executor.svg-slide": {
+      "description": "Optional Python composition helper for explicit requests or selected pages. Initial command card measured 1605 tokens.",
+      "scope": "incremental",
+      "files": [
+        "command:svg_slide.py describe"
+      ],
+      "max_tokens": 2000
+    },
     "stage.generate.executor.raw-svg": {
-      "description": "Conditional raw-SVG foundation loaded for structured prototype edits, Image to PPTX OCR hand-finishing, or hand-authored raw SVG pages.",
+      "description": "Native SVG foundation shared through the flat Executor bundle, including structured pages and Image to PPTX.",
       "scope": "incremental",
       "files": [
         "skills/ppt-master/references/shared-standards-core.md",
@@ -936,11 +948,10 @@
       "max_tokens": 9000
     },
     "stage.generate.executor.structured": {
-      "description": "Structured template execution layered on the flat/shared core and raw-SVG prototype contract.",
+      "description": "Structured template references in addition to the resident SVG authoring bundle.",
       "scope": "incremental",
       "include": [
-        "stage.generate.executor.flat",
-        "stage.generate.executor.raw-svg"
+        "stage.generate.executor.flat"
       ],
       "files": [
         "skills/ppt-master/references/executor-structured.md",
@@ -1260,11 +1271,10 @@
       "max_tokens": 5000
     },
     "stage.generate.executor.image-layout-advanced": {
-      "description": "Conditional on-demand specialist slice for the 90 numbered image layout patterns and registration geometry math.",
+      "description": "Optional registration geometry beyond the resident image patterns.",
       "scope": "incremental",
       "files": [
-        "skills/ppt-master/references/image-layout-spec.md",
-        "skills/ppt-master/references/image-layout-patterns.md"
+        "skills/ppt-master/references/image-layout-spec.md"
       ],
       "max_tokens": 10000
     },
@@ -1594,15 +1604,6 @@
           "skills/ppt-master/SPONSORS_CN.md"
         ],
         "reason": "Sponsor badge markup is identical across the English and Chinese sponsor pages by design."
-      },
-      {
-        "kind": "exact",
-        "fingerprint": "7bc60afc63e2",
-        "paths": [
-          "skills/ppt-master/references/visual-styles/blueprint.md",
-          "skills/ppt-master/references/visual-styles/dark-tech.md"
-        ],
-        "reason": "blueprint and dark-tech intentionally state the same sans + monospace font requirement."
       },
       {
         "kind": "exact",
@@ -2149,12 +2150,6 @@
           "owner_fingerprint": "5b44055e5571",
           "projections": [
             {
-              "path": "skills/ppt-master/references/strategist-image.md",
-              "role": "producer",
-              "fingerprint": "8cfa2a0a4334",
-              "reason": "The image planner carries an explicit preset ID into Design Spec section III without loading the catalog."
-            },
-            {
               "path": "skills/ppt-master/templates/spec_lock_reference.md",
               "role": "reference",
               "fingerprint": "7091aea92900",
@@ -2279,12 +2274,6 @@
               "role": "reference",
               "fingerprint": "505128e3c54a",
               "reason": "This reference mirrors the owner field grammar or ownership boundary."
-            },
-            {
-              "path": "skills/ppt-master/references/plan-core.md",
-              "role": "reference",
-              "fingerprint": "dcaa15c9eb32",
-              "reason": "This shared planning core states the reading-mode lean of the tag as a bias, not a quota; the grammar stays with the schema."
             }
           ]
         },
@@ -2452,7 +2441,7 @@
             {
               "path": "skills/ppt-master/references/strategist.md",
               "role": "producer",
-              "fingerprint": "710a5bfa816f",
+              "fingerprint": "c33197524ca0",
               "reason": "Strategist maps confirmed restrictions and defaults into design_spec.md."
             }
           ]
@@ -2464,19 +2453,19 @@
             {
               "path": "skills/ppt-master/references/artifact-ownership.md",
               "role": "reference",
-              "fingerprint": "de893bf69646",
+              "fingerprint": "6e7601c18f0a",
               "reason": "This ownership matrix records how planning and confirmation fields propagate across artifacts."
             },
             {
               "path": "skills/ppt-master/references/executor-base.md",
               "role": "consumer",
-              "fingerprint": "239df0a7fd18",
+              "fingerprint": "4d6c26301ea4",
               "reason": "Executor follows Outline Mode when reading sources or §IX."
             },
             {
               "path": "skills/ppt-master/references/strategist.md",
               "role": "producer",
-              "fingerprint": "e20d2cda1ed4",
+              "fingerprint": "22ddeec122bc",
               "reason": "Strategist maps confirmed restrictions and defaults into design_spec.md."
             },
             {
@@ -2488,7 +2477,7 @@
             {
               "path": "skills/ppt-master/templates/design_spec_reference.md",
               "role": "reference",
-              "fingerprint": "751d598bdc39",
+              "fingerprint": "27178f23d7dc",
               "reason": "This reference mirrors the design_spec.md owner grammar and boundary."
             },
             {
@@ -2500,7 +2489,7 @@
             {
               "path": "skills/ppt-master/workflows/generate-pptx.md",
               "role": "producer",
-              "fingerprint": "d5612e50021a",
+              "fingerprint": "59f188b91198",
               "reason": "Guided Mode orchestrates confirmation persistence and conditional planning branches using this field."
             },
             {
@@ -2530,7 +2519,7 @@
             {
               "path": "skills/ppt-master/templates/design_spec_reference.md",
               "role": "reference",
-              "fingerprint": "5b36ec9eb933",
+              "fingerprint": "9abea5dc3854",
               "reason": "This reference mirrors the design_spec.md owner grammar and boundary."
             }
           ]
@@ -2564,14 +2553,8 @@
             {
               "path": "skills/ppt-master/references/strategist.md",
               "role": "producer",
-              "fingerprint": "dfb353908994",
+              "fingerprint": "e9aceee1bf02",
               "reason": "Strategist maps confirmed restrictions and defaults into design_spec.md."
-            },
-            {
-              "path": "skills/ppt-master/workflows/generate-pptx.md",
-              "role": "producer",
-              "fingerprint": "0ed2f4089f53",
-              "reason": "Guided Mode orchestrates confirmation persistence and conditional planning branches using this field."
             }
           ]
         },
@@ -2582,7 +2565,7 @@
             {
               "path": "skills/ppt-master/references/strategist.md",
               "role": "producer",
-              "fingerprint": "f7c92091c520",
+              "fingerprint": "f69ec57476f4",
               "reason": "Strategist maps confirmed restrictions and defaults into design_spec.md."
             },
             {
@@ -2592,117 +2575,9 @@
               "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
             },
             {
-              "path": "skills/ppt-master/references/visual-styles/blueprint.md",
-              "role": "consumer",
-              "fingerprint": "612188adbb07",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/brutalist.md",
-              "role": "consumer",
-              "fingerprint": "03261aec81ea",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/chalkboard.md",
-              "role": "consumer",
-              "fingerprint": "10d03ebdb975",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/dark-tech.md",
-              "role": "consumer",
-              "fingerprint": "8bc3ee47c3fa",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/data-journalism.md",
-              "role": "consumer",
-              "fingerprint": "c9f260926f85",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/editorial.md",
-              "role": "consumer",
-              "fingerprint": "26dfa2395acb",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/glassmorphism.md",
-              "role": "consumer",
-              "fingerprint": "d12b702df36e",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/ink-notes.md",
-              "role": "consumer",
-              "fingerprint": "d700eef7188b",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/ink-wash.md",
-              "role": "consumer",
-              "fingerprint": "4832f2aff4fd",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/memphis.md",
-              "role": "consumer",
-              "fingerprint": "6c904feaa8d6",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/paper-cut.md",
-              "role": "consumer",
-              "fingerprint": "f87459bd498b",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/photo-editorial.md",
-              "role": "consumer",
-              "fingerprint": "a1466ae0ff61",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/pixel-art.md",
-              "role": "consumer",
-              "fingerprint": "3442aaace444",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/sketch-notes.md",
-              "role": "consumer",
-              "fingerprint": "9ef351608928",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/soft-rounded.md",
-              "role": "consumer",
-              "fingerprint": "3b326235ee0e",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/swiss-minimal.md",
-              "role": "consumer",
-              "fingerprint": "015b5f81400f",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/vintage-poster.md",
-              "role": "consumer",
-              "fingerprint": "9ba62531cf6d",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
-              "path": "skills/ppt-master/references/visual-styles/zine.md",
-              "role": "consumer",
-              "fingerprint": "f5b08c0f8bd9",
-              "reason": "Visual-style catalog documents that image_usage: none suppresses illustration rows."
-            },
-            {
               "path": "skills/ppt-master/templates/design_spec_reference.md",
               "role": "reference",
-              "fingerprint": "38a937b959bf",
+              "fingerprint": "61331be49a7d",
               "reason": "This reference mirrors the design_spec.md owner grammar and boundary."
             },
             {
@@ -2756,7 +2631,7 @@
             {
               "path": "skills/ppt-master/references/strategist.md",
               "role": "producer",
-              "fingerprint": "8bfdfbbe3e35",
+              "fingerprint": "2c50700695d0",
               "reason": "Strategist maps confirmed restrictions and defaults into design_spec.md."
             },
             {
@@ -2786,19 +2661,19 @@
             {
               "path": "skills/ppt-master/references/confirm-surface.md",
               "role": "producer",
-              "fingerprint": "56119eaa2709",
+              "fingerprint": "b16a0800735e",
               "reason": "The confirmation surface produces and validates this field across Stage 1 and Stage 2 payloads."
             },
             {
               "path": "skills/ppt-master/references/strategist.md",
               "role": "producer",
-              "fingerprint": "afe34bbb0f57",
+              "fingerprint": "8fc4a9f26a8b",
               "reason": "Strategist maps confirmed restrictions and defaults into design_spec.md."
             },
             {
               "path": "skills/ppt-master/workflows/generate-pptx.md",
               "role": "producer",
-              "fingerprint": "43d7a9258eb4",
+              "fingerprint": "e79c11e311cc",
               "reason": "Guided Mode orchestrates confirmation persistence and conditional planning branches using this field."
             }
           ]

@@ -450,7 +450,7 @@ The compiler writes `colors.image_rendering` independently of palette choices.
 
 | `outline_mode` | `design_spec_depth` | Effect |
 | --- | --- | --- |
-| `unrestricted` | `brief` | No advance slide-by-slide outline. |
+| `unrestricted` | `brief` | Mutable `§IX (Reference)` working outline (slide count and per-slide pacing remain unlocked). |
 | `planned` | `brief` | Short content blocks per slide. |
 | `planned` | `complete` | Complete slide briefs with wording. |
 

@@ -152,6 +152,19 @@ class ReconstructSpecTests(unittest.TestCase):
         for phrase in ("Opening", "Speaker copy", "Split notes", "SVG title", "3 of 4 slides"):
             self.assertIn(phrase, text)
 
+    def test_outline_titles_ignore_closing_atx_hashes(self) -> None:
+        self._page("01_start", "<text>Label</text>")
+        self._page("02_end", "<text>Label</text>")
+        self._write("design_spec.md", """  ## IX. Content Outline ##
+  #### Slide 01 - Start ###
+  #### Slide 02 ###
+- **Title**: End
+""")
+        self._run()
+        text = self.target.read_text(encoding="utf-8")
+        self.assertIn("#### Slide 01 - Start\n", text)
+        self.assertIn("#### Slide 02 - End\n", text)
+
     def test_number_only_notes_and_positioned_spans_do_not_hide_titles(self) -> None:
         self._page("01_intro", """
           <text><tspan y="550">Footnote</tspan></text>

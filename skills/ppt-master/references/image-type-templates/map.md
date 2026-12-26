@@ -11,8 +11,8 @@ A **stylized geographic outline** (country / region / continent / world) with an
 | Axis | Guidance |
 |---|---|
 | LAYOUT | Simplified landmass outline(s) with marker dots/pins at meaningful geographic positions and optional thin route arcs. |
-| ELEMENTS | Landmass silhouettes (flat fill or stylized outline) + 3–12 markers + optional highlighted regions or connection arcs. |
-| NEGATIVE SPACE | At least 25% calm ocean/surrounding negative space; keep markers clear of crowded coastlines. |
+| ELEMENTS | Landmass silhouettes (flat fill or stylized outline) + markers at verified locations + optional highlighted regions or connection arcs. |
+| NEGATIVE SPACE | Leave clear water or surrounding space for labels and leaders along crowded coastlines. |
 | BALANCE | Approximate but immediately recognizable regional geography. |
 
 ## 2. Text-policy variants

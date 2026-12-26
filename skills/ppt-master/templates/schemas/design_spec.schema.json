@@ -56,13 +56,13 @@
         }
       },
       {"id": "canvas_specification", "pattern": "^II\\. Canvas Specification$", "required": true, "min_body_chars": 1},
-      {"id": "visual_theme", "pattern": "^III\\. Visual Theme$", "required": false},
-      {"id": "typography_system", "pattern": "^IV\\. Typography System$", "required": false},
-      {"id": "layout_principles", "pattern": "^V\\. Layout Principles$", "required": false},
-      {"id": "icon_usage", "pattern": "^VI\\. Icon Usage Specification$", "required": false},
+      {"id": "visual_theme", "pattern": "^III\\. Visual Theme(?: (?i:\\(Reference\\)))?$", "required": false},
+      {"id": "typography_system", "pattern": "^IV\\. Typography System(?: (?i:\\(Reference\\)))?$", "required": false},
+      {"id": "layout_principles", "pattern": "^V\\. Layout Principles(?: (?i:\\(Reference\\)))?$", "required": false},
+      {"id": "icon_usage", "pattern": "^VI\\. Icon Usage Specification(?: (?i:\\(Reference\\)))?$", "required": false},
       {
         "id": "visualization_reference",
-        "pattern": "^VII\\. Visualization Reference List(?: \\(if needed\\))?$",
+        "pattern": "^VII\\. Visualization Reference List(?: \\(if needed\\))?(?: (?i:\\(Reference\\)))?$",
         "required": false
       },
       {
@@ -70,7 +70,7 @@
         "pattern": "^VIII\\. Image Resource List(?: \\(if needed\\))?$",
         "required": false
       },
-      {"id": "content_outline", "pattern": "^IX\\. Content Outline$", "required": false},
+      {"id": "content_outline", "pattern": "^IX\\. Content Outline(?: (?i:\\(Reference\\)))?$", "required": false},
       {"id": "pptx_structure", "pattern": "^pptx_structure$"},
       {"id": "pptx_masters", "pattern": "^pptx_masters$"},
       {"id": "pptx_layouts", "pattern": "^pptx_layouts$"},
@@ -78,7 +78,7 @@
       {"id": "page_layouts", "pattern": "^page_layouts$"},
       {
         "id": "speaker_notes",
-        "pattern": "^X\\. Speaker Notes(?: Requirements| Plan| Strategy)?$",
+        "pattern": "^X\\. Speaker Notes(?: Requirements| Plan| Strategy)?(?: (?i:\\(Reference\\)))?$",
         "required": false
       },
       {

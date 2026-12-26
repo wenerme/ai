@@ -251,6 +251,7 @@ Use `add-ldap-simple` and `update-ldap-simple` for [simple auth](authentication.
 | `--surname-attribute value` | Surname attribute |
 | `--email-attribute value` | Email attribute (required on creation) |
 | `--public-ssh-key-attribute value` | SSH public key attribute |
+| `--public-gpg-key-attribute value` | ASCII-armored GPG public key attribute |
 | `--ssh-keys-are-verified` | Mark newly imported SSH keys as verified |
 | `--avatar-attribute value` | Avatar attribute |
 

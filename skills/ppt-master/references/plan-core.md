@@ -1,8 +1,10 @@
 # Planning Core
 
-[Quick Mode](../workflows/profiles/quick-generate.md) §2 keeps decisions in context. In Guided Mode Step 4, the [Strategist](./strategist.md) records restrictions in `design_spec.md` and runs `compile-lock` to derive `spec_lock.md`.
+Both Generate routes think through all ten `design_spec` dimensions before asset acquisition or slide authoring, while treating first-pass open thinking as a mutable **Reference** that may evolve on canvas:
+- [Quick Mode](../workflows/profiles/quick-generate.md) §2 executes this full planning pass silently in active context without writing `design_spec.md`/`spec_lock.md` or pausing.
+- [Guided Mode](../workflows/generate-pptx.md) Step 4 adds interactive confirmation and writes the full 10-section `design_spec.md` ([Strategist](./strategist.md)), marking AI-proposed open sections/subsections `(Reference)` so `compile-lock` locks **only** explicit user/template restrictions, `§VIII` prepared assets, `## Forbidden` (each rule ending with `(user)`), and `§IX` when a planned outline is active.
 
-Honor source facts, prepared resources and explicit restrictions. With a planned outline, content, `Relationships`, roster and rhythm bind. Macro `Composition`, motif and pattern hints remain flexible References unless marked `(binding)`.
+Honor source facts, prepared resources and explicit restrictions. With a `planned` outline, §IX content, `Relationships`, roster and rhythm bind; under `unrestricted` or `(Reference)` sections, initial choices stay starting blueprints that Executor adapts freely on canvas without upstream repair. Macro `Composition`, motif and pattern hints remain flexible References unless marked `(binding)`.
 
 ## 1. Communication Contract
 
@@ -26,15 +28,15 @@ Resolve six open-prose answers directly in Quick Mode or as editable, clearable 
 
 ## 2. Reading Mode
 
-`text` / `balanced` (default) / `presentation` (compatibility key `delivery_purpose`; lock key `consumption_mode`). Reading mode governs **information carriage**, not intent; body font size follows from it:
+`text` / `balanced` (default) / `presentation` (compatibility key `delivery_purpose`, lock key `consumption_mode`). Choose how the page and speaker share the argument.
 
-| Reading mode | Primary carrier | Page grammar & copy budget (with notes ON) | Granularity / rhythm | Speaker notes |
+| Reading mode | Primary carrier | Page content (with notes ON) | Granularity / rhythm | Speaker notes |
 |---|---|---|---|---|
 | `text` (read-close) | Page / document | Complete assertions, concise prose paragraphs, captions, tables, needed detail; bullets only for parallel/ordered lists | Fewer, fuller pages; leans `dense` | Supplemental context, not missing logic |
-| `balanced` (default) | Page + presenter | One primary claim + concise explanation (~80–150 CJK chars / ~60–110 English words per content slide), structured evidence, or needed list | Moderate granularity; mixed rhythm | Interpretation, depth, and transitions |
-| `presentation` | Presenter + visuals | One claim per page + short phrases/keywords (~30–80 CJK chars / ~25–60 English words), large visual or hero numeral; move long explanations into notes — never cram paragraph dumps at large body size | More, sparser pages; leans `anchor` / `breathing` | Carries explanation, story, transitions, and detail |
+| `balanced` (default) | Page + presenter | One primary claim with concise explanation, structured evidence or a list | Moderate granularity, mixed rhythm | Interpretation, depth and transitions |
+| `presentation` | Presenter + visuals | One claim with short phrases, a leading visual or a hero numeral | More, sparser pages, often `anchor` / `breathing` | Explanation, story, transitions and detail |
 
-With notes disabled, all required meaning stays on the slide or confirmed presenter channel. Derive initial mode from `audience`, `delivery_context`, and `artifact_afterlife` (async review/approval/handout → `text`; thematic talks, design/architecture shares, multi-case briefings, and dual live + leave-behind decks → **`balanced`**; ultra-sparse stage keynotes or explicit minimal-text requests → `presentation`). Start body sizes from [`canvas-formats.md`](./canvas-formats.md) § Typography Scale Start. A `presentation` deck and a `text` deck from the same source must differ in page grammar, count, text density, visual load, rhythm, and notes — not only font size. `page_rhythm` leans are a bias, not a quota.
+With notes disabled, keep all required meaning on the slide or confirmed presenter channel. Infer the mode from audience, delivery and later use. A handout should stand alone, a briefing should pair claims with evidence, and a stage talk can unfold through visual beats. Let that choice shape page breaks, density and notes.
 
 ## 3. Content
 
@@ -45,17 +47,36 @@ With notes disabled, all required meaning stays on the slide or confirmed presen
 - **Information model, not source object type**:
   - Qualitative `order` / `link` / `parent` / `membership` / `contrast` / `overlap` → record units and source-stated relationship (or `none`) on the page's `Relationships` line; no shapes, coordinates, or named models (Executor decides topology at runtime).
   - Values/dates/durations determining mark geometry → **Chart** (prefer native Excel). Row × column header matrix → **Table** (prefer native).
-  - Use structured infographics whenever a slide's core meaning is a multi-unit relationship readers should trace visually (processes, funnels, architectures, hierarchies, mindmaps, comparisons, quadrants, cycles, roadmaps, networks, word clouds). Favor bespoke editorial SVG for covers, thesis arguments, and closings, and photography for visible subjects. Vary diagram structures across slides so adjacent pages never repeat the same shape pattern.
+  - Use structured infographics whenever a slide's core meaning is a multi-unit relationship readers should trace visually (processes, funnels, architectures, hierarchies, mindmaps, comparisons, quadrants, cycles, roadmaps, networks, word clouds). Favor bespoke editorial SVG for covers, thesis arguments, and closings, and photography for visible subjects. Reuse a structure for direct comparison and vary it when the relationship changes.
 - **Math & Hyperlinks**: record exact source equations on `Mathematical content` as delimiter-free LaTeX (no `$`, `$$`, `\(`, `\[`; never in §VIII or lock — Executor picks text vs native marker). Record explicit/source links on `Hyperlinks` as linked text/object + exact absolute URI or `#slide-N` (never guessed; authored under [`native-hyperlinks.md`](./native-hyperlinks.md)).
 
 ## 4. Roster and Rhythm
 
 - **Page rhythm** (`page_rhythm`): tag each page `anchor` (cover, section, TOC, ending), `dense` (multi-part synthesis, data, reference), or `breathing` (lighter single-focus pause). `page_rhythm` leans are a bias, not a quota; add no empty filler to manufacture pauses.
-- **Mandatory — whole-roster rhythm check**: while finalizing the roster, verify chapter entries visibly reset, consecutive same-density/same-resource runs serve an intentional sub-arc (and do not merely flip left/right while repeating the same visual evidence job; break long serial case runs with a comparison or synthesis spread where helpful), every `breathing` page genuinely carries low cognitive load rather than a packed multi-part brief (retag `dense` or split), repeated motifs carry a continuity job, visible-state Morph sequences keep recognizable anchors with clear deltas, and the final arc resolves the objective before lowering load. Repair in place (preserve 1:1 Beautify order and legitimately dense material); no extra pass or artifact.
-- **Cover impact (`P01`, mandatory outside Beautify)**: concrete binding hook from the source's strongest claim, number, conflict, or visual moment + optional macro composition Reference (default away from generic card grids unless warranted).
-- **Closing impact (only when the deck genuinely closes; Beautify exempt)**: binding final takeaway/CTA + optional composition Reference — never a content-free "Thank you" or cover reprise, and never invent a closing slide. Social carousels give every card its own title/source and treat slide number as sequence.
-- **Cross-slide visual continuity (roster-time capability)**: when adjacent beats share one scene, subject, or progression, plan consecutive states explicitly while setting the roster so Morph or visual continuity can carry the transition — common moves (illustrative, not a quota) include a persistent image with advancing overlays, overview → detail push-in/pull-out or wide-image pan, matched framing across sequential peer cases, or a recurring anchor/stage axis advancing across pages. Record the previous-page partner in §IX `Motion suggestion` when planned, otherwise in context; Executor still authors both endpoints natively.
-- **Macro `Composition` & optional motif (References)** — Sketch hierarchy, focal balance, and reading priority in plain words without pre-slicing free-design pages into uniform box grids, repeating twin-image + bottom-strip templates, or pre-locking non-binding pixel widths and corner radii (preserve explicit user, template, or resource `(binding)` contracts; otherwise keep geometry open so Executor chooses native contours, evidence overlays, and image framing). For a cross-page motif, describe its continuity purpose and fixed or adaptive reuse in §III `Theme` when applicable or in context. Executor decides geometry and may decline the motif.
+- **Mandatory — whole-roster rhythm check**: reset the scene at chapter entries. Give runs of similar density or imagery a purpose, such as comparison across cases. Use synthesis to connect long runs. Keep `breathing` pages low in cognitive load, retagging or splitting dense material as needed. Check motif continuity, recognizable Morph anchors and visible changes. Resolve the objective before easing the pace. Adjust in place, preserving 1:1 Beautify order and necessary detail.
+- **Cover impact (`P01`, mandatory outside Beautify)**: concrete binding hook from the source's strongest claim, number, conflict, or visual moment.
+- **Closing impact (only when the deck genuinely closes; Beautify exempt)**: binding final takeaway/CTA — never a content-free "Thank you" or cover reprise, and never invent a closing slide. Social carousels give every card its own title/source and treat slide number as sequence.
+- **Cross-slide visual continuity (roster-time capability)**: when adjacent beats share one scene, subject, or progression, plan consecutive states explicitly while setting the roster so Morph or visual continuity can carry the transition — common moves (illustrative, not a quota) include a persistent image with advancing overlays, overview → detail push-in/pull-out or wide-image pan, or a recurring stage axis with a changing focal point. Record the previous-page partner in §IX `Motion suggestion` when planned, otherwise in context; Executor still authors both endpoints natively.
+
+### 4.1 Per-slide Composition
+
+**Mandatory planning, mutable Reference** — Give every slide a bespoke `Composition` before P01. In Quick Mode hold it mentally. In Guided Mode write it in each §IX slide block for both outline modes. Derive a visual metaphor from the evidence. Name the focal subject, how its geometry leads the eye through the argument, where the claim lives and what stays quiet. Leave coordinates, exact contours and tools to Executor. Keep only explicit mandates binding.
+
+“Left image / right text” and “top/bottom split” describe partitions and cannot stand alone as blueprints. For a watershed, for example, let a river bend carry the eye from upstream loss to a downstream gauge, with the claim in the open bank. Give any recurring motif a continuity job in §III `Theme` or active context.
+
+**Spatial references** — Develop the subject's own geometry. The [90 image patterns](./image-layout-patterns.md) extend these possibilities.
+
+| Spatial idea | Reading path |
+|---|---|
+| Headerless edge bleed | Let a full-height subject cut the canvas asymmetrically. Embed the title in the quiet half. |
+| Sculptural aperture | Reveal a detail through a circle, arch, diagonal or custom image `<clipPath>`, Boolean cutout or subtracted lettering. |
+| Center stage | Place a hero, cutaway or diagram at the center. Send leaders radially or to both flanks. |
+| Subject as geometry | Follow an arch or sweeping arc, concentric rings, stepped timeline, strata cross-section or map as canvas. |
+| Monumental or poetic `breathing` spread | Give a single numeral, quotation or claim enough quiet space to hold attention. Move multi-item breakdowns elsewhere. |
+| Dramatic pivot | Change tone at a reversal or reveal. Use a dark ground or full-bleed atmospheric photograph with a restrained local native overlay. |
+| Dense synthesis | Bring evidence together in a high-density native chart, borderless editorial table or annotated map. |
+
+**Roster check** — Compare adjacent compositions. Keep a shared axis for comparison, continuity or Morph. Where repetition obscures a new idea, change the focal point or reading path. Preserve template geometry and reconstruction fidelity.
 
 ## 5. Resources
 
@@ -77,15 +98,15 @@ During roster planning, identify pages needing prepared images, decorative lette
 Sources: `none` (no meaningful image job), `provided` (user/extracted authoritative assets, plus optional local deterministic `script` assets when authorized in `image_notes`), `ai` (invented/stylized scenes, illustrations, backgrounds, decorative lettering), `web` (real-world named subjects needing documentary identity + photographic mood/scenes), `placeholder` (deferred required image). Local deterministic `script` blocks (`Acquire Via: script`, `Status: Rendered`) cover standalone non-chart visuals that native SVG or Charts cannot build accurately — geographic basemaps via `geo_map.py`, QR/barcode plates, or procedural/geometric reference plates — never full slides, never replacing value-driven Charts (§5.2) or Tables, and never merging multiple separately registered/attributed source photos (build multi-photo triptychs/filmstrips natively in SVG, optionally from single-parent `image_treat.py` focal crops). `script` is not a separate Confirm UI `image_usage` option.
 
 - **Hard rule — credentials never decide image need**: never choose `none` or drop a planned role because of missing `IMAGE_BACKEND` or stock credentials; do not probe providers during planning (acquisition checks capability first). Default AI path recommendation is `auto` unless user specifies otherwise.
-- **Visual grounding, source hygiene & per-image source**: honor explicit no-image rules; otherwise ground real subjects/places/products with `provided`/`web` and use `ai` where invented/stylized imagery genuinely elevates the page. When reviewing extracted webpage or document images (`provided`), drop trailing ads, book promos, QR codes, and irrelevant boilerplate rather than forcing every extracted file onto a slide. Decide source **per image** (mixed sources are normal): style/rendering never overrides documentary identity of a named place, building, artwork, product, or person. For `script` visuals, `geo_map.py` locations must use real verified coordinates (never fabricated), while non-map procedural visuals consume verified source/research facts or explicitly declared `Data class: scenario` inputs.
+- **Visual grounding, source hygiene & per-image source**: honor explicit no-image rules; otherwise ground real subjects/places/products with `provided`/`web` and use `ai` where invented/stylized imagery genuinely elevates the page. When reviewing extracted webpage or document images (`provided`), drop trailing ads, book promos, QR codes, and irrelevant boilerplate rather than forcing every extracted file onto a slide. Decide source **per image** (mixed sources are normal): style/rendering never overrides documentary identity of a named place, building, artwork, product, or person. Real physical artifacts, natural/mineral specimens, precision mechanical or optical assemblies, and authentic craft/workshop macros belong to `provided`/`web` documentary photography (or crisp native SVG diagrams), never AI fake macro photos or decorative clipart; reserve `ai` for bespoke editorial/conceptual illustrations, architectural scale-model cutaways, transparent motif sheets, or atmospheric scenes photography cannot capture. For `script` visuals, `geo_map.py` locations must use real verified coordinates (never fabricated), while non-map procedural visuals consume verified source/research facts or explicitly declared `Data class: scenario` inputs.
 - **Native vector illustrations** — Prepare planned `svg_draft.py` fragments before authoring. Note each fragment's name, target local size, palette roles and key subassemblies in §IX `Composition` or in context. Executor can also draft on demand ([`executor-base.md`](./executor-base.md) §1.3). Keep fragments out of §VIII, `images/` and `spec_lock.md images`.
-- **Image preparation & crop policy** — Before acquisition closes, assign `no-crop` for complete visibility or `adaptive`, then `none`, `native` (SVG) or `prepared derivative`. Finish `ai`/`web` acquisition, slicing, registered layers and custom scripts writing to `project/images/` before authoring ([`image-base.md`](./image-base.md) §1).
+- **Image preparation & crop policy** — Before acquisition closes, assign `no-crop` for complete visibility or `adaptive`, then `none`, `native` (SVG) or `prepared derivative`. In Guided Mode, finish planned upfront `ai`/`web` acquisition, slicing, registered layers and custom scripts writing to `project/images/` before authoring ([`image-base.md`](./image-base.md) §1); Quick Mode prepares its core visual kit upfront and may also perform targeted single fetches during §3 ([`quick-generate.md`](../workflows/profiles/quick-generate.md) §3).
   - Local `geo_map.py` basemaps and `image_treat.py` derivatives of approved rasters may also run during authoring or post-preview polish. Both record `image_sources.json` automatically without spec/lock edits. Use a PNG parent for pixel processing. Never overwrite originals, chain derivatives or apply `--crop-aspect` to `no-crop`.
 
   | Visual need | Preparation path | Handoff |
   |---|---|---|
   | Mood darkening/lifting, contrast shift, color warmth/tint, or display-size downscale | `image_treat.py` (`--brightness`, `--contrast`, `--warmth`, `--tint`, `--fit`, opaque `.jpg`) | `Derived from` row (or on-the-fly in Step 6/§3) |
-  | Opt-in pixel edge vignette, directional fade, or non-cropping canvas extension | `image_treat.py` (`--vignette`, or opt-in `--edge-fade` / `--canvas-extend`) — prefer a wide translucent native `s.scrim()` for full-bleed overlays ([`executor-base.md`](./executor-base.md) §1.2) | `Derived from` row (or on-the-fly in Step 6/§3; `no-crop` safe) |
+  | Opt-in pixel edge vignette, directional fade, or non-cropping canvas extension | `image_treat.py` (`--vignette`, or opt-in `--edge-fade` / `--canvas-extend`) — prefer a wide translucent native gradient scrim for full-bleed overlays ([`executor-base.md`](./executor-base.md) §1.2) | `Derived from` row (or on-the-fly in Step 6/§3; `no-crop` safe) |
   | Blurred atmospheric backdrop or frosted-panel base | `image_treat.py --blur` | `Derived from` row |
   | Palette-harmonized two-tone or receded/monochrome comparison base | `image_treat.py --duotone` / `--desaturate` / `--grayscale` | `Derived from` row |
   | Pre-cropped focus for fixed rectangular banners, strips or slots | `image_treat.py --crop-aspect W:H\|WxH --focal FX,FY` (runs before tone/blur/`--fit`) | `Derived from` row |
@@ -101,7 +122,7 @@ Sources: `none` (no meaningful image job), `provided` (user/extracted authoritat
 
   **Image-led pages** — Before sourcing or generating, consult [`image-layout-patterns.md`](./image-layout-patterns.md) as needed (90 patterns, §2 situations, §7.1 combinations, §7.2 shared contours, continuous scenes and depth). Choose the job first. P1 single, P2 native overlays (P2-03 mark in place vs P2-04 overview + independent same-source zoom), P3 peers (shaped tiling, arc/fan, curved wall, spanning type, image/text mosaic).
 
-  Layer as useful, without quotas. M1 shaped clips/glyph subtraction/same-source `crop=` windows, M2 soft native scrims/gradients/tone, M3 print frames/contour echoes and C1–C3 continuity reuse assets. Prepare A1 composites, A2-02 transparent breakouts, A2-03 full-canvas registered plates and A3 registered derivatives (including frosted panels) **upfront**.
+  Layer as useful, without quotas. M1 shaped clips/glyph subtraction/same-source crop windows, M2 soft native scrims/gradients/tone, M3 print frames/contour echoes and C1–C3 continuity reuse assets. Prepare A1 composites, A2-02 transparent breakouts, A2-03 full-canvas registered plates and A3 registered derivatives (including frosted panels) **upfront**.
 
   At composition, consult [`executor-image.md`](./executor-image.md) §1 for image-first decisions, [`image-layout-spec.md`](./image-layout-spec.md) §4 for `vector`/`shared-baseline`/`curve-spine`/`panel` arrays and [`svg-effects.md`](./svg-effects.md) §6.5 for registered windows as needed.
 
@@ -109,7 +130,7 @@ Sources: `none` (no meaningful image job), `provided` (user/extracted authoritat
 
 ### 5.2 Chart and Table References
 
-The loaded Chart/Table vocabularies list selectable references (never ranked; custom objects and qualitative visuals stay outside). Pick at most one flexible `family/key` per page (or retain `no-template-match`) and validate before locking:
+The Chart/Table vocabularies (`chart-vocabulary.md`, `table-vocabulary.md` — loaded on demand during Guided planning when authoring `§VII` and resident before P01) list selectable references (never ranked; custom objects and qualitative visuals stay outside). Pick at most one flexible `family/key` per page (or retain `no-template-match`) and validate before locking:
 
 ```bash
 python3 "${SKILL_DIR}/scripts/visualization_recall.py" validate <family>/<key> [<family>/<key> ...]
@@ -123,24 +144,13 @@ One communication `mode` ([`modes/_index.md`](./modes/_index.md)) and one `visua
 
 ### 6.1 Color
 
-Precedence: user/brand → active template → project-specific proposal (60-30-10 starting balance, ≥4.5:1 WCAG AA body contrast). Industry anchors (`scripts/config.py`) and polarity ramps are recall aids only; brand identities come from a Brand/Deck workspace. Anchor core semantic roles and the reusable status and neutral tiers the style needs, pairing body, secondary, and emphasis colors with each recurring light or dark background so hierarchy and contrast survive polarity shifts. Leave local paint choices to Executor.
+Precedence: user/brand → active template → project-specific proposal ([`shared-standards-core.md`](./shared-standards-core.md) §6 for contrast). Industry anchors (`scripts/config.py`) and polarity ramps are recall aids only; brand identities come from a Brand/Deck workspace. Anchor core semantic roles and the reusable status and neutral tiers the style needs, pairing body, secondary, and emphasis colors with each recurring light or dark background so hierarchy and contrast survive polarity shifts. Leave local paint choices to Executor.
 
 ### 6.2 Typography
 
 - **Font selection** — Apply [`shared-standards-core.md`](./shared-standards-core.md) §4.1. Lock only requested or confirmed families. Leave open roles to the Executor. For script and tone pairings, use [`executor-base.md`](./executor-base.md) §2. Avoid near-equivalent splits across roles. Keep nonstandard or brand faces as upgrade references until the user confirms installation on the delivery target.
-- **Role extensions & size anchors (px only)**: add recurring snake_case family roles (`display`, `annotation`, `data`, `quote`, `code`, `footer`, `footnote`, `emphasis`) only when justified (`display` falls back to `body_family` unless `display_family` is declared). Start body size from [`canvas-formats.md`](canvas-formats.md) § Typography Scale Start, then snap recurring roles to clean even px (Executor's ±2 px band and display freedom: [`executor-base.md`](./executor-base.md) §2, Typography & colors):
-
-| Recurring role | Ratio to body |
-|---|---:|
-| Cover title / single-focus hero | 2.5–5× |
-| Chapter title | 2–2.5× |
-| Page title / KPI hero | 1.5–2× |
-| Subtitle | 1.2–1.5× |
-| Lead / subheading | 1.1–1.4× |
-| Body | 1× |
-| Second-language line (bilingual) | 0.75–0.9× |
-| Annotation | 0.7–0.85× |
-| Footnote / page number | 0.5–0.65× |
+- **Role extensions & size anchors (px only)** — Add recurring snake_case roles as needed (`display`, `annotation`, `data`, `quote`, `code`, `footer`, `footnote`, `emphasis`). `display` falls back to `body_family` unless `display_family` is declared.
+- **Scale** — Start from [`canvas-formats.md`](./canvas-formats.md) § Typography Scale Start. Build the hierarchy around body copy, distinguishing lead, subtitle, page and chapter titles through weight and scale. Give hero type room to dominate. Keep translations, annotations and sources legible at the intended distance. For locked anchors and display sizes see [`executor-base.md`](./executor-base.md) §2.
 
 ### 6.3 Icons
 

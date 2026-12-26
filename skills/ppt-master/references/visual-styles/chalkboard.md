@@ -15,14 +15,10 @@ Classroom chalkboard — a dark slate field, soft chalk-stroke line work, powder
 
 - Hand-lettered chalk character for titles; legible body. Dry, nostalgic, classroom-warm.
 
-> Families are chosen at confirmation `g`; this style asks for a hand-lettered chalk title *character*. This governs editable native text; decorative-lettering eligibility remains a separate carrier decision.
-
 ## 3. Using the deck's colors
 
 - Dark slate field; off-white chalk carries most marks; the deck's colors appear as soft, powdery pastel chalk accents, used sparingly.
 - Restrained, powdery chalk character — soft pastel accents stand out best against the dark slate without overwhelming it with heavy solid blocks.
-
-> HEX values come from confirmation `e`; this style only governs the chalk-on-slate, powdery-accent discipline — it names no colors.
 
 ## 4. Texture / elevation
 
@@ -34,4 +30,4 @@ Classroom chalkboard — a dark slate field, soft chalk-stroke line work, powder
 
 ## 6. Illustration propensity
 
-**core** — when illustration is selected, chalk-drawn marks and doodles may lead the classroom aesthetic. Role, scale, reuse, and placement stay Strategist judgment; an explicit user request wins either way, and `image_usage: none` writes no illustration rows.
+**core** — when illustration is selected, chalk-drawn marks and doodles may lead the classroom aesthetic.

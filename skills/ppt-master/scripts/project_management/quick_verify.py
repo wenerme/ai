@@ -29,7 +29,7 @@ from slide_roster import discover_slide_svgs
 from svg_to_pptx.animation_config import resolve_animation_config_source
 from svg_to_pptx.pptx_package.export_artifacts import DRAFT, REPORT
 from svg_to_pptx.pptx_package.playback_options import add_playback_arguments
-from svg_xml import BOOLEAN_ATTR, COMPONENT_ATTR, MERMAID_ATTR
+from svg_xml import BOOLEAN_ATTR, COMPONENT_ATTR, DIAGRAM_ATTR, MERMAID_ATTR, VISUAL_SPEC_ATTR
 
 from .commands import script_command
 from .paths import REPO_ROOT, SCRIPTS_DIR
@@ -41,7 +41,8 @@ _EXPANDERS = {
     BOOLEAN_ATTR: "shape_boolean_svg",
     "data-pptx-preset": "preset_shape_svg",
     MERMAID_ATTR: "mermaid_to_svg",
-    "data-pptx-visual-spec": "data_visual_svg",
+    DIAGRAM_ATTR: "diagram_fragment_svg",
+    VISUAL_SPEC_ATTR: "data_visual_svg",
 }
 _UNPREVIEWED = {
     **{PICTURE_CONTROLS[key]: key for key in ("camera", "reflection", "bevel", "soft_edge")},
@@ -340,6 +341,16 @@ def _json_receipt(summary: dict) -> str:
     if len(references) > 1 and over_budget():
         del references[1:]
         mark_truncated()
+    framing = checker.get("framing")
+    if isinstance(framing, dict) and framing.get("repeated_panel_pages"):
+        trim(framing["repeated_panel_pages"], 1)
+        if over_budget():
+            framing.pop("repeated_panel_pages", None)
+            mark_truncated()
+    # Observations must never displace a diagnostic or a delivery field.
+    if over_budget() and "framing" in checker:
+        checker.pop("framing")
+        mark_truncated()
     for entry in reversed(warnings):
         trim(entry.get("files") or [], 1)
     trim((summary.get("delivery") or {}).get("wraps") or [], 1)
@@ -388,6 +399,7 @@ def _json_receipt(summary: dict) -> str:
     # JSON escaping can still expand a short error to six bytes per character.
     if over_budget():
         checker.pop("carriers", None)
+        checker.pop("framing", None)
         if summary.get("error"):
             summary["error"] = _truncate_text(summary["error"], 64)
         output = encode()
@@ -416,6 +428,22 @@ def _check(project: Path, summary: dict, mode_flags: tuple[str, ...]) -> None:
         "p50_pt": typo.get("p50_pt"),
         "carriers": {name: count for name, count in totals.items() if count},
     }
+    if framing := carriers.get("framing"):
+        compact_framing: dict = {
+            "content_panels": framing.get("content_panels", 0),
+            "stroked_panels": framing.get("stroked_panels", 0),
+            "stroked_per_slide": framing.get("stroked_per_slide", 0.0),
+            "enclosed_text_pct": framing.get("enclosed_text_pct", 0.0),
+            "shared_rules": framing.get("shared_rules", 0),
+            "edge_bleed_photos": framing.get("edge_bleed_photos", 0),
+            "content_pages": framing.get("content_pages", 0),
+            "shared_top_header_pages": framing.get("shared_top_header_pages", 0),
+            "non_rect_visual_pages": framing.get("non_rect_visual_pages", 0),
+        }
+        repeated = framing.get("repeated_panel_pages") or []
+        if repeated:
+            compact_framing["repeated_panel_pages"] = _take(list(repeated), 6, summary)
+        checker_summary["framing"] = compact_framing
     compact_typo = _compact_typography(report, summary)
     if compact_typo:
         checker_summary["typography"] = compact_typo
@@ -447,16 +475,23 @@ def _check(project: Path, summary: dict, mode_flags: tuple[str, ...]) -> None:
         raise RuntimeError(" | ".join(errors) or f"Check failed. See {path}")
 
 
-def _postflight(project: Path) -> dict:
-    """Retain the exporter's compact warnings without copying the full audit."""
+def _postflight(project: Path) -> tuple[dict, int | None]:
+    """Retain the exporter's compact warnings and actual embedded notes count."""
     report = json.loads((project / REPORT).read_text(encoding="utf-8"))
     warnings = report["warning_summaries"]
+    package = report["package"]
+    embedded_notes = package.get("notes")
+    notes_count = (
+        embedded_notes
+        if isinstance(embedded_notes, int) and not isinstance(embedded_notes, bool)
+        else None
+    )
     return {
         "status": report["status"], "quality_gate": report["checks"]["quality_gate"],
-        "slides": report["package"]["slides"],
+        "slides": package["slides"],
         "warning_categories": [warning.partition("=")[0] for warning in warnings],
         "warnings": warnings,
-    }
+    }, notes_count
 
 
 def _preview(draft: Path, skip: bool, summary: dict) -> list[str]:
@@ -484,12 +519,18 @@ def _preview(draft: Path, skip: bool, summary: dict) -> list[str]:
 
 def _delivery(draft: Path, renders: list[str], summary: dict) -> None:
     path = draft.with_name("delivery_receipt.json")
+    report = draft.with_name(REPORT.name)
+    source = ["--source-report", report] if report.is_file() else []
     result = _run(
-        "pptx_delivery_check.py", draft, "--receipt-out", path, "--json", *renders, receipt=True, summary=summary,
+        "pptx_delivery_check.py", draft, "--receipt-out", path, "--json", *source, *renders,
+        receipt=True, summary=summary,
     )
     summary["delivery"] = {
         "status": result["status"], "blockers": result["blocking_count"], "warnings": result["warning_count"],
     }
+    reconciliation = result.get("source_reconciliation")
+    if reconciliation and reconciliation["status"] != "skipped":
+        summary["delivery"]["source_reconciliation"] = reconciliation
     wraps = [
         {"rule": item["code"], "page": item["page"], "sample": _truncate_text(" / ".join(item["samples"]), 48, summary)}
         for item in result.get("issues", [])
@@ -619,7 +660,12 @@ def _verify(args: argparse.Namespace) -> dict:
         if not draft.is_file():
             raise RuntimeError(f"Missing draft {draft}")
         summary["draft_pptx"] = str(draft)
-        summary["postflight"] = _postflight(project)
+        summary["postflight"], embedded_notes = _postflight(project)
+        if embedded_notes is not None:
+            if summary["notes"]["status"] == "split":
+                summary["notes"]["pages"] = embedded_notes
+            elif summary["notes"]["status"] == "absent" and embedded_notes > 0:
+                summary["notes"] = {"status": "embedded", "pages": embedded_notes}
 
         step = "preview"
         renders = _preview(draft, args.skip_preview, summary)

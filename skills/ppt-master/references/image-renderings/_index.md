@@ -1,16 +1,14 @@
 # Renderings — Index
 
-A **rendering** is a deck-wide medium and visual-treatment family: mark/edge quality, surface texture, depth, material, and lighting mood. Lock one rendering per deck so every AI image belongs to the same series, while leaving camera angle, framing, focal scale, and composition to each image's own job.
+A **rendering** is a deck-wide medium and visual-treatment family: mark/edge quality, surface texture, depth, material, and lighting mood. Use one rendering per deck so every AI image belongs to the same series, while leaving camera angle, framing, focal scale, and composition to each image's own job.
 
-> **HEX values are not in renderings.** Rendering describes how the image is drawn. The new flow starts from the deck's core color anchors in `spec_lock.md colors` and interprets them with the Design Spec/image context; it does not ask for or author a separate image palette. See [`image-generator.md`](../image-generator.md) §2.
-
-> **Core deck identity has precedence.** Any sample HEX inside an individual rendering file is illustrative legacy prose. Prompt assembly replaces identity roles with the current deck anchors, then may derive coherent tints, light/shadow transitions, material colors, and atmospheric hues from the rendering and image context. Do not replace the deck identity with an unrelated palette. When one derived tone becomes a reusable semantic role across images/pages, promote it to a named lock row.
+> **Deck identity** — Apply the deck's color anchors per [`image-generator.md`](../image-generator.md) §2. Replace sample HEX values with the project's roles. Derive tints, light and shadow, material colors and atmospheric hues within that palette. Keep recurring tones consistent without adding unrequested locks.
 
 ---
 
 ## 1. Catalog (20 renderings)
 
-Each rendering keeps its own authoritative file (concise 30–50-word medium & material anchor, line/texture/depth notes, deck HEX usage, clean example prompt). Opt-in loading when explicitly referenced is owned by [`strategist.md`](../strategist.md) §c, [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2, and [`image-generator.md`](../image-generator.md) §2; whether AI imagery is used stays a separate source decision.
+Each leaf gives a medium and material description, line, texture and depth cues, deck HEX usage and an example prompt. Image sourcing follows [`plan-core.md`](../plan-core.md) §5.1.
 
 ### 1.1 Modern / commercial
 
@@ -54,22 +52,20 @@ Each rendering keeps its own authoritative file (concise 30–50-word medium & m
 
 ### 1.5 Editable `custom` projection
 
-When the user or an installed template restricts `image_strategy`, record the confirmed preset ID or concise `custom` rendering-behavior prose in `design_spec.md` (Guided Mode reads this index once in Step 4 to ground Stage-2 suggestions without preloading detail leaves or auto-locking). When `image_strategy` is left unrestricted, do not write unrequested locks — let [`image-generator.md`](../image-generator.md) §2 load the 1–2 selected rendering leaves on demand to ground AI art direction.
+For Guided Mode recording, follow [`strategist.md`](../strategist.md) §1c. Resolve unrestricted rendering per §§2–3 before assembling prompts.
 
 **Hard rule — `rendering_behavior` prose**:
 
 | Rule | Value |
 |---|---|
-| Length | 1–3 crisp sentences (~30–50 words) |
+| Length | Concise enough to reuse across the series |
 | Axes covered | medium / mark quality / texture / depth / material / lighting mood (never slide-layout metaphors or per-image camera prescriptions) |
-| Catalog basis | Only the ids actually used, each owning a distinct contribution (selection per [`strategist.md`](../strategist.md) §c or [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2) |
+| Catalog basis | Name only adopted IDs, each with a distinct contribution (§3) |
 
 ```yaml
 - image_rendering: custom
 - image_rendering_behavior: "Hand-screened silkscreen print on warm matte paper — flat ink fields with tactile halftone dot transitions, crisp stencil-cut silhouettes, subtle layer misregistration, and restrained print grain."
 ```
-
-Restricted `image_strategy` projection and `image_rendering_references` rules live in [`strategist-image.md`](../strategist-image.md) §2.
 
 ---
 
@@ -97,6 +93,5 @@ describes the intended treatment, use `custom` per §1.5.
 
 1. Read the resolved visual system and the deck's intended AI image jobs.
 2. Compare the complete catalog and choose the strongest whole-deck fit, or use a warranted `custom` treatment.
-3. For a preset, read `image-renderings/<chosen>.md`. For `custom`, read every file named in `image_rendering_references`: apply one basis under the confirmed behavior, or synthesize several by their stated contributions. With no references, use the behavior directly. Apply the result when assembling prompts per [`image-generator.md`](../image-generator.md) §4.
-
-**Lock medium & color discipline for the whole deck.** Keep the 30–50-word medium/material anchor consistent across images while letting camera angle, lighting, and framing follow each image's own job.
+3. Read **every adopted rendering leaf**, with no fixed upper cap. For a preset, read `image-renderings/<chosen>.md`. For `custom`, combine the contributions of all `image_rendering_references` into one medium. With no references, use the behavior directly.
+4. Keep the same medium and color identity across images while varying camera, lighting and framing for each job per [`image-generator.md`](../image-generator.md) §4.

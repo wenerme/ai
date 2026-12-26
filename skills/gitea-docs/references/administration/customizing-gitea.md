@@ -193,6 +193,15 @@ Use `[git.config]` in `app.ini` or `.gitconfig` in `[git].HOME_PATH`. Gitea igno
 
 2. Use `git push --signed` for one push or `git config --global push.gpgSign if-asked` to sign on request.
 
+### Short hash length
+
+Set `core.abbrev` to 7 or more to change the length of short hashes in Gitea (default 10).
+
+```ini
+[git.config]
+core.abbrev = 12
+```
+
 ## Themes
 
 Set `DEFAULT_THEME` in [`[ui]`](config-cheat-sheet.md#ui-ui) to `gitea-light`, `gitea-dark` or `gitea-auto` (OS theme).

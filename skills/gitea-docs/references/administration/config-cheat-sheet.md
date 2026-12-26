@@ -538,6 +538,7 @@ For LevelDB, use `leveldb://relative/path?option=value` or `leveldb:///absolute/
 | `SECRET_KEY` | Random at installation | Back up this key to preserve encrypted data, including two-factor authentication secrets. |
 | `SECRET_KEY_URI` | _empty_ | Key file URI, e.g. `file:/etc/gitea/secret_key`. |
 | `LOGIN_REMEMBER_DAYS` | 31 | Days to remember a sign-in. |
+| `LOGIN_REMEMBER_ME` | checked | "Remember me" checkbox: checked, unchecked, always (hidden, always remember) or never (hidden, never remember). |
 | `COOKIE_REMEMBER_NAME` | `gitea_remember` | Remember-me cookie name. |
 | `REVERSE_PROXY_LOGOUT_REDIRECT` | _empty_ | Logout URL or path for reverse proxy or SSO authentication, e.g. `/my-sso/logout?return=/my-sso/home`. |
 | `REVERSE_PROXY_AUTHENTICATION_USER` | X-WEBAUTH-USER | Reverse proxy username header. |
@@ -578,19 +579,63 @@ For LevelDB, use `leveldb://relative/path?option=value` or `leveldb:///absolute/
 | `DISABLE_QUERY_AUTH_TOKEN` | true | Ignore `token` and `access_token` in URLs. Setting `false` is deprecated. |
 | `TWO_FACTOR_AUTH` | _empty_ | Set `enforced` to require two-factor authentication. |
 | `RECORD_USER_SIGNUP_METADATA` | false | Record the IP address and user agent at signup. |
-| `EGRESS_MODE` | lax | `lax` allows public addresses on all ports. `strict` requires an explicit match. |
-| `ALLOWED_HOST_LIST` | _empty_ | Comma-separated webhook and OAuth2 destinations. |
 
-`ALLOWED_HOST_LIST` accepts these formats.
+Configure outgoing requests in [`[egress]`](#egress-egress). `EGRESS_MODE` and `ALLOWED_HOST_LIST` in this section are deprecated.
 
-- `loopback` for `localhost`, `127.0.0.0/8` and `::1/128`.
-- `private` for `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7` and `100.64.0.0/10`.
-- IPs or CIDRs, e.g. `1.2.3.0/8` or `2001:db8::/32`. Bracket IPv6 with a port, e.g. `[2001:db8::/32]:9090`.
-- `example.com` includes subdomains. `*.example.com` and `.example.com` match only subdomains.
-- One port (`192.168.1.0/24:3000`), a range (`*.mydomain.com:3000-3010`), a set (`*.mydomain.com:[80|443]` or `*.mydomain.com:[80|443|3000-3010]`) or all ports (`*.mydomain.com:*`).
+## Egress (`egress`)
 
-Omitting the port allows all ports in `lax` mode and only 80 and 443 in `strict` mode.
-For private, loopback, link-local and CGNAT addresses, specify an IP, CIDR or built-in network.
+Policy for outgoing requests of webhooks, migrations, mirrors and OAuth2 clients.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `MODE` | lax | `lax` allows public addresses on all ports. `strict` requires an allow rule for every target. |
+| `PRERESOLVE` | true | Resolve hostnames before checking them. Set to `false` if the local resolver does not answer, e.g. behind a proxy. `CIDRS` rules then no longer apply to proxied hostnames, and allow rules with `RESOLVE_CIDRS` do not match them. |
+
+Private, loopback, link-local and CGNAT addresses need an allow rule in both modes. Reserved addresses such as multicast are always denied.
+Gitea also checks proxied targets, but the proxy resolves the name again and must itself protect against DNS rebinding.
+
+### Deny and allow rules (`egress.deny.<name>`, `egress.allow.<name>`)
+
+Deny rules take precedence over allow rules. Each rule has its own section, and its name must not contain a dot. An invalid rule stops startup.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `DOMAINS` | _empty_ | `example.com` matches only that host, `*.example.com` one subdomain level and `**.example.com` subdomains at any depth. Use punycode for IDN names. |
+| `CIDRS` | _empty_ | CIDRs, `loopback` (`127.0.0.0/8` and `::1/128`) or `private` (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7` and `100.64.0.0/10`). `/0` and CIDRs with host bits set are invalid. |
+| `RESOLVE_CIDRS` | _empty_ | Also require hosts matched by `DOMAINS` to resolve to one of these CIDRs. Ignored in deny rules. |
+| `PORTS` | _empty_ | Ports, ranges (`3000-3010`) or `*` for all. Empty covers all ports, but only 80 and 443 for allow rules in `strict` mode. |
+
+Lists are comma-separated. A rule needs `DOMAINS` or `CIDRS` and matches if either does.
+`DOMAINS` alone never allows a non-public address, so such an allow rule has no effect in `lax` mode. Add `CIDRS` or `RESOLVE_CIDRS`.
+
+```ini
+[egress.deny.metadata]
+DOMAINS = metadata.google.internal
+CIDRS = 169.254.169.254/32, fd00:ec2::254/128
+
+[egress.allow.partners]
+DOMAINS = *.partner.com, oauth.provider.com
+RESOLVE_CIDRS = 203.0.113.0/24
+PORTS = 443
+```
+
+### Scopes (`egress.scopes.<name>`)
+
+The `webhook` and `migrations` scopes inherit the global mode and rules. They can override `MODE` and add their own rules.
+
+```ini
+[egress.scopes.webhook]
+MODE = strict
+
+[egress.scopes.webhook.allow.hooks]
+DOMAINS = hooks.example.com
+PORTS = 443
+```
+
+### Deprecated settings
+
+Without an `[egress]` `MODE`, rule or scope, Gitea still reads `EGRESS_MODE` and `ALLOWED_HOST_LIST` in `[security]`, `ALLOWED_HOST_LIST` in `[webhook]`, and `EGRESS_MODE`, `ALLOWED_HOST_LIST` and `BLOCKED_HOST_LIST` in `[migrations]`. Combining them stops startup.
+In these lists, `example.com` includes all subdomains, while `*.example.com` and `.example.com` match only subdomains at any depth.
 
 ## Audit (`audit`)
 
@@ -614,6 +659,7 @@ For private, loopback, link-local and CGNAT addresses, specify an IP, CIDR or bu
 | --- | --- | --- |
 | `REGISTER_EMAIL_CONFIRM` | `[service].REGISTER_EMAIL_CONFIRM` | Override email confirmation for new OAuth2 accounts. |
 | `OPENID_CONNECT_SCOPES` | _empty_ | Additional OpenID Connect scopes. Gitea always includes `openid`. |
+| `OPENID_CONNECT_LOGOUT` | true | Also sign out of the OpenID Connect provider, if supported. |
 | `ENABLE_AUTO_REGISTRATION` | false | Create accounts for new OAuth2 users. |
 | `USERNAME` | nickname | Username source, `userid` (user ID or `sub`), `nickname`, `preferred_username` or `email` (part before `@`). |
 | `UPDATE_AVATAR` | false | Refresh the avatar from the provider at sign-in. |
@@ -729,7 +775,7 @@ Use `-1` to disable an algorithm.
 | `PROXY_URL` | _empty_ | Webhook proxy URL (`http://`, `https://` or `socks5://`). Empty uses global proxy settings. |
 | `PROXY_HOSTS` | _empty_ | Comma-separated host globs for `PROXY_URL` (`**` for all). |
 
-Restrict resolved addresses at the webhook proxy.
+Restrict webhook destinations in [`[egress]`](#egress-egress), or only for webhooks in `[egress.scopes.webhook]`.
 
 ## Mailer (`mailer`)
 
@@ -1181,12 +1227,11 @@ Set `DEFAULT_UI_LOCATION` to the display time zone, e.g. `Asia/Shanghai`.
 | --- | --- | --- |
 | `MAX_ATTEMPTS` | 3 | Maximum attempts per HTTP(S) migration request. |
 | `RETRY_BACKOFF` | 3 | Seconds between retries. |
-| `EGRESS_MODE` | lax | Outbound policy for migrations and mirrors. See [`[security]`](#security-security). |
-| `ALLOWED_HOST_LIST` | _empty_ | Allowed destinations in [`[security]` format](#security-security). |
-| `BLOCKED_HOST_LIST` | _empty_ | Block destinations on all ports unless you specify a port. |
 | `SKIP_TLS_VERIFY` | false | Skip TLS certificate verification. |
 | `SSH_HOST_KEY_CHECKING` | accept-new | Accept new SSH keys and reject changes (`accept-new`), require known keys (`yes`) or skip verification (`no`, unsafe). |
 | `SSH_COMMAND` | _empty_ | SSH executable for mirrors and migrations (default `ssh` on `PATH`). |
+
+Restrict migration and mirror sources in [`[egress]`](#egress-egress), or only for migrations and mirrors in `[egress.scopes.migrations]`.
 
 ## Packages (`packages`)
 
@@ -1357,7 +1402,7 @@ S3_BUCKET_LOOKUP_TYPE = auto
 | `PROXY_URL` | _empty_ | `http://`, `https://` or `socks5://` URL. Empty uses `http_proxy` and `https_proxy`. |
 | `PROXY_HOSTS` | _empty_ | Comma-separated host globs (`**` for all). |
 
-Restrict destinations at the proxy. Gitea skips the `[security]` and `[migrations]` lists for proxied requests.
+Gitea checks proxied targets against the [`[egress]`](#egress-egress) policy, but the proxy must protect against DNS rebinding.
 
 ```ini
 [proxy]

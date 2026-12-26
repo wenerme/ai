@@ -42,6 +42,7 @@ from svg_to_pptx.native_objects.chart_data import (  # noqa: E402
 from svg_to_pptx.native_objects.chart_xml import _chart_xml  # noqa: E402
 from svg_to_pptx.native_objects.marker_status import (  # noqa: E402
     native_marker_status_errors,
+    parse_design_spec_native_ready_by_slide,
 )
 from svg_to_pptx.native_objects.workbook import _minimal_workbook  # noqa: E402
 from svg_to_pptx.pptx_package.cli import (  # noqa: E402
@@ -1920,6 +1921,57 @@ class NativeMarkerCoordinateTests(unittest.TestCase):
 
 
 class NativeReadyCoverageTests(unittest.TestCase):
+    def test_legacy_slide_separators_enforce_yes_and_no(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            chart = Path(tmp) / "01_sales.svg"
+            empty = Path(tmp) / "01_empty.svg"
+            chart.write_text(
+                f'<svg xmlns="{SVG_NS}"><g id="trend" data-pptx-replace-with="chart">'
+                '<metadata type="application/json">{"name":"trend"}</metadata></g></svg>',
+                encoding="utf-8",
+            )
+            empty.write_text(f'<svg xmlns="{SVG_NS}"/>', encoding="utf-8")
+            for heading in ("#### Slide 01：销售", "#### Slide 01 | Sales", "  ### Slide 01 (Sales) ###"):
+                for flag, good, bad in (("yes", chart, empty), ("no", empty, chart)):
+                    with self.subTest(heading=heading, flag=flag):
+                        spec = f"## IX. Content Outline\n{heading}\n- **Native-ready**: trend={flag}\n"
+                        self.assertEqual(reconcile_design_spec_native_ready(spec, [good]), [])
+                        errors = reconcile_design_spec_native_ready(spec, [bad])
+                        self.assertEqual(len(errors), 1, errors)
+                        self.assertIn("Slide 01", errors[0])
+                        self.assertIn("trend", errors[0])
+
+    def test_versioned_outline_keeps_legacy_looking_subheading_on_its_parent_slide(self) -> None:
+        spec = (
+            "<!-- ppt-master-schema: design-spec/v1 -->\n## IX. Content Outline\n"
+            "#### Slide 01 - Heading\n##### Slide 02 | Review\n- **Native-ready**: trend=no\n"
+            "#### Slide 02 - Result\n- **Native-ready**: total=yes\n"
+        )
+        declarations = parse_design_spec_native_ready_by_slide(spec)
+        self.assertEqual(declarations[1]["no_keys"], ["trend"])
+        self.assertEqual(declarations[2]["no_keys"], [])
+        self.assertEqual(declarations[2]["yes_keys"], ["total"])
+
+    def test_legacy_outline_ignores_examples_parts_and_open_plans(self) -> None:
+        spec = (
+            "~~~md\n## IX. Content Outline\n#### Slide 01\n- **Native-ready**: example=yes\n~~~\n"
+            "  ## IX. Content Outline ##\n  #### Slide 02 | Sales\n- **Native-ready**: trend=yes\n"
+            "```md\n- **Native-ready**: sample=yes\n#### Slide 03\n- **Native-ready**: fake=yes\n```\n"
+            "### Next part\n- **Native-ready**: part=yes\n"
+            "  ## X. Speaker Notes\n#### Slide 04\n- **Native-ready**: notes=yes\n"
+        )
+        self.assertEqual(parse_design_spec_native_ready(spec), (["trend"], False))
+        errors = reconcile_design_spec_native_ready(spec, [])
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("Slide 02", errors[0])
+        for open_spec in (
+            spec.replace("Outline ##", "Outline (Reference) ##"),
+            "  ## I. Project Information ##\n- **Outline Mode**: unrestricted\n" + spec,
+        ):
+            with self.subTest(open_spec=open_spec):
+                self.assertEqual(parse_design_spec_native_ready(open_spec), ([], False))
+                self.assertEqual(reconcile_design_spec_native_ready(open_spec, []), [])
+
     def test_all_files_must_match_the_slide_declarations_and_marker_identity(self) -> None:
         outline = "## IX. Content Outline\n#### Slide 01 - Revenue\n"
         named = outline + "- **Native-ready**: rev=yes\n"

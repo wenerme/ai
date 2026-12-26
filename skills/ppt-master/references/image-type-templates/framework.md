@@ -6,15 +6,15 @@ A central concept surrounded by related sub-concepts, or a multi-component syste
 
 ## 1. Composition skeleton
 
-Pick one sub-structure per image; do not mix.
+Choose a dominant structure that makes the relationship easy to follow.
 
 | Sub-structure | Layout & Elements | Negative Space & Balance |
 |---|---|---|
-| **Hub & spokes** (most common) | One central geometric anchor with 3–6 visually consistent satellites connected by uniform thin lines. | Generous radial breathing room; symmetric or deliberately asymmetric emphasis (never accidental imbalance). |
-| **Matrix** (2×2 or 3×3) | Equal-sized cells, one icon or symbolic shape per cell unless one region is intentionally emphasized. | Generous cell padding (~70% inner occupancy). |
-| **Layered stack** | 3–5 horizontal bands stacked vertically with monotonic visual-weight progression and one icon/shape per layer. | Equal-height bands with consistent gaps and outer breathing room. |
+| **Hub & spokes** (most common) | One central geometric anchor with visually consistent satellites connected by uniform thin lines. | Generous radial breathing room; symmetric or deliberately asymmetric emphasis (never accidental imbalance). |
+| **Matrix** (2×2 or 3×3) | Equal-sized cells, one icon or symbolic shape per cell unless one region is intentionally emphasized. | Generous cell padding. |
+| **Layered stack** | Horizontal bands stacked vertically with monotonic visual-weight progression and one icon/shape per layer. | Equal-height bands with consistent gaps and outer breathing room. |
 
 ## 2. Text-policy variants
 
 - **`text_policy: none`**: pure geometric structure with one iconic symbol per satellite/cell/layer; SVG overlays all labels externally.
-- **`text_policy: embedded`**: one concise keyword (≤2 words) in the required script integrated as part of the artwork inside or beside each node ([`image-generator.md`](../image-generator.md) §5).
+- **`text_policy: embedded`**: one concise keyword in the required script integrated as part of the artwork inside or beside each node ([`image-generator.md`](../image-generator.md) §5).

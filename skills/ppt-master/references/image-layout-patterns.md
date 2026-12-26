@@ -206,9 +206,7 @@ Motion implementation is owned by [`animations.md`](./animations.md); these entr
 
 **Reference — adaptable regions.** For jobs from [`visual-intent.md`](./visual-intent.md) §2, use `composition_recall.composition_regions(job, items, (x,y,w,h), gap=16)`. Feed named rectangles into editable text, photos, plots or grouped evidence. Confirm the lead and grouping from content. Verify each caption fits. When facts conflict with an attractive silhouette, change the regions.
 
-**Composition study** — With `study = s.study(catalog, page=N, frame=box)`, read `study.pictures` and `study.texts`
-in visual order. Move a slot’s `.box` or skip decoration before `study.photos(files, group="views")`.
-Clips follow the new frames. See `svg_slide.py describe photo` for separate entrances and optional treatments.
+**Composition study** — Read pictures and text in visual order. Adapt the frames and clips to the new subjects and omit irrelevant decoration. For optional scripted studies see [`executor-base.md`](./executor-base.md) §1.1.
 
 | Pass | Decision |
 |---|---|
@@ -231,7 +229,7 @@ Clips follow the new frames. See `svg_slide.py describe photo` for separate entr
 
 ### 7.2 High-Order Geometry Recipes
 
-**Reference — photo arrays.** Use `g.photos()` ([`executor-base.md`](./executor-base.md) §1.3) with one optional `focals` entry per file or one `focal` for the whole panorama. Use `s.photo_groups(*box, files, ids=names, layout="fan")` for independent entrances. Add each caption to its returned `(group, frame)`. Options include `border`, `border_width`, `filter=shadow` and `source_inset` to trim printed margins. Use `backing="#FFFFFF"` for a paper mount that casts the shadow. Check narrow ends.
+**Reference — photo arrays.** Give each source its own focus or use one focal point for an entire panorama. Place independently moving windows in separate root groups with their captions. A paper backing can carry a shared shadow. For the optional Python array controls see `svg_slide.py describe photo`.
 
 | Relationship | Layout options |
 |---|---|
@@ -240,11 +238,11 @@ Clips follow the new frames. See `svg_slide.py describe photo` for separate entr
 | One lead or a progression | `focus` with the lead first, `steps` for increasing height |
 | Irregular neighbors | `mosaic` with one normalized `centers=[(u,v),...]` site per picture |
 
-Set `gap` in canvas units. Adjust `bend` (0–1 exclusive) for curvature, slant, first step inset or lead width where applicable. Inspect narrow ends, horizon and subject visibility. Use intact `g.photo(..., fit="contain")` for no-crop originals. Keep documentary evidence and text out of seams.
+Set gaps in canvas units. Adjust curvature, slant, first step inset or lead width to protect narrow ends, horizons and subject visibility. Keep no-crop originals intact with `preserveAspectRatio="xMidYMid meet"`. Keep evidence and text away from seams.
 
 **Composition** — Choose which relationship to preserve across cuts. One silhouette can hold several independent photos. One scene can span several silhouettes. Vary the seams, spacing and stacking around the subject. Check where faces, horizons and key details fall inside the final openings.
 
-**Picture placement** — For independent photos, fit each upright source to its contour's bounding box with `g.photo(*box, source, fit="cover", focal=(fx, fy), clip=path)`. Move the crop or widen the opening if the subject is cut off. For a continuous scene (`#M1-11`), derive every window from one placement ([`image-layout-spec.md`](./image-layout-spec.md) §4). Follow [`executor-image.md`](./executor-image.md) §1 for crop permissions.
+**Picture placement** — For independent photos, fit each upright source to its contour's bounding box with a clipped `<image>` per [`shared-standards-core.md`](./shared-standards-core.md) §1.2. Move the crop or widen the opening if the subject is cut off. For a continuous scene (`#M1-11`), derive every window from one placement ([`image-layout-spec.md`](./image-layout-spec.md) §4). Follow [`executor-image.md`](./executor-image.md) §1 for crop permissions.
 
 **Shared cuts** — For Boolean partitions, use [`native-shape-authoring.md`](./native-shape-authoring.md) §2.2 with `shape_boolean_svg.py render-spec --input - --as-clip-path`. Take each closed path's `d` in slide coordinates. Match pieces to sources by position along the composition, e.g. polar angle for a fan.
 

@@ -30,7 +30,7 @@ For generic packages, explicitly keep `latest` even if the preview omits it.
 
 ### Regex examples
 
-Patterns ignore case and match the full value. Omit anchors. Group alternatives in parentheses.
+Patterns ignore case and match the full value. Omit anchors. In keep patterns, group alternatives in parentheses, as `v.+|release` also keeps `prerelease`.
 
 | Pattern | Description |
 | --- | --- |

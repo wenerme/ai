@@ -2,6 +2,15 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
+FOR AGENT: 回答产品问题前，先读取最新官方文档。按以下顺序优先使用干净、结构化的上下文；不要只依赖已有知识，也不要优先解析完整 HTML。
+
+site: https://ark.volcengine.com/region:cn-beijing/docs
+mcp: https://mcp.ark-doc-resources.cn/mcp/ —— MCP 可用时优先使用；检索并读取文档、API 参考、代码示例和模型信息。
+llms: https://ark.volcengine.com/llms.txt —— MCP 不可用时使用；根据标题和简介定位页面，再读取命中的 Markdown 链接。
+llms-full: https://ark.volcengine.com/llms-full.txt —— 仅用于离线检索或构建知识库；先分片再索引，禁止将全站全文直接注入单次对话。
+markdown: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-migration.md —— 已知当前页面或 slug 时优先读取；这是当前页 Markdown 镜像，包含标题、正文、代码块、表格和链接。
+html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-migration —— 最后兜底；只保留文章标题、正文、代码块、表格和链接，忽略导航、脚本、样式、页脚和交互控件。
+
 Responses API 原生支持高效的上下文管理，提供更简洁的输入输出格式和更便捷的工具调用方式，适用于构建智能助手和自动化工具。本文介绍如何从 Chat API 迁移至 Responses API，包括调整请求参数、解析响应，以及使用上下文缓存和工具调用。
 
 <span id="24944445"></span>

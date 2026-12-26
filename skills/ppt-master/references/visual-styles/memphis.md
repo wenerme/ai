@@ -16,14 +16,9 @@ Memphis / Pop — clashing color blocks, geometric confetti, bold outlines, 80s-
 - Display poster type for headlines (heavy, attention-grabbing); a neutral readable sans for body so density stays legible under the visual energy.
 - Big, confident headline scale; tight to the artwork. Body kept clean and quiet by contrast.
 
-> Families are chosen at confirmation `g`; this style asks for a display-poster headline × neutral-sans body *character*. This governs editable native text; decorative-lettering eligibility remains a separate carrier decision.
-
 ## 3. Using the deck's colors
 
-- Multi-accent clash is the signature, but the light field and dark outlines remain visually dominant. Front a curated subset of the deck accents on each page instead of displaying the whole set by quota.
-- A light field carries the noise; dark outlines anchor every shape so the clash reads as composed, not muddy. Disciplined exuberance, never rainbow soup.
-
-> HEX values come from confirmation `e`; this style governs how many accents appear and how boldly — it names no colors.
+- Stage a deliberate clash of selected accents against a dominant light field. Dark outlines anchor the shapes and keep the composition legible.
 
 ## 4. Texture / elevation
 
@@ -35,4 +30,4 @@ Memphis / Pop — clashing color blocks, geometric confetti, bold outlines, 80s-
 
 ## 6. Illustration propensity
 
-**core** — when illustration is selected, bold-outline elements, confetti, and geometric shapes may lead the Memphis language. Role, scale, reuse, and placement stay Strategist judgment; an explicit user request wins either way, and `image_usage: none` writes no illustration rows.
+**core** — when illustration is selected, bold-outline elements, confetti, and geometric shapes may lead the Memphis language.

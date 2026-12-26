@@ -15,14 +15,10 @@ Mid-century print poster (1950s–1970s) — bold rounded-geometric shapes, limi
 
 - Retro display character for headlines (mid-century geometric, confident); a simple legible body by contrast.
 
-> Families are chosen at confirmation `g`; this style asks for a mid-century display *character*. This governs editable native text; decorative-lettering eligibility remains a separate carrier decision.
-
 ## 3. Using the deck's colors
 
 - Applied as limited flat blocks (a small set of colors): the primary dominates large blocks, the secondary reads as a warm paper field, the accent marks small shapes or tints the halftone.
 - Limited flat ink planes lead — depth comes primarily from bold shape overlap rather than smooth gradients, reserving gradients for subtle photographic scrims or print washes when needed.
-
-> HEX values come from confirmation `e`; this style only governs the limited-flat-block, halftone discipline — it names no colors.
 
 ## 4. Texture / elevation
 
@@ -34,4 +30,4 @@ Mid-century print poster (1950s–1970s) — bold rounded-geometric shapes, limi
 
 ## 6. Illustration propensity
 
-**core** — when illustration is selected, mid-century motifs and halftone cuts may lead the poster look. Role, scale, reuse, and placement stay Strategist judgment; an explicit user request wins either way, and `image_usage: none` writes no illustration rows.
+**core** — when illustration is selected, mid-century motifs and halftone cuts may lead the poster look.

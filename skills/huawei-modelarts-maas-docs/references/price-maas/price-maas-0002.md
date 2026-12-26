@@ -16,8 +16,8 @@
   用于模型推理的Token输入、输出。具体费用请参见[MaaS价格详情](https://www.huaweicloud.com/pricing/calculator.html#/maas)。
   
 - **计费公式** ：
-  不支持缓存命中的模型计费：费用 = 输入Token数量 \* 输入Token单价 + 输出Token使用数量 \* 输出Token单价
-  支持缓存命中的模型计费：费用 =输入Token数量 \* 输入Token单价 + 缓存命中Token数量 \* 缓存命中Token单价 + 输出Token使用数量 \* 输出Token单价
+  不支持缓存命中的模型计费：费用 = 输入Token数量 × 输入Token单价 + 输出Token使用数量 × 输出Token单价
+  支持缓存命中的模型计费：费用 = 输入Token数量 × 输入Token单价 + 缓存命中Token数量 × 缓存命中Token单价 + 输出Token使用数量 × 输出Token单价
   ![](https://support.huaweicloud.com/price-maas/public_sys-resources/notice_3.0-zh-cn.png)
   MaaS 支持按时段差异化计费。具体计费以**北京时间**（GMT+8）为准，空闲时段的计费单价低于高峰时段；系统按实际调用所属时段自动匹配相应单价
   - DeepSeek-V4.1-Flash-1017、GLM-5.2： 高峰时段：08:00-21:00；
@@ -48,5 +48,5 @@
   
  
 #### 计费示例
-假设用户调用DeepSeek-V4.1-Flash-1017的预置服务，输入Tokens数：100万，命中缓存Tokens数：50万，输出Tokens数：300万。
+假设用户调用DeepSeek-V4.1-Flash-1017的预置服务，非缓存输入Tokens数：100万，缓存命中Tokens数：50万，输出Tokens数：300万。
 高峰时段：总费用 = 100万 ÷ 1000000 \* 2 + 50万÷ 1000000 \* 0.04+ 300万÷ 1000000 \* 8= 2 + 0.02 + 24 = 26.02元。

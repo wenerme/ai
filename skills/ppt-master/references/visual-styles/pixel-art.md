@@ -15,14 +15,10 @@
 
 - Pixel / bitmap display character for headlines; keep body in a clean legible face — full-pixel body type strains at reading length.
 
-> Families are chosen at confirmation `g`; this style asks for a pixel / bitmap display *character* for titles, legible body alongside. This governs editable native text; decorative-lettering eligibility remains a separate carrier decision.
-
 ## 3. Using the deck's colors
 
 - Colors used as palette slots: primary the dominant object, secondary the terrain / background, accent the highlights and markers; a darker shade of the primary serves as outline pixels.
 - Flat pixel blocks lead — shading typically reads through stepped palette layering (lighter top, darker bottom) rather than smooth gradients.
-
-> HEX values come from confirmation `e`; this style only governs the palette-slot, flat-pixel discipline — it names no colors.
 
 ## 4. Texture / elevation
 
@@ -34,4 +30,4 @@
 
 ## 6. Illustration propensity
 
-**core** — when illustration is selected, pixel sprites and blocky forms may lead the style. Role, scale, reuse, and placement stay Strategist judgment; an explicit user request wins either way, and `image_usage: none` writes no illustration rows.
+**core** — when illustration is selected, pixel sprites and blocky forms may lead the style.

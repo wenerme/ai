@@ -57,6 +57,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [GLM 5.3 Flash Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.375 / \$0.075 / \$1.25 | — | — |
 | [GLM 5.3 Flash (US)](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.225 / \$0.045 / \$0.75 | \$0.28125 / \$0.05625 / \$0.9375 | \$0.1125 / \$0.0225 / \$0.375 |
 | [Ultramarine 1 Flash](https://app.fireworks.ai/models/fireworks/ultramarine-1-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 | — |
+| [GLM 5.4](https://app.fireworks.ai/models/fireworks/glm-5p4) | \$1.40 / \$0.26 / \$4.40 | \$1.75 / \$0.325 / \$5.50 | — |
 | [GLM 5.3](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$1.40 / \$0.26 / \$4.40 | \$1.75 / \$0.325 / \$5.50 | \$0.70 / \$0.13 / \$2.20 |
 | [GLM 5.3 Flex](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$0.70 / \$0.13 / \$2.20 | — | \$0.35 / \$0.065 / \$1.10 |
 | [GLM 5.3 (US)](https://app.fireworks.ai/models/fireworks/glm-5p3) | \$2.10 / \$0.39 / \$6.60 | \$2.625 / \$0.4875 / \$8.25 | \$1.05 / \$0.195 / \$3.30 |

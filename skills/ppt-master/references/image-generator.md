@@ -24,27 +24,25 @@ Pick the `page_role` and `text_policy` that best serve the page:
 - **Deck colors**: core background / primary / accent / secondary-accent / text anchors guide field, forms, and sparse accents.
 - **Type**: optional internal skeleton for local structural infographics (`image-type-templates/_index.md`); omit for single-subject/portrait, sheets, and `hero_page`.
 
-**On-demand loading (always ground in curated renderings)**:
-- When `spec_lock.md` names a rendering preset ID (`image_rendering` or `image_rendering_references`), read `references/image-renderings/<id>.md` directly and skip `image-renderings/_index.md`.
-- When rendering is unrestricted (Quick Mode or unrestricted Guided Mode), first read or reuse [`image-renderings/_index.md`](./image-renderings/_index.md). Use its §§2–3 to compare the full catalog, treating any visual-style pairing as one candidate. Then read only the 1–2 selected rendering leaves.
+**On-demand loading**:
+- For a restricted rendering, read the preset leaf or every `image_rendering_references` leaf directly. Apply the confirmed `image_rendering_behavior` for `custom`. A missing Guided Mode lock stops Step 5.
+- For open rendering in either mode, read or reuse [`image-renderings/_index.md`](./image-renderings/_index.md) §§2–3. Read every adopted leaf. A custom medium can draw on the subject's own materials, such as a timber scale model, mineral pigments on silk or letterpress ink.
 - Read [`image-type-templates/_index.md`](./image-type-templates/_index.md) only when a structured local infographic type template helps, then load only the actually used type file(s).
 
 ## 3. Workflow
 
-1. Resolve deck rendering + core colors (below); read the locked or selected `references/image-renderings/<id>.md` leaf (and any needed type template) on demand.
-2. Plan a **cohesive multi-asset visual kit** rather than 1–2 isolated background wallpapers: pair your anchor `hero_page` cover with (a) **1–2 follow-up scenes/cutaways chained via `"reference_image": "<anchor_file>"`** so subject design, lighting, and physical materials stay 100% consistent across pages, and/or (b) **1 transparent motif/component/lettering sheet (§4.3 + `slice_images.py`)** producing 4–6 zero-background RGBA cutouts that float cleanly across interior slides without rectangular box seams.
+1. Resolve the deck rendering and core colors per §2.
+2. Unify distinct scenes and cutaways with shared medium and lighting prose (§4). Use transparent sheets for reusable motifs, components or lettering (§4.3). **Never use `reference_image` for cross-scene style transfer.** Reserve it for another view or state of the same subject or for registered layers (§4.4).
 3. Resolve the active execution path (§7) **before** authoring sheet prompts so §4.3's transparency/chroma-key rule matches backend capability.
 4. Resolve each item's `page_role` (default `local`), `text_policy`, and type (sheet → §4.3; matching local infographic → type template; else §4.1 A–E), then assemble one prose prompt (§4 + §5). Never copy `Image pattern` into the prompt; carry any explicit subject/quiet-zone or seam contract from `Reference` / §IX.
-5. Write `images/image_prompts.json` (§6), run `--render-md`, and execute the resolved §7 path; consult [`image-layout-patterns.md`](./image-layout-patterns.md) (§2, §7) before placing these assets onto slides (`clip=`, floating unboxed cutouts, quiet-zone bleeds, P2 evidence overlays).
-
-**Rendering resolution**: Guided Mode reads `spec_lock.md colors` (`image_rendering` + `image_rendering_references` / `image_rendering_behavior` for `custom`) when restricted; when `image_strategy` is unrestricted (Quick Mode or unrestricted Guided Mode), read the exact 1–2 selected `image-renderings/<id>.md` leaf(s) and distill a concrete 30–50-word medium, material, and studio-lighting anchor matching the deck's palette — never fall back to vague generic AI clichés (`"cinematic sci-fi 3D digital art"`, `"high-end futuristic wallpaper"`). A missing Guided Mode lock stops Step 5.
+5. Write `images/image_prompts.json` (§6), run `--render-md`, then follow §7. For placement see [`image-layout-patterns.md`](./image-layout-patterns.md) §§2, 7.
 
 ## 4. Prompt Assembly Template
 
-Assemble one coherent prose paragraph (~100–220 words for routine visuals; expand freely per §4.2, no keyword tag soup):
-1. **Shared medium & color anchor** (30–50 words capturing the deck's medium, physical material/paint/print quality, lighting/depth temperament, and core deck-HEX role mapping — distilled from the loaded `image-renderings/<id>.md` leaf or confirmed `custom` behavior, naming concrete physical textures such as brushed titanium, wet-on-wet mineral wash, matte cut paper, or screenprint halftone instead of vague AI stock clichés like `"cinematic futuristic 3D digital art"`). Keep it focused on *how the artwork is rendered*, never on slide-layout metaphors (`invisible columns`, `dividers`, `inner padding` frames, or arbitrary `%` quotas).
-2. **Image-specific subject, camera & light** (the main prompt budget: translate `Reference` into concrete visual nouns, framing/angle, physical depth, material cues, and lighting direction tailored to this image's job).
-3. **Functional container & quiet zone** (`composed as a {W}x{H}px image for {page_role} use`; describe a clean, natural quiet zone — sky, wall, shadow, paper wash — only for `hero_page` or when §VIII/§IX plans native SVG overlays, without asking for artificial padded picture borders).
+Build the paragraph around the image's job. Expand technical detail per §4.2.
+1. **Shared medium and color** — Describe mark, material, depth and lighting with concrete textures such as brushed titanium, wet pigment or matte cut paper. Map deck HEX roles to the materials.
+2. **Subject, camera and light** — Translate `Reference` into visible details, a viewpoint, physical depth and lighting grounded in the scene.
+3. **Frame and quiet zone** — Include `composed as a {W}x{H}px image for {page_role} use`. Reserve natural space such as sky, wall, shadow or a paper wash for `hero_page` or planned SVG overlays.
 4. **§5 Hard rules**.
 
 ### 4.1 No-Type Composition Primitives
@@ -53,7 +51,7 @@ Assemble one coherent prose paragraph (~100–220 words for routine visuals; exp
 - **B — Single human portrait**: intentional framing, clear gaze/headroom, and softly separated ground; realism and lighting match the deck rendering and subject (§5.2).
 - **C — Typographic hero** (`hero_page`, `embedded`): one large art-rendered word, number, or short lockup with dominant weight and generous breathing room.
 - **D — Atmospheric backdrop** (`hero_page` only): natural depth, material, or light gradient keeping the planned SVG text field serene and uncluttered.
-- **E — Custom**: 2–5 concrete sentences stating subject count, vantage point, and spatial layout (e.g. cutaway section, triptych, asymmetric multi-focal, narrative diorama).
+- **E — Custom**: state subject count, vantage point, and spatial layout (e.g. cutaway section, triptych, asymmetric multi-focal, narrative diorama).
 
 > **Example A (3d-isometric, `none`, 600×600)**: Clean 3D isometric illustration in true 30°/30°/30° projection on a deep navy `#0A0E27` ground, pairing matte electric blue `#0EA5E9` lit planes with darker shaded sides and restrained cyan `#06B6D4` highlights. A single modular hardware node commands the center in crisp orthographic projection, showing layered cooling fins, subtle beveled ports, and a soft grounding shadow on the open canvas. Composed as a 600×600 local hero block. NO text, letters, numbers, or labels anywhere. Color values are rendering guidance only — do not display HEX codes or color names as text.
 >
@@ -61,7 +59,7 @@ Assemble one coherent prose paragraph (~100–220 words for routine visuals; exp
 
 ### 4.2 Prompt Depth — Expand for Domain Accuracy
 
-For scientific, engineering, medical, or regulated figures, ignore the 100–220-word routine default and expand to 500–1000+ words naming exact domain conventions (IUPAC colors, bond/lattice notation, scale bars, axis units, subplot markers, section cuts). Never pre-emptively shorten technical figures.
+For scientific, engineering, medical or regulated figures, include the exact conventions the subject needs, such as IUPAC colors, bond or lattice notation, scale bars, axis units, subplot markers and section cuts. Never pre-emptively shorten technical figures.
 
 ### 4.3 Illustration Sheets — One Generation, Many Composable Slices
 
@@ -76,7 +74,7 @@ Generate compatible transparent **illustrations**, **illustrated icons**, or **d
   python3 "${SKILL_DIR}/scripts/slice_images.py" <project>/images/illus_sheet.png --grid 2x3 \
     --names a,b,c,d,e,f --trim --alpha --strict-alpha
   ```
-  `--names` count must equal `rows*cols` (unique across manifest); size sheet so each cell is ≥1.5–2× display size (`1K`/`2K`/`4K`). On `--strict-alpha` failure, use `--inset` only for outer/inter-cell gutter lines (never cutting elements), tune `--tolerance` strictly below measured min element-to-key distance, pad tight `1x1` borders, or enlarge/split and regenerate. Place slices freely as unboxed accents/anchors rather than centered sticker boxes.
+  `--names` count must equal `rows*cols` (unique across manifest); size sheet so each cell is ≥1.5–2× display size (`1K`/`2K`/`4K`). On `--strict-alpha` failure, use `--inset` only for outer/inter-cell gutter lines (never cutting elements), tune `--tolerance` strictly below measured min element-to-key distance, pad tight `1x1` borders, or enlarge/split and regenerate. Place the independent cutouts as accents or anchors.
 
 ### 4.4 Registered Reconstruction Groups and Shared Plates
 
@@ -96,7 +94,7 @@ python3 "${SKILL_DIR}/scripts/slice_images.py" <project>/images/<group>_plate_ke
 ## 5. Global Hard Rules (Append to Every Prompt)
 
 - **5.1 HEX is not text**: *"Color values (HEX codes like #1E3A5F) and color names are rendering guidance only — do NOT display HEX codes, color names, or palette labels as visible text anywhere in the image."*
-- **5.2 Human depiction**: match facial detail/realism to the rendering; never fabricate documentary photographs or likenesses of real named people or exact commercial products with AI — source verifiable user or official/editorial web images instead.
+- **5.2 Real-world authenticity & human depiction**: match facial detail/realism to the rendering; never fabricate documentary photographs or likenesses of real named people, exact commercial products, real museum artifacts/specimens, or mechanically precise close-ups (watch escapements/gears, optical assemblies, PCB traces, calibrated gauges) where AI hallucinates impossible geometry and synthetic gloss — source verifiable `user` or editorial/museum `web` photography (`image-searcher.md`), or author native SVG schematics, instead.
 - **5.3 Text policy (two-layer ownership)**: Layer 1 (baked `embedded`) owns figure-internal labels (axes, units, schematic nodes, panel markers) and stable decorative lettering; Layer 2 (native `<text>`) owns editable titles, body, bullets, captions, chrome, and data. Decide by **editability**, never pre-judge by script or string length:
   - `none`: *"NO text of any kind anywhere in the image — no letters, numbers, signs, watermarks, labels, or written symbols."*
   - `embedded`: quote exact characters and describe glyph treatment (echo deck typography family when matching; freely style decorative lettering). For non-Latin `embedded` lettering, inspect once purely for exact character match — retry up to 3 times on typo, then fall back to native `<text>`.
@@ -130,7 +128,7 @@ python3 "${SKILL_DIR}/scripts/slice_images.py" <project>/images/<group>_plate_ke
 }
 ```
 
-Required item fields: `filename`, `page_role` (`local|hero_page`), `text_policy` (`none|embedded`), `aspect_ratio` (`W:H` from target placement), `prompt`, `status` (`Pending` → `Generated`/`Failed`/`Needs-Manual`). Optional: `type` (only matching local infographic), `image_size` (`512px|1K|2K|4K`, covering ≥1.5–2× display long edge), `model`, `alt_text`, `slice_grid` + `slice_names` (sheets; `slice_names` is a comma-separated string, not a JSON array), `background` (`"transparent"` only on supported Path A backends), `reference_image` (local basename for reference-guided generation and dependency ordering), and `.gif` with `gif_frames` (`2–16`) plus optional `gif_frame_ms` (no slicing) on supported backends.
+Required item fields: `filename`, `page_role` (`local|hero_page`), `text_policy` (`none|embedded`), `aspect_ratio` (`W:H` from target placement), `prompt`, `status` (`Pending` → `Generated`/`Failed`/`Needs-Manual`). Optional: `type` (only matching local infographic), `image_size` (`512px|1K|2K|4K`, covering ≥1.5–2× display long edge), `model`, `alt_text`, `slice_grid` + `slice_names` (sheets; `slice_names` is a comma-separated string, not a JSON array), `background` (`"transparent"` only on supported Path A backends), `reference_image` (local basename strictly for same-subject continuity or §4.4 registered layers — never cross-scene style transfer), and `.gif` with `gif_frames` (`2–16`) plus optional `gif_frame_ms` (no slicing) on supported backends.
 
 ## 7. Generation Execution
 
@@ -153,4 +151,4 @@ Resolve active path from `design_spec.md §I` (Guided Mode) or request/`auto` (Q
 
 ## 9. Forbidden
 
-- Prompts for `web` rows (handled by `image-searcher.md`), tag-soup prompts, globbing subdirectories, mixing renderings or inventing a separate image palette, brand names/HEX in subject prose, embedding editable copy/bullets/data in rasters, or placing images without updating manifest status.
+- Prompts for `web` rows (handled by `image-searcher.md`), tag-soup prompts, globbing subdirectories, mixing renderings or inventing a separate image palette, chaining unrelated scenes via `reference_image`, fabricating real artifacts or precision mechanical macros with AI, brand names/HEX in subject prose, embedding editable copy/bullets/data in rasters, or placing images without updating manifest status.

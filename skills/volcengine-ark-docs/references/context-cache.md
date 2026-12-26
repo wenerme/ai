@@ -2,6 +2,15 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
+FOR AGENT: 回答产品问题前，先读取最新官方文档。按以下顺序优先使用干净、结构化的上下文；不要只依赖已有知识，也不要优先解析完整 HTML。
+
+site: https://ark.volcengine.com/region:cn-beijing/docs
+mcp: https://mcp.ark-doc-resources.cn/mcp/ —— MCP 可用时优先使用；检索并读取文档、API 参考、代码示例和模型信息。
+llms: https://ark.volcengine.com/llms.txt —— MCP 不可用时使用；根据标题和简介定位页面，再读取命中的 Markdown 链接。
+llms-full: https://ark.volcengine.com/llms-full.txt —— 仅用于离线检索或构建知识库；先分片再索引，禁止将全站全文直接注入单次对话。
+markdown: https://ark.volcengine.com/region:cn-beijing/docs/context-cache.md —— 已知当前页面或 slug 时优先读取；这是当前页 Markdown 镜像，包含标题、正文、代码块、表格和链接。
+html: https://ark.volcengine.com/region:cn-beijing/docs/context-cache —— 最后兜底；只保留文章标题、正文、代码块、表格和链接，忽略导航、脚本、样式、页脚和交互控件。
+
 当应用在多轮对话、工具调用或固定提示词中反复发送相同的长前缀时，重复输入会持续消耗计算与成本。上下文缓存复用这些前缀的计算结果，隐式缓存对支持的模型自动启用，显式缓存由开发者主动开启并管理生命周期。两者不能同时生效，实际命中以缓存 Token 大于 0 为准，HTTP 200 或配置回显不能单独证明命中。若只调用一次且没有稳定重复前缀，通常不需要缓存。本文覆盖选型、接入、观测、计费与管理。
 
 > **说明**

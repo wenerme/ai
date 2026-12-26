@@ -92,14 +92,25 @@ Notes:
 - Files already under `projects/` move into `sources/` by default. Pass `--copy`
   to preserve them in place.
 - `--move` and `--copy` are mutually exclusive.
-- In Guided Mode, `design_spec.md` is the source of truth. Record confirmed constraints and
-  leave unrestricted visual choices blank or omitted. In §I, `Outline Mode`
-  defaults to `planned` for older specs. An `unrestricted` outline leaves
-  the detailed §IX roster open. `compile-lock` validates the spec and atomically
-  derives `spec_lock.md`. Its JSON receipt lists the path, outline mode, page
-  count and which sections are locked or unrestricted.
-  Both explicit outline modes require non-empty `Required Coverage`,
-  `AI Image Acquisition Path`, `Spec Refinement`,
+- In Guided Mode, `design_spec.md` is the source of truth. New runs write the full
+  10-section plan: record confirmed constraints in normal headings and mark
+  AI-authored unrestricted sections or subsections `(Reference)` (older specs may
+  omit unrestricted sections). `compile-lock` skips every `(Reference)` H2 section
+  in the allowed set (`§III`–`§VII`, `§IX` when `Outline Mode: unrestricted`, and
+  `§X`) and `(Reference)` H3–H6 subsections inside `§III`–`§VII` and `§X` (including
+  CommonMark closing-hash headings and case-insensitive `(Reference)` suffixes) so
+  only explicit restrictions enter `spec_lock.md`. Illegal `(Reference)` tags on
+  reserved sections (`§I`, `§II`, `§VIII`, `§XI`, `## Forbidden`, `## pptx_*`,
+  `## page_*`), duplicate reserved H2 sections, nested `(Reference)` subheadings
+  inside planned `§IX` Slide blocks, or `Images (binding)` inside a Reference `§IX`
+  fail validation before lock compilation. In §I, `Outline Mode` defaults to
+  `planned` for older specs. An `unrestricted` outline accepts a mutable
+  `## IX. Content Outline (Reference)` working outline (or an omitted §IX in older
+  specs) without locking slide count or `page_rhythm` (a planned outline rejects
+  `(Reference)` on §IX). `compile-lock` validates the spec and atomically derives
+  `spec_lock.md`. Its JSON receipt lists the path, outline mode, page count and
+  which sections are locked or unrestricted. Both explicit outline modes require
+  non-empty `Required Coverage`, `AI Image Acquisition Path`, `Spec Refinement`,
   `Speaker Notes`, `Custom Animations` and `Narration Audio` in §I.
   Write each prohibition under `## Forbidden` as `- <rule> (user)`.
 - For structured reuse, record `Template Reuse Scope` (`layout` or `mirror`)
@@ -209,9 +220,8 @@ Other projects use Quick Mode. Explicit `--mode quick` and `--mode guided` take 
 
 The command stops at the first hard failure and leaves publication to the caller.
 
-1. Scan `svg_output/*.svg` once and expand only declared components, Boolean
-   shapes, presets, Mermaid and data visuals, in that order. `--skip-expand`
-   skips expander detection and expansion while retaining the native effect scan.
+1. Scan `svg_output/*.svg` once and run the required [inline expanders](./svg-pipeline.md#inline-expansion)
+   in order. `--skip-expand` skips detection and expansion while retaining the native effect scan.
 2. Run `svg_quality_checker.py <project_path> --canonical-authoring --stage final --receipt json`
    and read `validation/svg_quality_report.json`. Guided Mode checks the compiled
    projection, page count and required assets. A missing `Needs-Manual` asset
@@ -220,9 +230,15 @@ The command stops at the first hard failure and leaves publication to the caller
    in `images/image_queries.json` and `images/image_prompts.json`.
    `Needs-Selection` and `Needs-Manual` block release even when the file exists.
    Skipped, cancelled and replanned tasks are excluded. Warnings are advisory.
-3. Split `notes/total.md` when present. Guided §I `Speaker Notes` enabled requires
-   the file and a non-empty body per slide. Disabled suppresses stale notes.
-   Override with `--with-notes` or `--no-notes`.
+3. Split `notes/total.md` when present and reconcile `notes.pages` with the
+   actual embedded notes slides in `draft.report.json`. Guided §I
+   `Speaker Notes` enabled requires the file and a non-empty body per slide.
+   Disabled suppresses stale notes. When notes are neither required nor
+   disabled and `notes/total.md` is missing, the draft embeds matching
+   non-empty per-page files (exact stem match or exact legacy `slideNN` /
+   `slide_NN` alias) and reports `notes.status` as `embedded` with the actual
+   embedded page count (otherwise `absent`). Override with `--with-notes` or
+   `--no-notes`.
 4. Validate the selected animation file. Guided §I `Custom Animations` enabled
    requires a sidecar. Disabled keeps existing `animations.json` settings.
    Without a sidecar or an explicit motion choice, it passes `-a none` and
@@ -252,6 +268,7 @@ The default output is a short text summary. `--json` emits one compact object
 with the resolved `mode` (`quick` or `guided`), `svg_final` (`generated` or `skipped`),
 `status`, `failed_step`, `expanded`, `slide_count`, `checker` (passed, total, errors, warnings
 as file counts, optional `warning_diagnostics` as total warning diagnostics, p50_pt, nonzero carrier counts,
+optional [framing telemetry](./svg-pipeline.md#framing-telemetry),
 compact `typography` percentiles and `by_category`, optional `font_notes` and
 grouped `warning_summary`), `notes` (status and pages),
 `animations`, `draft_pptx`, `postflight`, `preview_status`, `contact_sheet`, `delivery` (status,

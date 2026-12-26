@@ -12,11 +12,11 @@ Each type file holds a composition skeleton (`LAYOUT` / `ELEMENTS` / `NEGATIVE S
 
 | Type | Internal composition | Typical use |
 |---|---|---|
-| [`infographic`](./infographic.md) | 2-5 parallel ordered zones with icons + minimal labels | Data summary / step list / KPI rundown |
+| [`infographic`](./infographic.md) | Parallel zones with icons + minimal labels | Data summary / step list / KPI rundown |
 | [`flowchart`](./flowchart.md) | Sequential blocks connected by directional arrows | Process / workflow / pipeline |
 | [`framework`](./framework.md) | Central node + radiating satellites (hub-spoke) | Relational system / architecture |
 | [`matrix`](./matrix.md) | 2×2 quadrant grid with two perpendicular axes | Priority / risk / effort-impact regions |
-| [`cycle`](./cycle.md) | Closed loop, 3-6 steps with arrows returning to start | Iteration / lifecycle / continuous improvement |
+| [`cycle`](./cycle.md) | Steps in a closed loop with arrows returning to start | Iteration / lifecycle / continuous improvement |
 | [`funnel`](./funnel.md) | Top-wide bottom-narrow conversion stack | Marketing funnel / sales pipeline / hiring funnel |
 | [`pyramid`](./pyramid.md) | Bottom-wide top-narrow hierarchical tiers | Capability stack / value hierarchy |
 | [`comparison`](./comparison.md) | Symmetric split (left vs right, before vs after) | A/B / pros-cons / Before-After |
@@ -36,9 +36,9 @@ Each type file holds a composition skeleton (`LAYOUT` / `ELEMENTS` / `NEGATIVE S
 
 ---
 
-## 3. Default container sizes (when not specified by Image Resource List)
+## 3. Reference sizes
 
-The Resource List's `Dimensions` column is authoritative. If absent, use these defaults for prompt assembly:
+Use the intended placement and any explicit dimensions or aspect ratio. These examples suggest starting proportions for prompt assembly.
 
 | Type | Default container | Aspect ratio |
 |---|---|---|

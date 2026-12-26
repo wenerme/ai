@@ -8,7 +8,7 @@ A **mode** is the deck's **narrative + persuasion skeleton** — how the argumen
 
 ## 1. Catalog (5 modes)
 
-Each mode keeps its own authoritative file (narrative skeleton, page-structure tendencies, speaker-notes register, page skeleton example). Opt-in loading in Guided Mode confirmation is owned by [`strategist.md`](../strategist.md) §c; selective on-demand lookup for free design is owned by [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2 and [`generate-pptx.md`](../../workflows/generate-pptx.md) Step 6.
+Each mode keeps its own authoritative file (narrative skeleton, page-structure tendencies, speaker-notes register, page skeleton example). Opt-in loading in Guided Mode confirmation is owned by [`strategist.md`](../strategist.md) §1c; selective on-demand lookup for free design is owned by [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2 and [`generate-pptx.md`](../../workflows/generate-pptx.md) Step 6.
 
 | Mode | Narrative skeleton | Typical communication context |
 |---|---|---|
@@ -16,7 +16,7 @@ Each mode keeps its own authoritative file (narrative skeleton, page-structure t
 | [`narrative`](./narrative.md) | Story arc — situation → tension → resolution; suspense and turns | Pitches, case studies, brand journeys, fundraising |
 | [`instructional`](./instructional.md) | Concept decomposition; step-by-step; parallel exposition | Training, tutorials, explainers, knowledge sharing |
 | [`showcase`](./showcase.md) | Visual-led impact; big imagery / numbers; emotional rhythm | Launches, brand reveals, event / promo decks |
-| [`briefing`](./briefing.md) | Neutral, complete, scannable; topic titles, even weight, no thesis | Status updates, reference decks, catalogs, meeting packs, FAQs |
+| [`briefing`](./briefing.md) | Neutral, complete, scannable; topic titles, even weight, no thesis | Status updates, research digests, reference decks, catalogs, meeting packs, FAQs |
 
 > The five are **argument strategies, not a taxonomy of communication purposes**. A presentation may inform + align + request a decision at once; that composite intent stays as open prose in Guided Mode's Stage-1 communication contract or Quick Mode's active brief. Guided Mode uses this index to map each whole solution intent into one project-specific custom behavior; Quick Mode resolves one preset or custom direction directly.
 >
@@ -38,7 +38,7 @@ selecting one for the current deck:
 
 | Torn between | …the first when | …the second when |
 |---|---|---|
-| `pyramid` / `briefing` | it must land a recommendation — conclusion-first, figures contextualized toward a decision | it must inform completely without arguing — topic titles, even weight |
+| `pyramid` / `briefing` | it must land a recommendation — conclusion-first, figures contextualized toward a decision | it must inform or synthesize views completely without arguing — topic titles, even weight |
 | `narrative` / `pyramid` | the point lands through a story arc, tension → resolution | the point lands as a conclusion stated up front, then supported |
 | `narrative` / `showcase` | an argument travels through the story | presence leads — concise copy and a clear visual focus |
 | `instructional` / `briefing` | the goal is to build understanding step by step | the goal is to lay out a complete reference to scan |
@@ -49,10 +49,10 @@ selecting one for the current deck:
 
 ## 3. How to use
 
-**Resolution scope**: deck-wide (one mode per deck). The five are opt-in catalog references when a user or installed template names one, or selective references when free design needs narrative structure under [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2 / [`generate-pptx.md`](../../workflows/generate-pptx.md) Step 6; otherwise keep mode unrestricted or write concise custom guidance. Guided Mode records confirmed restrictions under [`strategist.md`](../strategist.md) §c; Executor reads a confirmed or selected preset leaf directly.
+**Resolution scope**: deck-wide (one mode per deck). The five are opt-in catalog references when a user or installed template names one, or selective references when free design needs narrative structure under [`quick-generate.md`](../../workflows/profiles/quick-generate.md) §2 / [`generate-pptx.md`](../../workflows/generate-pptx.md) Step 6; otherwise keep mode unrestricted or write concise custom guidance. Guided Mode records confirmed restrictions under [`strategist.md`](../strategist.md) §1c; Executor reads a confirmed or selected preset leaf directly.
 
 ---
 
 ## 4. Editable projection and escape hatch — `custom`
 
-`custom` is the editable behavior carrier: one deck resolves a single `mode`, and a multi-mode blend is one custom behavior whose paragraph states the executable cadence, not several modes. A custom may use catalog material in any way or none — carrying one preset unchanged is valid — and names only the bases it actually uses. Guided Mode records custom prose only when restricted under [`strategist.md`](../strategist.md) §c; Quick Mode keeps any pacing intent in active context.
+`custom` is the editable behavior carrier: one deck resolves a single `mode`, and a multi-mode blend is one custom behavior whose paragraph states the executable cadence, not several modes. A custom may use catalog material in any way or none — carrying one preset unchanged is valid — and names only the bases it actually uses. Guided Mode marks open proposals per [`strategist.md`](../strategist.md) §1c. Quick Mode keeps pacing in active context.

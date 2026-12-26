@@ -16,6 +16,7 @@ Dependencies:
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import math
@@ -28,6 +29,7 @@ from itertools import combinations
 from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
+from xml.sax.saxutils import escape
 from zipfile import ZipFile
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
@@ -76,6 +78,18 @@ def _invoke(*argv: str, stdin: str = "") -> tuple[int, str, str]:
     with patch("sys.stdin", io.StringIO(stdin)), redirect_stdout(out), redirect_stderr(err):
         code = diagram_fragment_svg.main(list(argv))
     return code, out.getvalue(), err.getvalue()
+
+
+def _diagram_stub(spec, key="flow", attrs="") -> str:
+    data = escape(spec if isinstance(spec, str) else json.dumps(spec, ensure_ascii=False))
+    return (f'<g id="{key}" data-pptx-diagram="1" {attrs}>'
+            f'<metadata type="application/json">{data}</metadata></g>')
+
+
+def _diagram_page(body: str) -> bytes:
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" '
+            f'font-family="{FONT_FAMILY}" data-pptx-page-role="content">'
+            f'<!-- preserve 中文 -->\r\n{body}</svg>').encode()
 
 
 def _boxes(summary: dict) -> dict:
@@ -286,6 +300,145 @@ class DiagramFragmentTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.project = Path(temporary.name)
         (self.project / "svg_output").mkdir()
+
+    def test_expand_scopes_definitions_keeps_links_and_syncs_hash_once(self) -> None:
+        page = self.project / "svg_output/01_flow.svg"
+        spec = _spec()
+        del spec["frame"], spec["id"]
+        spec["theme"]["shadow"] = True
+        spec["nodes"][0].update(icon=ICON, title="R&D")
+        self._prepare_icon(ICON)
+        attrs = 'data-pptx-bounds="60 60 1160 600" href="https://example.org" data-pptx-alt="Process"'
+        source = _diagram_page('<defs id="flow--arrow"/>' + _diagram_stub(spec, attrs=attrs))
+        page.write_bytes(source)
+        manifest = self.project / "validation/svg_slide_hashes.json"
+        manifest.parent.mkdir()
+        key = "svg_output/01_flow.svg"
+        state = {"schema_version": 1, "hashes": {key: hashlib.sha256(source).hexdigest()}}
+        manifest.write_text(json.dumps(state), encoding="utf-8")
+        code, out, err = _invoke("expand", str(self.project), page.name, "--check", "--json")
+        self.assertEqual((code, err, json.loads(out)), (0, "", {"checked": 1, "changed": 0, "expanded": 1}))
+        self.assertEqual(page.read_bytes(), source)
+        self.assertEqual(json.loads(manifest.read_text(encoding="utf-8")), state)
+        code, out, err = _invoke("expand", str(page.parent))
+        self.assertEqual((code, err, json.loads(out)), (0, "", {"checked": 1, "changed": 1, "expanded": 1}))
+        expanded = page.read_bytes()
+        self.assertIn("<!-- preserve 中文 -->\r\n".encode(), expanded)
+        digest = json.loads(manifest.read_text(encoding="utf-8"))["hashes"][key]
+        self.assertEqual(digest, hashlib.sha256(expanded).hexdigest())
+        root = ET.fromstring(expanded)
+        group = root.find("./{*}a[@href='https://example.org']/{*}g[@id='flow']")
+        self.assertEqual(group.get("data-pptx-bounds"), "60 60 1160 600")
+        self.assertEqual(group.get("data-pptx-alt"), "Process")
+        self.assertEqual(group.get("data-pptx-diagram-expanded"), "sequence")
+        self.assertIsNone(group.find(".//{*}defs"))
+        marker = root.find("./{*}defs/{*}marker").get("id")
+        self.assertNotEqual(marker, "flow--arrow")
+        self.assertEqual({e.get("marker-end") for e in group.findall(".//*[@marker-end]")}, {f"url(#{marker})"})
+        self.assertIsNotNone(root.find("./{*}defs/{*}filter"))
+        self.assertEqual(diagram_fragment_svg.expand(page), {"checked": 1, "changed": 0, "expanded": 0})
+        self.assertEqual(page.read_bytes(), expanded)
+        slide, _, links, *_ = convert_svg_to_slide_shapes(page, resource_root=self.project)
+        xml = ET.fromstring(slide)
+        self.assertEqual(links[0]["target"], "https://example.org")
+        self.assertIsNotNone(xml.find(".//p:cNvPr[@descr='Process']", NS))
+        self.assertIsNotNone(xml.find(".//a:custGeom", NS))
+        self.assertIsNotNone(xml.find(".//a:stCxn", NS))
+        self.assertIsNotNone(xml.find(".//a:tailEnd", NS))
+        self.assertIsNotNone(xml.find(".//a:outerShdw", NS))
+        self.assertIn("R&D", "".join(xml.itertext()))
+
+    def test_expand_rejects_native_replacement_ancestors_during_preflight(self) -> None:
+        page = self.project / "svg_output/01_flow.svg"
+        stub = _diagram_stub(_spec())
+        for attr in ("data-pptx-replace-with", "data-pptx-native"):
+            with self.subTest(attr=attr):
+                original = _diagram_page(f'<g {attr}="formula"><g>{stub}</g></g>')
+                page.write_bytes(original)
+                code, out, err = _invoke("expand", str(page), "--check")
+                self.assertEqual((code, out), (2, ""))
+                self.assertIn("native replacement", json.loads(err)["error"])
+                self.assertEqual(page.read_bytes(), original)
+
+    def test_expand_preserves_comments_and_link_on_wrapped_diagram(self) -> None:
+        page = self.project / "svg_output/01_flow.svg"
+        stub = _diagram_stub(_spec())
+        page.write_bytes(_diagram_page(f'<a href="https://example.org/"><!-- click -->{stub}</a>'))
+        code, out, err = _invoke("expand", str(page))
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(out)["expanded"], 1)
+        self.assertIn(b'<a href="https://example.org/"><!-- click -->', page.read_bytes())
+        slide, _, links, *_ = convert_svg_to_slide_shapes(page, resource_root=self.project)
+        self.assertEqual(links[0]["target"], "https://example.org/")
+        self.assertIn("Deliver", "".join(ET.fromstring(slide).itertext()))
+
+    def test_expand_lifts_nested_gradients_and_preserves_wordcloud_weights(self) -> None:
+        variants = _wave_four()
+        cloud = variants["wordcloud"]
+        second = dict(variants["cylinders-3d"], id="solid")
+        page = self.project / "svg_output/01_cloud.svg"
+        other = page.with_name("02_solid.svg")
+        page.write_bytes(_diagram_page(_diagram_stub(cloud)))
+        other.write_bytes(_diagram_page(f'<a href="#slide-1">{_diagram_stub(second, "solid")}</a>'))
+        code, out, err = _invoke("expand", str(page), str(other))
+        self.assertEqual((code, err, json.loads(out)), (0, "", {"checked": 2, "changed": 2, "expanded": 2}))
+        self.assertIn(b"chart-plot-area: object=flow ", page.read_bytes())
+        group = ET.parse(page).find("./{*}g")
+        self.assertIsNotNone(group.find("./{*}g[@id='flow-chartArea']"))
+        self.assertEqual(json.loads(group.find("./{*}metadata").text), {"words": cloud["words"]})
+        result = SVGQualityChecker(quick_generate=True, canonical_authoring=True).check_file(str(page))
+        self.assertEqual((result["errors"], result["warnings"]), ([], []))
+        host = ET.parse(other)
+        self.assertIsNotNone(host.find("./{*}defs/{*}linearGradient"))
+        self.assertIsNone(host.find(".//{*}g/{*}defs"))
+        self.assertIsNotNone(host.find("./{*}a[@href='#slide-1']/{*}g[@id='solid']"))
+
+    def test_expand_fails_closed_across_pages_and_stubs(self) -> None:
+        page = self.project / "svg_output/01_flow.svg"
+        valid = _diagram_page(_diagram_stub(_spec()))
+        page.write_bytes(valid)
+        with self.assertRaisesRegex(RuntimeError, "diagram_fragment_svg.py expand"):
+            convert_svg_to_slide_shapes(page, resource_root=self.project)
+        other = page.with_name("02_bad.svg")
+        for data, message in (
+            ("{", "Invalid diagram JSON"),
+            ('{"id":"flow","id":"flow"}', "Duplicate JSON field"),
+            (_spec(kind="unknown"), "kind"),
+            (_spec(id="mismatch"), "group id"),
+            (_spec(frame=[0, 0, 20, 10]), "min_required"),
+            (_spec(frame=[60, 60, 1280, 600]), "viewBox"),
+        ):
+            with self.subTest(message=message):
+                bad = _diagram_page(_diagram_stub(_spec(id="first"), "first") + _diagram_stub(data))
+                other.write_bytes(bad)
+                code, out, err = _invoke("expand", str(self.project))
+                self.assertEqual((code, out), (2, ""))
+                error = json.loads(err)["error"]
+                self.assertIn("02_bad.svg: flow:", error)
+                self.assertIn(message, error)
+                self.assertEqual((page.read_bytes(), other.read_bytes()), (valid, bad))
+        self.assertEqual(diagram_fragment_svg.expand(self.project, [page.name])["checked"], 1)
+        self.assertEqual(other.read_bytes(), bad)
+
+    def test_expand_rejects_invalid_declarations_without_replacing_them(self) -> None:
+        page = self.project / "svg_output/01_flow.svg"
+        stub = _diagram_stub(_spec())
+        for body, message in (
+            ('<g id="broken" data-pptx-diagram="1"/>', "metadata"),
+            (_diagram_stub(_spec(), attrs='data-pptx-bounds="0 0 600 480"'), "frame"),
+            (_diagram_stub(_spec(), attrs='href="javascript:bad"'), "hyperlink"),
+            (f'<g transform="translate(1)">{stub}</g>', "untransformed"),
+            (f'<a href="#slide-1"><!-- click -->{stub}<g/></a>', "untransformed"),
+            (stub + '<use href="#flow"/>', "<use>"),
+            (stub + stub, "Duplicate id"),
+        ):
+            with self.subTest(message=message):
+                original = _diagram_page(body)
+                page.write_bytes(original)
+                code, out, err = _invoke("expand", str(page))
+                self.assertEqual((code, out), (2, ""))
+                self.assertIn(message, json.loads(err)["error"])
+                self.assertEqual(page.read_bytes(), original)
 
     def test_batch_writes_sequence_and_cycle_groups(self) -> None:
         source = self.project / "diagrams.json"
@@ -2801,3 +2954,47 @@ class DiagramFragmentTests(unittest.TestCase):
                 spec = _spec(variant=variant, item_style="indexed-card", nodes=[dict(id=k, title=k) for k in "ABC"])
                 root, _ = self._render(spec)
                 self.assertCountEqual([t.text for t in root.iter("text")], ["01", "02", "03", "A", "B", "C"])
+
+    def test_top_rule_and_left_accent_support_open_none_fill_without_backplate_rects(self) -> None:
+        for style in ("top-rule", "left-accent"):
+            with self.subTest(style=style):
+                spec = _spec(
+                    item_style=style,
+                    frame=[0, 0, 900, 180],
+                    nodes=[dict(id=k, title=f"Step {k}", body="Open prose", fill="none") for k in "ABC"],
+                )
+                root, _ = self._render(spec)
+                rects = root.findall(".//rect")
+                # Exactly one accent stripe per node — zero background box rects
+                self.assertEqual(len(rects), 3)
+                for rect in rects:
+                    self.assertNotEqual(rect.get("fill"), "none")
+                    w, h = float(rect.get("width")), float(rect.get("height"))
+                    self.assertLessEqual(min(w, h), 8.0)
+                # Frameless top-rule/left-accent connectors must not snap onto the 4px stripe.
+                for cxn in root.findall(".//*[@data-pptx-object='connector']"):
+                    self.assertIsNone(cxn.get("data-pptx-start-shape-id"))
+                    self.assertIsNone(cxn.get("data-pptx-end-shape-id"))
+                # Verify real DrawingML export contains no solid backplate fill for open nodes.
+                xml = self._export(root)
+                self.assertEqual(len(xml.findall(".//{*}cxnSp/{*}nvCxnSpPr/{*}cNvCxnSpPr/{*}stCxn")), 0)
+                self.assertEqual(len(xml.findall(".//{*}cxnSp/{*}nvCxnSpPr/{*}cNvCxnSpPr/{*}endCxn")), 0)
+
+    def test_fill_none_rejected_cleanly_on_solid_structural_and_pyramid_variants(self) -> None:
+        from diagram_layout.spec import parse_spec
+
+        for kwargs in (
+            dict(kind="sequence", variant="zigzag-diamonds", item_style="top-rule"),
+            dict(kind="sequence", variant="roadmap", item_style="top-rule"),
+            dict(kind="sequence", variant="ascending-steps", item_style="left-accent"),
+            dict(kind="pyramid", item_style="top-rule"),
+        ):
+            with self.subTest(**kwargs):
+                raw = _spec(
+                    **kwargs,
+                    nodes=[dict(id=k, title=f"Step {k}", body="Copy", fill="none") for k in "ABC"],
+                )
+                if kwargs["kind"] == "pyramid":
+                    raw.pop("variant", None)
+                with self.assertRaisesRegex(ValueError, "fill: 'none' requires"):
+                    parse_spec(raw)

@@ -267,14 +267,23 @@ def _node(raw, index, spec, default_style):
         if spec.variant != "mindmap" or spec.depth.get(key) != 1:
             raise ValueError(f"{path}.side requires a first-level mindmap branch")
         _choice(raw["side"], ("left", "right"), path + ".side")
+    structural = ((spec.kind == "sequence" and spec.variant not in ("standard", "waterfall"))
+                  or spec.variant in ("segmented-ring", "quarter-circular"))
+    frameless_ok = style in ("top-rule", "left-accent", "minimal-line") and not structural and spec.kind != "pyramid"
     values = {"item_style": style, "accent": theme.primary(index), **raw}
     for name in ("accent", "fill", "text_color"):
         if name in raw:
-            values[name] = _color(raw[name], path + "." + name)
+            if name == "fill" and isinstance(raw[name], str) and raw[name].strip().lower() == "none":
+                if not frameless_ok:
+                    raise ValueError(
+                        f"{path}.fill: 'none' requires item_style in ('top-rule', 'left-accent', 'minimal-line') "
+                        f"on a card-based variant, not {spec.kind}/{spec.variant}"
+                    )
+                values[name] = "none"
+            else:
+                values[name] = _color(raw[name], path + "." + name)
     accent = values["accent"]
     fill = theme.surface
-    structural = ((spec.kind == "sequence" and spec.variant not in ("standard", "waterfall"))
-                  or spec.variant in ("segmented-ring", "quarter-circular"))
     if spec.variant == "ascending-steps" or (spec.kind == "pyramid" and theme.palette):
         fill = accent
     elif structural or style in PRESETS or spec.kind == "pyramid":

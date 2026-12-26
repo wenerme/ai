@@ -634,10 +634,15 @@ def _outline_candidates(
     candidates = {name: [] for name in role_names}
     if not design_path.is_file():
         return candidates
+    from project_management.spec_blocks import is_reference_heading, outline_mode
+
+    raw_text = design_path.read_text(encoding='utf-8-sig')
+    if outline_mode(raw_text) == 'unrestricted':
+        return candidates
     sections = parse_markdown_artifact(design_path)
-    outline = next(
+    outline_sec = next(
         (
-            str(section.get('body', ''))
+            section
             for section in sections
             if re.match(
                 r'^IX\.[ \t]+Content Outline\b',
@@ -645,8 +650,11 @@ def _outline_candidates(
                 flags=re.IGNORECASE,
             )
         ),
-        '',
+        None,
     )
+    if outline_sec is None or is_reference_heading(str(outline_sec.get('heading', ''))):
+        return candidates
+    outline = str(outline_sec.get('body', ''))
     slide_matches = list(_SLIDE_HEADING_RE.finditer(outline))
     for slide_index, slide_match in enumerate(slide_matches):
         block_end = (

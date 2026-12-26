@@ -1,4 +1,4 @@
-> Machine metadata and validation details: [`svg-contract.md`](../scripts/docs/svg-contract.md) §1.4–§1.5. Full 187-name preset list: [`preset-shape-vocabulary.md`](./preset-shape-vocabulary.md) (on demand in Generate).
+> Machine metadata and validation details: [`svg-contract.md`](../scripts/docs/svg-contract.md) §1.4–§1.5. Full 187-name preset list: [`preset-shape-vocabulary.md`](./preset-shape-vocabulary.md) (resident in Generate).
 
 # Native Shape Authoring Reference
 
@@ -6,7 +6,7 @@ Author editable DrawingML presets and PowerPoint-style Boolean contours. For all
 
 ## 1. Inline Preset Shorthand (Raw SVG) and Fragment Helpers
 
-**Inline shorthand (raw-SVG authoring; flat Generate decks default to `g.preset()` / `g.connector()` in `svg_slide.py`)** — Write empty elements in `svg_output/*.svg`. Live Preview renders them immediately. Give drawn shapes visible paint. Omit a shape ID for automatic naming. Connector presets infer their object kind and need a stroke.
+**Inline shorthand** — Write empty elements in `svg_output/*.svg`. Live Preview renders them immediately. Give drawn shapes visible paint. Omit a shape ID for automatic naming. Connector presets infer their object kind and need a stroke.
 
 ```xml
 <g id="stage" data-pptx-preset="homePlate" data-pptx-frame="80 200 240 72" fill="#2563EB"/>

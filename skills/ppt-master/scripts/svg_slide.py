@@ -330,6 +330,108 @@ class Rect:
         bands = self.split_v(_count(rows), gap=gap if gap_y is None else gap_y)
         return [row.split_h(_count(cols), gap=gap if gap_x is None else gap_x) for row in bands]
 
+    def bleed(self, canvas: Frame | Rect | Grid | Slide,
+              edges: Sequence[str] | str = ("left", "right")) -> Rect:
+        """Extend this frame to the chosen canvas edges without painting a surface."""
+        if isinstance(canvas, (Grid, Slide)):
+            limit = Rect(0, 0, canvas.width, canvas.height)
+        else:
+            limit = Rect(*canvas)
+        if isinstance(edges, str):
+            raw = [part for part in re.split(r"[\s,]+", edges.strip()) if part]
+        else:
+            raw = list(edges)
+        if not raw:
+            raise ValueError("Specify at least one canvas edge to bleed to")
+        chosen: set[str] = set()
+        for edge in raw:
+            name = edge.strip().lower()
+            if name == "all":
+                chosen.update(("left", "right", "top", "bottom"))
+            elif name in ("left", "right", "top", "bottom"):
+                chosen.add(name)
+            else:
+                raise ValueError(f"Unknown bleed edge: {edge!r}")
+        left = limit.x if "left" in chosen else self.x
+        right = limit.right if "right" in chosen else self.right
+        top = limit.y if "top" in chosen else self.y
+        bottom = limit.bottom if "bottom" in chosen else self.bottom
+        return Rect(left, top, right - left, bottom - top)
+
+
+@dataclass(frozen=True)
+class TextStackResult:
+    """Measured bounds of an open stacked text flow inside an invisible region."""
+
+    bottom: float
+    bounds: Rect
+    tops: tuple[float, ...]
+    bottoms: tuple[float, ...]
+
+
+def _divider_segments(
+    regions: Sequence[Frame | Rect],
+    *,
+    axis: str = "auto",
+    inset: float = 0,
+    top: float | None = None,
+    bottom: float | None = None,
+    left: float | None = None,
+    right: float | None = None,
+) -> list[tuple[float, float, float, float]]:
+    boxes = [r if isinstance(r, Rect) else Rect(*r) for r in regions]
+    if len(boxes) < 2:
+        raise ValueError("Supply at least two regions for dividers()")
+    if not isinstance(inset, (int, float)) or not math.isfinite(inset) or inset < 0:
+        raise ValueError("Divider inset must be a finite nonnegative number")
+    for name, val in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
+        if val is not None and (not isinstance(val, (int, float)) or not math.isfinite(val)):
+            raise ValueError(f"Divider {name} must be finite")
+    mode = axis.strip().lower()
+    if mode == "auto":
+        by_x = sorted(boxes, key=lambda b: (b.x, b.y))
+        by_y = sorted(boxes, key=lambda b: (b.y, b.x))
+        x_gaps = [b.x - a.right for a, b in zip(by_x, by_x[1:])]
+        y_gaps = [b.y - a.bottom for a, b in zip(by_y, by_y[1:])]
+        x_sep = all(g >= -1e-6 for g in x_gaps)
+        y_sep = all(g >= -1e-6 for g in y_gaps)
+        if x_sep and not y_sep:
+            mode = "vertical"
+        elif y_sep and not x_sep:
+            mode = "horizontal"
+        elif x_sep and y_sep:
+            mode = "vertical" if min(x_gaps) >= min(y_gaps) else "horizontal"
+        else:
+            raise ValueError(
+                "Regions overlap along both axes; pass axis='vertical' or axis='horizontal' explicitly"
+            )
+    elif mode in ("v", "vertical"):
+        mode = "vertical"
+    elif mode in ("h", "horizontal"):
+        mode = "horizontal"
+    else:
+        raise ValueError("Use axis='auto', 'vertical', or 'horizontal'")
+    segments: list[tuple[float, float, float, float]] = []
+    if mode == "vertical":
+        ordered = sorted(boxes, key=lambda b: (b.x, b.y))
+        for a, b in zip(ordered, ordered[1:]):
+            mx = (a.right + b.x) / 2
+            y1 = (top if top is not None else min(a.y, b.y)) + inset
+            y2 = (bottom if bottom is not None else max(a.bottom, b.bottom)) - inset
+            if y2 <= y1:
+                raise ValueError("Divider vertical span must remain positive after inset")
+            segments.append((mx, y1, mx, y2))
+    else:
+        ordered = sorted(boxes, key=lambda b: (b.y, b.x))
+        for a, b in zip(ordered, ordered[1:]):
+            my = (a.bottom + b.y) / 2
+            x1 = (left if left is not None else min(a.x, b.x)) + inset
+            x2 = (right if right is not None else max(a.right, b.right)) - inset
+            if x2 <= x1:
+                raise ValueError("Divider horizontal span must remain positive after inset")
+            segments.append((x1, my, x2, my))
+    return segments
+
 
 PhotoMark = tuple[Frame, Callable[["Group", Rect], None]]
 PictureEffects = Mapping[str, float | str | Mapping[str, float | str | bool]]
@@ -485,7 +587,8 @@ class Grid:
         if min(margin_x, margin_y) < 0:
             raise ValueError("Grid margins must be nonnegative")
         self.width, self.height, self.cols = width, height, _count(cols)
-        self.content = Rect(0, 0, width, height).inset(margin_x, margin_y)
+        self.page = Rect(0, 0, width, height)
+        self.content = self.page.inset(margin_x, margin_y)
         self._columns = self.content.split_h(cols, gap=gutter)
 
     def col(self, start: int, span: int = 1, *, top: float | None = None,
@@ -823,6 +926,11 @@ class Slide:
             self._ids = used
             raise
 
+    @property
+    def canvas(self) -> Rect:
+        """Return the full slide canvas as an immutable Rect."""
+        return Rect(0, 0, self.width, self.height)
+
     def background(self, fill: Paint) -> Slide:
         """Replace the full-canvas base paint promoted to the native slide background."""
         attrs = _paint("fill", fill)
@@ -1020,6 +1128,21 @@ class Slide:
                           marker_size, stroke_opacity)
         line.attrib.update(_attrs(id=self._id(id, "rule"), data_pptx_role="decoration"))
         self._root.append(line)
+        return self
+
+    def dividers(self, regions: Sequence[Frame | Rect], *, axis: str = "auto",
+                 stroke: Paint = "#D5CEC1", width: float | None = None,
+                 stroke_width: float | None = None, inset: float = 0,
+                 top: float | None = None, bottom: float | None = None,
+                 left: float | None = None, right: float | None = None,
+                 opacity: float = 1, dash: Dash = None, cap: str | None = None,
+                 stroke_opacity: float | None = None) -> Slide:
+        """Draw N-1 shared hairline dividers between adjacent layout regions (no boxes)."""
+        for x1, y1, x2, y2 in _divider_segments(
+            regions, axis=axis, inset=inset, top=top, bottom=bottom, left=left, right=right
+        ):
+            self.rule(x1, y1, x2, y2, stroke=stroke, width=width, stroke_width=stroke_width,
+                      opacity=opacity, dash=dash, cap=cap, stroke_opacity=stroke_opacity)
         return self
 
     @staticmethod
@@ -1454,7 +1577,9 @@ class Slide:
             from stamp_native_fallbacks import NativeFallbackStampError, prepare_native_fallback_baselines
 
             try:
-                stamped, *_ = prepare_native_fallback_baselines(xml.encode("utf-8"), Path("slide.svg"))
+                stamped, *_ = prepare_native_fallback_baselines(
+                    xml.encode("utf-8"), Path("slide.svg"), allow_pending_visuals=True,
+                )
             except NativeFallbackStampError as exc:
                 raise ValueError(str(exc)) from exc
             return stamped.decode("utf-8")
@@ -1674,8 +1799,8 @@ def _inline_style(properties, size, defs=()):
 @dataclass
 class _TextRow:
     segments: list[tuple[str, dict[str, str]]]
-    # None starts a paragraph. A soft wrap consumes either a space or no separator.
-    join_space: bool | None
+    # None starts a paragraph. A soft wrap records the count of consumed ordinary spaces.
+    join_space: int | None
 
 
 def _wrap(content, spans, width, size, family, weight, style, tracking, preserve_space):
@@ -1744,7 +1869,8 @@ def _wrap(content, spans, width, size, family, weight, style, tracking, preserve
         for start, line, measured in _wrap_units(units, width, measure, uniform_style=not spans):
             row = list(segments(start, line)) if line else []
             # _joined_units drops leading spaces only at an automatic break.
-            rows.append(_TextRow(segments=row, join_space=units[start].startswith(" ") if start else None))
+            consumed = len(units[start]) - len(units[start].lstrip(" ")) if start else None
+            rows.append(_TextRow(segments=row, join_space=consumed))
             if not row:
                 continue
             line_runs = list(runs(row))
@@ -1946,6 +2072,127 @@ class Group:
         return self.text(x, box.y, box.w, content, align=anchor, valign=valign,
                          box_h=box.h, container=box, **style)
 
+    def text_stack(
+        self,
+        region: Frame | Rect,
+        items: Sequence[str | tuple[str | Sequence[tuple[str, dict]], Mapping[str, Any]] | Mapping[str, Any]],
+        *,
+        gap: float = 10,
+        gaps: Sequence[float] | None = None,
+        align: str = "left",
+        valign: str = "top",
+        container: bool = False,
+    ) -> TextStackResult:
+        """Stack measured text vertically in an invisible region.
+
+        With container=True the region bounds every item and rejects item-level containers.
+        """
+        box = region if isinstance(region, Rect) else Rect(*region)
+        if not items:
+            raise ValueError("Supply at least one item to text_stack()")
+        if valign not in ("top", "middle", "center", "bottom"):
+            raise ValueError("Use top, middle (or center), or bottom for valign")
+        if gaps is not None:
+            step_gaps = list(gaps)
+            if len(step_gaps) != len(items) - 1:
+                raise ValueError(f"Expected {len(items) - 1} gaps for {len(items)} items")
+        else:
+            step_gaps = [gap] * (len(items) - 1)
+        for gval in step_gaps:
+            if not isinstance(gval, (int, float)) or not math.isfinite(gval) or gval < 0:
+                raise ValueError("Stack gaps must be finite nonnegative numbers")
+
+        parsed: list[tuple[str, Sequence[tuple[str, dict]] | None, dict[str, Any]]] = []
+        heights: list[float] = []
+        for entry in items:
+            if isinstance(entry, str):
+                content, spans, style = entry, None, {}
+            elif isinstance(entry, Mapping):
+                style = dict(entry)
+                content = style.pop("content", style.pop("text", ""))
+                spans = style.pop("spans", None)
+            elif isinstance(entry, tuple) and len(entry) == 2 and isinstance(entry[1], Mapping):
+                raw_content, raw_style = entry
+                style = dict(raw_style or {})
+                if isinstance(raw_content, str):
+                    content, spans = raw_content, style.pop("spans", None)
+                else:
+                    content, spans = "", raw_content
+            elif isinstance(entry, Sequence) and all(
+                isinstance(seg, tuple) and len(seg) == 2 and isinstance(seg[0], str) and isinstance(seg[1], Mapping)
+                for seg in entry
+            ):
+                content, spans, style = "", entry, {}
+            else:
+                raise ValueError("Each text_stack item must be str, (content, style), spans list, or dict")
+            if style.get("rotate"):
+                raise ValueError("text_stack() does not support rotated items; place rotated text with g.text()")
+            if container:
+                if "container" in style:
+                    raise ValueError("Omit item containers when using text_stack(container=True)")
+                style["container"] = box
+            raw_italic = style.get("italic", False)
+            if not isinstance(raw_italic, bool):
+                raise ValueError("italic must be a boolean")
+            raw_style = style.get("style", "normal")
+            if raw_italic:
+                if raw_style not in ("normal", "italic"):
+                    raise ValueError("Pass either italic=True or style=..., not conflicting values")
+                raw_style = "italic"
+            measure_kwargs = {
+                k: style[k]
+                for k in ("size", "font", "weight", "leading", "letter_spacing", "preserve_space")
+                if k in style
+            }
+            if raw_style != "normal" or "style" in style:
+                measure_kwargs["style"] = raw_style
+            metrics = self._slide.measure_text(content, box.w, spans=spans, **measure_kwargs)
+            heights.append(float(metrics["height"]))
+            parsed.append((content, spans, style))
+
+        total_h = sum(heights) + sum(step_gaps)
+        if valign == "top":
+            cur_y = box.y
+        elif valign in ("middle", "center"):
+            cur_y = box.y + (box.h - total_h) / 2
+        else:
+            cur_y = box.bottom - total_h
+
+        tops: list[float] = []
+        bottoms: list[float] = []
+        saved_children = len(self._content)
+        saved_frames = len(self._frames)
+        saved_accents = len(self._accent_spans) if self._accent_spans is not None else None
+        saved_rotated = len(self._rotated_text) if self._rotated_text is not None else None
+        try:
+            for idx, (content, spans, style) in enumerate(parsed):
+                item_style = dict(style)
+                item_align = _text_align(item_style.pop("align", align))
+                item_style.pop("valign", None)
+                item_style.pop("box_h", None)
+                x = {"start": box.x, "middle": box.cx, "end": box.right}[item_align]
+                tops.append(cur_y)
+                bottom_y = self.text(x, cur_y, box.w, content, spans=spans, align=item_align, **item_style)
+                bottoms.append(bottom_y)
+                if idx < len(step_gaps):
+                    cur_y = bottom_y + step_gaps[idx]
+        except Exception:
+            del self._content[saved_children:]
+            del self._frames[saved_frames:]
+            if saved_accents is not None and self._accent_spans is not None:
+                del self._accent_spans[saved_accents:]
+            if saved_rotated is not None and self._rotated_text is not None:
+                del self._rotated_text[saved_rotated:]
+            raise
+
+        stack_bounds = Rect(box.x, tops[0], box.w, max(bottoms[-1] - tops[0], 1e-6))
+        return TextStackResult(
+            bottom=bottoms[-1],
+            bounds=stack_bounds,
+            tops=tuple(tops),
+            bottoms=tuple(bottoms),
+        )
+
     def text(self, x: float, y: float, w: float, content: str = "", *, size: float = 20,
              font: str | None = None, color: str = "#1A1917", weight: str = "normal",
              style: str = "normal", italic: bool = False, leading: float | None = None, align: str = "start",
@@ -2044,7 +2291,7 @@ class Group:
                 # Positioned rows are split into text boxes and lose the parent warp.
                 row = node if warp else ET.SubElement(node, "tspan", _attrs(x=x, dy=(index - last) * dy))
                 if line.join_space is not None:
-                    row.set("data-paragraph-join-space", "1" if line.join_space else "0")
+                    row.set("data-paragraph-join-space", str(line.join_space))
                 elif index:
                     row.set("data-paragraph-soft-break", "0")
                     row.set("data-paragraph-line-break", "1")
@@ -2388,6 +2635,21 @@ class Group:
                          marker_start=marker_start, marker_end=marker_end, marker_size=marker_size,
                          stroke_opacity=stroke_opacity)
 
+    def dividers(self, regions: Sequence[Frame | Rect], *, axis: str = "auto",
+                 stroke: Paint = "#D5CEC1", width: float | None = None,
+                 stroke_width: float | None = None, inset: float = 0,
+                 top: float | None = None, bottom: float | None = None,
+                 left: float | None = None, right: float | None = None,
+                 opacity: float = 1, dash: Dash = None, cap: str | None = None,
+                 stroke_opacity: float | None = None) -> Group:
+        """Draw N-1 shared hairline dividers between adjacent layout regions (no boxes)."""
+        for x1, y1, x2, y2 in _divider_segments(
+            regions, axis=axis, inset=inset, top=top, bottom=bottom, left=left, right=right
+        ):
+            self.rule(x1, y1, x2, y2, stroke=stroke, width=width, stroke_width=stroke_width,
+                      opacity=opacity, dash=dash, cap=cap, stroke_opacity=stroke_opacity)
+        return self
+
     def ring(self, cx: float, cy: float, r_outer: float, r_inner: float,
              start_deg: float = -90, sweep_deg: float = 360, *, fill: Paint = "#1E2A38",
              stroke: Paint = "none", stroke_width: float = 0, opacity: float = 1.0,
@@ -2445,46 +2707,44 @@ halo = s.radial_gradient([(0,"#FFFFFF"),(1,"#55AAFF",0.3)],fx=0.4,fy=0.6)
 shadow, glow = s.drop_shadow(dx=0,dy=4,blur=6,opacity=0.2), s.glow(blur=8)
 tile = s.pattern("smGrid",fg="#22778A",bg="none",fg_opacity=0.3)
 s.preset("hexagon",1080,50,80,70,fill="#22778A",rotate=15,filter=shadow)
-# s.preset_layout(prst,x,y,w,h,adjust=...,rotate=...) -> text_rect,text_corners,sites. Prefer :top/:right/:bottom/:left
-# grid.content: Rect, right/bottom/cx/cy/size, inset(12,8), split_h([2,1],gap=20), split_v, cells(2,3)
-# Group: g.text(x,y,w,"text"|spans=)->bottom_y; x=anchor(cx/r), y=top-of-box, valign="middle" box_h=/container=
-with s.group("hero-copy") as g:  # bounds=Rect(...), off-canvas morph_staging. role="footer" skips auto motion.
-    h = s.measure_text("Lake survey",w,size=48)["height"]  # leading 1.5 <30 else 1.25
+# grid.content/page: Rect, right/bottom/cx/cy/size, inset, split_h([2,1],gap=20), split_v, cells, bleed(grid.page,"right")
+# Group: g.text(x,y,w,"text"|spans=)->bottom_y; x=anchor, y=top-of-box, valign="middle" box_h=/container=
+with s.group("hero-copy") as g:  # bounds=Rect(...), morph_staging. role="footer" skips auto motion.
+    h = s.measure_text("Lake survey",w,size=48)["height"]
     box = Rect(x,y,w,h+32)  # preserve_space=True, signed dx, fill=s.picture_fill("lake.jpg")
     with g.accent_bar(x-12,fill="#FFFFFF"):
         bottom_y = g.text_box(box,"Lake survey",align="left",size=48,color="#FFFFFF",filter=glow)
     g.text(72,bottom_y+20,480,size=32,rotate=-5,stroke="#22778A",stroke_width=1,
-           spans=[("H", {"font":"Cambria","fill":grad}), ("2", {"sub":True}), ("S ", {"weight":"bold","italic":True}),
-                  ("ratio ", {"href":"https://example.com", "size":24}), ("a/b", {"formula":r"\frac{a}{b}"})])
-    inset = grid.span(10,12,top=420,bottom=584)  # inclusive
-    g.photo(*inset,"lake.jpg",focal=(0.8,0.2),clip="snip1Rect",filter=shadow)  # or crop=(u,v,w,h)
+           spans=[("H",{"font":"Cambria","fill":grad}),("2",{"sub":True}),("S ",{"weight":"bold","italic":True}),
+                  ("ratio ",{"href":"https://example.com","size":24}),("a/b",{"formula":r"\frac{a}{b}"})])
+    inset = grid.span(10,12,top=420,bottom=584)
+    g.photo(*inset,"lake.jpg",focal=(0.8,0.2),clip="snip1Rect",filter=shadow)  # crop=(u,v,w,h), fit="contain"
     with g.subgroup("gauge",rotate=10,pivot=(180,340),href="#slide-2",alt="Details") as dial:
-        dial.ring(180,340,60,48,sweep_deg=240,fill=grad)
-        dial.arc(180,340,72,marker_end="arrow")
-    g.line(280,340,560,340,stroke_width=3,dash=(6,3),marker_end="stealth")  # marker_start, marker_size="sm|med|lg"
+        dial.ring(180,340,60,48,sweep_deg=240,fill=grad); dial.arc(180,340,72,marker_end="arrow")
+    g.line(280,340,560,340,stroke_width=3,dash=(6,3),marker_end="stealth")
     g.icon("chunk-filled/route",72,450,size=32,fill="#22778A")
     g.rect(340,420,80,40,rx=8,id="src",fill=(tile,0.8),filter=shadow)
     g.preset("snip2DiagRect",520,440,40,80,rotate=90,id="dst",fill=grad)
     g.connector("bentConnector3",start_target="src:right",end_target="dst:left",marker_end="arrow")
     parts = [dict(type="rect",frame=f) for f in ([240,450,80,36],[275,440,8,60])]
-    g.boolean("partition",parts,piece_fills=[grad,halo],exclude_cutters=True)
-# union/subtract/intersect/combine(xor)/fragment/partition. Text operand: text,x,y,font_size,font_family
-# fit="contain", anchor="top-left" | s.photo_groups(*box,files,ids=ids,layout="fan") | g.photo_view: detail(), variant()
+    g.boolean("partition",parts,piece_fills=[grad,halo],exclude_cutters=True)  # union|subtract|intersect|combine|fragment
+# s.photo_groups(*box,files,ids=ids,layout="fan") | g.photo_view: detail(), variant() | s.preset_layout(...)
 s.save(project/"svg_output"/"01.svg")
-s = Slide(project_path=project, font=FONT)  # No nested links or linked trigger_shape.
-# data_visual_svg.py describe TYPE | 17 native-ready + SVG-only bullet,dumbbell,heatmap,gantt,sankey
-s.chart("n",dict(type="column_chart",frame=[60,90,560,360],categories=list("AB"),series=[dict(name="N",values=[3,7])]))
-s.table("totals", {"type":"record_table","frame":[680,120,520,300],"headers":["Team","N"],"rows":[["A",3],["B",7]]})
-# s.native_object(key,payload,plot_area=(x,y,w,h)) -> Group. 22 charts or semantic-table.v2 (bounds=)
-# --native-charts-and-tables. SVG-only: g.plot_area(x,y,w,h) before marks
+s = Slide(project_path=project, font=FONT)  # Open columns: Rect=alignment + g.text_stack + g.dividers (no boxes)
+cols = Rect(60,40,560,60).split_h(2,gap=24)
+with s.group("cols") as g:
+    res = [g.text_stack(c,[("01",{"size":22,"weight":"bold"}),("Note",{"size":18})],gaps=[4]) for c in cols]
+    g.dividers(cols,stroke="#D5CEC1",width=0.8,bottom=max(r.bottom for r in res))
+s.chart("n",dict(type="column_chart",frame=[60,110,560,340],categories=list("AB"),series=[dict(name="N",values=[3,7])]))
+s.table("totals",{"type":"record_table","frame":[680,120,520,300],"headers":["Team","N"],"rows":[["A",3],["B",7]]})
+# data_visual_svg.py describe TYPE | s.native_object(key,payload,plot_area=)/(bounds=) -> --native-charts-and-tables | g.plot_area(
 s.component("map",60,510,width=140,height=140,params={"label":"Lake"})
-s.mermaid("flow", {"frame":[230,500,420,160],"code":"flowchart LR\nA --> B"})
-s.diagram("steps",dict(kind="sequence",  # sequence|cycle|hierarchy|swimlane|quadrant|pyramid ... or s.word_cloud
-    item_style="underline",connector="arrow",frame=[680,425,520,140],nodes=[dict(id=x,title=x) for x in "ABC"],
+s.mermaid("flow",{"frame":[230,500,420,160],"code":"flowchart LR\nA --> B"})
+s.diagram("steps",dict(kind="sequence",item_style="underline",connector="arrow",frame=[680,425,520,140],  # or s.word_cloud
+    nodes=[dict(id=x,title=x) for x in "ABC"],
     theme=dict(border="#22778A",text="#123456",secondary_text="#445566",accent="#22778A",title_size=24,body_size=18)))
 s.formula("ratio",r"\frac{a}{b}",700,575,360,120,size=28,align="center",preview_text="a / b")
-s.save(project/"svg_output"/"02.svg")  # Expand syncs hashes. force=True overwrites outside edits.
-# Sync icons, register svg_components.json, expand svg_components, mermaid_to_svg, data_visual_svg."""
+s.save(project/"svg_output"/"02.svg")  # force=True overwrites outside edits; expand components/mermaid/data_visual."""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -2496,7 +2756,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.topic == "text":
         from inspect import signature
 
-        for method in (Slide.measure_text, Group.text, Group.text_box, Group.accent_bar, Group.rule):
+        for method in (Slide.measure_text, Group.text, Group.text_box, Group.text_stack,
+                       Group.accent_bar, Group.rule, Group.dividers, Rect.bleed):
             print(f"{method.__qualname__}{signature(method)}")
             if method.__doc__:
                 print(method.__doc__.strip())

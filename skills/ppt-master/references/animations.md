@@ -162,7 +162,7 @@ Morph tweens matched objects across consecutive slides, so any continuous action
 
 **Hard rule — match object kind and topology**. Pair shape↔shape, picture↔picture or similarly structured group↔group (§2.1). IDs and geometry may differ. A shape paired with a picture or multi-child group cross-fades. Exclude `data-pptx-replace-with="chart"` or `"table"` containers.
 
-**Off-canvas staging** — To slide text through the frame, stage incoming copy below the canvas and outgoing copy above. Use `s.group(..., morph_staging=True)` only for wholly off-canvas endpoints (raw SVG requires a direct-root `<g id>` — optionally wrapped in a transparent `<a>` hyperlink — with valid `data-pptx-bounds` and `data-pptx-morph-staging="true"`). When Morph is active on the transition, explicitly pair every staging endpoint via the destination’s `morph.pairs` block. Reserve `data-pptx-shape-name` for imports.
+**Off-canvas staging** — To slide text through the frame, stage incoming copy below the canvas and outgoing copy above. Mark wholly off-canvas endpoints per [`shared-standards-core.md`](./shared-standards-core.md) §4.3. A transparent `<a>` hyperlink may wrap the root group. When Morph is active on the transition, explicitly pair every staging endpoint via the destination’s `morph.pairs` block. Reserve `data-pptx-shape-name` for imports.
 
 **Not supported**: Slide Zoom / Summary Zoom (use `trigger_shape` for same-slide click reveals and `#slide-N` hyperlinks for cross-slide navigation) and 3D — perspective, extrusion, and shear fail closed ([`svg-effects.md`](./svg-effects.md) §6.8); build the impression with offset, scale, overlap, and per-facet lightness.
 
@@ -196,7 +196,7 @@ A shared Start rhythm supports continuity across a slide (mix freely for simulta
 
 ### 4.1 Slow ambient motion — the page that breathes
 
-**Reference — ambient motion** — Use grouped `g.photo()` for moving backgrounds and `s.bg_photo()` for static ones. A slow `with-previous` `path_left` / `path_right` moves imagery beneath fixed text, scrims and cuts (`#M1-07`, `#M1-10`, `#P1-09`). Match overscan to preset travel (e.g. `0.25` canvas width) for full bleed at both ends. Use Morph for exact registration.
+**Reference — ambient motion** — Put moving pictures in named playback groups. Mark static backgrounds per [`semantic-svg.md`](./semantic-svg.md) §4. A slow `with-previous` `path_left` / `path_right` moves imagery beneath fixed text, scrims and cuts (`#M1-07`, `#M1-10`, `#P1-09`). Match overscan to preset travel (e.g. `0.25` canvas width) for full bleed at both ends. Use Morph for exact registration.
 
 ### 4.2 Recurring recipes
 
