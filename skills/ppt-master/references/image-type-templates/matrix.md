@@ -12,7 +12,7 @@ A **2×2 quadrant grid** (occasionally 3×3) where each cell carries its own lab
 |---|---|
 | LAYOUT | Two perpendicular axes crossing at canvas center, dividing the canvas into 4 equal quadrants. |
 | ELEMENTS | One simple iconic symbol per quadrant + optional axis-end indicators; each quadrant uses a distinct tint from deck color roles. |
-| NEGATIVE SPACE | Generous inside each quadrant — icon occupies ~40–60% of its cell. |
+| NEGATIVE SPACE | Give icons and labels breathing room inside each quadrant. |
 | BALANCE | Equal visual weight across all four quadrants unless one is intentionally highlighted. |
 
 ## 2. Text-policy variants

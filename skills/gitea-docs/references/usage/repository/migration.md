@@ -97,8 +97,8 @@ Revoke the credentials on the source once the migration is complete, unless a pu
 | `[repository] DISABLE_MIGRATIONS` | Turns migrations off. |
 | `[repository] FORCE_PRIVATE` | Makes every migrated repository private. |
 | `[server] LFS_START_SERVER` | Must be `true` to copy LFS objects. |
-| `[migrations] EGRESS_MODE` | `lax` (default) allows public hosts, `strict` only hosts in `ALLOWED_HOST_LIST`. |
-| `[migrations] ALLOWED_HOST_LIST`, `BLOCKED_HOST_LIST` | Hosts migrations and mirrors may or may never call: host names, `*.example.com`, CIDRs and the built-ins `private` and `loopback`, each with an optional port. Non-public addresses need a CIDR or built-in entry. |
+| `[egress] MODE` | `lax` (default) allows public hosts, `strict` only hosts matching an allow rule. |
+| `[egress.scopes.migrations]` | Mode and rules only for migrations and mirrors. Non-public addresses need an allow rule with `CIDRS` or `RESOLVE_CIDRS`. |
 | `[migrations] SKIP_TLS_VERIFY` | Skips TLS verification, for a source with a self-signed certificate. |
 | `[migrations] MAX_ATTEMPTS`, `RETRY_BACKOFF` | Attempts per source API call (default `3`) and seconds between them (default `3`). |
 | `[git.timeout] MIGRATE` | Timeout of the Git clone in seconds (default `600`). Raise it for large repositories. |
@@ -106,11 +106,11 @@ Revoke the credentials on the source once the migration is complete, unless a pu
 To migrate from a server on your internal network:
 
 ```ini
-[migrations]
-ALLOWED_HOST_LIST = 10.0.0.0/8
+[egress.scopes.migrations.allow.internal]
+CIDRS = 10.0.0.0/8
 ```
 
-`ALLOWED_DOMAINS`, `BLOCKED_DOMAINS` and `ALLOW_LOCALNETWORKS` are deprecated since 28.0 and only read when the new keys are not set. See the [configuration cheat sheet](../../administration/config-cheat-sheet.md#migrations-migrations) for details.
+The `[migrations]` settings `EGRESS_MODE`, `ALLOWED_HOST_LIST`, `BLOCKED_HOST_LIST`, `ALLOWED_DOMAINS`, `BLOCKED_DOMAINS` and `ALLOW_LOCALNETWORKS` are deprecated and cannot be combined with `[egress]` rules. See the [configuration cheat sheet](../../administration/config-cheat-sheet.md#egress-egress) for details.
 
 ## Bulk migration with Gitea Importer
 

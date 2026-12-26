@@ -27,11 +27,11 @@ When multiple atoms combine, decide how their topologies interact (shared field,
 - **Roles**: `field` (operating region) · `node` (semantic unit/stop/junction) · `spine` (directional scaffold) · `edge` (needed semantic connector) · `label` (attached copy/evidence) · `garnish` (removable accent).
 - **Operations**: `repeat` (matching peers) · `arrange` (order/alignment/rank) · `transform` (meaningful scale/rotation/fill/port change) · `connect` (edge when layout alone is insufficient) · `region` (partition/contain/intersect) · `attach` (bind labels/evidence).
 - **Construction gate** — Decide per role whether direct content, implicit relationships or drawn geometry serves best. Follow [`executor-base.md`](./executor-base.md) §1.3 for `diagram_fragment_svg.py` and native contours.
-- **Schematic mechanism diagrams (sparingly)** — Use a minimal editable diagram only for internal physics that photography cannot reveal, such as airflow, structural force paths, circulation or optical flow. Follow [`executor-base.md`](./executor-base.md) §1.3 for drafting, placement or a prepared custom icon. Use restrained strokes, dashed axes and minimal fills. Never substitute a crude exterior sketch, repeat diagrams by habit or print authoring terms on slides.
+- **Mechanism diagrams** — Editable schematics can reveal airflow, structural force paths, circulation or optical flow. Distinguish the relevant forces or paths with legible strokes, dashed axes and selective fills. Keep real subjects recognizable and authoring terms off slides. See [`executor-base.md`](./executor-base.md) §1.3 for drafting, placement or prepared custom icons.
 
 ## 3. Construction Order
 
-Build strictly in order: **`spine` → `nodes` → `connectors` → `labels` → `garnish`** — establish topology and contacts before styling, palette, or containers. When units share a parent silhouette, radial hub, or cut seam, lock the shared contour, contact geometry, gap/cutout, and z-order before placing copy or garnish.
+Plan contacts in reading order, for example **`spine` → `nodes` → `connectors` → `labels` → `garnish`**. Establish topology before styling. When units share a parent silhouette, radial hub, or cut seam, lock the shared contour, contact geometry, gap/cutout, and z-order before placing copy or garnish.
 - `spine`: clear entry, direction, and path bends/cycles.
 - `nodes`: clear home and visual weight per unit.
 - `connectors`: draw edges only for links alignment/containment cannot carry.

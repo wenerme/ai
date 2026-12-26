@@ -16,7 +16,7 @@ Only when the user explicitly asks to refine / review / revise the spec before g
 
 ## Step 1: Produce the Design Spec
 
-Run [`generate-pptx`](../generate-pptx.md) Step 4 through authoring `design_spec.md` (minimal §I/§II/§VIII baseline + explicitly restricted sections + planned §IX) and the initial Gate 1 audit, reading relevant `sources/` so §IX carries facts, not skeleton points.
+Run [`generate-pptx`](../generate-pptx.md) Step 4 through authoring the full 10-section `design_spec.md` (`§I`/`§II`/`§VIII` baseline + explicit restrictions + planned `§IX` + `(Reference)` open sections) and the initial Gate 1 audit, reading relevant `sources/` so §IX carries facts, not skeleton points.
 
 **Hard rule — no lock before approval**: do not create, update, use, or validate `spec_lock.md` during review; on a resumed project a prior lock is stale derived state until Gate 2 resynchronizes it after approval.
 
@@ -38,7 +38,7 @@ Report the actual URL from the launch output (remote host: `--no-browser` plus p
 
 1. `spec_review/server.py <project_path> --hold on` — blocks direct file edits from the page while revising (comments remain accepted). Skip the hold when the page is no longer running (idle timeout, new session): the sidecars still carry the to-do list.
 2. `python3 ${SKILL_DIR}/scripts/check_spec_annotations.py <project_path>` — the to-do list: pending comments plus blocks the user edited directly since the last round. Read those blocks from disk; the copy in context is stale.
-3. A direct edit is a user revision: keep its wording and reconcile what it supersedes elsewhere. Apply each comment to the file on disk, then clear it with `--applied <id>`; a comment changed since listing stays pending — list again.
+3. A direct edit is a user revision: keep its wording and reconcile what it supersedes elsewhere. When the user directly edits values inside a `(Reference)` section, confirm in chat whether to keep the revised block as a mutable Reference or promote only those confirmed fields/subsections to explicit restrictions (removing `(Reference)` on the promoted section/subsection before `compile-lock`). Apply each comment to the file on disk, then clear it with `--applied <id>`; a comment changed since listing stays pending — list again.
 4. Run `check_spec_annotations.py <project_path> --ack-edits`, then `spec_review/server.py <project_path> --hold off` (when the server is running), then report what changed and what stays open.
 
 **Reference — review lenses, not a checklist**: raise these in plain language as directions, never numbers (no HEX, px, ratios, page quotas, or grades): outline — logical build, information density, one idea per page, register matched to the audience, hook and payoff, chapter balance; color — fit to mood and audience, enough hierarchy and contrast; typography — clear contrast or clean concord between title and body, legible size hierarchy, character matched to the visual style; layout — structure following each page's information weight rather than one uniform symmetric grid; icon/image — one consistent icon character, images that serve the content; page rhythm — `anchor` / `dense` / `breathing` tracking the narrative. These are discussion angles, never permission to redo a confirmed decision without the user's explicit revision.

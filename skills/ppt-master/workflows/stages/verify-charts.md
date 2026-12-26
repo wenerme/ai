@@ -10,7 +10,7 @@ Run for any value-driven geometry or encoding, including embedded charts and com
 
 ## Step 1: Expand inline declarations and list chart objects
 
-Expand any inline `data-pptx-visual-spec` declarations first (`python3 "${SKILL_DIR}/scripts/data_visual_svg.py" expand "<project_path>"`) so `s.chart()` outputs materialize `chart-plot-area` and `data-pptx-replace-with="chart"` before enumeration (preventing unexpanded charts from being misclassified as "no charts").
+Before enumeration, materialize pending declarations per [`executor-base.md`](../../references/executor-base.md) §3. Include inline diagram word clouds and data visuals so their plot areas and native markers are present.
 
 | Profile | Authority |
 |---|---|
@@ -38,7 +38,7 @@ If the list is empty, output `verify-charts: active profile declares no data-dri
 
 ## Step 2: Verify the expanded SVGs
 
-Confirm Step 1 expanded all inline `data-pptx-visual-spec` declarations (`verify_charts.py` rejects unexpanded placeholders). Locate each key and its single scoped marker per [executor-chart.md](../../references/executor-chart.md) §2.1. Derive and add missing markers. Check embedded values and labels against the source and ranges against visible ticks.
+Confirm Step 1 expanded all chart declarations. Locate each key and its single scoped marker per [executor-chart.md](../../references/executor-chart.md) §2.1. Derive and add missing markers. Check embedded values and labels against the source and ranges against visible ticks.
 
 If the deck contains native charts, verify them together in one pass.
 

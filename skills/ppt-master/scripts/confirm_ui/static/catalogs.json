@@ -1837,10 +1837,10 @@
       "label_zh_tw": "不設限（不固定逐頁大綱）",
       "label_en": "Unrestricted (no fixed slide outline)",
       "label_ja": "制限なし（各ページの構成は未定）",
-      "desc_zh": "不预写逐页大纲，由 AI 在制作时自由编排内容与节奏。",
-      "desc_zh_tw": "不預先撰寫逐頁大綱，由 AI 在製作時自由安排內容與節奏。",
-      "desc_en": "Let AI arrange the content and pacing during production without a slide-by-slide outline.",
-      "desc_ja": "ページごとの構成案は事前に作らず、制作時に内容やテンポを AI に任せます。"
+      "desc_zh": "AI 会在设计规范中拟定可调整的参考大纲，不锁定页数和逐页结构，制作时可按内容自由优化。",
+      "desc_zh_tw": "AI 會在設計規範中擬定可調整的參考大綱，不鎖定頁數與逐頁結構，製作時可依內容自由調整。",
+      "desc_en": "AI drafts a mutable reference outline in the Design Spec without locking slide count or per-slide structure, adapting freely during production.",
+      "desc_ja": "AI がデザイン仕様に柔軟な参考構成を作成し、ページ数や各ページ構成を固定せず制作時に最適化します。"
     },
     {
       "id": "planned",

@@ -63,7 +63,7 @@ Scale the background bar to the task's duration. Start the foreground at the sam
 | `cx, cy` | Absolute center after containing translate transforms |
 | `r`, `r1`, `r2` | Visible outer/inner radii of the authored radial geometry |
 
-For `chart/word_cloud`, `s.word_cloud()` and `s.diagram()` supply the keyed plot area and weights automatically. When inserting a raw fragment, wrap it in the keyed chart and plot-area groups, mark its frame and preserve term weights. Numbers alone never trigger markers on qualitative structures or cell-grid tables.
+For `chart/word_cloud`, inline `data-pptx-diagram="1"` expansion with `kind: "wordcloud"` and the optional Python helper supply the keyed plot area and weights automatically. When inserting a raw fragment, wrap it in the keyed chart and plot-area groups, mark its frame and preserve term weights. Numbers alone never trigger markers on qualitative structures or cell-grid tables.
 
 ### 2.2 Authoring-time Check
 

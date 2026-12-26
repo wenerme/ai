@@ -10,7 +10,7 @@ A **top-wide, bottom-narrow stack** of horizontal bands representing successive 
 
 | Axis | Guidance |
 |---|---|
-| LAYOUT | 3–6 horizontal bands stacked vertically; each band narrows by ~15–25% from the one above (wide top → narrow bottom). |
+| LAYOUT | Stack bands from a broad top to a narrow base so the eye follows the progression. |
 | ELEMENTS | Dominant color block per band + one simple iconic symbol (left-side or centered); optional thin dividers between bands. |
 | NEGATIVE SPACE | Outer side margins grow naturally as lower bands narrow. |
 | BALANCE | All bands center-align along the vertical spine. |

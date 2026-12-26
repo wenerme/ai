@@ -20,6 +20,14 @@ aliases:
 1. Include the sub-path in `[server] ROOT_URL = https://common.example.com/gitea/`.
 2. Strip the prefix when forwarding `/gitea/foo` to `http://gitea:3000/foo`.
 3. For the container registry, forward `/v2` to `http://gitea:3000/v2`.
+4. For browser sign-in with Git Credential Manager or git-credential-oauth, redirect `/login/oauth/` to `/gitea/login/oauth/` with status 308.
+
+If you cannot add this redirect, set the endpoints for Git Credential Manager on each client:
+
+```bash
+git config --global credential.https://common.example.com.oauthAuthorizeEndpoint https://common.example.com/gitea/login/oauth/authorize
+git config --global credential.https://common.example.com.oauthTokenEndpoint https://common.example.com/gitea/login/oauth/access_token
+```
 
 ### Build static files
 
@@ -55,6 +63,10 @@ Set `[server] ROOT_URL = http://git.example.com/gitea/`.
 
 ```nginx
 server {
+    location /login/oauth/ {
+        return 308 /gitea$request_uri;
+    }
+
     location ~ ^/(gitea|v2)($|/) {
         client_max_body_size 512M;
         rewrite ^ $request_uri;
@@ -163,6 +175,7 @@ Set `[server] ROOT_URL = http://git.example.com/git/`. Omit trailing slashes in 
         Require all granted
     </Proxy>
     AllowEncodedSlashes NoDecode
+    Redirect 308 /login/oauth/ /git/login/oauth/
     ProxyPass /git http://localhost:3000 nocanon upgrade=websocket
     ProxyPreserveHost On
     RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"
@@ -170,7 +183,7 @@ Set `[server] ROOT_URL = http://git.example.com/git/`. Omit trailing slashes in 
 </VirtualHost>
 ```
 
-> **note**: Follow the [Apache HTTPD requirements](#apache-httpd) and enable `authz_core`.
+> **note**: Follow the [Apache HTTPD requirements](#apache-httpd) and enable `authz_core` and `alias`.
 
 ## Serve static files with Apache HTTPD
 
@@ -218,6 +231,7 @@ Set `[server] ROOT_URL = https://git.example.com/git/`.
 
 ```
 git.example.com {
+    redir /login/oauth/* /git{uri} 308
     route /git/* {
         uri strip_prefix /git
         reverse_proxy localhost:3000 {
@@ -319,6 +333,7 @@ Set `[server] ROOT_URL = http://example.com/gitea/`.
 
 ```
 frontend http-in
+    http-request redirect prefix /gitea code 308 if { path_beg /login/oauth/ }
     acl acl_gitea path_beg /gitea
     use_backend gitea if acl_gitea
 
@@ -355,4 +370,9 @@ gitea:
     - "traefik.http.services.gitea-websecure.loadbalancer.server.port=3000"
     - "traefik.http.middlewares.gitea-stripprefix.stripprefix.prefixes=/gitea"
     - "traefik.http.routers.gitea.middlewares=gitea-stripprefix"
+    - "traefik.http.routers.gitea-oauth.rule=Host(`example.com`) && PathPrefix(`/login/oauth/`)"
+    - "traefik.http.routers.gitea-oauth.middlewares=gitea-oauth"
+    - "traefik.http.middlewares.gitea-oauth.redirectregex.regex=^(https?://[^/]+)(/login/oauth/.*)"
+    - "traefik.http.middlewares.gitea-oauth.redirectregex.replacement=$${1}/gitea$${2}"
+    - "traefik.http.middlewares.gitea-oauth.redirectregex.permanent=true"
 ```

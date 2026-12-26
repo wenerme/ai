@@ -119,7 +119,8 @@ def _surface(group, placed, ident, spec):
         if style != "minimal-line":
             rect.set("rx", fmt(shape.h / 2 if style == "pill" else item.metrics.corner_radius))
         return
-    ET.SubElement(group, "rect", _rect_attrs(box), fill=node.fill)
+    if (node.fill or "").strip().lower() not in ("", "none", "transparent"):
+        ET.SubElement(group, "rect", _rect_attrs(box), fill=node.fill)
     thickness = max(1, round(theme.body_size * 0.22))
     stripe = box._replace(h=thickness) if style == "top-rule" else box._replace(w=thickness)
     ET.SubElement(group, "rect", _rect_attrs(stripe), fill=node.accent)
@@ -201,8 +202,11 @@ def _node_sites(group, spec, layout):
     groups = {child.get("id"): child for child in group.findall("g")}
     targets = {}
     for index, node in enumerate(spec.nodes, 1):
-        style = layout.nodes[node.id].item.metrics.node.item_style
-        if style == "underline":
+        placed_node = layout.nodes[node.id].item.metrics.node
+        style = placed_node.item_style
+        if style == "underline" or (
+            style in ("top-rule", "left-accent") and (placed_node.fill or "").strip().lower() == "none"
+        ):
             continue
         # Node painters draw the backing surface first. A projecting seal may
         # be the actual contact on a badge card, independently of the panel.

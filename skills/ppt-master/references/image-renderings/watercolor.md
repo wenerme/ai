@@ -2,6 +2,8 @@
 
 Painterly watercolor illustration — translucent pigment washes, natural wet-on-wet color bleeding, cold-press paper white, and contemplative organic flow.
 
+> **Authenticity boundary**: Let pigment stay inside the paper plane — never add glowing halos, swirling magic mist, or synthetic smoke clouds around solid objects, and never substitute watercolor clipart where real documentary/museum photography (`web`) carries the slide's evidence.
+
 ## 1. Medium & material anchor (~40 words)
 
 > Painterly watercolor illustration on textured cold-press archival paper with translucent pigment washes, organic wet-on-wet color bleeding, and delicate pigment pooling along soft edges. Untouched luminous paper white forms natural breathing space, optionally guided by whisper-light pencil underdrawing.

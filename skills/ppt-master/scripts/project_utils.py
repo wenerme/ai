@@ -14,7 +14,12 @@ from datetime import datetime
 from typing import Dict, List, Optional, Tuple
 
 from console_encoding import configure_utf8_stdio
-from project_management.spec_blocks import outline_mode, page_count_bounds, project_information
+from project_management.spec_blocks import (
+    is_reference_heading,
+    outline_mode,
+    page_count_bounds,
+    project_information,
+)
 from slide_roster import discover_slide_svgs
 from svg_to_pptx.canvas_contract import (
     CanvasContractError,
@@ -388,13 +393,15 @@ def validate_communication_trace(
 
 
 def _outline_slide_numbers(design_text: str) -> List[int] | None:
-    """Return the Slide numbers named in design_spec §IX, or None without a §IX."""
+    """Return the Slide numbers named in design_spec §IX, or None without a planned §IX."""
+    if outline_mode(design_text) == 'unrestricted':
+        return None
     outline_match = re.search(
         r'^##[ \t]+IX\.[ \t]+Content Outline\b.*$',
         design_text,
         flags=re.IGNORECASE | re.MULTILINE,
     )
-    if outline_match is None:
+    if outline_match is None or is_reference_heading(outline_match.group(0)):
         return None
     next_section = re.search(
         r'^##[ \t]+',
@@ -510,13 +517,15 @@ _LINK_TRAIL_CHARS = ';,.;，。、）)]`'
 
 
 def _outline_hyperlink_lines(design_text: str) -> Dict[int, str | None]:
-    """Map each §IX Slide number to its ``Hyperlinks`` line (continuation lines joined)."""
+    """Map each planned §IX Slide number to its ``Hyperlinks`` line (continuation lines joined)."""
+    if outline_mode(design_text) == 'unrestricted':
+        return {}
     outline_match = re.search(
         r'^##[ \t]+IX\.[ \t]+Content Outline\b.*$',
         design_text,
         flags=re.IGNORECASE | re.MULTILINE,
     )
-    if outline_match is None:
+    if outline_match is None or is_reference_heading(outline_match.group(0)):
         return {}
     next_section = re.search(r'^##[ \t]+', design_text[outline_match.end():], flags=re.MULTILINE)
     outline_end = (

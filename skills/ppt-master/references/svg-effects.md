@@ -137,9 +137,9 @@ All SVG path commands, `<polygon>`, and `<polyline>` export cleanly (arcs `Appro
 
 **PowerPoint enhancements** — Start with the cross-renderer options in [`executor-base.md`](./executor-base.md) §1.3. LibreOffice may omit picture depth, reflections or soft edges and show curved type as straight. Keep the flat layout balanced and the copy legible without relying on a reflection to fill empty space. Check the native result in PowerPoint before removing an effect based on the preview.
 
-Use `g.photo(..., effects={"camera":"perspectiveLeft", "reflection":.22})` for an editable Office exhibit. On `g.photos`, pass one dictionary or `None` per window. Use opposing `perspectiveLeft` / `perspectiveRight` for side views. Keep verification material flat. Reflection sets the fraction fading to zero. Set `yaw` in degrees between -90 and 90, excluding the endpoints. `soft_edge`, `inner_shadow`, `depth` and `bevel` use canvas units. Keep SVG filters separate.
+On `<image>` use `data-pptx-camera="perspectiveLeft"` and `data-pptx-reflection="0.22"` for an editable Office exhibit. Treat each window independently. Use opposing `perspectiveLeft` / `perspectiveRight` for side views. Keep verification material flat. Reflection sets the fraction fading to zero. Set `data-pptx-yaw` in degrees strictly between -90 and 90. `data-pptx-soft-edge`, `data-pptx-inner-shadow`, `data-pptx-depth` and `data-pptx-bevel` use canvas units. Keep SVG filters separate.
 
-Use `g.text(..., align="middle", box_h=110, warp="textArchUp")` or `textArchDown` with one line, one text run and top alignment. The SVG shows straight text. Check the exported curve for legibility and clearance.
+Set `data-pptx-text-arch="textArchUp"` or `"textArchDown"` on a single-line, single-run `<text>`. Reserve enough height in `data-pptx-frame="x y width height"` and use top alignment. SVG shows straight text. Check the exported curve for legibility and clearance.
 
 ### 6.12 Unsupported Effects and Native-Safe Alternatives
 

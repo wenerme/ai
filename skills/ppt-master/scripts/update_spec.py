@@ -45,8 +45,10 @@ from project_management.project_specs import (
 )
 from project_management.spec_blocks import (
     field_rows,
+    is_reference_heading,
     markdown_lines,
     split_spec_blocks,
+    strip_closing_hashes,
     table_cells,
 )
 from project_utils import missing_design_error
@@ -105,17 +107,31 @@ def _revise_design(design: str, section: str, key: str, old: dict[str, str], val
     colors = section == "colors"
     target = "III" if colors else "IV"
     block = next((b for b in split_spec_blocks(design).blocks if b.section == target), None)
-    if block is None:
+    if block is None or is_reference_heading(block.title):
         raise ValueError(f"Declare {section}.{key} in design_spec.md §{target} before running compile-lock")
     body = design[block.start:block.end]
     header = []
     scheme = False
+    skip_level: int | None = None
+    subheading_re = re.compile(r"^ {0,3}(#{3,6})[ \t]+(.+?)[ \t]*$")
     edits = []
     families = {v for k, v in old.items() if k.endswith("_family")}
     for offset, raw in markdown_lines(body):
         line = raw.strip()
+        sub = subheading_re.match(raw)
+        if sub:
+            level = len(sub[1])
+            if skip_level is not None and level <= skip_level:
+                skip_level = None
+            if skip_level is None and is_reference_heading(sub[2]):
+                skip_level = level
+                header = []
+                scheme = False
+                continue
+        if skip_level is not None:
+            continue
         if line.startswith("###"):
-            scheme = line.casefold() == "### color scheme"
+            scheme = strip_closing_hashes(line).casefold() == "### color scheme"
         if line.startswith("|"):
             cells = table_cells(line)
             values = [cell.strip().strip("`").strip() for cell in cells]

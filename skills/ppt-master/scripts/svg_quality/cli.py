@@ -194,7 +194,11 @@ def _compact_receipt(
     carriers = {}
     for key, value in report["carrier_receipt"].items():
         if isinstance(value, dict):
-            value = {name: count for name, count in value.items() if count}
+            # Keep zero page counts visible at the early composition review.
+            value = {
+                name: count for name, count in value.items()
+                if count or (key == "framing" and name.endswith("_pages") and isinstance(count, int))
+            }
         if value is not None:
             carriers[key] = value
     return {

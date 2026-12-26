@@ -10,7 +10,7 @@ A **tiered triangular stack** — bottom-wide, top-narrow — where each layer c
 
 | Axis | Guidance |
 |---|---|
-| LAYOUT | 3–6 horizontal tiers stacked vertically, each narrower than the one below (sloping triangular sides or right-angled stepped tiers). |
+| LAYOUT | Horizontal tiers stacked vertically, each narrower than the one below (sloping triangular sides or right-angled stepped tiers). |
 | ELEMENTS | Dominant color block per tier + one simple iconic symbol; tier colors typically progress monotonically from foundation to apex. |
 | NEGATIVE SPACE | Outer side margins grow naturally as upper tiers narrow. |
 | BALANCE | All tiers center-align along the vertical spine. |

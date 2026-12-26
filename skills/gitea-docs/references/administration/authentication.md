@@ -28,6 +28,7 @@ BindDN and simple auth share these settings.
 | Surname Attribute | `sn` |
 | **Email Attribute** | `mail` |
 | Public SSH Key Attribute | SSH keys to sync, e.g. `sshPublicKey` (case-sensitive) |
+| Public GPG Key Attribute | ASCII-armored GPG public keys to sync, e.g. `pgpKey`. Users can't delete them, and each must include an activated email address of the account |
 | Avatar Attribute | `jpegPhoto` |
 | SSH keys in LDAP are considered as verified | Mark new keys as verified for commit signatures |
 | Skip local 2FA | Skip Gitea two-factor authentication |

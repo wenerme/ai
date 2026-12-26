@@ -374,6 +374,22 @@ class ReleaseQualityReceiptTests(unittest.TestCase):
                 self.assertEqual(body, {11.2: 40})
                 self.assertEqual(authored_body, {11.25: 40})
 
+    def test_unexpanded_diagram_is_a_blocking_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / '01.svg'
+            page.write_text(
+                f'<svg xmlns="{SVG_NS}" viewBox="0 0 1280 720" data-pptx-page-role="content">'
+                '<g id="flow" data-pptx-bounds="80 120 960 360" data-pptx-diagram="1">'
+                '<metadata type="application/json">{"kind":"sequence"}</metadata></g></svg>',
+                encoding='utf-8',
+            )
+            result = SVGQualityChecker(quick_generate=True).check_file(str(page))
+            self.assertFalse(result['passed'])
+            issue, = [d for d in result['diagnostics'] if d['rule'] == 'unexpanded_diagram']
+            self.assertEqual((issue['severity'], issue['element_id']), ('error', 'flow'))
+            self.assertIn('data-pptx-diagram', issue['message'])
+            self.assertIn('diagram_fragment_svg.py expand', issue['fix_hint'])
+
     def test_flat_swiss_deck_has_no_visual_craft_warning(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
@@ -396,8 +412,29 @@ class ReleaseQualityReceiptTests(unittest.TestCase):
             carriers = report['carrier_receipt']
             self.assertEqual(carriers['pages'], 8)
             self.assertEqual(carriers['totals']['text_elements'], 8)
+            self.assertEqual(carriers['framing']['content_pages'], 8)
+            self.assertEqual(carriers['framing']['shared_top_header_pages'], 0)
+            self.assertEqual(carriers['framing']['non_rect_visual_pages'], 0)
             for key in ('image_placements', 'gradient_uses', 'filter_uses'):
                 self.assertEqual(carriers['totals'][key], 0, key)
+
+    def test_repeated_top_headers_are_reported_without_warnings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            pages = project / 'svg_output'
+            pages.mkdir()
+            for i in range(1, 9):
+                (pages / f'{i:02}.svg').write_text(
+                    f'<svg xmlns="{SVG_NS}" viewBox="0 0 1280 720" lang="en-US" '
+                    'data-pptx-page-role="content" font-family="Arial">'
+                    '<g id="title" data-pptx-bounds="72 40 1000 90">'
+                    f'<text x="80" y="95" font-size="32">Solar {i}</text></g></svg>',
+                    encoding='utf-8',
+                )
+            log = self._run_checker(project, '--quick-generate', '--stage', 'final')
+            self.assertIn('Files with warnings: 0', log)
+            self.assertIn('shared top header 8/8 content pages', log)
+            self.assertIn('non-rectangular visual pages 0', log)
 
     def test_compact_receipt_writes_exportable_report_and_keeps_early_separate(self) -> None:
         with tempfile.TemporaryDirectory(prefix="deck's receipt ") as tmp:
@@ -428,6 +465,9 @@ class ReleaseQualityReceiptTests(unittest.TestCase):
             self.assertNotIn('files', receipt)
             self.assertNotIn('diagnostics', receipt)
             self.assertEqual(receipt['carriers']['pages'], 1)
+            framing = receipt['carriers']['framing']
+            for name in ('content_pages', 'shared_top_header_pages', 'non_rect_visual_pages'):
+                self.assertEqual(framing[name], 0)
             self.assertEqual(receipt['warning_count'], payload['categories']['introduced']['count'])
             self.assertIsInstance(receipt['warning_summary'], list)
             self.assertEqual(
@@ -1572,6 +1612,49 @@ class SVGQualityCheckerBoundsTests(unittest.TestCase):
             any('Cannot verify' in warning for warning in result['warnings'])
         )
 
+    def test_preserved_and_unicode_leading_whitespace_match_exporter_lines(self) -> None:
+        def resolve_lines(svg_fragment: str):
+            root = _parse_svg(svg_fragment)
+            text_el = root.find(f'.//{{{SVG_NS}}}text')
+            self.assertIsNotNone(text_el)
+            parent_by_id = {id(child): parent for parent in root.iter() for child in list(parent)}
+            font_sizes = checker_module._resolve_project_font_sizes(root)
+            letter_spacings = checker_module._resolve_project_letter_spacings(root, font_sizes)
+            return root, SVGQualityChecker._positioned_text_lines(
+                text_el, parent_by_id, font_sizes, letter_spacings,
+            )
+
+        # Preserved first-line indent is counted in checker line text & overflow bounds.
+        root_overflow, lines_indent = resolve_lines(
+            '<g id="module" data-pptx-bounds="0 0 1280 720">'
+            '<text x="1190" y="30" font-size="20" xml:space="preserve">'
+            '\u3000\u3000\u3000\u3000\u3000\u3000\u3000\u3000'
+            '<tspan x="1190" dy="28">Second</tspan>'
+            '</text></g>'
+        )
+        self.assertIsNotNone(lines_indent)
+        self.assertEqual(
+            [''.join(run['text'] for run in line[3]) for line in lines_indent],
+            ['\u3000' * 8, 'Second'],
+        )
+        res = _empty_result()
+        SVGQualityChecker()._check_text_bounds(root_overflow, res)
+        self.assertTrue(any('canvas' in err or 'overflow' in err or 'exceeds' in err for err in res['errors']), res)
+
+        # Unicode whitespace before an explicit dy="0" row must keep normal two-line resolution.
+        _, lines_dy0 = resolve_lines(
+            '<g id="module" data-pptx-bounds="0 0 1000 1000">'
+            '<text x="10" y="30" font-size="20" xml:space="preserve">'
+            '\u3000<tspan x="10" dy="0">First</tspan>'
+            '<tspan x="10" dy="28">Second</tspan>'
+            '</text></g>'
+        )
+        self.assertIsNotNone(lines_dy0)
+        self.assertEqual(
+            [''.join(run['text'] for run in line[3]) for line in lines_dy0],
+            ['First', 'Second'],
+        )
+
     def test_existing_all_tspan_and_inline_single_line_forms_still_resolve(self) -> None:
         cases = {
             'all_tspan': (
@@ -2069,6 +2152,120 @@ class ImagePatternSuggestionContractTests(unittest.TestCase):
             )
             bad_codes = [code for _sev, code, _msg in checker._illustration_issues]
             self.assertIn('planned_image_invalid_crop_policy', bad_codes)
+
+
+class FramingTelemetryTests(unittest.TestCase):
+    @staticmethod
+    def _receipt(body):
+        root = _parse_svg(body, view_box='0 0 1280 720')
+        result = {'info': {}}
+        SVGQualityChecker()._record_carrier_receipt(root, result)
+        return result['info']['carrier_receipt']
+
+    def test_nested_crop_measures_visible_pixels_in_slide_coordinates(self) -> None:
+        for x, view_box, dx, expected in (
+            (650, '0.25 0.25 0.5 0.5', 0, 0),
+            (0, '0.25 0.25 0.5 0.5', 0, 1),
+            (650, '0.25 0.25 0.5 0.5', 530, 1),
+            # The left part of this viewport lies outside the image.
+            (0, '-0.25 0.25 0.5 0.5', 0, 0),
+        ):
+            with self.subTest(x=x, view_box=view_box, dx=dx):
+                receipt = self._receipt(
+                    f'<g transform="translate({dx} 0)"><svg x="{x}" y="50" width="100" height="100" '
+                    f'viewBox="{view_box}" preserveAspectRatio="none" overflow="hidden">'
+                    '<image href="../images/a.jpg" x="0" y="0" width="1" height="1" '
+                    'preserveAspectRatio="none"/></svg></g>'
+                )
+                self.assertEqual(receipt['images']['nested_crops'], 1)
+                self.assertEqual(receipt['framing']['edge_bleed_photos'], expected)
+                self.assertEqual(receipt['framing']['non_rect_visual'], bool(expected))
+
+    def test_nested_crop_uses_inner_or_outer_clip_coordinates(self) -> None:
+        clip = 'clip-path="url(#cut)"'
+        for inner, cx, cy, r in ((True, 0.5, 0.5, 0.2), (False, 50, 100, 40)):
+            with self.subTest(inner=inner):
+                receipt = self._receipt(
+                    f'<defs><clipPath id="cut"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath></defs>'
+                    '<svg x="0" y="50" width="100" height="100" viewBox="0.25 0.25 0.5 0.5" '
+                    'preserveAspectRatio="none" data-pptx-crop="1" overflow="hidden" '
+                    f'{"" if inner else clip}>'
+                    '<image href="a.jpg" x="0" y="0" width="1" height="1" '
+                    f'preserveAspectRatio="none" {clip if inner else ""}/></svg>'
+                )
+                self.assertEqual(receipt['framing']['edge_bleed_photos'], 0)
+                self.assertTrue(receipt['framing']['non_rect_visual'])
+
+    def test_static_uses_measure_transformed_instances_only(self) -> None:
+        receipt = self._receipt(
+            '<defs><g id="item"><circle cx="160" cy="160" r="50"/>'
+            '<rect x="50" y="220" width="300" height="130"/>'
+            '<text x="90" y="270" font-size="18">Item</text>'
+            '<image x="0" y="380" width="200" height="100" href="a.jpg"/></g></defs>'
+            '<use href="#item" x="90"/><use href="#item" x="500"/><use href="#item" opacity="0"/>'
+        )
+        framing = receipt['framing']
+        self.assertTrue(framing['non_rect_visual'])
+        self.assertEqual(framing['content_panels'], 2)
+        self.assertEqual(framing['ordinary_text_count'], 2)
+        self.assertEqual(framing['edge_bleed_photos'], 0)
+        self.assertEqual(receipt['images']['placements'], 2)
+        edge = self._receipt(
+            '<defs><image id="photo" x="200" y="380" width="200" height="100" href="a.jpg"/></defs>'
+            '<use href="#photo" x="-200"/>'
+        )
+        self.assertEqual(edge['framing']['edge_bleed_photos'], 1)
+
+    def test_only_painted_runs_make_a_text_anchor(self) -> None:
+        for paint, content, visible in (
+            ('fill-opacity="0"', 'Hidden', False),
+            ('fill="none"', '<tspan>Hidden</tspan>', False),
+            ('', '<tspan style="fill-opacity:0%">Hidden</tspan>', False),
+            ('', '<tspan fill="#11223300">Hidden</tspan>', False),
+            ('', '<tspan opacity="0"><tspan>Hidden</tspan></tspan>', False),
+            ('fill-opacity="0"', '<tspan fill-opacity="1">Visible</tspan>', True),
+            ('fill="none" stroke="#112233"', 'Outline', True),
+            ('', '<tspan fill="none">Hidden</tspan>Visible', True),
+        ):
+            with self.subTest(paint=paint, content=content):
+                framing = self._receipt(
+                    '<rect width="400" height="300"/>'
+                    f'<text x="40" y="80" font-size="26" {paint}>{content}</text>'
+                )['framing']
+                self.assertEqual(framing['content_panels'], int(visible))
+                self.assertEqual(framing['ordinary_text_count'], int(visible))
+                self.assertEqual(framing['enclosed_text_pct'], 100.0 if visible else 0.0)
+                self.assertEqual(framing['top_header_y'], 80 if visible else None)
+
+    def test_only_wholly_off_canvas_morph_states_are_excluded(self) -> None:
+        for x in (1300, 1000):
+            with self.subTest(x=x):
+                framing = self._receipt(
+                    f'<g id="next" data-pptx-morph-staging="true" data-pptx-bounds="{x} 60 400 420" '
+                    f'transform="translate({x} 60)"><g><rect width="400" height="300" stroke="#112233"/>'
+                    '<text x="40" y="80" font-size="26">Next</text></g>'
+                    '<line x1="20" y1="350" x2="220" y2="350" stroke="#112233"/></g>'
+                )['framing']
+                for key in ('content_panels', 'stroked_panels', 'ordinary_text_count', 'shared_rules'):
+                    self.assertEqual(framing[key], int(x < 1280), key)
+
+    def test_connector_ids_keep_colons_except_legacy_site_suffix(self) -> None:
+        for start, end in (
+            ('start-shape-id="flow:root:2"', 'end-shape-id="flow:end"'),
+            ('start-target="flow:root:2:3"', 'end-target="flow:end"'),
+        ):
+            with self.subTest(start=start):
+                framing = self._receipt(
+                    '<rect id="flow:root:2" x="60" y="120" width="240" height="140" stroke="#222"/>'
+                    '<text x="80" y="150">Start</text>'
+                    '<rect id="flow:end" x="540" y="120" width="240" height="140" stroke="#222"/>'
+                    '<text x="560" y="150">End</text>'
+                    f'<line data-pptx-object="connector" data-pptx-{start} data-pptx-{end} '
+                    'data-pptx-start-site="3" data-pptx-end-site="1" x1="300" y1="190" x2="540" y2="190"/>'
+                )['framing']
+                self.assertEqual(framing['functional_frames'], 2)
+                self.assertEqual(framing['stroked_panels'], 0)
+                self.assertEqual(framing['enclosed_text_pct'], 0.0)
 
 
 class AggregatedProjectErrorSummaryTests(unittest.TestCase):
@@ -2586,3 +2783,213 @@ class AggregatedProjectErrorSummaryTests(unittest.TestCase):
                     checker = SVGQualityChecker(quick_generate=True)
                     checker.check_directory(str(project / 'svg_output'))
                     self.assertEqual(checker._pptx_structure_issues, [])
+
+    def test_carrier_receipt_framing_distinguishes_open_rules_from_repeated_boxes_without_warnings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_dir = Path(tmp) / 'svg_output'
+            svg_dir.mkdir()
+            # Slide 1: open frameless 3-column layout with shared hairlines and an edge-bleed image
+            (svg_dir / '01_open.svg').write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" '
+                'data-pptx-page-role="content" font-family="Arial, Microsoft YaHei">'
+                '<rect width="1280" height="720" fill="#FAF6EE"/>'
+                '<g id="hero" data-pptx-bounds="840 0 440 720">'
+                '<image href="hero.jpg" x="840" y="0" width="440" height="720" preserveAspectRatio="xMidYMid slice"/></g>'
+                '<g id="cols" data-pptx-bounds="72 160 720 420">'
+                '<line x1="312" y1="160" x2="312" y2="520" stroke="#D5CEC1" stroke-width="1"/>'
+                '<line x1="552" y1="160" x2="552" y2="520" stroke="#D5CEC1" stroke-width="1"/>'
+                '<text x="72" y="210" font-size="20" fill="#1E1C1A">第一栏正文</text>'
+                '<text x="336" y="210" font-size="20" fill="#1E1C1A">第二栏正文</text>'
+                '<text x="576" y="210" font-size="20" fill="#1E1C1A">第三栏正文</text></g></svg>',
+                encoding='utf-8',
+            )
+            # Slide 2: 3 identical stroked content cards + 1 native chart fallback + 1 linked functional box
+            (svg_dir / '02_boxed.svg').write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="zh-CN" '
+                'data-pptx-page-role="content" font-family="Arial, Microsoft YaHei">'
+                '<rect width="1280" height="720" fill="#FAF6EE"/>'
+                '<g id="cards" data-pptx-bounds="72 140 1136 220">'
+                '<rect x="72" y="140" width="360" height="200" fill="#FFFFFF" stroke="#C8C0B4" stroke-width="1.2"/>'
+                '<text x="96" y="200" font-size="20" fill="#1E1C1A">卡片一正文</text>'
+                '<rect x="460" y="140" width="360" height="200" fill="#FFFFFF" stroke="#C8C0B4" stroke-width="1.2"/>'
+                '<text x="484" y="200" font-size="20" fill="#1E1C1A">卡片二正文</text>'
+                '<rect x="848" y="140" width="360" height="200" fill="#FFFFFF" stroke="#C8C0B4" stroke-width="1.2"/>'
+                '<text x="872" y="200" font-size="20" fill="#1E1C1A">卡片三正文</text></g>'
+                '<g id="chart-box" data-pptx-replace-with="chart" data-pptx-bounds="72 400 500 240">'
+                '<rect x="72" y="400" width="500" height="240" fill="#FFFFFF" stroke="#CCCCCC"/>'
+                '<text x="90" y="440" font-size="18" fill="#1E1C1A">图表占位</text></g>'
+                '<a href="#slide-1"><g id="nav-btn" data-pptx-bounds="900 420 260 120">'
+                '<rect x="900" y="420" width="260" height="120" fill="#FFFFFF" stroke="#A63429"/>'
+                '<text x="920" y="480" font-size="18" fill="#1E1C1A">返回首页</text></g></a></svg>',
+                encoding='utf-8',
+            )
+            checker = SVGQualityChecker(quick_generate=True)
+            checker.check_directory(str(svg_dir))
+            receipt = checker._carrier_receipt_summary()
+            framing = receipt['framing']
+            # Informational only: framing telemetry never emits errors or warnings.
+            self.assertEqual(checker._visual_craft_issues, [])
+            self.assertEqual(framing['pages'], 2)
+            self.assertEqual(framing['content_panels'], 3)
+            self.assertEqual(framing['stroked_panels'], 3)
+            self.assertEqual(framing['functional_frames'], 1)
+            self.assertEqual(framing['repeated_panel_pages'], ['02_boxed.svg'])
+            self.assertEqual(framing['shared_rules'], 2)
+            self.assertEqual(framing['edge_bleed_photos'], 1)
+            self.assertEqual(framing['non_rect_visual_pages'], 1)
+            self.assertGreater(framing['enclosed_text_pct'], 40.0)
+            self.assertLess(framing['enclosed_text_pct'], 60.0)
+
+    def test_top_header_uses_transformed_anchors_and_ignores_invisible_and_native_text(self) -> None:
+        candidates = (
+            '<text x="60" y="20" font-size="24">Smaller</text>',
+            '<g transform="translate(0 40)" style="font-size:32px">'
+            '<text x="80" y="40" transform="scale(2)">Primary</text></g>',
+            '<text x="20" y="125" font-size="32">Later</text>',
+            '<text x="10" y="251" font-size="80">Below</text>',
+            '<text x="10" y="60" font-size="80" fill="none">Invisible</text>',
+            '<g data-pptx-replace-with="chart"><text x="10" y="50" font-size="80">Chart</text></g>',
+            '<defs><text x="10" y="50" font-size="80">Definition</text></defs>',
+        )
+        for order in (candidates, reversed(candidates)):
+            root = _parse_svg(''.join(order), 'data-pptx-page-role="toc"')
+            result = {'info': {}}
+            SVGQualityChecker()._record_carrier_receipt(root, result)
+            framing = result['info']['carrier_receipt']['framing']
+            self.assertEqual(framing['page_role'], 'toc')
+            self.assertEqual(framing['top_header_y'], 120)
+
+    def test_shared_headers_use_exact_common_center_window_only_on_content_pages(self) -> None:
+        from svg_quality.frame_density import summarize_deck_framing
+
+        entries = [
+            (str(i), {'page_role': role, 'top_header_y': y, 'non_rect_visual': i < 2})
+            for i, (role, y) in enumerate((
+                ('cover', 60), ('content', 24), ('section', 60), ('closing', 60),
+                ('content', 55), ('toc', 62), ('content', 81), ('content', 83),
+                ('content', 115), ('', None),
+            ))
+        ]
+        # [55, 83] has four headlines although no headline is at its center, 69.
+        for order in (entries, entries[::-1], entries[::2] + entries[1::2]):
+            summary = summarize_deck_framing(order)
+            self.assertEqual(summary['content_pages'], 7)
+            self.assertEqual(summary['shared_top_header_pages'], 4)
+            self.assertEqual(summary['non_rect_visual_pages'], 2)
+        self.assertEqual(summarize_deck_framing(entries[:4])['shared_top_header_pages'], 0)
+        self.assertEqual(summarize_deck_framing([entries[1], entries[6]])['shared_top_header_pages'], 0)
+
+    def test_non_rect_visual_counts_used_clips_and_visible_sufficiently_large_shapes(self) -> None:
+        from svg_quality.frame_density import analyze_page_framing
+
+        def measured(body: str) -> bool:
+            root = _parse_svg(body)
+            parents = {id(c): p for p in root.iter() for c in p}
+            return analyze_page_framing(root, parents, (0, 0, 1000, 1000))['non_rect_visual']
+
+        photo = '<image x="100" y="100" width="100" height="100" href="a.jpg"/>'
+        window = f'<g clip-path="url(#crop)">{photo}</g>'
+        self.assertTrue(measured(
+            '<defs><clipPath id="crop" clipPathUnits="objectBoundingBox">'
+            '<circle cx="0.5" cy="0.5" r="0.5"/></clipPath></defs>'
+            '<image x="100" y="100" width="100" height="100" href="a.jpg" clip-path="url(#crop)"/>'
+        ))
+        for contour in (
+            '<circle cx="150" cy="150" r="20"/>',
+            '<ellipse cx="150" cy="150" rx="20" ry="30"/>',
+            '<polygon points="100,100 160,180 100,160"/>',
+            '<path d="M100 100h70v70Z"/>',
+            '<rect x="100" y="100" width="80" height="80" rx="4"/>',
+        ):
+            with self.subTest(contour=contour):
+                defs = f'<defs><clipPath id="crop">{contour}</clipPath></defs>'
+                self.assertTrue(measured(window + defs))
+                self.assertFalse(measured(defs + photo))
+                self.assertFalse(measured(defs + f'<g display="none">{window}</g>'))
+
+        circle = '<circle cx="200" cy="200" r="40"/>'
+        for body in (
+            circle,
+            '<ellipse cx="200" cy="200" rx="45" ry="20"/>',
+            '<polygon points="100,100 190,120 120,140"/>',
+            '<path transform="scale(2)" d="M100 100h40v20Z"/>',
+            '<g data-pptx-boolean="{}"/>',
+            '<g data-pptx-boolean-expanded="subtract"><path d="M100 100h10v10Z"/></g>',
+        ):
+            with self.subTest(body=body):
+                self.assertTrue(measured(body))
+        for body in (
+            f'<g transform="scale(0.99)">{circle}</g>',
+            f'<g style="opacity:0">{circle}</g>',
+            f'<g transform="translate(-300 0)">{circle}</g>',
+            f'<g fill="none" stroke="#ABC" stroke-opacity="0">{circle}</g>',
+            f'<g fill-opacity="0">{circle}</g>',
+            f'<g data-pptx-role="decoration">{circle}</g>',
+            f'<g data-pptx-native="table">{circle}</g>',
+            f'<g data-pptx-prst="ellipse">{circle}</g>',
+            # Controls span 100 px but the visible curve spans only 75 px.
+            '<path d="M100 100C200 100 200 120 100 120Z"/>',
+            '<path d="bad data"/>',
+            '<defs><clipPath id="crop"><rect x="100" y="100" width="80" height="80"/></clipPath></defs>' + window,
+        ):
+            with self.subTest(body=body):
+                self.assertFalse(measured(body))
+
+    def test_frame_density_respects_real_attrs_transforms_clips_and_order_invariance(self) -> None:
+        import xml.etree.ElementTree as ET
+        from svg_quality.frame_density import analyze_page_framing
+
+        def run(svg_text: str) -> dict:
+            root = ET.fromstring(svg_text)
+            parents = {id(c): p for p in root.iter() for c in p}
+            return analyze_page_framing(root, parents, (0.0, 0.0, 1280.0, 720.0))
+
+        # 1. Preset shape using real data-pptx-frame + connector using real data-pptx-start/end-shape-id
+        preset_and_conn = run(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">'
+            '<g id="card1" data-pptx-prst="roundRect" data-pptx-frame="80 120 300 180">'
+            '<path d="M 80 120 H 380 V 300 H 80 Z" fill="#FFFFFF" stroke="#CCCCCC"/>'
+            '<text x="100" y="180" font-size="18">Card 1</text></g>'
+            '<rect id="nodeA" x="500" y="120" width="240" height="140" fill="#FFFFFF" stroke="#CCCCCC"/>'
+            '<text x="520" y="180" font-size="18">Node A</text>'
+            '<g data-pptx-object="connector" data-pptx-start-shape-id="nodeA" data-pptx-end-shape-id="nodeB"/>'
+            '</svg>'
+        )
+        self.assertEqual(preset_and_conn['content_panels'], 1)
+        self.assertEqual(preset_and_conn['stroked_panels'], 1)
+        self.assertEqual(preset_and_conn['functional_frames'], 1)
+
+        # 2. Transforms, stroke-opacity=0 lines, legacy data-pptx-native, and clipped images
+        edge_cases = run(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">'
+            '<defs><clipPath id="win"><rect x="200" y="100" width="400" height="300"/></clipPath></defs>'
+            '<g clip-path="url(#win)"><image href="../images/a.jpg" x="0" y="0" width="1" height="1"/></g>'
+            '<g transform="translate(600, 0)"><rect x="80" y="120" width="260" height="160" fill="#FFFFFF" stroke="#CCCCCC"/></g>'
+            '<text x="100" y="180" font-size="18">Outside translated rect</text>'
+            '<line x1="60" y1="500" x2="1220" y2="500" stroke="#999999" stroke-opacity="0"/>'
+            '<g data-pptx-native="table"><rect x="80" y="400" width="300" height="180" fill="#FFF" stroke="#CCC"/>'
+            '<text x="100" y="450" font-size="18">Native cell</text></g>'
+            '</svg>'
+        )
+        self.assertEqual(edge_cases['edge_bleed_photos'], 0)
+        self.assertEqual(edge_cases['enclosed_text_pct'], 0.0)
+        self.assertEqual(edge_cases['shared_rules'], 0)
+        self.assertEqual(edge_cases['content_panels'], 0)
+
+        # 3. Repeated panel clustering is independent of XML ordering (200/220/240 vs 220/200/240)
+        def make_order(widths: tuple[int, int, int]) -> int:
+            rects = []
+            x = 60
+            for w in widths:
+                rects.append(
+                    f'<rect x="{x}" y="140" width="{w}" height="130" fill="#FFF" stroke="#CCC"/>'
+                    f'<text x="{x + 20}" y="200" font-size="18">Item</text>'
+                )
+                x += w + 30
+            return run('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">' + ''.join(rects) + '</svg>')[
+                'repeated_panel_groups'
+            ]
+
+        self.assertEqual(make_order((200, 220, 240)), 1)
+        self.assertEqual(make_order((220, 200, 240)), 1)
+        self.assertEqual(make_order((240, 200, 220)), 1)

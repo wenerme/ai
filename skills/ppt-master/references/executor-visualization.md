@@ -31,7 +31,7 @@ python3 "${SKILL_DIR}/scripts/visualization_recall.py" validate <family/key>
 | Returned `kind` | Action |
 |---|---|
 | `visualization-svg` | Use the canonical `reference`. Read its `path` once before first use and reuse until the file changes. |
-| `visualization-generator` | Follow `generator.tool` in [`executor-base.md`](./executor-base.md) §1.3. For `data_visual_svg.py`, use `describe <type>` with `generator.type`, then `batch --input -` for multiple charts/tables (or `render --input -` / inline `expand` for one). For `chart/word_cloud`, use `diagram_fragment_svg.py describe wordcloud` and `s.word_cloud(id, spec)` or wrap raw output per `executor-chart.md` §2. |
+| `visualization-generator` | Follow `generator.tool` per [`executor-base.md`](./executor-base.md) §1.3. For `data_visual_svg.py`, look up `generator.type` with `describe` and declare each object inline. For `chart/word_cloud`, use `diagram_fragment_svg.py describe wordcloud` and follow [`executor-chart.md`](./executor-chart.md) §2. |
 | `legacy-structure-intent` | Recover the retired bare key's relationship from §IX. Apply [`executor-structure.md`](./executor-structure.md) when topology is yes, or return upstream if §IX lacks meaning. |
 
 Do not reopen indexes or scan family directories during realization.

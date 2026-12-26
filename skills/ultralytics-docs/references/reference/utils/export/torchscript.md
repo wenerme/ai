@@ -11,3 +11,7 @@ keywords: Ultralytics, TorchScript, model export, PyTorch, JIT trace, production
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/export/torchscript.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/export/torchscript.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
 ## ::: ultralytics.utils.export.torchscript.torch2torchscript
+
+<hr>
+
+## ::: ultralytics.utils.export.torchscript.torch2exported_program

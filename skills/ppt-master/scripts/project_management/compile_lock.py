@@ -33,11 +33,17 @@ from .project_specs import (
     validate_markdown_text,
 )
 from .spec_blocks import (
+    REFERENCE_ALLOWED_SECTIONS,
     field_rows,
+    heading_title,
     image_resource_rows,
+    is_reference_heading,
+    markdown_headings,
+    markdown_lines,
     outline_mode,
     project_information,
     split_spec_blocks,
+    strip_reference_subsections,
     table_rows,
 )
 
@@ -101,9 +107,12 @@ def _theme(body: str) -> dict[str, dict[str, str]]:
     for row in _table_rows(body):
         if color := row.get("hex"):
             _add(result["colors"], color_role(row.get("role", "")), color)
-    scheme = re.search(r"^###\s+Color Scheme[ \t]*$(.*?)(?=^###|\Z)", body, re.I | re.M | re.S)
-    if scheme:
-        bullets = "\n".join(line for line in scheme[1].splitlines() if line.strip().startswith("- "))
+    headings = list(markdown_headings(body))
+    for index, (offset, level, heading) in enumerate(headings):
+        if level != 3 or heading_title(heading).casefold() != "color scheme":
+            continue
+        end = headings[index + 1][0] if index + 1 < len(headings) else len(body)
+        bullets = "\n".join(line for _, line in markdown_lines(body[offset:end]) if line.strip().startswith("- "))
         for label, value in field_rows(bullets):
             if _fixed(value):
                 _add(result["colors"], color_role(label), value)
@@ -296,12 +305,28 @@ def render_lock(design: str, project: Path) -> str:
     info = project_information(design)
     sections = {}
     slides = {}
+    seen_sections: set[str] = set()
+    current_outline_is_reference = False
+    mode = outline_mode(design)
     for block in split_spec_blocks(design).blocks:
         body = design[block.start:block.end]
         if block.kind == "slide":
-            slides["P" + block.key.removeprefix("slide:")] = _fields(body)
-        elif block.kind == "section":
-            sections[block.section] = body
+            if not current_outline_is_reference and mode != "unrestricted":
+                slides["P" + block.key.removeprefix("slide:")] = _fields(body)
+        elif block.kind in ("section", "outline"):
+            key_norm = block.section.casefold()
+            if key_norm in seen_sections:
+                raise ValueError(f"design_spec.md: duplicate H2 section {block.section!r}")
+            seen_sections.add(key_norm)
+            is_ref = is_reference_heading(block.title)
+            if is_ref and block.section not in REFERENCE_ALLOWED_SECTIONS:
+                raise ValueError(
+                    f"design_spec.md: section {block.title!r} cannot use (Reference)"
+                )
+            if block.kind == "outline":
+                current_outline_is_reference = is_ref
+            if not is_ref:
+                sections[block.section] = body
 
     canvas = _fields(sections.get("II", ""))
     if not canvas.get("format"):
@@ -317,12 +342,12 @@ def render_lock(design: str, project: Path) -> str:
         "canvas": {"viewBox": viewbox.canonical, "format": canvas["format"]},
         "communication": _communication(info),
         "project": {"outline_mode": outline_mode(design), "page_count": info.get("Page Count", "")},
-        **_theme(sections.get("III", "")),
-        "typography": _typography(sections.get("IV", "")),
-        "icons": _icons(sections.get("VI", "")),
+        **_theme(strip_reference_subsections(sections.get("III", ""))),
+        "typography": _typography(strip_reference_subsections(sections.get("IV", ""))),
+        "icons": _icons(strip_reference_subsections(sections.get("VI", ""))),
         "images": _images(sections.get("VIII", ""), design_image_sources(info)),
         "page_rhythm": rhythm,
-        "page_visualizations": _visualizations(sections.get("VII", "")),
+        "page_visualizations": _visualizations(strip_reference_subsections(sections.get("VII", ""))),
         **_structure(sections, slides, project),
     }
     lines = ["<!-- ppt-master-schema: spec-lock/v1 -->", "# Execution Lock"]
@@ -333,9 +358,9 @@ def render_lock(design: str, project: Path) -> str:
     lines.extend(("", "## forbidden"))
     lines.extend(f"- {row}" for row in current_spec_lock_forbidden())
     for section in ("Forbidden", "XI"):
-        for line in sections.get(section, "").splitlines()[1:]:
+        for offset, line in markdown_lines(sections.get(section, "")):
             row = line.strip()
-            if not row:
+            if offset == 0 or not row:
                 continue
             if not re.fullmatch(r"- \S.*\s+\(user\)", row):
                 raise ValueError(f"design_spec.md Forbidden: expected '- <rule> (user)', found {row!r}")

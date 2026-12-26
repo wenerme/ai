@@ -52,6 +52,8 @@ w = ws × s;  h = hs × s;  x = x0 + ax × (W - w);  y = y0 + ay × (H - h)
 
 **Continuous scene across separate windows** (`#M1-11`) — Apply the uniform fill scale in §2 once to the bounding box of all windows, including gaps. Let `(x, y, w, h)` be the resulting full scaled image on the slide. For each window box `(xi, yi, wi, hi)` inside that image, reuse the same source and calculate its crop.
 
+Use the nested SVG crop contract in [`svg-effects.md`](./svg-effects.md) §6.5. The optional Python helper accepts the same source fractions.
+
 ```python
 crop = ((xi - x) / w, (yi - y) / h, wi / w, hi / h)
 g.photo(xi, yi, wi, hi, source, crop=crop, clip=outline)

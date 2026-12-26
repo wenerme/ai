@@ -24,16 +24,14 @@ Built-in and optional local studies load automatically.
 | Peer views, grouped evidence or relative importance | `collection`, `channels`, `compare`, `team`, `lead`, `partners`, `proof` |
 | A progression, location or decision | `sequence`, `timeline`, `process`, `schedule`, `geography`, `metrics`, `review` |
 
-**Composition studies** — Compare `references[].layout` for subject fit and copy space. Pass a match directly to
-`s.study` ([`image-layout-patterns.md`](./image-layout-patterns.md) §7.1). Choose picture effects from
-`picture_treatments`.
+**Composition studies** — Compare `references[].layout` for subject fit and copy space. Adapt the reading path and picture frames per [`image-layout-patterns.md`](./image-layout-patterns.md) §7.1. Choose effects from `picture_treatments`.
 
-**Visual hierarchy** — Check first fixation and reading order with `design_test`. Compare contrast, repetition, negative space and depth. Give equal peers equal weight. For live talks, let the visual carry the claim. Move spoken context to notes, retaining essential caveats. Recompute rates from counts using the specified denominator.
+**Visual hierarchy** — Check first fixation and reading order with `design_test`. Compare contrast, repetition, negative space and depth. Ask which relationships genuinely need a visible container and which read more clearly through alignment, proximity, shared rules, or placement directly on the subject. Give equal peers equal weight. For live talks, let the visual carry the claim. Move spoken context to notes, retaining essential caveats. Recompute rates from counts using the specified denominator.
 
 Keep effects that clarify subject, grouping, order or mood at projection size. Check fades against actual lettering and subjects. Use studies as references only. Never activate templates, read private decks or reuse source content through recall.
 
 **Reference — choose by job.** Can a real detail establish identity, an illustration reveal a hidden process, a map locate actors, a chart expose a difference, or a typographic pause make the point land? Combine media with distinct jobs. Keep exact labels and comparisons editable. Use motion to reveal change that still reads when static.
 
-Plan viewpoint, landmarks and copy space before sourcing. Define exact counts or positions once with editable marks. Use `g.photo_view(..., marks=...)`, `view.detail(...)` for close-ups and `view.variant(...)` to change only the proposed feature. Verify landmarks across views. Label illustrative proposals. Never invent evidence.
+Plan viewpoint, landmarks and copy space before sourcing. Define exact counts or positions once with editable marks. Derive close-ups from the same source. In a proposed variant, change only the intended feature. Verify landmarks across views. Label illustrative proposals. Never invent evidence.
 
 If an image adds neither meaning nor atmosphere, reconsider framing, medium or open page order. Apply these choices directly without a new form, quota or approval step.

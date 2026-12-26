@@ -54,7 +54,15 @@ from total_md_split import (
     parse_total_md,
 )
 
-from .spec_blocks import SLIDE_HEADING_RE, field_rows, project_information, split_spec_blocks
+from .spec_blocks import (
+    SLIDE_HEADING_RE,
+    field_rows,
+    is_reference_heading,
+    outline_mode,
+    project_information,
+    split_spec_blocks,
+    strip_closing_hashes,
+)
 
 
 _UNKNOWN = "Unknown"
@@ -113,11 +121,17 @@ def _recorded(value: object, *, allow_none: bool = False) -> str:
 
 
 def _outline_titles(design: str) -> dict[int, str]:
+    if outline_mode(design) == "unrestricted":
+        return {}
     titles = {}
+    outline_is_reference = False
     for block in split_spec_blocks(design).blocks:
-        if block.kind == "slide":
-            match = SLIDE_HEADING_RE.fullmatch(block.title.strip())
-            heading = block.title.strip()[match.end(1):].lstrip(" -:–—")
+        if block.kind == "outline":
+            outline_is_reference = is_reference_heading(block.title)
+        elif block.kind == "slide" and not outline_is_reference:
+            title = strip_closing_hashes(block.title)
+            match = SLIDE_HEADING_RE.fullmatch(title)
+            heading = title[match.end(1):].lstrip(" -:–—")
             rows = dict(field_rows(design[block.start:block.end]))
             titles[int(match[1])] = _recorded(rows.get("Title")) or _recorded(heading)
     return titles

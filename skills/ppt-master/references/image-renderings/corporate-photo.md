@@ -2,6 +2,8 @@
 
 Authentic editorial photography — real subjects, intentional camera work, natural materials, and palette-harmonized color grading.
 
+> **Scope**: Use AI `corporate-photo` for generic unbranded human, workspace, architectural, or environmental scenes. Never use it to fabricate close-ups of real museum artifacts, natural specimens, named places/products, or mechanically precise instruments (gears, watch movements, circuit boards) — source real documentary photography via `web` ([`image-searcher.md`](../image-searcher.md)) instead.
+
 ## 1. Medium & material anchor (~40 words)
 
 > Authentic editorial photography captured with natural physical textures, intentional lighting, and magazine-grade color grading harmonized to the deck's palette temperament. Subjects, materials, and architecture read as real, contemporary, and candid — never stiff stock photography or artificial CGI gloss.

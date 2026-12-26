@@ -137,6 +137,76 @@ class SlideTextTests(unittest.TestCase):
         self.assertEqual(second[-1].text, '赖。')
         self.assertEqual(second[-1].get('data-paragraph-line-break'), '1')
 
+    def test_preserved_first_line_indent_roundtrips_through_svg_slide(self) -> None:
+        self.group.text(
+            60, 60, 500, "    return x\n    return y\n        nested",
+            size=24, font="Consolas", preserve_space=True,
+        )
+        self.group.text(
+            60, 220, 140, "\u3000\u3000系统支持多种格式与导出路径。",
+            size=20, preserve_space=True,
+        )
+        page = self.slide.save(self.project / "svg_output" / "01.svg")
+        receipt = json.loads(_run_cli(
+            "svg_quality_checker.py", self.project, "--quick-generate",
+            "--canonical-authoring", "--stage", "final", "--receipt", "json",
+        ))
+        self.assertEqual((receipt["blocking_count"], receipt["warning_count"]), (0, 0), receipt)
+        ns = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
+        for flags, expected_code in (
+            ((), ["    return x    return y        nested"]),
+            (("--reflow-text",), ["    return x", "    return y", "        nested"]),
+        ):
+            with self.subTest(flags=flags):
+                _run_cli("svg_to_pptx.py", self.project, "--quick-generate", "--draft", *flags)
+                with ZipFile(self.project / "validation" / "preview" / "draft.pptx") as deck:
+                    slide = ET.fromstring(deck.read("ppt/slides/slide1.xml"))
+                shapes = slide.findall(".//{*}sp")
+                code_paragraphs = [
+                    "".join(t.text or "" for t in p.findall(".//a:t", ns))
+                    for p in shapes[0].findall(".//a:p", ns)
+                ]
+                cjk_text = "".join(t.text or "" for t in shapes[1].findall(".//a:t", ns))
+                self.assertEqual(code_paragraphs, expected_code)
+                self.assertTrue(cjk_text.startswith("\u3000\u3000系统"), cjk_text)
+        self.assertTrue(page.is_file())
+
+    def test_preserve_space_soft_wrap_keeps_multiple_spaces_on_reflow(self) -> None:
+        s = Slide(project_path=self.project, lang="en-US", font="Arial")
+        with s.group("spaced") as g:
+            g.text(60, 100, 90, "Dark    blue", size=20, preserve_space=True)
+            g.text(60, 240, 100, "   Alpha   Beta  ", size=20, preserve_space=True)
+            g.text(60, 420, 400, "   Solo   line  ", size=20, preserve_space=True)
+            g.text(60, 500, 90, size=20, preserve_space=True, spans=[
+                ("Dark  ", {}), ("  blue", {"fill": "#224466"}),
+            ])
+        page = s.save(self.project / "svg_output" / "01.svg")
+        root = ET.parse(page).getroot()
+        texts = root.findall(".//{*}text")
+        self.assertEqual(texts[0].find("{*}tspan").get("data-paragraph-join-space"), "4")
+        self.assertEqual(texts[1].find("{*}tspan").get("data-paragraph-join-space"), "3")
+        self.assertEqual(texts[3].findall("{*}tspan")[1].get("data-paragraph-join-space"), "4")
+
+        receipt = json.loads(_run_cli(
+            "svg_quality_checker.py", self.project, "--quick-generate",
+            "--canonical-authoring", "--stage", "final", "--receipt", "json",
+        ))
+        self.assertEqual((receipt["blocking_count"], receipt["warning_count"]), (0, 0), receipt)
+        _run_cli("svg_to_pptx.py", self.project, "--quick-generate", "--draft", "--reflow-text")
+        ns = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
+        with ZipFile(self.project / "validation" / "preview" / "draft.pptx") as deck:
+            slide = ET.fromstring(deck.read("ppt/slides/slide1.xml"))
+        paragraphs = [
+            "".join(t.text or "" for t in p.findall(".//a:t", ns))
+            for p in slide.findall(".//a:p", ns)
+        ]
+        self.assertEqual(paragraphs, [
+            "Dark    blue",
+            "   Alpha   Beta  ",
+            "   Solo   line  ",
+            "Dark    blue",
+        ])
+
     def test_text_paint_and_spacing_guards(self) -> None:
         s, g = self.slide, self.group
         with self.assertRaises(ValueError):

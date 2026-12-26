@@ -15,14 +15,10 @@ Warm hand-drawn sketchnote — soft paper field, black ink doodle line work, gen
 
 - Friendly hand-lettered titles; clear humanist body. Warmth and legibility over corporate severity.
 
-> Families are chosen at confirmation `g`; this style asks for a warm hand-lettered / humanist *character*. This governs editable native text; decorative-lettering eligibility remains a separate carrier decision.
-
 ## 3. Using the deck's colors
 
 - Warm, soft paper field; the deck's colors rendered as gentle pastel tints inside the blocks rather than full saturation; one accent reserved for a key arrow or emphasis.
 - Generous and gentle — soft pastel tints lead the palette, keeping stronger accents localized to focal emphasis.
-
-> HEX values come from confirmation `e`; this style only governs the soft-pastel, warm-field discipline — it names no colors.
 
 ## 4. Texture / elevation
 
@@ -34,4 +30,4 @@ Warm hand-drawn sketchnote — soft paper field, black ink doodle line work, gen
 
 ## 6. Illustration propensity
 
-**core** — when illustration is selected, doodles and hand-drawn elements may lead the style rather than act as incidental garnish. Role, scale, reuse, and placement stay Strategist judgment; an explicit user request wins either way, and `image_usage: none` writes no illustration rows.
+**core** — when illustration is selected, doodles and hand-drawn elements may lead the style rather than act as incidental garnish.

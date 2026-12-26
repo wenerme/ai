@@ -9,7 +9,15 @@ from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree as ET
 
-from project_management.spec_blocks import outline_mode
+from project_management.project_specs import versioned_design
+from project_management.spec_blocks import (
+    SLIDE_HEADING_RE,
+    is_reference_heading,
+    markdown_headings,
+    markdown_lines,
+    outline_mode,
+    split_spec_blocks,
+)
 
 from ..drawingml.utils import svg_hidden_reason
 from .marker_common import _load_payload
@@ -312,30 +320,18 @@ def _parse_native_ready_rhs(
 
 
 def _outline_slides(spec_text: str) -> Iterator[tuple[int, list[str]]]:
-    """Yield numbered Slide blocks within §IX only."""
-    outline_match = _OUTLINE_SECTION_RE.search(spec_text)
-    if outline_match is None:
+    """Yield numbered Slide blocks within a planned (non-Reference) §IX only."""
+    if outline_mode(spec_text) == "unrestricted":
         return
-    next_section = re.search(
-        r"^##[ \t]+",
-        spec_text[outline_match.end():],
-        flags=re.MULTILINE,
-    )
-    outline_end = (
-        outline_match.end() + next_section.start()
-        if next_section
-        else len(spec_text)
-    )
-    outline = spec_text[outline_match.end():outline_end]
-    slide_matches = list(_OUTLINE_SLIDE_RE.finditer(outline))
-    for index, slide_match in enumerate(slide_matches):
-        slide_num = int(slide_match.group(1))
-        block_end = (
-            slide_matches[index + 1].start()
-            if index + 1 < len(slide_matches)
-            else len(outline)
-        )
-        yield slide_num, outline[slide_match.end():block_end].splitlines()
+    planned = False
+    # Versioned plans must assign fields to the same slides as compile-lock.
+    slide_heading = SLIDE_HEADING_RE if versioned_design(spec_text) else _OUTLINE_SLIDE_RE
+    for block in split_spec_blocks(spec_text, slide_heading_re=slide_heading).blocks:
+        if block.kind == "outline":
+            planned = bool(_OUTLINE_SECTION_RE.fullmatch(block.title.strip())) and not is_reference_heading(block.title)
+        elif block.kind == "slide" and planned:
+            slide_num = int(block.key.split(":")[1].partition("~")[0])
+            yield slide_num, [line for _, line in markdown_lines(spec_text[block.start:block.end])][1:]
 
 
 def parse_design_spec_native_ready_by_slide(
@@ -587,7 +583,10 @@ def reconcile_design_spec_native_ready(
 ) -> list[str]:
     """Reconcile all active SVG markers against the per-slide §IX declarations."""
     unrestricted = outline_mode(spec_text) == "unrestricted"
-    if not unrestricted and not _OUTLINE_SECTION_RE.search(spec_text):
+    if not unrestricted and not any(
+        level == 2 and _OUTLINE_SECTION_RE.fullmatch(line.strip())
+        for _, level, line in markdown_headings(spec_text)
+    ):
         return []
     by_slide = parse_design_spec_native_ready_by_slide(spec_text)
     errors: list[str] = []
@@ -621,6 +620,9 @@ def reconcile_design_spec_native_ready(
         # must have exactly one counterpart across the entire slide.
         files_by_slide.setdefault(slide_num, []).append(svg_path.name)
         markers_by_slide.setdefault(slide_num, []).extend(markers)
+
+    if unrestricted:
+        return errors
 
     for slide_num, decl in sorted(by_slide.items()):
         yes_keys: list[str] = decl["yes_keys"]

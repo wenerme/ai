@@ -10,6 +10,7 @@ Usage:
     python3 scripts/diagram_fragment_svg.py describe [KIND ...]
     python3 scripts/diagram_fragment_svg.py render --input FILE_OR_DASH [--check-only] [--json-summary]
     python3 scripts/diagram_fragment_svg.py batch --input FILE_OR_DASH [--check-only] [--output-dir DIR]
+    python3 scripts/diagram_fragment_svg.py expand PROJECT_OR_SVG [PAGE.svg ...] [--check] [--json]
 
 Examples:
     python3 scripts/diagram_fragment_svg.py render --input - < stages.json
@@ -25,7 +26,9 @@ import argparse
 import json
 import math
 import sys
+from collections.abc import Sequence
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
@@ -71,7 +74,23 @@ from fragment_batch import (  # noqa: E402
     FRAME_FIELDS,
     add_batch_parser,
     describe_fragments,
+    frame_values,
     run_batch,
+)
+from hyperlink_contract import anchor_wrapped_group, parse_hyperlink_target, svg_hyperlink_href  # noqa: E402
+from pptx_to_svg.preset_shorthand import _check_reuse, _local_use_targets, resolve_expand_targets  # noqa: E402
+from svg_to_pptx.canvas_contract import parse_project_viewbox  # noqa: E402
+from svg_to_pptx.drawingml.connectors import resolve_connector_targets  # noqa: E402
+from svg_to_pptx.native_objects.marker_attributes import LEGACY_REPLACE_WITH_ATTR, REPLACE_WITH_ATTR  # noqa: E402
+from svg_write_guard import guarded_svg_batch, reject_svg_symlinks, select_svg_pages  # noqa: E402
+from svg_xml import (  # noqa: E402
+    DIAGRAM_ATTR,
+    diagram_stubs,
+    is_svg_element,
+    parse_expansion_svg,
+    reject_diagram_stubs,
+    svg_defs_edit,
+    svg_element_spans,
 )
 
 ENGINES = {"sequence": sequence, "hierarchy": hierarchy, "swimlane": swimlane,
@@ -95,6 +114,11 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("--check-only", action="store_true", help="Print the layout summary instead of SVG.")
     render.add_argument("--json-summary", action="store_true", help="Also write the layout summary to stderr.")
     add_batch_parser(commands)
+    inline = commands.add_parser("expand", help="Materialize inline diagram declarations in place.")
+    inline.add_argument("path", type=Path, help="Project, SVG directory or SVG file.")
+    inline.add_argument("pages", nargs="*", metavar="PAGE.svg", help="Select pages or add sibling SVG files.")
+    inline.add_argument("--check", "--check-only", action="store_true", help="Preflight without writing.")
+    inline.add_argument("--json", action="store_true", help="Print a compact JSON receipt (default).")
     return parser
 
 
@@ -219,6 +243,10 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
+def _load_spec(data):
+    return json.loads(data, object_pairs_hook=_unique_keys, parse_float=_finite, parse_constant=_finite)
+
+
 def _box(box):
     return [round(value, 6) for value in box]
 
@@ -287,11 +315,167 @@ def _batch_diagram(data, result):
     return fragment
 
 
+def _inline_spec(stub, root, parents, targets):
+    key = stub.get("id")
+    allowed = {"id", DIAGRAM_ATTR, "data-pptx-bounds", "href", "data-pptx-alt"}
+    if (not key or not is_svg_element(stub, "g", root=root) or stub.get(DIAGRAM_ATTR) != "1"
+            or set(stub.attrib) - allowed or len(stub) != 1 or not is_svg_element(stub[0], "metadata", root=root)
+            or stub[0].attrib != {"type": "application/json"} or len(stub[0])
+            or (stub.text or "").strip() or (stub[0].tail or "").strip()):
+        raise ValueError(f'Expected a keyed <g {DIAGRAM_ATTR}="1"> with one JSON metadata child')
+    try:
+        _check_reuse(stub, root, parents, targets)
+    except ValueError as exc:
+        raise ValueError("Place diagram declarations outside <symbol> and local <use> targets") from exc
+    parent = parents[stub]
+    if anchor_wrapped_group(parent) is stub:
+        if "href" in stub.attrib:
+            raise ValueError("Supply the diagram hyperlink only once")
+        parse_hyperlink_target(svg_hyperlink_href(parent))
+        parent = parents[parent]
+    top_level = parent is root
+    while parent is not None:
+        if REPLACE_WITH_ATTR in parent.attrib or LEGACY_REPLACE_WITH_ATTR in parent.attrib:
+            raise ValueError("Place diagram declarations outside native replacement groups")
+        if (parent is not root and not is_svg_element(parent, "g", root=root)
+                or "transform" in parent.attrib):
+            raise ValueError("Place absolute diagram frames in untransformed slide groups")
+        parent = parents.get(parent)
+
+    try:
+        raw = _load_spec(stub[0].text or "")
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid diagram JSON: {exc}") from exc
+    if not isinstance(raw, dict) or raw.setdefault("id", key) != key:
+        raise ValueError("Expected a diagram object whose id matches the group id")
+    if "data-pptx-bounds" in stub.attrib:
+        bounds = list(map(float, stub.get("data-pptx-bounds").split()))
+        if frame_values(raw.setdefault("frame", bounds)) != bounds:
+            raise ValueError("Diagram frame must match data-pptx-bounds")
+    return raw, top_level
+
+
+def _inline_group(stub, root, raw, top_level, used, canvas):
+    # Scope all generated IDs at the source, including paint servers and connector bindings.
+    prefix = key = raw["id"]
+    while any(name.startswith(prefix + "--") for name in used):
+        prefix += "_"
+    if prefix != key:
+        parse_spec(raw)  # Validate the original id too, including reserved suffixes.
+    diagnostic = {}
+    spec, _, fragment, issues = _preflight(dict(raw, id=prefix), diagnostic)
+    if issues:
+        hint = f" (min_required={diagnostic['min_required']})" if "min_required" in diagnostic else ""
+        raise ValueError(" | ".join(dict.fromkeys(issue["message"] for issue in issues)) + hint)
+    if spec.frame.right > canvas[0] or spec.frame.bottom > canvas[1]:
+        raise ValueError("Diagram frame exceeds slide viewBox")
+    group = ET.fromstring(fragment)
+    group.set("id", key)
+    group.set(DIAGRAM_ATTR + "-expanded", spec.kind)
+    for attr in ("data-pptx-bounds", "data-pptx-alt"):
+        if attr in stub.attrib:
+            group.set(attr, stub.get(attr))
+    if not top_level or root.get("style") or root.get("font-family") != spec.theme.font_family:
+        group.set("font-family", spec.theme.font_family)
+    if spec.kind == "wordcloud":
+        from compact_svg_styles import compact_svg_style_tree
+        from visualization_layout.geometry import plot_comment
+
+        area = ET.Element("g", id=key + "-chartArea")
+        area.append(plot_comment(key, dict(zip(FRAME_FIELDS, spec.frame))))
+        area.extend(child for child in group if child.tag != "defs")
+        group[:] = group.findall("defs")
+        ET.SubElement(group, "metadata", type="application/json").text = _json({"words": raw["words"]})
+        group.append(area)
+        host = ET.Element("svg")
+        host.append(group)
+        compact_svg_style_tree(host, promote_root_font=False)
+    if "href" in stub.attrib:
+        parse_hyperlink_target(stub.get("href"))
+        anchor = ET.Element("a", href=stub.get("href"))
+        anchor.append(group)
+        return anchor
+    return group
+
+
+def _materialize(source, root, stubs):
+    container = next((e for e in root if is_svg_element(e, "defs", root=root)), root)
+    selected = {container, *stubs}
+    spans = svg_element_spans(source, root, [e for e in root.iter() if e in selected], "Diagram stubs")
+    canvas = parse_project_viewbox(root.get("viewBox")).pixel_dimensions
+    parents = {child: parent for parent in root.iter() for child in parent}
+    targets = _local_use_targets(root)
+    used = targets | {e.get("id") for e in root.iter() if e.get("id")}
+    definitions, edits = [], []
+    for stub in stubs:
+        try:
+            raw, top_level = _inline_spec(stub, root, parents, targets)
+            group = _inline_group(stub, root, raw, top_level, used, canvas)
+        except (ValueError, ArithmeticError, RuntimeError) as exc:
+            raise ValueError(f"{stub.get('id', DIAGRAM_ATTR)}: {exc}") from exc
+        used.update(e.get("id") for e in group.iter() if e.get("id"))
+        # Variants may define gradients inside individual nodes.
+        for parent in group.iter():
+            for defs in parent.findall("defs"):
+                definitions.extend(defs)
+                parent.remove(defs)
+        span = spans[stub]
+        if span.namespace is not None:
+            group.set("xmlns", span.namespace)
+        edits.append((span.start, span.end, ET.tostring(group, encoding="utf-8")))
+    if definitions:
+        edits.append(svg_defs_edit(source, spans[container], container, definitions))
+    chunks, offset = [], 0
+    for start, end, payload in sorted(edits):
+        chunks.extend((source[offset:start], payload))
+        offset = end
+    result = b"".join([*chunks, source[offset:]])
+    host = parse_expansion_svg(result)
+    reject_diagram_stubs(host, source="Expanded SVG")
+    ids = [e.get("id") for e in host.iter() if e.get("id")]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate id in expanded SVG")
+    resolve_connector_targets(host)
+    return result
+
+
+def expand(path: Path, pages: Sequence[str | Path] = (), *, check: bool = False) -> dict:
+    """Preflight all selected diagrams before publishing any slide or authoring hash."""
+    if pages and path.is_dir():
+        paths = select_svg_pages(path.parent if path.name == "svg_output" else path, pages)
+    else:
+        paths = resolve_expand_targets([str(path), *map(str, pages)])
+    if not paths:
+        raise ValueError(f"No SVG files in {path}")
+    plans, total = [], 0
+    for svg in paths:
+        reject_svg_symlinks(svg)
+        source = svg.read_bytes()
+        try:
+            root = parse_expansion_svg(source, preserve_markup=True)
+            stubs = diagram_stubs(root)
+            if stubs:
+                plans.append((svg, source, _materialize(source, root, stubs)))
+                total += len(stubs)
+        except (ValueError, ArithmeticError, RuntimeError, ET.ParseError) as exc:
+            raise ValueError(f"{svg.name}: {exc}") from exc
+    if not check:
+        guarded_svg_batch(plans, sync_slide_hashes=True)
+    return {"expanded": total, "changed": 0 if check else len(plans), "checked": len(paths)}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "batch":
         return run_batch(args, _batch_diagram, layout=None)
+    if args.command == "expand":
+        try:
+            print(_json(expand(args.path, args.pages, check=args.check)))
+        except (OSError, ValueError, RuntimeError, ArithmeticError, ET.ParseError) as exc:
+            print(_json({"ok": False, "error": str(exc)}), file=sys.stderr)
+            return 2
+        return 0
     if args.command == "recall":
         from diagram_layout.recall import recall
 
@@ -308,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
     diagnostic = dict(status="error", kind=None, frame=None, min_required=dict(width=None, height=None))
     try:
         data = read_utf8_stdin() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
-        raw = json.loads(data, object_pairs_hook=_unique_keys, parse_float=_finite, parse_constant=_finite)
+        raw = _load_spec(data)
         if isinstance(raw, dict):
             diagnostic.update(kind=raw.get("kind"), frame=raw.get("frame"))
         spec, layout, fragment, issues = _preflight(raw, diagnostic)
