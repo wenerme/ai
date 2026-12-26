@@ -349,9 +349,9 @@
   },
   "desktop.md": {
     "url": "https://code.claude.com/docs/en/desktop",
-    "lastModified": "Tue, 22 Dec 2026 06:10:31 GMT",
-    "size": 158823,
-    "updatedAt": "2026-12-22T06:26:04.900Z"
+    "lastModified": "Sat, 26 Dec 2026 04:45:06 GMT",
+    "size": 159698,
+    "updatedAt": "2026-12-26T05:35:34.998Z"
   },
   "desktop-ios-simulator.md": {
     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
@@ -583,21 +583,21 @@
   },
   "managed-mcp.md": {
     "url": "https://code.claude.com/docs/en/managed-mcp",
-    "lastModified": "Thu, 24 Dec 2026 00:04:29 GMT",
-    "size": 49315,
-    "updatedAt": "2026-12-24T03:04:58.961Z"
+    "lastModified": "Sat, 26 Dec 2026 04:50:26 GMT",
+    "size": 50011,
+    "updatedAt": "2026-12-26T05:35:48.191Z"
   },
   "managed-settings.md": {
     "url": "https://code.claude.com/docs/en/managed-settings",
-    "lastModified": "Wed, 23 Dec 2026 01:22:22 GMT",
-    "size": 69869,
-    "updatedAt": "2026-12-23T05:46:00.268Z"
+    "lastModified": "Sat, 26 Dec 2026 04:47:31 GMT",
+    "size": 70317,
+    "updatedAt": "2026-12-26T05:35:48.525Z"
   },
   "mcp.md": {
     "url": "https://code.claude.com/docs/en/mcp",
-    "lastModified": "Tue, 22 Dec 2026 06:10:33 GMT",
-    "size": 196744,
-    "updatedAt": "2026-12-22T06:26:18.349Z"
+    "lastModified": "Sat, 26 Dec 2026 04:46:24 GMT",
+    "size": 196733,
+    "updatedAt": "2026-12-26T05:35:48.873Z"
   },
   "mcp-quickstart.md": {
     "url": "https://code.claude.com/docs/en/mcp-quickstart",
@@ -661,9 +661,9 @@
   },
   "permissions.md": {
     "url": "https://code.claude.com/docs/en/permissions",
-    "lastModified": "Wed, 23 Dec 2026 01:17:41 GMT",
-    "size": 98977,
-    "updatedAt": "2026-12-23T05:46:04.269Z"
+    "lastModified": "Sat, 26 Dec 2026 04:45:09 GMT",
+    "size": 100190,
+    "updatedAt": "2026-12-26T05:35:52.551Z"
   },
   "platforms.md": {
     "url": "https://code.claude.com/docs/en/platforms",
@@ -883,9 +883,9 @@
   },
   "server-managed-settings.md": {
     "url": "https://code.claude.com/docs/en/server-managed-settings",
-    "lastModified": "Tue, 22 Dec 2026 06:10:33 GMT",
-    "size": 60189,
-    "updatedAt": "2026-12-22T06:26:43.915Z"
+    "lastModified": "Sat, 26 Dec 2026 04:55:28 GMT",
+    "size": 60688,
+    "updatedAt": "2026-12-26T05:36:15.422Z"
   },
   "sessions.md": {
     "url": "https://code.claude.com/docs/en/sessions",
@@ -1033,9 +1033,9 @@
   },
   "worktrees.md": {
     "url": "https://code.claude.com/docs/en/worktrees",
-    "lastModified": "Mon, 21 Dec 2026 19:48:08 GMT",
-    "size": 46096,
-    "updatedAt": "2026-12-21T19:48:38.310Z"
+    "lastModified": "Sat, 26 Dec 2026 04:46:59 GMT",
+    "size": 46574,
+    "updatedAt": "2026-12-26T05:36:23.841Z"
   },
   "zero-data-retention.md": {
     "url": "https://code.claude.com/docs/en/zero-data-retention",

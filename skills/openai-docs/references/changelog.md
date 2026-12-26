@@ -1412,7 +1412,7 @@ Added support for async event handling with [webhooks](https://developers.openai
 
 Feature · API: v1/responses
 
-[New reusable prompts](https://developers.openai.com/chat/edit) are now available in the dashboard and [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). Via API, you can now reference templates created in the dashboard via the `prompt` parameter (with a prompt `id`, optional `version`) and supply dynamic `variables` that can include strings, images, or file inputs. Reusable prompts are not available in Chat Completions. [Learn more](https://developers.openai.com/api/docs/guides/text.md?api-mode=responses#reusable-prompts).
+[New reusable prompts](https://platform.openai.com/chat/edit) are now available in the dashboard and [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). Via API, you can now reference templates created in the dashboard via the `prompt` parameter (with a prompt `id`, optional `version`) and supply dynamic `variables` that can include strings, images, or file inputs. Reusable prompts are not available in Chat Completions. [Learn more](https://developers.openai.com/api/docs/guides/text.md?api-mode=responses#reusable-prompts).
 
 #### Jun 10
 
@@ -1526,7 +1526,7 @@ Added `metadata` field support to fine-tuning jobs.
 
 Feature · Model: GPT-4.5 · API: v1/chat/completions · API: v1/assistants · API: v1/batches
 
-Released a research preview of [GPT-4.5](https://developers.openai.com/api/docs/models/gpt-4-5)—our largest and most capable chat model yet. GPT-4.5's high "EQ" and understanding of user intent make it better at creative tasks and agentic planning.
+Released a research preview of [GPT-4.5](https://developers.openai.com/api/docs/models/gpt-4.5-preview)—our largest and most capable chat model yet. GPT-4.5's high "EQ" and understanding of user intent make it better at creative tasks and agentic planning.
 
 #### Feb 25
 
@@ -1632,7 +1632,7 @@ Released several new features at [OpenAI DevDay in San Francisco](https://openai
 
 [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md): Discounts and faster processing times on recently seen input tokens.
 
-[Generate in playground](https://developers.openai.com/chat/edit): Easily generate prompts, function definitions, and structured output schemas in the playground using the Generate button.
+[Generate in playground](https://platform.openai.com/chat/edit): Easily generate prompts, function definitions, and structured output schemas in the playground using the Generate button.
 
 ### September, 2024
 
@@ -1730,7 +1730,7 @@ Added support for file search customizations.
 
 Update
 
-Added support for [archiving projects](https://developers.openai.com/projects) . Only organization owners can access this functionality.
+Added support for [archiving projects](https://platform.openai.com/settings/organization/projects) . Only organization owners can access this functionality.
 
 Added support for [setting cost limits](https://platform.openai.com/settings/organization/general) on a per-project basis for pay as you go customers.
 
@@ -1840,7 +1840,7 @@ Added [`timestamp_granularities` parameter](https://developers.openai.com/api/do
 
 Update
 
-Released [gpt-3.5-turbo-0125, an updated GPT-3.5 Turbo model](https://developers.openai.com/api/docs/models/gpt-3-5-turbo)
+Released [gpt-3.5-turbo-0125, an updated GPT-3.5 Turbo model](https://developers.openai.com/api/docs/models/gpt-3.5-turbo)
 
 ### January, 2024
 
@@ -1884,7 +1884,7 @@ Released [OpenAI Deno SDK](https://deno.land/x/openai)
 
 Update
 
-Released [GPT-4 Turbo preview](https://developers.openai.com/api/docs/models/gpt-4-turbo), [updated GPT-3.5 Turbo](https://developers.openai.com/api/docs/models/gpt-3-5-turbo), [GPT-4 Turbo with Vision](https://developers.openai.com/api/docs/guides/images-vision.md), [Assistants API](https://developers.openai.com/api/docs/assistants/migration.md), [DALL·E 3 in the API](https://developers.openai.com/api/docs/models/dall-e-3), and [text-to-speech API](https://developers.openai.com/api/docs/guides/text-to-speech.md)
+Released [GPT-4 Turbo preview](https://developers.openai.com/api/docs/models/gpt-4-turbo), [updated GPT-3.5 Turbo](https://developers.openai.com/api/docs/models/gpt-3.5-turbo), [GPT-4 Turbo with Vision](https://developers.openai.com/api/docs/guides/images-vision.md), [Assistants API](https://developers.openai.com/api/docs/assistants/migration.md), [DALL·E 3 in the API](https://developers.openai.com/api/docs/models/dall-e-3), and [text-to-speech API](https://developers.openai.com/api/docs/guides/text-to-speech.md)
 
 Deprecated the Chat Completions `functions` parameter [in favor of `tools`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create#%28resource%29%20chat.completions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20tools%20%3E%20%28schema%29)
 

@@ -22,6 +22,18 @@ keywords: Ultralytics, ultralytics.trackers.ultralytics_tracker, API reference, 
 
 <hr>
 
+## ::: ultralytics.trackers.ultralytics_tracker._l2_normalize
+
+<hr>
+
+## ::: ultralytics.trackers.ultralytics_tracker._whitened_cosine
+
+<hr>
+
+## ::: ultralytics.trackers.ultralytics_tracker._color_features
+
+<hr>
+
 ## ::: ultralytics.trackers.ultralytics_tracker._corners
 
 <hr>
